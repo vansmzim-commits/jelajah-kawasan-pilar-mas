@@ -1,0 +1,16 @@
+# Riwayat versi
+
+- **v0.5.2**: Panggung hiburan + Menara Pandang Pilar Mas Sukabumi, bisa dinaiki; istana balon digeser.
+- **v0.5.1**: Raja Coffee Pilar Mas dua lantai, tangga merah, rooftop, penjual Bu Ratna.
+- **v0.5.0**: Depot Hydro Pilar Mas sesuai foto.
+- **v0.4.9**: Mobil TIV bisa dinaiki dan dikendarai, dengan paku jangkar.
+- **v0.4.8**: NPC anak Adam & Adela berhelm balon.
+- **v0.4.7**: Pilarmas Cafeteria sesuai foto, menu makanan & minuman.
+- **v0.4.6**: Uang saku Adela tak terbatas.
+- **v0.4.5**: Adela bisa mandi, cuci tangan, dan tidur di rumah (3 animasi baru).
+- **v0.4.4**: Kedai Pilar Mas Ice Cream & Tea, maskot Pingo, sistem belanja.
+- **v0.4.3**: Kucing Mochi.
+- **v0.4.2**: Rumah Adela yang bisa dimasuki.
+- **v0.4.1**: Perbaikan bangunan hitam (normal & warna vertex).
+- **v0.4.0**: Adela menjadi karakter utama (model 3D + rig + animasi).
+- **v0.3.x**: Gerbang & kanopi dalam sesuai foto, model GLB dari paket asset, kamera anti-tembus.

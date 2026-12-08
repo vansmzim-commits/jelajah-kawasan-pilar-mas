@@ -1,2 +1,51 @@
-# jelajah-kawasan-pilar-mas
-Game 3D open world Kawasan Pilar Mas Sukabumi + karakter Adela (UE5/GLB)
+# Jelajah Kawasan Pilar Mas
+
+Game 3D open world di browser yang meniru Kawasan Pilar Mas, Sukabumi. Pemain menjadi **Adela** yang menjelajah kawasan, menyelesaikan misi tiap divisi Pilarmas Grup, jajan, naik mobil, dan beraktivitas di rumahnya.
+
+- **Main langsung (link artifact):** https://claude.ai/artifact/Y4341CbSx71tarTJxR1qsZ
+- **Main dari repo ini:** jalankan server statis di folder `game/`, misalnya `npx serve game` atau `python3 -m http.server -d game`, lalu buka `http://localhost:8000`. File model `.json` dimuat lewat `fetch`, jadi tidak bisa dibuka langsung dengan klik dua kali.
+
+## Isi repo
+
+| Folder / file | Isi |
+|---|---|
+| `game/index.html` | Seluruh kode game (Three.js r128, satu file) |
+| `game/adela.json` | Model 3D Adela + 9 animasi (glTF, buffer tertanam) |
+| `game/rev3.json`, `mushola.json`, `kolam.json`, `saung-pelangi.json`, `kantor-ghs.json` | Model bangunan dari paket asset (glTF JSON) |
+| `game/map-ground.jpg` | Peta kawasan sebagai alas tanah |
+| `adela-ue5/` | Paket karakter Adela untuk Unreal Engine 5: FBX, GLB, animasi terpisah, ekspresi wajah, script Blender pembuatnya, dan panduan impor |
+| `docs/CHANGELOG.md` | Riwayat versi |
+
+## Kontrol
+
+| Aksi | Keyboard | HP |
+|---|---|---|
+| Jalan | WASD / panah | Joystick |
+| Lari | Shift | Tombol LARI |
+| Lompat | Spasi | Tombol lompat |
+| Bicara / pakai / naik-turun mobil | E | Tombol bicara |
+| Putar kamera | Seret mouse | Seret layar |
+| Menu (misi, waktu, tata letak) | Esc | Tombol menu |
+
+Di dalam mobil TIV: W/S maju-mundur, A/D belok, Shift ngebut, Spasi paku jangkar, E turun.
+
+## Fitur utama
+
+- **5 misi divisi** dengan lencana: Hydro (kumpulkan galon), HD Star (kuis), Global Hospitality (antar pesanan), Globe.Net (perbaiki router), dan Kolam Renang (ambil pelampung).
+- **Adela**, karakter 3D ber-rig dengan 9 animasi: idle, jalan, lari, lompat, lambai, renang, mandi, cuci tangan, dan tidur.
+- **Mochi**, kucing yang mengikuti Adela, dan **Pingo**, maskot kedai.
+- **Rumah Adela**: bisa dimasuki, ada tempat mandi, cuci tangan, dan tidur.
+- **Tempat jajan** (uang saku tak terbatas):
+  - Pilar Mas Ice Cream & Tea
+  - Pilarmas Cafeteria
+  - Raja Coffee Pilar Mas (dua lantai, dengan tangga)
+- **Mobil TIV** yang bisa dikendarai.
+- **Bangunan yang mengikuti foto**: gerbang, kanopi dalam, depot Hydro Pilar Mas, panggung hiburan, dan Menara Pandang Pilar Mas Sukabumi.
+- Siang/malam, minimap, NPC berjalan, dan editor tata letak fasilitas.
+
+## Teknis singkat
+
+- Koordinat peta dalam piksel (1149×1368), dikonversi ke meter dengan `W(px,py)` dan skala 0,43 m/px.
+- Collider 2D: `boxes`, `circ`, `ell`, dan `obb`. `obb` boleh punya rentang tinggi `[x,z,hx,hz,rot,yMin,yMax]` untuk bangunan bertingkat.
+- Pijakan bertingkat (tangga/lantai atas) memakai `groundAt(x,z,y)` dan `PLATS`.
+- Pengujian dilakukan di Node dengan stub WebGL (harness `fullrun.js`, tidak disertakan di repo ini).
