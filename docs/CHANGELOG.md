@@ -1,5 +1,7 @@
 # Riwayat versi
 
+- **v0.5.4**: Perbaikan penghalang tak terlihat (lingkaran ±17 m) di sekitar bangunan model GLB: Saung Pelangi, masjid, aula, mushola, wahana kolam.
+- **v0.5.3**: Kantor Global Hospitality Sukabumi sesuai foto: 2 lantai, balkon & 2 tangga, lobi resepsionis (Kak Sinta), F&B Service Laboratory, kolam koi.
 - **v0.5.2**: Panggung hiburan + Menara Pandang Pilar Mas Sukabumi, bisa dinaiki; istana balon digeser.
 - **v0.5.1**: Raja Coffee Pilar Mas dua lantai, tangga merah, rooftop, penjual Bu Ratna.
 - **v0.5.0**: Depot Hydro Pilar Mas sesuai foto.

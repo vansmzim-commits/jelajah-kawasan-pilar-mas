@@ -1040,10 +1040,97 @@ glbSlot('aula','Aula (ruang makan beratap A)',550,1185,25,()=>{
 // Global Hospitality: papan nama di fasad utara + kolam ikan di halaman
 {const ry=GH.ry,fx=GH.x+Math.sin(ry)*(-GH.d/2-0.08),fz=GH.z+Math.cos(ry)*(-GH.d/2-0.08);
  faceBox(18,1.8,0.1,0x111111,tex('GLOBAL HOSPITALITY','#111827','#ffffff',1024,200,110,'Sukabumi · Hotel & Cruise Ship Programme'),fx,3,fz,ry+Math.PI)}
-glbSlot('kantor-ghs','Kantor GHS (halaman & kolam ikan)',300,1198,14,()=>{
-{const[x,z]=W(300,1192);add(cyl,mat(0x7a2e2e),x,0.25,z).scale.set(4.3,0.5,3);add(cyl,new THREE.MeshLambertMaterial({color:0x1f6f6a,emissive:0x0a2a28}),x,0.35,z).scale.set(3.8,0.5,2.5);ell.push([x,z,4.3,3]);
- for(let i=0;i<4;i++){const f=add(new THREE.SphereGeometry(0.25,8,6),mat(i%2?0xf97316:0xffffff),x-1.5+i,0.62,z-0.5+(i%2));f.scale.set(1.8,0.6,0.8)}}
+// Kantor Global Hospitality Sukabumi (sesuai foto): 2 lantai rangka cokelat, atap merah, lantai atas kaca, balkon & tangga, lobi resepsionis, F&B Service Laboratory, kolam koi
+landmark('kantor-ghs','Kantor GHS (halaman & kolam ikan)',300,1198,()=>{
+ const[cx,cz]=W(300,1198),TH=-14*Math.PI/180,G=new THREE.Group();G.position.set(cx,0,cz);G.rotation.y=TH;scene.add(G);
+ const B=(x,y,z,sx,sy,sz,m)=>gp(G,box,m,x,y,z,sx,sy,sz);
+ const col=(x,z,hx,hz,y0=-1,y1=99)=>{const c=Math.cos(TH),s=Math.sin(TH);obb.push([cx+x*c+z*s,cz-x*s+z*c,hx,hz,TH,y0,y1])};
+ const brown=mat(0x5a3a2e),white=mat(0xf3f1ec),glass=new THREE.MeshLambertMaterial({color:0xbfdbea,transparent:true,opacity:0.38}),FL=3.4,dark=mat(0x1f2023);
+ const ghsLogo=(g,x,y,s)=>{g.fillStyle='#e11d2e';g.beginPath();g.moveTo(x-40*s,y-46*s);g.lineTo(x+40*s,y-46*s);g.lineTo(x+40*s,y+10*s);g.quadraticCurveTo(x+40*s,y+40*s,x,y+56*s);g.quadraticCurveTo(x-40*s,y+40*s,x-40*s,y+10*s);g.closePath();g.fill();
+  g.fillStyle='#111';g.beginPath();g.moveTo(x-34*s,y-40*s);g.lineTo(x+34*s,y-40*s);g.lineTo(x+34*s,y+8*s);g.quadraticCurveTo(x+34*s,y+34*s,x,y+48*s);g.quadraticCurveTo(x-34*s,y+34*s,x-34*s,y+8*s);g.closePath();g.fill();
+  g.fillStyle='#fff';g.font=`900 ${26*s}px Arial`;g.textAlign='center';g.fillText('GHS',x,y-6*s);g.fillStyle='#e11d2e';g.beginPath();g.moveTo(x-6*s,y+4*s);g.lineTo(x+6*s,y+4*s);g.lineTo(x+9*s,y+34*s);g.lineTo(x,y+42*s);g.lineTo(x-9*s,y+34*s);g.fill()};
+ const people=(g,x0,y0,n,s)=>{for(let i=0;i<n;i++){const x=x0+i*46*s;g.fillStyle='#f1c9a5';g.beginPath();g.arc(x,y0,13*s,0,7);g.fill();g.fillStyle='#222';g.fillRect(x-17*s,y0+14*s,34*s,70*s);g.fillStyle='#fff';g.fillRect(x-5*s,y0+14*s,10*s,24*s);g.fillStyle='#e11d2e';g.fillRect(x-3*s,y0+16*s,6*s,20*s);g.fillStyle='#2b1d14';g.beginPath();g.arc(x,y0-6*s,13*s,Math.PI,0);g.fill()}};
+ const banner=cv(768,192,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#e11d2e';g.beginPath();g.moveTo(0,0);g.lineTo(150,0);g.lineTo(90,h);g.lineTo(0,h);g.fill();ghsLogo(g,70,92,1);
+  g.fillStyle='#e11d2e';g.font='900 56px Arial';g.textAlign='left';g.fillText('PENERIMAAN',170,70);g.fillText('SISWA BARU',170,128);g.fillStyle='#111';g.font='700 24px Arial';g.fillText('Global Hospitality Sukabumi (GHS)',172,168);people(g,560,60,4,1.1)});
+ const wallSign=cv(768,256,(g,w,h)=>{g.fillStyle='#f3f1ec';g.fillRect(0,0,w,h);ghsLogo(g,110,120,1.7);g.fillStyle='#1f1f1f';g.font='900 54px Arial';g.textAlign='left';g.fillText('GLOBAL HOSPITALITY',220,105);g.fillText('SUKABUMI',220,165);
+  g.fillStyle='#b91c1c';g.font='italic 600 26px Arial';g.fillText('Hotel and Cruise Ship Program',222,206);g.fillStyle='#e11d2e';g.fillRect(0,230,w,8)});
+ const fnb=cv(768,128,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#e11d2e';g.fillRect(0,0,w,10);g.fillRect(0,h-10,w,10);g.fillStyle='#b91c1c';g.font='900 38px Arial';g.textAlign='left';g.fillText('FOOD & BEVERAGE SERVICE',20,58);g.fillStyle='#111';g.fillText('LABORATORY',20,102);people(g,560,30,3,0.85);g.fillStyle='#d6a35c';g.fillRect(540,96,200,12)});
+ const counterT=cv(256,96,(g,w,h)=>{g.fillStyle='#fafafa';g.fillRect(0,0,w,h);ghsLogo(g,128,34,0.5);g.fillStyle='#111';g.font='800 20px Arial';g.textAlign='center';g.fillText('GLOBAL HOSPITALITY',128,86)});
+ const slat=cv(128,128,(g,w,h)=>{for(let x=0;x<w;x+=10){g.fillStyle=x%20?'#9a6a3e':'#7e5532';g.fillRect(x,0,10,h)}});slat.wrapS=slat.wrapT=THREE.RepeatWrapping;slat.repeat.set(6,2);
+ const pave=cv(128,128,(g,w,h)=>{g.fillStyle='#6f7379';g.fillRect(0,0,w,h);g.strokeStyle='#4b4f55';g.lineWidth=3;for(let i=0;i<9;i++){g.beginPath();g.moveTo((i*41)%w,0);g.lineTo((i*67+30)%w,h);g.stroke();g.beginPath();g.moveTo(0,(i*37)%h);g.lineTo(w,(i*59+20)%h);g.stroke()}});pave.wrapS=pave.wrapT=THREE.RepeatWrapping;pave.repeat.set(7,6);
+ const tile=cv(64,64,(g,w,h)=>{g.fillStyle='#d9d4cc';g.fillRect(0,0,w,h);g.strokeStyle='#b8b1a6';g.strokeRect(1,1,62,62)});tile.wrapS=tile.wrapT=THREE.RepeatWrapping;tile.repeat.set(20,7);
+ const rid=cv(128,64,(g,w,h)=>{for(let x=0;x<w;x+=10){g.fillStyle=x%20?'#b3262e':'#8f1d24';g.fillRect(x,0,10,h)}});rid.wrapS=rid.wrapT=THREE.RepeatWrapping;rid.repeat.set(14,1);
+ // halaman paving, rumput, lantai bangunan
+ const pv=new THREE.Mesh(new THREE.PlaneGeometry(23.4,20.4),new THREE.MeshLambertMaterial({map:pave}));pv.rotation.x=-Math.PI/2;pv.position.set(0,0.02,0);pv.receiveShadow=true;G.add(pv);
+ [[-6.5,6.5,7,5],[6.8,7.2,6,4.5]].forEach(([x,z,w,d])=>{const l=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat(0x5aa13e));l.rotation.x=-Math.PI/2;l.position.set(x,0.03,z);G.add(l)});
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(20,7.6),new THREE.MeshLambertMaterial({map:tile}));fl.rotation.x=-Math.PI/2;fl.position.set(0,0.04,-6.2);G.add(fl);
+ // ===== lantai bawah
+ B(0,FL/2,-10,20.2,FL,0.2,white);col(0,-10,10.1,0.1,-1,2.6);B(-10.05,FL/2,-6.2,0.2,FL,7.6,white);col(-10.05,-6.2,0.1,3.8,-1,2.6);B(10.05,FL/2,-6.2,0.2,FL,7.6,white);col(10.05,-6.2,0.1,3.8,-1,2.6);
+ // sayap kiri putih tertutup + papan GHS
+ B(-6.5,FL/2,-4.5,7.0,FL,0.2,white);col(-6.5,-4.5,3.5,0.12,-1,2.6);B(-3.0,FL/2,-7.2,0.2,FL,5.4,white);
+ const ws=new THREE.Mesh(new THREE.PlaneGeometry(6.2,2.1),new THREE.MeshLambertMaterial({map:wallSign}));ws.position.set(-6.6,1.75,-4.38);G.add(ws);B(-6.5,0.3,-4.38,7,0.08,0.02,mat(0xe11d2e));
+ // lobi resepsionis: dinding kayu, bingkai foto, meja resepsionis, bangku tunggu hitam, lampu gantung
+ const wl=new THREE.Mesh(new THREE.PlaneGeometry(4.0,FL),new THREE.MeshLambertMaterial({map:slat}));wl.position.set(-1,FL/2,-9.88);G.add(wl);
+ [-2.3,-1.4,-0.5,0.4].forEach((x,i)=>{B(x,2.0+(i%2)*0.25,-9.85,0.5,0.6,0.04,mat(0x1f2023));B(x,2.0+(i%2)*0.25,-9.83,0.4,0.5,0.02,mat(i%2?0xe7e5e4:0xd6d3d1))});
+ B(-1,0.55,-8.2,2.2,1.1,0.6,mat(0xfafafa));const ct=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.6),new THREE.MeshBasicMaterial({map:counterT}));ct.position.set(-1,0.6,-7.89);G.add(ct);B(-1,1.12,-8.2,2.3,0.05,0.7,mat(0x6b4f3a));col(-1,-8.2,1.15,0.35,-1,2.6);
+ B(-1.3,1.28,-8.3,0.35,0.25,0.04,dark);B(-0.6,1.18,-8.25,0.1,0.06,0.08,mat(0xfacc15));
+ const bench=(x,z,ry)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;G.add(g);for(let k=0;k<3;k++){const s=new THREE.Mesh(box,dark);s.scale.set(0.5,0.08,0.5);s.position.set(-0.55+k*0.55,0.46,0);g.add(s);const b=new THREE.Mesh(box,dark);b.scale.set(0.5,0.5,0.06);b.position.set(-0.55+k*0.55,0.78,-0.24);g.add(b)}const r=new THREE.Mesh(box,mat(0x9ca3af));r.scale.set(1.7,0.05,0.05);r.position.set(0,0.4,0);g.add(r);[-0.75,0.75].forEach(a=>{const l=new THREE.Mesh(box,mat(0x9ca3af));l.scale.set(0.05,0.4,0.4);l.position.set(a,0.2,0);g.add(l)})};
+ bench(-2.0,-6.2,Math.PI/2);bench(0.2,-5.6,0);col(-2.0,-6.2,0.3,0.85,-1,2.6);col(0.2,-5.6,0.85,0.3,-1,2.6);
+ B(-2.6,1.0,-9.5,0.5,2.0,0.5,mat(0xb91c1c));B(-2.1,0.9,-9.55,0.5,1.8,0.45,mat(0x9ca3af));col(-2.35,-9.5,0.5,0.3,-1,2.6);
+ [[-2.0,-6.5],[-0.5,-6.5],[3.5,-6],[6,-6]].forEach(([x,z])=>{B(x,FL-0.5,z,0.02,1.0,0.02,dark);const l=new THREE.Mesh(new THREE.ConeGeometry(0.22,0.25,12,1,true),dark);l.position.set(x,FL-1.1,z);G.add(l);const b=new THREE.Mesh(new THREE.SphereGeometry(0.08,8,6),new THREE.MeshBasicMaterial({color:0xffe9b0}));b.position.set(x,FL-1.22,z);G.add(b)});
+ // F&B Service Laboratory: dinding kayu, meja panjang & kursi kayu, konter roster putih-kuning
+ const wl2=new THREE.Mesh(new THREE.PlaneGeometry(7,FL),new THREE.MeshLambertMaterial({map:slat}));wl2.position.set(4.6,FL/2,-9.88);G.add(wl2);
+ const fb=new THREE.Mesh(new THREE.PlaneGeometry(5.6,0.95),new THREE.MeshBasicMaterial({map:fnb}));fb.position.set(4.7,2.95,-2.25);G.add(fb);
+ [[3.4,-7.2],[5.9,-7.2],[3.4,-5.2],[5.9,-5.2]].forEach(([x,z])=>{B(x,0.75,z,1.8,0.06,0.8,mat(0xc8a06a));[[-0.8,-0.32],[0.8,-0.32],[-0.8,0.32],[0.8,0.32]].forEach(([a,b])=>B(x+a,0.37,z+b,0.06,0.74,0.06,mat(0x8a5a33)));col(x,z,0.9,0.4,-1,2.6);
+  [-0.55,0,0.55].forEach(a=>[-0.65,0.65].forEach(b=>{B(x+a,0.45,z+b,0.4,0.05,0.4,mat(0xd4a96a));B(x+a,0.75,z+b+(b>0?0.18:-0.18),0.4,0.55,0.05,mat(0xb8874e))}))});
+ const rost=cv(128,128,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#d6d3d1';for(let y=8;y<h;y+=30)for(let x=8;x<w;x+=30){g.beginPath();g.arc(x+11,y+11,9,0,7);g.fill()}});rost.wrapS=THREE.RepeatWrapping;rost.repeat.set(3,1);
+ [[2.4,-2.9],[7.0,-2.9]].forEach(([x,z])=>{const r=new THREE.Mesh(box,[mat(0xfacc15),mat(0xfacc15),mat(0xfacc15),mat(0xfacc15),new THREE.MeshLambertMaterial({map:rost}),new THREE.MeshLambertMaterial({map:rost})]);r.scale.set(1.8,1.1,0.3);r.position.set(x,0.55,z);G.add(r);col(x,z,0.9,0.15,-1,2.6)});
+ // toilet & tangga kanan kecil
+ B(9.1,FL/2,-3.3,1.8,FL,0.2,white);B(8.2,FL/2,-6.6,0.2,FL,6.8,white);col(9.1,-3.3,0.9,0.12,-1,2.6);col(8.2,-6.6,0.12,3.4,-1,2.6);B(9.0,1.05,-3.18,0.8,2.1,0.04,mat(0xd6c3a5));
+ const tl=cv(128,48,(g,w,h)=>{g.fillStyle='#1d4ed8';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='800 28px Arial';g.textAlign='center';g.fillText('TOILET',w/2,34)});const tp=new THREE.Mesh(new THREE.PlaneGeometry(0.6,0.22),new THREE.MeshBasicMaterial({map:tl}));tp.position.set(9.0,2.35,-3.16);G.add(tp);
+ // kolom cokelat & balok
+ [-9.95,-5,0,5,9.6].forEach(x=>{B(x,FL/2,-2.3,0.24,FL,0.24,brown);col(x,-2.3,0.13,0.13);B(x,FL+1.6,-2.3,0.18,3.2,0.18,brown);col(x,-2.3,0.1,0.1,2.6,99)});
+ B(0,FL-0.05,-6.2,23,0.25,8,mat(0xefece6));B(0,FL+0.1,-2.2,23.2,0.22,0.22,brown);
+ // ===== lantai atas: dinding kaca berkusen, pintu, kantor
+ B(0,FL+1.6,-10,20.2,3.2,0.2,white);col(0,-10,10.1,0.1,2.6,99);B(-10.05,FL+1.6,-7.3,0.2,3.2,5.4,white);B(10.05,FL+1.6,-7.3,0.2,3.2,5.4,white);col(-10.05,-7.3,0.1,2.7,2.6,99);col(10.05,-7.3,0.1,2.7,2.6,99);
+ const gw=(a,b)=>{B((a+b)/2,FL+1.6,-4.6,b-a,3.0,0.04,glass);for(let x=a;x<=b+0.01;x+=(b-a)/Math.max(1,Math.round((b-a)/1.2)))B(x,FL+1.6,-4.6,0.07,3.1,0.1,dark);B((a+b)/2,FL+0.1,-4.6,b-a,0.15,0.12,dark);B((a+b)/2,FL+3.1,-4.6,b-a,0.12,0.12,dark);B((a+b)/2,FL+1.4,-4.6,b-a,0.05,0.08,dark);col((a+b)/2,-4.6,(b-a)/2,0.08,2.6,99)};
+ gw(-10,-1.0);gw(0.6,10);B(-0.2,FL+2.75,-4.6,1.6,0.7,0.1,dark);
+ for(let x=-8;x<=8;x+=4){B(x,FL+0.75,-7.5,1.6,0.05,0.8,mat(0xf5f5f4));B(x,FL+0.37,-7.5,0.06,0.72,0.06,dark);B(x+0.1,FL+1.0,-7.8,0.5,0.32,0.04,dark);B(x,FL+0.45,-6.7,0.45,0.06,0.45,dark);B(x,FL+0.75,-6.5,0.45,0.5,0.05,dark);col(x,-7.5,0.8,0.42,2.6,99)}
+ [[-9.3,-5.2],[9.3,-5.2],[3,-9.4]].forEach(([x,z])=>{B(x,FL+0.25,z,0.45,0.5,0.45,mat(0xf5f5f4));const s=new THREE.Mesh(new THREE.SphereGeometry(0.4,8,6),mat(0x2f7d32));s.position.set(x,FL+0.8,z);G.add(s);col(x,z,0.24,0.24,2.6,99)});
+ for(let x=-7.5;x<=7.5;x+=3){const l=new THREE.Mesh(box,new THREE.MeshBasicMaterial({color:0xffffff}));l.scale.set(0.9,0.04,0.4);l.position.set(x,FL*2-0.25,-7.2);G.add(l)}
+ // balkon & pagar cokelat (jaring), spanduk PENERIMAAN SISWA BARU
+ B(0,FL+0.02,-3.4,23.2,0.12,2.6,mat(0x8b8178));
+ const rail=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),mx=(x0+x1)/2,mz=(z0+z1)/2,ry=Math.atan2(x1-x0,z1-z0);const t=new THREE.Mesh(box,brown);t.scale.set(0.07,0.07,L);t.position.set(mx,FL+1.1,mz);t.rotation.y=ry;G.add(t);
+  const nt=new THREE.Mesh(new THREE.PlaneGeometry(L,0.9),new THREE.MeshLambertMaterial({color:0x6b5a50,transparent:true,opacity:0.35,side:THREE.DoubleSide}));nt.position.set(mx,FL+0.6,mz);nt.rotation.y=ry+Math.PI/2;G.add(nt);
+  for(let k=0;k<=Math.floor(L/1.2);k++){const u=k/Math.max(1,Math.floor(L/1.2)),p=new THREE.Mesh(box,brown);p.scale.set(0.06,1.1,0.06);p.position.set(x0+(x1-x0)*u,FL+0.55,z0+(z1-z0)*u);G.add(p)}
+  const c=Math.cos(TH),s=Math.sin(TH);obb.push([cx+mx*c+mz*s,cz-mx*s+mz*c,Math.abs(x1-x0)/2+0.06,Math.abs(z1-z0)/2+0.06,TH,2.6,99])};
+ rail(-10.2,-2.1,10.2,-2.1);rail(-11.65,-4.7,-11.65,-2.6);rail(11.65,-4.7,11.65,-2.5);rail(-11.65,-4.75,-10.1,-4.75);rail(10.1,-4.75,11.65,-4.75);
+ const bn=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.1),new THREE.MeshBasicMaterial({map:banner}));bn.position.set(-4.0,FL+0.65,-2.02);G.add(bn);
+ // atap seng merah miring + lis cokelat
+ const rf=new THREE.Mesh(box,new THREE.MeshLambertMaterial({map:rid,side:THREE.DoubleSide}));rf.scale.set(23.8,0.1,9.6);rf.position.set(0,FL*2+0.45,-6.0);rf.rotation.x=-0.1;rf.castShadow=true;G.add(rf);rf.userData.nc=true;
+ B(0,FL*2+0.02,-1.3,23.8,0.2,0.15,brown);
+ // tangga kiri (lebar) & kanan
+ const stair=(x0,x1,zA,zB)=>{const N=12;for(let i=0;i<N;i++){const u=(i+0.5)/N;B((x0+x1)/2,FL*u,zA+(zB-zA)*u,x1-x0,0.07,Math.abs(zB-zA)/N+0.02,mat(0x6b4a3a))}
+  [x0,x1].forEach(x=>{const L=Math.hypot(zA-zB,FL),a=Math.atan2(FL,zA-zB);const st=new THREE.Mesh(box,brown);st.scale.set(0.08,0.22,L);st.position.set(x,FL/2,(zA+zB)/2);st.rotation.x=a;G.add(st);const hr=st.clone();hr.scale.set(0.06,0.06,L);hr.position.y=FL/2+1.0;G.add(hr);
+   for(let k=1;k<6;k++){const u=k/6,p=new THREE.Mesh(box,brown);p.scale.set(0.05,1.0,0.05);p.position.set(x,FL*u+0.5,zA+(zB-zA)*u);G.add(p)}col(x,(zA+zB)/2,0.06,Math.abs(zA-zB)/2)})};
+ stair(-11.6,-10.2,2.6,-2.55);stair(10.2,11.6,1.1,-2.45);B(-10.9,FL-0.03,-3.65,1.4,0.1,2.2,mat(0x8b8178));B(10.9,FL-0.03,-3.6,1.4,0.1,2.3,mat(0x8b8178));
+ // kolam koi dengan tepi merah-hitam + pancuran gentong
+ const pond=new THREE.Group();pond.position.set(0.2,0,1.6);G.add(pond);
+ const rim=new THREE.Mesh(box,dark);rim.scale.set(6.6,0.45,3.4);rim.position.y=0.22;pond.add(rim);const rr=new THREE.Mesh(box,mat(0xd91c2a));rr.scale.set(6.0,0.47,2.8);rr.position.y=0.23;pond.add(rr);
+ const wt=new THREE.Mesh(box,new THREE.MeshLambertMaterial({color:0x1f4f4a,emissive:0x0a2422}));wt.scale.set(5.6,0.48,2.4);wt.position.y=0.23;pond.add(wt);col(0.2,1.6,3.3,1.7);
+ const kc=[0xf97316,0xffffff,0xef4444,0xfbbf24];const koi=[];for(let i=0;i<7;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(0.16,8,6),mat(kc[i%4]));f.scale.set(1,0.4,2);f.position.set(-2+i*0.65,0.48,(i%3-1)*0.6);pond.add(f);koi.push(f)}
+ const jar=new THREE.Mesh(new THREE.SphereGeometry(0.42,14,10),mat(0x7c4a2a));jar.scale.set(1,1.1,1);jar.position.set(-2.2,0.95,-0.6);jar.rotation.z=-0.7;pond.add(jar);const nk=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.24,0.2,12),mat(0x7c4a2a));nk.position.set(-1.85,1.25,-0.6);nk.rotation.z=-0.7-Math.PI/2*0.5;pond.add(nk);
+ const fall=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.12,0.75,8),new THREE.MeshLambertMaterial({color:0xbfe6ff,transparent:true,opacity:0.6}));fall.position.set(-1.65,0.85,-0.6);fall.rotation.z=0.4;pond.add(fall);
+ // tanaman: perdu merah, kordilin, pohon bulat, lampu taman
+ const shrub=(x,z,c,r)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat(c));s.position.set(x,r*0.85,z);s.castShadow=true;G.add(s)};
+ [[-9,4,0xb91c1c,0.6],[-8,5.5,0x3f8f3a,0.7],[-4.2,6,0xb91c1c,0.5],[-2.5,4.6,0x5aa13e,0.55],[3.5,4.6,0xdc2626,0.45],[4.6,5.5,0x3f8f3a,0.5],[8.5,5.5,0x4d9a3a,0.7],[-6.5,8.5,0xdc2626,0.5],[1,8.6,0x3f8f3a,0.55]].forEach(a=>shrub(...a));
+ [[-8.4,2.0],[3.2,0.2]].forEach(([x,z])=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.12,2.4,8),mat(0x7a6a58));t.position.set(x,1.2,z);G.add(t);for(let i=0;i<10;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(0.06,1.0,4),mat(0x3f8f3a));l.position.set(x+Math.sin(i)*0.25,2.55,z+Math.cos(i)*0.25);l.rotation.set(Math.sin(i*1.7)*1.2,0,Math.cos(i*1.7)*1.2);G.add(l)}circ.push([cx+x*Math.cos(TH)+z*Math.sin(TH),cz-x*Math.sin(TH)+z*Math.cos(TH),0.2])});
+ [[-5.5,2.5],[6.5,3.0]].forEach(([x,z])=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.2,3,8),mat(0x7a6a58));t.position.set(x,1.5,z);G.add(t);const c=new THREE.Mesh(new THREE.SphereGeometry(1.2,10,8),mat(0x4f8f2f));c.position.set(x,3.4,z);c.castShadow=true;G.add(c);col(x,z,0.25,0.25)});
+ [[2.6,5.6],[6.6,7.2],[-0.6,7.6]].forEach(([x,z])=>{B(x,0.15,z,0.4,0.3,0.4,mat(0xfacc15));B(x,0.75,z,0.08,1.2,0.08,dark);B(x,1.45,z,0.26,0.32,0.26,dark);const lp=new THREE.Mesh(box,new THREE.MeshBasicMaterial({color:0xffe1a3}));lp.scale.set(0.2,0.24,0.2);lp.position.set(x,1.45,z);G.add(lp);col(x,z,0.2,0.2)});
+ PLATS.push({G,ramps:[[-11.65,-10.15,-2.6,2.7,'z',2.6,-2.55,0,FL],[10.15,11.65,-2.5,1.2,'z',1.1,-2.45,0,FL]],flats:[[-11.7,11.7,-10,-2.0,FL+0.04]]});
+ window.__GHS={G,koi};
 });
+
 
 // pegunungan di kejauhan
 for(let i=0;i<16;i++){const a=i/16*Math.PI*2+0.2,dd=470+(i*73)%180,r=120+(i*37)%110,hh=80+(i*29)%80;
@@ -1068,7 +1155,7 @@ function musExtra(grp){const bl=new THREE.MeshLambertMaterial({color:0x1f5fd1}),
  }
 {const MODELS=[
   ['rev3.json',ch=>{const bb=new THREE.Box3().setFromObject(ch),cx=(bb.min.x+bb.max.x)/2;return bb.isEmpty()?null:cx<-12?'masjid':cx<10?'aula':'gedung-2lantai'}],
-  ['mushola.json',()=>'mushola'],['saung-pelangi.json',()=>'saung-pelangi'],['kantor-ghs.json',()=>'kantor-ghs'],
+  ['mushola.json',()=>'mushola'],['saung-pelangi.json',()=>'saung-pelangi'],
   ['kolam.json',ch=>{const n=ch.name||'';return /^(Kolam_8_canopy|Kolam_8_mushroom|Canopy_underside)/.test(n)?'jamur-k8':/^(Slide_|Orange_slide|Blue_slide)/.test(n)?'perosotan-k8':
    /frog|Frog_eye/i.test(n)?'kodok-k8':/^(Kolam_tengah_tent|Pilar_Mas_tent|Tent_valance)/.test(n)?'tenda-kt':/^Kolam_bayi_(central|platform)/.test(n)?'platform-kb':null}]];
  const SOLID=/main_mass|wall|post|pole|leg|column|counter|pilaster|stair_step|Main_building|Building_|boundary|table|gate|block|platform|frog|Ground_floor|breeze|support|trunk|sculpture|Main_black|perimeter|Large_wooden|Slide_tower/i;
@@ -1121,8 +1208,8 @@ const PR=0.45;
 const hit=(x,z,y=0)=>{const[px,py]=P2(x,z);if(!inPoly(px,py)&&!inStreet(px,py))return true;
  for(const b of boxes)if(x>b[0]-PR&&x<b[1]+PR&&z>b[2]-PR&&z<b[3]+PR)return true;
  for(const o of obb){if(o.length>5&&(y<o[5]||y>o[6]))continue;const dx=x-o[0],dz=z-o[1],c=Math.cos(o[4]),s=Math.sin(o[4]);if(Math.abs(dx*c-dz*s)<o[2]+PR&&Math.abs(dx*s+dz*c)<o[3]+PR)return true}
- for(const c of circ)if((x-c[0])**2+(z-c[1])**2<(c[2]+PR)**2)return true;
- for(const e of ell)if(((x-e[0])/(e[2]+PR))**2+((z-e[1])/(e[3]+PR))**2<1)return true;return false};
+ for(const c of circ)if(c[2]>0&&(x-c[0])**2+(z-c[1])**2<(c[2]+PR)**2)return true;
+ for(const e of ell)if(e[2]>0&&((x-e[0])/(e[2]+PR))**2+((z-e[1])/(e[3]+PR))**2<1)return true;return false};
 // cari titik bebas terdekat (untuk galon)
 function freeSpot(px,py){for(let r=0;r<60;r+=3)for(let a=0;a<6.28;a+=0.5){const[x,z]=W(px+Math.cos(a)*r,py+Math.sin(a)*r);if(!hit(x,z)&&!inPool(x,z)&&!hit(x+1.2,z)&&!hit(x-1.2,z)&&!hit(x,z+1.2)&&!hit(x,z-1.2))return[x,z]}return W(px,py)}
 
@@ -1440,6 +1527,11 @@ function rajaBeli(it){if(!UANG_INF&&ST.uang<it.h){say('Bu Ratna · Raja Coffee',
  say('Bu Ratna · Raja Coffee',`Ini <b>${it.n}</b>-nya, masih hangat! 😋<br>Duduk di bangku warna-warni atau di rooftop, ya.`,[{t:'Pesan lagi',f:rajaMenu},{t:'Matur nuwun!',p:1}]);toast('Beli: '+it.n,'Raja Coffee Pilar Mas')}
 const RATNA=(()=>{RAJA.G.updateMatrixWorld(true);const v=RAJA.G.localToWorld(new THREE.Vector3(3.65,0,-0.35)),g=human({shirt:0xec4899,pants:0x1f2937,hair:0x1c1410});g.position.set(v.x,0,v.z);scene.add(g);
  const n={g,l:g.userData.limbs,t:7,k:0,wait:0,name:'Bu Ratna',role:'Penjual Raja Coffee · E pesan',talk:rajaMenu};n.lb=label(n.name,n.role,2.8);n.lb.position.y=2.95;g.add(n.lb);npcs.push(n);return n})();
+
+// ---- Resepsionis Kantor GHS
+const SINTA=(()=>{const C=window.__GHS;C.G.updateMatrixWorld(true);const v=C.G.localToWorld(new THREE.Vector3(-1,0,-9.1)),g=human({shirt:0x111111,pants:0x1f2937,hair:0x1c1410});g.position.set(v.x,0,v.z);g.rotation.y=-14*Math.PI/180;scene.add(g);
+ const n={g,l:g.userData.limbs,t:9,k:0,wait:0,name:'Kak Sinta',role:'Resepsionis GHS · E tanya',talk:()=>say('Kak Sinta · Global Hospitality Sukabumi','Selamat datang di <b>GHS</b>! 🏨🚢<br>Kami membuka <b>Penerimaan Siswa Baru</b> program <b>Hotel & Cruise Ship</b>.<br>Lihat kelas praktik di <b>Food & Beverage Service Laboratory</b> sebelah kanan, atau naik tangga ke kantor di lantai atas.',[{t:'Terima kasih!',p:1}])};
+ n.lb=label(n.name,n.role,2.8);n.lb.position.y=2.95;g.add(n.lb);npcs.push(n);return n})();
 // maskot Pingo berjalan mondar-mandir di depan kedai, melambai & menari saat Adela dekat
 const PINGO=(()=>{const P=mkPingo(1.05);P.g.userData.nc=true;scene.add(P.g);const lb=label('Pingo','Maskot Kedai · E sapa',2.4);lb.position.y=2.55;P.g.add(lb);
  const A=KEDAI.L(-4.6,5.0),Bp=KEDAI.L(4.4,5.6);P.g.position.set(A[0],0,A[1]);
