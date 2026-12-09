@@ -159,7 +159,7 @@ body.touch #chat{bottom:170px}
 <div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
 <div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak (pindah bangunan)</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">v0.9.1 · gerbang baru, peta baru, helikopter</div>
+<div id="load">v0.9.2 · tata letak dikunci, peta baru, helikopter</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -195,7 +195,8 @@ const box=new THREE.BoxGeometry(1,1,1),cyl=new THREE.CylinderGeometry(1,1,1,20);
 const boxes=[],circ=[],ell=[],obb=[],swimR=[],swimE=[];
 /* ---------- tata letak fasilitas: posisi bisa digeser lewat Mode Atur Tata Letak ---------- */
 const LKEY='pilarmas-tataletak-v2',DEFAULT_LAYOUT={"gedung-2lantai":[42.0,707.0],"laguna":[275.0,-217.0,-20],"kantor":[-194,-278,20],"gor":[-528.0,267.0,17],"tangki":[-805.0,190.5],"perosotan-k8":[77.5,-46.0,90],"jamur-k8":[-65.0,-123.0],"kodok-k8":[-21.0,0.0],"tenda-kt":[139.0,127.0],"platform-kb":[256.0,224.0],"masjid":[352.0,656.0],"kanopi":[126.0,326.5,90],"rumah-adela":[179.0,473.0],"kedai-eskrim":[272.5,433.0],"mushola":[166.0,392.5,90],"cafe":[327.5,408.5],"cafe-gazebo":[-94.0,243.0],"patung":[156.0,368.5,90],"papan-arah":[165.0,371.5,90],"depot":[-475.0,41.0],"banner-parkir":[-245.0,335.0,90],"raja":[78.0,121.5,90],"buaya":[-104.5,-63.0],"panggung":[-167.5,-156.0],"menara-pandang":[-225.0,-166.0],"istana-balon":[247.0,17.0],"saung-bundar":[210.0,-315.0],"buah":[474.0,-48.5],"saung-bambu-2":[-305.0,507.0],"saung-bambu-3":[433.0,388.0,90],"saung-pelangi":[-112.0,230.0],"cafetaria":[173.0,482.0],"meja-piknik":[297.5,350.0],"aula":[-238.0,-518.0,25],"kantor-ghs":[691.6,-307.4,14],"kanopi-dalam":[-222.5,584.5,90]}; // kode dari Mode Atur Tata Letak dipasang permanen di sini
-const LAYOUT=Object.assign({},DEFAULT_LAYOUT);try{Object.assign(LAYOUT,JSON.parse(localStorage.getItem(LKEY)||'{}'))}catch(e){}
+const LAYOUT_LOCK=true; // tata letak dikunci: semua pemain memakai DEFAULT_LAYOUT, Mode Tata Letak disembunyikan
+const LAYOUT=Object.assign({},DEFAULT_LAYOUT);if(!LAYOUT_LOCK){try{Object.assign(LAYOUT,JSON.parse(localStorage.getItem(LKEY)||'{}'))}catch(e){}}
 const LM=[],OFF=id=>LAYOUT[id]||[0,0,0];
 const sh=(id,px,py)=>{const o=OFF(id),m=LM.find(q=>q.id===id);if(!m||!o[2])return[px+o[0],py+o[1]];const t=o[2]*Math.PI/180,c=Math.cos(t),s=Math.sin(t),a=px-m.px,b=py-m.py;return[m.px+a*c+b*s+o[0],m.py-a*s+b*c+o[1]]};
 function landmark(id,name,px,py,build){const n0=scene.children.length,c0=circ.length,o0=obb.length,b0=boxes.length,e0=ell.length;build();
@@ -1933,7 +1934,7 @@ function tlInfo(){const m=TL.sel,o=m?OFF(m.id):null;$('tlinfo').textContent=m?`$
 function tlSelect(m){TL.sel=m;tlBox();tlInfo()}
 function tlSet(m,v){LAYOUT[m.id]=[Math.round(v[0]*100)/100,Math.round(v[1]*100)/100,Math.round((v[2]||0)*10)/10];lmApply(m);if(TL.box)TL.box.update();tlInfo()}
 function tlPush(m){TL.undo.push([m,OFF(m.id).slice()]);if(TL.undo.length>80)TL.undo.shift()}
-function tlOpen(){if(DRIVE||FLY){toast('Turun dulu dari kendaraan','Mode tata letak dibuka saat berjalan kaki');return}
+function tlOpen(){if(LAYOUT_LOCK){toast('Tata letak dikunci 🔒','Posisi bangunan sedang dikunci');return}if(DRIVE||FLY){toast('Turun dulu dari kendaraan','Mode tata letak dibuka saat berjalan kaki');return}
  TL.on=true;TL.snapBefore=JSON.stringify(LAYOUT);TL.undo=[];TL.t.copy(pl.position);TL.t.y=0;TL.d=90;TL.yaw=yaw;playing=false;
  $('start').classList.add('hide');document.body.classList.add('tl');$('tlcode').style.display='none';
  const sel=$('tlsel');sel.innerHTML='<option value="">— pilih bangunan —</option>'+[...LM].sort((a,b)=>a.name.localeCompare(b.name)).map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
@@ -2002,7 +2003,7 @@ $('edcopy').addEventListener('click',()=>{const t=JSON.stringify(edData());$('ed
  try{navigator.clipboard.writeText(t).then(()=>toast('Kode tata letak disalin','Kirim kode ini ke Claude untuk dipasang permanen'),()=>{})}catch(e){}});
 $('edsave').addEventListener('click',()=>{try{localStorage.setItem(LKEY,JSON.stringify(edData()))}catch(e){}location.reload()});
 $('edclose').addEventListener('click',()=>{ed.classList.remove('on');$('start').classList.remove('hide')});
-$('edopen').addEventListener('click',()=>tlOpen());addEventListener('resize',()=>ed.classList.contains('on')&&edFit());
+$('edopen').addEventListener('click',()=>tlOpen());if(LAYOUT_LOCK)$('edopen').style.display='none';addEventListener('resize',()=>ed.classList.contains('on')&&edFit());
 
 let zone=null;
 function zoneCheck(){const[a,b]=P2(pl.position.x,pl.position.z);let z=null;for(const q of ZONES)if(Math.hypot(a-q[2],b-q[3])<q[4]){z=q;break}
