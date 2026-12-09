@@ -1,5 +1,6 @@
 # Riwayat versi
 
+- **v0.9.4**: Gerbang Tengah dipindah ke utara (dekat perosotan, sesuai titik dari udin). Tembok pembatas diperpanjang ke selatan sampai tembok kanopi bendera, jadi jalur dari gerbang depan ke gerbang tengah tertutup penuh dari area kolam.
 - **v0.9.3**: **Gerbang Tengah** antara parkiran dalam dan area kolam (sesuai foto udin): tembok pemisah (pagar kawat di utara, tembok mural gurun-kaktus di selatan), pilar biru, pintu besi berpapan kayu dengan ukiran, satu daun terbuka, lengkung tanaman merambat berbunga putih, banner jerapah "Ukur Tinggimu Disini", papan peta kawasan, Harga Sewa, banner Swimming Club, bangku, kerucut, tong sampah hijau. Zona baru "Gerbang Tengah".
 - **v0.9.2**: **Tata letak dikunci** (`LAYOUT_LOCK=true`): semua pemain memakai DEFAULT_LAYOUT, tata letak simpanan di perangkat diabaikan, tombol Mode Tata Letak disembunyikan. Ubah ke false untuk membuka lagi.
 - **v0.9.1**: **Gerbang depan & dalam sesuai foto**: kompleks gerbang (kanopi bendera biru, LED "SELAMAT DATANG DI PILAR MAS", papan awan "PILAR MAS Edu Wisata Kolam Renang", loket, panah KOLAM RENANG / KANTOR GHS) dan area dalam (kanopi bendera, mushola/Learning Center, papan arah hijau, patung panda) dipindah ke gerbang selatan peta baru. Papan HD Star di gerbang dihapus; papan splash baru "PILAR MAS Kolam Renang Keluarga" di dalam.
