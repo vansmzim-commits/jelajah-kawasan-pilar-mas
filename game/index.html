@@ -106,17 +106,28 @@ body.dlg #joy{display:none}
 #mpst{font-size:13px;color:#cfe3ff;margin-top:6px}
 #online{margin-top:6px;font-size:13px;font-weight:800;color:#bff3c8;display:none}
 #online.on{display:block}
-#waveBtn{position:fixed;right:12px;top:252px;padding:7px 12px;font:900 14px Nunito,sans-serif;color:#fff;cursor:pointer;min-height:40px}
-@media(max-width:600px){#menuBtn{top:152px}#waveBtn{top:198px}#hud{max-width:calc(100vw - 150px);padding:8px 10px}#hud b{font-size:15px}#mm{width:118px;height:134px}}
+#waveBtn,#chatBtn,#micBtn{position:fixed;right:12px;top:252px;padding:7px 12px;font:900 14px Nunito,sans-serif;color:#fff;cursor:pointer;min-height:40px}
+#chatBtn{top:298px}#micBtn{top:344px;display:none}#micBtn.show{display:block}#micBtn.on{background:var(--gold);color:var(--navy)}
+#chat{position:fixed;left:12px;bottom:100px;width:min(340px,calc(100vw - 24px));z-index:5;pointer-events:none}
+#clog{display:flex;flex-direction:column;gap:3px;margin-bottom:6px}
+#clog div{background:rgba(16,51,95,.82);border-radius:10px;padding:5px 10px;font-size:14px;line-height:1.3;overflow-wrap:anywhere;transition:opacity .6s}
+#clog div.old{opacity:0}#chat.open #clog div.old{opacity:.85}
+#clog b{color:var(--gold);font-weight:900;margin-right:4px}#clog i{font-style:normal;color:#9fe3ff}
+#cform{display:none;gap:6px;pointer-events:auto}#chat.open #cform{display:flex}
+#cin{flex:1;font:700 16px Nunito,sans-serif;padding:9px 12px;border-radius:12px;border:2px solid var(--gold);background:#fff;color:#10335f;min-height:44px;user-select:text;-webkit-user-select:text}
+#csend{font:900 14px Nunito,sans-serif;padding:0 14px;border-radius:12px;border:0;background:var(--gold);color:var(--navy);min-height:44px;cursor:pointer}
+body.touch #chat{bottom:170px}
+@media(max-width:600px){#menuBtn{top:152px}#waveBtn{top:198px}#chatBtn{top:244px}#micBtn{top:290px}#hud{max-width:calc(100vw - 150px);padding:8px 10px}#hud b{font-size:15px}#mm{width:118px;height:134px}}
 </style>
 <canvas id="c"></canvas>
 <div id="hud" class="card"><b>Kawasan Pilar Mas</b><span class="z" id="zone">Sukabumi</span>
 <div id="uang"></div><div id="online"></div><div id="mis"><span id="mtxt">Temui warga bertanda <span class="n">!</span> untuk mulai misi</span><span class="bd" id="badge"></span></div></div>
 <div id="mm" class="card"><canvas id="mmc" width="328" height="372"></canvas></div>
 <div id="toast" class="card"><b id="tt"></b><span id="ts"></span></div>
-<div id="help" class="card">WASD/panah jalan · Shift lari · Spasi lompat · E bicara · Q sapa · Esc menu · seret mouse putar kamera</div>
+<div id="help" class="card">WASD/panah jalan · Shift lari · Spasi lompat · E bicara · Q sapa · T chat · Esc menu · seret mouse putar kamera</div>
 <div id="prompt" class="card"><kbd>E</kbd> Bicara dengan <b id="pname"></b></div>
-<button id="menuBtn" class="card">☰ Misi</button><button id="waveBtn" class="card">👋 Sapa</button>
+<button id="menuBtn" class="card">☰ Misi</button><button id="waveBtn" class="card">👋 Sapa</button><button id="chatBtn" class="card">💬 Chat</button><button id="micBtn" class="card">🎤 Mic</button>
+<div id="chat"><div id="clog" aria-live="polite"></div><form id="cform"><input id="cin" maxlength="120" placeholder="Ketik pesan…" aria-label="Pesan chat" autocomplete="off"><button id="csend" type="submit">Kirim</button></form></div>
 <div id="dlg" class="card" role="dialog" aria-live="polite"><div id="dwho"></div><div id="dtxt"></div><div id="dopts"></div></div>
 <div id="ed"><header><b>Atur Tata Letak Fasilitas</b><button class="sbtn" id="edzoom">Zoom 1×</button><button class="sbtn" id="edundo">Kembalikan yang dipilih</button><button class="sbtn" id="edreset">Kembalikan semua</button>
 <button class="sbtn" id="edcopy">Salin kode</button><button class="sbtn pri" id="edsave">Simpan & terapkan</button><button class="sbtn" id="edclose">Tutup</button></header>
@@ -133,7 +144,7 @@ body.dlg #joy{display:none}
 <div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
 <div class="links"><button class="sbtn" id="edopen">🗺️ Atur tata letak fasilitas</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">v0.7.0 · multiplayer online, pilih karakter & Bintang</div>
+<div id="load">v0.7.1 · multiplayer, chat & suara</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1724,7 +1735,7 @@ function camHit(p){const now=performance.now();if(now-camT>2500){camT=now;camL=[
  camO.set(p.x,p.y+1.6,p.z);camV.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));camRC.set(camO,camV);camRC.far=10;
  const h=camRC.intersectObjects(camL,false).find(x=>x.distance>0.4);const want=h?Math.max(1.3,h.distance-0.35):10;camD+=(want-camD)*(want<camD?1:0.08)}
 let onG=true;const keys={};let yaw=-Math.PI/2,pitch=0.38,jx=0,jy=0,run=false,vy=0;
-addEventListener('keydown',e=>{if(ed.classList.contains('on'))return;const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;if(e.code==='KeyQ'){if(playing&&!dlgOpen)wave();return}if(e.code==='Escape'){$('start').classList.contains('hide')?openMenu():started&&closeMenu();return}
+addEventListener('keydown',e=>{if(ed.classList.contains('on'))return;const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;if(e.code==='KeyQ'){if(playing&&!dlgOpen)wave();return}if(e.code==='KeyT'){if(playing&&!dlgOpen){e.preventDefault();chatOpen()}return}if(e.code==='Escape'){$('start').classList.contains('hide')?openMenu():started&&closeMenu();return}
  if(e.code==='KeyE'||(e.code==='Enter'&&!dlgOpen)){if(!dlgOpen&&playing)interact();return}keys[e.code]=true;if(e.code==='Space'&&DRIVE&&playing&&!dlgOpen){toggleSpikes();return}if(e.code==='Space'&&onG&&playing&&!dlgOpen&&!ACT&&!DRIVE)vy=7});addEventListener('keyup',e=>keys[e.code]=false);
 let drag=null;$('c').addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY}});
 addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*0.006;pitch=Math.max(0.12,Math.min(1.1,pitch+(e.clientY-drag.y)*0.004));drag.x=e.clientX;drag.y=e.clientY});
@@ -1863,7 +1874,7 @@ $('talk').addEventListener('pointerdown',e=>e.stopPropagation());$('talk').addEv
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 let last=performance.now(),walk=0,zt=0,swim=false,rp=0;const cp=new THREE.Vector3();
 /* ---------- multiplayer: room claude.ai (posisi tiap pemain lewat presence) ---------- */
-const MP={room:null,ch:null,code:'',nick:'',av:new Map(),unsub:null,last:0,sent:'',tok:0,p2p:false};
+const MP={room:null,ch:null,code:'',nick:'',av:new Map(),unsub:null,last:0,sent:'',tok:0,p2p:false,cunsub:null,aud:new Map(),mic:null};
 const cleanNick=s=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g,'').trim().slice(0,16);
 const cleanCode=s=>String(s||'').toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9_.-]/g,'').replace(/^[^a-z0-9]+/,'').slice(0,40);
 try{MP.nick=cleanNick(localStorage.getItem('pilarmas-nama'));MP.code=cleanCode(localStorage.getItem('pilarmas-room'))}catch(e){}
@@ -1895,16 +1906,16 @@ function mpPeers(peers){const seen=new Set();
   a.tgt=s}
  for(const[k,a]of MP.av)if(!seen.has(k)){dropAv(a);MP.av.delete(k)}mpOnline()}
 async function mpJoin(){if(!MP.room)return;const tok=++MP.tok,code=MP.code;
- if(MP.unsub){MP.unsub();MP.unsub=null}if(MP.ch&&MP.ch!==MP.room)MP.ch.leave().catch(()=>{});MP.ch=null;MP.sent='';clearAv();
+ if(MP.unsub){MP.unsub();MP.unsub=null}if(MP.cunsub){try{MP.cunsub()}catch(e){}MP.cunsub=null}MP.aud.forEach(a=>a.remove());MP.aud.clear();if(MP.ch&&MP.ch!==MP.room)MP.ch.leave().catch(()=>{});MP.ch=null;MP.sent='';clearAv();
  let ch=MP.room,note='';
  if(code||MP.p2p){mpStatus('Masuk room “'+(code||'umum')+'”…');try{ch=await MP.room.join(code||'umum')}catch(e){if(MP.p2p){mpStatus('Gagal tersambung ke jaringan multiplayer. Main sendiri tetap bisa.');return}ch=MP.room;note=' (room “'+code+'” gagal dibuka, pindah ke room umum)'}}
  if(tok!==MP.tok){if(ch!==MP.room)ch.leave().catch(()=>{});return}
  MP.ch=ch;if(note){MP.code=''}
  MP.unsub=ch.onPeers(c=>mpPeers(c.peers),e=>{if(tok!==MP.tok)return;MP.ch=null;clearAv();mpStatus('Multiplayer terputus ('+((e&&e.code)||'galat')+'). Game tetap bisa dimainkan sendiri.')});
- mpSend(true);mpPeers(ch.peers());mpOnline();mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka link game ini dengan kode room yang sama akan muncul di dunia yang sama'+(MP.p2p?' (butuh beberapa detik untuk saling menemukan).':'.'))}
+ mpSend(true);mpPeers(ch.peers());mpOnline();chatHook(ch,tok);mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka link game ini dengan kode room yang sama akan muncul di dunia yang sama'+(MP.p2p?' (butuh beberapa detik untuk saling menemukan).':'.'))}
 $('nick').addEventListener('input',()=>{MP.nick=cleanNick($('nick').value);try{localStorage.setItem('pilarmas-nama',MP.nick)}catch(e){}mpSend(true)});
 $('rcode').addEventListener('change',()=>{const c=cleanCode($('rcode').value);$('rcode').value=c;if(c===MP.code&&MP.ch)return;MP.code=c;try{localStorage.setItem('pilarmas-room',c)}catch(e){}mpJoin()});
-function mpUpdate(dt,t){if(!MP.ch)return;mpSend(false);
+function mpUpdate(dt,t){if(!MP.ch)return;mpSend(false);voiceVol();
  for(const a of MP.av.values()){const s=a.tgt,g=a.g;if(!s)continue;const x=+s.p[0],y=+s.p[1],z=+s.p[2];if(!(isFinite(x)&&isFinite(y)&&isFinite(z)))continue;
   const px=g.position.x,pz=g.position.z;
   if(!a.init||Math.hypot(x-px,z-pz)>25){g.position.set(x,y,z);a.init=true}
@@ -1924,6 +1935,35 @@ function mpUpdate(dt,t){if(!MP.ch)return;mpSend(false);
    L[3].rotation.z=a.wv>0&&!sw?2.6+Math.sin(t/110)*0.35:0;
    const P=b.userData.pingo;if(P){P.body.rotation.z=mv&&!sw?Math.sin(a.walk)*0.14:0;P.fl[0].rotation.z=a.wv>0?-1.9-Math.sin(t/120)*0.5:-0.12}}
   a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}
+
+/* ---------- chat teks & suara ---------- */
+const clog=$('clog'),chatBox=$('chat'),cin=$('cin');
+function chatAdd(name,text,sys){const d=document.createElement('div');if(name){const b=document.createElement('b');b.textContent=name;d.appendChild(b)}
+ const sp=document.createElement(sys?'i':'span');sp.textContent=text;d.appendChild(sp);clog.appendChild(d);while(clog.children.length>8)clog.firstChild.remove();
+ setTimeout(()=>d.classList.add('old'),9000)}
+function chatOpen(){chatBox.classList.add('open');setTimeout(()=>cin.focus(),0)}
+function chatClose(){chatBox.classList.remove('open');cin.blur()}
+cin.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')chatClose()});cin.addEventListener('keyup',e=>e.stopPropagation());
+$('cform').addEventListener('submit',e=>{e.preventDefault();const t=String(cin.value).replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,120);cin.value='';
+ if(!t){chatClose();return}if(!MP.ch){chatAdd('','Belum tersambung ke multiplayer, pesan tidak terkirim.',1);return}
+ const d={n:MP.nick||'Pemain',t};chatAdd(d.n+' (kamu)',t);
+ if(MP.ch.sendChat)MP.ch.sendChat(d);else if(MP.ch.emit)MP.ch.emit('chat',d).catch(()=>chatAdd('','Chat di versi claude.ai hanya untuk yang diundang sebagai kontributor.',1))});
+$('chatBtn').addEventListener('pointerdown',e=>e.stopPropagation());$('chatBtn').addEventListener('click',e=>{e.stopPropagation();chatBox.classList.contains('open')?chatClose():chatOpen()});
+function chatRecv(d){if(!d||typeof d!=='object'||typeof d.t!=='string')return;chatAdd(cleanNick(d.n)||'Teman',d.t.slice(0,120))}
+function chatHook(ch,tok){let u=null;
+ if(ch.onChat)u=ch.onChat(d=>chatRecv(d));else if(ch.on)u=ch.on('chat',m=>{if(!m.sameTab)chatRecv(m.data)});
+ if(ch.onStream){const u2=ch.onStream((stream,uid)=>{if(tok!==MP.tok||!uid)return;let a=MP.aud.get(uid);if(!a){a=document.createElement('audio');a.autoplay=true;a.playsInline=true;document.body.appendChild(a);MP.aud.set(uid,a)}
+   a.srcObject=stream;a.play().catch(()=>{})});const u1=u;u=()=>{u1&&u1();u2&&u2()}
+  if(MP.mic)ch.addMic(MP.mic)}
+ MP.cunsub=u;$('micBtn').classList.toggle('show',!!ch.addMic)}
+addEventListener('pointerdown',()=>MP.aud.forEach(a=>{if(a.paused)a.play().catch(()=>{})}));
+$('micBtn').addEventListener('pointerdown',e=>e.stopPropagation());
+$('micBtn').addEventListener('click',async e=>{e.stopPropagation();const b=$('micBtn');
+ if(!MP.mic){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Mikrofon tidak tersedia','Browser ini tidak mendukung mikrofon');return}
+  try{MP.mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(err){toast('Mikrofon ditolak','Izinkan akses mikrofon di browser untuk ngobrol pakai suara');return}
+  if(MP.ch&&MP.ch.addMic)MP.ch.addMic(MP.mic);b.classList.add('on');b.textContent='🎤 Mic ON';toast('Mikrofon menyala 🎤','Teman di room yang sama bisa mendengarmu. Makin jauh, suara makin pelan.');return}
+ const tr=MP.mic.getAudioTracks()[0],on=!tr.enabled;MP.mic.getAudioTracks().forEach(t=>t.enabled=on);b.classList.toggle('on',on);b.textContent=on?'🎤 Mic ON':'🔇 Mic OFF'});
+function voiceVol(){MP.aud.forEach((a,uid)=>{const av=MP.av.get(uid);if(!av||!av.init){a.volume=0.6;return}const d=Math.hypot(av.g.position.x-pl.position.x,av.g.position.z-pl.position.z);a.volume=Math.max(0.08,Math.min(1,1-(d-6)/70))})}
 function mpDots(){for(const a of MP.av.values())if(a.init)dot(a.g.position.x,a.g.position.z,'#f472b6',5,'#ffffff')}
 // Di luar claude.ai (mis. GitHub Pages): sinkron P2P WebRTC lewat Trystero (sinyal relay Nostr publik, tanpa akun/server)
 async function p2pRoom(){const T=await import('./trystero.js'),APP='vansmzim-commits/jelajah-kawasan-pilar-mas';
@@ -1932,7 +1972,11 @@ async function p2pRoom(){const T=await import('./trystero.js'),APP='vansmzim-com
   const fire=()=>{const p=snap();subs.forEach(f=>{try{f({peers:p})}catch(e){console.warn(e)}})};
   st.onChange((v,c)=>{if(!c||c.self)return;if(c.removed||c.online===false||!v||typeof v!=='object')peers.delete(c.userId);else peers.set(c.userId,v);fire()});
   if(r.onUserLeave)r.onUserLeave(c=>{if(c&&peers.delete(c.userId))fire()});
+  const ca=r.makeAction('chat');let mic=null;
+  r.onUserJoin(c=>{if(mic&&c)r.addStream(mic,{target:c.userId}).catch(()=>{})});
   return{presence:p=>{mine=Object.assign({},mine,p);return Promise.resolve(st.set(mine))},peers:snap,
+   sendChat:d=>ca.send(d).catch(()=>{}),onChat:fn=>ca.onMessage((d,c)=>fn(d,c&&c.userId)),
+   addMic:m=>{mic=m;return r.addStream(m).catch(()=>{})},onStream:fn=>r.onPeerStream((st2,c)=>fn(st2,c&&c.userId)),
    onPeers:f=>{subs.push(f);setTimeout(fire,0);return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}},leave:()=>Promise.resolve(r.leave())}};
  return{join:async n=>mk(n)}}
 (async()=>{let C=null;for(let i=0;i<40&&!C;i++){if(window.claude&&typeof window.claude.use==='function')C=window.claude;else await new Promise(r=>setTimeout(r,100))}
