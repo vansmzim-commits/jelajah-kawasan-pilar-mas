@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Jelajah Kawasan Pilar Mas</title>
+<meta name="claude:search" content="Game petualangan 3D di browser: jelajahi miniatur kawasan Pilar Mas Sukabumi, pilih karakter, selesaikan misi tiap divisi, jajan, dan naik mobil. Bisa dimainkan bareng teman secara online dalam room yang sama. Dunia low-poly ceria dengan HUD navy dan emas, mirip game open world keluarga.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -91,16 +92,31 @@ body.dlg #joy{display:none}
 #edwrap{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:8px}
 #edc{touch-action:none;cursor:grab;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #edcode{display:none;margin:0 12px 10px;height:64px;border-radius:8px;font:12px monospace;padding:6px}
-@media(max-width:600px){#menuBtn{top:152px}#hud{max-width:calc(100vw - 150px);padding:8px 10px}#hud b{font-size:15px}#mm{width:118px;height:134px}}
+#mp{margin:10px 0 14px;text-align:left}
+#mp h2{font-size:15px;font-weight:900;margin:12px 0 6px;color:var(--gold)}
+#chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;max-height:196px;overflow:auto;padding:2px}
+#chars button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:12px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:800 13px/1.15 Nunito,sans-serif;cursor:pointer;min-height:64px;text-align:center}
+#chars button.on{border-color:var(--gold);background:rgba(217,165,33,.28)}
+#chars button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#chars .av{width:28px;height:28px;border-radius:50%;border:4px solid;display:block}
+#chars small{color:#cfe3ff;font-size:11px;font-weight:600}
+.mprow{display:flex;gap:6px;flex-wrap:wrap}
+.mprow input{flex:1 1 150px;font:700 16px Nunito,sans-serif;padding:9px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:#fff;color:#10335f;min-height:44px;user-select:text;-webkit-user-select:text}
+.mprow input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+#mpst{font-size:13px;color:#cfe3ff;margin-top:6px}
+#online{margin-top:6px;font-size:13px;font-weight:800;color:#bff3c8;display:none}
+#online.on{display:block}
+#waveBtn{position:fixed;right:12px;top:252px;padding:7px 12px;font:900 14px Nunito,sans-serif;color:#fff;cursor:pointer;min-height:40px}
+@media(max-width:600px){#menuBtn{top:152px}#waveBtn{top:198px}#hud{max-width:calc(100vw - 150px);padding:8px 10px}#hud b{font-size:15px}#mm{width:118px;height:134px}}
 </style>
 <canvas id="c"></canvas>
 <div id="hud" class="card"><b>Kawasan Pilar Mas</b><span class="z" id="zone">Sukabumi</span>
-<div id="uang"></div><div id="mis"><span id="mtxt">Temui warga bertanda <span class="n">!</span> untuk mulai misi</span><span class="bd" id="badge"></span></div></div>
+<div id="uang"></div><div id="online"></div><div id="mis"><span id="mtxt">Temui warga bertanda <span class="n">!</span> untuk mulai misi</span><span class="bd" id="badge"></span></div></div>
 <div id="mm" class="card"><canvas id="mmc" width="328" height="372"></canvas></div>
 <div id="toast" class="card"><b id="tt"></b><span id="ts"></span></div>
-<div id="help" class="card">WASD/panah jalan · Shift lari · Spasi lompat · E bicara · Esc menu · seret mouse putar kamera</div>
+<div id="help" class="card">WASD/panah jalan · Shift lari · Spasi lompat · E bicara · Q sapa · Esc menu · seret mouse putar kamera</div>
 <div id="prompt" class="card"><kbd>E</kbd> Bicara dengan <b id="pname"></b></div>
-<button id="menuBtn" class="card">☰ Misi</button>
+<button id="menuBtn" class="card">☰ Misi</button><button id="waveBtn" class="card">👋 Sapa</button>
 <div id="dlg" class="card" role="dialog" aria-live="polite"><div id="dwho"></div><div id="dtxt"></div><div id="dopts"></div></div>
 <div id="ed"><header><b>Atur Tata Letak Fasilitas</b><button class="sbtn" id="edzoom">Zoom 1×</button><button class="sbtn" id="edundo">Kembalikan yang dipilih</button><button class="sbtn" id="edreset">Kembalikan semua</button>
 <button class="sbtn" id="edcopy">Salin kode</button><button class="sbtn pri" id="edsave">Simpan & terapkan</button><button class="sbtn" id="edclose">Tutup</button></header>
@@ -110,11 +126,14 @@ body.dlg #joy{display:none}
 <div id="start"><div class="box">
 <h1>Jelajah Kawasan <em>Pilar Mas</em></h1>
 <p>Keliling kawasan, temui warga tiap divisi, dan selesaikan misinya untuk jadi Duta Pilar Mas.</p>
+<div id="mp"><h2>Pilih karakter</h2><div id="chars"></div>
+<h2>Main bareng teman</h2><div class="mprow"><input id="nick" maxlength="16" placeholder="Nama kamu" aria-label="Nama kamu" autocomplete="off"><input id="rcode" maxlength="40" placeholder="Kode room (kosong = umum)" aria-label="Kode room" autocomplete="off"></div>
+<div id="mpst">Menghubungkan ke multiplayer…</div></div>
 <ul id="mlist"></ul>
 <div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
 <div class="links"><button class="sbtn" id="edopen">🗺️ Atur tata letak fasilitas</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">Prototipe v0.3 · misi per divisi, NPC, berenang, siang & malam</div>
+<div id="load">v0.6.0 · multiplayer online & pilih karakter</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1175,7 +1194,8 @@ function musExtra(grp){const bl=new THREE.MeshLambertMaterial({color:0x1f5fd1}),
    const root=res.scene;root.rotation.x=-Math.PI/2;root.updateMatrixWorld(true);const world=root.getObjectByName('world')||root,parts={};
    [...world.children].forEach(ch=>{const id=pick(ch);if(id)(parts[id]=parts[id]||[]).push(ch)});Object.entries(parts).forEach(([id,l])=>{try{place(id,l)}catch(e){console.warn(id,e)}})},
   e=>console.warn('model gagal dibaca: '+f,e))).catch(e=>console.warn('model gagal dimuat: '+f,e));
- const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js';sc.onload=()=>{MODELS.forEach(load);loadAdela()};document.head.appendChild(sc)}
+ const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js';sc.onload=()=>{MODELS.forEach(load);loadAdela()};document.head.appendChild(sc);
+ const su=document.createElement('script');su.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js';document.head.appendChild(su)}
 
 /* ---------- pohon: posisi kelapa (K) & pohon rindang (P) dari denah ---------- */
 const TREES='K562,72 K540,108 K528,148 K518,188 K505,225 K500,262 P492,292 P610,165 P715,170 P775,175 P600,225 K595,300 K585,340 K575,378 P640,300 P690,350 P690,398 P640,425 P720,420 P735,455 K715,470 P600,388 P555,425 K540,515 K580,520 K620,522 K655,520 P690,512 P900,210 P935,215 P965,225 K875,308 K920,440 K895,488 K940,505 K880,545 K925,552 K870,585 K890,618 P995,515 K962,480 K395,580 K388,622 K380,662 K565,575 K628,595 K662,600 K745,628 P810,640 P830,690 P800,612 P455,750 P430,730 P482,765 P715,790 P790,812 P780,780 P820,822 P835,850 P420,820 P460,830 K410,870 P440,925 P470,940 P440,950 P620,905 P640,935 K600,960 P640,978 P585,1000 P570,1040 P605,1030 P680,1040 P735,1050 P800,1080 P812,1115 P640,1130 P680,1152 P742,1162 P772,1182 P805,1150 K520,1040 P555,1095 K505,1110 K495,1132 K470,1170 K462,1198 K185,1140 K205,1132  K300,425 K468,1235';
@@ -1241,7 +1261,7 @@ const beacon=(x,z,c=0xd9a521)=>{const g=new THREE.Group();const r=new THREE.Mesh
 
 /* ---------- pemain ---------- */
 const pl=new THREE.Group();scene.add(pl);
-const bd=human({shirt:0x1d5fb8,pants:0x2b2f3a,hat:0x10335f});pl.add(bd);const[legL,legR,armL,armR]=bd.userData.limbs;
+let bd=human({shirt:0x1d5fb8,pants:0x2b2f3a,hat:0x10335f});pl.add(bd);let[legL,legR,armL,armR]=bd.userData.limbs;let MYAN='Idle',waveN=0;
 
 // Mochi — kucing oranye teman bermain Adela (mengikuti, duduk, bisa dielus)
 const CAT=(()=>{const g=new THREE.Group();g.userData.nc=true;scene.add(g);const O=0xf2a03d,Wt=0xfff6ea,Dk=0xc96f1d,Pk=0xf49ab0;
@@ -1305,7 +1325,7 @@ function rutinSpots(){if(!RUMAH)return[];RUMAH.G.updateMatrixWorld(true);const L
   mk('Mandi di shower 🚿','mandi',[4.1,3.4],[4.45,4.05],[-1,0],{src:L(4.62,4.05),y:0.1}),
   mk('Tidur di Kamar 1 😴','tidur',[-2.3,-2.6],[-3.55,-2.6],[1,0],{y:-0.08,bed:true}),mk('Tidur di Kamar 2 😴','tidur',[-2.3,1.6],[-3.55,1.6],[1,0],{y:-0.08,bed:true})]}
 let SPOTS=null;
-function startAct(s){if(ACT||!AD)return;const p=pl.position,clip={mandi:'Mandi',cuci:'CuciTangan',tidur:'Tidur'}[s.kind],dur={mandi:6,cuci:4,tidur:7}[s.kind];
+function startAct(s){if(ACT||!AD)return;if(CHAR!=='adela'){toast('Khusus Adela','Ganti karakter ke Adela di menu untuk '+s.name.replace(/ \S+$/,'').toLowerCase());return}const p=pl.position,clip={mandi:'Mandi',cuci:'CuciTangan',tidur:'Tidur'}[s.kind],dur={mandi:6,cuci:4,tidur:7}[s.kind];
  if(HELD&&s.kind!=='tidur'){HELD.parent&&HELD.parent.remove(HELD);HELD=null}
  ACT={s,clip,t:0,dur,back:p.clone()};p.set(s.stand.x,0,s.stand.z);pl.rotation.y=Math.atan2(s.face[0],s.face[1]);
  FX.g.visible=true;FX.drops.forEach(d=>{d.visible=s.kind!=='tidur';d.userData.v=-Math.random()*4;d.position.set((s.src||s.stand).x,9,(s.src||s.stand).z)});FX.bub.forEach(b=>b.visible=s.kind!=='tidur');FX.zz.forEach(z=>z.visible=s.kind==='tidur');
@@ -1329,9 +1349,9 @@ function loadAdela(){const src=window.__EMB&&window.__EMB['adela.json'];
  .then(t=>new THREE.GLTFLoader().parse(t,'',res=>{const m=res.scene;m.scale.setScalar(1.55);
   m.traverse(o=>{if(!o.isMesh)return;const s=o.material,c=s.color.clone().convertLinearToSRGB();if(s.map)s.map.encoding=THREE.LinearEncoding;
    o.material=new THREE.MeshLambertMaterial({map:s.map||null,color:s.map?0xffffff:c,skinning:!!o.isSkinnedMesh});o.castShadow=true;o.frustumCulled=false;o.userData.nc=true});
-  m.userData.nc=true;pl.add(m);bd.visible=false;const mx=new THREE.AnimationMixer(m),A={};
+  m.userData.nc=true;pl.add(m);const mx=new THREE.AnimationMixer(m),A={};
   res.animations.forEach(c=>{A[c.name.replace('Adela_','')]=mx.clipAction(c)});if(A.Jump){A.Jump.setLoop(THREE.LoopOnce);A.Jump.clampWhenFinished=true}
-  AD={m,mx,A,cur:null};adAct('Idle')},e=>console.warn('Adela gagal dibaca',e))).catch(e=>console.warn('Adela gagal dimuat',e))}
+  AD={m,mx,A,cur:null,clips:res.animations};adAct('Idle');applyChar()},e=>console.warn('Adela gagal dibaca',e))).catch(e=>console.warn('Adela gagal dimuat',e))}
 function adAct(n,ts=1){if(!AD||!AD.A[n])return;const a=AD.A[n];a.timeScale=ts;if(AD.cur===n)return;const prev=AD.A[AD.cur];
  a.reset();a.enabled=true;a.setEffectiveWeight(1);if(n==='Jump')a.time=a.getClip().duration*0.28;a.play();if(prev)prev.crossFadeTo(a,0.18,false);AD.cur=n}
 {const[x,z]=W(298,537);pl.position.set(x+8.1,0,z-0.9);pl.rotation.y=Math.PI/2}
@@ -1379,6 +1399,44 @@ tray.position.set(TX,1.3,TZ);tray.visible=false;scene.add(tray);const trayB=beac
 
 /* ---------- NPC ---------- */
 const npcs=[];
+/* ---------- karakter yang bisa dimainkan (v0.6.0) ---------- */
+const CHARS=[
+ {id:'adela',n:'Adela',r:'Karakter utama',look:{shirt:0xeef0f6,pants:0x5b7fc0,hair:0x1c1410,sleeve:0x1f2b6b},c:[0xeef0f6,0x1f2b6b]},
+ {id:'adam-kecil',n:'Adam',r:'Anak helm balon',kid:{shirt:0xe8bc95,pants:0x2f3136,cuff:0x25272b,s:0.86},c:[0xe8bc95,0x1e1f24]},
+ {id:'adela-kecil',n:'Adela kecil',r:'Anak helm balon',kid:{shirt:0xeef0f6,sleeve:0x1f2b6b,collar:0x1f2b6b,pants:0x5b7fc0,longHair:true,s:0.72},c:[0xeef0f6,0x1e1f24]},
+ {id:'pingo',n:'Pingo',r:'Maskot kedai',pingo:true,c:[0xffffff,0x1f2937]},
+ {id:'sakil',n:'Sakil',r:'Sopir Hydro',look:{shirt:0x0ea5e9,pants:0x1f2937,hat:0x1d4ed8}},
+ {id:'bulan',n:'Bulan',r:'Tutor HD Star',look:{shirt:0xfacc15,pants:0x1e3a8a,hair:0x1a1a1a,sleeve:0xfacc15}},
+ {id:'adel',n:'Adel',r:'Instruktur GHS',look:{shirt:0x8b2331,pants:0x111827,hair:0x2b1d14,sleeve:0x8b2331}},
+ {id:'nabil',n:'Nabil',r:'Teknisi Globe.Net',look:{shirt:0x16a34a,pants:0x374151,hat:0x111827}},
+ {id:'adam',n:'Adam',r:'Penjaga kolam',look:{shirt:0xdc2626,pants:0x1d4ed8,hat:0xfacc15}},
+ {id:'nara',n:'Kak Nara',r:'Kasir kedai',look:{shirt:0xe3172d,pants:0x1f2937,hat:0xffffff}},
+ {id:'rani',n:'Teh Rani',r:'Kasir Cafeteria',look:{shirt:0x1b1c1f,pants:0x3f3f46,hat:0x1b1c1f}},
+ {id:'ratna',n:'Bu Ratna',r:'Raja Coffee',look:{shirt:0xec4899,pants:0x1f2937,hair:0x1c1410}},
+ {id:'sinta',n:'Kak Sinta',r:'Resepsionis GHS',look:{shirt:0x111111,pants:0x1f2937,hair:0x1c1410}},
+ {id:'bintang',n:'Bintang',r:'Tamu',look:{shirt:0x7c3aed,pants:0x1f2937,hair:0x111111}},
+ {id:'hendra',n:'Pak Hendra',r:'Tamu',look:{shirt:0xf97316,pants:0x334155,hat:0x78350f}},
+ {id:'nisa',n:'Teh Nisa',r:'Tamu',look:{shirt:0x14b8a6,pants:0x1f2937,hair:0x3b2314}},
+ {id:'ani',n:'Bu Ani',r:'Pengunjung',look:{shirt:0xef4444,pants:0x1f2937,hair:0x111111}},
+ {id:'dodi',n:'Pak Dodi',r:'Pengunjung',look:{shirt:0x22c55e,pants:0x334155,hat:0xf8fafc}},
+ {id:'lina',n:'Teh Lina',r:'Pengunjung',look:{shirt:0xec4899,pants:0x1e293b,hair:0x111111}},
+ {id:'rizki',n:'A Rizki',r:'Pengunjung',look:{shirt:0x0284c7,pants:0x1f2937,hair:0x2b1d14}},
+ {id:'udin',n:'Mang Udin',r:'Pengunjung',look:{shirt:0xeab308,pants:0x3f3f46,hat:0x065f46}},
+ {id:'oman',n:'Pak Haji Oman',r:'Pengunjung',look:{shirt:0xffffff,pants:0x1f2937,hat:0xffffff}},
+ {id:'raka',n:'Dede Raka',r:'Pengunjung',look:{shirt:0xfb923c,pants:0x2563eb,hair:0x111111,s:0.66}},
+ {id:'pemain',n:'Penjelajah',r:'Karakter klasik',look:{shirt:0x1d5fb8,pants:0x2b2f3a,hat:0x10335f}}];
+const CHBY=Object.fromEntries(CHARS.map(c=>[c.id,c]));
+function buildChar(c){if(c.pingo){const P=mkPingo(1.05),d=()=>new THREE.Object3D();P.g.userData.limbs=[d(),d(),d(),d()];P.g.userData.pingo=P;return P.g}
+ return c.kid?kidEgg(c.kid):human(c.look)}
+let CHAR='adela';try{const s=localStorage.getItem('pilarmas-karakter');if(s&&CHBY[s])CHAR=s}catch(e){}
+function applyChar(){const c=CHBY[CHAR];pl.remove(bd);bd=buildChar(c);pl.add(bd);[legL,legR,armL,armR]=bd.userData.limbs;
+ const useAd=CHAR==='adela'&&!!AD;if(AD)AD.m.visible=useAd;bd.visible=!useAd}
+function charList(){const el=$('chars');if(!el)return;const hx=n=>'#'+n.toString(16).padStart(6,'0');
+ el.innerHTML=CHARS.map(c=>{const l=c.look||{},a=c.c||[l.shirt,l.hat||l.hair||l.pants];
+  return`<button type="button" data-id="${c.id}" class="${c.id===CHAR?'on':''}" aria-pressed="${c.id===CHAR}"><i class="av" style="background:${hx(a[0])};border-color:${hx(a[1])}"></i>${c.n}<small>${c.r}</small></button>`}).join('')}
+function setChar(id){if(!CHBY[id]||ACT||DRIVE)return;CHAR=id;try{localStorage.setItem('pilarmas-karakter',id)}catch(e){}applyChar();charList();if(window.__mpSend)window.__mpSend(true)}
+$('chars').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)setChar(b.dataset.id)});
+applyChar();charList();
 // anak berhelm balon hitam (sesuai foto): Adam & Adela
 function kidEgg(o){const g=human({shirt:o.shirt,pants:o.pants,skin:0xe8bc95,hair:0x1c1410,sleeve:o.sleeve?0xe8bc95:undefined});const[legL,legR,armL,armR]=g.userData.limbs;
  const hood=new THREE.Mesh(new THREE.SphereGeometry(1,20,16),new THREE.MeshPhongMaterial({color:0x1e1f24,shininess:60,specular:0x555555}));hood.scale.set(0.5,0.56,0.48);hood.position.set(0,2.52,0.02);hood.castShadow=true;g.add(hood);
@@ -1598,7 +1656,7 @@ function camHit(p){const now=performance.now();if(now-camT>2500){camT=now;camL=[
  camO.set(p.x,p.y+1.6,p.z);camV.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));camRC.set(camO,camV);camRC.far=10;
  const h=camRC.intersectObjects(camL,false).find(x=>x.distance>0.4);const want=h?Math.max(1.3,h.distance-0.35):10;camD+=(want-camD)*(want<camD?1:0.08)}
 let onG=true;const keys={};let yaw=-Math.PI/2,pitch=0.38,jx=0,jy=0,run=false,vy=0;
-addEventListener('keydown',e=>{if(ed.classList.contains('on'))return;if(e.code==='Escape'){$('start').classList.contains('hide')?openMenu():started&&closeMenu();return}
+addEventListener('keydown',e=>{if(ed.classList.contains('on'))return;const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;if(e.code==='KeyQ'){if(playing&&!dlgOpen)wave();return}if(e.code==='Escape'){$('start').classList.contains('hide')?openMenu():started&&closeMenu();return}
  if(e.code==='KeyE'||(e.code==='Enter'&&!dlgOpen)){if(!dlgOpen&&playing)interact();return}keys[e.code]=true;if(e.code==='Space'&&DRIVE&&playing&&!dlgOpen){toggleSpikes();return}if(e.code==='Space'&&onG&&playing&&!dlgOpen&&!ACT&&!DRIVE)vy=7});addEventListener('keyup',e=>keys[e.code]=false);
 let drag=null;$('c').addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY}});
 addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*0.006;pitch=Math.max(0.12,Math.min(1.1,pitch+(e.clientY-drag.y)*0.004));drag.x=e.clientX;drag.y=e.clientY});
@@ -1736,6 +1794,74 @@ $('talk').addEventListener('pointerdown',e=>e.stopPropagation());$('talk').addEv
 /* ---------- loop ---------- */
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 let last=performance.now(),walk=0,zt=0,swim=false,rp=0;const cp=new THREE.Vector3();
+/* ---------- multiplayer: room claude.ai (posisi tiap pemain lewat presence) ---------- */
+const MP={room:null,ch:null,code:'',nick:'',av:new Map(),unsub:null,last:0,sent:'',tok:0};
+const cleanNick=s=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g,'').trim().slice(0,16);
+const cleanCode=s=>String(s||'').toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9_.-]/g,'').replace(/^[^a-z0-9]+/,'').slice(0,40);
+try{MP.nick=cleanNick(localStorage.getItem('pilarmas-nama'));MP.code=cleanCode(localStorage.getItem('pilarmas-room'))}catch(e){}
+if(!MP.nick){MP.nick='Pemain '+(10+Math.floor(Math.random()*90));try{localStorage.setItem('pilarmas-nama',MP.nick)}catch(e){}}
+$('nick').value=MP.nick;$('rcode').value=MP.code;
+const mpStatus=t=>{$('mpst').textContent=t};
+function mpOnline(){const el=$('online');el.classList.toggle('on',!!MP.ch);el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online · room ${MP.code||'umum'}`:''}
+function mpSend(force){if(!MP.ch)return;const now=performance.now();if(!force&&now-MP.last<80)return;
+ const p=pl.position,r2=v=>Math.round(v*100)/100;
+ const s={n:MP.nick||'Pemain',c:CHAR,p:[r2(p.x),r2(p.y),r2(p.z)],r:r2(pl.rotation.y),a:MYAN,s:swim?1:0,d:DRIVE?1:0,w:waveN};
+ const j=JSON.stringify(s);if(j===MP.sent&&!force)return;MP.last=now;MP.sent=j;MP.ch.presence(s).catch(()=>{})}
+window.__mpSend=mpSend;
+function wave(){if(!playing||ACT||DRIVE)return;waveN++;window.__petT=1.8;mpSend(true)}
+$('waveBtn').addEventListener('pointerdown',e=>e.stopPropagation());$('waveBtn').addEventListener('click',e=>{e.stopPropagation();wave()});
+function dropAv(a){scene.remove(a.g);if(a.car)scene.remove(a.car);a.lb.material.map.dispose();a.lb.material.dispose()}
+function clearAv(){MP.av.forEach(dropAv);MP.av.clear();mpOnline()}
+function avAdela(a){if(a.ad||!AD||!THREE.SkeletonUtils)return;let m;try{m=THREE.SkeletonUtils.clone(AD.m)}catch(e){a.noAd=true;return}
+ m.visible=true;m.position.y=0;m.traverse(o=>{if(o.isMesh)o.frustumCulled=false});a.g.add(m);a.body.visible=false;
+ const mx=new THREE.AnimationMixer(m),A={};AD.clips.forEach(c=>{A[c.name.replace('Adela_','')]=mx.clipAction(c)});if(A.Jump){A.Jump.setLoop(THREE.LoopOnce);A.Jump.clampWhenFinished=true}
+ a.ad={m,mx,A,cur:null}}
+function avAct(a,n,ts){const D=a.ad,x=D.A[n];if(!x)return;x.timeScale=ts;if(D.cur===n)return;const prev=D.A[D.cur];x.reset();x.enabled=true;x.setEffectiveWeight(1);x.play();if(prev)prev.crossFadeTo(x,0.18,false);D.cur=n}
+function mkAv(cid,nick){const c=CHBY[cid],g=new THREE.Group();g.userData.nc=true;scene.add(g);const body=buildChar(c);g.add(body);
+ const a={cid,nick,g,body,l:body.userData.limbs,ad:null,init:false,walk:0,wv:0,wn:null,car:null,tgt:null};
+ a.lb=label(nick,c.n,2.4);a.lb.position.y=c.kid?2.8:c.pingo?2.6:3.0;g.add(a.lb);return a}
+function mpPeers(peers){const seen=new Set();
+ for(const p of peers){if(p.sameTab||p.kind!=='viewer')continue;const s=p.presence||{};if(typeof s.c!=='string'||!Array.isArray(s.p)||s.p.length!==3)continue;seen.add(p.peer);
+  const cid=CHBY[s.c]?s.c:'pemain',nick=cleanNick(s.n)||'Teman';let a=MP.av.get(p.peer);
+  if(!a||a.cid!==cid||a.nick!==nick){const old=a;a=mkAv(cid,nick);if(old){a.g.position.copy(old.g.position);a.g.rotation.y=old.g.rotation.y;a.init=old.init;a.wn=old.wn;dropAv(old)}MP.av.set(p.peer,a)}
+  a.tgt=s}
+ for(const[k,a]of MP.av)if(!seen.has(k)){dropAv(a);MP.av.delete(k)}mpOnline()}
+async function mpJoin(){if(!MP.room)return;const tok=++MP.tok,code=MP.code;
+ if(MP.unsub){MP.unsub();MP.unsub=null}if(MP.ch&&MP.ch!==MP.room)MP.ch.leave().catch(()=>{});MP.ch=null;MP.sent='';clearAv();
+ let ch=MP.room,note='';
+ if(code){mpStatus('Masuk room “'+code+'”…');try{ch=await MP.room.join(code)}catch(e){ch=MP.room;note=' (room “'+code+'” gagal dibuka, pindah ke room umum)'}}
+ if(tok!==MP.tok){if(ch!==MP.room)ch.leave().catch(()=>{});return}
+ MP.ch=ch;if(note){MP.code=''}
+ MP.unsub=ch.onPeers(c=>mpPeers(c.peers),e=>{if(tok!==MP.tok)return;MP.ch=null;clearAv();mpStatus('Multiplayer terputus ('+((e&&e.code)||'galat')+'). Game tetap bisa dimainkan sendiri.')});
+ mpSend(true);mpPeers(ch.peers());mpOnline();mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka game ini dengan kode room yang sama akan muncul di dunia yang sama.')}
+$('nick').addEventListener('input',()=>{MP.nick=cleanNick($('nick').value);try{localStorage.setItem('pilarmas-nama',MP.nick)}catch(e){}mpSend(true)});
+$('rcode').addEventListener('change',()=>{const c=cleanCode($('rcode').value);$('rcode').value=c;if(c===MP.code&&MP.ch)return;MP.code=c;try{localStorage.setItem('pilarmas-room',c)}catch(e){}mpJoin()});
+function mpUpdate(dt,t){if(!MP.ch)return;mpSend(false);
+ for(const a of MP.av.values()){const s=a.tgt,g=a.g;if(!s)continue;const x=+s.p[0],y=+s.p[1],z=+s.p[2];if(!(isFinite(x)&&isFinite(y)&&isFinite(z)))continue;
+  const px=g.position.x,pz=g.position.z;
+  if(!a.init||Math.hypot(x-px,z-pz)>25){g.position.set(x,y,z);a.init=true}
+  else{const k=Math.min(1,dt*10);g.position.x+=(x-px)*k;g.position.y+=(y-g.position.y)*k;g.position.z+=(z-pz)*k}
+  const sp=Math.hypot(g.position.x-px,g.position.z-pz)/Math.max(dt,1e-3);
+  let dr=(+s.r||0)-g.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));g.rotation.y+=dr*Math.min(1,dt*10);
+  if(s.w!==a.wn){if(a.wn!==null)a.wv=1.8;a.wn=s.w}if(a.wv>0)a.wv-=dt;
+  const drive=s.d===1;g.visible=!drive;
+  if(drive){if(!a.car){a.car=CAR.g.clone(true);a.car.traverse(o=>{if(o.isSprite)o.visible=false});scene.add(a.car)}a.car.visible=true;a.car.position.x=g.position.x;a.car.position.z=g.position.z;a.car.rotation.y=g.rotation.y}
+  else if(a.car)a.car.visible=false;
+  const sw=s.s===1,mv=sp>0.6,an=typeof s.a==='string'?s.a:'Idle';
+  if(a.cid==='adela'&&!a.ad&&!a.noAd)avAdela(a);
+  if(a.ad){const n=a.wv>0?'Wave':(a.ad.A[an]?an:'Idle'),ts=n==='Walk'?1.5:n==='Run'?1.4:n==='Swim'?(mv?1.3:0.6):1;a.ad.m.position.y=sw?-0.15:0;avAct(a,n,ts);a.ad.mx.update(dt)}
+  else{const b=a.body,L=a.l;b.rotation.x+=((sw?1.25:0)-b.rotation.x)*Math.min(1,dt*8);
+   if(sw){L[0].rotation.x=Math.sin(t/(mv?90:200))*0.45;L[1].rotation.x=-L[0].rotation.x;L[2].rotation.x=-1.6+Math.sin(t/300)*0.5;L[3].rotation.x=-1.6-Math.sin(t/300)*0.5}
+   else{a.walk+=Math.min(sp,14)*dt*1.6;animLimbs(L,mv?Math.sin(a.walk)*0.7:0)}
+   L[3].rotation.z=a.wv>0&&!sw?2.6+Math.sin(t/110)*0.35:0;
+   const P=b.userData.pingo;if(P){P.body.rotation.z=mv&&!sw?Math.sin(a.walk)*0.14:0;P.fl[0].rotation.z=a.wv>0?-1.9-Math.sin(t/120)*0.5:-0.12}}
+  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}
+function mpDots(){for(const a of MP.av.values())if(a.init)dot(a.g.position.x,a.g.position.z,'#f472b6',5,'#ffffff')}
+(async()=>{let C=null;for(let i=0;i<40&&!C;i++){if(window.claude&&typeof window.claude.use==='function')C=window.claude;else await new Promise(r=>setTimeout(r,100))}
+ if(!C){mpStatus('Multiplayer aktif saat game dibuka di claude.ai. Main sendiri tetap bisa.');return}
+ let room=null;try{room=await C.use('room')}catch(e){}
+ if(!room){mpStatus('Multiplayer belum bisa tersambung di akun ini. Main sendiri tetap bisa.');return}
+ MP.room=room;mpJoin()})();
 function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,0.05);last=t;if(playing)clock+=dt;
  if(DRIVE)driveUpdate(dt,t);carVisual(dt,t);
  let f=0,r=0;if(playing&&!dlgOpen&&!ACT&&!DRIVE){if(keys.KeyW||keys.ArrowUp)f+=1;if(keys.KeyS||keys.ArrowDown)f-=1;if(keys.KeyD||keys.ArrowRight)r+=1;if(keys.KeyA||keys.ArrowLeft)r-=1;f-=jy;r+=jx}
@@ -1754,8 +1880,12 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,0.0
  catUpdate(dt,t,p);pingoUpdate(dt,t,p);if(window.__petT>0)window.__petT-=dt;
  if(RUMAH){const v=RUMAH.G.worldToLocal(RUMAH.v.copy(p));RUMAH.roof.visible=!(Math.abs(v.x)<5.3&&Math.abs(v.z)<4.9)}
  actUpdate(dt,t);
- if(AD){let n='Idle',ts=1;if(ACT)n=ACT.clip;else if(swim){n='Swim';ts=l>0.1?1.3:0.6}else if(!onG||vy>0)n='Jump';else if(dlgOpen||window.__petT>0)n='Wave';else if(l>0.1){n=fast?'Run':'Walk';ts=fast?1.4:1.5}
-  AD.m.position.y=ACT?(ACT.s.y||0):swim?-0.15:0;adAct(n,ts);AD.mx.update(dt)}
+ {let n='Idle',ts=1;if(ACT)n=ACT.clip;else if(swim){n='Swim';ts=l>0.1?1.3:0.6}else if(!onG||vy>0)n='Jump';else if(dlgOpen||window.__petT>0)n='Wave';else if(l>0.1){n=fast?'Run':'Walk';ts=fast?1.4:1.5}
+  MYAN=n;if(AD){AD.m.position.y=ACT?(ACT.s.y||0):swim?-0.15:0;adAct(n,ts);AD.mx.update(dt)}}
+ armR.rotation.z=MYAN==='Wave'&&!swim?2.6+Math.sin(t/110)*0.35:0;
+ {const P=bd.userData.pingo;if(P){const m=Math.min(1,l);P.body.rotation.z=swim?0:Math.sin(walk)*0.14*m;P.body.position.y=swim?0:Math.abs(Math.sin(walk))*0.06*m;
+  P.fl[0].rotation.z=MYAN==='Wave'?-1.9-Math.sin(t/120)*0.5:-0.12-Math.sin(walk)*0.3*m;P.fl[1].rotation.z=0.12+Math.sin(walk)*0.3*m}}
+ mpUpdate(dt,t);
 
  // NPC
  near=null;let best=3.2;
@@ -1792,7 +1922,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,0.0
  camHit(p);cp.set(p.x+Math.sin(yaw)*Math.cos(pitch)*camD,p.y+1.6+Math.sin(pitch)*camD,p.z+Math.cos(yaw)*Math.cos(pitch)*camD);cam.position.lerp(cp,Math.min(1,dt*8));cam.lookAt(p.x,p.y+1.6,p.z);
  sun.position.set(p.x+40,80,p.z+25);sun.target.position.set(p.x,0,p.z);applyDay(dt,p);
  if((zt+=dt)>0.25){zt=0;if(playing)zoneCheck()}
- drawMM();R.render(scene,cam)}
+ drawMM();mpDots();R.render(scene,cam)}
 refresh();requestAnimationFrame(loop);
 let loaded=false;function ready(){if(loaded)return;loaded=true;$('go').disabled=false;$('go').textContent='Mulai Jelajah';if(ed.classList.contains('on'))edDraw()}
 setTimeout(ready,8000);

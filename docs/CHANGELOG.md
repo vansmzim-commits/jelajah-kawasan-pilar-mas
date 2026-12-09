@@ -1,5 +1,6 @@
 # Riwayat versi
 
+- **v0.6.0**: Multiplayer online (pemain lain terlihat di dunia yang sama, kode room untuk main bareng, tombol 👋 Sapa / tombol Q, titik pink di minimap) dan pilih karakter: 24 karakter dari dalam game (Adela, Adam & Adela kecil, Pingo, Sakil, Bulan, Adel, Nabil, Adam, kasir, tamu, pengunjung). Artifact baru: https://claude.ai/artifact/EXou1mq5tyzX5wFa49wtmK
 - **v0.5.4**: Perbaikan penghalang tak terlihat (lingkaran ±17 m) di sekitar bangunan model GLB: Saung Pelangi, masjid, aula, mushola, wahana kolam.
 - **v0.5.3**: Kantor Global Hospitality Sukabumi sesuai foto: 2 lantai, balkon & 2 tangga, lobi resepsionis (Kak Sinta), F&B Service Laboratory, kolam koi.
 - **v0.5.2**: Panggung hiburan + Menara Pandang Pilar Mas Sukabumi, bisa dinaiki; istana balon digeser.
