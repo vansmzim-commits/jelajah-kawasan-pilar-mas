@@ -1,5 +1,7 @@
 # Riwayat versi
 
+- **v0.7.3**: Karakter baru **Adela dewasa**: rambut hitam panjang berponi tipis, kardigan rajut pink bermotif bunga timbul dan kancing krem, jeans lebar biru muda, sneakers pink-putih. Rig & 9 animasi sama dengan Adela (build_adela_dewasa.py). Adela yang lama tetap ada.
+- **v0.7.2**: Tombol 💬 Chat dan 🎤 Mic langsung tampil di HP.
 - **v0.7.1**: Chat teks (tombol 💬 / T) dan obrolan suara (tombol 🎤, makin jauh makin pelan) antar pemain di room yang sama. Suara hanya di versi GitHub Pages.
 - **v0.7.0**: Multiplayer untuk semua pemegang link: versi GitHub Pages memakai sinkron P2P (WebRTC, Trystero + relay Nostr publik, tanpa akun/server). Di claude.ai tetap memakai room bawaan.
 - **v0.6.4**: Adela tampil baru sesuai lembar karakter: rambut hitam sebahu berponi, kaus biru muda bergambar kelinci & balon, jeans lebar, sandal slide krem. Model dibangun ulang dengan build_adela.py (rig & 9 animasi tetap). FBX UE5 belum diperbarui.
