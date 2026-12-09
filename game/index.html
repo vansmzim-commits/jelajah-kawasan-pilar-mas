@@ -133,7 +133,7 @@ body.dlg #joy{display:none}
 <div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
 <div class="links"><button class="sbtn" id="edopen">🗺️ Atur tata letak fasilitas</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">v0.6.0 · multiplayer online & pilih karakter</div>
+<div id="load">v0.6.1 · multiplayer online, pilih karakter & Bintang</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1400,8 +1400,44 @@ tray.position.set(TX,1.3,TZ);tray.visible=false;scene.add(tray);const trayB=beac
 /* ---------- NPC ---------- */
 const npcs=[];
 /* ---------- karakter yang bisa dimainkan (v0.6.0) ---------- */
+// Bintang: anak pemain bola (rambut hitam berantakan, jersey hitam, manset biru/merah, celana hitam strip merah, kaus kaki putih, sepatu hitam)
+const bintangJersey=cv(256,256,(g,w,h)=>{g.fillStyle='#15161a';g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.05)';g.lineWidth=6;for(let i=-h;i<w;i+=18){g.beginPath();g.moveTo(i,0);g.lineTo(i+h,h);g.stroke()}
+ g.fillStyle='#d9a521';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?9:22;g.lineTo(178+Math.cos(a)*r,70+Math.sin(a)*r)}g.closePath();g.fill();
+ g.fillStyle='#d7263d';g.fillRect(70,128,116,10);g.fillStyle='#1d4ed8';g.fillRect(70,140,116,4)});
+const bintangBack=cv(256,256,(g,w,h)=>{g.fillStyle='#15161a';g.fillRect(0,0,w,h);g.fillStyle='#d9a521';g.font='900 120px Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('7',128,140);
+ g.font='900 34px Nunito,sans-serif';g.fillText('BINTANG',128,46)});
+function bintangBoy(){const g=new THREE.Group(),SK=0xe9b98f,BK=0x15161a,RD=0xd7263d,BL=0x1d4ed8,WH=0xf5f5f5,HR=0x141110;
+ const B=(par,sx,sy,sz,c,x,y,z)=>{const m=new THREE.Mesh(box,typeof c==='number'?mat(c):c);m.scale.set(sx,sy,sz);m.position.set(x,y,z);m.castShadow=true;par.add(m);return m};
+ const Sp=(par,r,c,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),mat(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;par.add(m);return m};
+ // badan & jersey (depan bergambar bintang emas, belakang nomor 7)
+ const jm=mat(BK),jf=new THREE.MeshLambertMaterial({map:bintangJersey}),jb=new THREE.MeshLambertMaterial({map:bintangBack});
+ const t=new THREE.Mesh(box,[jm,jm,jm,jm,jf,jb]);t.scale.set(0.72,0.82,0.42);t.position.set(0,1.32,0);t.castShadow=true;g.add(t);
+ [-1,1].forEach(s=>B(g,0.02,0.7,0.24,RD,s*0.365,1.3,0));
+ B(g,0.3,0.05,0.2,0x0b0b0d,0,1.74,0.06);
+ const nk=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.11,0.14,10),mat(SK));nk.position.y=1.79;g.add(nk);
+ // kepala, telinga, wajah senyum
+ Sp(g,0.31,SK,0,2.05,0);{const f=new THREE.Mesh(faceG,faceM);f.position.set(0,2.05,0);f.scale.setScalar(1.03);g.add(f)}
+ [-1,1].forEach(s=>Sp(g,0.07,SK,s*0.305,2.03,-0.01,0.6,1,0.8));
+ // rambut hitam lebat berantakan + poni
+ const hb=new THREE.Mesh(hairG,mat(HR));hb.scale.set(1.08,1.08,1.1);hb.position.set(0,2.08,-0.03);g.add(hb);
+ Sp(g,0.3,HR,0,2.1,-0.07,1.05,0.95,1.02);
+ const tuft=new THREE.ConeGeometry(0.1,0.17,6);
+ [[0,2.36,0.02,-0.6,0.2],[0.13,2.35,-0.05,-0.5,-0.9],[-0.14,2.35,-0.02,-0.4,0.9],[0.06,2.33,0.13,0.9,-0.4],[-0.08,2.33,0.12,0.9,0.5],[0.2,2.27,0.08,0.5,-1.2],[-0.21,2.27,0.06,0.5,1.2],[0,2.31,-0.2,-1.1,0],[0.18,2.24,-0.17,-1,-0.8],[-0.18,2.24,-0.17,-1,0.8]]
+  .forEach(([x,y,z,rx,rz])=>{const m=new THREE.Mesh(tuft,mat(HR));m.position.set(x,y,z);m.rotation.set(rx,0,rz);g.add(m)});
+ [[-0.15,2.22,0.25,0.35],[-0.03,2.24,0.28,0.1],[0.1,2.23,0.27,-0.25],[0.2,2.18,0.22,-0.5]].forEach(([x,y,z,rz])=>{const m=Sp(g,0.08,HR,x,y,z,1.2,0.55,0.6);m.rotation.z=rz});
+ [-1,1].forEach(s=>Sp(g,0.09,HR,s*0.27,2.13,0.03,0.5,1,0.9));
+ // lengan: lengan jersey + manset (kanan biru, kiri merah), lengan kulit, tangan
+ const arm=(x,cuff)=>{const a=new THREE.Group();a.position.set(x,1.68,0);g.add(a);B(a,0.25,0.3,0.27,BK,0,-0.12,0);B(a,0.26,0.07,0.28,cuff,0,-0.27,0);
+  B(a,0.17,0.36,0.18,SK,0,-0.47,0);Sp(a,0.1,SK,0,-0.7,0.01);return a};
+ // kaki: celana hitam strip merah, betis, kaus kaki putih bergaris, sepatu hitam sol putih
+ const leg=(x,s)=>{const l=new THREE.Group();l.position.set(x,0.85,0);g.add(l);B(l,0.3,0.34,0.3,BK,0,-0.15,0);B(l,0.02,0.3,0.12,RD,s*0.155,-0.15,0);
+  B(l,0.17,0.24,0.18,SK,0,-0.42,0);B(l,0.19,0.2,0.2,WH,0,-0.62,0);[-0.55,-0.59].forEach(y=>B(l,0.195,0.018,0.205,BK,0,y,0));
+  B(l,0.24,0.1,0.36,0x1b1c20,0,-0.76,0.05);B(l,0.25,0.04,0.38,WH,0,-0.83,0.05);B(l,0.245,0.025,0.14,WH,0,-0.75,0.03);return l};
+ g.userData.limbs=[leg(-0.17,-1),leg(0.17,1),arm(-0.48,BL),arm(0.48,RD)];
+ g.scale.setScalar(0.84);return g}
 const CHARS=[
  {id:'adela',n:'Adela',r:'Karakter utama',look:{shirt:0xeef0f6,pants:0x5b7fc0,hair:0x1c1410,sleeve:0x1f2b6b},c:[0xeef0f6,0x1f2b6b]},
+ {id:'bintang-bola',n:'Bintang',r:'Anak pemain bola',build:bintangBoy,short:true,c:[0x15161a,0xd7263d]},
  {id:'adam-kecil',n:'Adam',r:'Anak helm balon',kid:{shirt:0xe8bc95,pants:0x2f3136,cuff:0x25272b,s:0.86},c:[0xe8bc95,0x1e1f24]},
  {id:'adela-kecil',n:'Adela kecil',r:'Anak helm balon',kid:{shirt:0xeef0f6,sleeve:0x1f2b6b,collar:0x1f2b6b,pants:0x5b7fc0,longHair:true,s:0.72},c:[0xeef0f6,0x1e1f24]},
  {id:'pingo',n:'Pingo',r:'Maskot kedai',pingo:true,c:[0xffffff,0x1f2937]},
@@ -1414,7 +1450,7 @@ const CHARS=[
  {id:'rani',n:'Teh Rani',r:'Kasir Cafeteria',look:{shirt:0x1b1c1f,pants:0x3f3f46,hat:0x1b1c1f}},
  {id:'ratna',n:'Bu Ratna',r:'Raja Coffee',look:{shirt:0xec4899,pants:0x1f2937,hair:0x1c1410}},
  {id:'sinta',n:'Kak Sinta',r:'Resepsionis GHS',look:{shirt:0x111111,pants:0x1f2937,hair:0x1c1410}},
- {id:'bintang',n:'Bintang',r:'Tamu',look:{shirt:0x7c3aed,pants:0x1f2937,hair:0x111111}},
+ {id:'bintang',n:'Bintang (tamu)',r:'Tamu',look:{shirt:0x7c3aed,pants:0x1f2937,hair:0x111111}},
  {id:'hendra',n:'Pak Hendra',r:'Tamu',look:{shirt:0xf97316,pants:0x334155,hat:0x78350f}},
  {id:'nisa',n:'Teh Nisa',r:'Tamu',look:{shirt:0x14b8a6,pants:0x1f2937,hair:0x3b2314}},
  {id:'ani',n:'Bu Ani',r:'Pengunjung',look:{shirt:0xef4444,pants:0x1f2937,hair:0x111111}},
@@ -1427,7 +1463,7 @@ const CHARS=[
  {id:'pemain',n:'Penjelajah',r:'Karakter klasik',look:{shirt:0x1d5fb8,pants:0x2b2f3a,hat:0x10335f}}];
 const CHBY=Object.fromEntries(CHARS.map(c=>[c.id,c]));
 function buildChar(c){if(c.pingo){const P=mkPingo(1.05),d=()=>new THREE.Object3D();P.g.userData.limbs=[d(),d(),d(),d()];P.g.userData.pingo=P;return P.g}
- return c.kid?kidEgg(c.kid):human(c.look)}
+ return c.build?c.build():c.kid?kidEgg(c.kid):human(c.look)}
 let CHAR='adela';try{const s=localStorage.getItem('pilarmas-karakter');if(s&&CHBY[s])CHAR=s}catch(e){}
 function applyChar(){const c=CHBY[CHAR];pl.remove(bd);bd=buildChar(c);pl.add(bd);[legL,legR,armL,armR]=bd.userData.limbs;
  const useAd=CHAR==='adela'&&!!AD;if(AD)AD.m.visible=useAd;bd.visible=!useAd}
@@ -1819,7 +1855,7 @@ function avAdela(a){if(a.ad||!AD||!THREE.SkeletonUtils)return;let m;try{m=THREE.
 function avAct(a,n,ts){const D=a.ad,x=D.A[n];if(!x)return;x.timeScale=ts;if(D.cur===n)return;const prev=D.A[D.cur];x.reset();x.enabled=true;x.setEffectiveWeight(1);x.play();if(prev)prev.crossFadeTo(x,0.18,false);D.cur=n}
 function mkAv(cid,nick){const c=CHBY[cid],g=new THREE.Group();g.userData.nc=true;scene.add(g);const body=buildChar(c);g.add(body);
  const a={cid,nick,g,body,l:body.userData.limbs,ad:null,init:false,walk:0,wv:0,wn:null,car:null,tgt:null};
- a.lb=label(nick,c.n,2.4);a.lb.position.y=c.kid?2.8:c.pingo?2.6:3.0;g.add(a.lb);return a}
+ a.lb=label(nick,c.n,2.4);a.lb.position.y=c.kid||c.short?2.8:c.pingo?2.6:3.0;g.add(a.lb);return a}
 function mpPeers(peers){const seen=new Set();
  for(const p of peers){if(p.sameTab||p.kind!=='viewer')continue;const s=p.presence||{};if(typeof s.c!=='string'||!Array.isArray(s.p)||s.p.length!==3)continue;seen.add(p.peer);
   const cid=CHBY[s.c]?s.c:'pemain',nick=cleanNick(s.n)||'Teman';let a=MP.av.get(p.peer);
