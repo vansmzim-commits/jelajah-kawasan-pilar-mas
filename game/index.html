@@ -159,7 +159,7 @@ body.touch #chat{bottom:170px}
 <div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
 <div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak (pindah bangunan)</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">v0.9.2 · tata letak dikunci, peta baru, helikopter</div>
+<div id="load">v0.9.3 · gerbang tengah, peta baru, helikopter</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -674,6 +674,63 @@ const splashTex=cv(512,300,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#1e88e5';
 landmark('papan-splash','Papan Pilar Mas Kolam Renang Keluarga',...Q(578,586),()=>{const[x,z]=W(...Q(578,586));
  const m=new THREE.Mesh(new THREE.PlaneGeometry(4.6,2.7),new THREE.MeshBasicMaterial({map:splashTex,transparent:true,alphaTest:0.1,side:THREE.DoubleSide}));m.position.set(x,4.0,z);scene.add(m);
  [-1.4,1.4].forEach(a=>add(new THREE.CylinderGeometry(0.03,0.03,1.2,6),mat(0x333333),x+a,5.3,z))});
+// Gerbang Tengah (sesuai foto udin): tembok pemisah parkiran dalam & area kolam, pilar biru, pintu besi berpapan kayu + ukiran, lengkung tanaman bunga putih,
+// banner jerapah "Ukur Tinggimu Disini", pagar kawat + papan peta, Harga Sewa, Swimming Club, bangku, kerucut, tembok mural kaktus & tong sampah hijau
+const fenceTex=cv(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#9aa3ab';g.lineWidth=4;for(let i=0;i<=w;i+=16){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(w,i);g.stroke()}});fenceTex.wrapS=fenceTex.wrapT=THREE.RepeatWrapping;
+const gurunTex=cv(512,200,(g,w,h)=>{const sk=g.createLinearGradient(0,0,0,h*0.55);sk.addColorStop(0,'#5d9fd6');sk.addColorStop(1,'#cfe3f2');g.fillStyle=sk;g.fillRect(0,0,w,h);
+ g.fillStyle='#f4f8fb';[[90,40,46],[260,30,60],[420,50,40]].forEach(([x,y,r])=>{g.beginPath();g.ellipse(x,y,r,r*0.38,0,0,7);g.fill()});
+ g.fillStyle='#8c8aa6';g.beginPath();g.moveTo(0,120);g.lineTo(30,70);g.lineTo(70,72);g.lineTo(95,110);g.lineTo(330,112);g.lineTo(360,80);g.lineTo(400,82);g.lineTo(430,118);g.lineTo(w,118);g.lineTo(w,130);g.lineTo(0,130);g.fill();
+ g.fillStyle='#d9d6cf';g.fillRect(0,118,w,h-118);g.fillStyle='#b9b3a8';g.beginPath();g.moveTo(200,h);g.quadraticCurveTo(260,150,330,120);g.lineTo(350,120);g.quadraticCurveTo(300,160,300,h);g.fill();
+ g.fillStyle='#6a7d62';for(let i=0;i<28;i++){const x=(i*73)%w,y=128+(i*37)%66;g.beginPath();g.ellipse(x,y,10,4,0,0,7);g.fill()}
+ const cac=(x,s)=>{g.fillStyle='#3f8a4a';g.fillRect(x-7*s,175-95*s,14*s,95*s);g.fillRect(x-24*s,175-62*s,9*s,30*s);g.fillRect(x-24*s,175-40*s,20*s,8*s);g.fillRect(x+15*s,175-74*s,9*s,34*s);g.fillRect(x+5*s,175-48*s,19*s,8*s)};cac(150,1.4);cac(460,0.8);cac(60,0.5);
+ g.fillStyle='#6b5a4c';g.fillRect(190,90,6,85);g.fillStyle='#7d8590';g.fillRect(165,86,62,16)});gurunTex.wrapS=THREE.RepeatWrapping;
+const giraffeTex=cv(220,280,(g,w,h)=>{g.fillStyle='#4fc3f7';g.fillRect(0,0,w,h);g.fillStyle='#fff';for(let y=20;y<h-10;y+=12){g.fillRect(w-30,y,y%60===20?18:10,2)}
+ g.fillStyle='#ffd54f';g.fillRect(118,170,14,90);g.fillRect(150,170,14,90);g.beginPath();g.ellipse(140,170,34,22,0,0,7);g.fill();g.fillRect(150,60,16,110);g.beginPath();g.ellipse(160,52,20,15,0,0,7);g.fill();
+ g.fillStyle='#ec407a';[[130,165],[150,178],[156,120],[158,90],[142,160]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,5,0,7);g.fill()});
+ g.textAlign='center';g.fillStyle='#ffe082';g.font='900 22px Nunito,sans-serif';['UKUR','TINGGIMU','DISINI!'].forEach((t,i)=>g.fillText(t,62,70+i*26))});
+const sewaTex=cv(140,190,(g,w,h)=>{g.fillStyle='#e3f2fd';g.fillRect(0,0,w,h);g.fillStyle='#1565c0';g.fillRect(0,0,w,40);g.fillStyle='#fff';g.textAlign='center';g.font='900 20px Nunito,sans-serif';g.fillText('HARGA SEWA',70,28);
+ g.strokeStyle='#263238';g.lineWidth=4;[[40,95],[100,95]].forEach(([x,y])=>{g.beginPath();g.arc(x-14,y+12,11,0,7);g.stroke();g.beginPath();g.arc(x+14,y+12,11,0,7);g.stroke();g.beginPath();g.moveTo(x-14,y+12);g.lineTo(x,y-8);g.lineTo(x+14,y+12);g.stroke()});
+ g.fillStyle='#0d47a1';g.font='900 24px Nunito,sans-serif';g.fillText('10.000',70,160);g.font='700 12px Nunito,sans-serif';g.fillText('per sesi',70,178)});
+const clubTex=cv(400,200,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#29b6f6';g.beginPath();g.moveTo(210,0);g.lineTo(w,0);g.lineTo(w,h);g.lineTo(180,h);g.quadraticCurveTo(250,100,210,0);g.fill();
+ g.fillStyle='#bbdefb';[[300,60,38],[350,140,40],[260,150,30]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()});g.fillStyle='#0288d1';[[300,60],[350,140],[260,150]].forEach(([x,y])=>{g.beginPath();g.ellipse(x,y+6,14,6,0,0,7);g.fill()});
+ g.fillStyle='#0d47a1';g.font='900 36px Nunito,sans-serif';g.fillText('SWIMMING',22,60);g.fillText('CLUB',58,98);g.fillStyle='#29b6f6';g.fillRect(20,112,170,30);g.fillStyle='#fff';g.font='700 11px Nunito,sans-serif';g.fillText('Bangun Kepercayaan Diri Anak',28,125);g.fillText('dengan Renang di Pilar Mas!',28,138);
+ g.fillStyle='#455a64';g.font='700 11px Nunito,sans-serif';['• Kelas Reguler','• Pelatih Berlisensi','• Program Menyenangkan'].forEach((t,i)=>g.fillText(t,24,162+i*13))});
+const ornTex2=cv(256,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#9a7b3c';g.lineWidth=4;for(let x=16;x<w;x+=32){g.beginPath();g.arc(x,34,12,Math.PI,0);g.stroke();g.beginPath();g.arc(x+16,34,8,0,Math.PI);g.stroke()}g.beginPath();g.moveTo(0,4);g.lineTo(w,4);g.moveTo(0,60);g.lineTo(w,60);g.stroke()});
+landmark('gerbang-tengah','Gerbang Tengah (parkir ↔ kolam)',...Q(590,392),()=>{const[cx,cz]=W(...Q(590,392)),G=new THREE.Group();G.position.set(cx,0,cz);scene.add(G);
+ const B=(x,y,z,sx,sy,sz,m)=>gp(G,box,m,x,y,z,sx,sy,sz),col=(x,z,hx,hz)=>obb.push([cx+x,cz+z,hx,hz,0]),cc=(x,z,r)=>circ.push([cx+x,cz+z,r]);
+ const pl=(tex,w,h,x,y,z,ry=-Math.PI/2,tr=false)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:tex,transparent:tr,alphaTest:tr?0.3:0,side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.y=ry;G.add(m);return m};
+ const zN=(293-392)*0.43,zS=(488-392)*0.43,BLUE=new THREE.MeshLambertMaterial({color:0x1e5fd6,emissive:0x0d2a66}),ST=0xb0b8bf,WD=0xd8bd8a;
+ // pagar kawat di atas tembok rendah (sisi utara gerbang)
+ {const a=zN,b=-2.75,L=b-a,m=(a+b)/2;B(0,0.32,m,0.3,0.64,L,0x4a5058);col(0,m,0.22,L/2);
+  for(let z=a;z<=b;z+=2.5)B(0,1.25,z,0.07,1.25,0.07,ST);B(0,1.9,m,0.06,0.06,L,ST);B(0,0.7,m,0.06,0.06,L,ST);
+  const ft=fenceTex.clone();ft.needsUpdate=true;ft.repeat.set(L/0.8,1.5);pl(ft,L,1.2,0,1.3,m,-Math.PI/2,true)}
+ // tembok mural gurun & kaktus (sisi selatan gerbang)
+ {const a=2.75,b=zS,L=b-a,m=(a+b)/2;B(0.08,1.15,m,0.3,2.3,L,0x8fb8de);B(0.08,2.36,m,0.4,0.14,L,0xd32f2f);col(0.08,m,0.22,L/2);
+  const mt=gurunTex.clone();mt.needsUpdate=true;mt.repeat.set(L/6.5,1);pl(mt,L,2.15,-0.08,1.12,m)}
+ // pilar biru
+ [-2.4,2.4].forEach(z=>{B(0,1.65,z,0.7,3.3,0.7,BLUE);col(0,z,0.38,0.38)});
+ // daun pintu kiri (tertutup, banner jerapah) & kanan (terbuka ke dalam)
+ const leaf=(P,w=2.0)=>{const h=w/2;const gB=(x,y,z,sx,sy,sz,m)=>gp(P,box,m,x,y,z,sx,sy,sz);gB(0,0.12,-h,0.07,0.07,w,ST);gB(0,1.62,-h,0.07,0.07,w,ST);gB(0,2.25,-h,0.06,0.06,w,ST);
+  [0,-w].forEach(z=>gB(0,1.15,z,0.08,2.3,0.08,ST));for(let i=0;i<5;i++)gB(0.03,0.88,-0.22-i*0.39,0.03,1.45,0.28,WD);
+  const o=new THREE.Mesh(new THREE.PlaneGeometry(w,0.6),new THREE.MeshLambertMaterial({map:ornTex2,transparent:true,alphaTest:0.3,side:THREE.DoubleSide}));o.position.set(0,1.94,-h);o.rotation.y=Math.PI/2;P.add(o)};
+ const L1=new THREE.Group();L1.position.set(0,0,-0.05);G.add(L1);leaf(L1);col(0,-1.05,0.12,1.0);pl(giraffeTex,1.05,1.35,-0.07,0.9,-1.1);
+ const L2=new THREE.Group();L2.position.set(0,0,2.05);L2.rotation.y=-Math.PI/2*0.88;G.add(L2);leaf(L2);
+ // lengkung tanaman merambat berbunga putih di atas gerbang
+ B(0,3.3,0,0.25,0.12,5.6,ST);const lv=new THREE.MeshLambertMaterial({color:0x2f7d32,flatShading:true}),fl=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x666666});
+ const ico=new THREE.IcosahedronGeometry(1,0),sph=new THREE.SphereGeometry(0.07,6,4);
+ for(let i=0;i<14;i++){const z=-3.4+i*0.52,y=3.45+Math.sin(i*1.7)*0.18,s=0.55+((i*37)%10)/25;const v=gp(G,ico,lv,((i*13)%5-2)*0.12,y,z,s*0.9,s*0.7,s);v.rotation.y=i}
+ for(let i=0;i<10;i++){const z=-4.5-i*0.7;gp(G,ico,lv,0.1,2.15+((i*7)%3)*0.12,z,0.45,0.35,0.5)}
+ for(let i=0;i<40;i++){const z=-3.6+((i*53)%72)/10,y=3.1+((i*29)%10)/12;gp(G,sph,fl,(i%2?-0.62:0.6)*(0.7+((i*17)%5)/10),y,z)}
+ // papan peta kawasan & Harga Sewa di pagar, banner Swimming Club
+ const mapM=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.55),new THREE.MeshLambertMaterial({map:groundTex,color:0xdddddd}));mapM.position.set(-0.12,1.55,-4.5);mapM.rotation.y=-Math.PI/2;G.add(mapM);B(-0.05,1.55,-4.5,0.05,1.7,2.45,0x37474f);
+ pl(sewaTex,0.75,1.0,-0.12,1.45,-6.25);B(-0.05,1.45,-6.25,0.04,1.08,0.83,0x1565c0);
+ pl(clubTex,3.0,1.5,-0.1,1.35,-9.6);
+ // bangku besi, tong sampah hijau, kerucut lalu lintas
+ B(-0.75,0.45,-7.0,0.45,0.06,1.6,0x2b2f36);B(-0.98,0.72,-7.0,0.05,0.5,1.6,0x2b2f36);[-7.75,-6.25].forEach(z=>B(-0.75,0.22,z,0.42,0.44,0.05,0x2b2f36));col(-0.75,-7.0,0.28,0.82);
+ const bin=gp(G,new THREE.CylinderGeometry(0.34,0.3,1.0,10),0x2e8b6e,-0.55,0.5,3.6);B(-0.55,1.03,3.6,0.75,0.07,0.75,0x26775d);cc(-0.55,3.6,0.4);
+ const cone=new THREE.ConeGeometry(0.2,0.7,10);[[-6.5,-6.5,0xff5722],[-4.2,-2.4,0xffcc80]].forEach(([x,z,c])=>{gp(G,cone,c,x,0.38,z);B(x,0.03,z,0.45,0.05,0.45,c);gp(G,new THREE.CylinderGeometry(0.155,0.17,0.12,10),0xf5f5f5,x,0.42,z);cc(x,z,0.3)});
+ // lantai semen di depan gerbang
+ const fl0=new THREE.Mesh(new THREE.PlaneGeometry(2.6,5.4),mat(0x9a9d97));fl0.rotation.x=-Math.PI/2;fl0.position.set(-1.1,0.04,0);fl0.receiveShadow=true;G.add(fl0)});
 landmark('kanopi-dalam','Kanopi & pelataran dalam',427,519,()=>{const G=mkG();G.rotation.y=0; // lurus searah jalan aspal di dalam kawasan
  const lw0=(x,z)=>[GT.GX+x,GT.GZ+z],ob=(x,z,hx,hz)=>obb.push([...lw0(x,z),hx,hz,0]);
  // lantai: pelataran paving hexagon (depan loket & mushola) dan jalan aspal
@@ -1235,7 +1292,7 @@ function sign(txt,sub,px,py,h,k=1){const c=document.createElement('canvas');c.wi
  g.fillStyle='#10335f';g.beginPath();g.roundRect?g.roundRect(4,4,504,142,26):g.rect(4,4,504,142);g.fill();g.strokeStyle='#d9a521';g.lineWidth=6;g.stroke();
  g.fillStyle='#fff';g.font='900 46px Nunito,sans-serif';g.textAlign='center';g.fillText(txt,256,70,490);g.fillStyle='#9fe3ff';g.font='700 32px Nunito,sans-serif';g.fillText(sub,256,116,490);
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),fog:false}));const[x,z]=W(px,py);s.position.set(x,h,z);s.scale.set(17*k,5*k,1);scene.add(s)}
-const ZONES=[["Pilar Mas Ice Cream & Tea","Kedai es krim & teh · Maskot Pingo",580,1005,16],["Rumah Adela","Rumah tinggal · 2 kamar tidur",480,1010,22],["Gerbang Wisata Pilar Mas","Kanopi bendera · Loket kolam renang",608,895,22],["Mushola & Learning Center","Ruang ibadah & belajar",563,880,14],["Masjid Jami Al-Qur'an","Tempat ibadah",670,1010,22],["Kelas HD Star","Cafe Pilarmas · Kelas bahasa Inggris",355,755,22],["Saung Pelangi","Tempat santai di taman",500,775,30],["Kebun Anggur","Kebun & tanaman",384,865,22],["Saung Bambu","Kelas HD Star di alam",280,825,40],["Kandang Burung","Burung & kolam ikan",435,480,28],["Saung Mini Zoo","Patung panda, beruang & buaya",550,495,35],["Saung Laguna","Kelas Global Hospitality",640,508,38],["Saung Bundar","Tempat santai",722,515,30],["Menara Pandang Pilar Mas","Spot foto dari ketinggian",330,603,18],["GOR Badminton","Lapangan olahraga",530,605,30],["Panggung Hiburan","Pentas & acara",418,610,32],["Aula Pilar Mas","Rumah kayu · ruang makan",312,667,38],["Depot Hydro Pilar Mas","Depot air minum · lapangan olahraga",330,570,30],["Kantor Pilar Mas Group","Kantor & Operasional",560,827,30],["Kolam 8","Kolam bundar air mancur",701,635,50],["Raja Coffee Pilar Mas","Kuliner & spot foto",834,710,30],["Kolam Dewasa","Kolam renang utama",917,714,62],["Saung Kolam Dewasa","Tempat istirahat perenang",1033,750,30],["Kolam Tengah","Kolam renang keluarga",704,755,42],["Kolam Bayi","Kolam anak-anak",704,856,32],["Saung Bayi Kembar","Tempat menunggu anak",660,905,18],["Kantin","Pilarmas Cafeteria · makanan & minuman",790,903,30],["Taman & Tempat Praktek","Taman · praktek Global Hospitality",910,825,40],["Gedung Praktek GHS","Global Hospitality Sukabumi",887,905,28],["Kantor GHS","Global Hospitality · gedung & taman",995,890,62],["Parkir Pilar Mas","Mobil TIV & Helikopter",530,635,80],["Kolam Renang Pilar Mas","Edu Wisata",710,725,200]];
+const ZONES=[["Gerbang Tengah","Parkir dalam ↔ area kolam",620,697,9],["Pilar Mas Ice Cream & Tea","Kedai es krim & teh · Maskot Pingo",580,1005,16],["Rumah Adela","Rumah tinggal · 2 kamar tidur",480,1010,22],["Gerbang Wisata Pilar Mas","Kanopi bendera · Loket kolam renang",608,895,22],["Mushola & Learning Center","Ruang ibadah & belajar",563,880,14],["Masjid Jami Al-Qur'an","Tempat ibadah",670,1010,22],["Kelas HD Star","Cafe Pilarmas · Kelas bahasa Inggris",355,755,22],["Saung Pelangi","Tempat santai di taman",500,775,30],["Kebun Anggur","Kebun & tanaman",384,865,22],["Saung Bambu","Kelas HD Star di alam",280,825,40],["Kandang Burung","Burung & kolam ikan",435,480,28],["Saung Mini Zoo","Patung panda, beruang & buaya",550,495,35],["Saung Laguna","Kelas Global Hospitality",640,508,38],["Saung Bundar","Tempat santai",722,515,30],["Menara Pandang Pilar Mas","Spot foto dari ketinggian",330,603,18],["GOR Badminton","Lapangan olahraga",530,605,30],["Panggung Hiburan","Pentas & acara",418,610,32],["Aula Pilar Mas","Rumah kayu · ruang makan",312,667,38],["Depot Hydro Pilar Mas","Depot air minum · lapangan olahraga",330,570,30],["Kantor Pilar Mas Group","Kantor & Operasional",560,827,30],["Kolam 8","Kolam bundar air mancur",701,635,50],["Raja Coffee Pilar Mas","Kuliner & spot foto",834,710,30],["Kolam Dewasa","Kolam renang utama",917,714,62],["Saung Kolam Dewasa","Tempat istirahat perenang",1033,750,30],["Kolam Tengah","Kolam renang keluarga",704,755,42],["Kolam Bayi","Kolam anak-anak",704,856,32],["Saung Bayi Kembar","Tempat menunggu anak",660,905,18],["Kantin","Pilarmas Cafeteria · makanan & minuman",790,903,30],["Taman & Tempat Praktek","Taman · praktek Global Hospitality",910,825,40],["Gedung Praktek GHS","Global Hospitality Sukabumi",887,905,28],["Kantor GHS","Global Hospitality · gedung & taman",995,890,62],["Parkir Pilar Mas","Mobil TIV & Helikopter",530,635,80],["Kolam Renang Pilar Mas","Edu Wisata",710,725,200]];
 sign('Kolam Renang','Pilar Mas · Edu Wisata',...Q(640,250),10);sign('Global Hospitality','LPK & Pelatihan',...Q(965,520),16);
 sign('Masjid Jami','Al-Qur\'an',...sh('masjid',318,330),17);sign('Cafe Pilarmas','& Kelas HD Star',...sh('cafe-gazebo',449,488),8.5,0.8);sign('GOR Badminton','Pilar Mas',...sh('gor',1058,300),8);
 sign('Kantor Pilar Mas','Group',...sh('kantor',722,1060),12);sign('Depot Hydro','Pilar Mas',...sh('depot',815,495),11,0.7);sign('Raja Coffee','Menara Pandang',...sh('raja',740,575),13,0.6);
