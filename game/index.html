@@ -42,6 +42,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe6ff;font:600 15px/
 #run,#jump{right:22px;width:64px;height:64px;border-radius:50%;border:2px solid #fff;background:rgba(16,51,95,.75);color:#fff;font:900 13px Nunito,sans-serif}
 #run{bottom:30px}#jump{bottom:104px;right:30px;width:56px;height:56px}
 #run.on{background:var(--gold);color:var(--navy)}
+#tl{display:none}body.tl #tl{display:block}
+body.tl #hud,body.tl #mm,body.tl #help,body.tl #prompt,body.tl #menuBtn,body.tl #waveBtn,body.tl #chatBtn,body.tl #micBtn,body.tl #chat,body.tl #joy,body.tl #run,body.tl #jump,body.tl #talk,body.tl #alt,body.tl #hup,body.tl #hdn{display:none!important}
+#tltop{position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;padding:8px 14px;max-width:calc(100vw - 20px);z-index:6}
+#tltop b{font-size:16px}#tlinfo{font-size:13px;font-weight:700;color:#ffe9a8}#tlsel{font:700 13px Nunito,sans-serif;padding:4px 6px;border-radius:10px;max-width:220px}
+#tlbar{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px;max-width:calc(100vw - 16px);z-index:6}
+#tlbar button{font:800 13px Nunito,sans-serif;padding:9px 12px;border-radius:14px;border:2px solid rgba(255,255,255,.4);background:rgba(16,51,95,.9);color:#fff;min-height:42px;touch-action:manipulation}
+#tlbar button.pri{background:var(--gold);color:var(--navy);border-color:#fff}#tlbar button.dim{opacity:.4}
+@media(max-width:600px){#tlbar{width:calc(100vw - 16px);display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:6px}#tlbar button{padding:6px 4px;font-size:12px;min-height:40px}#tltop{width:calc(100vw - 20px);padding:6px 10px;gap:4px}#tltop b{font-size:14px}#tlinfo{font-size:12px}}
+#tlcode{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);width:min(560px,92vw);height:80px;display:none;z-index:6;font:12px monospace;border-radius:10px}
 #alt{position:fixed;left:50%;top:12px;transform:translateX(-50%);padding:6px 14px;font-weight:900;font-size:14px;display:none;pointer-events:none}#alt.on{display:block}body.touch #alt{top:auto;bottom:178px;font-size:13px;white-space:nowrap}
 #hup,#hdn{position:fixed;right:22px;width:62px;height:62px;border-radius:50%;border:2px solid #fff;background:rgba(215,38,47,.8);color:#fff;font:900 11px Nunito,sans-serif;display:none;touch-action:none;line-height:1.1}#hup{bottom:104px}#hdn{bottom:30px}body.touch.fly #hup,body.touch.fly #hdn{display:block}body.touch.fly #jump,body.touch.fly #run{display:none}
 body.touch #joy,body.touch #run,body.touch #jump{display:block}
@@ -126,6 +135,9 @@ body.touch #chat{bottom:170px}
 <div id="uang"></div><div id="online"></div><div id="mis"><span id="mtxt">Temui warga bertanda <span class="n">!</span> untuk mulai misi</span><span class="bd" id="badge"></span></div></div>
 <div id="mm" class="card"><canvas id="mmc" width="328" height="372"></canvas></div>
 <div id="alt" class="card"></div><button id="hup">▲<br>NAIK</button><button id="hdn">▼<br>TURUN</button>
+<div id="tl"><div id="tltop" class="card"><b>🏗️ Mode Tata Letak</b><span id="tlinfo">Ketuk bangunan untuk memilih</span><select id="tlsel" aria-label="Pilih bangunan"></select></div>
+<div id="tlbar" class="card"><button data-a="rl">⟲ Putar</button><button data-a="rr">Putar ⟳</button><button data-a="undo">↶ Urungkan</button><button data-a="orig">Posisi asli</button><button data-a="snap">Grid 1 m: ON</button><button data-a="view">🔄 Pandangan</button><button data-a="code">📋 Salin kode</button><button data-a="cancel">Batal</button><button data-a="save" class="pri">✔ Simpan</button></div>
+<textarea id="tlcode" readonly aria-label="Kode tata letak"></textarea></div>
 <div id="toast" class="card"><b id="tt"></b><span id="ts"></span></div>
 <div id="help" class="card">WASD/panah jalan · Shift lari · Spasi lompat · E bicara · Q sapa · T chat · Esc menu · seret mouse putar kamera</div>
 <div id="prompt" class="card"><kbd>E</kbd> <span id="pverb">Bicara dengan </span><b id="pname"></b></div>
@@ -146,8 +158,8 @@ body.touch #chat{bottom:170px}
 <ul id="mlist"></ul>
 <div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
-<div class="links"><button class="sbtn" id="edopen">🗺️ Atur tata letak fasilitas</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">v0.8.0 · helikopter, multiplayer, chat & suara</div>
+<div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak (pindah bangunan)</button><button id="reset">Ulang progres misi</button></div>
+<div id="load">v0.8.1 · mode tata letak, helikopter, multiplayer</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -182,12 +194,22 @@ const boxes=[],circ=[],ell=[],obb=[],swimR=[],swimE=[];
 /* ---------- tata letak fasilitas: posisi bisa digeser lewat Mode Atur Tata Letak ---------- */
 const LKEY='pilarmas-tataletak-v1',DEFAULT_LAYOUT={}; // kode dari Mode Atur Tata Letak dipasang permanen di sini
 const LAYOUT=Object.assign({},DEFAULT_LAYOUT);try{Object.assign(LAYOUT,JSON.parse(localStorage.getItem(LKEY)||'{}'))}catch(e){}
-const LM=[],OFF=id=>LAYOUT[id]||[0,0],sh=(id,px,py)=>{const o=OFF(id);return[px+o[0],py+o[1]]};
+const LM=[],OFF=id=>LAYOUT[id]||[0,0,0];
+const sh=(id,px,py)=>{const o=OFF(id),m=LM.find(q=>q.id===id);if(!m||!o[2])return[px+o[0],py+o[1]];const t=o[2]*Math.PI/180,c=Math.cos(t),s=Math.sin(t),a=px-m.px,b=py-m.py;return[m.px+a*c+b*s+o[0],m.py-a*s+b*c+o[1]]};
 function landmark(id,name,px,py,build){const n0=scene.children.length,c0=circ.length,o0=obb.length,b0=boxes.length,e0=ell.length;build();
- const g=new THREE.Group();scene.children.slice(n0).forEach(k=>g.add(k));scene.add(g);const o=OFF(id),dx=o[0]*S,dz=o[1]*S;g.position.set(dx,0,dz);
- if(dx||dz){for(let i=c0;i<circ.length;i++){circ[i][0]+=dx;circ[i][1]+=dz}for(let i=o0;i<obb.length;i++){obb[i][0]+=dx;obb[i][1]+=dz}
-  for(let i=b0;i<boxes.length;i++){boxes[i][0]+=dx;boxes[i][1]+=dx;boxes[i][2]+=dz;boxes[i][3]+=dz}for(let i=e0;i<ell.length;i++){ell[i][0]+=dx;ell[i][1]+=dz}}
- LM.push({id,name,px,py});return g}
+ const g=new THREE.Group();scene.children.slice(n0).forEach(k=>g.add(k));scene.add(g);
+ const m={id,name,px,py,g,cb:[],ob:[],bb:[],eb:[]};
+ for(let i=c0;i<circ.length;i++)m.cb.push([i,circ[i].slice()]);for(let i=o0;i<obb.length;i++)m.ob.push([i,obb[i].slice()]);
+ for(let i=b0;i<boxes.length;i++)m.bb.push([i,boxes[i].slice()]);for(let i=e0;i<ell.length;i++)m.eb.push([i,ell[i].slice()]);
+ LM.push(m);lmApply(m);return g}
+// pindah + putar bangunan (dan penghalangnya) mengelilingi titik asalnya
+function lmApply(m){const o=OFF(m.id),th=(o[2]||0)*Math.PI/180,c=Math.cos(th),s=Math.sin(th),[Px,Pz]=W(m.px,m.py),dx=o[0]*S,dz=o[1]*S;
+ const T=(x,z)=>{const a=x-Px,b=z-Pz;return[Px+a*c+b*s+dx,Pz-a*s+b*c+dz]};
+ const[gx,gz]=T(0,0);m.g.position.set(gx,0,gz);m.g.rotation.y=th;m.g.updateMatrixWorld(true);
+ for(const[i,b]of m.cb){const[x,z]=T(b[0],b[1]);circ[i][0]=x;circ[i][1]=z;circ[i][2]=b[2]}
+ for(const[i,b]of m.ob){const[x,z]=T(b[0],b[1]),q=obb[i];q[0]=x;q[1]=z;q[2]=b[2];q[3]=b[3];q[4]=(b[4]||0)+th}
+ for(const[i,b]of m.bb){const B=boxes[i];B[0]=b[0]+dx;B[1]=b[1]+dx;B[2]=b[2]+dz;B[3]=b[3]+dz}
+ for(const[i,b]of m.eb){const[x,z]=T(b[0],b[1]);ell[i][0]=x;ell[i][1]=z}}
 
 /* ---------- tanah: denah asli sebagai alas ---------- */
 const out=add(new THREE.PlaneGeometry(1600,1600),mat(0x7fa865),0,-0.05,0,false);out.rotation.x=-Math.PI/2;
@@ -1198,12 +1220,13 @@ function musExtra(grp){const bl=new THREE.MeshLambertMaterial({color:0x1f5fd1}),
    o.material=new THREE.MeshLambertMaterial({color:vc?0xffffff:(m.color||0xcccccc),vertexColors:vc,transparent:!!m.transparent,opacity:m.opacity!=null?m.opacity:1,side:THREE.DoubleSide});o.castShadow=o.receiveShadow=true});
   if(S.extra)S.extra(grp);
   const bb=new THREE.Box3().setFromObject(grp),cx=(bb.min.x+bb.max.x)/2,cz=(bb.min.z+bb.max.z)/2;grp.position.set(-cx,-bb.min.y,-cz);grp.updateMatrixWorld(true);
-  const k=S.scale,[x,z]=W(S.px,S.py),o=OFF(id),[bx,bz]=W(S.px+o[0],S.py+o[1]),cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);
+  const k=S.scale,[x,z]=W(S.px,S.py),[bx,bz]=[x,z],cy=Math.cos(S.yaw),sy=Math.sin(S.yaw),LMm=LM.find(q=>q.id===id);
   grp.traverse(m=>{if(!m.isMesh||!SOLID.test(m.name||''))return;const b=new THREE.Box3().setFromObject(m);if(b.max.y-b.min.y<0.6||b.min.y>1)return;
    const lx=(b.min.x+b.max.x)/2*k,lz=(b.min.z+b.max.z)/2*k,hx=(b.max.x-b.min.x)/2*k,hz=(b.max.z-b.min.z)/2*k;if(hx*hz>220)return;
-   obb.push([bx+lx*cy+lz*sy,bz-lx*sy+lz*cy,hx,hz,S.yaw])});
+   const q=[bx+lx*cy+lz*sy,bz-lx*sy+lz*cy,hx,hz,S.yaw];obb.push(q.slice());if(LMm)LMm.ob.push([obb.length-1,q])});
   for(let i=S.c0;i<S.c1;i++)circ[i][2]=-9;for(let i=S.o0;i<S.o1;i++){obb[i][2]=-9;obb[i][3]=-9}
-  const w=new THREE.Group();w.add(grp);w.scale.setScalar(k);w.rotation.y=S.yaw;w.position.set(x,0,z);S.g.add(w);S.fb.visible=false}
+  if(LMm){LMm.cb.forEach(e=>{if(e[0]>=S.c0&&e[0]<S.c1)e[1][2]=-9});LMm.ob.forEach(e=>{if(e[0]>=S.o0&&e[0]<S.o1){e[1][2]=-9;e[1][3]=-9}})}
+  const w=new THREE.Group();w.add(grp);w.scale.setScalar(k);w.rotation.y=S.yaw;w.position.set(x,0,z);S.g.add(w);S.fb.visible=false;if(LMm)lmApply(LMm);if(TL.on&&TL.sel===LMm)tlBox()}
  const load=([f,pick])=>fetch(f).then(r=>{if(!r.ok)throw new Error(f+' HTTP '+r.status);return r.text()}).then(t=>new THREE.GLTFLoader().parse(t,'',res=>{
    const root=res.scene;root.rotation.x=-Math.PI/2;root.updateMatrixWorld(true);const world=root.getObjectByName('world')||root,parts={};
    [...world.children].forEach(ch=>{const id=pick(ch);if(id)(parts[id]=parts[id]||[]).push(ch)});Object.entries(parts).forEach(([id,l])=>{try{place(id,l)}catch(e){console.warn(id,e)}})},
@@ -1918,7 +1941,62 @@ document.querySelectorAll('#trow button').forEach(b=>b.addEventListener('click',
 {let arm=false;$('reset').addEventListener('click',()=>{if(!arm){arm=true;$('reset').textContent='Klik sekali lagi untuk mengulang';setTimeout(()=>{arm=false;$('reset').textContent='Ulang progres misi'},3000);return}
  const t=ST.time;ST=fresh();ST.time=t;save();refresh();arm=false;$('reset').textContent='Progres diulang ✓'})}
 
-/* ---------- mode atur tata letak ---------- */
+/* ---------- Mode Tata Letak 3D: pindah & putar bangunan langsung di dunia ---------- */
+const TL={on:false,t:new THREE.Vector3(),d:90,yaw:0,pitch:1.0,sel:null,snap:true,undo:[],snapBefore:null,ptr:new Map(),act:null,box:null};
+const tlRC=new THREE.Raycaster(),tlPl=new THREE.Plane(new THREE.Vector3(0,1,0),0),tlV=new THREE.Vector2(),tlH=new THREE.Vector3();
+function tlGround(cx,cy){const r=R.domElement.getBoundingClientRect();tlV.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);tlRC.setFromCamera(tlV,cam);return tlRC.ray.intersectPlane(tlPl,new THREE.Vector3())}
+function tlPick(cx,cy){const r=R.domElement.getBoundingClientRect();tlV.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);tlRC.setFromCamera(tlV,cam);tlRC.camera=cam;
+ const hits=tlRC.intersectObjects(LM.map(m=>m.g),true);for(const h of hits){if(h.object.isSprite||!h.object.visible)continue;let q=h.object;while(q&&!LM.some(m=>m.g===q))q=q.parent;if(q)return LM.find(m=>m.g===q)}return null}
+function tlBox(){if(TL.box){scene.remove(TL.box);TL.box=null}if(!TL.sel)return;TL.box=new THREE.BoxHelper(TL.sel.g,0xffd23f);TL.box.material.depthTest=false;TL.box.renderOrder=9;scene.add(TL.box)}
+function tlInfo(){const m=TL.sel,o=m?OFF(m.id):null;$('tlinfo').textContent=m?`${m.name} · geser untuk memindah · putar ${Math.round(((o[2]||0)%360+360)%360)}°`:'Ketuk bangunan untuk memilih, lalu geser';$('tlsel').value=m?m.id:'';
+ document.querySelectorAll('#tlbar [data-a=rl],#tlbar [data-a=rr],#tlbar [data-a=orig]').forEach(b=>b.classList.toggle('dim',!m));document.querySelector('#tlbar [data-a=undo]').classList.toggle('dim',!TL.undo.length)}
+function tlSelect(m){TL.sel=m;tlBox();tlInfo()}
+function tlSet(m,v){LAYOUT[m.id]=[Math.round(v[0]*100)/100,Math.round(v[1]*100)/100,Math.round((v[2]||0)*10)/10];lmApply(m);if(TL.box)TL.box.update();tlInfo()}
+function tlPush(m){TL.undo.push([m,OFF(m.id).slice()]);if(TL.undo.length>80)TL.undo.shift()}
+function tlOpen(){if(DRIVE||FLY){toast('Turun dulu dari kendaraan','Mode tata letak dibuka saat berjalan kaki');return}
+ TL.on=true;TL.snapBefore=JSON.stringify(LAYOUT);TL.undo=[];TL.t.copy(pl.position);TL.t.y=0;TL.d=90;TL.yaw=yaw;playing=false;
+ $('start').classList.add('hide');document.body.classList.add('tl');$('tlcode').style.display='none';
+ const sel=$('tlsel');sel.innerHTML='<option value="">— pilih bangunan —</option>'+[...LM].sort((a,b)=>a.name.localeCompare(b.name)).map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
+ tlSelect(null);toast('Mode Tata Letak','Ketuk bangunan lalu geser. Geser area kosong untuk melihat sekeliling.')}
+function tlClose(){TL.on=false;TL.sel=null;tlBox();TL.ptr.clear();TL.act=null;document.body.classList.remove('tl');playing=true}
+function tlCam(dt){const c=Math.cos(TL.pitch),s=Math.sin(TL.pitch);cam.position.set(TL.t.x+Math.sin(TL.yaw)*c*TL.d,TL.t.y+s*TL.d,TL.t.z+Math.cos(TL.yaw)*c*TL.d);cam.lookAt(TL.t)}
+function tlZoom(k){TL.d=Math.max(14,Math.min(220,TL.d*k))}
+{const c=$('c');
+ c.addEventListener('pointerdown',e=>{if(!TL.on)return;e.stopImmediatePropagation();e.preventDefault();c.setPointerCapture(e.pointerId);TL.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(TL.ptr.size===2){const[a,b]=[...TL.ptr.values()];TL.act={k:'pinch',d0:Math.hypot(a.x-b.x,a.y-b.y),z0:TL.d};return}
+  if(TL.ptr.size>2)return;
+  const m=tlPick(e.clientX,e.clientY),g=tlGround(e.clientX,e.clientY);
+  if(m&&g){if(TL.sel!==m)tlSelect(m);const o=OFF(m.id);tlPush(m);TL.act={k:'move',m,g0:g,o0:[o[0],o[1],o[2]||0],moved:false}}
+  else{TL.act={k:'pan',x:e.clientX,y:e.clientY,g0:g,tap:true}}},{capture:true});
+ c.addEventListener('pointermove',e=>{if(!TL.on||!TL.ptr.has(e.pointerId))return;e.stopImmediatePropagation();TL.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});const A=TL.act;if(!A)return;
+  if(A.k==='pinch'&&TL.ptr.size===2){const[a,b]=[...TL.ptr.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);TL.d=Math.max(14,Math.min(220,A.z0*A.d0/Math.max(d,10)));return}
+  const g=tlGround(e.clientX,e.clientY);if(!g)return;
+  if(A.k==='move'){const[Px,Pz]=W(A.m.px,A.m.py);let wx=Px+A.o0[0]*S+(g.x-A.g0.x),wz=Pz+A.o0[1]*S+(g.z-A.g0.z);if(TL.snap){wx=Math.round(wx);wz=Math.round(wz)}
+   const nv=[(wx-Px)/S,(wz-Pz)/S,A.o0[2]];if(Math.abs(nv[0]-A.o0[0])+Math.abs(nv[1]-A.o0[1])>0.01)A.moved=true;tlSet(A.m,nv)}
+  else if(A.k==='pan'){if(Math.hypot(e.clientX-A.x,e.clientY-A.y)>6)A.tap=false;if(A.g0){TL.t.x-=g.x-A.g0.x;TL.t.z-=g.z-A.g0.z;tlCam(0);A.g0=tlGround(e.clientX,e.clientY)}}},{capture:true});
+ const up=e=>{if(!TL.on||!TL.ptr.has(e.pointerId))return;e.stopImmediatePropagation();TL.ptr.delete(e.pointerId);const A=TL.act;
+  if(A&&A.k==='move'&&!A.moved)TL.undo.pop();if(A&&A.k==='pan'&&A.tap&&TL.ptr.size===0)tlSelect(null);
+  if(TL.ptr.size===0)TL.act=null;else if(A&&A.k==='pinch')TL.act=null;tlInfo()};
+ c.addEventListener('pointerup',up,{capture:true});c.addEventListener('pointercancel',up,{capture:true});
+ c.addEventListener('wheel',e=>{if(!TL.on)return;e.preventDefault();tlZoom(e.deltaY>0?1.12:1/1.12)},{passive:false});
+ addEventListener('keydown',e=>{if(!TL.on)return;const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;e.stopImmediatePropagation();
+  if(e.code==='KeyR'||e.code==='KeyE'){tlBtn(e.shiftKey||e.code==='KeyE'?'rr':'rl')}else if(e.code==='KeyZ'&&(e.ctrlKey||e.metaKey))tlBtn('undo');else if(e.code==='Escape')tlBtn('cancel');else if(e.code==='Equal'||e.code==='NumpadAdd')tlZoom(1/1.2);else if(e.code==='Minus'||e.code==='NumpadSubtract')tlZoom(1.2)},true);
+ $('tlsel').addEventListener('change',()=>{const m=LM.find(q=>q.id===$('tlsel').value);tlSelect(m||null);if(m){const b=new THREE.Box3().setFromObject(m.g),cc=b.getCenter(new THREE.Vector3());TL.t.set(cc.x,0,cc.z);TL.d=Math.max(40,Math.min(160,b.getSize(new THREE.Vector3()).length()*1.6))}});
+ document.querySelectorAll('#tlbar button').forEach(b=>b.addEventListener('click',()=>tlBtn(b.dataset.a)))}
+const tlData=()=>{const o={};LM.forEach(m=>{const v=LAYOUT[m.id];if(v&&(v[0]||v[1]||v[2]))o[m.id]=v.length>2&&!v[2]?[v[0],v[1]]:v});return o};
+function tlBtn(a){const m=TL.sel;
+ if((a==='rl'||a==='rr')&&m){tlPush(m);const o=OFF(m.id);let r=(o[2]||0)+(a==='rl'?15:-15);r=((r+180)%360+360)%360-180;tlSet(m,[o[0],o[1],r])}
+ else if(a==='orig'&&m){tlPush(m);tlSet(m,[0,0,0])}
+ else if(a==='undo'){const u=TL.undo.pop();if(u){tlSelect(u[0]);tlSet(u[0],u[1])}}
+ else if(a==='snap'){TL.snap=!TL.snap;document.querySelector('#tlbar [data-a=snap]').textContent='Grid 1 m: '+(TL.snap?'ON':'OFF')}
+ else if(a==='view'){TL.yaw-=Math.PI/2}
+ else if(a==='code'){const t=JSON.stringify(tlData());const ta=$('tlcode');ta.value=t;ta.style.display='block';ta.select();
+  try{navigator.clipboard.writeText(t).then(()=>toast('Kode tata letak disalin','Kirim kode ini ke Claude supaya berlaku untuk semua pemain'),()=>toast('Kode tata letak','Salin teks di kotak lalu kirim ke Claude'))}catch(e){toast('Kode tata letak','Salin teks di kotak lalu kirim ke Claude')}}
+ else if(a==='cancel'){const old=JSON.parse(TL.snapBefore);Object.keys(LAYOUT).forEach(k=>delete LAYOUT[k]);Object.assign(LAYOUT,old);LM.forEach(lmApply);tlClose();toast('Perubahan dibatalkan','Tata letak kembali seperti semula')}
+ else if(a==='save'){try{localStorage.setItem(LKEY,JSON.stringify(tlData()))}catch(e){}tlClose();toast('Tata letak tersimpan ✓','Memuat ulang supaya papan nama & warga ikut pindah…');setTimeout(()=>location.reload(),900)}
+ tlInfo()}
+
+/* ---------- mode atur tata letak (lama, 2D) ---------- */
 const ed=$('ed'),ec=$('edc'),eg=ec.getContext('2d');let edScale=1,edDrag=null,edSel=null;const edPos={};
 function edOpen(){LM.forEach(m=>{const o=OFF(m.id);edPos[m.id]=[m.px+o[0],m.py+o[1]]});ed.classList.add('on');$('start').classList.add('hide');playing=false;edFit();edDraw()}
 function edFit(){const wrap=$('edwrap'),f=Math.min(wrap.clientWidth/IW,wrap.clientHeight/IH)*edScale;ec.width=Math.round(IW*f);ec.height=Math.round(IH*f);ec.style.width=ec.width+'px';ec.style.height=ec.height+'px';edDraw()}
@@ -1944,7 +2022,7 @@ $('edcopy').addEventListener('click',()=>{const t=JSON.stringify(edData());$('ed
  try{navigator.clipboard.writeText(t).then(()=>toast('Kode tata letak disalin','Kirim kode ini ke Claude untuk dipasang permanen'),()=>{})}catch(e){}});
 $('edsave').addEventListener('click',()=>{try{localStorage.setItem(LKEY,JSON.stringify(edData()))}catch(e){}location.reload()});
 $('edclose').addEventListener('click',()=>{ed.classList.remove('on');$('start').classList.remove('hide')});
-$('edopen').addEventListener('click',edOpen);addEventListener('resize',()=>ed.classList.contains('on')&&edFit());
+$('edopen').addEventListener('click',()=>tlOpen());addEventListener('resize',()=>ed.classList.contains('on')&&edFit());
 
 let zone=null;
 function zoneCheck(){const[a,b]=P2(pl.position.x,pl.position.z);let z=null;for(const q of ZONES)if(Math.hypot(a-q[2],b-q[3])<q[4]){z=q;break}
@@ -2128,14 +2206,14 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,0.0
  else routers.forEach(r=>r.led.visible=true);
  [pickB,trayB,...routers.map(r=>r.bc)].forEach(b=>{if(b.visible)b.children[0].rotation.z+=dt});
 
- camHit(p);cp.set(p.x+Math.sin(yaw)*Math.cos(pitch)*camD,p.y+1.6+Math.sin(pitch)*camD,p.z+Math.cos(yaw)*Math.cos(pitch)*camD);cam.position.lerp(cp,Math.min(1,dt*8));cam.lookAt(p.x,p.y+1.6,p.z);
- sun.position.set(p.x+40,80,p.z+25);sun.target.position.set(p.x,0,p.z);applyDay(dt,p);
+ if(TL.on)tlCam(dt);else{camHit(p);cp.set(p.x+Math.sin(yaw)*Math.cos(pitch)*camD,p.y+1.6+Math.sin(pitch)*camD,p.z+Math.cos(yaw)*Math.cos(pitch)*camD);cam.position.lerp(cp,Math.min(1,dt*8));cam.lookAt(p.x,p.y+1.6,p.z)}
+ {const q=TL.on?TL.t:p;sun.position.set(q.x+40,80,q.z+25);sun.target.position.set(q.x,0,q.z)}applyDay(dt,p);
  if((zt+=dt)>0.25){zt=0;if(playing)zoneCheck()}
  drawMM();mpDots();R.render(scene,cam)}
 refresh();requestAnimationFrame(loop);
 let loaded=false;function ready(){if(loaded)return;loaded=true;$('go').disabled=false;$('go').textContent='Mulai Jelajah';if(ed.classList.contains('on'))edDraw()}
 setTimeout(ready,8000);
-window.__dbg={hit,groundAt,inPool,HELI:()=>HELI,CAR:()=>CAR,FLY:()=>FLY,enterHeli,exitHeli,keys,HKEY,AD:()=>AD,adAct,camHit,camD:()=>camD,glbSlot,scene,cam,R,W,THREE,pl,ST:()=>ST,start,complete,npcs,routers,rings,gal,guests,LM,refresh,say,closeMenu,openMenu,edOpen,P2};
+window.__dbg={TL,tlOpen,tlPick,lmApply,LAYOUT,hit,groundAt,inPool,HELI:()=>HELI,CAR:()=>CAR,FLY:()=>FLY,enterHeli,exitHeli,keys,HKEY,AD:()=>AD,adAct,camHit,camD:()=>camD,glbSlot,scene,cam,R,W,THREE,pl,ST:()=>ST,start,complete,npcs,routers,rings,gal,guests,LM,refresh,say,closeMenu,openMenu,edOpen,P2};
 }}
 </script>
 </body>
