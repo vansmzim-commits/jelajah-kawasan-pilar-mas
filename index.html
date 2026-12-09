@@ -144,7 +144,7 @@ body.touch #chat{bottom:170px}
 <div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
 <div class="links"><button class="sbtn" id="edopen">🗺️ Atur tata letak fasilitas</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">v0.7.2 · multiplayer, chat & suara</div>
+<div id="load">v0.7.3 · multiplayer, chat & suara</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1336,7 +1336,7 @@ function rutinSpots(){if(!RUMAH)return[];RUMAH.G.updateMatrixWorld(true);const L
   mk('Mandi di shower 🚿','mandi',[4.1,3.4],[4.45,4.05],[-1,0],{src:L(4.62,4.05),y:0.1}),
   mk('Tidur di Kamar 1 😴','tidur',[-2.3,-2.6],[-3.55,-2.6],[1,0],{y:-0.08,bed:true}),mk('Tidur di Kamar 2 😴','tidur',[-2.3,1.6],[-3.55,1.6],[1,0],{y:-0.08,bed:true})]}
 let SPOTS=null;
-function startAct(s){if(ACT||!AD)return;if(CHAR!=='adela'){toast('Khusus Adela','Ganti karakter ke Adela di menu untuk '+s.name.replace(/ \S+$/,'').toLowerCase());return}const p=pl.position,clip={mandi:'Mandi',cuci:'CuciTangan',tidur:'Tidur'}[s.kind],dur={mandi:6,cuci:4,tidur:7}[s.kind];
+function startAct(s){if(ACT)return;if(!AD){toast('Khusus Adela','Ganti karakter ke Adela atau Adela dewasa di menu untuk '+s.name.replace(/ \S+$/,'').toLowerCase());return}const p=pl.position,clip={mandi:'Mandi',cuci:'CuciTangan',tidur:'Tidur'}[s.kind],dur={mandi:6,cuci:4,tidur:7}[s.kind];
  if(HELD&&s.kind!=='tidur'){HELD.parent&&HELD.parent.remove(HELD);HELD=null}
  ACT={s,clip,t:0,dur,back:p.clone()};p.set(s.stand.x,0,s.stand.z);pl.rotation.y=Math.atan2(s.face[0],s.face[1]);
  FX.g.visible=true;FX.drops.forEach(d=>{d.visible=s.kind!=='tidur';d.userData.v=-Math.random()*4;d.position.set((s.src||s.stand).x,9,(s.src||s.stand).z)});FX.bub.forEach(b=>b.visible=s.kind!=='tidur');FX.zz.forEach(z=>z.visible=s.kind==='tidur');
@@ -1354,15 +1354,16 @@ function actUpdate(dt,t){if(!ACT)return;const A=ACT,s=A.s,p=pl.position;A.t+=dt;
     tidur:()=>say('Adela','Hoaam… Selamat pagi! ☀️<br>Tidurnya nyenyak sekali. Ayo main lagi bersama Mochi!',[{t:'Ayo!',p:1}])})[k]()}}
 
 // Adela — karakter utama (model 3D + rig + animasi dari Adela.glb)
-let AD=null;
-function loadAdela(){const src=window.__EMB&&window.__EMB['adela.json'];
- (src?Promise.resolve(src):fetch('adela.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}))
- .then(t=>new THREE.GLTFLoader().parse(t,'',res=>{const m=res.scene;m.scale.setScalar(1.55);
+let AD=null;const RIGS={};
+function loadAdela(){loadRig('adela.json',1.55);loadRig('adela-dewasa.json',1.78)}
+function loadRig(f,scale){const src=window.__EMB&&window.__EMB[f];
+ (src?Promise.resolve(src):fetch(f).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}))
+ .then(t=>new THREE.GLTFLoader().parse(t,'',res=>{const m=res.scene;m.scale.setScalar(scale);m.visible=false;
   m.traverse(o=>{if(!o.isMesh)return;const s=o.material,c=s.color.clone().convertLinearToSRGB();if(s.map)s.map.encoding=THREE.LinearEncoding;
    o.material=new THREE.MeshLambertMaterial({map:s.map||null,color:s.map?0xffffff:c,skinning:!!o.isSkinnedMesh});o.castShadow=true;o.frustumCulled=false;o.userData.nc=true});
   m.userData.nc=true;pl.add(m);const mx=new THREE.AnimationMixer(m),A={};
   res.animations.forEach(c=>{A[c.name.replace('Adela_','')]=mx.clipAction(c)});if(A.Jump){A.Jump.setLoop(THREE.LoopOnce);A.Jump.clampWhenFinished=true}
-  AD={m,mx,A,cur:null,clips:res.animations};adAct('Idle');applyChar()},e=>console.warn('Adela gagal dibaca',e))).catch(e=>console.warn('Adela gagal dimuat',e))}
+  RIGS[f]={m,mx,A,cur:null,clips:res.animations,f};applyChar()},e=>console.warn(f+' gagal dibaca',e))).catch(e=>console.warn(f+' gagal dimuat',e))}
 function adAct(n,ts=1){if(!AD||!AD.A[n])return;const a=AD.A[n];a.timeScale=ts;if(AD.cur===n)return;const prev=AD.A[AD.cur];
  a.reset();a.enabled=true;a.setEffectiveWeight(1);if(n==='Jump')a.time=a.getClip().duration*0.28;a.play();if(prev)prev.crossFadeTo(a,0.18,false);AD.cur=n}
 {const[x,z]=W(298,537);pl.position.set(x+8.1,0,z-0.9);pl.rotation.y=Math.PI/2}
@@ -1479,7 +1480,8 @@ function bintangBoy(){const g=new THREE.Group(),SK=0xe9b98f,BK=0x15161a,RD=0xd72
  g.userData.limbs=[leg(-0.17,-1),leg(0.17,1),arm(-0.48,BL),arm(0.48,RD)];
  g.scale.setScalar(0.84);return g}
 const CHARS=[
- {id:'adela',n:'Adela',r:'Karakter utama',look:{shirt:0xeef0f6,pants:0x5b7fc0,hair:0x1c1410,sleeve:0x1f2b6b},c:[0xeef0f6,0x1f2b6b]},
+ {id:'adela',n:'Adela',r:'Karakter utama',rig:'adela.json',look:{shirt:0xeef0f6,pants:0x5b7fc0,hair:0x1c1410,sleeve:0x1f2b6b},c:[0xeef0f6,0x1f2b6b]},
+ {id:'adela-dewasa',n:'Adela dewasa',r:'Adela versi remaja',rig:'adela-dewasa.json',look:{shirt:0xf4c4d2,pants:0x9bb6da,hair:0x0f0c0b,sleeve:0xf4c4d2},c:[0xf4c4d2,0x9bb6da]},
  {id:'bintang-bola',n:'Bintang',r:'Anak pemain bola',build:bintangBoy,short:true,c:[0x15161a,0xd7263d]},
  {id:'adam-kecil',n:'Adam',r:'Anak helm balon',kid:{shirt:0xe8bc95,pants:0x2f3136,cuff:0x25272b,s:0.86},c:[0xe8bc95,0x1e1f24]},
  {id:'adela-kecil',n:'Alya',r:'Anak helm balon',kid:{shirt:0xeef0f6,sleeve:0x1f2b6b,collar:0x1f2b6b,pants:0x5b7fc0,longHair:true,s:0.72},c:[0xeef0f6,0x1e1f24]},
@@ -1509,7 +1511,7 @@ function buildChar(c){if(c.pingo){const P=mkPingo(1.05),d=()=>new THREE.Object3D
  return c.build?c.build():c.kid?kidEgg(c.kid):human(c.look)}
 let CHAR='adela';try{const s=localStorage.getItem('pilarmas-karakter');if(s&&CHBY[s])CHAR=s}catch(e){}
 function applyChar(){const c=CHBY[CHAR];pl.remove(bd);bd=buildChar(c);pl.add(bd);[legL,legR,armL,armR]=bd.userData.limbs;
- const useAd=CHAR==='adela'&&!!AD;if(AD)AD.m.visible=useAd;bd.visible=!useAd}
+ Object.values(RIGS).forEach(R=>R.m.visible=false);AD=(c.rig&&RIGS[c.rig])||null;if(AD){AD.m.visible=true;AD.mx.stopAllAction();AD.cur=null;adAct('Idle')}bd.visible=!AD}
 function charList(){const el=$('chars');if(!el)return;const hx=n=>'#'+n.toString(16).padStart(6,'0');
  el.innerHTML=CHARS.map(c=>{const l=c.look||{},a=c.c||[l.shirt,l.hat||l.hair||l.pants];
   return`<button type="button" data-id="${c.id}" class="${c.id===CHAR?'on':''}" aria-pressed="${c.id===CHAR}"><i class="av" style="background:${hx(a[0])};border-color:${hx(a[1])}"></i>${c.n}<small>${c.r}</small></button>`}).join('')}
@@ -1891,13 +1893,13 @@ function wave(){if(!playing||ACT||DRIVE)return;waveN++;window.__petT=1.8;mpSend(
 $('waveBtn').addEventListener('pointerdown',e=>e.stopPropagation());$('waveBtn').addEventListener('click',e=>{e.stopPropagation();wave()});
 function dropAv(a){scene.remove(a.g);if(a.car)scene.remove(a.car);a.lb.material.map.dispose();a.lb.material.dispose()}
 function clearAv(){MP.av.forEach(dropAv);MP.av.clear();mpOnline()}
-function avAdela(a){if(a.ad||!AD||!THREE.SkeletonUtils)return;let m;try{m=THREE.SkeletonUtils.clone(AD.m)}catch(e){a.noAd=true;return}
+function avAdela(a){const R=RIGS[a.rig];if(a.ad||!R||!THREE.SkeletonUtils)return;let m;try{m=THREE.SkeletonUtils.clone(R.m)}catch(e){a.noAd=true;return}
  m.visible=true;m.position.y=0;m.traverse(o=>{if(o.isMesh)o.frustumCulled=false});a.g.add(m);a.body.visible=false;
- const mx=new THREE.AnimationMixer(m),A={};AD.clips.forEach(c=>{A[c.name.replace('Adela_','')]=mx.clipAction(c)});if(A.Jump){A.Jump.setLoop(THREE.LoopOnce);A.Jump.clampWhenFinished=true}
+ const mx=new THREE.AnimationMixer(m),A={};R.clips.forEach(c=>{A[c.name.replace('Adela_','')]=mx.clipAction(c)});if(A.Jump){A.Jump.setLoop(THREE.LoopOnce);A.Jump.clampWhenFinished=true}
  a.ad={m,mx,A,cur:null}}
 function avAct(a,n,ts){const D=a.ad,x=D.A[n];if(!x)return;x.timeScale=ts;if(D.cur===n)return;const prev=D.A[D.cur];x.reset();x.enabled=true;x.setEffectiveWeight(1);x.play();if(prev)prev.crossFadeTo(x,0.18,false);D.cur=n}
 function mkAv(cid,nick){const c=CHBY[cid],g=new THREE.Group();g.userData.nc=true;scene.add(g);const body=buildChar(c);g.add(body);
- const a={cid,nick,g,body,l:body.userData.limbs,ad:null,init:false,walk:0,wv:0,wn:null,car:null,tgt:null};
+ const a={cid,rig:c.rig,nick,g,body,l:body.userData.limbs,ad:null,init:false,walk:0,wv:0,wn:null,car:null,tgt:null};
  a.lb=label(nick,c.n,2.4);a.lb.position.y=c.kid||c.short?2.8:c.pingo?2.6:3.0;g.add(a.lb);return a}
 function mpPeers(peers){const seen=new Set();
  for(const p of peers){if(p.sameTab||p.kind!=='viewer')continue;const s=p.presence||{};if(typeof s.c!=='string'||!Array.isArray(s.p)||s.p.length!==3)continue;seen.add(p.peer);
@@ -1927,7 +1929,7 @@ function mpUpdate(dt,t){if(!MP.ch)return;mpSend(false);voiceVol();
   if(drive){if(!a.car){a.car=CAR.g.clone(true);a.car.traverse(o=>{if(o.isSprite)o.visible=false});scene.add(a.car)}a.car.visible=true;a.car.position.x=g.position.x;a.car.position.z=g.position.z;a.car.rotation.y=g.rotation.y}
   else if(a.car)a.car.visible=false;
   const sw=s.s===1,mv=sp>0.6,an=typeof s.a==='string'?s.a:'Idle';
-  if(a.cid==='adela'&&!a.ad&&!a.noAd)avAdela(a);
+  if(a.rig&&!a.ad&&!a.noAd)avAdela(a);
   if(a.ad){const n=a.wv>0?'Wave':(a.ad.A[an]?an:'Idle'),ts=n==='Walk'?1.5:n==='Run'?1.4:n==='Swim'?(mv?1.3:0.6):1;a.ad.m.position.y=sw?-0.15:0;avAct(a,n,ts);a.ad.mx.update(dt)}
   else{const b=a.body,L=a.l;b.rotation.x+=((sw?1.25:0)-b.rotation.x)*Math.min(1,dt*8);
    if(sw){L[0].rotation.x=Math.sin(t/(mv?90:200))*0.45;L[1].rotation.x=-L[0].rotation.x;L[2].rotation.x=-1.6+Math.sin(t/300)*0.5;L[3].rotation.x=-1.6-Math.sin(t/300)*0.5}
