@@ -133,7 +133,7 @@ body.dlg #joy{display:none}
 <div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
 <div class="links"><button class="sbtn" id="edopen">🗺️ Atur tata letak fasilitas</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">v0.6.1 · multiplayer online, pilih karakter & Bintang</div>
+<div id="load">v0.6.3 · multiplayer online, pilih karakter & Bintang</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1406,6 +1406,38 @@ const bintangJersey=cv(256,256,(g,w,h)=>{g.fillStyle='#15161a';g.fillRect(0,0,w,
  g.fillStyle='#d7263d';g.fillRect(70,128,116,10);g.fillStyle='#1d4ed8';g.fillRect(70,140,116,4)});
 const bintangBack=cv(256,256,(g,w,h)=>{g.fillStyle='#15161a';g.fillRect(0,0,w,h);g.fillStyle='#d9a521';g.font='900 120px Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('7',128,140);
  g.font='900 34px Nunito,sans-serif';g.fillText('BINTANG',128,46)});
+// Bulan: anak perempuan (rambut cokelat tua panjang lurus, kaus putih-mint lengan ruffle bergambar es krim, jogger pink, sepatu velcro pink-lilac, anting kecil)
+const bulanTee=cv(256,256,(g,w,h)=>{g.fillStyle='#e8efe9';g.fillRect(0,0,w,h);
+ g.fillStyle='#f2b24c';g.beginPath();g.moveTo(98,120);g.lineTo(158,120);g.lineTo(128,220);g.closePath();g.fill();
+ g.strokeStyle='#c98a2c';g.lineWidth=3;for(let i=0;i<5;i++){g.beginPath();g.moveTo(100+i*13,120);g.lineTo(128+i*6,210);g.stroke();g.beginPath();g.moveTo(156-i*13,120);g.lineTo(128-i*6,210);g.stroke()}
+ g.fillStyle='#f06aa0';g.beginPath();g.ellipse(128,108,36,24,0,0,7);g.fill();g.fillStyle='#8ec9ef';g.beginPath();g.ellipse(124,76,30,24,0,0,7);g.fill();
+ g.fillStyle='#fff';[[112,70],[134,82],[120,98],[140,104]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,3,0,7);g.fill()});
+ g.fillStyle='#f5a524';g.beginPath();g.arc(170,104,11,0,7);g.fill();g.beginPath();g.arc(100,52,10,0,7);g.fill();g.fillStyle='#3b2416';[[167,102],[173,102],[97,50],[103,50]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,1.6,0,7);g.fill()})});
+function bulanGirl(){const g=new THREE.Group(),SK=0xf2c9a8,TE=0xe8efe9,PK=0xec8fb0,PD=0xdb7199,HR=0x33201a,SH=0xdcc6ee,WH=0xfbf8f6;
+ const B=(par,sx,sy,sz,c,x,y,z)=>{const m=new THREE.Mesh(box,typeof c==='number'?mat(c):c);m.scale.set(sx,sy,sz);m.position.set(x,y,z);m.castShadow=true;par.add(m);return m};
+ const Sp=(par,r,c,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),mat(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;par.add(m);return m};
+ const tm=mat(TE),tf=new THREE.MeshLambertMaterial({map:bulanTee});
+ const t=new THREE.Mesh(box,[tm,tm,tm,tm,tf,tm]);t.scale.set(0.68,0.66,0.4);t.position.set(0,1.45,0);t.castShadow=true;g.add(t);
+ B(g,0.64,0.3,0.38,PK,0,1.0,0);B(g,0.66,0.06,0.4,PD,0,1.14,0);
+ const nk=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.1,0.14,10),mat(SK));nk.position.y=1.82;g.add(nk);
+ Sp(g,0.31,SK,0,2.06,0);{const f=new THREE.Mesh(faceG,faceM);f.position.set(0,2.06,0);f.scale.setScalar(1.03);g.add(f)}
+ [-1,1].forEach(s=>{Sp(g,0.065,SK,s*0.305,2.02,-0.01,0.6,1,0.8);Sp(g,0.018,0xffffff,s*0.325,1.96,0.01)});
+ // rambut: atas berbelah tengah, panjang lurus ke punggung, helai depan bahu
+ const hb=new THREE.Mesh(hairG,mat(HR));hb.scale.set(1.08,1.1,1.1);hb.position.set(0,2.1,-0.02);g.add(hb);
+ Sp(g,0.32,HR,0,2.08,-0.08,1.05,1,1);
+ [-1,1].forEach(s=>{const m=Sp(g,0.19,HR,s*0.12,2.23,0.11,1.15,0.42,0.95);m.rotation.z=s*0.22;m.rotation.x=-0.25});
+ B(g,0.62,0.95,0.14,HR,0,1.72,-0.22);B(g,0.5,0.12,0.12,HR,0,1.24,-0.24);
+ [-1,1].forEach(s=>{B(g,0.14,0.7,0.2,HR,s*0.31,1.85,-0.02);B(g,0.1,0.38,0.14,HR,s*0.27,1.52,0.1)});
+ // lengan kaus + ruffle
+ const ruf=new THREE.CylinderGeometry(0.15,0.21,0.1,14,1,true);
+ const arm=x=>{const a=new THREE.Group();a.position.set(x,1.7,0);g.add(a);B(a,0.23,0.2,0.25,TE,0,-0.08,0);
+  const r=new THREE.Mesh(ruf,new THREE.MeshLambertMaterial({color:TE,side:THREE.DoubleSide}));r.position.y=-0.2;r.castShadow=true;a.add(r);
+  B(a,0.15,0.38,0.16,SK,0,-0.4,0);Sp(a,0.09,SK,0,-0.63,0.01);return a};
+ // kaki: jogger pink + manset, sepatu velcro lilac sol putih
+ const leg=x=>{const l=new THREE.Group();l.position.set(x,0.85,0);g.add(l);B(l,0.29,0.6,0.3,PK,0,-0.28,0);B(l,0.24,0.09,0.25,PD,0,-0.62,0);
+  B(l,0.25,0.12,0.36,SH,0,-0.73,0.05);B(l,0.26,0.05,0.38,WH,0,-0.81,0.05);[-0.71,-0.67].forEach(y=>B(l,0.255,0.03,0.13,WH,0,y,0.12));return l};
+ g.userData.limbs=[leg(-0.16),leg(0.16),arm(-0.46),arm(0.46)];
+ g.scale.setScalar(0.8);return g}
 function bintangBoy(){const g=new THREE.Group(),SK=0xe9b98f,BK=0x15161a,RD=0xd7263d,BL=0x1d4ed8,WH=0xf5f5f5,HR=0x141110;
  const B=(par,sx,sy,sz,c,x,y,z)=>{const m=new THREE.Mesh(box,typeof c==='number'?mat(c):c);m.scale.set(sx,sy,sz);m.position.set(x,y,z);m.castShadow=true;par.add(m);return m};
  const Sp=(par,r,c,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),mat(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;par.add(m);return m};
@@ -1439,18 +1471,18 @@ const CHARS=[
  {id:'adela',n:'Adela',r:'Karakter utama',look:{shirt:0xeef0f6,pants:0x5b7fc0,hair:0x1c1410,sleeve:0x1f2b6b},c:[0xeef0f6,0x1f2b6b]},
  {id:'bintang-bola',n:'Bintang',r:'Anak pemain bola',build:bintangBoy,short:true,c:[0x15161a,0xd7263d]},
  {id:'adam-kecil',n:'Adam',r:'Anak helm balon',kid:{shirt:0xe8bc95,pants:0x2f3136,cuff:0x25272b,s:0.86},c:[0xe8bc95,0x1e1f24]},
- {id:'adela-kecil',n:'Adela kecil',r:'Anak helm balon',kid:{shirt:0xeef0f6,sleeve:0x1f2b6b,collar:0x1f2b6b,pants:0x5b7fc0,longHair:true,s:0.72},c:[0xeef0f6,0x1e1f24]},
+ {id:'adela-kecil',n:'Alya',r:'Anak helm balon',kid:{shirt:0xeef0f6,sleeve:0x1f2b6b,collar:0x1f2b6b,pants:0x5b7fc0,longHair:true,s:0.72},c:[0xeef0f6,0x1e1f24]},
  {id:'pingo',n:'Pingo',r:'Maskot kedai',pingo:true,c:[0xffffff,0x1f2937]},
  {id:'sakil',n:'Sakil',r:'Sopir Hydro',look:{shirt:0x0ea5e9,pants:0x1f2937,hat:0x1d4ed8}},
- {id:'bulan',n:'Bulan',r:'Tutor HD Star',look:{shirt:0xfacc15,pants:0x1e3a8a,hair:0x1a1a1a,sleeve:0xfacc15}},
+ {id:'bulan',n:'Bulan',r:'Tutor HD Star',build:bulanGirl,short:true,c:[0xe8efe9,0xec8fb0]},
  {id:'adel',n:'Adel',r:'Instruktur GHS',look:{shirt:0x8b2331,pants:0x111827,hair:0x2b1d14,sleeve:0x8b2331}},
  {id:'nabil',n:'Nabil',r:'Teknisi Globe.Net',look:{shirt:0x16a34a,pants:0x374151,hat:0x111827}},
- {id:'adam',n:'Adam',r:'Penjaga kolam',look:{shirt:0xdc2626,pants:0x1d4ed8,hat:0xfacc15}},
+ {id:'adam',n:'Bang Asep',r:'Penjaga kolam',look:{shirt:0xdc2626,pants:0x1d4ed8,hat:0xfacc15}},
  {id:'nara',n:'Kak Nara',r:'Kasir kedai',look:{shirt:0xe3172d,pants:0x1f2937,hat:0xffffff}},
  {id:'rani',n:'Teh Rani',r:'Kasir Cafeteria',look:{shirt:0x1b1c1f,pants:0x3f3f46,hat:0x1b1c1f}},
  {id:'ratna',n:'Bu Ratna',r:'Raja Coffee',look:{shirt:0xec4899,pants:0x1f2937,hair:0x1c1410}},
  {id:'sinta',n:'Kak Sinta',r:'Resepsionis GHS',look:{shirt:0x111111,pants:0x1f2937,hair:0x1c1410}},
- {id:'bintang',n:'Bintang (tamu)',r:'Tamu',look:{shirt:0x7c3aed,pants:0x1f2937,hair:0x111111}},
+ {id:'bintang',n:'Dimas',r:'Tamu',look:{shirt:0x7c3aed,pants:0x1f2937,hair:0x111111}},
  {id:'hendra',n:'Pak Hendra',r:'Tamu',look:{shirt:0xf97316,pants:0x334155,hat:0x78350f}},
  {id:'nisa',n:'Teh Nisa',r:'Tamu',look:{shirt:0x14b8a6,pants:0x1f2937,hair:0x3b2314}},
  {id:'ani',n:'Bu Ani',r:'Pengunjung',look:{shirt:0xef4444,pants:0x1f2937,hair:0x111111}},
@@ -1473,7 +1505,7 @@ function charList(){const el=$('chars');if(!el)return;const hx=n=>'#'+n.toString
 function setChar(id){if(!CHBY[id]||ACT||DRIVE)return;CHAR=id;try{localStorage.setItem('pilarmas-karakter',id)}catch(e){}applyChar();charList();if(window.__mpSend)window.__mpSend(true)}
 $('chars').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)setChar(b.dataset.id)});
 applyChar();charList();
-// anak berhelm balon hitam (sesuai foto): Adam & Adela
+// anak berhelm balon hitam (sesuai foto): Adam & Alya
 function kidEgg(o){const g=human({shirt:o.shirt,pants:o.pants,skin:0xe8bc95,hair:0x1c1410,sleeve:o.sleeve?0xe8bc95:undefined});const[legL,legR,armL,armR]=g.userData.limbs;
  const hood=new THREE.Mesh(new THREE.SphereGeometry(1,20,16),new THREE.MeshPhongMaterial({color:0x1e1f24,shininess:60,specular:0x555555}));hood.scale.set(0.5,0.56,0.48);hood.position.set(0,2.52,0.02);hood.castShadow=true;g.add(hood);
  const rim=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.05,8,20),mat(0x16171b));rim.rotation.x=Math.PI/2;rim.position.y=2.0;g.add(rim);
@@ -1521,9 +1553,9 @@ const KASIR=(()=>{const[x,z]=KEDAI.L(1.0,-2.2),g=human({shirt:0xe3172d,pants:0x1
 
 // ---- NPC anak berjalan: Adam (bertelanjang dada, celana jogger abu gelap) & Adela (kaus raglan putih-navy, celana biru) — helm balon hitam
 const KIDS=[npc({name:'Adam',role:'Anak · helm balon hitam',at:[333,505],path:[[333,505],[336,588]],build:()=>kidEgg({shirt:0xe8bc95,pants:0x2f3136,cuff:0x25272b,s:0.86}),
-  talk:()=>say('Adam','Hai! Aku Adam. 🎈 Helm balonku empuk sekali, lho!<br>Aku sedang jalan-jalan sama adikku, Adela.',[{t:'Seru!',p:1}])}),
- npc({name:'Adela',role:'Anak · helm balon hitam',at:[341,512],path:[[341,512],[344,592]],build:()=>kidEgg({shirt:0xeef0f6,sleeve:0x1f2b6b,collar:0x1f2b6b,pants:0x5b7fc0,longHair:true,s:0.72}),
-  talk:()=>say('Adela','Halo! Namaku juga Adela, sama sepertimu! 😄<br>Ayo main bareng kakakku Adam!',[{t:'Ayo!',p:1}])})];
+  talk:()=>say('Adam','Hai! Aku Adam. 🎈 Helm balonku empuk sekali, lho!<br>Aku sedang jalan-jalan sama adikku, Alya.',[{t:'Seru!',p:1}])}),
+ npc({name:'Alya',role:'Anak · helm balon hitam',at:[341,512],path:[[341,512],[344,592]],build:()=>kidEgg({shirt:0xeef0f6,sleeve:0x1f2b6b,collar:0x1f2b6b,pants:0x5b7fc0,longHair:true,s:0.72}),
+  talk:()=>say('Alya','Halo Adela! Aku Alya. 😄<br>Ayo main bareng kakakku Adam!',[{t:'Ayo!',p:1}])})];
 // ===== Kendaraan lapis baja pemburu tornado (bisa dinaiki & dikendalikan)
 let DRIVE=false;
 const CAR=(()=>{const g=new THREE.Group();g.userData.nc=true;scene.add(g);
@@ -1647,15 +1679,15 @@ function pingoUpdate(dt,t,p){const P=PINGO,g=P.g,dp=Math.hypot(p.x-g.position.x,
  if(heldT>0){heldT-=dt;if(heldT<=0&&HELD){HELD.parent&&HELD.parent.remove(HELD);HELD=null}}
  if(KEDAI){const v=KEDAI.G.worldToLocal(KEDAI.v.copy(p));KEDAI.roof.visible=!(Math.abs(v.x)<5.05&&Math.abs(v.z)<3.05)}}
 
-const NAME={hydro:'Sakil',hd:'Bulan',gh:'Adel',net:'Nabil',pool:'Adam'};
+const NAME={hydro:'Sakil',hd:'Bulan',gh:'Adel',net:'Nabil',pool:'Bang Asep'};
 npc({mission:'hydro',name:'Sakil',role:'Sopir Hydro Pilar Mas',at:sh('depot',828,578),look:{shirt:0x0ea5e9,pants:0x1f2937,hat:0x1d4ed8},talk:()=>talkHydro()});
-npc({mission:'hd',name:'Bulan',role:'Tutor HD Star Course',at:sh('saung-bambu-2',560,336),look:{shirt:0xfacc15,pants:0x1e3a8a,hair:0x1a1a1a,sleeve:0xfacc15},talk:()=>talkHD()});
+npc({mission:'hd',name:'Bulan',role:'Tutor HD Star Course',at:sh('saung-bambu-2',560,336),build:bulanGirl,talk:()=>talkHD()});
 npc({mission:'gh',name:'Adel',role:'Instruktur Global Hospitality',at:sh('laguna',405,745),look:{shirt:0x8b2331,pants:0x111827,hair:0x2b1d14,sleeve:0x8b2331},talk:()=>talkGH()});
 npc({mission:'net',name:'Nabil',role:'Teknisi Globe.Net',at:sh('kantor',690,1012),look:{shirt:0x16a34a,pants:0x374151,hat:0x111827},talk:()=>talkNet()});
-npc({mission:'pool',name:'Adam',role:'Penjaga Kolam Renang',at:[560,592],look:{shirt:0xdc2626,pants:0x1d4ed8,hat:0xfacc15},talk:()=>talkPool()});
+npc({mission:'pool',name:'Bang Asep',role:'Penjaga Kolam Renang',at:[560,592],look:{shirt:0xdc2626,pants:0x1d4ed8,hat:0xfacc15},talk:()=>talkPool()});
 // tamu untuk misi Global Hospitality
 const ORD=[['Kopi Susu','Here is your coffee. Enjoy!'],['Es Teh Manis','Here is your iced tea. Enjoy!'],['Bakso','Here is your bakso. Enjoy your meal!']];
-const guests=[sh('cafe-gazebo',449,507),sh('saung-pelangi',612,545),sh('saung-bundar',512,852)].map((at,i)=>npc({guest:i,name:['Bintang','Pak Hendra','Teh Nisa'][i],role:'Tamu · pesan '+ORD[i][0],at,
+const guests=[sh('cafe-gazebo',449,507),sh('saung-pelangi',612,545),sh('saung-bundar',512,852)].map((at,i)=>npc({guest:i,name:['Dimas','Pak Hendra','Teh Nisa'][i],role:'Tamu · pesan '+ORD[i][0],at,
  look:[{shirt:0x7c3aed,pants:0x1f2937,hair:0x111111},{shirt:0xf97316,pants:0x334155,hat:0x78350f},{shirt:0x14b8a6,pants:0x1f2937,hair:0x3b2314}][i],talk:()=>talkGuest(i)}));
 // pengunjung yang berjalan-jalan
 const LINES=['Kolamnya seru, airnya jernih banget!','Habis renang paling enak ngopi di Raja Coffee.','Anak saya les di HD Star, sekarang berani ngobrol pakai bahasa Inggris.',
@@ -1758,7 +1790,7 @@ function talkNet(){const s=ST.net;if(s.s===2)return say(NAME.net,'Mantap! Semua 
  offer('net','Waduh, 4 router Globe.Net di kawasan mati. Tolong datangi tiap router dan tunggu di dekatnya sampai lampunya hijau.','Siap, saya cek!')}
 function talkPool(){const s=ST.pool;if(s.s===2)return say(NAME.pool,'Jago renang juga ya! Tetap hati-hati dan jangan lari di pinggir kolam.');
  if(ST.active==='pool')return say(NAME.pool,`Pelampung terkumpul ${s.got.length}/6. Masuk saja ke air, kamu otomatis berenang.`);
- offer('pool','Hai! Saya Adam, penjaga kolam. Ada 6 pelampung oranye mengambang di kolam. Berenang dan ambil semuanya, ya!','Ayo renang!')}
+ offer('pool','Hai! Saya Bang Asep, penjaga kolam. Ada 6 pelampung oranye mengambang di kolam. Berenang dan ambil semuanya, ya!','Ayo renang!')}
 function serve(i){ST.gh.served.push(i);save();refresh();toast(ORD[i][1],guests[i].name+' menerima '+ORD[i][0]);if(ST.gh.served.length===3)complete('gh')}
 function talkGuest(i){const s=ST.gh;if(s.served.includes(i))return say(guests[i].name,'Terima kasih, enak sekali! Thank you.');
  if(ST.active==='gh'&&s.tray)return serve(i);say(guests[i].name,`Saya lagi menunggu ${ORD[i][0]} dari Raja Coffee.`)}
