@@ -1,5 +1,6 @@
 # Riwayat versi
 
+- **v0.7.0**: Multiplayer untuk semua pemegang link: versi GitHub Pages memakai sinkron P2P (WebRTC, Trystero + relay Nostr publik, tanpa akun/server). Di claude.ai tetap memakai room bawaan.
 - **v0.6.4**: Adela tampil baru sesuai lembar karakter: rambut hitam sebahu berponi, kaus biru muda bergambar kelinci & balon, jeans lebar, sandal slide krem. Model dibangun ulang dengan build_adela.py (rig & 9 animasi tetap). FBX UE5 belum diperbarui.
 - **v0.6.3**: Bulan tampil baru (rambut cokelat panjang, kaus es krim lengan ruffle, jogger pink, sepatu velcro).
 - **v0.6.2**: Nama kembar diganti: tamu Bintang jadi Dimas, penjaga kolam Adam jadi Bang Asep, Adela kecil jadi Alya.

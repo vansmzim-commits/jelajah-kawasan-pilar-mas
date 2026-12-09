@@ -133,7 +133,7 @@ body.dlg #joy{display:none}
 <div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
 <div class="links"><button class="sbtn" id="edopen">🗺️ Atur tata letak fasilitas</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">v0.6.4 · multiplayer online, pilih karakter & Bintang</div>
+<div id="load">v0.7.0 · multiplayer online, pilih karakter & Bintang</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1863,7 +1863,7 @@ $('talk').addEventListener('pointerdown',e=>e.stopPropagation());$('talk').addEv
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 let last=performance.now(),walk=0,zt=0,swim=false,rp=0;const cp=new THREE.Vector3();
 /* ---------- multiplayer: room claude.ai (posisi tiap pemain lewat presence) ---------- */
-const MP={room:null,ch:null,code:'',nick:'',av:new Map(),unsub:null,last:0,sent:'',tok:0};
+const MP={room:null,ch:null,code:'',nick:'',av:new Map(),unsub:null,last:0,sent:'',tok:0,p2p:false};
 const cleanNick=s=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g,'').trim().slice(0,16);
 const cleanCode=s=>String(s||'').toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9_.-]/g,'').replace(/^[^a-z0-9]+/,'').slice(0,40);
 try{MP.nick=cleanNick(localStorage.getItem('pilarmas-nama'));MP.code=cleanCode(localStorage.getItem('pilarmas-room'))}catch(e){}
@@ -1897,11 +1897,11 @@ function mpPeers(peers){const seen=new Set();
 async function mpJoin(){if(!MP.room)return;const tok=++MP.tok,code=MP.code;
  if(MP.unsub){MP.unsub();MP.unsub=null}if(MP.ch&&MP.ch!==MP.room)MP.ch.leave().catch(()=>{});MP.ch=null;MP.sent='';clearAv();
  let ch=MP.room,note='';
- if(code){mpStatus('Masuk room “'+code+'”…');try{ch=await MP.room.join(code)}catch(e){ch=MP.room;note=' (room “'+code+'” gagal dibuka, pindah ke room umum)'}}
+ if(code||MP.p2p){mpStatus('Masuk room “'+(code||'umum')+'”…');try{ch=await MP.room.join(code||'umum')}catch(e){if(MP.p2p){mpStatus('Gagal tersambung ke jaringan multiplayer. Main sendiri tetap bisa.');return}ch=MP.room;note=' (room “'+code+'” gagal dibuka, pindah ke room umum)'}}
  if(tok!==MP.tok){if(ch!==MP.room)ch.leave().catch(()=>{});return}
  MP.ch=ch;if(note){MP.code=''}
  MP.unsub=ch.onPeers(c=>mpPeers(c.peers),e=>{if(tok!==MP.tok)return;MP.ch=null;clearAv();mpStatus('Multiplayer terputus ('+((e&&e.code)||'galat')+'). Game tetap bisa dimainkan sendiri.')});
- mpSend(true);mpPeers(ch.peers());mpOnline();mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka game ini dengan kode room yang sama akan muncul di dunia yang sama.')}
+ mpSend(true);mpPeers(ch.peers());mpOnline();mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka link game ini dengan kode room yang sama akan muncul di dunia yang sama'+(MP.p2p?' (butuh beberapa detik untuk saling menemukan).':'.'))}
 $('nick').addEventListener('input',()=>{MP.nick=cleanNick($('nick').value);try{localStorage.setItem('pilarmas-nama',MP.nick)}catch(e){}mpSend(true)});
 $('rcode').addEventListener('change',()=>{const c=cleanCode($('rcode').value);$('rcode').value=c;if(c===MP.code&&MP.ch)return;MP.code=c;try{localStorage.setItem('pilarmas-room',c)}catch(e){}mpJoin()});
 function mpUpdate(dt,t){if(!MP.ch)return;mpSend(false);
@@ -1925,8 +1925,19 @@ function mpUpdate(dt,t){if(!MP.ch)return;mpSend(false);
    const P=b.userData.pingo;if(P){P.body.rotation.z=mv&&!sw?Math.sin(a.walk)*0.14:0;P.fl[0].rotation.z=a.wv>0?-1.9-Math.sin(t/120)*0.5:-0.12}}
   a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}
 function mpDots(){for(const a of MP.av.values())if(a.init)dot(a.g.position.x,a.g.position.z,'#f472b6',5,'#ffffff')}
+// Di luar claude.ai (mis. GitHub Pages): sinkron P2P WebRTC lewat Trystero (sinyal relay Nostr publik, tanpa akun/server)
+async function p2pRoom(){const T=await import('./trystero.js'),APP='vansmzim-commits/jelajah-kawasan-pilar-mas';
+ const mk=name=>{const r=T.joinRoom({appId:APP,identity:'none',maxUsers:30},'room-'+name),st=r.makeUserState('p',{}),peers=new Map(),subs=[];let mine={};
+  const snap=()=>[{peer:'me',sameTab:true,kind:'viewer',presence:mine},...[...peers].map(([k,v])=>({peer:k,sameTab:false,kind:'viewer',presence:v}))];
+  const fire=()=>{const p=snap();subs.forEach(f=>{try{f({peers:p})}catch(e){console.warn(e)}})};
+  st.onChange((v,c)=>{if(!c||c.self)return;if(c.removed||c.online===false||!v||typeof v!=='object')peers.delete(c.userId);else peers.set(c.userId,v);fire()});
+  if(r.onUserLeave)r.onUserLeave(c=>{if(c&&peers.delete(c.userId))fire()});
+  return{presence:p=>{mine=Object.assign({},mine,p);return Promise.resolve(st.set(mine))},peers:snap,
+   onPeers:f=>{subs.push(f);setTimeout(fire,0);return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}},leave:()=>Promise.resolve(r.leave())}};
+ return{join:async n=>mk(n)}}
 (async()=>{let C=null;for(let i=0;i<40&&!C;i++){if(window.claude&&typeof window.claude.use==='function')C=window.claude;else await new Promise(r=>setTimeout(r,100))}
- if(!C){mpStatus('Multiplayer aktif saat game dibuka di claude.ai. Main sendiri tetap bisa.');return}
+ if(!C){if(!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)){try{MP.room=await p2pRoom();MP.p2p=true;mpJoin();return}catch(e){console.warn('P2P gagal',e)}}
+  mpStatus('Multiplayer belum bisa tersambung di sini. Main sendiri tetap bisa.');return}
  let room=null;try{room=await C.use('room')}catch(e){}
  if(!room){mpStatus('Multiplayer belum bisa tersambung di akun ini. Main sendiri tetap bisa.');return}
  MP.room=room;mpJoin()})();
