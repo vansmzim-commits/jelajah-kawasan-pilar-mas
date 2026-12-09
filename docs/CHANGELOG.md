@@ -1,5 +1,6 @@
 # Riwayat versi
 
+- **v0.8.0**: **Helikopter PM-01** yang bisa diterbangkan, di landasan H dekat mobil TIV. E naik/turun, Spasi naik, Shift/C turun, W/S maju-mundur, A/D belok; di HP ada tombol NAIK/TURUN. Tampil ketinggian & kecepatan, bisa mendarat di atap. Pemain lain melihat helikopter terbang. Tombol aksi di HP kini berlabel NAIK/KELUAR/PAKAI sesuai konteks.
 - **v0.7.3**: Karakter baru **Adela dewasa**: rambut hitam panjang berponi tipis, kardigan rajut pink bermotif bunga timbul dan kancing krem, jeans lebar biru muda, sneakers pink-putih. Rig & 9 animasi sama dengan Adela (build_adela_dewasa.py). Adela yang lama tetap ada.
 - **v0.7.2**: Tombol 💬 Chat dan 🎤 Mic langsung tampil di HP.
 - **v0.7.1**: Chat teks (tombol 💬 / T) dan obrolan suara (tombol 🎤, makin jauh makin pelan) antar pemain di room yang sama. Suara hanya di versi GitHub Pages.
