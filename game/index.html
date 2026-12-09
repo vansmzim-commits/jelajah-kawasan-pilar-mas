@@ -159,7 +159,7 @@ body.touch #chat{bottom:170px}
 <div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
 <div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak (pindah bangunan)</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">v0.9.0 · peta baru, helikopter, multiplayer</div>
+<div id="load">v0.9.1 · gerbang baru, peta baru, helikopter</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -194,7 +194,7 @@ const add=(g,m,x,y,z,sh=true)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z
 const box=new THREE.BoxGeometry(1,1,1),cyl=new THREE.CylinderGeometry(1,1,1,20);
 const boxes=[],circ=[],ell=[],obb=[],swimR=[],swimE=[];
 /* ---------- tata letak fasilitas: posisi bisa digeser lewat Mode Atur Tata Letak ---------- */
-const LKEY='pilarmas-tataletak-v2',DEFAULT_LAYOUT={"gedung-2lantai":[42.0,707.0],"laguna":[275.0,-217.0,-20],"kantor":[-162.0,-268.0,20],"gor":[-528.0,267.0,17],"tangki":[-805.0,190.5],"perosotan-k8":[77.5,-46.0,90],"jamur-k8":[-65.0,-123.0],"kodok-k8":[-21.0,0.0],"tenda-kt":[139.0,127.0],"platform-kb":[256.0,224.0],"masjid":[352.0,656.0],"kanopi":[126.0,330.0,90],"rumah-adela":[179.0,473.0],"kedai-eskrim":[272.5,433.0],"mushola":[141.0,370.0],"cafe":[327.5,408.5],"cafe-gazebo":[-94.0,243.0],"patung":[106.0,5.5],"papan-arah":[145.0,280.0],"depot":[-475.0,41.0],"banner-parkir":[-245.0,335.0,90],"raja":[78.0,121.5,90],"buaya":[-104.5,-63.0],"panggung":[-167.5,-156.0],"menara-pandang":[-225.0,-166.0],"istana-balon":[247.0,17.0],"saung-bundar":[210.0,-315.0],"buah":[474.0,-48.5],"saung-bambu-2":[-305.0,507.0],"saung-bambu-3":[433.0,388.0,90],"saung-pelangi":[-112.0,230.0],"cafetaria":[173.0,482.0],"meja-piknik":[297.5,350.0],"aula":[-238.0,-518.0,25],"kantor-ghs":[691.6,-307.4,14],"kanopi-dalam":[-213,580,90]}; // kode dari Mode Atur Tata Letak dipasang permanen di sini
+const LKEY='pilarmas-tataletak-v2',DEFAULT_LAYOUT={"gedung-2lantai":[42.0,707.0],"laguna":[275.0,-217.0,-20],"kantor":[-194,-278,20],"gor":[-528.0,267.0,17],"tangki":[-805.0,190.5],"perosotan-k8":[77.5,-46.0,90],"jamur-k8":[-65.0,-123.0],"kodok-k8":[-21.0,0.0],"tenda-kt":[139.0,127.0],"platform-kb":[256.0,224.0],"masjid":[352.0,656.0],"kanopi":[126.0,326.5,90],"rumah-adela":[179.0,473.0],"kedai-eskrim":[272.5,433.0],"mushola":[166.0,392.5,90],"cafe":[327.5,408.5],"cafe-gazebo":[-94.0,243.0],"patung":[156.0,368.5,90],"papan-arah":[165.0,371.5,90],"depot":[-475.0,41.0],"banner-parkir":[-245.0,335.0,90],"raja":[78.0,121.5,90],"buaya":[-104.5,-63.0],"panggung":[-167.5,-156.0],"menara-pandang":[-225.0,-166.0],"istana-balon":[247.0,17.0],"saung-bundar":[210.0,-315.0],"buah":[474.0,-48.5],"saung-bambu-2":[-305.0,507.0],"saung-bambu-3":[433.0,388.0,90],"saung-pelangi":[-112.0,230.0],"cafetaria":[173.0,482.0],"meja-piknik":[297.5,350.0],"aula":[-238.0,-518.0,25],"kantor-ghs":[691.6,-307.4,14],"kanopi-dalam":[-222.5,584.5,90]}; // kode dari Mode Atur Tata Letak dipasang permanen di sini
 const LAYOUT=Object.assign({},DEFAULT_LAYOUT);try{Object.assign(LAYOUT,JSON.parse(localStorage.getItem(LKEY)||'{}'))}catch(e){}
 const LM=[],OFF=id=>LAYOUT[id]||[0,0,0];
 const sh=(id,px,py)=>{const o=OFF(id),m=LM.find(q=>q.id===id);if(!m||!o[2])return[px+o[0],py+o[1]];const t=o[2]*Math.PI/180,c=Math.cos(t),s=Math.sin(t),a=px-m.px,b=py-m.py;return[m.px+a*c+b*s+o[0],m.py-a*s+b*c+o[1]]};
@@ -326,12 +326,12 @@ const fb=(G,t,w,h,x,y,z,c=0x2b2b2b)=>{const m=mat(c),o=new THREE.Mesh(box,[m,new
 const fp=(G,t,w,h,x,y,z,tr)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,transparent:!!tr,alphaTest:tr?0.1:0}));o.position.set(x,y,z);o.rotation.y=-Math.PI/2;G.add(o);return o};
 const mkG=()=>{const G=new THREE.Group();G.position.set(GT.GX,0,GT.GZ);G.rotation.y=GT.th;scene.add(G);return G};
 const gObb=(x,z,hx,hz)=>obb.push([...GT.lw(x,z),hx,hz,GT.th]);
-const ledTex=cv(1024,96,(g,w,h)=>{g.fillStyle='#0b0b0b';g.fillRect(0,0,w,h);g.fillStyle='#ff2a1f';g.font='900 54px monospace';g.textAlign='center';g.fillText('SELAMAT DATANG DI WISATA KOLAM RENANG PILAR MAS',w/2,66,w-20)});
+const ledTex=cv(1024,96,(g,w,h)=>{g.fillStyle='#0b0b0b';g.fillRect(0,0,w,h);g.fillStyle='#ff2a1f';g.font='900 54px monospace';g.textAlign='center';g.fillText('SELAMAT DATANG DI PILAR MAS',w/2,66,w-20)});
 const ornTex=cv(512,210,(g,w,h)=>{g.fillStyle='#efe6cf';g.strokeStyle='#8a6a3c';g.lineWidth=6;g.beginPath();g.moveTo(30,150);
  for(let i=0;i<=8;i++){const x=30+i*56.5;g.quadraticCurveTo(x-28,40-(i%2)*30,x,70-(i%2)*25)}g.lineTo(482,150);g.quadraticCurveTo(256,215,30,150);g.closePath();g.fill();g.stroke();
  g.fillStyle='#7cc4e8';g.beginPath();g.ellipse(256,150,190,26,0,0,7);g.fill();
  g.textAlign='center';g.font='900 74px Nunito,sans-serif';g.lineWidth=10;g.strokeStyle='#f4c542';g.strokeText('PILAR MAS',256,128);g.fillStyle='#1f5fb0';g.fillText('PILAR MAS',256,128);
- g.font='800 26px Nunito,sans-serif';g.fillStyle='#ffffff';g.fillText('Kolam Renang Keluarga',256,162)});
+ g.font='800 26px Nunito,sans-serif';g.fillStyle='#ffffff';g.fillText('Edu Wisata · Kolam Renang',256,162)});
 const penTex=cv(512,64,(g,w)=>{g.strokeStyle='#333';g.lineWidth=2;g.beginPath();g.moveTo(0,4);g.lineTo(w,4);g.stroke();const cl=['#22c55e','#facc15','#ffffff','#ef4444','#16a34a','#fde047'];
  for(let i=0;i<16;i++){const x=i*32+4;g.fillStyle=cl[i%6];g.beginPath();g.moveTo(x,5);g.lineTo(x+24,5);g.lineTo(x+12,46);g.closePath();g.fill()}});
 const loketTex=cv(512,434,(g,w,h)=>{stoneP(g,w,h);g.fillStyle='#2a1c14';g.fillRect(150,150,250,230);g.strokeStyle='#d9d2c4';g.lineWidth=10;g.strokeRect(150,150,250,230);
@@ -377,10 +377,10 @@ landmark('banner-hd','Tembok mural & banner HD Star',...GT.px(0,6.5),()=>{const 
  gp(G,box,stoneMat(1,3),0.2,2.5,3.95,0.9,5,0.9);circ.push([...GT.lw(0.2,3.95),0.6]);
  const mm=new THREE.MeshLambertMaterial({map:muralTex});gp(G,box,[mat(0x16181d),mm,mat(0x16181d),mat(0x16181d),mat(0x16181d),mat(0x16181d)],0.1,1.5,6.6,0.3,3,5.2);gObb(0.1,6.6,0.3,2.6);
  [4.6,6.6,8.6].forEach(z=>gp(G,box,0x2563eb,-0.08,1.55,z,0.12,3.1,0.35));
- fp(G,hdTex,3.3,2.5,-0.28,2.1,7.5);
+ 
  gp(G,cyl,0x6b4f35,3,2.5,10,0.4,5,0.4);const tc=gp(G,new THREE.IcosahedronGeometry(4.5,1),0x3f7d35,3,8,10);tc.scale.y=0.8;circ.push([...GT.lw(3,10),0.6]);
  gp(G,cyl,0xf5f5f5,-0.75,2.3,4.9,0.07,4.6,0.07);circ.push([...GT.lw(-0.75,4.9),0.2]);
- [['SECURITY','#1d5fb8','#ffffff',0,4.3,5.75],['PARKIR','#efe3c2','#8a7a5a',1,3.7,4.05],['KELUAR','#1d5fb8','#ffffff',0,3.35,5.75],['KELUAR','#efe3c2','#8a7a5a',1,2.8,4.05]]
+ [['SECURITY','#1d5fb8','#ffffff',0,4.3,5.75],['KOLAM RENANG','#efe3c2','#8a7a5a',1,3.7,4.05],['KELUAR','#1d5fb8','#ffffff',0,3.35,5.75],['KANTOR GHS','#efe3c2','#8a7a5a',1,2.8,4.05]]
   .forEach(([t,bg,fg,ar,y,z])=>fb(G,boardTex(t,bg,fg,ar),1.6,0.42,-0.82,y,z,0x8a8a8a))});
 
 // Kanopi rangka biru bertabur bendera, dari gerbang ke arah timur
@@ -662,6 +662,17 @@ landmark('kedai-eskrim','Kedai Es Krim & Teh',302,573,()=>{
  KEDAI={G,roof,v:new THREE.Vector3(),cx,cz,L:(x,z)=>[cx+z,cz-x]};
 });
 
+// papan "PILAR MAS · Kolam Renang Keluarga" bergaya cipratan air, tergantung di kanopi dalam (sesuai foto)
+const splashTex=cv(512,300,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#1e88e5';g.beginPath();g.moveTo(40,150);
+ [[60,70],[130,40],[200,60],[260,20],[330,55],[400,35],[460,80],[490,150],[470,220],[400,250],[320,240],[256,270],[180,245],[100,250],[50,215]].forEach(([x,y])=>g.lineTo(x,y));g.closePath();g.fill();
+ g.fillStyle='#64b5f6';g.beginPath();g.ellipse(256,150,200,85,0,0,7);g.fill();g.fillStyle='#ffd54f';g.beginPath();g.arc(256,105,44,0,7);g.fill();
+ g.fillStyle='#e0b25a';g.beginPath();g.ellipse(256,262,150,26,0,0,7);g.fill();
+ [[205,95,-0.25],[300,80,0.2]].forEach(([x,y,a])=>{g.strokeStyle='#8d5a2b';g.lineWidth=8;g.beginPath();g.moveTo(x,y+150);g.quadraticCurveTo(x+a*80,y+80,x,y);g.stroke();g.fillStyle='#2e9d3a';for(let i=0;i<6;i++){g.save();g.translate(x,y);g.rotate(i*1.05+a);g.beginPath();g.ellipse(26,0,30,9,0,0,7);g.fill();g.restore()}});
+ g.textAlign='center';g.font='900 84px Nunito,sans-serif';g.lineWidth=14;g.strokeStyle='#5d2c0b';g.strokeText('PILAR MAS',256,178);g.fillStyle='#ff9800';g.fillText('PILAR MAS',256,178);
+ g.font='800 30px Nunito,sans-serif';g.lineWidth=6;g.strokeStyle='#0d47a1';g.strokeText('Kolam Renang Keluarga',256,222);g.fillStyle='#ffffff';g.fillText('Kolam Renang Keluarga',256,222)});
+landmark('papan-splash','Papan Pilar Mas Kolam Renang Keluarga',...Q(578,586),()=>{const[x,z]=W(...Q(578,586));
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(4.6,2.7),new THREE.MeshBasicMaterial({map:splashTex,transparent:true,alphaTest:0.1,side:THREE.DoubleSide}));m.position.set(x,4.0,z);scene.add(m);
+ [-1.4,1.4].forEach(a=>add(new THREE.CylinderGeometry(0.03,0.03,1.2,6),mat(0x333333),x+a,5.3,z))});
 landmark('kanopi-dalam','Kanopi & pelataran dalam',427,519,()=>{const G=mkG();G.rotation.y=0; // lurus searah jalan aspal di dalam kawasan
  const lw0=(x,z)=>[GT.GX+x,GT.GZ+z],ob=(x,z,hx,hz)=>obb.push([...lw0(x,z),hx,hz,0]);
  // lantai: pelataran paving hexagon (depan loket & mushola) dan jalan aspal
