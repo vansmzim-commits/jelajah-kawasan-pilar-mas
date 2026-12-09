@@ -144,7 +144,7 @@ body.touch #chat{bottom:170px}
 <div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
 <div class="links"><button class="sbtn" id="edopen">🗺️ Atur tata letak fasilitas</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">v0.7.1 · multiplayer, chat & suara</div>
+<div id="load">v0.7.2 · multiplayer, chat & suara</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1938,6 +1938,7 @@ function mpUpdate(dt,t){if(!MP.ch)return;mpSend(false);voiceVol();
 
 /* ---------- chat teks & suara ---------- */
 const clog=$('clog'),chatBox=$('chat'),cin=$('cin');
+if(!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname))$('micBtn').classList.add('show');
 function chatAdd(name,text,sys){const d=document.createElement('div');if(name){const b=document.createElement('b');b.textContent=name;d.appendChild(b)}
  const sp=document.createElement(sys?'i':'span');sp.textContent=text;d.appendChild(sp);clog.appendChild(d);while(clog.children.length>8)clog.firstChild.remove();
  setTimeout(()=>d.classList.add('old'),9000)}
@@ -1955,7 +1956,7 @@ function chatHook(ch,tok){let u=null;
  if(ch.onStream){const u2=ch.onStream((stream,uid)=>{if(tok!==MP.tok||!uid)return;let a=MP.aud.get(uid);if(!a){a=document.createElement('audio');a.autoplay=true;a.playsInline=true;document.body.appendChild(a);MP.aud.set(uid,a)}
    a.srcObject=stream;a.play().catch(()=>{})});const u1=u;u=()=>{u1&&u1();u2&&u2()}
   if(MP.mic)ch.addMic(MP.mic)}
- MP.cunsub=u;$('micBtn').classList.toggle('show',!!ch.addMic)}
+ MP.cunsub=u;if(ch.addMic)$('micBtn').classList.add('show')}
 addEventListener('pointerdown',()=>MP.aud.forEach(a=>{if(a.paused)a.play().catch(()=>{})}));
 $('micBtn').addEventListener('pointerdown',e=>e.stopPropagation());
 $('micBtn').addEventListener('click',async e=>{e.stopPropagation();const b=$('micBtn');
@@ -1980,7 +1981,7 @@ async function p2pRoom(){const T=await import('./trystero.js'),APP='vansmzim-com
    onPeers:f=>{subs.push(f);setTimeout(fire,0);return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}},leave:()=>Promise.resolve(r.leave())}};
  return{join:async n=>mk(n)}}
 (async()=>{let C=null;for(let i=0;i<40&&!C;i++){if(window.claude&&typeof window.claude.use==='function')C=window.claude;else await new Promise(r=>setTimeout(r,100))}
- if(!C){if(!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)){try{MP.room=await p2pRoom();MP.p2p=true;mpJoin();return}catch(e){console.warn('P2P gagal',e)}}
+ if(!C){if(!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)){try{$('micBtn').classList.add('show');MP.room=await p2pRoom();MP.p2p=true;mpJoin();return}catch(e){console.warn('P2P gagal',e)}}
   mpStatus('Multiplayer belum bisa tersambung di sini. Main sendiri tetap bisa.');return}
  let room=null;try{room=await C.use('room')}catch(e){}
  if(!room){mpStatus('Multiplayer belum bisa tersambung di akun ini. Main sendiri tetap bisa.');return}
