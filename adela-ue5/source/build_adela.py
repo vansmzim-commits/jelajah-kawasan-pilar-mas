@@ -6,8 +6,8 @@ from mathutils import Vector, Quaternion, Matrix
 
 UNIT = sys.argv[-1] if sys.argv[-1] in ('m', 'cm') else 'm'
 S = 100.0 if UNIT == 'cm' else 1.0
-OUT = '/home/claude/adela/out/'
-TEX = '/home/claude/adela/tex/'
+OUT = '/tmp/adela2/out/'
+TEX = '/tmp/adela2/tex/'
 os.makedirs(OUT, exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -38,18 +38,17 @@ def srgb(h):
     return tuple(((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c)
 
 M = {
-    'skin': mat('M_Adela_Skin', srgb('#f7d6c4'), 0.55),
-    'face': mat('M_Adela_Face', srgb('#f7d6c4'), 0.55, TEX + 'Adela_Face_Senang.png'),
-    'hair': mat('M_Adela_Hair', srgb('#5a3423'), 0.45),
-    'pink': mat('M_Adela_Dress', srgb('#ee7fa6'), 0.7),
-    'pinkD': mat('M_Adela_DressDark', srgb('#e0628e'), 0.7),
-    'bow': mat('M_Adela_Ribbon', srgb('#f48fb1'), 0.35),
-    'white': mat('M_Adela_White', srgb('#fbf8f5'), 0.65),
-    'shoe': mat('M_Adela_Shoe', srgb('#f4f2f2'), 0.4),
-    'sole': mat('M_Adela_Sole', srgb('#d9d4d4'), 0.6),
-    'bag': mat('M_Adela_Backpack', srgb('#f3a2c4'), 0.5),
-    'strap': mat('M_Adela_Strap', srgb('#9a8fb0'), 0.6),
+    'skin': mat('M_Adela_Skin', srgb('#f3cfb4'), 0.55),
+    'face': mat('M_Adela_Face', srgb('#f3cfb4'), 0.55, TEX + 'Adela_Face_Senang.png'),
+    'hair': mat('M_Adela_Hair', srgb('#15110f'), 0.4),
+    'tee': mat('M_Adela_Tee', srgb('#78aee8'), 0.75, TEX + 'Adela_Tee.png'),
+    'teeP': mat('M_Adela_TeePlain', srgb('#78aee8'), 0.75),
+    'jeans': mat('M_Adela_Jeans', srgb('#8fadd4'), 0.85),
+    'jeansD': mat('M_Adela_JeansSeam', srgb('#7792ba'), 0.85),
+    'sandal': mat('M_Adela_Sandal', srgb('#f1e8b6'), 0.5),
+    'sole': mat('M_Adela_Sole', srgb('#e6dba0'), 0.6),
 }
+
 
 PARTS = []  # (obj, bones-spec)
 
@@ -158,117 +157,72 @@ def mirror(fn, *a, **k):
     for s in (1, -1):
         fn(s, *a, **k)
 
-# ================================================================ MESH
-# Proporsi chibi, tinggi total ±1,22 m. Depan = -Y, kiri karakter = +X.
-HC = (0, 0.005, 0.985)   # pusat kepala
+# ================================================================ MESH (v2: sesuai lembar karakter Desember 2026)
+# Rambut hitam sebahu berponi, kaus biru muda bergambar kelinci & balon, jeans lebar biru muda, sandal slide krem.
+HC = (0, 0.005, 0.985)
 HR = (0.172, 0.165, 0.163)
-
-# kepala + wajah (UV equirectangular, depan di tengah tekstur)
 ellipsoid('Head', HC, HR, 'face', {'head': 1}, seg=48, ring=32)
-# telinga
 mirror(lambda s: ellipsoid(f'Ear_{s}', (s * 0.168, 0.01, 0.975), (0.022, 0.03, 0.038), 'skin', {'head': 1}, 12, 8))
-# leher
 tube('Neck', [(0, 0, 0.78), (0, 0, 0.845)], [0.045, 0.043], 'skin', ['neck_01', 'head', 'spine_02'], seg=14)
 
-# ---- rambut: tudung, poni, rambut samping, ponytail
+# ---- rambut hitam sebahu, belah tengah, poni lurus
 def hair_cut(nx, ny, nz):
-    lim = -0.10 + 0.32 * (-ny) if ny < 0 else -0.10 - 0.55 * ny
+    lim = -0.10 + 0.32 * (-ny) if ny < 0 else -0.25 - 0.75 * ny
     return nz < lim
-ellipsoid('HairCap', (0, 0.012, 0.99), (0.186, 0.182, 0.18), 'hair', {'head': 1}, 40, 24, cut=hair_cut)
-# poni: gumpalan rambut membulat menutupi dahi (gaya chibi)
-for k, lon in enumerate([-50, -28, -8, 12, 32, 52]):
-    a = math.radians(lon); rr = 0.172
-    c = (math.sin(a) * rr, -math.cos(a) * rr + 0.012, 1.075 - abs(lon) * 0.0006)
-    ellipsoid(f'Bang_{k}', c, (0.048, 0.026, 0.07 - abs(lon) * 0.0003), 'hair', {'head': 1}, 16, 12,
-              rot=(-14, (1 if lon > 0 else -1) * 8, -lon * 0.9 + (12 if k % 2 else -6)))
-# rambut samping bergelombang (sampai bahu)
+ellipsoid('HairCap', (0, 0.012, 0.995), (0.188, 0.184, 0.182), 'hair', {'head': 1}, 40, 24, cut=hair_cut)
+# poni lurus menutupi dahi sampai atas alis
+for k, lon in enumerate([-48, -30, -12, 6, 24, 42]):
+    a = math.radians(lon + 3); rr = 0.176
+    c = (math.sin(a) * rr, -math.cos(a) * rr + 0.012, 1.06 - abs(lon) * 0.0007)
+    ellipsoid(f'Bang_{k}', c, (0.05, 0.022, 0.078 - abs(lon) * 0.0003), 'hair', {'head': 1}, 16, 12,
+              rot=(-10, (1 if lon > 0 else -1) * 6, -lon * 0.95))
+# rambut samping lurus jatuh sampai bahu, ujung sedikit mengembang
 def side_lock(s):
-    pts = [(s * 0.15, -0.02, 1.06), (s * 0.178, -0.035, 0.96), (s * 0.172, -0.02, 0.87), (s * 0.185, -0.005, 0.80)]
-    tube(f'SideLock_{s}', pts, [0.042, 0.046, 0.038, 0.01], 'hair', ['head', 'neck_01'], seg=16, scale_xy=(0.85, 1),
-         wave=lambda t, a: 0.12 * math.sin(a * 3 + t * 9))
+    pts = [(s * 0.155, -0.03, 1.07), (s * 0.185, -0.03, 0.96), (s * 0.19, -0.015, 0.86), (s * 0.2, 0.0, 0.76)]
+    tube(f'SideLock_{s}', pts, [0.045, 0.052, 0.05, 0.035], 'hair', ['head', 'neck_01'], seg=16, scale_xy=(0.75, 1.15),
+         wave=lambda t, a: 0.05 * math.sin(a * 3 + t * 6))
 mirror(side_lock)
-# rambut belakang bergelombang
-tube('BackHair', [(0, 0.09, 1.02), (0, 0.15, 0.92), (0, 0.145, 0.84), (0, 0.13, 0.78)], [0.14, 0.135, 0.10, 0.03],
-     'hair', ['head', 'neck_01'], seg=20, scale_xy=(1, 0.55), wave=lambda t, a: 0.07 * math.sin(a * 5 + t * 8))
-# ponytail tebal bergelombang di sisi kiri-belakang (seperti referensi), 3 tulang
-PT = [(0.11, 0.115, 1.09), (0.155, 0.17, 1.02), (0.17, 0.19, 0.92), (0.16, 0.185, 0.82), (0.175, 0.17, 0.72)]
-tube('Ponytail', PT, [0.045, 0.07, 0.072, 0.055, 0.012], 'hair', ['ponytail_01', 'ponytail_02', 'ponytail_03', 'head'],
-     seg=18, wave=lambda t, a: 0.13 * math.sin(a * 4 + t * 10), rings_per=5)
-# ikat rambut kecil
-torus('HairTie', (0, 0, 0), 0.03, 0.012, 'bow', {'head': 1}).location = V(0.115, 0.122, 1.085)
+# rambut belakang lebar sampai bahu
+tube('BackHair', [(0, 0.08, 1.04), (0, 0.15, 0.94), (0, 0.155, 0.84), (0, 0.15, 0.755)], [0.17, 0.18, 0.175, 0.16],
+     'hair', ['head', 'neck_01'], seg=24, scale_xy=(1.05, 0.5), wave=lambda t, a: 0.04 * math.sin(a * 6 + t * 5))
 
-# ---- pita rambut besar pink (di pangkal ponytail)
-BC = Vector((0.12, 0.075, 1.155))
-def bow(prefix, c, size, bone, tilt=(0, 0, 0), tails=True):
-    c = Vector(c)
-    for s in (1, -1):
-        ellipsoid(f'{prefix}Loop_{s}', (c.x + s * 0.065 * size, c.y, c.z + 0.012 * size), (0.065 * size, 0.024 * size, 0.045 * size),
-                  'bow', {bone: 1}, 16, 10, rot=(tilt[0], s * 18 + tilt[1], tilt[2] - s * 14))
-        if tails:
-            tube(f'{prefix}Tail_{s}', [(c.x + s * 0.01 * size, c.y, c.z - 0.01 * size), (c.x + s * 0.04 * size, c.y - 0.005, c.z - 0.07 * size),
-                                       (c.x + s * 0.055 * size, c.y - 0.01, c.z - 0.115 * size)],
-                 [0.018 * size, 0.022 * size, 0.026 * size], 'bow', {bone: 1}, seg=8, scale_xy=(1, 0.3), rings_per=2)
-    ellipsoid(f'{prefix}Knot', tuple(c), (0.024 * size, 0.026 * size, 0.026 * size), 'bow', {bone: 1}, 12, 8)
-bow('HairBow', BC, 1.45, 'head', tilt=(0, 0, 38))
+# ---- kaus biru muda (longgar, sampai pinggul)
+tube('Tee', [(0, 0.0, 0.5), (0, 0.0, 0.58), (0, 0.0, 0.68), (0, 0.0, 0.76), (0, 0.0, 0.795)], [0.118, 0.114, 0.108, 0.104, 0.06],
+     'tee', ['pelvis', 'spine_01', 'spine_02', 'neck_01'], seg=24, scale_xy=(1, 0.78), rings_per=3)
+torus('TeeCollar', (0, 0, 0.79), 0.05, 0.009, 'teeP', {'spine_02': 1}, seg=20, rs=6, sz=1.0)
 
-# ---- badan / gaun
-tube('Bodice', [(0, 0.0, 0.58), (0, 0.0, 0.66), (0, 0.0, 0.74), (0, 0.0, 0.79)], [0.098, 0.102, 0.108, 0.07],
-     'pink', ['spine_01', 'spine_02', 'pelvis', 'neck_01'], seg=20, scale_xy=(1, 0.72))
-# kerah putih bulat (dua sayap)
-mirror(lambda s: ellipsoid(f'Collar_{s}', (s * 0.038, -0.045, 0.775), (0.05, 0.035, 0.012), 'white', {'spine_02': 1}, 14, 8,
-                           rot=(-28, s * -12, s * 22)))
-# kancing kecil
-ellipsoid('Button', (0, -0.078, 0.715), (0.008, 0.005, 0.008), 'white', {'spine_02': 1}, 8, 6)
-# sabuk & pita pinggang besar
-tube('Waistband', [(0, 0, 0.6), (0, 0, 0.635)], [0.104, 0.106], 'pinkD', ['spine_01', 'pelvis'], seg=20, scale_xy=(1, 0.75), cap=False)
-bow('WaistBow', (0, -0.088, 0.62), 0.95, 'spine_01')
-# rok mengembang + lipit + 2 garis putih di ujung
-skirt_w = lambda t, a: (0.05 * t * t) * math.sin(a * 10)
-tube('Skirt', [(0, 0, 0.615), (0, 0.005, 0.52), (0, 0.01, 0.42), (0, 0.012, 0.335)], [0.104, 0.165, 0.225, 0.262],
-     'pink', ['pelvis', 'thigh_l', 'thigh_r'], seg=40, scale_xy=(1, 0.86), wave=skirt_w, cap=False, rings_per=4)
-for k, (z, r) in enumerate([(0.352, 0.257), (0.378, 0.247)]):
-    tube(f'SkirtStripe_{k}', [(0, 0.012, z - 0.006), (0, 0.012, z + 0.006)], [r + 0.004, r - 0.002], 'white',
-         ['pelvis', 'thigh_l', 'thigh_r'], seg=40, scale_xy=(1, 0.86), cap=False, wave=lambda t, a: 0.05 * 0.8 * math.sin(a * 10), rings_per=1)
-# rok dalam (agar tidak tembus pandang dari bawah)
-tube('Petticoat', [(0, 0.005, 0.56), (0, 0.01, 0.345)], [0.12, 0.25], 'white', ['pelvis', 'thigh_l', 'thigh_r'], seg=32,
-     scale_xy=(1, 0.84), cap=False)
-
-# ---- lengan (pose-A), lengan baju menggembung
+# ---- lengan: lengan kaus pendek + lengan kulit
 def arm(s):
     sd = 'l' if s > 0 else 'r'
-    sh, el, wr, hd = (s * 0.11, 0, 0.75), (s * 0.235, 0, 0.645), (s * 0.34, 0, 0.555), (s * 0.385, 0, 0.515)
-    ellipsoid(f'Sleeve_{s}', (s * 0.13, 0, 0.735), (0.068, 0.062, 0.058), 'pink', [f'upperarm_{sd}', f'clavicle_{sd}', 'spine_02'], 18, 12,
-              rot=(0, s * 40, 0))
-    torus(f'SleeveCuff_{s}', (0, 0, 0), 0.04, 0.012, 'white', {f'upperarm_{sd}': 1}, rs=6)
-    cuff = PARTS[-1][0]; cuff.location = V(s * 0.172, 0, 0.695); cuff.rotation_euler = (0, math.radians(s * 50), 0)
+    sh, el, wr = (s * 0.11, 0, 0.75), (s * 0.235, 0, 0.645), (s * 0.34, 0, 0.555)
+    tube(f'Sleeve_{s}', [(s * 0.085, 0, 0.765), (s * 0.15, 0, 0.72), (s * 0.19, 0, 0.69)], [0.058, 0.052, 0.05], 'teeP',
+         [f'upperarm_{sd}', f'clavicle_{sd}', 'spine_02'], seg=16, rings_per=3)
     tube(f'Arm_{s}', [(s * 0.15, 0, 0.72), el, wr], [0.034, 0.031, 0.026], 'skin',
          [f'upperarm_{sd}', f'lowerarm_{sd}', f'hand_{sd}'], seg=14, rings_per=6)
-    # tangan: telapak + ibu jari + jari menyatu (mitten bergaya chibi)
     ellipsoid(f'Hand_{s}', (s * 0.37, -0.004, 0.53), (0.036, 0.022, 0.042), 'skin', {f'hand_{sd}': 1}, 14, 10, rot=(0, s * 48, 0))
     tube(f'Thumb_{s}', [(s * 0.35, -0.018, 0.548), (s * 0.355, -0.032, 0.53), (s * 0.36, -0.036, 0.515)], [0.012, 0.011, 0.009], 'skin',
          {f'hand_{sd}': 1}, seg=8, rings_per=2)
 mirror(arm)
 
-# ---- kaki, kaus kaki berenda, sepatu
+# ---- jeans lebar: panggul + dua kaki melebar ke bawah, jahitan & ban pinggang
+tube('JeansHip', [(0, 0, 0.44), (0, 0, 0.52), (0, 0, 0.58)], [0.125, 0.115, 0.105], 'jeans', ['pelvis', 'thigh_l', 'thigh_r'],
+     seg=24, scale_xy=(1, 0.8), cap=False, rings_per=3)
 def leg(s):
     sd = 'l' if s > 0 else 'r'
     x = s * 0.072
-    tube(f'Leg_{s}', [(x, 0, 0.47), (x, 0, 0.26), (x, 0, 0.12)], [0.045, 0.036, 0.03], 'skin', [f'thigh_{sd}', f'calf_{sd}'], seg=14, rings_per=6)
-    tube(f'Sock_{s}', [(x, 0, 0.17), (x, 0, 0.07)], [0.034, 0.032], 'white', [f'calf_{sd}', f'foot_{sd}'], seg=14, rings_per=3)
-    torus(f'SockFrill_{s}', (x, 0, 0.17), 0.036, 0.014, 'white', {f'calf_{sd}': 1}, seg=28, rs=6)
-    # sepatu sneaker putih membulat
-    ellipsoid(f'Shoe_{s}', (x, -0.03, 0.045), (0.05, 0.085, 0.048), 'shoe', [f'foot_{sd}', f'ball_{sd}'], 20, 12,
-              cut=lambda nx, ny, nz: nz < -0.55)
-    tube(f'Sole_{s}', [(x, -0.03, 0.006), (x, -0.03, 0.02)], [0.052, 0.052], 'sole', [f'foot_{sd}', f'ball_{sd}'], seg=20,
-         scale_xy=(1, 1.72), rings_per=1)
-    torus(f'ShoeLace_{s}', (x, -0.065, 0.085), 0.012, 0.004, 'white', {f'foot_{sd}': 1}, seg=12, rs=4)
+    tube(f'JeansLeg_{s}', [(x, 0, 0.47), (s * 0.075, 0, 0.27), (s * 0.08, -0.005, 0.045)], [0.062, 0.062, 0.07], 'jeans',
+         [f'thigh_{sd}', f'calf_{sd}'], seg=18, rings_per=6)
+    tube(f'JeansHem_{s}', [(s * 0.08, -0.005, 0.045), (s * 0.08, -0.005, 0.058)], [0.072, 0.072], 'jeansD', {f'calf_{sd}': 1}, seg=18, cap=False, rings_per=1)
+    tube(f'Ankle_{s}', [(x, 0, 0.1), (x, -0.005, 0.03)], [0.026, 0.026], 'skin', [f'calf_{sd}', f'foot_{sd}'], seg=12, rings_per=2)
+    # kaki telanjang (jari) + sandal slide krem bersol tebal
+    ellipsoid(f'Foot_{s}', (x, -0.035, 0.035), (0.038, 0.072, 0.022), 'skin', [f'foot_{sd}', f'ball_{sd}'], 18, 10)
+    ellipsoid(f'SandalStrap_{s}', (x, -0.03, 0.04), (0.05, 0.05, 0.035), 'sandal', [f'foot_{sd}', f'ball_{sd}'], 20, 12,
+              cut=lambda nx, ny, nz: nz < -0.1)
+    tube(f'SandalSole_{s}', [(x, -0.03, 0.0), (x, -0.03, 0.022)], [0.052, 0.054], 'sole', [f'foot_{sd}', f'ball_{sd}'], seg=20,
+         scale_xy=(1, 1.75), rings_per=1)
 mirror(leg)
+tube('Waistband', [(0, 0, 0.47), (0, 0, 0.49)], [0.127, 0.127], 'jeansD', ['pelvis'], seg=24, scale_xy=(1, 0.8), cap=False, rings_per=1)
 
-# ---- tas ransel pink
-ellipsoid('Backpack', (0, 0.135, 0.67), (0.105, 0.055, 0.12), 'bag', {'spine_02': 1, 'spine_01': 0.0}, 24, 14)
-ellipsoid('BackpackPocket', (0, 0.188, 0.63), (0.07, 0.022, 0.055), 'bow', {'spine_02': 1}, 16, 10)
-mirror(lambda s: tube(f'Strap_{s}', [(s * 0.065, 0.1, 0.77), (s * 0.075, -0.04, 0.785), (s * 0.09, -0.075, 0.70), (s * 0.095, -0.06, 0.6)],
-                      [0.012, 0.012, 0.012, 0.012], 'strap', ['spine_02', 'spine_01'], seg=8, scale_xy=(1, 0.4), rings_per=3))
 
 # ================================================================ SKELETON (nama UE5 Mannequin)
 B = {
@@ -336,7 +290,7 @@ for o, spec in PARTS:
 for o, _ in PARTS:
     bpy.context.view_layer.objects.active = o
     m_ = o.modifiers.new('Sub', 'SUBSURF'); m_.levels = 1; m_.render_levels = 1
-    if o.name.startswith(('Head','Skirt','Petticoat','SkirtStripe')): m_.uv_smooth = 'PRESERVE_CORNERS'
+    if o.name.startswith(('Head','Tee')): m_.uv_smooth = 'PRESERVE_CORNERS'
     bpy.ops.object.modifier_apply(modifier='Sub')
 # gabung semua bagian menjadi satu skeletal mesh
 bpy.ops.object.select_all(action='DESELECT')

@@ -1,5 +1,8 @@
 # Riwayat versi
 
+- **v0.6.4**: Adela tampil baru sesuai lembar karakter: rambut hitam sebahu berponi, kaus biru muda bergambar kelinci & balon, jeans lebar, sandal slide krem. Model dibangun ulang dengan build_adela.py (rig & 9 animasi tetap). FBX UE5 belum diperbarui.
+- **v0.6.3**: Bulan tampil baru (rambut cokelat panjang, kaus es krim lengan ruffle, jogger pink, sepatu velcro).
+- **v0.6.2**: Nama kembar diganti: tamu Bintang jadi Dimas, penjaga kolam Adam jadi Bang Asep, Adela kecil jadi Alya.
 - **v0.6.1**: Karakter baru **Bintang**, anak pemain bola (rambut hitam lebat, jersey hitam bintang emas & nomor 7, manset biru/merah, celana hitam strip merah, kaus kaki putih, sepatu hitam). Tamu Bintang di pilihan karakter jadi "Bintang (tamu)".
 - **v0.6.0**: Multiplayer online (pemain lain terlihat di dunia yang sama, kode room untuk main bareng, tombol 👋 Sapa / tombol Q, titik pink di minimap) dan pilih karakter: 24 karakter dari dalam game (Adela, Adam & Adela kecil, Pingo, Sakil, Bulan, Adel, Nabil, Adam, kasir, tamu, pengunjung). Artifact baru: https://claude.ai/artifact/EXou1mq5tyzX5wFa49wtmK
 - **v0.5.4**: Perbaikan penghalang tak terlihat (lingkaran ±17 m) di sekitar bangunan model GLB: Saung Pelangi, masjid, aula, mushola, wahana kolam.
