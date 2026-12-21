@@ -58,7 +58,7 @@ Di dalam mobil TIV: W/S maju-mundur, A/D belok, Shift ngebut, Spasi paku jangkar
 
 - Di menu awal pilih salah satu dari 24 karakter. Hanya Adela yang bisa mandi, cuci tangan, dan tidur (animasinya khusus Adela).
 - Multiplayer memakai kemampuan `room` artifact claude.ai: posisi, karakter, animasi, dan sapaan tiap pemain dikirim lewat *presence* (±12 kali/detik). Tidak ada server sendiri.
-- Kode room (kosong = room umum) memisahkan kelompok main. Progres misi tetap milik masing-masing pemain.
+- Sejak v1.1.0 hanya ada satu server/room: semua pemain otomatis masuk dunia yang sama. Progres misi tetap milik masing-masing pemain.
 - Batasan platform: yang bisa tersambung hanya akun yang diberi akses langsung ke artifact (anggota organisasi atau tamu yang diundang). Pengunjung lewat link publik tetap bisa main sendiri, tapi tidak masuk multiplayer.
 
 ## Teknis singkat

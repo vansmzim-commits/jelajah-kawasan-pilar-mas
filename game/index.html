@@ -129,6 +129,57 @@ body.dlg #joy{display:none}
 #csend{font:900 14px Nunito,sans-serif;padding:0 14px;border-radius:12px;border:0;background:var(--gold);color:var(--navy);min-height:44px;cursor:pointer}
 body.touch #chat{bottom:170px}
 @media(max-width:600px){#menuBtn{top:152px}#waveBtn{top:198px}#chatBtn{top:244px}#micBtn{top:290px}#hud{max-width:calc(100vw - 150px);padding:8px 10px}#hud b{font-size:15px}#mm{width:118px;height:93px}}
+
+/* ===== Layar awal v1.1 ===== */
+#start{background:radial-gradient(120% 80% at 50% 0%,rgba(37,84,150,.92),rgba(9,25,52,.97) 70%);padding:max(14px,env(safe-area-inset-top)) 14px 14px}
+#start .box{width:min(940px,100%);max-width:none;text-align:left;display:grid;gap:14px;max-height:100%;overflow:auto;padding:2px;scrollbar-width:thin}
+.sx{display:grid;gap:14px}
+.sh{display:flex;align-items:center;gap:14px}
+.emb{flex:none;width:58px;height:58px}
+#start .sh h1{font-size:clamp(24px,6vw,38px);margin:0;text-align:left;text-wrap:balance}
+.tag{margin:4px 0 0!important;color:#b9d3f3!important;font-size:14px!important}
+.hero{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px}
+.hero p{margin:0 0 8px!important;font-size:15px!important;color:#d6e8ff!important}
+.feat{list-style:none;padding:0;margin:0!important;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13.5px!important;color:#e8f1ff!important}
+.feat li{display:flex;gap:7px;align-items:flex-start;line-height:1.3}.feat b{color:var(--gold)}
+#srv{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px}
+#srv .dot{flex:none;width:11px;height:11px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.2)}
+#srv.on .dot{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.22)}
+#srv.off .dot{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.2)}
+#srv b{display:block;font-size:14px}#mpst{margin:0!important;font-size:12.5px!important;color:#b9d3f3!important}
+#scount{margin-left:auto;font:900 12px Nunito,sans-serif;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:20px;white-space:nowrap}
+.card2{background:#fff;color:#10335f;border-radius:20px;padding:16px;display:grid;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.card2 h2{margin:0;font:900 13px Nunito,sans-serif;color:#5b6f8c;letter-spacing:.02em}
+.who{display:flex;align-items:center;gap:12px}
+#sav{flex:none;width:52px;height:52px;border-radius:50%;border:5px solid #1f2b6b;background:#eef0f6;box-shadow:0 0 0 3px #d9a521}
+.who label{flex:1;display:grid;gap:4px}
+#nick{font:800 17px Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid #d5deea;background:#f5f8fc;color:#10335f;min-height:46px;width:100%;user-select:text;-webkit-user-select:text}
+#nick:focus{outline:none;border-color:#d9a521;background:#fff}
+#sprof{display:flex;gap:6px;flex-wrap:wrap;font:800 12.5px Nunito,sans-serif}
+#sprof span{background:#eef3fa;border-radius:20px;padding:4px 10px}#sprof .lv{background:#10335f;color:#ffd76a}
+#chars{display:flex!important;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;max-height:none!important;padding:2px 2px 8px!important;scrollbar-width:thin}
+#chars button{flex:none;width:96px;scroll-snap-align:start;background:#f2f6fb!important;border:2px solid #dfe6f0!important;color:#10335f!important;min-height:78px}
+#chars button.on{border-color:#d9a521!important;background:#fff6dc!important;box-shadow:0 0 0 2px #d9a521 inset}
+#chars small{color:#6b7f9c!important}#chars .av{width:30px!important;height:30px!important}
+.mrow{display:flex;align-items:center;gap:10px}
+.mbar{flex:1;height:8px;border-radius:8px;background:#e5ecf5;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#d9a521);border-radius:8px}
+#mdet summary{cursor:pointer;font:900 14px Nunito,sans-serif;list-style:none;display:flex;align-items:center;gap:10px;min-height:32px}
+#mdet summary::-webkit-details-marker{display:none}#mdet summary:after{content:'▾';margin-left:4px;color:#8aa0bd}#mdet[open] summary:after{content:'▴'}
+#mdet #mlist{margin:8px 0 0}#mdet #mlist li{background:#f2f6fb}#mdet #mlist small{color:#5b6f8c}#mdet #mlist i{background:#e2e8f0;color:#334155}
+#trow{justify-content:flex-start!important;margin:0!important;color:#5b6f8c;font-weight:900;font-size:13px!important}
+#trow button{border-color:#d5deea!important;color:#10335f!important}#trow button.on{background:#10335f!important;color:#fff!important;border-color:#10335f!important}
+#go{width:100%;font-size:19px;min-height:56px;box-shadow:0 8px 0 #a77c12,0 14px 30px rgba(217,165,33,.35);transition:transform .1s}
+#go:active{transform:translateY(4px);box-shadow:0 4px 0 #a77c12}
+#go:disabled{opacity:.7;box-shadow:none}
+.sfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sfoot .links{margin:0!important}.sfoot .sbtn,#reset{font-size:12px!important;color:#b9d3f3!important;border-color:rgba(255,255,255,.2)!important}
+#load{margin:0!important}
+@media(min-width:820px){#start .box{grid-template-columns:1fr 1.05fr;align-items:start}.sx.l{position:sticky;top:0}}
+#mdet #mlist b{color:#10335f}
+#hud #rq b,#hud #rpgh b{display:inline;font-size:12.5px;line-height:1.25}
+@media(max-width:819px){#go{position:sticky;bottom:2px;z-index:2}}
+@media(max-width:600px){#hud{padding:7px 10px;max-width:calc(100vw - 150px)}#hud>b{font-size:14px}#hud .z{font-size:11.5px}#uang{display:none}#mis{font-size:12px;margin-top:6px;padding-top:6px}#mis .bd{font-size:11px}#online{font-size:11.5px}#rpgh{margin-top:5px;padding-top:5px}}
+@media(max-width:420px){.feat{grid-template-columns:1fr}.emb{width:48px;height:48px}}
 </style>
 <canvas id="c"></canvas>
 <div id="hud" class="card"><b>Kawasan Pilar Mas</b><span class="z" id="zone">Sukabumi</span>
@@ -150,17 +201,25 @@ body.touch #chat{bottom:170px}
 <div id="joy"><div id="knob"></div></div>
 <button id="run">LARI</button><button id="jump">⤒</button><button id="talk">BICARA</button>
 <div id="start"><div class="box">
-<h1>Jelajah Kawasan <em>Pilar Mas</em></h1>
-<p>Keliling kawasan, temui warga tiap divisi, dan selesaikan misinya untuk jadi Duta Pilar Mas.</p>
-<p style="color:#ffe08a;font-weight:800">⚔️ BARU: Kota Petualang! Naik level, kumpulkan bintang, beli senjata & armor, dan bersihkan monster sampah.</p>
-<div id="mp"><h2>Pilih karakter</h2><div id="chars"></div>
-<h2>Main bareng teman</h2><div class="mprow"><input id="nick" maxlength="16" placeholder="Nama kamu" aria-label="Nama kamu" autocomplete="off"><input id="rcode" maxlength="40" placeholder="Kode room (kosong = umum)" aria-label="Kode room" autocomplete="off"></div>
-<div id="mpst">Menghubungkan ke multiplayer…</div></div>
-<ul id="mlist"></ul>
-<div id="trow">Waktu: <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
+<div class="sx l">
+<header class="sh"><svg class="emb" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 12v18c0 16-11 26-25 31C18 56 7 46 7 30V12Z" fill="#10335f" stroke="#d9a521" stroke-width="3.5"/><path d="M32 15l4.4 9 9.9 1.4-7.2 7 1.7 9.8L32 37.6l-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4Z" fill="#ffd23f"/><text x="32" y="56" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="9" fill="#d9a521">PILAR MAS</text></svg>
+<div><h1>Jelajah Kawasan <em>Pilar Mas</em></h1><p class="tag">Game petualangan 3D · Sukabumi</p></div></header>
+<div class="hero"><p>Keliling kawasan, temui warga tiap divisi, dan jadi <b>Ksatria Kebersihan</b> di Kota Petualang.</p>
+<ul class="feat"><li>⚔️<span><b>Naik level</b> sampai 30</span></li><li>🛡️<span><b>Senjata &amp; zirah</b> keren</span></li><li>👾<span>Lawan <b>monster sampah</b></span></li><li>🎁<span>Cari <b>peti harta</b></span></li><li>🏅<span><b>5 misi divisi</b></span></li><li>👥<span>Main <b>bareng teman</b></span></li></ul></div>
+<div id="srv"><span class="dot"></span><div><b>Server Pilar Mas</b><p id="mpst">Menyambungkan…</p></div><span id="scount">–</span></div>
+</div>
+<div class="sx">
+<div class="card2">
+<h2>PROFIL PEMAIN</h2>
+<div class="who"><i id="sav"></i><label><input id="nick" maxlength="16" placeholder="Tulis namamu" aria-label="Nama pemain" autocomplete="off"><span id="sprof"></span></label></div>
+<input id="rcode" type="hidden" value="">
+<h2>PILIH KARAKTER</h2><div id="mp"><div id="chars"></div></div>
+<details id="mdet"><summary><span>Misi divisi</span><span class="mbar"><i id="mbar" style="width:0"></i></span><span id="mcount">0/5</span></summary><ul id="mlist"></ul></details>
+<div id="trow">Waktu <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <button id="go" disabled>Memuat…</button>
-<div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak (pindah bangunan)</button><button id="reset">Ulang progres misi</button></div>
-<div id="load">v1.0.0 · Kota Petualang & dunia RPG</div>
+</div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.1.0 · layar awal baru, satu server</div></div>
+</div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -2078,11 +2137,11 @@ let last=performance.now(),walk=0,zt=0,swim=false,rp=0;const cp=new THREE.Vector
 const MP={room:null,ch:null,code:'',nick:'',av:new Map(),unsub:null,last:0,sent:'',tok:0,p2p:false,cunsub:null,aud:new Map(),mic:null};
 const cleanNick=s=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g,'').trim().slice(0,16);
 const cleanCode=s=>String(s||'').toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9_.-]/g,'').replace(/^[^a-z0-9]+/,'').slice(0,40);
-try{MP.nick=cleanNick(localStorage.getItem('pilarmas-nama'));MP.code=cleanCode(localStorage.getItem('pilarmas-room'))}catch(e){}
+try{MP.nick=cleanNick(localStorage.getItem('pilarmas-nama'));MP.code='' /* v1.1: satu server untuk semua pemain */}catch(e){}
 if(!MP.nick){MP.nick='Pemain '+(10+Math.floor(Math.random()*90));try{localStorage.setItem('pilarmas-nama',MP.nick)}catch(e){}}
 $('nick').value=MP.nick;$('rcode').value=MP.code;
-const mpStatus=t=>{$('mpst').textContent=t};
-function mpOnline(){const el=$('online');el.classList.toggle('on',!!MP.ch);el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online · room ${MP.code||'umum'}`:''}
+const mpStatus=t=>{$('mpst').textContent=t;const sv=$('srv');if(sv)sv.classList.toggle('off',/belum bisa|Gagal|terputus/.test(t))};
+function mpOnline(){const el=$('online');el.classList.toggle('on',!!MP.ch);el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online`:'';const sc=$('scount'),sv=$('srv');if(sc)sc.textContent=MP.ch?`👥 ${MP.av.size+1} online`:'–';if(sv)sv.classList.toggle('on',!!MP.ch)}
 function mpSend(force){if(!MP.ch)return;const now=performance.now();if(!force&&now-MP.last<80)return;
  const p=pl.position,r2=v=>Math.round(v*100)/100;
  const s={n:MP.nick||'Pemain',c:CHAR,p:[r2(p.x),r2(p.y),r2(p.z)],r:r2(pl.rotation.y),a:MYAN,s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};
@@ -2109,13 +2168,13 @@ function mpPeers(peers){const seen=new Set();
 async function mpJoin(){if(!MP.room)return;const tok=++MP.tok,code=MP.code;
  if(MP.unsub){MP.unsub();MP.unsub=null}if(MP.cunsub){try{MP.cunsub()}catch(e){}MP.cunsub=null}MP.aud.forEach(a=>a.remove());MP.aud.clear();if(MP.ch&&MP.ch!==MP.room)MP.ch.leave().catch(()=>{});MP.ch=null;MP.sent='';clearAv();
  let ch=MP.room,note='';
- if(code||MP.p2p){mpStatus('Masuk room “'+(code||'umum')+'”…');try{ch=await MP.room.join(code||'umum')}catch(e){if(MP.p2p){mpStatus('Gagal tersambung ke jaringan multiplayer. Main sendiri tetap bisa.');return}ch=MP.room;note=' (room “'+code+'” gagal dibuka, pindah ke room umum)'}}
+ if(code||MP.p2p){mpStatus('Menyambungkan ke server…');try{ch=await MP.room.join(code||'umum')}catch(e){if(MP.p2p){mpStatus('Gagal tersambung ke jaringan multiplayer. Main sendiri tetap bisa.');return}ch=MP.room;note=' (room “'+code+'” gagal dibuka, pindah ke room umum)'}}
  if(tok!==MP.tok){if(ch!==MP.room)ch.leave().catch(()=>{});return}
  MP.ch=ch;if(note){MP.code=''}
  MP.unsub=ch.onPeers(c=>mpPeers(c.peers),e=>{if(tok!==MP.tok)return;MP.ch=null;clearAv();mpStatus('Multiplayer terputus ('+((e&&e.code)||'galat')+'). Game tetap bisa dimainkan sendiri.')});
- mpSend(true);mpPeers(ch.peers());mpOnline();chatHook(ch,tok);mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka link game ini dengan kode room yang sama akan muncul di dunia yang sama'+(MP.p2p?' (butuh beberapa detik untuk saling menemukan).':'.'))}
+ mpSend(true);mpPeers(ch.peers());mpOnline();chatHook(ch,tok);mpStatus('Tersambung. Semua pemain otomatis masuk dunia yang sama'+(MP.p2p?' (teman muncul dalam beberapa detik).':'.'))}
 $('nick').addEventListener('input',()=>{MP.nick=cleanNick($('nick').value);try{localStorage.setItem('pilarmas-nama',MP.nick)}catch(e){}mpSend(true)});
-$('rcode').addEventListener('change',()=>{const c=cleanCode($('rcode').value);$('rcode').value=c;if(c===MP.code&&MP.ch)return;MP.code=c;try{localStorage.setItem('pilarmas-room',c)}catch(e){}mpJoin()});
+if(0)$('rcode').addEventListener('change',()=>{const c=cleanCode($('rcode').value);$('rcode').value=c;if(c===MP.code&&MP.ch)return;MP.code=c;try{localStorage.setItem('pilarmas-room',c)}catch(e){}mpJoin()});
 function mpUpdate(dt,t){if(!MP.ch)return;mpSend(false);voiceVol();
  for(const a of MP.av.values()){const s=a.tgt,g=a.g;if(!s)continue;const x=+s.p[0],y=+s.p[1],z=+s.p[2];if(!(isFinite(x)&&isFinite(y)&&isFinite(z)))continue;
   const px=g.position.x,pz=g.position.z;
@@ -3082,7 +3141,7 @@ body.tl #bagBtn,body.dlg #bagBtn{display:none}
 let hudT=0;
 function hudR(){const x=RS.lv>=MAXLV?1:RS.xp/xpNeed(RS.lv),e=RS.en/enMax();$('rlv').textContent='Lv '+RS.lv;$('rtt').textContent=title();$('rkn').textContent='🪙 '+RS.koin;$('rxp').style.width=(x*100)+'%';
  $('ren').style.width=(e*100)+'%';$('rent').textContent='⚡ '+Math.round(RS.en)+'/'+enMax();$('renb').classList.toggle('low',e<0.25);
- const s=STORY[RS.story];$('rq').innerHTML=s?'📜 <b>'+s.n+'</b>':'';$('bagBtn').classList.toggle('new',RS.sp>0)}
+ const s=STORY[RS.story];$('rq').innerHTML=s?'📜 <b>'+s.n+'</b>':'';$('bagBtn').classList.toggle('new',RS.sp>0);if(typeof startCard==='function')startCard()}
 let PANEL=null,wasPlaying=false;
 function openPanel(tab,shop){if(!started)return;if(!PANEL){wasPlaying=playing;playing=false}PANEL={tab,shop};closeDlg();$('rpg').classList.add('on');renderPanel();SFX.click()}
 function closePanel(){if(!PANEL)return;PANEL=null;$('rpg').classList.remove('on');if($('start').classList.contains('hide'))playing=true}
@@ -3136,6 +3195,14 @@ addEventListener('keydown',e=>{const tg=e.target&&e.target.tagName;if(tg==='INPU
  if(PANEL&&(e.code==='Escape'||e.code==='KeyB')){e.preventDefault();e.stopImmediatePropagation();closePanel();return}
  if(PANEL){e.stopImmediatePropagation();return}
  if(e.code==='KeyB'&&started&&playing&&!dlgOpen&&$('start').classList.contains('hide')){e.preventDefault();openPanel('profil')}},true);
+
+/* ---------- layar awal v1.1: kartu profil, avatar, progres misi ---------- */
+function startCard(){const hx=n=>'#'+(n||0).toString(16).padStart(6,'0');const c=CHBY[CHAR]||CHARS[0],l=c.look||{},a=c.c||[l.shirt,l.hat||l.hair||l.pants];
+ const av=$('sav');if(av){av.style.background=hx(a[0]);av.style.borderColor=hx(a[1])}
+ const sp=$('sprof');if(sp)sp.innerHTML=`<span class="lv">Lv ${RS.lv}</span><span>${title()}</span><span>🪙 ${RS.koin}</span><span>🏅 ${RS.ach.length} prestasi</span>`;
+ const d=MIS.filter(m=>ST[m.id].s===2).length,mc=$('mcount'),mb=$('mbar');if(mc)mc.textContent=d+'/'+MIS.length;if(mb)mb.style.width=(d/MIS.length*100)+'%'}
+{const f=menuList;menuList=function(){f();startCard()};const g=charList;charList=function(){g();startCard()}}
+startCard();
 
 /* ---------- gabungkan bangunan statis supaya ringan di HP ---------- */
 function mergeKota(){KOTA.updateMatrixWorld(true);const groups=new Map(),kill=[];
