@@ -166,6 +166,7 @@ body.touch #chat{bottom:170px}
 #mdet summary{cursor:pointer;font:900 14px Nunito,sans-serif;list-style:none;display:flex;align-items:center;gap:10px;min-height:32px}
 #mdet summary::-webkit-details-marker{display:none}#mdet summary:after{content:'▾';margin-left:4px;color:#8aa0bd}#mdet[open] summary:after{content:'▴'}
 #mdet #mlist{margin:8px 0 0}#mdet #mlist li{background:#f2f6fb}#mdet #mlist small{color:#5b6f8c}#mdet #mlist i{background:#e2e8f0;color:#334155}
+#petrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#5b6f8c;font-weight:900;font-size:13px}#petrow button{font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:20px;border:2px solid #d5deea;background:transparent;color:#10335f;cursor:pointer;min-height:36px}#petrow button.on{background:#10335f;color:#fff;border-color:#10335f}
 #trow{justify-content:flex-start!important;margin:0!important;color:#5b6f8c;font-weight:900;font-size:13px!important}
 #trow button{border-color:#d5deea!important;color:#10335f!important}#trow button.on{background:#10335f!important;color:#fff!important;border-color:#10335f!important}
 #go{width:100%;font-size:19px;min-height:56px;box-shadow:0 8px 0 #a77c12,0 14px 30px rgba(217,165,33,.35);transition:transform .1s}
@@ -216,9 +217,10 @@ body.touch #chat{bottom:170px}
 <h2>PILIH KARAKTER</h2><div id="mp"><div id="chars"></div></div>
 <details id="mdet"><summary><span>Misi divisi</span><span class="mbar"><i id="mbar" style="width:0"></i></span><span id="mcount">0/5</span></summary><ul id="mlist"></ul></details>
 <div id="trow">Waktu <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
+<div id="petrow">Peliharaan 🐱 <button data-p="1">Tampil</button><button data-p="0">Sembunyi</button></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.1.0 · layar awal baru, satu server</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.1.1 · peliharaan bisa disembunyikan</div></div>
 </div>
 </div></div>
 
@@ -226,6 +228,7 @@ body.touch #chat{bottom:170px}
 <script>
 {
 const $=id=>document.getElementById(id);
+var PET_ON=true;try{PET_ON=localStorage.getItem('pilarmas-peliharaan')!=='0'}catch(e){}
 var rpgEv,rpgTick,rpgNear,rpgMM,rpgCanRun,rpgSpd,rpgPanelOpen; // kait sistem RPG (diisi di bawah)
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
 if(!window.THREE){$('go').textContent='Gagal memuat 3D';}
@@ -2263,7 +2266,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,0.0
   rip.visible=true;rp=(rp+dt*(mv?1.6:0.8))%1;rip.position.set(p.x+Math.sin(pl.rotation.y)*1.1,0.22,p.z+Math.cos(pl.rotation.y)*1.1);rip.scale.setScalar(0.6+rp*1.6);rip.material.opacity=0.7*(1-rp)}
  else{bd.rotation.x+=(0-bd.rotation.x)*Math.min(1,dt*10);rip.visible=false;animLimbs(bd.userData.limbs,Math.sin(walk)*0.7*Math.min(1,l));
   if(!FLY){const g0=groundAt(p.x,p.z,p.y);if(vy<=0&&p.y<=g0+0.35&&p.y>=g0-1.05){p.y=g0;vy=0;onG=true}else{vy-=20*dt;p.y=Math.max(g0,p.y+vy*dt);onG=p.y<=g0+0.001;if(onG)vy=Math.max(vy,0)}}}
- catUpdate(dt,t,p);pingoUpdate(dt,t,p);if(window.__petT>0)window.__petT-=dt;
+ if(PET_ON)catUpdate(dt,t,p);pingoUpdate(dt,t,p);if(window.__petT>0)window.__petT-=dt;
  if(RUMAH){const v=RUMAH.G.worldToLocal(RUMAH.v.copy(p));RUMAH.roof.visible=!(Math.abs(v.x)<5.3&&Math.abs(v.z)<4.9)}
  actUpdate(dt,t);
  {let n='Idle',ts=1;if(ACT)n=ACT.clip;else if(swim){n='Swim';ts=l>0.1?1.3:0.6}else if(!onG||vy>0)n='Jump';else if(dlgOpen||window.__petT>0)n='Wave';else if(l>0.1){n=fast?'Run':'Walk';ts=fast?1.4:1.5}
@@ -2283,7 +2286,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,0.0
      let dd=Math.atan2(ex,ez)-g.rotation.y;dd=Math.atan2(Math.sin(dd),Math.cos(dd));g.rotation.y+=dd*Math.min(1,dt*8)}}}
   else{if(n.pts)animLimbs(n.l,0);n.l[2].rotation.x=Math.sin(t/700+n.t)*0.08;if(d<7){let dd=Math.atan2(dx,dz)-g.rotation.y;dd=Math.atan2(Math.sin(dd),Math.cos(dd));g.rotation.y+=dd*Math.min(1,dt*5)}}
   if(n.talk&&d<best){best=d;near=n}});
- {const d=Math.hypot(p.x-CAT.g.position.x,p.z-CAT.g.position.z);if(d<2.4&&d<best){best=d;near=CAT}}
+ if(PET_ON){const d=Math.hypot(p.x-CAT.g.position.x,p.z-CAT.g.position.z);if(d<2.4&&d<best){best=d;near=CAT}}
  {const d=Math.hypot(p.x-PINGO.g.position.x,p.z-PINGO.g.position.z);if(d<3&&d<best){best=d;near=PINGO}}
  if(!SPOTS&&RUMAH)SPOTS=rutinSpots();if(SPOTS&&!ACT)SPOTS.forEach(s=>{const d=Math.hypot(p.x-s.at.x,p.z-s.at.z);if(d<1.7&&d<best){best=d;near=s}});if(ACT)near=null;if(FLY)near=HELI;else if(DRIVE)near=CAR;else{const d=Math.hypot(p.x-CAR.g.position.x,p.z-CAR.g.position.z);if(d<4.2&&d<best){best=d;near=CAR}const e=Math.hypot(p.x-HELI.g.position.x,p.z-HELI.g.position.z);if(e<4.8&&!ACT){best=e;near=HELI}}
  rpgNear&&playing&&rpgNear(p);
@@ -3065,7 +3068,7 @@ function storyCheck(){if(stBusy)return;stBusy=true;try{while(RS.story<STORY.leng
 const DQ={star:['⭐','Kumpulkan 15 bintang',15],mon:['👾','Bersihkan 3 monster sampah',3],jajan:['🍦','Jajan 2 kali',2],zone:['🧭','Kunjungi 6 tempat berbeda',6],swim:['🏊','Berenang 40 detik',40],run:['👟','Lari 300 meter',300],
  talk:['💬','Ngobrol dengan 4 warga',4],pet:['🐱','Elus Mochi 2 kali',2],quiz:['💡','Jawab benar 2 Jurus Pintar',2],ride:['🚙','Naik mobil TIV atau helikopter',1]};
 let giftPending=false;
-function dailyInit(){const d=today();if(RS.daily.d===d)return;const ids=Object.keys(DQ);let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))%9973;const pick=[];while(pick.length<3){h=(h*7+13)%9973;const id=ids[h%ids.length];if(!pick.includes(id))pick.push(id)}
+function dailyInit(){const d=today();if(RS.daily.d===d)return;const ids=Object.keys(DQ).filter(k=>k!=='pet'||PET_ON);let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))%9973;const pick=[];while(pick.length<3){h=(h*7+13)%9973;const id=ids[h%ids.length];if(!pick.includes(id))pick.push(id)}
  RS.daily={d,q:pick.map(id=>({id,p:0,ok:false})),bonus:false,zs:[]};
  const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();RS.streak.n=RS.streak.last===yd?RS.streak.n+1:1;RS.streak.last=d;giftPending=true;rsave(true)}
 function daily(id,n=1){const q=RS.daily.q.find(x=>x.id===id&&!x.ok);if(!q)return;q.p=Math.min(DQ[id][2],q.p+n);if(q.p>=DQ[id][2]){q.ok=true;SFX.win();rtoast('📅 Misi harian selesai! '+DQ[id][0],DQ[id][1]+' · +40 XP, +15 koin');gainXP(40,true);addKoin(15,true);
@@ -3203,6 +3206,13 @@ function startCard(){const hx=n=>'#'+(n||0).toString(16).padStart(6,'0');const c
  const d=MIS.filter(m=>ST[m.id].s===2).length,mc=$('mcount'),mb=$('mbar');if(mc)mc.textContent=d+'/'+MIS.length;if(mb)mb.style.width=(d/MIS.length*100)+'%'}
 {const f=menuList;menuList=function(){f();startCard()};const g=charList;charList=function(){g();startCard()}}
 startCard();
+
+/* ---------- peliharaan bisa disembunyikan (v1.1.1) ---------- */
+function setPet(on){PET_ON=!!on;CAT.g.visible=PET_ON;try{localStorage.setItem('pilarmas-peliharaan',PET_ON?'1':'0')}catch(e){}
+ if(PET_ON){const p=pl.position;CAT.g.position.set(p.x+1.2,0,p.z+1.2)}else if(near===CAT)near=null;
+ document.querySelectorAll('#petrow button').forEach(b=>b.classList.toggle('on',(b.dataset.p==='1')===PET_ON))}
+document.querySelectorAll('#petrow button').forEach(b=>b.addEventListener('click',()=>setPet(b.dataset.p==='1')));
+setPet(PET_ON);
 
 /* ---------- gabungkan bangunan statis supaya ringan di HP ---------- */
 function mergeKota(){KOTA.updateMatrixWorld(true);const groups=new Map(),kill=[];
