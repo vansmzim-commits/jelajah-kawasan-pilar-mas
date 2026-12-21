@@ -28,6 +28,7 @@ Game 3D open world di browser yang meniru Kawasan Pilar Mas, Sukabumi. Pemain me
 | Putar kamera | Seret mouse | Seret layar |
 | Sapa pemain lain | Q | Tombol 👋 Sapa |
 | Menu (misi, karakter, multiplayer, waktu, tata letak) | Esc | Tombol menu |
+| Tas RPG (profil, perlengkapan, misi, prestasi, peta harta) | B | Tombol 🎒 Tas |
 
 Di dalam mobil TIV: W/S maju-mundur, A/D belok, Shift ngebut, Spasi paku jangkar, E turun.
 
@@ -45,11 +46,19 @@ Di dalam mobil TIV: W/S maju-mundur, A/D belok, Shift ngebut, Spasi paku jangkar
 - **Bangunan yang mengikuti foto**: gerbang, kanopi dalam, depot Hydro Pilar Mas, panggung hiburan, dan Menara Pandang Pilar Mas Sukabumi.
 - Siang/malam, minimap, NPC berjalan, dan editor tata letak fasilitas.
 
+## Kota Petualang & RPG (v1.0.0)
+
+- Masuk lewat gerbang batu di utara Kolam Dewasa. Temui **Kapten Raka** di Balai Ksatria untuk mulai (dapat pedang kayu & rompi kulit).
+- Naik level dengan XP dari misi, kuis, jajan, menyapa warga, mengumpulkan bintang, membuka peti, dan mengalahkan monster sampah di Ladang Liar.
+- Belanja senjata di Pandai Besi (Pak Gatot), armor di Zirah Kencana (Bu Sekar), ramuan & kostum di Menara Ajaib (Kak Laras). Istirahat gratis di Wisma Bintang.
+- Pertarungan bergiliran: Pukul, Semprot Air/Sihir, Jurus Pintar (jawab kuis untuk serangan 2×), Ramuan, Kabur. Boss Raja Gumpal di Arena mulai Level 6.
+- Kode RPG ada di bagian akhir skrip `game/index.html` (blok `RPG`), progres disimpan di `localStorage` kunci `pilarmas-rpg-v1`.
+
 ## Multiplayer & karakter (v0.6.0)
 
 - Di menu awal pilih salah satu dari 24 karakter. Hanya Adela yang bisa mandi, cuci tangan, dan tidur (animasinya khusus Adela).
 - Multiplayer memakai kemampuan `room` artifact claude.ai: posisi, karakter, animasi, dan sapaan tiap pemain dikirim lewat *presence* (±12 kali/detik). Tidak ada server sendiri.
-- Kode room (kosong = room umum) memisahkan kelompok main. Progres misi tetap milik masing-masing pemain.
+- Sejak v1.1.0 hanya ada satu server/room: semua pemain otomatis masuk dunia yang sama. Progres misi tetap milik masing-masing pemain.
 - Batasan platform: yang bisa tersambung hanya akun yang diberi akses langsung ke artifact (anggota organisasi atau tamu yang diundang). Pengunjung lewat link publik tetap bisa main sendiri, tapi tidak masuk multiplayer.
 
 ## Teknis singkat
