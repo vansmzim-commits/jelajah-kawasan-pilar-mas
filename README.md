@@ -28,6 +28,7 @@ Game 3D open world di browser yang meniru Kawasan Pilar Mas, Sukabumi. Pemain me
 | Putar kamera | Seret mouse | Seret layar |
 | Sapa pemain lain | Q | Tombol 👋 Sapa |
 | Menu (misi, karakter, multiplayer, waktu, tata letak) | Esc | Tombol menu |
+| Tas RPG (profil, perlengkapan, misi, prestasi, peta harta) | B | Tombol 🎒 Tas |
 
 Di dalam mobil TIV: W/S maju-mundur, A/D belok, Shift ngebut, Spasi paku jangkar, E turun.
 
@@ -44,6 +45,14 @@ Di dalam mobil TIV: W/S maju-mundur, A/D belok, Shift ngebut, Spasi paku jangkar
 - **Mobil TIV** yang bisa dikendarai.
 - **Bangunan yang mengikuti foto**: gerbang, kanopi dalam, depot Hydro Pilar Mas, panggung hiburan, dan Menara Pandang Pilar Mas Sukabumi.
 - Siang/malam, minimap, NPC berjalan, dan editor tata letak fasilitas.
+
+## Kota Petualang & RPG (v1.0.0)
+
+- Masuk lewat gerbang batu di utara Kolam Dewasa. Temui **Kapten Raka** di Balai Ksatria untuk mulai (dapat pedang kayu & rompi kulit).
+- Naik level dengan XP dari misi, kuis, jajan, menyapa warga, mengumpulkan bintang, membuka peti, dan mengalahkan monster sampah di Ladang Liar.
+- Belanja senjata di Pandai Besi (Pak Gatot), armor di Zirah Kencana (Bu Sekar), ramuan & kostum di Menara Ajaib (Kak Laras). Istirahat gratis di Wisma Bintang.
+- Pertarungan bergiliran: Pukul, Semprot Air/Sihir, Jurus Pintar (jawab kuis untuk serangan 2×), Ramuan, Kabur. Boss Raja Gumpal di Arena mulai Level 6.
+- Kode RPG ada di bagian akhir skrip `game/index.html` (blok `RPG`), progres disimpan di `localStorage` kunci `pilarmas-rpg-v1`.
 
 ## Multiplayer & karakter (v0.6.0)
 
