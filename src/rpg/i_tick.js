@@ -31,7 +31,7 @@ function rpgNearF(p){if(ACT||DRIVE||FLY||B)return;let best=null,bd_=9;for(const 
  MONS.forEach(m=>{if(m.dead)return;const d=Math.hypot(m.g.position.x-p.x,m.g.position.z-p.z),r=m.d.boss?5.5:m.static?2.4:3.2;if(d<r&&d<bd_){bd_=d;best=m}});
  CHESTS.forEach((c,i)=>{if(RS.chests.includes(i))return;const d=Math.hypot(c.x-p.x,c.z-p.z);if(d<2.4&&d<bd_){bd_=d;best={name:'Peti Harta',verb:'Buka ',btn:'BUKA',talk:()=>openChest(i)}}});
  if(BOARD){const d=Math.hypot(BOARD.x-p.x,BOARD.z-p.z);if(d<2.6&&d<bd_){bd_=d;best=BOARDO}}
- if(!best){if(!near||near===CAT)near=duelNear(p)||near;return}let dn=99;if(near){const q=near.g?near.g.position:near.at;if(q)dn=Math.hypot(q.x-p.x,q.z-p.z)}if(bd_<dn)near=best}
+ if(!best){if(!near||near===CAT)near=duelNear(p)||near;return}let dn=99;if(near&&near!==CAT){const q=near.g?near.g.position:near.at;if(q)dn=Math.hypot(q.x-p.x,q.z-p.z)}if(bd_<dn)near=best}
 
 /* ---------- peristiwa dari game ---------- */
 function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTimeout(storyCheck,50)}

@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## v2.3.2 (23 Desember 2026)
+- Kak Nara (kasir) dan Pingo kembali di kedai es krim. Sebelumnya mereka tertinggal di letak lama kedai.
+- Empat pedagang baru di lapak Pasar Seni.
+- Tiang lampu di badan jalan, tempat parkir, dan lorong kanopi dipindah ke tepi atau dihapus.
+- Peliharaan yang berdiri di dekat pemain tidak lagi merebut tombol Bicara dari pedagang atau warga.
+
 ## v2.3.1 (23 Desember 2026)
 - Logo 3D Pilar Mas dari poster dipasang di menu utama, di atas gerbang masuk, dan di papan kolam (`game/logo-pilarmas.webp`).
 
