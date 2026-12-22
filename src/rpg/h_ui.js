@@ -76,6 +76,7 @@ body.tl #bagBtn,body.dlg #bagBtn{display:none}
  p.addEventListener('click',e=>{if(e.target===p)closePanel()});$('rpgX').addEventListener('click',closePanel);
  const hu=document.createElement('div');hu.id='hurt';document.body.appendChild(hu);
  const hp=$('help');if(hp)hp.textContent=hp.textContent.replace('Esc menu','B tas · Esc menu')}
+KOIN.ada=()=>RS.koin;KOIN.bayar=h=>{if(RS.koin<h){SFX.fail();return false}RS.koin-=h;rsave(true);hudR();return true};// kasir jajanan memakai koin petualang
 let hudT=0;
 function hudR(){const x=RS.lv>=MAXLV?1:RS.xp/xpNeed(RS.lv),e=RS.en/enMax();$('rlv').textContent='Lv '+RS.lv;$('rtt').textContent=title();$('rkn').textContent='🪙 '+RS.koin;$('rxp').style.width=(x*100)+'%';
  $('ren').style.width=(e*100)+'%';$('rent').textContent='⚡ '+Math.round(RS.en)+'/'+enMax();$('renb').classList.toggle('low',e<0.25);

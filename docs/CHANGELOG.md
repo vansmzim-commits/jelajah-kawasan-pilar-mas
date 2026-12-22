@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## v2.4.1 (23 Desember 2026)
+
+- Semua jajanan (Kedai Es Krim, Cafeteria, Raja Coffee, Pasar Seni) dibayar dengan koin petualang, 5 sampai 18 koin. Uang saku tak terbatas dihapus.
+- Energi dari jajanan mengikuti harganya: 20 + 2 × harga.
+- Kalau koin kurang, penjual memberi tahu harga dan sisa koin.
+
 ## v2.4.0 (23 Desember 2026)
 
 Tantangan, party, dan alur misi.
