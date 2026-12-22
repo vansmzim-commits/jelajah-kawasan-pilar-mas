@@ -1,4 +1,4 @@
-import re
+import os
 CSS = r"""
 /* ===== Layar awal v1.1 ===== */
 #start{background:radial-gradient(120% 80% at 50% 0%,rgba(37,84,150,.92),rgba(9,25,52,.97) 70%);padding:max(14px,env(safe-area-inset-top)) 14px 14px}
@@ -48,7 +48,7 @@ CSS = r"""
 @media(min-width:820px){#start .box{grid-template-columns:1fr 1.05fr;align-items:start}.sx.l{position:sticky;top:0}}
 #mdet #mlist b{color:#10335f}
 #hud #rq b,#hud #rpgh b{display:inline;font-size:12.5px;line-height:1.25}
-@media(max-width:819px){#go{position:sticky;bottom:2px;z-index:2}}
+#go{position:sticky;bottom:2px;z-index:2}
 @media(max-width:600px){#hud{padding:7px 10px;max-width:calc(100vw - 150px)}#hud>b{font-size:14px}#hud .z{font-size:11.5px}#uang{display:none}#mis{font-size:12px;margin-top:6px;padding-top:6px}#mis .bd{font-size:11px}#online{font-size:11.5px}#rpgh{margin-top:5px;padding-top:5px}}
 #akun{display:flex;align-items:center;gap:8px;background:#eef3fa;border-radius:14px;padding:10px 12px}
 #akun div{flex:1;min-width:0}#akun b{display:block;font:900 14px Nunito,sans-serif;overflow-wrap:anywhere}#akun small{display:block;font:700 12px/1.35 Nunito,sans-serif;color:#51647f}#akun small.bad{color:#b45309}
@@ -80,14 +80,15 @@ HTML = r"""<div id="start"><div class="box">
 <h2>PROFIL PEMAIN</h2>
 <div class="who"><i id="sav"></i><label><input id="nick" maxlength="16" placeholder="Tulis namamu" aria-label="Nama pemain" autocomplete="off"><span id="sprof"></span></label></div>
 <input id="rcode" type="hidden" value="">
-<h2>PILIH KARAKTER</h2><div id="mp"><div id="chars"></div></div>
+<button type="button" id="avk"><canvas id="avp" width="2" height="2"></canvas><span><b id="avt">Buat avatar sendiri</b><small id="avs">Atur wajah, mata, alis, rambut, warna, sampai bajunya.</small></span><i id="avo">Buat avatar</i></button>
+<h2>ATAU PILIH KARAKTER</h2><div id="mp"><div id="chars"></div></div>
 <details id="mdet"><summary><span>Misi divisi</span><span class="mbar"><i id="mbar" style="width:0"></i></span><span id="mcount">0/5</span></summary><ul id="mlist"></ul></details>
 <div id="trow">Waktu <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <div id="petrow">Peliharaan 🐱 <button data-p="1">Tampil</button><button data-p="0">Sembunyi</button></div>
 <div id="sndrow"><button type="button" data-s="vm">🎵 Musik</button><button type="button" data-s="ve">🔊 Efek</button></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.6.1 · perlengkapan teman kini terlihat</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.7.0 · buat avatar sendiri</div></div>
 </div>
 </div></div>
 <div id="akd" role="dialog" aria-modal="true" aria-labelledby="akj"><div class="akc">
@@ -103,5 +104,5 @@ HTML = r"""<div id="start"><div class="box">
 def apply(src):
     i=src.index('<div id="start"><div class="box">');j=src.index('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>')
     src=src[:i]+HTML+'\n'+src[j:]
-    k=src.index('</style>',src.index('</style>')+1);src=src[:k]+CSS+src[k:]
+    k=src.index('</style>',src.index('</style>')+1);src=src[:k]+CSS+open(os.path.dirname(os.path.abspath(__file__))+'/studio.css').read()+src[k:]
     return src

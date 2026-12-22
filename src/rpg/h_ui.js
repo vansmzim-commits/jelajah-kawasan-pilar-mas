@@ -150,7 +150,7 @@ addEventListener('keydown',e=>{const tg=e.target&&e.target.tagName;if(tg==='INPU
 
 /* ---------- layar awal v1.1: kartu profil, avatar, progres misi ---------- */
 function startCard(){const hx=n=>'#'+(n||0).toString(16).padStart(6,'0');const c=CHBY[CHAR]||CHARS[0],l=c.look||{},a=c.c||[l.shirt,l.hat||l.hair||l.pants];
- const av=$('sav');if(av){av.style.background=hx(a[0]);av.style.borderColor=hx(a[1])}
+ const av=$('sav');if(av){av.style.background=hx(a[0]);av.style.borderColor=hx(a[1]);window.__muka&&window.__muka(av)}
  const sp=$('sprof');if(sp)sp.innerHTML=`<span class="lv">Lv ${RS.lv}</span><span>${title()}</span><span>🪙 ${RS.koin}</span><span>🏅 ${RS.ach.length} prestasi</span>`;
  const d=MIS.filter(m=>ST[m.id].s===2).length,mc=$('mcount'),mb=$('mbar');if(mc)mc.textContent=d+'/'+MIS.length;if(mb)mb.style.width=(d/MIS.length*100)+'%'}
 {const f=menuList;menuList=function(){f();startCard()};const g=charList;charList=function(){g();startCard()}}
