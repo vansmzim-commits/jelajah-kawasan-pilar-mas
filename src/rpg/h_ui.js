@@ -30,7 +30,7 @@ function dress(n,o){const g=n.g,L=g.userData.limbs;if(o.helm){const h=helmMesh(o
  if(o.wiz){const h=new THREE.Group();h.position.set(0,2.25,0);g.add(h);P_(h,cylG(0.55,0.55,0.05,20),LM2(0x6d28d9),0,0,0,1,1,1,true);P_(h,coneG(0.32,1.0,16),LM2(0x7c3aed),0,0.5,0,1,1,1,true);P_(h,STARG,GOLD,0.12,0.45,0.27,0.22,0.22,0.22);
   const st=weaponMesh('tongkat-bintang');st.position.set(0,-0.66,0.05);st.rotation.x=0.2;st.scale.setScalar(1.4);L&&L[2].add(st)}
  if(o.apron){P_(g,BOXG,LM2(0x5b3a1e),0,1.15,0.23,0.62,1.0,0.04,true);if(L){const hm=new THREE.Group();hm.position.set(0,-0.68,0.05);hm.rotation.x=1.2;L[2].add(hm);P_(hm,cylG(0.03,0.03,0.6,6),MWOODL,0,0.2,0);P_(hm,BOXG,IRON,0,0.5,0,0.3,0.16,0.16,true)}}
- if(o.scarf)P_(g,new THREE.TorusGeometry(0.26,0.07,6,14),LM2(o.scarf),0,1.8,0,1,1,1).rotation.x=Math.PI/2;
+ if(o.scarf)P_(g,new THREE.TorusGeometry(0.135,0.045,8,22),LM2(o.scarf),0,1.795,0,1,1,1).rotation.x=Math.PI/2;
  g.traverse(q=>{if(q.isMesh)q.castShadow=true})}
 const KN={};
 function kNpc(key,name,role,look,dr,talk){const[x,z]=NPCAT[key];const n=npc({name,role,at:P2(x,z),look,talk});dress(n,dr);KN[key]=n;return n}
@@ -128,7 +128,7 @@ function pProfil(){const at=[['kuat','💪 Kekuatan','Serangan +2 per poin'],['t
  <h3>Poin keahlian: ${RS.sp}</h3><p class="s">Dapat 1 poin setiap naik level. Maksimal 20 per keahlian.</p>${at.map(([k,n,d])=>`<div class="it"><span class="ic">${n.split(' ')[0]}</span><span class="tx"><b>${n.split(' ').slice(1).join(' ')} · ${RS.at[k]}/20</b><small>${d}</small></span><button class="rbtn" data-a="att" data-v="${k}" ${RS.sp<1||RS.at[k]>=20?'disabled':''}>+1</button></div>`).join('')}
  <h3>Perlengkapan dipakai</h3>${Object.keys(SLOT).map(s=>{const e=eqOf(s);return `<div class="it ${e?'on':''}"><span class="ic">${e?e.ic:'▫️'}</span><span class="tx"><b>${SLOT[s]}: ${e?e.n+(RS.up[e.id]?' +'+RS.up[e.id]:''):'kosong'}</b><small>${e?statTxt(e):s==='w'?'Beli di Pandai Besi':'Beli di Zirah Kencana'}</small></span>${e?`<button class="rbtn g" data-a="uneq" data-v="${s}">Lepas</button>`:''}</div>`}).join('')}
  <h3>Catatan petualangan</h3><div class="stg"><div>👾 Monster dibersihkan<b>${RS.st.mon}</b></div><div>⭐ Bintang dikumpulkan<b>${RS.st.star}</b></div><div>🎁 Peti dibuka<b>${RS.chests.length}/${CHESTS.length}</b></div><div>🏆 Prestasi<b>${RS.ach.length}/${ACH.length}</b></div><div>🔥 Main beruntun<b>${RS.streak.n} hari</b></div><div>🧭 Tempat dikunjungi<b>${RS.zones.length}</b></div></div>
- <h3>Pengaturan</h3>${barisSuara()}
+ <h3>Pengaturan</h3>${barisSuara()}${barisGrafik()}
  <p class="s">Kontrol: B buka tas · E bicara/lawan · Shift lari (pakai energi). Progres RPG tersimpan di perangkat ini.</p>`}
 function pTas(){const own=RS.own.map(id=>EQBY[id]).filter(Boolean);
  let h=`<p class="s">🪨 Batu Tempa: <b>${RS.batu}</b> (untuk tempa +6 ke atas, didapat di Dunia Seberang)</p><h3>Ramuan</h3>${Object.entries(POT).map(([k,P])=>`<div class="it"><span class="ic">${P.ic}</span><span class="tx"><b>${P.n} × ${RS.pot[k]}</b><small>Isi energi +${P.en}. Bisa juga diminum saat bertarung.</small></span><button class="rbtn" data-a="drink" data-v="${k}" ${RS.pot[k]&&RS.en<enMax()?'':'disabled'}>Minum</button></div>`).join('')}`;

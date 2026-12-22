@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## v2.2.0 (23 Des 2026)
+- Pengaturan **Grafik** dan **Efek visual**, masing-masing Tinggi atau Normal (menu awal dan Tas → Profil → Pengaturan). Disimpan per perangkat; HP yang lebih lemah mulai dari Normal.
+- 18 jurus job dan semua serangan memakai efek baru: api, asap, percikan, petir bercabang, lingkaran sihir, retakan tanah, dan cahaya.
+- Setiap senjata punya unsur sendiri (daun, baja, pelangi, bintang, es, petir, cahaya, api, bayangan, bunga, racun): serpihan, kilatan bilah, dan jejak ayunan. Terlihat juga pada pemain lain.
+- Semua NPC dan karakter lama dibuat ulang: wajah, rambut, jari, baju, dan perlengkapan. Mereka berkedip dan menoleh.
+
 - **v2.1.0**: **Karakter keluarga**: semua karakter lama dirapikan dalam satu tombol di menu utama dan dikunci dengan kode keluarga. Pemain biasa memakai avatar buatannya; yang belum punya mendapat avatar siap pakai. Izin ikut akun ke perangkat lain. Menu utama tidak lagi bergeser ke samping di HP.
 - **v2.0.1**: Perbaikan: kaki pemain tidak lagi berputar seperti baling-baling saat menunggangi Pelangi atau Dodo, termasuk pada pemain lain. Penunggang sekarang duduk dengan kaki di kedua sisi pelana, dan langkah semua pet dibuat lebih pelan dan halus.
 - **v2.0.0**: **Model pet & monster dibuat ulang**, lebih halus dan detail: 4 pet (Mochi, Bobo, Pelangi, Dodo), 22 monster, dan 8 boss. Badan dipahat jadi satu kulit mulus tanpa sambungan kotak, dengan sisik, bulu, batu, atau retakan lava; mata, gigi, cakar, tanduk, mahkota, dan sayap dibuat ulang. Sayap, ekor, kaki, dan tangan monster sekarang bergerak. Dodo sekarang berjalan dengan dua kaki. Bentuk rinci hanya dihitung untuk monster yang dekat; yang jauh memakai versi ringan. Kekuatan monster, simpanan, dan format jaringan tidak berubah. Kode: `src/rpg/e_model.js` (alat pahat), `e_model_pet.js`, `e_monster.js`.
