@@ -94,7 +94,7 @@ R("ST.pool.got.push(i);save();refresh();","ST.pool.got.push(i);save();refresh();
 R("ST.net.fixed.push(i);r.led.visible=true;save();refresh();","ST.net.fixed.push(i);r.led.visible=true;save();refresh();rpgEv&&rpgEv('item');")
 R("function serve(i){ST.gh.served.push(i);save();refresh();","function serve(i){ST.gh.served.push(i);save();refresh();rpgEv&&rpgEv('item');")
 R("const ok=j===ans;toast(","const ok=j===ans;if(ok&&rpgEv)rpgEv('quiz');toast(")
-R("function holdItem(it){","function holdItem(it){rpgEv&&rpgEv('jajan');")
+R("function holdItem(it){","function holdItem(it){rpgEv&&rpgEv('jajan',it);")
 R("v0.9.4 · gerbang tengah, peta baru, helikopter","v1.0.0 · Kota Petualang & dunia RPG")
 R("<p>Keliling kawasan, temui warga tiap divisi, dan selesaikan misinya untuk jadi Duta Pilar Mas.</p>","<p>Keliling kawasan, temui warga tiap divisi, dan selesaikan misinya untuk jadi Duta Pilar Mas.</p>\n<p style=\"color:#ffe08a;font-weight:800\">⚔️ BARU: Kota Petualang! Naik level, kumpulkan bintang, beli senjata & armor, dan bersihkan monster sampah.</p>")
 R("refresh();requestAnimationFrame(loop);\n",rpg+"refresh();requestAnimationFrame(loop);\n")

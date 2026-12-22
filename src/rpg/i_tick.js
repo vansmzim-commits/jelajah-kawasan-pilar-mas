@@ -36,7 +36,7 @@ function rpgNearF(p){if(ACT||DRIVE||FLY||B)return;let best=null,bd_=9;for(const 
 /* ---------- peristiwa dari game ---------- */
 function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTimeout(storyCheck,50)}
  else if(k==='item'){gainXP(8);SFX.coin()}else if(k==='quiz'){SFX.benar();gainXP(10)}
- else if(k==='jajan'){SFX.makan();addEn(30);gainXP(5);RS.st.jajan++;daily('jajan');floatTxt('+30 ⚡','#4ade80')}
+ else if(k==='jajan'){const e=enJajan(v);SFX.makan();addEn(e);gainXP(5);RS.st.jajan++;daily('jajan');floatTxt('+'+e+' ⚡','#4ade80')}
  else if(k==='zone'){if(!v)return;if(!RS.zones.includes(v)){RS.zones.push(v);gainXP(15);achCheck()}RS.daily.zs=RS.daily.zs||[];if(!RS.daily.zs.includes(v)){RS.daily.zs.push(v);daily('zone')}}
  else if(k==='talk'){if(v===CAT){SFX.pet('mochi');RS.st.pet++;daily('pet');achCheck()}else if(v&&npcs.includes(v)&&v.name){daily('talk');if(!RS.talked.includes(v.name)){RS.talked.push(v.name);gainXP(5)}}}
  rsave()}
