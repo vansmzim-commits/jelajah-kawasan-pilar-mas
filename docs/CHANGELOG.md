@@ -1,5 +1,8 @@
 # Riwayat versi
 
+## v2.3.1 (23 Desember 2026)
+- Logo 3D Pilar Mas dari poster dipasang di menu utama, di atas gerbang masuk, dan di papan kolam (`game/logo-pilarmas.webp`).
+
 ## v2.3.0 (23 Desember 2026)
 - Tata letak kawasan Pilar Mas dirapikan mengikuti foto udara: promenade dari Rumah Adela ke bundaran air mancur, lalu lurus ke gerbang.
 - Bangunan menghadap jalan: masjid, kedai, cafeteria, Gedung Praktek GHS, Kantor GHS, dan saung bambu.

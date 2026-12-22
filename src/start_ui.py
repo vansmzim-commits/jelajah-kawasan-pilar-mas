@@ -3,10 +3,10 @@ CSS = r"""
 /* ===== Layar awal v1.1 ===== */
 #start{background:radial-gradient(120% 80% at 50% 0%,rgba(37,84,150,.92),rgba(9,25,52,.97) 70%);padding:max(14px,env(safe-area-inset-top)) 14px 14px}
 #start .box{width:min(940px,100%);max-width:none;text-align:left;display:grid;gap:14px;max-height:100%;overflow:auto;padding:2px;scrollbar-width:thin}
-.sx{display:grid;gap:14px}
-.sh{display:flex;align-items:center;gap:14px}
-.emb{flex:none;width:58px;height:58px}
-#start .sh h1{font-size:clamp(24px,6vw,38px);margin:0;text-align:left;text-wrap:balance}
+.sx{display:grid;gap:14px;align-content:start}
+.sh{text-align:center}
+.logo{display:block;width:min(400px,100%);height:auto;margin:0 auto 6px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+#start .sh h1{font-size:clamp(22px,5vw,30px);margin:0;text-align:center;text-wrap:balance}
 .tag{margin:4px 0 0!important;color:#b9d3f3!important;font-size:14px!important}
 .hero{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px}
 .hero p{margin:0 0 8px!important;font-size:15px!important;color:#d6e8ff!important}
@@ -75,12 +75,14 @@ CSS = r"""
 #klgx{width:44px;height:44px;border:0;background:#eef3fa;border-radius:12px;color:#10335f;font-size:16px;cursor:pointer}
 #klgf,#klgd{display:grid;gap:10px}#klgf label{display:grid;gap:4px;font:800 13px Nunito,sans-serif}#klgk{width:100%;box-sizing:border-box;min-height:46px;font:800 16px Nunito,sans-serif;padding:8px 12px;border:2px solid #c3cfdf;border-radius:12px;background:#f5f8fc;color:#10335f;user-select:text;-webkit-user-select:text}#klgk:focus{outline:none;border-color:#d9a521;background:#fff}
 #klgq{justify-self:start;border:0;background:none;color:#10335f;font:800 13px Nunito,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
-@media(max-width:420px){.feat{grid-template-columns:1fr}.emb{width:48px;height:48px}}
+@media(max-width:420px){.feat{grid-template-columns:1fr}}
+@media(min-width:640px) and (max-height:430px){#start .box{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+@media(max-height:430px){.logo{width:min(290px,100%);margin-bottom:2px}#start .sh h1{font-size:21px}.tag{margin-top:0!important}}
 """
 HTML = r"""<div id="start"><div class="box">
 <div class="sx l">
-<header class="sh"><svg class="emb" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 12v18c0 16-11 26-25 31C18 56 7 46 7 30V12Z" fill="#10335f" stroke="#d9a521" stroke-width="3.5"/><path d="M32 15l4.4 9 9.9 1.4-7.2 7 1.7 9.8L32 37.6l-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4Z" fill="#ffd23f"/><text x="32" y="56" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="9" fill="#d9a521">PILAR MAS</text></svg>
-<div><h1>Jelajah Kawasan <em>Pilar Mas</em></h1><p class="tag">Game petualangan 3D · Sukabumi</p></div></header>
+<header class="sh"><img class="logo" src="logo-pilarmas.webp" width="900" height="336" alt="Pilar Mas, Kolam Renang Keluarga" onerror="this.remove()">
+<h1>Jelajah Kawasan <em>Pilar Mas</em></h1><p class="tag">Game petualangan 3D · Sukabumi</p></header>
 <div class="hero"><p>Keliling kawasan, temui warga tiap divisi, dan jadi <b>Ksatria Kebersihan</b> di Kota Petualang.</p>
 <ul class="feat"><li>⚔️<span><b>6 job</b>, level sampai 60</span></li><li>🛡️<span><b>Senjata &amp; zirah</b> keren</span></li><li>👾<span>Lawan <b>monster sampah</b></span></li><li>🎁<span>Cari <b>peti harta</b></span></li><li>🏅<span><b>5 misi divisi</b></span></li><li>👥<span>Main <b>bareng teman</b></span></li></ul></div>
 <div id="srv"><span class="dot"></span><div><b>Server Pilar Mas</b><p id="mpst">Menyambungkan…</p></div><span id="scount">–</span></div>
@@ -100,7 +102,7 @@ HTML = r"""<div id="start"><div class="box">
 <div id="grrow"></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.3.0 · Tata letak kawasan, pagar & bangunan baru</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.3.1 · Logo 3D Pilar Mas</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">

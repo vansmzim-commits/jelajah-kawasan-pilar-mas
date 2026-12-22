@@ -133,10 +133,10 @@ body.touch #chat{bottom:170px}
 /* ===== Layar awal v1.1 ===== */
 #start{background:radial-gradient(120% 80% at 50% 0%,rgba(37,84,150,.92),rgba(9,25,52,.97) 70%);padding:max(14px,env(safe-area-inset-top)) 14px 14px}
 #start .box{width:min(940px,100%);max-width:none;text-align:left;display:grid;gap:14px;max-height:100%;overflow:auto;padding:2px;scrollbar-width:thin}
-.sx{display:grid;gap:14px}
-.sh{display:flex;align-items:center;gap:14px}
-.emb{flex:none;width:58px;height:58px}
-#start .sh h1{font-size:clamp(24px,6vw,38px);margin:0;text-align:left;text-wrap:balance}
+.sx{display:grid;gap:14px;align-content:start}
+.sh{text-align:center}
+.logo{display:block;width:min(400px,100%);height:auto;margin:0 auto 6px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+#start .sh h1{font-size:clamp(22px,5vw,30px);margin:0;text-align:center;text-wrap:balance}
 .tag{margin:4px 0 0!important;color:#b9d3f3!important;font-size:14px!important}
 .hero{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px}
 .hero p{margin:0 0 8px!important;font-size:15px!important;color:#d6e8ff!important}
@@ -205,7 +205,9 @@ body.touch #chat{bottom:170px}
 #klgx{width:44px;height:44px;border:0;background:#eef3fa;border-radius:12px;color:#10335f;font-size:16px;cursor:pointer}
 #klgf,#klgd{display:grid;gap:10px}#klgf label{display:grid;gap:4px;font:800 13px Nunito,sans-serif}#klgk{width:100%;box-sizing:border-box;min-height:46px;font:800 16px Nunito,sans-serif;padding:8px 12px;border:2px solid #c3cfdf;border-radius:12px;background:#f5f8fc;color:#10335f;user-select:text;-webkit-user-select:text}#klgk:focus{outline:none;border-color:#d9a521;background:#fff}
 #klgq{justify-self:start;border:0;background:none;color:#10335f;font:800 13px Nunito,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
-@media(max-width:420px){.feat{grid-template-columns:1fr}.emb{width:48px;height:48px}}
+@media(max-width:420px){.feat{grid-template-columns:1fr}}
+@media(min-width:640px) and (max-height:430px){#start .box{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+@media(max-height:430px){.logo{width:min(290px,100%);margin-bottom:2px}#start .sh h1{font-size:21px}.tag{margin-top:0!important}}
 
 /* ===== Pembuat avatar v1.7 ===== */
 #avk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(100deg,#d6f0f3,#eef8f6);border:0;border-radius:16px;padding:10px 12px;color:#10335f;cursor:pointer;font-family:Nunito,sans-serif}
@@ -273,8 +275,8 @@ body.studio #studio{display:grid}
 <button id="run">LARI</button><button id="jump">⤒</button><button id="talk">BICARA</button>
 <div id="start"><div class="box">
 <div class="sx l">
-<header class="sh"><svg class="emb" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 12v18c0 16-11 26-25 31C18 56 7 46 7 30V12Z" fill="#10335f" stroke="#d9a521" stroke-width="3.5"/><path d="M32 15l4.4 9 9.9 1.4-7.2 7 1.7 9.8L32 37.6l-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4Z" fill="#ffd23f"/><text x="32" y="56" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="9" fill="#d9a521">PILAR MAS</text></svg>
-<div><h1>Jelajah Kawasan <em>Pilar Mas</em></h1><p class="tag">Game petualangan 3D · Sukabumi</p></div></header>
+<header class="sh"><img class="logo" src="logo-pilarmas.webp" width="900" height="336" alt="Pilar Mas, Kolam Renang Keluarga" onerror="this.remove()">
+<h1>Jelajah Kawasan <em>Pilar Mas</em></h1><p class="tag">Game petualangan 3D · Sukabumi</p></header>
 <div class="hero"><p>Keliling kawasan, temui warga tiap divisi, dan jadi <b>Ksatria Kebersihan</b> di Kota Petualang.</p>
 <ul class="feat"><li>⚔️<span><b>6 job</b>, level sampai 60</span></li><li>🛡️<span><b>Senjata &amp; zirah</b> keren</span></li><li>👾<span>Lawan <b>monster sampah</b></span></li><li>🎁<span>Cari <b>peti harta</b></span></li><li>🏅<span><b>5 misi divisi</b></span></li><li>👥<span>Main <b>bareng teman</b></span></li></ul></div>
 <div id="srv"><span class="dot"></span><div><b>Server Pilar Mas</b><p id="mpst">Menyambungkan…</p></div><span id="scount">–</span></div>
@@ -294,7 +296,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.3.0 · Tata letak kawasan, pagar & bangunan baru</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.3.1 · Logo 3D Pilar Mas</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -628,6 +630,10 @@ const fb=(G,t,w,h,x,y,z,c=0x2b2b2b)=>{const m=mat(c),o=new THREE.Mesh(box,[m,new
 const fp=(G,t,w,h,x,y,z,tr)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,transparent:!!tr,alphaTest:tr?0.1:0}));o.position.set(x,y,z);o.rotation.y=-Math.PI/2;G.add(o);return o};
 const mkG=()=>{const G=new THREE.Group();G.position.set(GT.GX,0,GT.GZ);G.rotation.y=GT.th;scene.add(G);return G};
 const gObb=(x,z,hx,hz)=>obb.push([...GT.lw(x,z),hx,hz,GT.th]);
+const logoPM=(()=>{const W=900,H=336,siap=[];let tex=null;
+ const pasang=([m,w])=>{const g=new THREE.PlaneGeometry(w,w*H/W),mt=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:0.1});m.geometry=g;m.material=mt;const b=new THREE.Mesh(g,mt);b.rotation.y=Math.PI;b.position.z=-0.04;m.add(b)};
+ new THREE.TextureLoader().load('logo-pilarmas.webp',t=>{t.anisotropy=R.capabilities.getMaxAnisotropy();tex=t;siap.splice(0).forEach(pasang)},undefined,()=>{});
+ return(m,w)=>{tex?pasang([m,w]):siap.push([m,w]);return m}})();
 const ledTex=cv(1024,96,(g,w,h)=>{g.fillStyle='#0b0b0b';g.fillRect(0,0,w,h);g.fillStyle='#ff2a1f';g.font='900 54px monospace';g.textAlign='center';g.fillText('SELAMAT DATANG DI PILAR MAS',w/2,66,w-20)});
 const ornTex=cv(512,210,(g,w,h)=>{g.fillStyle='#efe6cf';g.strokeStyle='#8a6a3c';g.lineWidth=6;g.beginPath();g.moveTo(30,150);
  for(let i=0;i<=8;i++){const x=30+i*56.5;g.quadraticCurveTo(x-28,40-(i%2)*30,x,70-(i%2)*25)}g.lineTo(482,150);g.quadraticCurveTo(256,215,30,150);g.closePath();g.fill();g.stroke();
@@ -662,7 +668,7 @@ landmark('gerbang','Gerbang masuk',...GT.px(0,0),()=>{const G=mkG();
  [-3.4,3.4].forEach(z=>{gp(G,box,0x1f5fd1,0.3,2.6,z,0.3,5.2,0.3);circ.push([...GT.lw(0.3,z),0.3])});
  gp(G,box,0x1f5fd1,0.3,5.25,0,0.35,0.4,7.4);gp(G,box,0x9aa3ad,1.4,5.5,0,2.6,0.12,7.8);
  gp(G,box,0x0b0b0b,0.2,4.6,0,0.1,0.62,6.2);fp(G,ledTex,6,0.5,0.13,4.6,0);
- [-1.4,1.4].forEach(z=>gp(G,box,0x1f5fd1,2.25,6.1,z,0.12,1.4,0.12));fp(G,ornTex,4.4,1.8,2.2,7.3,0,1);
+ [-1.4,1.4].forEach(z=>gp(G,box,0x1f5fd1,2.25,6.1,z,0.12,1.4,0.12));logoPM(fp(G,ornTex,4.4,1.8,2.2,7.55,0,1),6.6);
  fp(G,penTex,7,0.7,0.7,4.05,0,1);fp(G,penTex,7,0.7,2.6,4.25,0,1);
  [-1,1].forEach(s=>{const z=s*3.15;[0.15,2.5].forEach(y=>gp(G,box,0xa3283a,2.5,y,z,3.4,0.14,0.12));gp(G,box,0xa3283a,2.5,1.8,z,3.4,0.1,0.1);
   for(let i=0;i<=6;i++)gp(G,box,0xa3283a,0.8+i*0.57,1.3,z,0.09,2.5,0.09);[1.2,2.4,3.6].forEach(x=>circ.push([...GT.lw(x,z),0.25]))})});
@@ -972,7 +978,7 @@ const splashTex=cv(512,300,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#1e88e5';
  g.textAlign='center';g.font='900 84px Nunito,sans-serif';g.lineWidth=14;g.strokeStyle='#5d2c0b';g.strokeText('PILAR MAS',256,178);g.fillStyle='#ff9800';g.fillText('PILAR MAS',256,178);
  g.font='800 30px Nunito,sans-serif';g.lineWidth=6;g.strokeStyle='#0d47a1';g.strokeText('Kolam Renang Keluarga',256,222);g.fillStyle='#ffffff';g.fillText('Kolam Renang Keluarga',256,222)});
 landmark('papan-splash','Papan Pilar Mas Kolam Renang Keluarga',...Q(578,586),()=>{const[x,z]=W(...Q(578,586));
- const m=new THREE.Mesh(new THREE.PlaneGeometry(4.6,2.7),new THREE.MeshBasicMaterial({map:splashTex,transparent:true,alphaTest:0.1,side:THREE.DoubleSide}));m.position.set(x,4.0,z);scene.add(m);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(4.6,2.7),new THREE.MeshBasicMaterial({map:splashTex,transparent:true,alphaTest:0.1,side:THREE.DoubleSide}));m.position.set(x,4.2,z);scene.add(m);logoPM(m,5.8);
  [-1.4,1.4].forEach(a=>add(new THREE.CylinderGeometry(0.03,0.03,1.2,6),mat(0x333333),x+a,5.3,z))});
 // Gerbang Tengah (sesuai foto udin): tembok pemisah parkiran dalam & area kolam, pilar biru, pintu besi berpapan kayu + ukiran, lengkung tanaman bunga putih,
 // banner jerapah "Ukur Tinggimu Disini", pagar kawat + papan peta, Harga Sewa, Swimming Club, bangku, kerucut, tembok mural kaktus & tong sampah hijau
