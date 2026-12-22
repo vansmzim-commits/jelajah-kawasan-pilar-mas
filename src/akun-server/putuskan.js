@@ -16,11 +16,11 @@ let sesi=[];try{sesi=JSON.parse(a.sesi)||[]}catch(e){}
 const isi=()=>{try{return JSON.parse(a.data)}catch(e){return{}}};
 if(q.aksi==='masuk'||q.aksi==='pulih'){
  if((a.blokir||0)>kini)return salah('TERKUNCI',{menit:Math.ceil((a.blokir-kini)/60000)});
- const benar=q.aksi==='masuk'?q.kunci===a.kunci:q.pulih===a.pulih;
+ const benar=q.aksi==='masuk'?[q.kunci,...q.lain].includes(a.kunci):q.pulih===a.pulih;
  if(!benar){const g=(a.gagal||0)+1,kunci=g>=MAKS_GAGAL;return jawab({ok:false,galat:kunci?'TERKUNCI':'SALAH',menit:KUNCI_MENIT,sisa:MAKS_GAGAL-g},{gagal:kunci?0:g,blokir:kunci?kini+KUNCI_MENIT*60000:0})}
  const t={gagal:0,blokir:0,terakhir:waktu};
  if(q.aksi==='pulih'){t.kunci=q.kunci;t.pulih=q.pulihBaru;t.sesi=JSON.stringify([q.token])}
- else t.sesi=JSON.stringify([q.token,...sesi.filter(s=>s!==q.token)].slice(0,MAKS_PERANGKAT));
+ else{t.kunci=q.kunci;t.sesi=JSON.stringify([q.token,...sesi.filter(s=>s!==q.token)].slice(0,MAKS_PERANGKAT))}
  return jawab({ok:true,rev:a.rev,level:a.level,data:isi()},t)}
 if(!sesi.includes(q.token))return salah('SESI');
 if(q.aksi==='keluar')return jawab({ok:true},{sesi:JSON.stringify(sesi.filter(s=>s!==q.token))});

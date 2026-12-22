@@ -86,7 +86,7 @@ HTML = r"""<div id="start"><div class="box">
 <div id="petrow">Peliharaan 🐱 <button data-p="1">Tampil</button><button data-p="0">Sembunyi</button></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.5.0 · akun lintas perangkat</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.5.1 · perbaikan login akun</div></div>
 </div>
 </div></div>
 <div id="akd" role="dialog" aria-modal="true" aria-labelledby="akj"><div class="akc">
@@ -94,7 +94,7 @@ HTML = r"""<div id="start"><div class="box">
 <div class="aktab"><button type="button" id="akt1">Masuk</button><button type="button" id="akt2">Daftar</button></div>
 <label>Nama akun<input id="aknama" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="16" required></label>
 <label id="akkw">Kode pemulihan<input id="akkode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="XXXXX-XXXXX"></label>
-<label><span id="akpl">Kata sandi</span><span class="akpw"><input id="aksandi" name="password" type="password" maxlength="64" required><button type="button" id="aklihat">Lihat</button></span></label>
+<label><span id="akpl">Kata sandi</span><span class="akpw"><input id="aksandi" name="password" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64" required><button type="button" id="aklihat">Lihat</button></span></label>
 <p id="akhint"></p><p id="akerr" role="alert"></p>
 <button id="akgo" class="akbtn" type="submit"></button><button type="button" id="aklupa">Lupa kata sandi?</button></form>
 <div id="akinfo" hidden></div></div></div>
