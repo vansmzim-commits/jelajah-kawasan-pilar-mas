@@ -157,8 +157,8 @@ body.touch #chat{bottom:170px}
 #nick:focus{outline:none;border-color:#d9a521;background:#fff}
 #sprof{display:flex;gap:6px;flex-wrap:wrap;font:800 12.5px Nunito,sans-serif}
 #sprof span{background:#eef3fa;border-radius:20px;padding:4px 10px}#sprof .lv{background:#10335f;color:#ffd76a}
-#chars{display:flex!important;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;max-height:none!important;padding:2px 2px 8px!important;scrollbar-width:thin}
-#chars button{flex:none;width:96px;scroll-snap-align:start;background:#f2f6fb!important;border:2px solid #dfe6f0!important;color:#10335f!important;min-height:78px}
+#chars{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))!important;gap:8px!important;max-height:none!important;overflow:visible!important}
+#chars button{background:#f2f6fb!important;border:2px solid #dfe6f0!important;color:#10335f!important;min-height:78px}
 #chars button.on{border-color:#d9a521!important;background:#fff6dc!important;box-shadow:0 0 0 2px #d9a521 inset}
 #chars small{color:#6b7f9c!important}#chars .av{width:30px!important;height:30px!important}
 .mrow{display:flex;align-items:center;gap:10px}
@@ -194,6 +194,17 @@ body.touch #chat{bottom:170px}
 .akbtn{min-height:50px;border:0;border-radius:14px;background:#d9a521;color:#10335f;font:900 16px Nunito,sans-serif;cursor:pointer;padding:6px 12px}.akbtn.alt{background:#eef3fa}.akbtn:disabled{opacity:.6}#aklupa{border:0;background:none;color:#10335f;font:800 13px Nunito,sans-serif;text-decoration:underline;min-height:40px;cursor:pointer}
 .akcode{display:block;text-align:center;font:900 28px/1.2 ui-monospace,monospace;letter-spacing:.06em;background:#fff6dc;border:2px dashed #d9a521;border-radius:14px;padding:14px 6px;user-select:all;-webkit-user-select:all}
 @media(max-height:430px){#akd{padding:6px}#akd .akc{width:min(620px,100%);padding:10px 14px}#akd form:not([hidden]){gap:6px}#akd input,.akbtn{min-height:42px}}
+#start .box,.sx,.card2{grid-template-columns:minmax(0,1fr)}#start .box{overflow-x:hidden}#sprof{min-width:0}#sprof span{overflow-wrap:anywhere}
+@media(min-width:820px){#start .box{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+#klgb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#eef3fa;border:0;border-radius:16px;padding:10px 12px;color:#10335f;cursor:pointer;font-family:Nunito,sans-serif}#klgb.on{background:#fff6dc}
+#klgb>i{flex:none;font-style:normal;font-size:26px;width:44px;text-align:center}#klgb span{flex:1;min-width:0}#klgb b{display:block;font:900 15px/1.25 Nunito,sans-serif}#klgb small{display:block;font:700 12.5px/1.35 Nunito,sans-serif;color:#3f5878}
+#klgb em{flex:none;font:900 14px Nunito,sans-serif;border:2px solid #10335f;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;padding:0 12px}
+#klg{position:fixed;inset:0;z-index:200;display:none;background:rgba(6,18,38,.72);padding:12px;overflow:auto;pointer-events:auto;touch-action:auto}#klg.on{display:grid;place-items:center}
+.klc{width:min(620px,100%);box-sizing:border-box;background:#fff;color:#10335f;border-radius:20px;padding:16px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:Nunito,sans-serif}
+.klc [hidden]{display:none!important}.klc h3{margin:0;font:900 20px Nunito,sans-serif}.klc p{margin:0;font:700 14px/1.45 Nunito,sans-serif;color:#51647f}.klc p:empty{display:none}.klc #klge{color:#b42318;font-weight:800}
+#klgx{width:44px;height:44px;border:0;background:#eef3fa;border-radius:12px;color:#10335f;font-size:16px;cursor:pointer}
+#klgf,#klgd{display:grid;gap:10px}#klgf label{display:grid;gap:4px;font:800 13px Nunito,sans-serif}#klgk{width:100%;box-sizing:border-box;min-height:46px;font:800 16px Nunito,sans-serif;padding:8px 12px;border:2px solid #c3cfdf;border-radius:12px;background:#f5f8fc;color:#10335f;user-select:text;-webkit-user-select:text}#klgk:focus{outline:none;border-color:#d9a521;background:#fff}
+#klgq{justify-self:start;border:0;background:none;color:#10335f;font:800 13px Nunito,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
 @media(max-width:420px){.feat{grid-template-columns:1fr}.emb{width:48px;height:48px}}
 
 /* ===== Pembuat avatar v1.7 ===== */
@@ -275,16 +286,20 @@ body.studio #studio{display:grid}
 <div class="who"><i id="sav"></i><label><input id="nick" maxlength="16" placeholder="Tulis namamu" aria-label="Nama pemain" autocomplete="off"><span id="sprof"></span></label></div>
 <input id="rcode" type="hidden" value="">
 <button type="button" id="avk"><canvas id="avp" width="2" height="2"></canvas><span><b id="avt">Buat avatar sendiri</b><small id="avs">Atur wajah, mata, alis, rambut, warna, sampai bajunya.</small></span><i id="avo">Buat avatar</i></button>
-<h2>ATAU PILIH KARAKTER</h2><div id="mp"><div id="chars"></div></div>
+<button type="button" id="klgb"><i aria-hidden="true">👨‍👩‍👧</i><span><b>Karakter keluarga</b><small id="klgt">Khusus keluarga, perlu kode.</small></span><em id="klgi">🔒 Buka</em></button>
 <details id="mdet"><summary><span>Misi divisi</span><span class="mbar"><i id="mbar" style="width:0"></i></span><span id="mcount">0/5</span></summary><ul id="mlist"></ul></details>
 <div id="trow">Waktu <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <div id="petrow">Peliharaan 🐱 <button data-p="1">Tampil</button><button data-p="0">Sembunyi</button></div>
 <div id="sndrow"><button type="button" data-s="vm">🎵 Musik</button><button type="button" data-s="ve">🔊 Efek</button></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.0.1 · Pet & monster tampil baru: halus dan detail</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.1.0 · Karakter keluarga terkunci, pet & monster baru</div></div>
 </div>
 </div></div>
+<div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
+<div class="akh"><h3 id="klgj">Karakter keluarga</h3><button type="button" id="klgx" aria-label="Tutup">✕</button></div><p id="klgp"></p>
+<form id="klgf"><label>Kode keluarga<input id="klgk" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" required></label><p id="klge" role="alert"></p><button id="klgo" class="akbtn" type="submit">Buka karakter</button></form>
+<div id="klgd" hidden><div id="chars"></div><button type="button" id="klgq">Kunci lagi di sini</button></div></div></div>
 <div id="akd" role="dialog" aria-modal="true" aria-labelledby="akj"><div class="akc">
 <form id="akform" autocomplete="on"><div class="akh"><h3 id="akj"></h3><button type="button" id="akx" aria-label="Tutup">✕</button></div>
 <div class="aktab"><button type="button" id="akt1">Masuk</button><button type="button" id="akt2">Daftar</button></div>
@@ -5514,7 +5529,7 @@ function foto(A,K,cvs,W=160){const f=2;if(!RT||RT.width!==W*f){RT&&RT.dispose();
 function fotoCfg(cfg,K,cvs,W){const A=AVA.bangun(cfg,{q:.6,tex:512,thumb:1});if(!A)return false;A.A.Idle.play();A.mx.update(.3);foto(A,K,cvs,W);A.buang();return true}
 // potret di kartu layar awal
 function potret(){const p=id('avp');if(!p||!AVA.siap())return;S=S||panggung();const d=avaCfg();fotoCfg(d||AVA.JADI[1][1],{m:.0,h:.62,a:.28},p,120);window.__muka($('sav'))}
-function kartu(){const ada=!!avaCfg();if(!id('avo'))return;id('avo').textContent=ada?'Ubah':'Buat avatar';id('avt').textContent=ada?'Avatar buatanmu':'Buat avatar sendiri';id('avs').textContent=ada?(CHAR==='kustom'?'Sedang dipakai':'Tersimpan. Pilih “Avatarku” di bawah untuk memakainya.'):'Atur wajah, mata, alis, rambut, warna, sampai bajunya.'}
+function kartu(){const ada=!!avaCfg();if(!id('avo'))return;id('avo').textContent=ada?'Ubah':'Buat avatar';id('avt').textContent=ada?'Avatar buatanmu':'Buat avatar sendiri';id('avs').textContent=ada?(CHAR==='kustom'?'Sedang dipakai':'Tersimpan. Pilih “Avatarku” di Karakter keluarga untuk memakainya.'):'Atur wajah, mata, alis, rambut, warna, sampai bajunya.'}
 
 /* ---------- mengubah pilihan ---------- */
 function ubah(k,v,terus){if(c[k]===v)return;if(!terus||last.k!==k){riw.push(Object.assign({},c));if(riw.length>40)riw.shift()}last={k};c[k]=v;
@@ -5567,7 +5582,7 @@ function buka(){if(buka_)return;if(ACT||DRIVE||FLY||B||RIDE.on){id('avs').textCo
  document.body.classList.add('studio');tab=d?TABS[2]:TABS[0];isiPanel();const K=KAM[tab.cam];bangunUlang(true);Object.assign(kk,bidik(av,K));id('st-ok').focus({preventScroll:true})}
 function bangunUlang(penuh){const A=AVA.bangun(c,penuh?{studio:1}:{q:.8,tex:512});let w=0,n='Idle';if(av){n=av.cur||'Idle';w=av.A[n]?av.A[n].time:0;av.buang()}av=A;S.putar.add(A.m);A.A[n].play();A.A[n].time=w;A.cur=n;A.mx.update(0)}
 const main_=(n)=>{if(av.cur===n)return;const a=av.A[n],b=av.A[av.cur];a.reset().play();b&&b.crossFadeTo(a,.2,false);av.cur=n};
-function simpan(){SFX.lvl?SFX.lvl():0;RS.av=AVA.kode(c);rsave(true);CHAR='kustom';try{localStorage.setItem('pilarmas-karakter','kustom')}catch(e){}applyChar();id('st-tanya').hidden=true;id('st-ok').disabled=true;id('st-ok').textContent='Tersimpan';pindah(TABS[0]);tab=TABS[0];sapa=1.7;awal=RS.av;if(window.__mpSend)window.__mpSend(true)}
+function simpan(){SFX.lvl?SFX.lvl():0;RS.av=AVA.kode(c);delete RS.avo;rsave(true);CHAR='kustom';try{localStorage.setItem('pilarmas-karakter','kustom')}catch(e){}applyChar();id('st-tanya').hidden=true;id('st-ok').disabled=true;id('st-ok').textContent='Tersimpan';pindah(TABS[0]);tab=TABS[0];sapa=1.7;awal=RS.av;if(window.__mpSend)window.__mpSend(true)}
 function tutup(){if(sapa>0)return keluar();if(AVA.kode(c)!==awal&&riw.length){id('st-tanya').hidden=false;id('st-simpan').focus();return}keluar()}
 function keluar(){buka_=false;sapa=0;document.body.classList.remove('studio');id('st-ok').disabled=false;id('st-ok').textContent='Simpan avatar';tq=[];if(av){av.buang();av=null}R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight);potret();charList();if(!started)$('go').scrollIntoView({block:'nearest'})}
 
@@ -5585,6 +5600,44 @@ if($('avo'))$('avk').addEventListener('click',STU.buka);
 // daftar karakter: "Avatarku" muncul setelah avatar pertama dibuat
 {const f=charList;charList=function(){f();const b=$('chars').querySelector('[data-id=kustom]');if(b){b.hidden=!avaCfg();const p=$('avp');if(avaCfg()&&p&&p.width>4){const i=b.querySelector('.av');i.style.cssText='background:#e6f4f2 url('+p.toDataURL()+') center/cover;border-color:#d9a521'}}STU.kartu();window.__muka($('sav'))}}
 {const f=applyChar;let sudah=false;applyChar=function(){f();if(!sudah&&AVA.siap()){sudah=true;setTimeout(()=>{STU.potret();charList()},60)}}}
+applyChar();charList();
+
+/* =====================================================================
+   v2.1.0 — KARAKTER KELUARGA
+   Semua karakter lama (Adela, Bintang, Pingo, dan lainnya) ada di balik
+   satu tombol dan terkunci kode. Pemain biasa memakai avatar buatannya.
+   Izin disimpan di RS.klg, jadi ikut akun ke perangkat lain. Hanya sidik
+   kodenya yang ada di sini; cara mengganti kode ada di src/README.md.
+   Penguncian berjalan di perangkat pemain, bukan di server.
+   ===================================================================== */
+const KLG_SIDIK='8a438e505038a7e379f7d5b4b90939f2584245fc68555bf660b3ae72861ebb14',KLG_TANDA=KLG_SIDIK.slice(0,12);
+const klgBuka=()=>RS.klg===KLG_TANDA;
+const klgSimpan=()=>{try{const s=localStorage.getItem('pilarmas-karakter');return s&&CHBY[s]?s:null}catch(e){return null}};
+const klgKet=(judul,isi)=>{$('klgj').textContent=judul;$('klgp').textContent=isi};
+// pemain yang belum pernah membuat avatar mendapat salah satu avatar siap pakai
+function klgAvatar(){if(!avaCfg()){RS.av=AVA.kode(Object.assign({},AVA.JADI[Math.floor(Math.random()*AVA.JADI.length)][1]));RS.avo=1;rsave(true)}CHAR='kustom'}
+function klgTombol(){const b=$('klgb');if(!b)return;const buka=klgBuka(),c=CHBY[CHAR],pakai=buka&&CHAR!=='kustom'&&c;
+ $('klgt').textContent=pakai?'Sedang dipakai: '+c.n:buka?'Terbuka. Ketuk untuk memilih karakter.':'Khusus keluarga, perlu kode.';$('klgi').textContent=buka?'Pilih':'🔒 Buka';b.classList.toggle('on',!!pakai)}
+function klgLayar(){const buka=klgBuka();$('klgf').hidden=buka;$('klgd').hidden=!buka;
+ if(buka)klgKet('Karakter keluarga','Pilih karakter yang mau dipakai.');else klgKet('Karakter keluarga','Karakter ini khusus keluarga. Tulis kode keluarga untuk membukanya.');$('klge').textContent=''}
+function klgTutup(){$('klg').classList.remove('on');$('klgk').value='';$('klgb').focus({preventScroll:true})}
+async function klgCek(teks){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(teks.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'')),'PBKDF2',false,['deriveBits']);
+ const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('pilarmas-keluarga-v1'),iterations:200000},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===KLG_SIDIK}
+let klgSalah=0,klgTahan=0;
+{const f=setChar;setChar=function(id){if(id!=='kustom'&&!klgBuka())return;if(id==='kustom')klgAvatar();f(id)}}
+{const f=charList;charList=function(){f();if(RS.avo&&CHAR==='kustom'&&$('avo')){$('avt').textContent='Buat avatar sendiri';$('avs').textContent='Sekarang memakai avatar siap pakai.';$('avo').textContent='Buat avatar'}klgTombol()}}
+if(!klgBuka())klgAvatar();
+$('klgb').addEventListener('click',()=>{klgLayar();$('klg').classList.add('on');if(!klgBuka())setTimeout(()=>$('klgk').focus(),30)});
+$('klgx').addEventListener('click',klgTutup);$('klg').addEventListener('click',e=>{if(e.target===$('klg'))klgTutup()});
+for(const n of['keydown','keyup'])$('klg').addEventListener(n,e=>{e.stopPropagation();if(n==='keydown'&&e.key==='Escape')klgTutup()});
+$('chars').addEventListener('click',e=>{if(e.target.closest('button[data-id]'))klgTutup()});
+$('klgf').addEventListener('submit',async e=>{e.preventDefault();const g=$('klge'),b=$('klgo'),sisa=Math.ceil((klgTahan-Date.now())/1000);
+ if(sisa>0){g.textContent='Terlalu banyak percobaan. Coba lagi '+sisa+' detik lagi.';return}
+ if(!(window.crypto&&crypto.subtle)){g.textContent='Browser ini tidak bisa memeriksa kode. Buka game lewat Chrome.';return}
+ b.disabled=true;b.textContent='Memeriksa…';let ok=false;try{ok=await klgCek($('klgk').value)}catch(x){}b.disabled=false;b.textContent='Buka karakter';
+ if(!ok){if(++klgSalah>=5){klgSalah=0;klgTahan=Date.now()+60000}g.textContent='Kodenya salah. Cek lagi tulisannya.';SFX.fail();return}
+ klgSalah=0;RS.klg=KLG_TANDA;rsave(true);SFX.lvl&&SFX.lvl();$('klgk').value='';const s=klgSimpan();if(s&&s!==CHAR)setChar(s);else charList();klgLayar()});
+$('klgq').addEventListener('click',()=>{delete RS.klg;rsave(true);setChar('kustom');klgTutup()});
 applyChar();charList();
 
 /* =====================================================================
