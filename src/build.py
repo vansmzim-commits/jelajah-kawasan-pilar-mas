@@ -32,6 +32,17 @@ ganti('gor','// lapangannya di src/tata.js')
 ganti('tangki','tank(948,372,4.5,0xdfe3e8,3.4);tank(948,384,4.5,0xdfe3e8,3.4);tank(948,396,4.5,0xdfe3e8,3.4);')
 R(";landmark('cafetaria','Pilarmas Cafetaria',575,425,()=>bld(575,425,30,14,2.8,0xf2c230,0x555555,'flat'));",";")
 R(" add(box,mat(0x1f5fd1),x,3.25,z).scale.set(9.5,0.15,7);\n","")  # atap gazebo diganti payung besar
+# v2.3.2: kasir & maskot kedai ikut letak dan arah kedai; tiang lampu tidak berdiri di badan jalan
+R("KEDAI={G,roof,v:new THREE.Vector3(),cx,cz,L:(x,z)=>[cx+z,cz-x]};","KEDAI={G,roof,v:new THREE.Vector3(),cx,cz,L:(x,z)=>{G.updateWorldMatrix(true,false);const v=G.localToWorld(new THREE.Vector3(x,0,z));return[v.x,v.z]}};")
+R("g.position.set(x,0,z);g.rotation.y=Math.PI/2;scene.add(g);\n const n={g,l:g.userData.limbs,t:3","g.position.set(x,0,z);g.rotation.y=Math.PI/2+(OFF('kedai-eskrim')[2]||0)*Math.PI/180;scene.add(g);\n const n={g,l:g.userData.limbs,t:3")
+R("[[450,320],[560,330],[585,450],[585,560],[620,380]","[[-52.4,-23.6,1],[-52.4,6,1],[18.8,32.3,1],[620,380]")
+R("[420,560],[700,250],[560,630]].forEach(([a,b])=>{const[x,z]=freeSpot(...Q(a,b));","[700,250]].forEach(([a,b,m])=>{const[x,z]=m?[a,b]:freeSpot(...Q(a,b));")
+R("[520,480],[400,465],[330,420]","[520,480],[-57.8,38.7,1],[330,420]")
+R("gp(G,cyl,0x8b8b85,-2.6,4.5,-4.4,0.16,9,0.16);gp(G,box,0x8b8b85,-2.6,8.4,-3.6,0.12,0.12,1.6);gp(G,box,0xdddddd,-2.6,8.3,-2.9,0.3,0.15,0.5);circ.push([...GT.lw(-2.6,-4.4),0.3]);","gp(G,cyl,0x8b8b85,-0.5,4.5,-11.3,0.16,9,0.16);gp(G,box,0x8b8b85,-1.3,8.4,-11.3,1.6,0.12,0.12);gp(G,box,0xdddddd,-2,8.3,-11.3,0.5,0.15,0.3);circ.push([...GT.lw(-0.5,-11.3),0.3]);")
+R("const v=C.G.localToWorld(new THREE.Vector3(0.4,0,-1.35)),g=human({shirt:0x1b1c1f,pants:0x3f3f46,hat:0x1b1c1f});g.position.set(v.x,0,v.z);","const v=C.G.localToWorld(new THREE.Vector3(0.4,0,-1.35)),g=human({shirt:0x1b1c1f,pants:0x3f3f46,hat:0x1b1c1f});g.position.set(v.x,0,v.z);g.rotation.y=arahG(C.G);")
+R("g.rotation.y=-14*Math.PI/180;scene.add(g);","g.rotation.y=arahG(C.G);scene.add(g);")
+R("const RANI=(()=>","const arahG=G=>{const d=new THREE.Vector3(0,0,1).transformDirection(G.matrixWorld);return Math.atan2(d.x,d.z)};\nconst RANI=(()=>")
+R("if(d<2.4&&d<best){best=d;near=CAT}","if(d<2.4&&!near){best=2.4;near=CAT}")  # peliharaan yang mengikuti pemain tidak merebut tombol dari pedagang atau warga
 # Logo 3D Pilar Mas (v2.3.1): papan digambar kanvas dulu, lalu diganti gambar logo begitu selesai dimuat
 R("const ledTex=cv(1024,96,","""const logoPM=(()=>{const W=900,H=336,siap=[];let tex=null;
  const pasang=([m,w])=>{const g=new THREE.PlaneGeometry(w,w*H/W),mt=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:0.1});m.geometry=g;m.material=mt;const b=new THREE.Mesh(g,mt);b.rotation.y=Math.PI;b.position.z=-0.04;m.add(b)};
