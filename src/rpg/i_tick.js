@@ -96,5 +96,5 @@ function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(60,10+5*n);addK
 /* ---------- sambungkan ---------- */
 rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;rpgSky=benuaSky;
 dailyInit();eqRefresh();cosRefresh();hudR();
-window.__rpg={JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
+window.__rpg={LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
 }
