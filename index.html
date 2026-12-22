@@ -282,7 +282,7 @@ body.studio #studio{display:grid}
 <div id="sndrow"><button type="button" data-s="vm">🎵 Musik</button><button type="button" data-s="ve">🔊 Efek</button></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.7.0 · buat avatar sendiri</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.8.0 · duel antar pemain</div></div>
 </div>
 </div></div>
 <div id="akd" role="dialog" aria-modal="true" aria-labelledby="akj"><div class="akc">
@@ -2367,7 +2367,7 @@ const mpStatus=t=>{$('mpst').textContent=t;const sv=$('srv');if(sv)sv.classList.
 function mpOnline(){const el=$('online');el.classList.toggle('on',!!MP.ch);el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online`:'';const sc=$('scount'),sv=$('srv');if(sc)sc.textContent=MP.ch?`👥 ${MP.av.size+1} online`:'–';if(sv)sv.classList.toggle('on',!!MP.ch)}
 function mpSend(force){if(!MP.ch)return;const now=performance.now();if(!force&&now-MP.last<80)return;
  const p=pl.position,r2=v=>Math.round(v*100)/100;
- const s={n:MP.nick||'Pemain',c:CHAR,p:[r2(p.x),r2(p.y),r2(p.z)],r:r2(pl.rotation.y),a:MYAN,s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():''};
+ const s={n:MP.nick||'Pemain',c:CHAR,p:[r2(p.x),r2(p.y),r2(p.z)],r:r2(pl.rotation.y),a:MYAN,s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0};
  const j=JSON.stringify(s);if(j===MP.sent&&!force)return;MP.last=now;MP.sent=j;MP.ch.presence(s).catch(()=>{})}
 window.__mpSend=mpSend;
 function wave(){if(!playing||ACT||DRIVE||FLY)return;waveN++;window.__petT=1.8;mpSend(true)}
@@ -3470,10 +3470,10 @@ $('bMin').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||!B
 BUI.querySelectorAll('.sk').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();fAct(b.dataset.k)}));
 $('bRun').addEventListener('click',e=>{e.stopPropagation();fRun()});
 addEventListener('keydown',e=>{if(!B||B.over)return;const k={Digit1:'atk',Digit2:'sp',Digit3:'quiz',Digit4:'pot',KeyJ:'atk',Space:'atk'}[e.code];if(k&&!$('bQ').classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();fAct(k)}
- if(e.code==='Escape'){e.stopImmediatePropagation();if(!B.busy)fRun()}},true);
+ if(e.code==='Escape'){e.stopImmediatePropagation();if(!B.busy||B.D)fRun()}},true);
 function banner(t,cls=''){const b=$('bBan');b.className='';b.textContent=t;void b.offsetWidth;b.className='go '+cls}
 function blog(h){$('bLog').innerHTML=h}
-function bUI(){if(!B)return;const m=B.m,w=eqOf('w'),mg=w&&w.magic,pc=RS.pot.kecil+RS.pot.besar;
+function bUI(){if(!B)return;if(B.D)return duelUI();const m=B.m,w=eqOf('w'),mg=w&&w.magic,pc=RS.pot.kecil+RS.pot.besar;
  $('bE').classList.toggle('boss',!!m.d.boss);$('bEi').textContent=m.d.boss?'👑':m.d.train?'🎯':'👾';$('bEn').textContent=m.name;$('bEl').textContent=(m.d.boss?'BOSS · ':'')+'Lv '+m.d.lv;
  const hp=Math.max(0,B.hp)/B.mx*100;$('bEh').style.width=hp+'%';$('bEg').style.width=hp+'%';$('bEt').textContent=Math.max(0,B.hp)+' / '+B.mx;const al=minsAlive();$('bSt').textContent=(B.stun?'💫 Pusing: tidak bisa menyerang 1 giliran. ':'')+(al.length?`🛡️ ${al.length} anak buah melindungi boss (kerusakan ½). Kalahkan mereka dulu atau pakai 💡 Pintar!`:'');
  BUI.classList.toggle('mins',B.mins.length>0);const mn=$('bMin');if(B.mins.length){const cur=pickTgt();mn.style.display='';mn.innerHTML=`<button type="button" class="mc ${!cur?'on':''}" data-t="-2">👑 Boss</button>`+B.mins.map(o=>`<button type="button" class="mc ${o.dead?'dd':''} ${cur===o?'on':''}" data-t="${o.i}" ${o.dead?'disabled':''}>${o.t==='plastik'?'👻':o.t==='lumpur'?'🟤':'🥫'}<i><b style="width:${Math.max(0,o.hp)/o.mx*100}%"></b></i></button>`).join('')}else{mn.style.display='none';mn.innerHTML=''}
@@ -3503,12 +3503,12 @@ function battle(m,ok){if(B||m.dead||DRIVE||FLY||ACT)return;
  camB.init=false;bUI();banner(m.d.boss?'👑 BOSS!':m.d.train?'🎯 LATIHAN':'⚔️ BERTARUNG!',m.d.boss?'b':'');if(!m.d.train)SFX2.roar();
  blog(m.d.intro?m.d.intro+(B.mins.length?` (${B.mins.length} anak buah)`:''):m.d.boss?'👑 <b>Raja Gumpal</b> bangkit dari gunungan sampah!':m.d.train?'Boneka latihan tidak akan melawan. Coba semua jurus!':`<b>${m.name}</b> menghadang! Pilih jurusmu.`);
  m.lb.visible=false;petBattleStart();at(0.9,()=>{if(!B)return;B.turn='p';B.busy=false;bUI()})}
-function fRun(){if(!B||B.busy||B.over)return;const m=B.m;fEnd();toast('Kabur! 🏃','Monster sampah masih berkeliaran…');m.wait=2}
-function fEnd(){const m=B&&B.m;minsClear();if(AD)AD.m.rotation.x=0;bd.rotation.x=0;bd.position.y=0;if(AD)AD.m.position.y=0;pitch=0.38;B=null;FQ.length=0;FW.on=false;PA=null;MA=null;stunFX(false);document.body.classList.remove('inbattle');BUI.classList.remove('on');$('bQ').classList.remove('on');$('bRes').classList.remove('on');
- if(m&&!m.dead&&m.bx!==undefined){m.g.position.x=m.bx;m.g.position.z=m.bz;m.g.position.y=0;const b=m.g.userData.body;if(b){b.scale.set(1,1,1);b.rotation.set(0,0,0)}}flashMon(m,0);petBattleEnd();if(m)m.lb.visible=!m.static;hudR();window.__mpSend&&window.__mpSend(true)}
+function fRun(){if(B&&B.D)return duelSerah();if(!B||B.busy||B.over)return;const m=B.m;fEnd();toast('Kabur! 🏃','Monster sampah masih berkeliaran…');m.wait=2}
+function fEnd(){const D=B&&B.D,m=D?null:B&&B.m;minsClear();if(AD)AD.m.rotation.x=0;bd.rotation.x=0;bd.position.y=0;if(AD)AD.m.position.y=0;pitch=0.38;B=null;FQ.length=0;FW.on=false;PA=null;MA=null;stunFX(false);document.body.classList.remove('inbattle');BUI.classList.remove('on');$('bQ').classList.remove('on');$('bRes').classList.remove('on');
+ if(m&&!m.dead&&m.bx!==undefined){m.g.position.x=m.bx;m.g.position.z=m.bz;m.g.position.y=0;const b=m.g.userData.body;if(b){b.scale.set(1,1,1);b.rotation.set(0,0,0)}}flashMon(m,0);petBattleEnd();if(m)m.lb.visible=!m.static;if(D)duelTutup(D);hudR();window.__mpSend&&window.__mpSend(true)}
 
 /* ---------- aksi pemain ---------- */
-function fAct(k){if(!B||B.busy||B.turn!=='p'||B.over)return;const m=B.m,w=eqOf('w'),mg=w&&w.magic;
+function fAct(k){if(!B||B.busy||B.turn!=='p'||B.over)return;if(B.D)return duelAct(k);const m=B.m,w=eqOf('w'),mg=w&&w.magic;
  if(k==='sp'&&RS.en<12){SFX.fail();blog('Energimu kurang untuk jurus ini! ⚡');return}
  if(k==='pot'&&!(RS.pot.kecil+RS.pot.besar))return;
  if(k==='quiz')return openQuiz();
@@ -3541,8 +3541,9 @@ function pSpray(onFire){PA={k:'spray',t:0};FW.on=false;setTimeout0(0.18,onFire)}
 let QT=0,QON=false,QO=null;
 function openQuiz(){B.busy=true;bUI();const[q,o]=QZ[(Math.random()*QZ.length)|0],ord=[0,1,2];for(let i=2;i>0;i--){const j=(Math.random()*(i+1))|0;[ord[i],ord[j]]=[ord[j],ord[i]]}
  $('bQq').textContent=q;const A=$('bQa');A.innerHTML='';ord.forEach(j=>{const b=document.createElement('button');b.type='button';b.textContent=o[j];b.addEventListener('click',e=>{e.stopPropagation();answer(j,o,b)});A.appendChild(b)});
- $('bQ').classList.add('on');QT=15;QON=true;QO=o;PA={k:'think',t:0}}
+ $('bQ').classList.add('on');QT=B.qt=15;$('bQ').querySelector('h3').textContent='💡 JURUS PINTAR · jawab untuk serangan 2×';QON=true;QO=o;PA={k:'think',t:0}}
 function answer(j,o,btn){if(!QON||!B)return;QON=false;const btns=[...$('bQa').children];btns.forEach(b=>{b.disabled=true;if(b.textContent===o[0])b.classList.add('ok')});if(btn&&j!==0)btn.classList.add('no');
+ if(B.D)return duelJawab(j,o);
  const w=eqOf('w'),mg=w&&w.magic;setTimeout0(0.55,()=>{$('bQ').classList.remove('on');if(!B)return;
   if(j===0){const d=roll(atkV()*(mg?3.2:2.1)*pBoost());RS.quizOk++;daily('quiz');achCheck();banner('💡 JURUS PINTAR!','b');SFX.benar();PA={k:'power',t:0};FW.on=true;
    const q=monPos();setTimeout0(0.35,()=>{SFX.petir();pillarFX(B.m.g.position.x,B.m.g.position.z,mg?0xc084fc:0xffd23f);boltFX(q.clone().add(new THREE.Vector3(0,9,0)),q);boltFX(q.clone().add(new THREE.Vector3(0.6,9,0.3)),q)});
@@ -3607,8 +3608,9 @@ function fightMon(m,dt,t){const g=m.g,b=g.userData.body;m.lb.visible=false;if(!M
 const _qa=new THREE.Quaternion(),_qp=new THREE.Quaternion(),_qr=new THREE.Quaternion();
 function boneRot(bn,axis,ang){if(!bn||!ang)return;bn.parent.getWorldQuaternion(_qp);_qr.setFromAxisAngle(axis,ang);_qa.copy(_qp).invert().multiply(_qr).multiply(_qp);bn.quaternion.premultiply(_qa);bn.updateMatrixWorld(true)}
 const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
-function poseTick(dt){if(!B||!PA)return;const d=HS>0?dt*0.08:dt;PA.t+=d;const k=PA.t;
- let lunge=0,twist=0,arm=0,arm2=0,lean=0,hop=0,armL=0;const yaw0=B.face;
+// P = {k: nama gerak, t: detik}; hasilnya dipakai pemain sendiri dan lawan duel (hw_duel.js)
+function poseHitung(PA,d){PA.t+=d;const k=PA.t;
+ let lunge=0,twist=0,arm=0,lean=0,hop=0,armL=0;
  if(PA.k==='atk'){// ancang-ancang 0-0.22, tebas 0.22-0.34, tahan, kembali 0.5-0.8
   if(k<0.22){const u=ease(k/0.22);arm=-2.7*u;twist=0.5*u;lean=-0.08*u}else if(k<0.34){const u=ease((k-0.22)/0.12);arm=-2.7+2.0*u;twist=0.5-0.95*u;lunge=0.9*u;lean=0.22*u}
   else if(k<0.5){arm=-0.7;twist=-0.45;lunge=0.9;lean=0.22}else if(k<0.8){const u=ease((k-0.5)/0.3);arm=-0.7*(1-u);twist=-0.45*(1-u);lunge=0.9*(1-u);lean=0.22*(1-u)}else PA.k='ready'}
@@ -3624,19 +3626,22 @@ function poseTick(dt){if(!B||!PA)return;const d=HS>0?dt*0.08:dt;PA.t+=d;const k=
  else if(PA.k==='cheer'){arm=-2.9;armL=-2.9;hop=Math.abs(Math.sin(k*7))*0.45}
  else if(PA.k==='faint'){lean=-Math.min(1,k/0.6)*0.55;lunge=-Math.min(1,k/0.6)*0.3}
  else if(PA.k==='ready'){arm=-0.35;armL=-0.25;lean=0.04+Math.sin(k*3)*0.015}
+ return{lunge,twist,arm,lean,hop,armL}}
+function poseLengan(bd,{arm,armL}){const L=bd.userData.limbs||[];if(L[2])L[2].rotation.x=arm;if(L[3])L[3].rotation.x=armL;if(L[2]&&arm<-0.2)L[2].rotation.z=0;
+ const P=bd.userData.pingo;if(P){P.fl[0].rotation.z=-0.12+arm*0.7;P.fl[1].rotation.z=0.12-armL*0.7}}
+function poseTick(dt){if(!B||!PA)return;const P=poseHitung(PA,HS>0?dt*0.08:dt),{lunge,twist,arm,lean,hop,armL}=P,yaw0=B.face;
  const p=pl.position,fx_=Math.sin(yaw0),fz_=Math.cos(yaw0);p.x=B.px+fx_*lunge;p.z=B.pz+fz_*lunge;pl.rotation.y=yaw0+twist;
  const G=AD&&AD.m.visible?AD.m:bd;G.rotation.x=lean;G.position.y=(AD&&AD.m.visible?0:0)+hop;
  if(AD&&AD.m.visible){pl.updateMatrixWorld(true);const right=new THREE.Vector3(Math.cos(pl.rotation.y),0,-Math.sin(pl.rotation.y)),fwd=new THREE.Vector3(fx_,0,fz_);
   const bn=n=>AD.m.getObjectByName(n);if(!PA.bn)PA.bn={ur:bn('upperarm_r'),lr:bn('lowerarm_r'),ul:bn('upperarm_l'),sp:bn('spine_02')};
   boneRot(PA.bn.ur,right,arm);boneRot(PA.bn.lr,right,arm*0.12);boneRot(PA.bn.ul,right,armL)}
- else{const L=bd.userData.limbs||[];if(L[2])L[2].rotation.x=arm;if(L[3])L[3].rotation.x=armL;if(L[2]&&arm<-0.2)L[2].rotation.z=0;
-  const P=bd.userData.pingo;if(P){P.fl[0].rotation.z=-0.12+arm*0.7;P.fl[1].rotation.z=0.12-armL*0.7}}}
+ else poseLengan(bd,P)}
 
 /* ---------- kamera tempur ---------- */
 const camB={init:false,p:new THREE.Vector3(),l:new THREE.Vector3()};
 function camTick(dt){if(!B)return;const m=B.m,pp=pl.position,mp=new THREE.Vector3(m.bx,0,m.bz),mid=new THREE.Vector3((B.px+mp.x)/2,0,(B.pz+mp.z)/2);
  const dir=new THREE.Vector3(mp.x-B.px,0,mp.z-B.pz),sep=dir.length()||1;dir.normalize();const side=new THREE.Vector3(dir.z,0,-dir.x).multiplyScalar(B.side);
- const hf=2*Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect),need=(sep+3.2+(m.d.boss?3:0)+(m.d.tier?4:0)+(B.mins.length?5:0))/2/Math.tan(hf/2),dist=Math.max(5.4,need*0.92);
+ const hf=2*Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect),need=(sep+3.2+(m.d.boss?3:0)+(m.d.tier?4:0)+(B.mins.length?5:0))/2/Math.tan(hf/2),dist=B.D?Math.max(4.6,need*(cam.aspect<1?1.15:0.8)):Math.max(5.4,need*0.92);
  const want=mid.clone().addScaledVector(side,dist*0.86).addScaledVector(dir,-dist*0.42);want.y=2.4+dist*0.28+(m.d.boss?1.4:0)+(m.d.tier?1.6:0);
  if(m.lair){const L=m.lair,ex=want.x-L.x,ez=want.z-L.z,ed=Math.hypot(ex,ez),R0=8.6;if(ed>R0){want.x=L.x+ex/ed*R0;want.z=L.z+ez/ed*R0;want.y+=(ed-R0)*0.55}}
  const look=mid.clone();look.y=(m.d.tier?2.6:m.d.boss?1.9:1.05)+(cam.aspect<1?0.4:0);
@@ -3651,7 +3656,7 @@ function camTick(dt){if(!B)return;const m=B.m,pp=pl.position,mp=new THREE.Vector
 let ptT=0;
 function fightTick(dt,t){fxUpdate(dt);t0Update(HS>0?dt*0.1:dt);if(HS>0)HS-=dt;lairTick(dt,t);huntTick();if(!B){if(STUNG)stunFX(false);return}FT_+=dt;fqRun();minTick(dt);
  ptT-=dt;if(ptT<=0){ptT=0.25;partyTick()}if(B&&B.m.d.tier&&B.hp<=0&&!B.busy&&!B.over&&B.turn==='p')fWin();if(!B)return;
- if(QON){QT-=dt;$('bQt').style.width=Math.max(0,QT/15*100)+'%';if(QT<=0)answer(-1,QO,null)}
+ if(QON){QT-=dt;$('bQt').style.width=Math.max(0,QT/B.qt*100)+'%';if(QT<=0)answer(-1,QO,null)}
  poseTick(dt);camTick(dt)}
 function rpgBusyF(){return !!B}
 
@@ -3974,12 +3979,13 @@ function closePanel(){if(!PANEL)return;PANEL=null;$('rpg').classList.remove('on'
 const statTxt=e=>[e.atk?'⚔️ Serangan +'+e.atk:'',e.def?'🛡️ Pertahanan +'+e.def:'',e.blk?'Tangkis '+Math.round(e.blk*100)+'%':'',e.spd?'👟 Cepat +'+Math.round(e.spd*100)+'%':''].filter(Boolean).join(' · ');
 function renderPanel(){if(!PANEL)return;const P_=PANEL;
  $('rav').innerHTML='Lv<b>'+RS.lv+'</b>';$('rwho').innerHTML=`<b>${(MP&&MP.nick)||'Ksatria'}</b><small>${title()} · 🪙 ${RS.koin} koin</small><div class="rb"><i style="width:${RS.lv>=MAXLV?100:RS.xp/xpNeed(RS.lv)*100}%"></i></div><small style="color:#cfe3ff;font-weight:700">XP ${RS.xp}/${xpNeed(RS.lv)} · ⚡ ${Math.round(RS.en)}/${enMax()}</small>`;
- const tabs=P_.tab==='shop'?[['shop',{gatot:'⚔️ Pandai Besi',sekar:'🛡️ Zirah Kencana',laras:'🧪 Menara Ajaib'}[P_.shop]],['tas','🎒 Tas']]:[['profil','🧒 Profil'],['tas','🎒 Tas'],['misi','📜 Misi'],['pet','🐾 Pet'],['prestasi','🏆 Prestasi'],['harta','🗺️ Peta Harta']];
+ const tabs=P_.tab==='shop'?[['shop',{gatot:'⚔️ Pandai Besi',sekar:'🛡️ Zirah Kencana',laras:'🧪 Menara Ajaib'}[P_.shop]],['tas','🎒 Tas']]:[['profil','🧒 Profil'],['tas','🎒 Tas'],['misi','📜 Misi'],['duel','⚔️ Duel'],['pet','🐾 Pet'],['prestasi','🏆 Prestasi'],['harta','🗺️ Peta Harta']];
  const cur=P_.view||P_.tab;$('rtabs').innerHTML=tabs.map(([k,n])=>`<button data-k="${k}" class="${k===cur?'on':''}">${n}</button>`).join('');
  $('rtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{P_.view=b.dataset.k;SFX.click();renderPanel()});
- const body=$('rbody');body.innerHTML=({profil:pProfil,tas:pTas,misi:pMisi,pet:pPet,prestasi:pPrestasi,harta:pHarta,shop:pShop})[cur]();
+ const body=$('rbody');body.innerHTML=({profil:pProfil,tas:pTas,misi:pMisi,duel:pDuel,pet:pPet,prestasi:pPrestasi,harta:pHarta,shop:pShop})[cur]();
  body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{act(b.dataset.a,b.dataset.v);});hudR()}
 function act(a,v){const e=EQBY[v];
+ if(a==='duel')return duelAjak(v);if(a==='duelset'){RS.duelOff=!RS.duelOff;SFX.click();duKirim()}
  if(a==='buy'){if(RS.koin<e.h||RS.lv<e.lv)return SFX.fail();RS.koin-=e.h;RS.own.push(v);RS.eq[e.t]=v;RS.st.buy++;SFX.buy();eqRefresh();const p=pl.position;burst(p.x,p.y+1.4,p.z,14,0xffd23f,3);toast('Dibeli & dipakai! '+e.ic,e.n);storyCheck();achCheck()}
  else if(a==='eq'){RS.eq[e.t]=v;SFX.pakai();eqRefresh();achCheck()}else if(a==='uneq'){RS.eq[v]=null;SFX.click();eqRefresh()}
  else if(a==='forge'){const n=RS.up[v]||0,c=upCost(e,n);if(n>=MAXUP||RS.koin<c)return SFX.fail();RS.koin-=c;RS.up[v]=n+1;RS.st.forge++;SFX.tempa();toast('Tempa berhasil! ⚒️',e.n+' +'+(n+1)+' (Serangan +'+(e.atk+n+1)+')');achCheck()}
@@ -4702,6 +4708,220 @@ if($('avo'))$('avk').addEventListener('click',STU.buka);
 applyChar();charList();
 
 /* =====================================================================
+   DUEL v1.8 — satu lawan satu antar pemain (persahabatan, tanpa taruhan)
+   Jaringan: hanya lewat presence "u", karena presence selalu berisi keadaan
+   terakhir sehingga pesan yang hilang tidak merusak duel:
+     i id sesi · l level · b sibuk (0 bebas, 1 sibuk, 2 menolak duel)
+     s 0 tidak ada, 1 menantang, 2 berduel, 3 menolak · t id lawan · k kode duel
+     g catatan jurus sendiri (4 huruf per jurus, hanya bertambah)
+     e akhir sepihak: 1 menyerah, 2 lawan terlalu lama
+   Kedua HP menghitung hasil yang sama dari dua catatan jurus itu.
+   Adil: HP dan kekuatan semua pemain sama; level & perlengkapan hanya tampilan.
+   Huruf jurus: a serang, s semprot/sihir, q Jurus Pintar, p bertahan;
+   lalu 2 huruf kerusakan (basis 36) dan 1 tanda (kritis / jawaban benar).
+   ===================================================================== */
+const DHP=120,DMAX={a:27,s:26,q:30,p:0},DHEAL=8,DPICK=15,DQUIZ=10,DLAMA=38,DBATAS=20;
+const DU={id:Math.random().toString(36).slice(2,10).padEnd(8,'0'),out:null,ask:null,seen:new Set(),mute:new Map(),back:null,next:null,t:0,w:performance.now()};
+const jamD=()=>performance.now()/1000;
+const DN={};// jawaban kosong untuk pemain versi lama
+function duBaca(a){const r=a&&a.tgt&&a.tgt.u;if(!a||!r||typeof r!=='object')return DN;if(a.ur===r)return a.uv;a.ur=r;
+ const s=(v,re)=>typeof v==='string'&&re.test(v)?v:'';const i=s(r.i,/^[a-z0-9]{8}$/);
+ return a.uv=i?{i,l:Math.max(1,Math.min(MAXLV,Math.floor(+r.l)||1)),b:r.b===0?0:r.b===2?2:1,s:[1,2,3].includes(r.s)?r.s:0,t:s(r.t,/^[a-z0-9]{8}$/),k:s(r.k,/^[a-z0-9]{13}$/),g:s(r.g,/^([asqp][0-9a-z]{2}[01]){0,40}$/),e:r.e===1||r.e===2?r.e:0}:DN}
+function duCari(id){if(id&&MP.av)for(const a of MP.av.values())if(duBaca(a).i===id)return a;return null}
+const duBebas=()=>started&&(playing||!!PANEL)&&!B&&!DRIVE&&!FLY&&!ACT;
+window.__duel=()=>{const o=DU.out,r={i:DU.id,l:RS.lv,b:RS.duelOff?2:duBebas()&&!DU.ask&&!(o&&o.s<3)?0:1};if(o){r.s=o.s;r.t=o.t;r.k=o.k;if(o.s===2)r.g=o.g;if(o.e)r.e=o.e}return r};
+const duKirim=()=>window.__mpSend&&window.__mpSend(true);
+ACH.push(['duel1','Ksatria Sportif','🤝','Selesaikan 1 duel dengan pemain lain',()=>(RS.st.duel||0)>=1],
+ ['duel5','Bintang Gelanggang','🏅','Menangkan 5 duel',()=>(RS.st.duelw||0)>=5],
+ ['duel25','Juara Gelanggang','🏆','Menangkan 25 duel',()=>(RS.st.duelw||0)>=25]);
+
+/* ---------- gelanggang: tiga ring supaya beberapa pasangan bisa berduel bersamaan ---------- */
+const RINGS=[[-39,119],[-22,119],[-5,119]];
+{const M=new THREE.Matrix4(),O=new THREE.Object3D(),inst=(g,m,list,sh)=>{const q=new THREE.InstancedMesh(g,m,list.length);list.forEach(([x,y,z,s=1,ry=0,c],i)=>{O.position.set(x,y,z);O.scale.setScalar(s);O.rotation.set(0,ry,0);O.updateMatrix();q.setMatrixAt(i,O.matrix);if(c!==undefined)q.setColorAt(i,new THREE.Color(c))});q.frustumCulled=false;q.castShadow=!!sh;q.receiveShadow=!sh;scene.add(q);return q};
+ const rata=(r0,r1)=>{const g=new THREE.RingGeometry(r0,r1,56);g.rotateX(-Math.PI/2);return g},W3=0xffffff,C=[0x1e3f86,0x8a2346,0x1f6b4f];
+ inst(rata(0.01,6),new THREE.MeshLambertMaterial({color:W3}),RINGS.map(([x,z],i)=>[x,0.05,z,1,0,C[i]]));
+ inst(rata(5.55,6),new THREE.MeshBasicMaterial({color:0xe0a92a}),RINGS.map(([x,z])=>[x,0.07,z]));
+ inst(rata(2.7,2.85),new THREE.MeshBasicMaterial({color:W3,transparent:true,opacity:.7}),RINGS.map(([x,z])=>[x,0.07,z]));
+ inst(rata(0.75,0.9),new THREE.MeshBasicMaterial({color:0xffe066}),RINGS.flatMap(([x,z])=>[-1,1].map(s=>[x+s*1.6,0.08,z])));
+ const st=_starG.clone();st.rotateX(-Math.PI/2);inst(st,new THREE.MeshBasicMaterial({color:0xffe066}),RINGS.map(([x,z])=>[x,0.06,z,1.5]));
+ const tg=[];RINGS.forEach(([x,z])=>{for(let i=0;i<8;i++){const a=(i+0.5)/8*Math.PI*2,px=x+Math.cos(a)*6.2,pz=z+Math.sin(a)*6.2;tg.push([px,pz]);circ.push([px,pz,0.25])}});
+ inst(new THREE.CylinderGeometry(0.1,0.13,1.2,8),new THREE.MeshLambertMaterial({color:0xf1f5f9}),tg.map(([x,z])=>[x,0.6,z]),true);
+ inst(new THREE.SphereGeometry(0.17,10,8),new THREE.MeshBasicMaterial({color:0xffd23f}),tg.map(([x,z])=>[x,1.28,z]));
+ // tali antar tiang, kosong di sisi masuk (utara & selatan)
+ const tl=[];RINGS.forEach(([x,z])=>{for(let i=0;i<8;i++){if(i===1||i===5)continue;const a=(i+1)/8*Math.PI*2;tl.push([x+Math.cos(a)*6.2*Math.cos(Math.PI/8),0.95,z+Math.sin(a)*6.2*Math.cos(Math.PI/8),1,-a])}});
+ inst(new THREE.BoxGeometry(0.05,0.05,2*6.2*Math.sin(Math.PI/8)),new THREE.MeshLambertMaterial({color:0xdc2626}),tl);
+ const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='#10335f';x.fillRect(0,0,512,128);x.strokeStyle='#e0a92a';x.lineWidth=10;x.strokeRect(5,5,502,118);x.textAlign='center';x.fillStyle='#ffe066';x.font='900 50px Nunito,sans-serif';x.fillText('⚔ GELANGGANG DUEL',256,62);x.fillStyle='#fff';x.font='800 26px Nunito,sans-serif';x.fillText('Bertanding sportif, tetap berteman!',256,102);
+ const tx=new THREE.CanvasTexture(c);tx.anisotropy=4;const[cx,cz]=RINGS[1],g=new THREE.Group();g.position.set(cx,0,cz-7.6);scene.add(g);
+ [-1,1].forEach(s=>{P_(g,cylG(0.12,0.15,4.4,8),LM2(0x6b4423),s*2.7,2.2,0,1,1,1,true);circ.push([cx+s*2.7,cz-7.6,0.3])});
+ [0,Math.PI].forEach(r=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(5.6,1.4),new THREE.MeshBasicMaterial({map:tx}));m.position.set(0,3.8,r?-0.08:0.08);m.rotation.y=r;g.add(m)});P_(g,BOXG,LM2(0x6b4423),0,3.8,0,5.7,1.5,0.12,true);
+ const[a,b]=P2(cx,cz);ZONES.unshift(['Gelanggang Duel','Tantang pemain lain, menang atau kalah tetap berteman',a,b,26/S])}
+const PAPAND={name:'Gelanggang Duel',verb:'Cari lawan di ',btn:'DUEL',talk(){openPanel('duel')}};
+// dipanggil dari rpgNearF hanya bila tidak ada hal lain di dekat pemain
+function duelNear(p){let best=null,bd_=3;if(DU.out&&DU.out.s===1)return null;
+ for(const a of MP.av.values()){const s=a.tgt;if(!a.init||!a.g.visible||!s||!duBaca(a).i||duBaca(a).s===2)continue;const d=Math.hypot(a.g.position.x-p.x,a.g.position.z-p.z);if(d<bd_){bd_=d;best=a.dn_||(a.dn_={name:a.nick,verb:'Ajak duel ',btn:'DUEL',talk(){duelMenu(a)}})}}
+ if(!best&&Math.hypot(RINGS[1][0]-p.x,RINGS[1][1]-7.6-p.z)<3)best=PAPAND;return best}
+
+/* ---------- ajakan ---------- */
+const DC=document.createElement('div');DC.id='duc';DC.className='card';DC.setAttribute('role','alertdialog');DC.setAttribute('aria-label','Ajakan duel');document.body.appendChild(DC);
+{const st=document.createElement('style');st.textContent=`#duc{position:fixed;z-index:12;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);width:min(400px,92vw);padding:12px 14px;display:none;border-color:var(--gold)!important;box-shadow:0 10px 30px rgba(0,0,0,.45);font-family:Nunito,sans-serif}
+#duc.on{display:block}#duc b{font-size:16px;font-weight:900;color:#ffe066;display:block}#duc small{display:block;font-size:12.5px;color:#dbeafe;margin-top:2px;line-height:1.3}
+#duc .tm{height:5px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;margin:8px 0}#duc .tm i{display:block;height:100%;background:var(--gold);width:100%}
+#duc .bt2{display:flex;gap:8px}#duc button{flex:1;font:900 15px Nunito,sans-serif;min-height:46px;border-radius:24px;border:2px solid rgba(255,255,255,.35);background:#1d4f8a;color:#fff;cursor:pointer}#duc button.y{background:var(--gold);color:var(--navy);border-color:#fff}
+body.inbattle #duc,body.tl #duc{display:none!important}#bui.duel #bE em{background:#1d4f8a;border-color:#93c5fd}
+#bRes .b2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#bRes button.g{background:#1d4f8a;color:#fff}
+@media (max-height:430px){#duc{padding:8px 12px}#duc .tm{margin:6px 0}}`;document.head.appendChild(st)}
+['pointerdown','touchstart','mousedown'].forEach(ev=>DC.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+function kartuD(judul,isi,opsi){DC.innerHTML=`<b>${judul}</b><small>${isi}</small><div class="tm"><i></i></div><div class="bt2"></div>`;const bx=DC.querySelector('.bt2');opsi.forEach(([t,f,y])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(y)b.className='y';b.addEventListener('click',e=>{e.stopPropagation();SFX.click();f()});bx.appendChild(b)});DC.classList.add('on')}
+const kartuTutup=()=>DC.classList.remove('on');
+const kartuSisa=(s)=>{const i=DC.querySelector('.tm i');if(i)i.style.width=Math.max(0,s/DBATAS*100)+'%'};
+function duelMenu(a){const u=duBaca(a),n=esc(a.nick);
+ say('⚔️ '+a.nick+' · Lv '+u.l,`Ajak <b>${n}</b> duel persahabatan?<br><small>Kekuatan kalian dibuat <b>sama</b>, jadi level tidak berpengaruh. Yang kalah tidak kehilangan apa-apa.</small>`,[{t:'⚔️ Tantang!',p:1,f:()=>duelAjak(u.i)},{t:'👋 Sapa saja',f:wave},{t:'Nanti'}])}
+function duelAjak(id){const a=duCari(id),u=duBaca(a);if(!a)return toast('Pemain sudah keluar','Coba ajak pemain lain');if(!duBebas())return toast('Belum bisa duel','Turun dari kendaraan atau selesaikan kegiatanmu dulu');if(DU.out&&DU.out.s===1)return;
+ if(u.b===2){SFX.fail();return toast(a.nick+' sedang tidak menerima duel','Coba ajak pemain lain')}if(u.b===1&&DU.last!==id){SFX.fail();return toast(a.nick+' sedang sibuk','Coba lagi sebentar lagi')}
+ // ring terakhir = yang belum dipakai pasangan lain
+ const pakai=new Set();for(const q of MP.av.values()){const v=duBaca(q);if(v.s===2&&v.k)pakai.add(parseInt(v.k[12],36)%3)}let r=(Math.random()*3)|0;for(let i=0;i<3&&pakai.has(r);i++)r=(r+1)%3;
+ DU.out={s:1,t:id,k:DU.id+Math.random().toString(36).slice(2,6).padEnd(4,'0')+r,till:jamD()+DBATAS};if(PANEL)closePanel();closeDlg();duKirim();
+ kartuD('⚔️ Menunggu '+esc(a.nick)+'…','Ajakan duel sudah dikirim. Kamu tetap bisa berjalan-jalan.',[['Batalkan',()=>{DU.out=null;DU.back=null;kartuTutup();duKirim()}]])}
+function duGagal(t,s){DU.out=null;DU.back=null;kartuTutup();duKirim();SFX.fail();toast(t,s)}
+function duTerima(id,k){DU.ask=null;kartuTutup();DU.out={s:2,t:id,k,g:''};duelMulai(id,k,false)}
+function duTolak(id,k){DU.ask=null;kartuTutup();DU.out={s:3,t:id,k,till:jamD()+4};DU.mute.set(id,jamD()+30);duKirim()}
+function duelUndang(){const o=DU.out,now=jamD();
+ if(o&&o.s===3&&now>o.till){DU.out=null;duKirim()}
+ if(o&&o.s===2&&!(B&&B.D)&&now>o.till){DU.out=null;duKirim()}
+ if(DU.next&&!DU.out&&!B){const id=DU.next;DU.next=null;duelAjak(id)}
+ if(o&&o.s===1){const a=duCari(o.t),u=duBaca(a);kartuSisa(o.till-now);
+  if(!a)duGagal('Lawan keluar dari game','Ajakan duel dibatalkan');
+  else if(u.s===2&&u.k===o.k&&u.t===DU.id){if(!duBebas())return duGagal('Duel dibatalkan','Kamu sedang sibuk');kartuTutup();DU.out={s:2,t:o.t,k:o.k,g:''};duelMulai(o.t,o.k,true);return}
+  else if(u.s===3&&u.k===o.k)duGagal(a.nick+' belum mau duel','Tidak apa-apa, ajak lagi lain waktu 😊');
+  else if(u.s===1&&u.t===DU.id&&DU.id>u.i&&duBebas()){DU.seen.add(u.k);return duTerima(u.i,u.k)}// saling menantang: id terkecil jadi penantang
+  else if(now>o.till)duGagal('Ajakan tidak dijawab',a.nick+' mungkin sedang sibuk');
+  else if(!duBebas())duGagal('Ajakan duel dibatalkan','Kamu sedang sibuk')}
+ // ajakan masuk
+ if(DU.ask){const q=DU.ask,u=duBaca(duCari(q.id));kartuSisa(q.till-now);
+  if(u.s!==1||u.k!==q.k){DU.ask=null;kartuTutup();toast('Ajakan duel dibatalkan',q.n+' membatalkan ajakannya')}
+  else if(now>q.till||!duBebas())duTolak(q.id,q.k);return}
+ if(DU.out||!duBebas()||RS.duelOff)return;
+ for(const a of MP.av.values()){const u=duBaca(a);if(u.s!==1||u.t!==DU.id||!u.k.startsWith(u.i)||DU.seen.has(u.k))continue;DU.seen.add(u.k);
+  if((DU.mute.get(u.i)||0)>now){duTolak(u.i,u.k);return}// baru saja ditolak: jangan mengganggu lagi
+  DU.ask={id:u.i,k:u.k,n:a.nick,till:now+DBATAS-1};SFX.win();duKirim();
+  kartuD('⚔️ '+esc(a.nick)+' mengajakmu duel!',`Level ${u.l} · kekuatan kalian dibuat sama, tidak ada yang dirugikan.`,[['Tidak dulu',()=>duTolak(u.i,u.k)],['⚔️ Terima!',()=>duBebas()?duTerima(u.i,u.k):duTolak(u.i,u.k),1]]);return}}
+
+/* ---------- mulai ---------- */
+function duelMulai(id,k,penantang){const a=duCari(id);if(!a){DU.out=null;return}closeDlg();if(PANEL)closePanel();if(RIDE.on)rideOff();const p=pl.position;
+ if(!DU.back)DU.back={x:p.x,y:p.y,z:p.z,r:pl.rotation.y,yaw};
+ const R_=RINGS[parseInt(k[12],36)%3],s=penantang?-1:1;let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%99991;
+ // yang mulai belakangan sudah bertahan, supaya giliran pertama tidak menguntungkan
+ const px=R_[0]+s*1.6,pz=R_[1],face=s<0?Math.PI/2:-Math.PI/2,duluan=(h%2===0)===penantang;
+ p.set(px,0,pz);pl.rotation.y=face;vy=0;CATON=false;if(PETO[RS.pets.act]&&PETO[RS.pets.act].lb)PETO[RS.pets.act].lb.visible=false;
+ const sisi=dl=>({hp:DHP,vh:DHP,ch:1,gd:!dl,g:'',n:0,q:false});
+ const D={id,k,a,n:a.nick,l:duBaca(a).l,me:sisi(duluan),op:sisi(!duluan),turn:duluan?'me':'op',intro:true,step:false,ready:false,gone:0,wait:0,oe:0,ox:R_[0]-s*1.6,oz:R_[1],of:-face};
+ a.dPA={k:'ready',t:0};
+ B={D,m:{t:'duel',name:D.n,d:{lv:D.l,duel:true,say:[]},get g(){return D.a.g},bx:D.ox,bz:D.oz,lb:{visible:false}},hp:DHP,mx:DHP,stun:false,busy:true,turn:'intro',over:false,face,px,pz,mx0:D.ox,mz0:D.oz,side:s,myD:0,pt:new Map(),sid:k,mins:[],tgt:-1,aim:null,bt:0};
+ DU.last=id;FQ.length=0;FT_=0;MA=null;PA={k:'ready',t:0};document.body.classList.add('inbattle');BUI.classList.add('on','duel');BUI.classList.remove('mins');$('bRes').classList.remove('on');$('bQ').classList.remove('on');camB.init=false;
+ duKirim();bUI();banner('⚔️ DUEL!');SFX.crit();blog(`Duel persahabatan melawan <b>${esc(D.n)}</b>. ${duluan?'Kamu':'Lawan'} mulai duluan!`);at(1.5,()=>{D.intro=false})}
+
+/* ---------- tampilan ---------- */
+function duelUI(){const D=B.D,w=eqOf('w'),mg=w&&w.magic,lock=B.busy||B.turn!=='p'||B.over;
+ $('bE').classList.remove('boss');$('bEi').textContent='⚔️';$('bEn').textContent=D.n;$('bEl').textContent='Lv '+D.l;const pc=v=>Math.max(0,v)/DHP*100+'%';
+ $('bEh').style.width=$('bEg').style.width=pc(D.op.vh);$('bEt').textContent='❤️ '+Math.max(0,D.op.vh)+' / '+DHP;$('bSt').textContent=D.op.gd?'🛡️ Bertahan: seranganmu berikutnya hanya ½':'';$('bMin').style.display='none';
+ $('bPh').style.width=$('bPg').style.width=pc(D.me.vh);$('bPt').textContent='❤️ '+Math.max(0,D.me.vh)+' / '+DHP;$('bPb').classList.toggle('low',D.me.vh<DHP*0.25);
+ $('bPa').innerHTML='Lv<b>'+RS.lv+'</b>';$('bPn').textContent=MP.nick||'Ksatria';$('bPx').textContent='';$('bPty').style.display='';$('bPty').classList.remove('solo');$('bPty').textContent='Tenaga '+'⚡'.repeat(D.me.ch)+'·'.repeat(3-D.me.ch)+(D.me.gd?' · 🛡️ bertahan':'');
+ const q=c=>BUI.querySelector(c);q('.atk i').textContent=w?w.ic:'👊';q('.atk span').textContent=w?'Serang':'Pukul';q('.sp i').textContent=mg?'✨':'💦';q('.sp span').textContent=mg?'Sihir':'Semprot';q('.sp em').textContent='2⚡';q('.po i').textContent='🛡️';q('.po span').textContent='Tahan';$('bPc').textContent='+'+DHEAL;
+ BUI.querySelectorAll('.sk').forEach(b=>{const k=b.dataset.k;b.disabled=lock||(k==='sp'&&D.me.ch<2)||(k==='quiz'&&D.me.q)});
+ const r=$('bRun');r.textContent='🏳️ Menyerah';r.disabled=B.over;$('bSk').style.visibility=r.style.visibility=B.over?'hidden':'';
+ duelGilir()}
+function duelGilir(){const D=B.D,tn=$('bTurn');tn.style.display=B.over?'none':'';tn.classList.toggle('m',B.turn==='m');
+ tn.textContent=B.turn==='intro'?(D.intro?'⚔️ BERSIAP…':'Menyambungkan…'):D.step?'⚔️ …':B.turn==='p'?(QON?'💡 Jawab soalnya!':`GILIRANMU · ${Math.max(0,Math.ceil(DPICK-D.wait))}`):D.wait>14?`Menunggu ${D.n}… ${Math.max(0,Math.ceil(DLAMA-D.wait))}`:`GILIRAN ${D.n.toUpperCase()}`}
+// tombol umum dikembalikan ke bentuk melawan monster
+function duelUIReset(){BUI.classList.remove('duel');const q=c=>BUI.querySelector(c);q('.sp em').textContent='12⚡';q('.po i').textContent='🧪';q('.po span').textContent='Ramuan';$('bRun').textContent='🏃 Kabur'}
+
+/* ---------- jurus ---------- */
+const acakD=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function duelAct(k){const D=B.D;if(D.step||(k==='sp'&&D.me.ch<2)||(k==='quiz'&&D.me.q)){SFX.fail();return}
+ if(k==='quiz'){openQuiz();QT=B.qt=DQUIZ;$('bQ').querySelector('h3').textContent='💡 JURUS PINTAR · jawab benar untuk serangan terkuat';return}
+ if(k==='atk'){const cr=Math.random()<0.15;duelCatat('a',cr?acakD(21,27):acakD(14,18),cr)}else if(k==='sp')duelCatat('s',acakD(21,26),0);else duelCatat('p',0,0)}
+function duelJawab(j,o){const D=B.D;setTimeout0(0.6,()=>{$('bQ').classList.remove('on');if(!B||B.D!==D||B.over)return;if(j!==0)blog(`Jawaban yang benar: <b>${o[0]}</b>`);duelCatat('q',j===0?acakD(24,30):0,j===0);if(j===0){RS.quizOk++;daily('quiz')}else banner(j<0?'⏰ WAKTU HABIS':'❌ KURANG TEPAT','r')})}
+function duelCatat(t,d,f){const D=B.D;if(B.over||D.step||D.turn!=='me')return;D.me.g+=t+d.toString(36).padStart(2,'0')+(f?1:0);DU.out.g=D.me.g;duKirim();duelMain('me')}
+// jalankan satu jurus dari catatan (milik sendiri maupun lawan)
+function duelMain(who){const D=B.D,A=D[who],Z=D[who==='me'?'op':'me'],j=A.g.substr(A.n*4,4),t=j[0],f=j[3]==='1',raw=Math.min(DMAX[t],parseInt(j.slice(1,3),36)),nm=who==='me'?'Kamu':`<b>${esc(D.n)}</b>`;
+ A.n++;D.step=true;D.wait=0;B.busy=true;A.gd=false;A.q=t==='q';A.ch=Math.max(0,Math.min(3,A.ch+(t==='p'?2:t==='s'?-1:1)));
+ const tahan=Z.gd&&raw>0,dm=tahan?Math.ceil(raw/2):raw;if(raw){Z.hp-=dm;Z.gd=false}if(t==='p'){A.gd=true;A.hp=Math.min(DHP,A.hp+DHEAL)}bUI();
+ const X=who==='me'?{me:1}:{a:D.a},Y=who==='me'?{a:D.a}:{me:1};
+ const T=duelFx(t,X,Y,{f,mg:duMagic(X),sound:1,big:1},()=>{if(!B||B.D!==D)return;Z.vh=Z.hp;A.vh=A.hp;const at_=duPos(Y);
+  if(t==='p'){floatTxt('+'+DHEAL+' ❤️','#4ade80',duPos(X).setY(-0.3));blog(`${nm} <b>bertahan</b> 🛡️: +${DHEAL} HP, serangan berikutnya hanya ½`)}
+  else if(raw){floatTxt((f&&t==='a'?'KRITIS -':'-')+dm,f&&t==='a'?'#ffd23f':'#fff',at_.clone().setY(-0.3),f?1.5:1.15);HS=f?0.12:0.06;SHK=Math.max(SHK,f?0.55:0.3);if(who==='op')hurtT=0.4;
+   duPose(Y,tahan?'block':'hurt');if(tahan){SFX.block();shieldFX(duPos(Y).setY(1.1),duArah(Y,X))}else SFX.hurt();
+   if(f&&t==='a')banner('KRITIS!');blog(`${nm}: ${{a:'⚔️ serangan',s:duMagic(X)?'✨ Sihir Bintang':'💦 Semprot Air',q:'💡 Jurus Pintar'}[t]} <b>-${dm}</b>${tahan?' · 🛡️ ditahan!':''}`)}
+  else if(who==='op')blog(`${nm} mencoba 💡 Jurus Pintar, tapi jawabannya kurang tepat`);bUI()});
+ at(T,()=>{if(!B||B.D!==D||B.over)return;Z.vh=Z.hp;A.vh=A.hp;D.step=false;
+  if(Z.hp<=0)return duelUsai(who==='me'?'w':'l');
+  if(D.me.n+D.op.n>=40)return duelUsai(D.me.hp===D.op.hp?'d':D.me.hp>D.op.hp?'w':'l','Waktu duel habis, HP terbanyak menang.');
+  D.turn=who==='me'?'op':'me';duelGiliran()})}
+function duelGiliran(){const D=B.D;D.wait=0;B.turn=D.turn==='me'?'p':'m';B.busy=D.turn!=='me';bUI()}
+
+/* ---------- gerak & efek, dipakai petarung sendiri, lawan, dan yang ditonton ---------- */
+const duAkar=X=>X.me?pl:X.a.g,duPos=X=>{const p=duAkar(X).position;return new THREE.Vector3(p.x,p.y+1.1,p.z)};
+const duArah=(X,Y)=>duPos(Y).sub(duPos(X)).setY(0).normalize();
+const duMagic=X=>{const id=X.me?RS.eq.w:X.a.isi&&X.a.isi.eq.w;return !!(id&&EQBY[id].magic)};
+function duPose(X,k){if(X.me)PA={k,t:0};else X.a.dPA={k,t:0}}
+function duTangan(X){const o=bodyPts(X.me?DIRI:X.a.H||{root:X.a.g,AD:X.a.ad,bd:X.a.body});return o.handR.clone().addScaledVector(o.fwd,0.3)}
+function duelFx(t,X,Y,{f,mg,sound},kena){const s=sound?SFX2:null,fw=duArah(X,Y),tuju=()=>duPos(Y),senj=d=>{if(X.me){FW.on=true;setTimeout0(d,()=>{FW.on=false})}};
+ if(t==='a'){duPose(X,'atk');senj(0.75);s&&s.swish();const p=duAkar(X).position;dustFX(p.x,p.z,4);setTimeout0(0.3,()=>{const q=tuju();slashFX(q.clone().addScaledVector(fw,-0.5),fw,f?0xffd23f:0xe0f2fe,f?1.3:1,X.me?1:-1);impactFX(q,f?0xffd23f:0xffffff,f?1.5:1);sound&&(f?SFX.crit:SFX.hit)();kena()});return 1.15}
+ if(t==='s'){if(mg){duPose(X,'cast');senj(0.9);s&&s.charge();setTimeout0(0.32,()=>{sound&&SFX.magic();starFX(duTangan(X),tuju(),0.45,()=>{s&&s.boom();kena()})})}
+  else{duPose(X,'spray');setTimeout0(0.18,()=>{s&&s.spray();waterFX(duTangan(X),tuju(),0.5);setTimeout0(0.42,()=>{splashFX(tuju());kena()})})}return 1.5}
+ if(t==='q'){if(!f){duPose(X,'sad');sound&&SFX.fail();kena();return 1.3}duPose(X,'power');senj(1.1);sound&&SFX.benar();setTimeout0(0.35,()=>{const q=tuju();sound&&SFX.petir();pillarFX(q.x,q.z,mg?0xc084fc:0xffd23f);boltFX(q.clone().add(new THREE.Vector3(0,9,0)),q);boltFX(q.clone().add(new THREE.Vector3(0.6,9,0.3)),q)});
+  setTimeout0(0.6,()=>{impactFX(tuju(),0xffe066,1.7);s&&s.boom();kena()});return 1.75}
+ duPose(X,'block');sound&&SFX.block();shieldFX(duPos(X),fw);healFX(duAkar(X).position);setTimeout0(0.2,kena);return 1}
+
+/* ---------- tubuh lawan (dipanggil rpgAv sebelum perlengkapan dipasang) ---------- */
+function duelTubuh(a,H,dt){const u=duBaca(a),D=B&&B.D&&B.D.id===u.i&&u.i?B.D:null;a.H=H;if(D)D.a=a;const G=H.AD?H.AD.m:a.body;
+ if(!D&&u.s!==2){if(a.dPA){a.lb.material.opacity=1;a.dPA=null;a.dj=null;G.rotation.x=0;if(!H.AD)a.body.position.y=0}return}
+ // penonton: jurus baru di catatan → mainkan animasinya
+ if(!D){const n=u.g.length/4;if(a.dk!==u.k){a.dk=u.k;a.dj=n}else if(n>a.dj){a.dj=n;const Z=duCari(u.t),d=Math.hypot(a.g.position.x-pl.position.x,a.g.position.z-pl.position.z);if(Z&&d<45){const j=u.g.slice(-4),raw=Math.min(DMAX[j[0]],parseInt(j.slice(1,3),36));
+   duelFx(j[0],{a},{a:Z},{f:j[3]==='1',mg:duMagic({a}),sound:d<20&&!B},()=>{if(raw)Z.dPA={k:'hurt',t:0}})}}}
+ if(!a.dPA)a.dPA={k:'ready',t:0};const P=poseHitung(a.dPA,HS>0?dt*0.08:dt);
+ if(D){const fx_=Math.sin(D.of),fz_=Math.cos(D.of);a.g.position.set(D.ox+fx_*P.lunge,0,D.oz+fz_*P.lunge);a.g.rotation.y=D.of+P.twist}
+ a.lb.material.opacity=D?0:1;// namanya sudah ada di bar HP
+ G.rotation.x=P.lean;G.position.y=P.hop;
+ if(H.AD){a.g.updateMatrixWorld(true);const y=a.g.rotation.y,r=new THREE.Vector3(Math.cos(y),0,-Math.sin(y));boneRot(tulang(H.AD,'upperarm_r'),r,P.arm);boneRot(tulang(H.AD,'lowerarm_r'),r,P.arm*0.12);boneRot(tulang(H.AD,'upperarm_l'),r,P.armL)}
+ else poseLengan(a.body,P)}
+const duAyun=a=>a.dPA&&/^(atk|power|cast)$/.test(a.dPA.k)?(d,o)=>d.copy(o.armR).cross(o.right).normalize().addScaledVector(o.armR,0.55):null;
+
+/* ---------- selesai ---------- */
+function duelSerah(){const D=B.D;if(B.over)return;if(!D.yakin){D.yakin=true;const r=$('bRun');r.textContent='Yakin menyerah?';setTimeout(()=>{if(B&&B.D===D&&!B.over){D.yakin=false;r.textContent='🏳️ Menyerah'}},3000);return}DU.out.e=1;duelUsai('l','Kamu menyerah.')}
+function duelUsai(h,ket=''){const D=B.D,n=esc(D.n),op={a:D.a};B.over=true;B.busy=true;QON=false;$('bQ').classList.remove('on');DU.out.till=jamD()+4;duKirim();bUI();
+ if(h==='w'){banner('🏆 MENANG!');PA={k:'cheer',t:0};duPose(op,'faint');SFX.menang();coinsFX(duPos(op),5)}else if(h==='l'){banner('KALAH TIPIS','r');PA={k:'faint',t:0};duPose(op,'cheer');SFX.kalah()}else{banner(h==='d'?'🤝 SERI!':'DUEL BERHENTI',h==='d'?'':'r');PA={k:'ready',t:0}}
+ // hadiah: 5 duel pertama tiap hari penuh, sesudahnya kecil; duel yang terlalu singkat tidak dihitung
+ let xp=0,ko=0;const sah=h!=='x'&&D.me.n>=3&&D.op.n>=2;if(sah){if(!RS.duel||RS.duel.d!==today())RS.duel={d:today(),n:0};const penuh=RS.duel.n++<5;xp=penuh?(h==='w'?30+RS.lv*6:15+RS.lv*3):5;ko=penuh?(h==='w'?15:6):0;RS.st.duel=(RS.st.duel||0)+1;if(h==='w')RS.st.duelw=(RS.st.duelw||0)+1;rsave(true)}
+ setTimeout0(1.7,()=>{if(!B||B.D!==D)return;$('bRes').innerHTML=`<h2>${h==='w'?'🏆 Kamu menang!':h==='l'?'💪 Duel yang seru!':h==='d'?'🤝 Seri!':'📡 Duel berhenti'}</h2><p>${h==='w'?`Kamu mengalahkan <b>${n}</b>.`:h==='l'?`<b>${n}</b> menang kali ini. Kamu tidak kehilangan apa-apa.`:h==='d'?`Kamu dan <b>${n}</b> sama kuat.`:`Sambungan dengan <b>${n}</b> terputus.`}${ket?`<br><small>${ket}</small>`:''}</p>${sah?`<div class="rw"><span>✨ +${xp} XP</span>${ko?`<span>🪙 +${ko} koin</span>`:''}</div>${ko?'':'<p><small>Hadiah penuh untuk 5 duel pertama setiap hari.</small></p>'}`:h!=='x'?'<p><small>Duel terlalu singkat, jadi tidak ada hadiah.</small></p>':''}<div class="b2">${h!=='x'?'<button type="button" class="g" id="bLagi">🔁 Duel lagi</button>':''}<button type="button" id="bOk">Lanjut</button></div>`;
+  $('bRes').classList.add('on');$('bOk').addEventListener('click',e=>{e.stopPropagation();fEnd()});if($('bLagi'))$('bLagi').addEventListener('click',e=>{e.stopPropagation();const id=D.id;DU.lagi=true;fEnd();DU.next=id});$('bOk').focus();
+  if(sah){gainXP(xp);if(ko)addKoin(ko);rsave(true);achCheck()}})}
+// dipanggil fEnd setelah layar tempur dibereskan
+function duelTutup(D){duelUIReset();if(D.a.dPA)D.a.dPA={k:'ready',t:0};if(DU.out&&!DU.out.till)DU.out.till=jamD();if(DU.lagi){DU.lagi=false;return}const b=DU.back;DU.back=null;if(b){pl.position.set(b.x,b.y,b.z);pl.rotation.y=b.r;yaw=b.yaw}}
+
+/* ---------- detak ---------- */
+function duelTick(){const now=performance.now(),dw=Math.min(1,(now-DU.w)/1000);DU.w=now;// jam dinding, tetapi waktu saat game disembunyikan tidak dihitung
+ if((DU.t+=dw)>=0.1){DU.t=0;if(!(B&&B.D))duelUndang();if(PANEL&&(PANEL.view||PANEL.tab)==='duel'){const s=duDaftar();if(s!==DU.sig)renderPanel()}}
+ const D=B&&B.D;if(!D||B.over)return;const a=duCari(D.id),u=duBaca(a);
+ if(u.s===2&&u.k===D.k&&u.t===DU.id){D.a=a;D.ready=true;D.gone=0;if(u.g.length>D.op.g.length&&u.g.startsWith(D.op.g))D.op.g=u.g;if(u.e)D.oe=u.e}else D.gone+=dw;
+ if(D.intro||D.step)return;
+ if(D.turn==='op'&&D.op.g.length>D.op.n*4){B.turn='m';return duelMain('op')}
+ if(D.oe){return duelUsai(D.oe===1?'w':'l',D.oe===1?esc(D.n)+' menyerah.':'Kamu terlalu lama tidak menjawab.')}
+ if(D.gone>10)return duelUsai('x');
+ if(!D.ready)return;if(B.turn==='intro')duelGiliran();
+ D.wait+=dw;if((D.ut=(D.ut||0)+dw)>0.3){D.ut=0;duelGilir()}
+ if(D.turn==='me'){if(D.wait>DPICK&&!QON&&!B.busy)duelCatat('p',0,0)}
+ else if(D.wait>DLAMA){DU.out.e=2;duelUsai('w',esc(D.n)+' terlalu lama tidak menjawab.')}}
+
+/* ---------- tab Duel di Tas ---------- */
+const duDaftar=()=>[...MP.av.values()].map(a=>{const u=duBaca(a);return [a.nick,u.i,u.l,u.b,u.s].join()}).join('|')+(MP.ch?1:0);
+function pDuel(){DU.sig=duDaftar();const n=RS.st.duel||0,w=RS.st.duelw||0,L=[...MP.av.values()],hr=RS.duel&&RS.duel.d===today()?Math.min(5,RS.duel.n):0;
+ return `<h3>⚔️ Ajak pemain online</h3>${L.length?L.map(a=>{const u=duBaca(a),st=!u.i?'Memakai game versi lama, perlu muat ulang':u.b===2?'Tidak menerima duel':u.s===2?'Sedang berduel':u.b?'Sedang sibuk':'Siap diajak';return `<div class="it ${u.i&&!u.b?'':'lock'}"><span class="ic">🧒</span><span class="tx"><b>${esc(a.nick)}${u.l?' · Lv '+u.l:''}</b><small>${st}</small></span><button class="rbtn" data-a="duel" data-v="${u.i||''}" ${u.i&&!u.b?'':'disabled'}>Tantang</button></div>`}).join(''):`<p class="s">${MP.ch?'Belum ada pemain lain yang online. Bagikan link game ke temanmu, lalu tantang mereka di sini.':'Belum tersambung ke multiplayer.'}</p>`}
+ <h3>Catatanmu</h3><div class="stg"><div>🏆 Menang<b>${w}</b></div><div>⚔️ Total duel<b>${n}</b></div></div><p class="s">Hadiah penuh hari ini: ${hr}/5 duel.</p>
+ <h3>Aturan</h3><p class="s">Semua pemain punya ${DHP} HP dan kekuatan yang sama, jadi level rendah pun bisa menang. Yang kalah tidak kehilangan apa-apa.<br>⚔️ <b>Serang</b>: 14–18, kadang kritis. 💦 <b>Semprot/Sihir</b>: 21–26, butuh 2 ⚡. 💡 <b>Jurus Pintar</b>: 24–30 kalau jawabanmu benar, tidak bisa dua kali berturut-turut. 🛡️ <b>Tahan</b>: +${DHEAL} HP, ⚡ lebih banyak, serangan berikutnya hanya ½.</p>
+ <div class="it"><span class="ic">${RS.duelOff?'🔕':'🔔'}</span><span class="tx"><b>Terima ajakan duel: ${RS.duelOff?'mati':'nyala'}</b><small>Kalau mati, pemain lain tidak bisa mengajakmu.</small></span><button class="rbtn g" data-a="duelset">${RS.duelOff?'Nyalakan':'Matikan'}</button></div>`}
+
+/* =====================================================================
    v1.6.1 — PEMAIN LAIN TAMPIL LENGKAP
    Perlengkapan, kostum, dan peliharaan ikut dikirim lewat presence "q":
    5 huruf perlengkapan (senjata, helm, zirah, perisai, sepatu; 0 = kosong),
@@ -4723,13 +4943,13 @@ function petTeman(a,P){if(a.pet){scene.remove(a.pet.o.g);if(a.pet.o.lb){a.pet.o.
  o.lb=label(P.n,'Peliharaan '+a.nick,2.2);o.lb.position.y=(o.g.userData.h||0.9)+0.45;o.g.add(o.lb);const p=a.g.position;o.g.position.set(p.x+1.5,0,p.z+1.5);scene.add(o.g);a.pet={P,o}}
 rpgAv=(a,dt,t,sp)=>{const s=a.tgt,H={root:a.g,AD:a.ad,bd:a.body};
  if(a.q!==s.q||!a.alat){a.q=s.q;const n=alatBaca(s.q);if(!a.alat)a.alat=setAlat();a.isi=n;alatIsi(a.alat,n.eq);kostumIsi(a.alat,id=>!!(n.k>>COS.findIndex(c=>c.id===id)&1));if((a.pet&&a.pet.P)!==n.pet&&(a.pet||n.pet))petTeman(a,n.pet)}
- avaTeman(a,s,!!a.isi.eq.helm,t);if(a.ad&&a.ad.ava)H.AD=a.ad;
+ avaTeman(a,s,!!a.isi.eq.helm,t);if(a.ad&&a.ad.ava)H.AD=a.ad;duelTubuh(a,H,dt);
  const sembunyi=!a.g.visible||s.d===1||s.d===2,air=s.s===1,naik=a.isi.naik&&!sembunyi&&!air;
- if(a.pet){const o=a.pet.o,big=a.pet.P.big;o.g.visible=!sembunyi&&!(air&&big);if(o.g.visible){
+ if(a.pet){const o=a.pet.o,big=a.pet.P.big;o.g.visible=!sembunyi&&!(air&&big)&&!a.dPA;if(o.g.visible){
   if(naik){o.g.position.copy(a.g.position);o.g.rotation.y=a.g.rotation.y;petAnim(o,dt,t,sp>0.6?9:0,big);poseNaik(H,a.pet.P.ry+(o.body.position.y-(o.body.userData.y0||0)))}else petFollow(o,dt,t,a.g,big);
   o.lb.visible=!naik&&Math.hypot(o.g.position.x-pl.position.x,o.g.position.z-pl.position.z)<9}}
  if(!naik&&a.naik&&!a.ad)a.body.position.y=0;a.naik=naik;if(a.lbY===undefined)a.lbY=a.lb.position.y;a.lb.position.y=a.lbY+(naik?a.pet.P.ry:0);
- const hide=sembunyi||air||/^(Mandi|CuciTangan|Tidur)$/.test(s.a);a.alat.g.visible=!hide;if(hide)a.alat.balInit=false;else alatPasang(a.alat,H,{},dt,t,sp>0.6,sp>9)};
+ const hide=sembunyi||air||/^(Mandi|CuciTangan|Tidur)$/.test(s.a);a.alat.g.visible=!hide;if(hide)a.alat.balInit=false;else alatPasang(a.alat,H,{arah:duAyun(a)},dt,t,sp>0.6,sp>9)};
 {const f=dropAv;dropAv=a=>{f(a);if(a.heli)scene.remove(a.heli);petTeman(a,null);if(a.ad&&a.ad.ava)a.ad.buang();if(a.alat)scene.remove(a.alat.g)}}
 
 
@@ -4911,7 +5131,7 @@ function rpgNearF(p){if(ACT||DRIVE||FLY||B)return;let best=null,bd_=9;
  MONS.forEach(m=>{if(m.dead)return;const d=Math.hypot(m.g.position.x-p.x,m.g.position.z-p.z),r=m.d.boss?5.5:m.static?2.4:3.2;if(d<r&&d<bd_){bd_=d;best=m}});
  CHESTS.forEach((c,i)=>{if(RS.chests.includes(i))return;const d=Math.hypot(c.x-p.x,c.z-p.z);if(d<2.4&&d<bd_){bd_=d;best={name:'Peti Harta',verb:'Buka ',btn:'BUKA',talk:()=>openChest(i)}}});
  if(BOARD){const d=Math.hypot(BOARD.x-p.x,BOARD.z-p.z);if(d<2.6&&d<bd_){bd_=d;best=BOARDO}}
- if(!best)return;let dn=99;if(near){const q=near.g?near.g.position:near.at;if(q)dn=Math.hypot(q.x-p.x,q.z-p.z)}if(bd_<dn)near=best}
+ if(!best){if(!near||near===CAT)near=duelNear(p)||near;return}let dn=99;if(near){const q=near.g?near.g.position:near.at;if(q)dn=Math.hypot(q.x-p.x,q.z-p.z)}if(bd_<dn)near=best}
 
 /* ---------- peristiwa dari game ---------- */
 function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTimeout(storyCheck,50)}
@@ -4923,7 +5143,7 @@ function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTime
 
 /* ---------- pembaruan per bingkai ---------- */
 const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=false,tiredT=0;const lp=new THREE.Vector3();
-function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);if(trainCD>0)trainCD-=dt;
+function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);duelTick();petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
   popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Temui <b>Kapten Raka</b> (ikuti cahaya emas & titik kuning berkedip di peta) untuk jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
  if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
@@ -4976,7 +5196,7 @@ function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(60,10+5*n);addK
 /* ---------- sambungkan ---------- */
 rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;
 dailyInit();eqRefresh();cosRefresh();hudR();
-window.__rpg={AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
+window.__rpg={AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
 }
 
 /* =====================================================================
