@@ -6,7 +6,7 @@ const PETS=[
  {id:'mochi',n:'Mochi',sp:'Kucing',ic:'🐱',big:false,h:0,lv:1,atk:3,d:'Kucing oranye kesayangan Adela. Lincah mencakar monster.'},
  {id:'bobo',n:'Bobo',sp:'Anjing',ic:'🐶',big:false,h:180,lv:3,atk:4,stun:0.12,d:'Anjing setia. Gonggongannya bisa bikin monster pusing (12%).'},
  {id:'poni',n:'Pelangi',sp:'Kuda Poni',ic:'🐴',big:true,h:650,lv:8,atk:6,spd:1.55,ry:0.95,d:'Kuda poni berponi pelangi. Bisa ditunggangi: lari 55% lebih cepat tanpa menguras energi.'},
- {id:'dino',n:'Dodo',sp:'Dino Hijau',ic:'🦖',big:true,h:1500,lv:15,atk:10,spd:1.75,ry:1.25,d:'Dinosaurus jinak yang kuat. Bisa ditunggangi dan menyeruduk monster dengan keras.'}];
+ {id:'dino',n:'Dodo',sp:'Dino Hijau',ic:'🦖',big:true,h:1500,lv:15,atk:10,spd:1.75,ry:1.36,d:'Dinosaurus jinak yang kuat. Bisa ditunggangi dan menyeruduk monster dengan keras.'}];
 const PETBY=Object.fromEntries(PETS.map(p=>[p.id,p]));
 const FOODH=12;// harga 1 makanan pet
 if(!RS.pets||typeof RS.pets!=='object')RS.pets={own:['mochi'],act:'mochi',food:3,st:{}};
@@ -40,8 +40,9 @@ function petFollow(o,dt,t,pl=DIRI.root,big=petP().big){const g=o.g,p=pl.position
   else if(dp>9&&o.stuck>1.5){g.position.set(p.x-Math.sin(pl.rotation.y)*2,0,p.z-Math.cos(pl.rotation.y)*2);o.stuck=0}o.stuck=mv?0:o.stuck+dt}
  else{let r=Math.atan2(p.x-g.position.x,p.z-g.position.z)-g.rotation.y;r=Math.atan2(Math.sin(r),Math.cos(r));g.rotation.y+=r*Math.min(1,dt*3)}
  g.position.y=groundAt(g.position.x,g.position.z,p.y+0.5);petAnim(o,dt,t,mv,big)}
-function petAnim(o,dt,t,mv,big=petP().big){o.ph+=mv*dt*(big?2.6:5.5);const a=mv>0.3?Math.min(1,mv/4):0;
- o.legs.forEach((l,i)=>{l.rotation.x=Math.sin(o.ph+(i%2?Math.PI:0)+(i>1?Math.PI/2:0))*0.7*a});
+function petAnim(o,dt,t,mv,big=petP().big){o.ph+=dt*(big?Math.min(mv*2.6,14):Math.min(mv*5.5,22));// dibatasi supaya langkah tetap terbaca di HP
+ o.ay=(o.ay||0)+((mv>0.3?Math.min(1,mv/4):0)-(o.ay||0))*Math.min(1,dt*9);const a=o.ay<0.01?0:o.ay;
+ o.legs.forEach((l,i)=>{l.rotation.x=Math.sin(o.ph+(i%2?Math.PI:0)+(i>1?Math.PI/2:0))*(big?0.55:0.7)*a});
  if(o.body&&!o.cat)o.body.position.y=(o.body.userData.y0??(o.body.userData.y0=o.body.position.y))+Math.abs(Math.sin(o.ph))*0.06*a;
  if(o.tail)o.tail.rotation.y=Math.sin(t/(a?120:400))*0.35;if(o.head&&!o.cat)o.head.rotation.x=Math.sin(t/700)*0.08}
 
@@ -53,7 +54,8 @@ function rideOff(){if(!RIDE.on)return;RIDE.on=false;window.__ride=false;{const o
  const o=PETO[RS.pets.act];if(o){const p=pl.position,a=pl.rotation.y+Math.PI/2;o.g.position.set(p.x+Math.sin(a)*1.8,0,p.z+Math.cos(a)*1.8);if(hit(o.g.position.x,o.g.position.z))o.g.position.set(p.x,0,p.z)}rideBtnR()}
 // pose duduk di punggung pet setinggi h
 function poseNaik({root,AD,bd},h){if(AD&&AD.m.visible){AD.m.position.y=h;root.updateMatrixWorld(true);const right=new THREE.Vector3(Math.cos(root.rotation.y),0,-Math.sin(root.rotation.y));
-  for(const[n,a]of[['thigh_l',-1.25],['thigh_r',-1.25],['calf_l',1.35],['calf_r',1.35]])boneRot(tulang(AD,n),right,a)}
+  const maju=new THREE.Vector3(-right.z,0,right.x);// paha dibuka ke samping supaya kaki menjuntai di luar pelana
+  for(const[k,s]of[['l',1],['r',-1]]){const p=tulang(AD,'thigh_'+k),b=tulang(AD,'calf_'+k);boneRot(p,right,-0.75);boneRot(p,maju,s*1.05);boneRot(b,maju,-s*0.8);boneRot(b,right,0.55)}}
  else{bd.position.y=h;const L=bd.userData.limbs||[];if(L[0])L[0].rotation.x=-1.3;if(L[1])L[1].rotation.x=-1.3}}
 function rideTick(dt,t,moving){const o=petObj(),P=petP();if(!RIDE.on||!o||o.cat)return;
  if(inPool(pl.position.x,pl.position.z)||DRIVE||FLY||ACT){rideOff();return}
@@ -74,7 +76,7 @@ function petStrike(done){const P=petP(),s=petS(),bp=B.pet;if(!bp){done();return}
 function petBattleTick(dt){const bp=B&&B.pet;if(!bp)return;const g=bp.o.g;g.visible=true;
  if(bp.k==='atk'){bp.t+=dt;const k=bp.t;let u=0;if(k<0.18)u=-0.15*(k/0.18);else if(k<0.42)u=(k-0.18)/0.24;else if(k<0.85)u=1-(k-0.42)/0.43;else{bp.k=null;u=0}
   const tx=bp.to.x-(bp.to.x-bp.x)*0.25,tz=bp.to.z-(bp.to.z-bp.z)*0.25;g.position.set(bp.x+(tx-bp.x)*Math.max(0,u),Math.max(0,Math.sin(Math.max(0,u)*Math.PI))*0.5,bp.z+(tz-bp.z)*Math.max(0,u));g.rotation.y=Math.atan2(bp.to.x-bp.x,bp.to.z-bp.z);
-  petAnim(bp.o.cat?{legs:bp.o.legs,tail:bp.o.tail,ph:FT_*12}:bp.o,dt,FT_*1000,u>0&&u<1?8:0)}
+  petAnim(bp.o.cat?{legs:bp.o.legs,tail:bp.o.tail,ph:FT_*12,ay:u>0&&u<1?1:0}:bp.o,dt,FT_*1000,u>0&&u<1?8:0)}
  else{g.position.set(bp.x,0,bp.z);const m=B.m;g.rotation.y=Math.atan2(m.bx-bp.x,m.bz-bp.z);if(bp.o.tail)bp.o.tail.rotation.y=Math.sin(FT_*6)*0.4}}
 
 /* ---------- lapar & HUD ---------- */
