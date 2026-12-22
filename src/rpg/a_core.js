@@ -49,6 +49,8 @@ const EQBY=Object.fromEntries(EQ.map(e=>[e.id,e]));
 const SLOT={w:'Senjata',helm:'Helm',zirah:'Zirah',perisai:'Perisai',sepatu:'Sepatu'};
 const upCost=(e,n)=>Math.round((25+e.h*(e.lv>=18?0.06:0.25))*(n+1)/5)*5; // biaya tempa +1
 const MAXUP=5,maxUp=e=>e.lv>=18?10:MAXUP,batuUp=(e,n)=>n>=MAXUP?n-MAXUP+1:0; // perlengkapan Lv 18+ bisa sampai +10, tahap +6 ke atas butuh Batu Tempa
+// harga jual: setengah dari harga beli ditambah koin tempa; setengah Batu Tempa juga kembali. Hadiah gratis tetap laku 10 koin
+const jualNilai=e=>{let k=e.h,b=0;for(let i=0;i<(RS.up[e.id]||0);i++){k+=upCost(e,i);b+=batuUp(e,i)}return{k:Math.max(10,Math.floor(k/2)),b:Math.floor(b/2)}};
 // kostum (hanya hiasan)
 const COS=[
  {id:'balon',n:'Balon Bintang',ic:'🎈',h:60,lv:1,d:'Balon emas yang ikut melayang.'},
