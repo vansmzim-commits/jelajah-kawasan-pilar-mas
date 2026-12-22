@@ -282,7 +282,7 @@ body.studio #studio{display:grid}
 <div id="sndrow"><button type="button" data-s="vm">🎵 Musik</button><button type="button" data-s="ve">🔊 Efek</button></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.9.1 · Dunia Seberang & 6 job kesatria</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.9.2 · Dunia Seberang & 6 job kesatria</div></div>
 </div>
 </div></div>
 <div id="akd" role="dialog" aria-modal="true" aria-labelledby="akj"><div class="akc">
@@ -2585,6 +2585,8 @@ const EQBY=Object.fromEntries(EQ.map(e=>[e.id,e]));
 const SLOT={w:'Senjata',helm:'Helm',zirah:'Zirah',perisai:'Perisai',sepatu:'Sepatu'};
 const upCost=(e,n)=>Math.round((25+e.h*(e.lv>=18?0.06:0.25))*(n+1)/5)*5; // biaya tempa +1
 const MAXUP=5,maxUp=e=>e.lv>=18?10:MAXUP,batuUp=(e,n)=>n>=MAXUP?n-MAXUP+1:0; // perlengkapan Lv 18+ bisa sampai +10, tahap +6 ke atas butuh Batu Tempa
+// harga jual: setengah dari harga beli ditambah koin tempa; setengah Batu Tempa juga kembali. Hadiah gratis tetap laku 10 koin
+const jualNilai=e=>{let k=e.h,b=0;for(let i=0;i<(RS.up[e.id]||0);i++){k+=upCost(e,i);b+=batuUp(e,i)}return{k:Math.max(10,Math.floor(k/2)),b:Math.floor(b/2)}};
 // kostum (hanya hiasan)
 const COS=[
  {id:'balon',n:'Balon Bintang',ic:'🎈',h:60,lv:1,d:'Balon emas yang ikut melayang.'},
@@ -4375,6 +4377,7 @@ body.tl #bagBtn,body.dlg #bagBtn{display:none}
 #rpg header .av b{display:block;font-size:20px}#rpg header .who{flex:1;min-width:0}@media (orientation:portrait){#rpg header .who{display:block}#rpg header .who b,#rpg header .who small{display:block;white-space:normal}}#rpg header .who b{font-size:17px;font-weight:900}#rpg header .who small{display:block;color:#ffe9a8;font-weight:800}
 #rpgX{font:900 18px Nunito,sans-serif;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:#1d4f8a;color:#fff;cursor:pointer;flex:none}
 #rtabs{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;flex:none}#rtabs button{flex:none;font:800 13.5px Nunito,sans-serif;padding:8px 12px;border-radius:20px;border:2px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;white-space:nowrap;min-height:40px}
+#rpg .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:52%}#rpg .rbtn.yk{background:#dc2626;color:#fff;border-color:#fecaca}
 #rtabs button.on{background:#fff;color:#10335f}#rbody{overflow:auto;padding:4px 14px 16px;flex:1}
 #rbody h3{margin:12px 0 6px;font-size:15px;color:var(--gold);font-weight:900}#rbody p.s{margin:4px 0 8px;color:#cfe3ff;font-size:13px}
 .it{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px;margin-bottom:6px}.it.on{background:rgba(217,165,33,.22);outline:2px solid var(--gold)}.it.lock{opacity:.55}
@@ -4410,7 +4413,14 @@ function renderPanel(){if(!PANEL)return;const P_=PANEL;
  $('rtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{P_.view=b.dataset.k;SFX.click();renderPanel()});{const o=$('rtabs').querySelector('.on');if(o)$('rtabs').scrollLeft=Math.max(0,o.offsetLeft-$('rtabs').offsetLeft-60)}
  const body=$('rbody');body.innerHTML=({job:pJob,profil:pProfil,tas:pTas,misi:pMisi,duel:pDuel,pet:pPet,prestasi:pPrestasi,harta:pHarta,shop:pShop})[cur]();
  body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{act(b.dataset.a,b.dataset.v);});hudR()}
-function act(a,v){const e=EQBY[v];
+// barang yang sedang dipakai dan kostum hadiah tidak bisa dijual; ketukan pertama meminta kepastian, ketukan kedua menjual
+function jual(v){const e=EQBY[v],c=COSBY[v];if(e?!RS.own.includes(v)||RS.eq[e.t]===v:!c||!c.h||!RS.cos.includes(v)||RS.cosOn.includes(v))return SFX.fail();
+ if(PANEL.jual!==v){PANEL.jual=v;PANEL.jualT=performance.now();SFX.click();return renderPanel()}
+ if(performance.now()-PANEL.jualT<450)return;// ketukan ganda tidak sengaja
+ PANEL.jual=null;const n=e?jualNilai(e):{k:Math.floor(c.h/2),b:0};if(e){RS.own=RS.own.filter(x=>x!==v);delete RS.up[v]}else RS.cos=RS.cos.filter(x=>x!==v);
+ RS.koin+=n.k;RS.batu+=n.b;SFX.buy();toast('Terjual! 🪙 +'+n.k+(n.b?' · 🪨 +'+n.b:''),(e||c).n);rsave(true);renderPanel()}
+const jualBtn=(id,n)=>`<button class="rbtn ${PANEL.jual===id?'yk':'g'}" data-a="jual" data-v="${id}">${PANEL.jual===id?'Yakin jual?':'Jual'} 🪙${n.k}${n.b?' 🪨'+n.b:''}</button>`;
+function act(a,v){const e=EQBY[v];if(a==='jual')return jual(v);if(PANEL)PANEL.jual=null;
  if(a==='duel')return duelAjak(v);if(a==='job')return pilihJob(v);if(a==='bur')return burAmbil(+v);if(a==='duelset'){RS.duelOff=!RS.duelOff;SFX.click();duKirim()}
  if(a==='buy'){if(RS.koin<e.h||RS.lv<e.lv||e.job&&e.job!==RS.job||RS.own.includes(v))return SFX.fail();RS.koin-=e.h;RS.own.push(v);RS.eq[e.t]=v;RS.st.buy++;SFX.buy();eqRefresh();const p=pl.position;burst(p.x,p.y+1.4,p.z,14,0xffd23f,3);toast('Dibeli & dipakai! '+e.ic,e.n);storyCheck();achCheck()}
  else if(a==='eq'){if(e.job&&e.job!==RS.job)return SFX.fail();RS.eq[e.t]=v;SFX.pakai();eqRefresh();achCheck()}else if(a==='uneq'){RS.eq[v]=null;SFX.click();eqRefresh()}
@@ -4430,8 +4440,8 @@ function pProfil(){const at=[['kuat','💪 Kekuatan','Serangan +2 per poin'],['t
  <p class="s">Kontrol: B buka tas · E bicara/lawan · Shift lari (pakai energi). Progres RPG tersimpan di perangkat ini.</p>`}
 function pTas(){const own=RS.own.map(id=>EQBY[id]).filter(Boolean);
  let h=`<p class="s">🪨 Batu Tempa: <b>${RS.batu}</b> (untuk tempa +6 ke atas, didapat di Dunia Seberang)</p><h3>Ramuan</h3>${Object.entries(POT).map(([k,P])=>`<div class="it"><span class="ic">${P.ic}</span><span class="tx"><b>${P.n} × ${RS.pot[k]}</b><small>Isi energi +${P.en}. Bisa juga diminum saat bertarung.</small></span><button class="rbtn" data-a="drink" data-v="${k}" ${RS.pot[k]&&RS.en<enMax()?'':'disabled'}>Minum</button></div>`).join('')}`;
- h+='<h3>Senjata & armor</h3>'+(own.length?Object.keys(SLOT).map(s=>own.filter(e=>e.t===s).map(e=>{const on=RS.eq[s]===e.id;return `<div class="it ${on?'on':''}"><span class="ic">${e.ic}</span><span class="tx"><b>${e.n}${RS.up[e.id]?' +'+RS.up[e.id]:''}</b><small>${SLOT[s]} · ${statTxt(e)}</small></span>${on?`<button class="rbtn g" data-a="uneq" data-v="${s}">Lepas</button>`:`<button class="rbtn" data-a="eq" data-v="${e.id}" ${e.job&&e.job!==RS.job?'disabled':''}>Pakai</button>`}</div>`}).join('')).join(''):'<p class="s">Belum punya perlengkapan. Temui Kapten Raka di Balai Ksatria untuk perlengkapan pertama!</p>');
- const cs=COS.filter(c=>RS.cos.includes(c.id));h+='<h3>Kostum</h3>'+(cs.length?cs.map(c=>{const on=RS.cosOn.includes(c.id);return `<div class="it ${on?'on':''}"><span class="ic">${c.ic}</span><span class="tx"><b>${c.n}</b><small>${c.d}</small></span><button class="rbtn ${on?'g':''}" data-a="con" data-v="${c.id}">${on?'Lepas':'Pakai'}</button></div>`}).join(''):'<p class="s">Belum punya kostum. Beli di Menara Ajaib Kak Laras.</p>');return h}
+ h+='<h3>Senjata & armor</h3><p class="s">🪙 Koinmu: <b>'+RS.koin+'</b>. Barang yang tidak dipakai bisa dijual setengah harga, termasuk biaya tempanya.</p>'+(own.length?Object.keys(SLOT).map(s=>own.filter(e=>e.t===s).map(e=>{const on=RS.eq[s]===e.id;return `<div class="it ${on?'on':''}"><span class="ic">${e.ic}</span><span class="tx"><b>${e.n}${RS.up[e.id]?' +'+RS.up[e.id]:''}</b><small>${SLOT[s]} · ${statTxt(e)}</small></span>${on?`<button class="rbtn g" data-a="uneq" data-v="${s}">Lepas</button>`:`<span class="bt"><button class="rbtn" data-a="eq" data-v="${e.id}" ${e.job&&e.job!==RS.job?'disabled':''}>Pakai</button>${jualBtn(e.id,jualNilai(e))}</span>`}</div>`}).join('')).join(''):'<p class="s">Belum punya perlengkapan. Temui Kapten Raka di Balai Ksatria untuk perlengkapan pertama!</p>');
+ const cs=COS.filter(c=>RS.cos.includes(c.id));h+='<h3>Kostum</h3>'+(cs.length?cs.map(c=>{const on=RS.cosOn.includes(c.id);return `<div class="it ${on?'on':''}"><span class="ic">${c.ic}</span><span class="tx"><b>${c.n}</b><small>${c.d}</small></span><span class="bt"><button class="rbtn ${on?'g':''}" data-a="con" data-v="${c.id}">${on?'Lepas':'Pakai'}</button>${on||!c.h?'':jualBtn(c.id,{k:Math.floor(c.h/2),b:0})}</span></div>`}).join(''):'<p class="s">Belum punya kostum. Beli di Menara Ajaib Kak Laras.</p>');return h}
 function pShop(){const k=PANEL.shop;let h='';
  if(k==='laras'){h+=`<p class="s">🪙 Koinmu: <b>${RS.koin}</b></p><h3>Ramuan</h3>`+Object.entries(POT).map(([id,P])=>`<div class="it"><span class="ic">${P.ic}</span><span class="tx"><b>${P.n}</b><small>Isi energi +${P.en} · punya ${RS.pot[id]}</small></span><button class="rbtn" data-a="pot" data-v="${id}" ${RS.koin<P.h||RS.lv<(P.lv||1)?'disabled':''}>${RS.lv<(P.lv||1)?'🔒 Lv '+P.lv:'Beli 🪙'+P.h}</button></div>`).join('');
   h+='<h3>Kostum ajaib</h3>'+COS.map(c=>{const own=RS.cos.includes(c.id),lk=RS.lv<c.lv;return `<div class="it ${lk?'lock':''}"><span class="ic">${c.ic}</span><span class="tx"><b>${c.n}</b><small>${c.d}${c.only?' · '+c.only:lk?' · butuh Level '+c.lv:''}</small></span>${own?`<button class="rbtn g" data-a="con" data-v="${c.id}">${RS.cosOn.includes(c.id)?'Lepas':'Pakai'}</button>`:c.only?'<button class="rbtn" disabled>Hadiah</button>':`<button class="rbtn" data-a="cbuy" data-v="${c.id}" ${lk||RS.koin<c.h?'disabled':''}>${lk?'Lv '+c.lv:'Beli 🪙'+c.h}</button>`}</div>`}).join('');return h}
@@ -5667,7 +5677,7 @@ function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(60,10+5*n);addK
 /* ---------- sambungkan ---------- */
 rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;rpgSky=benuaSky;
 dailyInit();eqRefresh();cosRefresh();hudR();
-window.__rpg={LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
+window.__rpg={jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
 }
 
 /* =====================================================================
