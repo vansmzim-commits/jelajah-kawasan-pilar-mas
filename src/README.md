@@ -10,3 +10,5 @@ python3 src/build.py
 - `rpg/*.js`: modul RPG, digabung berurutan sesuai nama file lalu disisipkan ke game dasar.
 - `build.py`: menggabungkan dan memasang kait (hook) ke game dasar.
 - `start_ui.py`: layar awal.
+- `akun.js`: login dan simpan progres online. Kunci localStorage baru yang ikut akun harus ditambahkan ke `KS` di sini **dan** ke `KUNCI` di `akun-server/periksa.js`.
+- `akun-server/*.js`: isi node Code "Periksa" dan "Putuskan" di workflow n8n "GAME · Akun Pilar Mas" (`POST /webhook/game/akun`, tabel `game_akun`). Kalau diubah di sini, salin juga ke n8n lalu publish.
