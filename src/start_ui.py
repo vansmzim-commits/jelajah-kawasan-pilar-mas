@@ -71,7 +71,7 @@ HTML = r"""<div id="start"><div class="box">
 <div id="petrow">Peliharaan 🐱 <button data-p="1">Tampil</button><button data-p="0">Sembunyi</button></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.3.0 · boss sarang, party, peliharaan tunggangan</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.4.0 · 4 tempat berburu baru, monster Lv 9–24</div></div>
 </div>
 </div></div>
 """
