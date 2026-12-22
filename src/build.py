@@ -48,5 +48,6 @@ R("$('rcode').addEventListener('change',","if(0)$('rcode').addEventListener('cha
 R("el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online · room ${MP.code||'umum'}`:''}","el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online`:'';const sc=$('scount'),sv=$('srv');if(sc)sc.textContent=MP.ch?`👥 ${MP.av.size+1} online`:'–';if(sv)sv.classList.toggle('on',!!MP.ch)}")
 R("mpStatus('Masuk room “'+(code||'umum')+'”…')","mpStatus('Menyambungkan ke server…')")
 R("mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka link game ini dengan kode room yang sama akan muncul di dunia yang sama'+(MP.p2p?' (butuh beberapa detik untuk saling menemukan).':'.'))","mpStatus('Tersambung. Semua pemain otomatis masuk dunia yang sama'+(MP.p2p?' (teman muncul dalam beberapa detik).':'.'))")
+R("var PET_ON=true;",open(D+'/akun.js').read()+"\nvar PET_ON=true;")
 open(D+'/../game/index.html','w').write(src)
 print('ok',len(src))

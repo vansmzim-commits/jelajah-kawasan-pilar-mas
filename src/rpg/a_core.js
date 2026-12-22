@@ -13,6 +13,7 @@ const rfresh=()=>({lv:1,xp:0,koin:0,en:100,sp:0,at:{kuat:0,tahan:0,lincah:0},own
 let RS;try{RS=JSON.parse(localStorage.getItem(RKEY))}catch(e){}
 if(!RS||typeof RS.lv!=='number'){RS=rfresh()}else{const f=rfresh();for(const k in f)if(RS[k]===undefined)RS[k]=f[k];for(const k in f.st)if(RS.st[k]===undefined)RS.st[k]=0;for(const k in f.eq)if(RS.eq[k]===undefined)RS.eq[k]=null}
 let rsT=0;const rsave=(now)=>{if(now){try{localStorage.setItem(RKEY,JSON.stringify(RS))}catch(e){}rsT=0}else rsT=rsT||0.6};
+window.__rflush=()=>{if(rsT)rsave(true)};window.__mulai=()=>started;window.__kabar=(a,b)=>toast(a,b); // dipakai AKUN (akun.js ada di luar blok game)
 
 /* ---------- suara kecil (WebAudio, tanpa file) ---------- */
 let AC=null;const actx=()=>{if(!RS.snd)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC};

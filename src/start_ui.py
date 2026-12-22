@@ -50,6 +50,20 @@ CSS = r"""
 #hud #rq b,#hud #rpgh b{display:inline;font-size:12.5px;line-height:1.25}
 @media(max-width:819px){#go{position:sticky;bottom:2px;z-index:2}}
 @media(max-width:600px){#hud{padding:7px 10px;max-width:calc(100vw - 150px)}#hud>b{font-size:14px}#hud .z{font-size:11.5px}#uang{display:none}#mis{font-size:12px;margin-top:6px;padding-top:6px}#mis .bd{font-size:11px}#online{font-size:11.5px}#rpgh{margin-top:5px;padding-top:5px}}
+#akun{display:flex;align-items:center;gap:8px;background:#eef3fa;border-radius:14px;padding:10px 12px}
+#akun div{flex:1;min-width:0}#akun b{display:block;font:900 14px Nunito,sans-serif;overflow-wrap:anywhere}#akun small{display:block;font:700 12px/1.35 Nunito,sans-serif;color:#51647f}#akun small.bad{color:#b45309}
+#akun button,#akun a{flex:none;font:900 13px Nunito,sans-serif;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:12px;border:2px solid #10335f;background:transparent;color:#10335f;cursor:pointer;text-decoration:none}#akun button.on{background:#10335f;color:#fff}
+#akd{position:fixed;inset:0;z-index:200;display:none;background:rgba(6,18,38,.72);padding:12px;overflow:auto;pointer-events:auto;touch-action:auto}#akd.on{display:grid;place-items:center}
+#akd .akc{width:min(420px,100%);background:#fff;color:#10335f;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:Nunito,sans-serif}
+#akd form:not([hidden]),#akinfo:not([hidden]){display:grid;gap:10px}#akd [hidden]{display:none!important}
+#akd h3{margin:0;font:900 20px Nunito,sans-serif}.akh{display:flex;align-items:center;justify-content:space-between}#akx{width:44px;height:44px;border:0;background:#eef3fa;border-radius:12px;color:#10335f;font-size:16px;cursor:pointer}
+.aktab{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef3fa;border-radius:12px;padding:4px}.aktab button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#51647f;font:900 14px Nunito,sans-serif;cursor:pointer}.aktab button.on{background:#10335f;color:#fff}
+#akd label{display:grid;gap:4px;font:800 13px Nunito,sans-serif}#akd input{width:100%;box-sizing:border-box;min-height:46px;font:800 16px Nunito,sans-serif;padding:8px 12px;border:2px solid #c3cfdf;border-radius:12px;background:#f5f8fc;color:#10335f;user-select:text;-webkit-user-select:text}#akd input:focus{outline:none;border-color:#d9a521;background:#fff}
+.akpw{display:flex;gap:6px}#aklihat{flex:none;width:72px;border:2px solid #c3cfdf;background:#fff;border-radius:12px;color:#10335f;font:800 13px Nunito,sans-serif;cursor:pointer}
+#akd p{margin:0;font:700 14px/1.45 Nunito,sans-serif;color:#51647f;text-align:left}#akd p:empty{display:none}#akd #akerr{color:#b42318;font-weight:800}
+.akbtn{min-height:50px;border:0;border-radius:14px;background:#d9a521;color:#10335f;font:900 16px Nunito,sans-serif;cursor:pointer;padding:6px 12px}.akbtn.alt{background:#eef3fa}.akbtn:disabled{opacity:.6}#aklupa{border:0;background:none;color:#10335f;font:800 13px Nunito,sans-serif;text-decoration:underline;min-height:40px;cursor:pointer}
+.akcode{display:block;text-align:center;font:900 28px/1.2 ui-monospace,monospace;letter-spacing:.06em;background:#fff6dc;border:2px dashed #d9a521;border-radius:14px;padding:14px 6px;user-select:all;-webkit-user-select:all}
+@media(max-height:430px){#akd{padding:6px}#akd .akc{width:min(620px,100%);padding:10px 14px}#akd form:not([hidden]){gap:6px}#akd input,.akbtn{min-height:42px}}
 @media(max-width:420px){.feat{grid-template-columns:1fr}.emb{width:48px;height:48px}}
 """
 HTML = r"""<div id="start"><div class="box">
@@ -62,6 +76,7 @@ HTML = r"""<div id="start"><div class="box">
 </div>
 <div class="sx">
 <div class="card2">
+<div id="akun"></div>
 <h2>PROFIL PEMAIN</h2>
 <div class="who"><i id="sav"></i><label><input id="nick" maxlength="16" placeholder="Tulis namamu" aria-label="Nama pemain" autocomplete="off"><span id="sprof"></span></label></div>
 <input id="rcode" type="hidden" value="">
@@ -71,9 +86,18 @@ HTML = r"""<div id="start"><div class="box">
 <div id="petrow">Peliharaan 🐱 <button data-p="1">Tampil</button><button data-p="0">Sembunyi</button></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.4.0 · 4 tempat berburu baru, monster Lv 9–24</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.5.0 · akun lintas perangkat</div></div>
 </div>
 </div></div>
+<div id="akd" role="dialog" aria-modal="true" aria-labelledby="akj"><div class="akc">
+<form id="akform" autocomplete="on"><div class="akh"><h3 id="akj"></h3><button type="button" id="akx" aria-label="Tutup">✕</button></div>
+<div class="aktab"><button type="button" id="akt1">Masuk</button><button type="button" id="akt2">Daftar</button></div>
+<label>Nama akun<input id="aknama" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="16" required></label>
+<label id="akkw">Kode pemulihan<input id="akkode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="XXXXX-XXXXX"></label>
+<label><span id="akpl">Kata sandi</span><span class="akpw"><input id="aksandi" name="password" type="password" maxlength="64" required><button type="button" id="aklihat">Lihat</button></span></label>
+<p id="akhint"></p><p id="akerr" role="alert"></p>
+<button id="akgo" class="akbtn" type="submit"></button><button type="button" id="aklupa">Lupa kata sandi?</button></form>
+<div id="akinfo" hidden></div></div></div>
 """
 def apply(src):
     i=src.index('<div id="start"><div class="box">');j=src.index('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>')
