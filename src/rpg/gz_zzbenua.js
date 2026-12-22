@@ -23,6 +23,8 @@ const T_BARA=()=>ptex('bnbara',256,256,(g,w,h)=>{g.fillStyle='#3a2622';g.fillRec
 const JLN=[[GNX,-143,GNX,-166,7],[GNX,-164,V0[0],-272,6]];
 WIL.forEach(w=>{const a=Math.atan2(w.cx-V0[0],w.cz-V0[1]);JLN.push([V0[0]+Math.sin(a)*14,V0[1]+Math.cos(a)*14,w.cx+(V0[0]-w.cx)*0.12,w.cz+(V0[1]-w.cz)*0.12,4.5])});
 JLN.forEach(([x0,z0,x1,z1,w],i)=>{const L=Math.hypot(x1-x0,z1-z0),o=new THREE.Mesh(new THREE.PlaneGeometry(w,L),gmat(T_COBBLE,w/3.2,L/3.2,-2-i%2)),g=new THREE.Group();o.rotation.x=-Math.PI/2;g.add(o);g.position.set((x0+x1)/2,0.035+i*0.003,(z0+z1)/2);g.rotation.y=Math.atan2(x1-x0,z1-z0);o.receiveShadow=true;KOTA.add(g)});
+// bundaran kecil menutup sambungan dua ruas jalan di depan gerbang
+{const o=new THREE.Mesh(new THREE.CircleGeometry(6,36),gmat(T_COBBLE,3.6,3.6,-4));o.rotation.x=-Math.PI/2;o.position.set(GNX,0.05,-165);o.receiveShadow=true;KOTA.add(o)}
 {const pz=new THREE.Mesh(new THREE.CircleGeometry(22,48),gmat(T_COBBLE,13,13,-4));pz.rotation.x=-Math.PI/2;pz.position.set(V0[0],0.06,V0[1]);pz.receiveShadow=true;KOTA.add(pz);
  const rg=new THREE.Mesh(new THREE.RingGeometry(21.6,22.4,48),new THREE.MeshLambertMaterial({color:0xe0c27a,polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5}));rg.rotation.x=-Math.PI/2;rg.position.set(V0[0],0.07,V0[1]);KOTA.add(rg)}
 
@@ -198,7 +200,10 @@ function benuaMM(){const p=pl.position,on=p.z<BZ1+2;MMO[0]=on?278:0;MMO[1]=on?-7
 
 /* ---------- dunia lama disembunyikan saat pemain sudah jauh di benua (hemat baterai) ---------- */
 const LAMA=new THREE.Group(),_rm=scene.remove.bind(scene);
-function kumpulLama(){const b=new THREE.Box3(),skip=new Set([pl,...MONS.map(m=>m.g)]);scene.children.filter(o=>(o.isMesh||o.isGroup)&&!o.isInstancedMesh&&!skip.has(o)&&o!==KOTA&&o.visible).forEach(o=>{b.setFromObject(o);if(!b.isEmpty()&&b.min.z>-12)LAMA.add(o)});scene.add(LAMA);
+// hanya benda diam yang sudah ada saat dunia dibuat. Yang ikut pemain (perlengkapan, pet, kendaraan, pemain lain)
+// tidak boleh masuk LAMA, karena akan ikut hilang di Dunia Seberang: semuanya bertanda userData.nc atau dibuat belakangan.
+const CALON=scene.children.filter(o=>(o.isMesh||o.isGroup)&&!o.isInstancedMesh&&!o.userData.nc&&o!==pl&&o!==KOTA&&o!==FX&&o!==rip&&o!==moon&&!MONS.some(m=>m.g===o));
+function kumpulLama(){const b=new THREE.Box3();CALON.forEach(o=>{if(o.parent!==scene||!o.visible)return;b.setFromObject(o);if(!b.isEmpty()&&b.min.z>-12)LAMA.add(o)});scene.add(LAMA);
  scene.remove=function(...a){a.forEach(o=>{o&&o.parent===LAMA?LAMA.remove(o):_rm(o)});return scene}}
 
 /* ---------- detak ---------- */

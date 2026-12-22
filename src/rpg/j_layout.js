@@ -36,7 +36,7 @@ body.touch #mm{width:132px!important;height:104px!important}
 @media (orientation:portrait){body.touch #bagBtn{top:124px!important}body.touch #menuBtn{top:180px!important}body.touch #waveBtn{top:236px!important}body.touch #chatBtn{top:292px!important}body.touch #micBtn{top:348px!important}
  body.touch #hud{width:min(212px,calc(100vw - 168px))}}
 @media (max-height:500px){#hud{width:214px;padding:6px 9px!important}#mis .bd{display:none!important}#hud #rq{-webkit-line-clamp:1}
- #mm{width:124px!important;height:98px!important}body.touch #bagBtn,body.touch #menuBtn,body.touch #waveBtn,body.touch #chatBtn,body.touch #micBtn{top:116px!important}
+ #mm,body.touch #mm{width:124px!important;height:98px!important}body.touch #bagBtn,body.touch #menuBtn,body.touch #waveBtn,body.touch #chatBtn,body.touch #micBtn{top:116px!important}
  #joy{width:112px!important;height:112px!important;bottom:16px!important;left:18px!important}#knob{width:48px!important;height:48px!important;margin:-24px 0 0 -24px!important}
  #run{bottom:16px!important}#talk{bottom:16px!important;width:62px!important;height:62px!important}#jump{bottom:88px!important}
  #dlg{bottom:8px!important;max-height:72vh}#chat{bottom:12px!important;left:150px!important;width:min(300px,calc(100vw - 420px))!important}}
@@ -52,7 +52,7 @@ body.touch #fsBtn{top:124px;right:292px}
  #hud .z,#online,#mis{display:none!important}
  #rpgh .r1{font-size:11.5px!important}#rpgh .lv{font-size:11px!important}#rpgh .rb{margin-top:3px;height:4px}#rpgh .rb.en{height:10px}#rpgh .rb span{font-size:8px;line-height:10px}
  #hud #rq,#hud #rq b{font-size:10.5px!important}#hud #rq{margin-top:3px;-webkit-line-clamp:1}
- #mm{width:108px!important;height:76px!important;top:8px!important;right:8px!important}
+ #mm,body.touch #mm{width:108px!important;height:76px!important;top:8px!important;right:8px!important}
  body.touch .ibtn{width:40px!important;height:40px!important}body.touch .ibtn i{font-size:15px}body.touch .ibtn span{font-size:7.5px}
  body.touch #bagBtn,body.touch #menuBtn,body.touch #waveBtn,body.touch #chatBtn,body.touch #micBtn,body.touch #fsBtn{top:8px!important}
  body.touch #bagBtn{right:124px!important}body.touch #menuBtn{right:168px!important}body.touch #waveBtn{right:212px!important}body.touch #chatBtn{right:256px!important}body.touch #micBtn{right:300px!important}body.touch #fsBtn{right:344px!important}
