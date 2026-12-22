@@ -32,6 +32,14 @@ ganti('gor','// lapangannya di src/tata.js')
 ganti('tangki','tank(948,372,4.5,0xdfe3e8,3.4);tank(948,384,4.5,0xdfe3e8,3.4);tank(948,396,4.5,0xdfe3e8,3.4);')
 R(";landmark('cafetaria','Pilarmas Cafetaria',575,425,()=>bld(575,425,30,14,2.8,0xf2c230,0x555555,'flat'));",";")
 R(" add(box,mat(0x1f5fd1),x,3.25,z).scale.set(9.5,0.15,7);\n","")  # atap gazebo diganti payung besar
+# Logo 3D Pilar Mas (v2.3.1): papan digambar kanvas dulu, lalu diganti gambar logo begitu selesai dimuat
+R("const ledTex=cv(1024,96,","""const logoPM=(()=>{const W=900,H=336,siap=[];let tex=null;
+ const pasang=([m,w])=>{const g=new THREE.PlaneGeometry(w,w*H/W),mt=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:0.1});m.geometry=g;m.material=mt;const b=new THREE.Mesh(g,mt);b.rotation.y=Math.PI;b.position.z=-0.04;m.add(b)};
+ new THREE.TextureLoader().load('logo-pilarmas.webp',t=>{t.anisotropy=R.capabilities.getMaxAnisotropy();tex=t;siap.splice(0).forEach(pasang)},undefined,()=>{});
+ return(m,w)=>{tex?pasang([m,w]):siap.push([m,w]);return m}})();
+const ledTex=cv(1024,96,""")
+R("fp(G,ornTex,4.4,1.8,2.2,7.3,0,1);","logoPM(fp(G,ornTex,4.4,1.8,2.2,7.55,0,1),6.6);")
+R("m.position.set(x,4.0,z);scene.add(m);\n [-1.4,1.4]","m.position.set(x,4.2,z);scene.add(m);logoPM(m,5.8);\n [-1.4,1.4]")
 R(" gp(G,cyl,0x6b4f35,3,2.5,10,0.4,5,0.4);const tc=gp(G,new THREE.IcosahedronGeometry(4.5,1),0x3f7d35,3,8,10);tc.scale.y=0.8;circ.push([...GT.lw(3,10),0.6]);\n","")  # pohon gerbang menembus tembok
 R("palmG=new THREE.ConeGeometry(2.6,1.3,7),leafG=new THREE.IcosahedronGeometry(2.2,0)","palmG=daunKelapa(),leafG=tajuk()")
 R("let seed=7;const rnd=","""// tajuk pohon: beberapa gumpal daun; kelapa: sembilan pelepah melengkung
