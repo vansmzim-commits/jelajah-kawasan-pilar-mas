@@ -6,7 +6,7 @@ function mergeKota(){KOTA.updateMatrixWorld(true);const groups=new Map(),kill=[]
   list.forEach(o=>{let g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);const P=g.attributes.position.array,N=g.attributes.normal?g.attributes.normal.array:null,U=g.attributes.uv?g.attributes.uv.array:null,c=P.length/3;
    for(let i=0;i<P.length;i++)pos.push(P[i]);for(let i=0;i<c*3;i++)nor.push(N?N[i]:0);for(let i=0;i<c*2;i++)uv.push(U?U[i]:0);g.dispose()});
   const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-  G.computeBoundingSphere();const cc=G.boundingSphere.center.clone();G.translate(-cc.x,-cc.y,-cc.z);const M_=new THREE.Mesh(G,m);M_.position.copy(cc);M_.castShadow=cs;M_.receiveShadow=true;scene.add(M_);n++});
+  G.computeBoundingSphere();const cc=G.boundingSphere.center.clone();G.translate(-cc.x,-cc.y,-cc.z);const M_=new THREE.Mesh(G,m);M_.position.copy(cc);M_.castShadow=cs;M_.receiveShadow=true;scene.add(M_);if(cc.z<-158)BNM.push(M_);n++});
  kill.forEach(o=>o.parent&&o.parent.remove(o));return n}
 mergeKota();
 // bunga di bedeng (instanced)
@@ -19,15 +19,15 @@ mergeKota();
 ZONES.splice(8,0,['Kota Petualang','Kota para Ksatria Kebersihan',917,489,200,1]);
 
 /* ---------- penanda di peta kecil ---------- */
-function rpgMMf(){const[a0,b0]=[mx(790),my(338)],[a1,b1]=[mx(1045),my(640)];mg.fillStyle='rgba(91,154,60,.55)';mg.fillRect(a0,b0,a1-a0,b1-b0);mg.strokeStyle='#d9a521';mg.lineWidth=2;mg.strokeRect(a0,b0,a1-a0,b1-b0);
- mg.fillStyle='rgba(232,220,200,.8)';const[ax,ay]=P2(AX,AZ);mg.beginPath();mg.arc(mx(ax),my(ay),AR/S*k,0,7);mg.fill();
+function rpgMMf(){const bn=benuaMM();if(!bn){const[a0,b0]=[mx(790),my(338)],[a1,b1]=[mx(1045),my(640)];mg.fillStyle='rgba(91,154,60,.55)';mg.fillRect(a0,b0,a1-a0,b1-b0);mg.strokeStyle='#d9a521';mg.lineWidth=2;mg.strokeRect(a0,b0,a1-a0,b1-b0);
+ mg.fillStyle='rgba(232,220,200,.8)';const[ax,ay]=P2(AX,AZ);mg.beginPath();mg.arc(mx(ax),my(ay),AR/S*k,0,7);mg.fill()}
  const p=pl.position;STARS.forEach(s=>{if(!s.m.visible)return;if(Math.hypot(s.x-p.x,s.z-p.z)>90)return;const[u,v]=P2(s.x,s.z);mg.fillStyle='#ffd23f';mg.fillRect(mx(u)-1.5,my(v)-1.5,3,3)});
  MONS.forEach(m=>{if(m.dead||m.static)return;dot(m.g.position.x,m.g.position.z,m.d.boss?'#7e22ce':'#a855f7',m.d.boss?6:3.5,'#fff')});
  Object.values(KN).forEach(n=>dot(n.g.position.x,n.g.position.z,'#d9a521',4,'#10335f'));if(!RS.met)dot(KN.raka.g.position.x,KN.raka.g.position.z,'#ffd23f',8+Math.sin(performance.now()/200)*2,'#b91c1c')}
 
 /* ---------- interaksi terdekat (monster, peti, papan) ---------- */
 const BOARDO={name:'Papan Misi Harian',verb:'Baca ',btn:'BACA',talk(){openPanel('misi')}};
-function rpgNearF(p){if(ACT||DRIVE||FLY||B)return;let best=null,bd_=9;
+function rpgNearF(p){if(ACT||DRIVE||FLY||B)return;let best=null,bd_=9;for(const o of BNO){if(o.ada&&!o.ada())continue;const d=Math.hypot(o.x-p.x,o.z-p.z);if(d<o.r&&d<bd_){bd_=d;best=o}}
  MONS.forEach(m=>{if(m.dead)return;const d=Math.hypot(m.g.position.x-p.x,m.g.position.z-p.z),r=m.d.boss?5.5:m.static?2.4:3.2;if(d<r&&d<bd_){bd_=d;best=m}});
  CHESTS.forEach((c,i)=>{if(RS.chests.includes(i))return;const d=Math.hypot(c.x-p.x,c.z-p.z);if(d<2.4&&d<bd_){bd_=d;best={name:'Peti Harta',verb:'Buka ',btn:'BUKA',talk:()=>openChest(i)}}});
  if(BOARD){const d=Math.hypot(BOARD.x-p.x,BOARD.z-p.z);if(d<2.6&&d<bd_){bd_=d;best=BOARDO}}
@@ -43,7 +43,7 @@ function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTime
 
 /* ---------- pembaruan per bingkai ---------- */
 const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=false,tiredT=0;const lp=new THREE.Vector3();
-function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);duelTick();petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);if(trainCD>0)trainCD-=dt;
+function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);benuaTick(dt,t,p);duelTick();petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
   popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Temui <b>Kapten Raka</b> (ikuti cahaya emas & titik kuning berkedip di peta) untuk jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
  if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
@@ -94,7 +94,7 @@ function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(60,10+5*n);addK
  say('🎁 Hadiah Harian',`Selamat datang kembali, ksatria! Hari ke-<b>${n}</b> main berturut-turut 🔥<br>Kamu mendapat <b>${k} koin</b>.<br><small>Misi harian baru sudah siap di 🎒 Tas → 📜 Misi.</small>`,[{t:'Asyik! 🪙',p:1}])}
 
 /* ---------- sambungkan ---------- */
-rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;
+rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;rpgSky=benuaSky;
 dailyInit();eqRefresh();cosRefresh();hudR();
-window.__rpg={AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
+window.__rpg={JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
 }

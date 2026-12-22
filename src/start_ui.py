@@ -71,7 +71,7 @@ HTML = r"""<div id="start"><div class="box">
 <header class="sh"><svg class="emb" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 12v18c0 16-11 26-25 31C18 56 7 46 7 30V12Z" fill="#10335f" stroke="#d9a521" stroke-width="3.5"/><path d="M32 15l4.4 9 9.9 1.4-7.2 7 1.7 9.8L32 37.6l-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4Z" fill="#ffd23f"/><text x="32" y="56" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="9" fill="#d9a521">PILAR MAS</text></svg>
 <div><h1>Jelajah Kawasan <em>Pilar Mas</em></h1><p class="tag">Game petualangan 3D · Sukabumi</p></div></header>
 <div class="hero"><p>Keliling kawasan, temui warga tiap divisi, dan jadi <b>Ksatria Kebersihan</b> di Kota Petualang.</p>
-<ul class="feat"><li>⚔️<span><b>Naik level</b> sampai 30</span></li><li>🛡️<span><b>Senjata &amp; zirah</b> keren</span></li><li>👾<span>Lawan <b>monster sampah</b></span></li><li>🎁<span>Cari <b>peti harta</b></span></li><li>🏅<span><b>5 misi divisi</b></span></li><li>👥<span>Main <b>bareng teman</b></span></li></ul></div>
+<ul class="feat"><li>⚔️<span><b>6 job</b>, level sampai 60</span></li><li>🛡️<span><b>Senjata &amp; zirah</b> keren</span></li><li>👾<span>Lawan <b>monster sampah</b></span></li><li>🎁<span>Cari <b>peti harta</b></span></li><li>🏅<span><b>5 misi divisi</b></span></li><li>👥<span>Main <b>bareng teman</b></span></li></ul></div>
 <div id="srv"><span class="dot"></span><div><b>Server Pilar Mas</b><p id="mpst">Menyambungkan…</p></div><span id="scount">–</span></div>
 </div>
 <div class="sx">
@@ -88,7 +88,7 @@ HTML = r"""<div id="start"><div class="box">
 <div id="sndrow"><button type="button" data-s="vm">🎵 Musik</button><button type="button" data-s="ve">🔊 Efek</button></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.8.0 · duel antar pemain</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.9.0 · Dunia Seberang & 6 job kesatria</div></div>
 </div>
 </div></div>
 <div id="akd" role="dialog" aria-modal="true" aria-labelledby="akj"><div class="akc">

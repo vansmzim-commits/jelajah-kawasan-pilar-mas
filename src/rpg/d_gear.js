@@ -10,6 +10,7 @@ function P_(g,geo,m,x,y,z,sx=1,sy=1,sz=1,cs=false){const o=new THREE.Mesh(geo,m)
 function weaponMesh(id){const g=new THREE.Group();
  const grip=(m=MDLEATHER,h=0.17)=>{P_(g,cylG(0.022,0.024,h,8),m,0,h/2-0.05,0);for(let i=0;i<3;i++)P_(g,cylG(0.026,0.026,0.012,8),IRON,0,-0.02+i*0.05,0)};
  const tip=(m,w,y)=>{const t=P_(g,coneG(w*0.72,0.1,4),m,0,y,0,1,1,0.28);t.rotation.y=Math.PI/4};
+ const jw=EQBY[id]&&EQBY[id].jw;if(jw)return senjataJob(jw,EQBY[id].tk);
  if(id==='pedang-kayu'){grip(MDLEATHER);P_(g,BOXG,MWOODL,0,0.13,0,0.17,0.035,0.06);P_(g,BOXG,MWOODL,0,0.42,0,0.055,0.55,0.02);tip(MWOODL,0.055,0.74);P_(g,sphG(0.032,8,6),MWOODL,0,-0.08,0)}
  else if(id==='pedang-besi'){grip(MRED);P_(g,BOXG,GOLD,0,0.13,0,0.22,0.035,0.05);[-0.11,0.11].forEach(x=>P_(g,sphG(0.025,8,6),GOLD,x,0.13,0));
   P_(g,BOXG,SILVER,0,0.48,0,0.06,0.66,0.016);P_(g,BOXG,IRON,0,0.45,0,0.012,0.55,0.018);tip(SILVER,0.06,0.86);P_(g,sphG(0.034,10,8),GOLD,0,-0.08,0)}
@@ -25,14 +26,14 @@ function weaponMesh(id){const g=new THREE.Group();
  return g}
 const SHT={};const shieldTex=id=>SHT[id]||(SHT[id]=id==='perisai-kayu'?cv(128,128,(g)=>{g.fillStyle='#9a6a3a';g.fillRect(0,0,128,128);g.fillStyle='rgba(0,0,0,.25)';for(let i=0;i<6;i++)g.fillRect(i*22,0,3,128);g.fillStyle='#6b7280';g.fillRect(0,56,128,16)}):
  cv(128,128,(g)=>{const naga=id==='perisai-naga';g.fillStyle=naga?'#1e40af':'#cbd5e1';g.fillRect(0,0,128,128);g.fillStyle=naga?'#facc15':'#10335f';starPath(g,64,64,40,17);g.fill();if(naga){g.strokeStyle='#22d3ee';g.lineWidth=5;g.beginPath();g.arc(64,64,52,0,7);g.stroke()}}));
-function shieldMesh(id){const g=new THREE.Group();const r=0.25,rim=id==='perisai-kayu'?IRON:GOLD;
+function shieldMesh(id){if(SETBY[id])return setMesh('perisai',id);const g=new THREE.Group();const r=0.25,rim=id==='perisai-kayu'?IRON:GOLD;
  const d=P_(g,cylG(r,r,0.04,24),id==='perisai-kayu'?MWOODL:id==='perisai-besi'?SILVER:LM2(0x1e40af),0,0,0);d.rotation.x=Math.PI/2;
  const f=P_(g,new THREE.CircleGeometry(r*0.94,24),new THREE.MeshLambertMaterial({map:shieldTex(id)}),0,0,0.022);
  const t=P_(g,new THREE.TorusGeometry(r,0.022,6,28),rim,0,0,0.01);P_(g,sphG(0.05,10,8),rim,0,0,0.03,1,1,0.6);
  if(id==='perisai-naga')for(let i=0;i<6;i++){const a=i/6*Math.PI*2,s=P_(g,coneG(0.025,0.08,6),GOLD,Math.cos(a)*r,Math.sin(a)*r,0.0);s.rotation.z=a-Math.PI/2}
  return g}
 // helm: ukuran untuk kepala berjari-jari 1, titik asal = pusat kepala
-function helmMesh(id){const g=new THREE.Group();const dome=new THREE.SphereGeometry(1,20,12,0,Math.PI*2,0,Math.PI*0.55);
+function helmMesh(id){if(SETBY[id])return setMesh('helm',id);const g=new THREE.Group();const dome=new THREE.SphereGeometry(1,20,12,0,Math.PI*2,0,Math.PI*0.55);
  if(id==='helm-kulit'){P_(g,dome,MLEATHER,0,0.02,0,1.1,1.1,1.1);P_(g,new THREE.TorusGeometry(1.06,0.09,6,24),MDLEATHER,0,0.22,0).rotation.x=Math.PI/2;[-1,1].forEach(s=>P_(g,BOXG,MLEATHER,s*0.98,-0.25,0,0.12,0.6,0.5))}
  else if(id==='helm-besi'){P_(g,dome,SILVER,0,0.02,0,1.12,1.14,1.12);P_(g,new THREE.TorusGeometry(1.1,0.08,6,24),GOLD,0,0.2,0).rotation.x=Math.PI/2;P_(g,BOXG,SILVER,0,-0.05,1.08,0.14,0.62,0.1);
   P_(g,BOXG,SILVER,0,0.95,0,0.12,0.25,1.3);[-1,1].forEach(s=>P_(g,BOXG,SILVER,s*1.0,-0.3,0.1,0.1,0.65,0.7))}
@@ -40,20 +41,22 @@ function helmMesh(id){const g=new THREE.Group();const dome=new THREE.SphereGeome
   for(let i=0;i<6;i++)P_(g,sphG(0.26,8,6),MRED,0,1.05+Math.sin(i/5*Math.PI)*0.35,0.6-i*0.3);[-1,1].forEach(s=>P_(g,coneG(0.18,0.6,6),GOLD,s*1.0,0.6,0).rotation.z=-s*0.6);P_(g,STARG,GOLD,0,0.55,1.12,0.5,0.5,0.5)}
  return g}
 // zirah: ukuran untuk badan lebar 1, tinggi 1, tebal 1; asal = pusat dada
-function armorMesh(id){const g=new THREE.Group();const barrel=cylG(0.5,0.47,1,18);
+function armorMesh(id){if(SETBY[id])return setMesh('zirah',id);const g=new THREE.Group();const barrel=cylG(0.5,0.47,1,18);
  if(id==='rompi-kulit'){P_(g,barrel,MLEATHER,0,0,0,1.06,0.95,1.08);P_(g,cylG(0.5,0.5,0.14,18),MDLEATHER,0,-0.42,0,1.1,1,1.12);P_(g,BOXG,GOLD,0,-0.42,0.56,0.14,0.12,0.05);for(let i=0;i<3;i++)P_(g,sphG(0.035,6,4),GOLD,0,0.25-i*0.2,0.56)}
  else{const m=id==='zirah-besi'?SILVER:GOLD;P_(g,barrel,m,0,0,0,1.08,0.98,1.1);P_(g,cylG(0.5,0.5,0.12,18),id==='zirah-besi'?MDLEATHER:MRED,0,-0.43,0,1.12,1,1.14);
   [-1,1].forEach(s=>{P_(g,new THREE.SphereGeometry(0.3,12,8,0,Math.PI*2,0,Math.PI/2),m,s*0.62,0.46,0,1,0.8,1.1);P_(g,new THREE.TorusGeometry(0.3,0.03,6,16),id==='zirah-besi'?GOLD:MRED,s*0.62,0.46,0).rotation.x=Math.PI/2});
   P_(g,STARG,id==='zirah-besi'?GOLD:MRED,0,0.12,0.56,0.32,0.32,0.3);if(id==='zirah-emas'){const sa=P_(g,BOXG,MRED,0,0.02,0.02,0.16,1.25,1.13);sa.rotation.z=0.6}}
  return g}
-function bootMesh(id){const g=new THREE.Group();const m=id==='sepatu-bot'?MLEATHER:LM2(0x0ea5e9);P_(g,BOXG,m,0,0.06,0.03,0.17,0.13,0.27);P_(g,cylG(0.08,0.085,0.2,10),m,0,0.2,-0.02);P_(g,cylG(0.09,0.09,0.03,10),id==='sepatu-bot'?MDLEATHER:GOLD,0,0.3,-0.02);
+function bootMesh(id){if(SETBY[id])return setMesh('sepatu',id);const g=new THREE.Group();const m=id==='sepatu-bot'?MLEATHER:LM2(0x0ea5e9);P_(g,BOXG,m,0,0.06,0.03,0.17,0.13,0.27);P_(g,cylG(0.08,0.085,0.2,10),m,0,0.2,-0.02);P_(g,cylG(0.09,0.09,0.03,10),id==='sepatu-bot'?MDLEATHER:GOLD,0,0.3,-0.02);
  if(id==='sepatu-angin')[-1,1].forEach(s=>{const w=P_(g,BOXG,LM2(0xffffff),s*0.1,0.22,-0.06,0.02,0.1,0.16);w.rotation.x=-0.6});return g}
 // kostum
 function cosMesh(id){const g=new THREE.Group();
  if(id==='balon'){const b=P_(g,sphG(0.28,16,12),new THREE.MeshPhongMaterial({color:0xfacc15,specular:0xffffff,shininess:80,emissive:0x3a2a00}),0,0,0,1,1.15,1);P_(g,STARG,MRED,0,0,0.27,0.26,0.26,0.26);P_(g,coneG(0.05,0.07,8),LM2(0xeab308),0,-0.33,0)}
- else if(id==='aura'){const m=new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+ else if(id==='aura'||id==='aurasalju'){const m=new THREE.MeshBasicMaterial({color:id==='aura'?0xffd23f:0x7dd3fc,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
   const r=P_(g,new THREE.RingGeometry(0.55,0.68,40),m,0,0,0);r.rotation.x=-Math.PI/2;const r2=P_(g,new THREE.RingGeometry(0.8,0.85,40),m,0,0,0);r2.rotation.x=-Math.PI/2;
   for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const s=P_(g,STARG,m,Math.cos(a)*0.75,0.08,Math.sin(a)*0.75,0.16,0.16,0.16);s.rotation.x=-Math.PI/2}}
+ else if(id==='sayapnaga'){const wm=new THREE.MeshLambertMaterial({color:0xdc2626,emissive:0x7f1d1d,side:THREE.DoubleSide}),bm=LM2(0x450a0a),shp=new THREE.Shape();shp.moveTo(0,0);shp.lineTo(0.35,0.65);shp.lineTo(1.25,0.8);shp.quadraticCurveTo(1.0,0.45,1.1,0.1);shp.quadraticCurveTo(0.8,0.2,0.72,-0.22);shp.quadraticCurveTo(0.5,0.02,0.32,-0.35);shp.lineTo(0,0);
+  const wg=new THREE.ShapeGeometry(shp);[-1,1].forEach(s=>{const p=new THREE.Group();p.userData.wing=s;g.add(p);const w=new THREE.Mesh(wg,wm);w.scale.set(s,1,1);p.add(w);[[0.17,0.33,0.74,-0.49],[0.8,0.72,0.92,-1.4]].forEach(([x,y,l,r])=>{P_(p,cylG(0.025,0.035,l,6),bm,s*x,y,0).rotation.z=s*r});P_(p,coneG(0.05,0.18,6),GOLD,s*0.36,0.75,0)})}
  else if(id==='sayap'){const wm=new THREE.MeshLambertMaterial({color:0xe0f2fe,transparent:true,opacity:.72,side:THREE.DoubleSide,emissive:0x3b82f6,emissiveIntensity:0.25});
   const shp=new THREE.Shape();shp.moveTo(0,0);shp.bezierCurveTo(0.3,0.5,0.85,0.75,0.95,0.45);shp.bezierCurveTo(0.9,0.15,0.6,0.05,0.45,0.0);shp.bezierCurveTo(0.7,-0.15,0.6,-0.45,0.35,-0.4);shp.lineTo(0,0);
   const wg=new THREE.ShapeGeometry(shp);[-1,1].forEach(s=>{const p=new THREE.Group();p.userData.wing=s;g.add(p);const w=new THREE.Mesh(wg,wm);w.scale.set(s,1,1);p.add(w)})}

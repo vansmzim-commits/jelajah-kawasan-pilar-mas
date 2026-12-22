@@ -29,9 +29,9 @@ const setAlat=()=>{const g=new THREE.Group();g.userData.nc=true;scene.add(g);ret
 const EQS=setAlat(),EQG=EQS.g;
 const DIRI={root:pl,get AD(){return AD},get bd(){return bd}};
 const _v1=new THREE.Vector3(),_v2=new THREE.Vector3(),_v3=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0),_m4=new THREE.Matrix4(),_q=new THREE.Quaternion();
-function alatIsi(E,eq){const want={w:eq.w,helm:eq.helm,zirah:eq.zirah,perisai:eq.perisai,bootL:eq.sepatu,bootR:eq.sepatu};
+function alatIsi(E,eq){const want={w:eq.w,w2:eq.w&&EQBY[eq.w].jw==='ninja'?eq.w:null,helm:eq.helm,zirah:eq.zirah,perisai:eq.perisai,bootL:eq.sepatu,bootR:eq.sepatu};
  for(const k in want){if(E.id[k]===want[k])continue;if(E.o[k]){E.g.remove(E.o[k]);E.o[k]=null}E.id[k]=want[k];if(!want[k])continue;
-  const id=want[k],o=k==='w'?weaponMesh(id):k==='helm'?helmMesh(id):k==='zirah'?armorMesh(id):k==='perisai'?shieldMesh(id):bootMesh(id);o.traverse(q=>{q.userData.nc=true});E.g.add(o);E.o[k]=o}}
+  const id=want[k],o=k==='w'||k==='w2'?weaponMesh(id):k==='helm'?helmMesh(id):k==='zirah'?armorMesh(id):k==='perisai'?shieldMesh(id):bootMesh(id);o.traverse(q=>{q.userData.nc=true});E.g.add(o);E.o[k]=o}}
 function kostumIsi(E,ada){COS.forEach(c=>{const on=ada(c.id);if(on&&!E.cos[c.id]){const o=cosMesh(c.id);o.traverse(q=>{q.userData.nc=true});E.g.add(o);E.cos[c.id]=o}else if(!on&&E.cos[c.id]){E.g.remove(E.cos[c.id]);delete E.cos[c.id]}});
  if(E.cos.balon&&!E.tali){E.tali=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xffffff}));E.g.add(E.tali)}if(E.tali)E.tali.visible=!!E.cos.balon}
 const kostumDipakai=id=>RS.cosOn.includes(id)&&RS.cos.includes(id);
@@ -61,12 +61,13 @@ function alatPasang(E,H,s,dt,t,moving,fast){
  if(EQO.w){const W_=EQO.w;W_.visible=!s.pegang;W_.position.copy(o.handR);let d=o.fwd.clone().multiplyScalar(0.9).addScaledVector(_up,0.35).addScaledVector(o.armR,0.55);
   if(s.arah)s.arah(d,o);
   orient(W_,d,o.right);W_.scale.setScalar(o.k);W_.traverse(q=>{if(q.userData.spin)q.rotation.y=t/400})}
- if(EQO.perisai){const S_=EQO.perisai;S_.position.copy(o.handL).addScaledVector(o.right,0.07*o.k).addScaledVector(_up,0.12*o.k);const n=o.right.clone().multiplyScalar(0.8).addScaledVector(o.fwd,0.6).normalize();
+ if(EQO.w2){const W2=EQO.w2;W2.visible=!s.pegang;W2.position.copy(o.handL);const d=o.fwd.clone().multiplyScalar(0.9).addScaledVector(_up,0.35).addScaledVector(o.armL,0.55);orient(W2,d,o.right);W2.scale.setScalar(o.k)}
+ if(EQO.perisai){const S_=EQO.perisai;S_.visible=!EQO.w2;S_.position.copy(o.handL).addScaledVector(o.right,0.07*o.k).addScaledVector(_up,0.12*o.k);const n=o.right.clone().multiplyScalar(0.8).addScaledVector(o.fwd,0.6).normalize();
   _bz.copy(n);_bx.crossVectors(_up,_bz).normalize();_by.crossVectors(_bz,_bx);_m4.makeBasis(_bx,_by,_bz);S_.quaternion.setFromRotationMatrix(_m4);S_.scale.setScalar(o.k*1.05)}
  if(EQO.bootL){[['bootL',o.footL],['bootR',o.footR]].forEach(([k,p])=>{const b=EQO[k];b.position.copy(p);b.position.y=Math.max(pl.position.y,p.y-0.08*o.k);b.rotation.set(0,yaw,0);b.scale.setScalar(o.k*0.95)})}
  if(COSO.mahkota){const c=COSO.mahkota;c.position.copy(o.head).addScaledVector(_up,o.hr*(EQO.helm?1.25:0.95));c.rotation.set(0,yaw+t/2000,0);c.scale.setScalar(o.hr*0.62)}
- if(COSO.aura){const a=COSO.aura;a.position.set(pl.position.x,pl.position.y+0.06,pl.position.z);a.rotation.y=t/600;a.scale.setScalar(o.H/1.6*(1+Math.sin(t/300)*0.05))}
- if(COSO.sayap){const g=COSO.sayap;g.position.copy(o.chest).addScaledVector(o.fwd,-o.td*0.6).addScaledVector(_up,o.th*0.15);g.rotation.set(0,yaw,0);g.scale.setScalar(o.H*0.55);
+ for(const a of[COSO.aura,COSO.aurasalju])if(a){a.position.set(pl.position.x,pl.position.y+0.06,pl.position.z);a.rotation.y=t/600;a.scale.setScalar(o.H/1.6*(1+Math.sin(t/300)*0.05))}
+ for(const g of[COSO.sayap,COSO.sayapnaga])if(g){g.position.copy(o.chest).addScaledVector(o.fwd,-o.td*0.6).addScaledVector(_up,o.th*0.15);g.rotation.set(0,yaw,0);g.scale.setScalar(o.H*0.55);
   const fl=Math.sin(t/(fast?90:220))*(moving?0.5:0.25);g.children.forEach(c=>{c.rotation.y=c.userData.wing*(0.55+fl)})}
  if(COSO.jubah){const g=COSO.jubah;g.position.copy(o.chest).addScaledVector(o.fwd,-o.td*0.58).addScaledVector(_up,o.th*0.45);g.rotation.set(0,yaw,0);const c=g.children[0];c.scale.set(o.tw*1.05,o.H*0.55,1);c.rotation.x=-(moving?(fast?0.75:0.35):0.06)-Math.sin(t/180)*0.05}
  if(COSO.balon){const anc=o.handL.clone(),tgt=pl.position.clone().addScaledVector(o.right,0.5*o.k).addScaledVector(o.fwd,-0.3).add(new THREE.Vector3(0,o.H+0.9,0));if(!E.balInit){E.balP.copy(tgt);E.balV.set(0,0,0);E.balInit=true}

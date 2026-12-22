@@ -73,8 +73,9 @@ function lairSign(nm,lv,party){const c=document.createElement('canvas');c.width=
  const t=new THREE.CanvasTexture(c);t.anisotropy=4;return new THREE.MeshBasicMaterial({map:t})}
 function openAt(x,z,R){for(let r=0;r<40;r+=2)for(let a=0;a<6.28;a+=0.4){const cx=x+Math.cos(a)*r,cz=z+Math.sin(a)*r;let ok=true;for(let rr=2;rr<=R&&ok;rr+=2)for(let b=0;b<6.28&&ok;b+=0.35){const px=cx+Math.cos(b)*rr,pz=cz+Math.sin(b)*rr;if(hit(px,pz)||inPool(px,pz))ok=false}if(ok&&!hit(cx,cz))return[cx,cz]}return[x,z]}
 const LAIRS=[];
-TIERB.forEach(L=>{const[x,z]=openAt(L.x,L.z,12),d=MT[L.t],g=new THREE.Group();g.position.set(x,0,z);scene.add(g);L.x=x;L.z=z;
- const face=Math.atan2(-x,-z);// gerbang menghadap pusat kawasan
+TIERB.forEach(buatSarang);
+function buatSarang(L){const[x,z]=openAt(L.x,L.z,12),d=MT[L.t],g=new THREE.Group();g.position.set(x,0,z);scene.add(g);L.x=x;L.z=z;
+ const face=L.face0===undefined?Math.atan2(-x,-z):L.face0;// gerbang menghadap pusat kawasan
  const stone=new THREE.MeshLambertMaterial({color:0x3f4350}),stone2=new THREE.MeshLambertMaterial({color:0x6b7280}),glow=new THREE.MeshBasicMaterial({color:L.c,transparent:true,opacity:.85}),glow2=new THREE.MeshBasicMaterial({color:L.c2,transparent:true,opacity:.35});
  P_(g,cylG(10,10.4,0.3,48),stone,0,0.15,0).receiveShadow=true;
  const r1=new THREE.Mesh(new THREE.RingGeometry(7.4,8,64),glow);r1.rotation.x=-Math.PI/2;r1.position.y=0.32;g.add(r1);
@@ -99,7 +100,7 @@ TIERB.forEach(L=>{const[x,z]=openAt(L.x,L.z,12),d=MT[L.t],g=new THREE.Group();g.
   g.userData.smk=smk;for(let i=0;i<16;i++){const a=face+0.35+i*0.37;if(a-face>5.95)break;P_(g,BOXG,IRON,Math.sin(a)*11.2,0.9,Math.cos(a)*11.2,0.12,1.5,0.12)}}
  const lb=label(L.nm,'Sarang Boss · Lv '+d.lv,3.4);lb.position.set(gx,8.6,gz);g.add(lb);
  const m=mkMon(L.t,x-Math.sin(face)*2,z-Math.cos(face)*2,2);m.g.rotation.y=face;m.lair=L;m.verb0=m.verb;
- L.g=g;L.cry=cry;L.fl=fl;L.m=m;L.face=face;LAIRS.push(L)});
+ L.g=g;L.cry=cry;L.fl=fl;L.m=m;L.face=face;LAIRS.push(L)}
 
 /* ---------- animasi sarang (tiap frame) ---------- */
 let lairSm=0;
@@ -115,13 +116,13 @@ function smokePuff(o,s){o.getWorldPosition(_sv);const sp=glowS(0x6b7280,s,0.55);
  fx(sp,2.2,(q,k,dt)=>{q.position.addScaledVector(v,dt);q.scale.setScalar(s*(1+k*2.2));q.material.opacity=0.55*(1-k)})}
 
 /* ---------- PARTY lewat presence ---------- */
-window.__fp=()=>B&&B.m.d.tier?{b:B.m.t,s:B.sid,d:Math.round(B.myD),h:Math.round(RS.en/enMax()*100),o:B.over?1:0}:0;
+window.__fp=()=>B&&B.m.d.tier?{b:B.m.t,s:B.sid,d:Math.round(B.myD),h:Math.round(RS.en/enMax()*100),o:B.over?1:0,j:jobNo(),hl:B.hl}:0;
 function partyPeers(m){const out=[];if(window.__ptest)window.__ptest.forEach(q=>{if(q.b===m.t)out.push(q)});if(typeof MP==='undefined'||!MP.av)return out;
- for(const[k,a]of MP.av){const f=a.tgt&&a.tgt.f;if(!f||typeof f!=='object'||f.b!==m.t||f.o)continue;out.push({k:k+':'+String(f.s).slice(0,12),n:a.nick,d:Math.max(0,Math.min(99999,+f.d||0)),h:Math.max(0,Math.min(100,+f.h||0))})}return out}
+ for(const[k,a]of MP.av){const f=a.tgt&&a.tgt.f;if(!f||typeof f!=='object'||f.b!==m.t||f.o)continue;out.push({k:k+':'+String(f.s).slice(0,12),n:a.nick,d:Math.max(0,Math.min(99999,+f.d||0)),h:Math.max(0,Math.min(100,+f.h||0)),j:JOBS[(+f.j|0)-1]||null,hl:Math.max(0,Math.min(99,+f.hl|0))})}return out}
 function partyTick(){if(!B||!B.m.d.tier||B.over)return;const m=B.m,seen=new Set();
  for(const q of partyPeers(m)){seen.add(q.k);const o=B.pt.get(q.k);
-  if(!o){B.pt.set(q.k,{n:q.n,d:q.d,h:q.h,live:true});blog(`🤝 <b>${esc(q.n)}</b> bergabung dalam party!`);SFX.magic&&SFX.magic();bUI();continue}
-  o.live=true;o.h=q.h;if(q.d>o.d){const dl=q.d-o.d;o.d=q.d;const pos=monPos();floatTxt(`${q.n} -${dl}`,'#f9a8d4',new THREE.Vector3(pos.x+(Math.random()-.5)*1.5,pos.y-1.2,pos.z),1);impactFX(pos,0xf9a8d4,0.8);if(MA&&MA.k!=='atk'&&MA.k!=='die')MA={k:'hit',t:0,kb:0.4};SFX.hit()}}
+  if(!o){B.pt.set(q.k,{n:(q.j?q.j.ic+' ':'')+q.n,d:q.d,h:q.h,hl:q.hl||0,live:true});blog(`🤝 <b>${esc(q.n)}</b> bergabung dalam party!`);SFX.magic&&SFX.magic();bUI();continue}
+  o.live=true;o.h=q.h;if((q.hl||0)>o.hl){o.hl=q.hl;const e=Math.round(enMax()*0.15);addEn(e);healFX(pl.position);SFX.magic();floatTxt('+'+e+' ⚡','#4ade80');blog(`💚 <b>${esc(q.n)}</b> memulihkan energimu: +${e}`)}if(q.d>o.d){const dl=q.d-o.d;o.d=q.d;const pos=monPos();floatTxt(`${q.n} -${dl}`,'#f9a8d4',new THREE.Vector3(pos.x+(Math.random()-.5)*1.5,pos.y-1.2,pos.z),1);impactFX(pos,0xf9a8d4,0.8);if(MA&&MA.k!=='atk'&&MA.k!=='die')MA={k:'hit',t:0,kb:0.4};SFX.hit()}}
  for(const[k,o]of B.pt)if(!seen.has(k)&&o.live){o.live=false}
  syncHP();bUI()}
 function syncHP(){if(!B)return;let s=B.myD;for(const o of B.pt.values())s+=o.d;B.hp=Math.max(0,Math.round(B.mx-s))}

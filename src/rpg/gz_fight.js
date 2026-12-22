@@ -140,16 +140,16 @@ addEventListener('keydown',e=>{if(!B||B.over)return;const k={Digit1:'atk',Digit2
  if(e.code==='Escape'){e.stopImmediatePropagation();if(!B.busy||B.D)fRun()}},true);
 function banner(t,cls=''){const b=$('bBan');b.className='';b.textContent=t;void b.offsetWidth;b.className='go '+cls}
 function blog(h){$('bLog').innerHTML=h}
-function bUI(){if(!B)return;if(B.D)return duelUI();const m=B.m,w=eqOf('w'),mg=w&&w.magic,pc=RS.pot.kecil+RS.pot.besar;
+function bUI(){if(!B)return;if(B.D)return duelUI();const m=B.m,w=eqOf('w'),mg=w&&w.magic,pc=RS.pot.kecil+RS.pot.besar+RS.pot.super;
  $('bE').classList.toggle('boss',!!m.d.boss);$('bEi').textContent=m.d.boss?'👑':m.d.train?'🎯':'👾';$('bEn').textContent=m.name;$('bEl').textContent=(m.d.boss?'BOSS · ':'')+'Lv '+m.d.lv;
- const hp=Math.max(0,B.hp)/B.mx*100;$('bEh').style.width=hp+'%';$('bEg').style.width=hp+'%';$('bEt').textContent=Math.max(0,B.hp)+' / '+B.mx;const al=minsAlive();$('bSt').textContent=(B.stun?'💫 Pusing: tidak bisa menyerang 1 giliran. ':'')+(al.length?`🛡️ ${al.length} anak buah melindungi boss (kerusakan ½). Kalahkan mereka dulu atau pakai 💡 Pintar!`:'');
- BUI.classList.toggle('mins',B.mins.length>0);const mn=$('bMin');if(B.mins.length){const cur=pickTgt();mn.style.display='';mn.innerHTML=`<button type="button" class="mc ${!cur?'on':''}" data-t="-2">👑 Boss</button>`+B.mins.map(o=>`<button type="button" class="mc ${o.dead?'dd':''} ${cur===o?'on':''}" data-t="${o.i}" ${o.dead?'disabled':''}>${o.t==='plastik'?'👻':o.t==='lumpur'?'🟤':'🥫'}<i><b style="width:${Math.max(0,o.hp)/o.mx*100}%"></b></i></button>`).join('')}else{mn.style.display='none';mn.innerHTML=''}
+ const hp=Math.max(0,B.hp)/B.mx*100;$('bEh').style.width=hp+'%';$('bEg').style.width=hp+'%';$('bEt').textContent=Math.max(0,B.hp)+' / '+B.mx;const al=minsAlive();$('bSt').textContent=(B.stun?'💫 Pusing: tidak bisa menyerang 1 giliran. ':'')+statusTxt()+(al.length?`🛡️ ${al.length} anak buah melindungi boss (kerusakan ½). Kalahkan mereka dulu atau pakai 💡 Pintar!`:'');
+ BUI.classList.toggle('mins',B.mins.length>0);const mn=$('bMin');if(B.mins.length){const cur=pickTgt();mn.style.display='';mn.innerHTML=`<button type="button" class="mc ${!cur?'on':''}" data-t="-2">👑 Boss</button>`+B.mins.map(o=>`<button type="button" class="mc ${o.dead?'dd':''} ${cur===o?'on':''}" data-t="${o.i}" ${o.dead?'disabled':''}>${MT[o.t].ic||'🥫'}<i><b style="width:${Math.max(0,o.hp)/o.mx*100}%"></b></i></button>`).join('')}else{mn.style.display='none';mn.innerHTML=''}
  const pt=[...B.pt.values()];$('bPty').innerHTML=pt.length?'👥 Party: '+pt.map(o=>`<span class="${o.live?'':'off'}">${esc(o.n)} ⚡${o.h}%</span>`).join(' · '):(m.d.tier?'👥 Sendirian. Ajak teman melawan boss ini!':'');$('bPty').style.display=(pt.length||m.d.tier)?'':'none';$('bPty').classList.toggle('solo',!pt.length);
  const en=RS.en/enMax()*100;$('bPh').style.width=en+'%';$('bPg').style.width=en+'%';$('bPt').textContent='⚡ '+Math.round(RS.en)+' / '+enMax();$('bPb').classList.toggle('low',en<25);
- $('bPa').innerHTML='Lv<b>'+RS.lv+'</b>';$('bPn').textContent=(MP&&MP.nick)||'Ksatria';$('bPx').textContent='⚔️ '+atkV()+' serang · 🛡️ '+defV()+' tahan';
+ $('bPa').innerHTML='Lv<b>'+RS.lv+'</b>';$('bPn').textContent=(MP&&MP.nick)||'Ksatria';$('bPx').textContent=(RS.job?JOBBY[RS.job].ic+' ':'')+'⚔️ '+atkV()+' serang · 🛡️ '+defV()+' tahan';
  const A=BUI.querySelector('.atk');A.querySelector('i').textContent=w?w.ic:'👊';A.querySelector('span').textContent=w?'Serang':'Pukul';
  const S=BUI.querySelector('.sp');S.querySelector('i').textContent=mg?'✨':'💦';S.querySelector('span').textContent=mg?'Sihir':'Semprot';
- $('bPc').textContent=pc;const lock=B.busy||B.turn!=='p'||B.over;BUI.querySelectorAll('.sk').forEach(b=>{const k=b.dataset.k;b.disabled=lock||(k==='sp'&&RS.en<12)||(k==='pot'&&!pc)});$('bRun').disabled=lock;$('bSk').style.visibility=$('bRun').style.visibility=B.over?'hidden':'';
+ $('bPc').textContent=pc;const lock=B.busy||B.turn!=='p'||B.over;BUI.querySelectorAll('.sk').forEach(b=>{const k=b.dataset.k;b.disabled=lock||(k==='sp'&&RS.en<12)||(k==='pot'&&!pc)});jurusUI(lock);$('bRun').disabled=lock;$('bSk').style.visibility=$('bRun').style.visibility=B.over?'hidden':'';
  const tn=$('bTurn');tn.textContent=B.over?'':B.turn==='intro'?'⚔️ BERSIAP…':B.turn==='p'?(B.busy?'⚔️ MENYERANG…':'GILIRANMU · pilih jurus'):'⚠️ GILIRAN MONSTER';tn.classList.toggle('m',B.turn==='m');tn.style.display=B.over?'none':''}
 
 /* ---------- mulai & akhiri ---------- */
@@ -165,7 +165,7 @@ function battle(m,ok){if(B||m.dead||DRIVE||FLY||ACT)return;
  if(pn0){const a=(pn0%2?1:-1)*Math.ceil(pn0/2)*0.62,c=Math.cos(a),sn=Math.sin(a);[dx,dz]=[dx*c-dz*sn,dx*sn+dz*c]}const nx=g.x+dx*want,nz=g.z+dz*want;if(!hit(nx,nz,p.y)){p.x=nx;p.z=nz}
  const face=Math.atan2(g.x-p.x,g.z-p.z);pl.rotation.y=face;if(!m.static)m.g.rotation.y=Math.atan2(p.x-g.x,p.z-g.z);
  B={m,hp:m.d.hp,mx:m.d.hp,stun:false,busy:true,turn:'intro',over:false,face,px:p.x,pz:p.z,mx0:g.x,mz0:g.z,side:Math.sign(Math.sin(yaw-face+Math.PI))||1,
-  myD:0,pt:new Map(),sid:Math.random().toString(36).slice(2,8),mins:[],tgt:-1,aim:null,bt:0};m.bx=g.x;m.bz=g.z;B.mins=mkMins(m);if(m.d.tier){partyTick();window.__mpSend&&window.__mpSend(true)}
+  myD:0,pt:new Map(),sid:Math.random().toString(36).slice(2,8),mins:[],tgt:-1,aim:null,bt:0,cd:[0,0,0],dot:null,jaga:0,kuat:0,gesit:0,imun:0,hl:0};m.bx=g.x;m.bz=g.z;B.mins=mkMins(m);if(m.d.tier){partyTick();window.__mpSend&&window.__mpSend(true)}
  FQ.length=0;FT_=0;MA={k:'roar',t:0};PA={k:'ready',t:0};document.body.classList.add('inbattle');BUI.classList.add('on');$('bRes').classList.remove('on');$('bQ').classList.remove('on');
  camB.init=false;bUI();banner(m.d.boss?'👑 BOSS!':m.d.train?'🎯 LATIHAN':'⚔️ BERTARUNG!',m.d.boss?'b':'');if(!m.d.train)SFX2.roar();
  blog(m.d.intro?m.d.intro+(B.mins.length?` (${B.mins.length} anak buah)`:''):m.d.boss?'👑 <b>Raja Gumpal</b> bangkit dari gunungan sampah!':m.d.train?'Boneka latihan tidak akan melawan. Coba semua jurus!':`<b>${m.name}</b> menghadang! Pilih jurusmu.`);
@@ -176,11 +176,12 @@ function fEnd(){const D=B&&B.D,m=D?null:B&&B.m;minsClear();if(AD)AD.m.rotation.x
 
 /* ---------- aksi pemain ---------- */
 function fAct(k){if(!B||B.busy||B.turn!=='p'||B.over)return;if(B.D)return duelAct(k);const m=B.m,w=eqOf('w'),mg=w&&w.magic;
+ if(k[0]==='j')return jurus(+k[1]-1);
  if(k==='sp'&&RS.en<12){SFX.fail();blog('Energimu kurang untuk jurus ini! ⚡');return}
- if(k==='pot'&&!(RS.pot.kecil+RS.pot.besar))return;
+ if(k==='pot'&&!(RS.pot.kecil+RS.pot.besar+RS.pot.super))return;
  if(k==='quiz')return openQuiz();
  B.busy=true;bUI();
- if(k==='atk'){const cr=w&&w.crit&&Math.random()<w.crit,d=roll(atkV()*(cr?2:1)*pBoost()),tg=pickTgt();B.aim=tg;pAttack(cr?1.35:1,()=>{if(!B)return;(cr?SFX.crit:SFX.hit)();if(cr)banner('KRITIS!');
+ if(k==='atk'){const cr=Math.random()<critV(),d=roll(atkV()*(cr?2:1)*pBoost()),tg=pickTgt();B.aim=tg;if(RS.job==='ninja'&&Math.random()<0.2)setTimeout0(0.55,()=>{if(!B||B.over||B.hp<=0)return;SFX2.swish();floatTxt('GANDA!','#86efac');kena(0.6,{col:0x86efac})});(w&&w.jw==='pemanah'?pPanah:pAttack)(cr?1.35:1,()=>{if(!B)return;(cr?SFX.crit:SFX.hit)();if(cr)banner('KRITIS!');
    if(tg){dmgMin(tg,d,cr,cr?0xffd23f:0xffffff);if(!tg.dead)blog(`${w?w.ic+' <b>'+w.n+'</b>':'👊 <b>Pukulan</b>'} ke <b>${tg.n}</b>: <b>-${d}</b>${cr?' · ✨ KRITIS!':''}`);return}
    const got=dmgMon(d,cr,cr?0xffd23f:0xffffff);let t=`${w?w.ic+' <b>'+w.n+'</b>':'👊 <b>Pukulan</b>'}: <b>-${got}</b>${cr?' · ✨ KRITIS!':''}${got<d?' · 🛡️ ditahan anak buah':''}`;
    if(w&&w.stun&&Math.random()<w.stun&&B.hp>0){B.stun=true;t+=` · ${m.name} pusing! 💫`}blog(t)})}
@@ -188,11 +189,11 @@ function fAct(k){if(!B||B.busy||B.turn!=='p'||B.over)return;if(B.D)return duelAc
   const hitAll=()=>{al.forEach(o=>{if(!o.dead)dmgMin(o,Math.round(d*0.8),false,mg?0xffd23f:0x7dd3fc)})};
   if(mg)pCast(()=>{const from=handPos(),to=monPos(0.6);SFX.magic();al.forEach(o=>starFX(from,minPos(o),0.45));starFX(from,to,0.45,()=>{const got=dmgMon(area,false,0xffd23f,1.3);hitAll();SFX2.boom();blog(`✨ <b>Sihir Bintang</b> menyapu semua musuh: boss <b>-${got}</b>${al.length?' · anak buah -'+Math.round(d*0.8):''}`)})});
   else pSpray(()=>{const from=handPos(),to=monPos(0.6);SFX2.spray();waterFX(from,to,0.5);al.forEach(o=>waterFX(from,minPos(o),0.5));setTimeout0(0.42,()=>{splashFX(to);al.forEach(o=>splashFX(minPos(o)));const got=dmgMon(area,false,0x7dd3fc,1.1);hitAll();blog(`💦 <b>Semprot Air</b> membersihkan semua musuh: boss <b>-${got}</b>${al.length?' · anak buah -'+Math.round(d*0.8):''}`)})})}
- else if(k==='pot'){const big=RS.pot.besar&&(enMax()-RS.en>=55||!RS.pot.kecil),P=big?POT.besar:POT.kecil;RS.pot[big?'besar':'kecil']--;PA={k:'drink',t:0};SFX2.drink();
+ else if(k==='pot'){const kr=enMax()-RS.en,ada=['kecil','besar','super'].filter(q=>RS.pot[q]),pk=ada.find(q=>POT[q].en>=kr*0.7)||ada[ada.length-1],P=POT[pk];RS.pot[pk]--;PA={k:'drink',t:0};SFX2.drink();
   setTimeout0(0.55,()=>{addEn(P.en);healFX(pl.position);SFX.magic();floatTxt('+'+P.en+' ⚡','#4ade80');blog(`${P.ic} <b>${P.n}</b>: energi +${P.en}`);rsave();bUI()});at(1.2,afterPlayer);return}
  at(k==='sp'?1.35:1.05,afterPlayer)}
 function afterPlayer(){if(!B)return;B.aim=null;if(B.hp<=0)return fWin();if(petCanHelp()){petStrike(()=>{if(!B)return;if(B.hp<=0)return fWin();monTurn()});return}monTurn()}
-function pBoost(){const n=partyN();return n>1?1+0.1*(n-1):1}
+function pBoost(){const n=partyN();return(n>1?1+0.1*(n-1):1)*(B&&B.kuat>0?1.25:1)}
 function handPos(){const o=bodyPts();return o.handR.clone().addScaledVector(o.fwd,0.3)}
 function monPos(y=0.6){const g=B.m.g.position,h=B.m.g.userData.h||1.5;return new THREE.Vector3(g.x,Math.min(h*0.5,y+h*0.25),g.z)}
 function dmgMon(d,crit,col,s=1,pierce=false){const m=B.m;if(!pierce&&minsAlive().length){d=Math.max(1,Math.round(d*0.5));const q0=monPos();floatTxt('🛡️','#c4b5fd',new THREE.Vector3(q0.x+1,q0.y-0.6,q0.z),1)}B.myD+=d;if(m.d.tier){syncHP();window.__mpSend&&window.__mpSend(true)}else B.hp-=d;const q=monPos();floatTxt((crit?'KRITIS -':'-')+d,crit?'#ffd23f':'#ffffff',new THREE.Vector3(q.x,q.y-1.6,q.z),crit?1.5:1.15);impactFX(q,col,(crit?1.5:1)*s);
@@ -218,31 +219,32 @@ function answer(j,o,btn){if(!QON||!B)return;QON=false;const btns=[...$('bQa').ch
   else{SFX.fail();banner(j<0?'⏰ WAKTU HABIS':'❌ KURANG TEPAT','r');blog(`Jawaban yang benar: <b>${o[0]}</b>. Ayo coba lagi nanti!`);PA={k:'sad',t:0};at(1.2,afterPlayer)}})}
 
 /* ---------- giliran monster ---------- */
-function monTurn(){if(!B)return;const m=B.m,d=m.d,n=m.name;B.turn='m';B.busy=true;bUI();
+function monTurn(){if(!B||B.over)return;if(dotTick())return;const m=B.m,d=m.d,n=m.name;B.turn='m';B.busy=true;bUI();
  if(d.train){blog(`${n} ${d.say[0]}. (tidak menyerang)`);MA={k:'wobble',t:0};at(0.9,pTurn);return}
  if(B.stun){B.stun=false;blog(`${n} masih pusing 💫 dan tidak bisa menyerang!`);at(1.0,pTurn);return}
  const act=d.say[(Math.random()*d.say.length)|0];MA={k:'atk',t:0};if(d.boss)SFX2.roar();
- at(0.62,()=>{if(!B)return;const sh=eqOf('perisai'),o=bodyPts();
-  if(sh&&Math.random()<sh.blk){SFX.block();floatTxt('TANGKIS!','#93c5fd');shieldFX(pl.position.clone().setY(1.1),o.fwd);PA={k:'block',t:0};SHK=0.15;blog(`${n} ${act}, tapi <b>ditangkis perisai</b>! 🛡️`)}
-  else if(Math.random()<0.1){floatTxt('MELESET','#e5e7eb');PA={k:'dodge',t:0};blog(`${n} ${act}… tapi meleset! 😝`)}
-  else{const dm=Math.max(1,Math.round((d.atk*(0.8+Math.random()*0.4)-defV()*0.6)/(1+0.35*(partyN()-1))));addEn(-dm);SFX.hurt();SFX2.thud();floatTxt('-'+dm+' ⚡','#fca5a5');hurtT=0.45;SHK=d.boss?0.6:0.35;HS=0.06;PA={k:'hurt',t:0};
+ at(0.62,()=>{if(!B)return;const o=bodyPts();
+  if(Math.random()<blokV()){SFX.block();floatTxt('TANGKIS!','#93c5fd');shieldFX(pl.position.clone().setY(1.1),o.fwd);PA={k:'block',t:0};SHK=0.15;blog(`${n} ${act}, tapi <b>ditangkis perisai</b>! 🛡️`)}
+  else if(Math.random()<hindarV()+(B.gesit>0?0.3:0)){floatTxt('MELESET','#e5e7eb');PA={k:'dodge',t:0};blog(`${n} ${act}… tapi meleset! 😝`)}
+  else{const dm=Math.max(1,Math.round((d.atk*(0.8+Math.random()*0.4)-defV()*0.6)/(1+0.35*(partyN()-1))*(B.jaga>0?0.4:1)));addEn(-dm);SFX.hurt();SFX2.thud();floatTxt('-'+dm+' ⚡','#fca5a5');hurtT=0.45;SHK=d.boss?0.6:0.35;HS=0.06;PA={k:'hurt',t:0};
    impactFX(pl.position.clone().setY(1.2),0xf87171,d.boss?1.4:1);if(d.boss)shockFX(pl.position.x,pl.position.z,0xa855f7,1.2);blog(`${n} ${act}: energi kamu <b>-${dm}</b>`)}bUI()});
  B.bt++;let tt=1.35;
  minsAlive().forEach((o,i)=>{const t0=tt+i*0.55;at(t0,()=>{if(!B||o.dead)return;o.a={k:'atk',t:0}});at(t0+0.32,()=>{if(!B||o.dead||B.over)return;
-   if(Math.random()<0.12){floatTxt('MELESET','#e5e7eb');PA={k:'dodge',t:0};return}const dm=Math.max(1,Math.round(o.atk*(0.8+Math.random()*0.4)-defV()*0.6));addEn(-dm);SFX.hurt();floatTxt('-'+dm+' ⚡','#fca5a5');hurtT=0.3;SHK=Math.max(SHK,0.2);PA={k:'hurt',t:0};impactFX(pl.position.clone().setY(1.1),0xf87171,0.7);blog(`${o.n} ikut menyerang: energi <b>-${dm}</b>`);bUI()})});
+   if(Math.random()<hindarV()+0.02+(B.gesit>0?0.3:0)){floatTxt('MELESET','#e5e7eb');PA={k:'dodge',t:0};return}const dm=Math.max(1,Math.round((o.atk*(0.8+Math.random()*0.4)-defV()*0.6)*(B.jaga>0?0.4:1)));addEn(-dm);SFX.hurt();floatTxt('-'+dm+' ⚡','#fca5a5');hurtT=0.3;SHK=Math.max(SHK,0.2);PA={k:'hurt',t:0};impactFX(pl.position.clone().setY(1.1),0xf87171,0.7);blog(`${o.n} ikut menyerang: energi <b>-${dm}</b>`);bUI()})});
  tt+=minsAlive().length*0.55;
  if(d.summon&&B.bt%d.summon===0&&minsAlive().length<d.minN){at(tt+0.1,()=>{if(!B||B.over)return;const free=B.mins.findIndex(o=>o.dead);const i=free>=0?free:B.mins.length;const o=mkMin(m,i,true);if(free>=0){scene.remove(B.mins[free].g);B.mins[free]=o}else B.mins.push(o);MA={k:'roar',t:0};SFX2.roar();blog(`📣 ${n} memanggil anak buah baru!`);banner('📣 BALA BANTUAN!','r');bUI()});tt+=0.9}
  at(tt,()=>{if(!B)return;if(RS.en<=0)return fLose();pTurn()})}
-function pTurn(){if(!B)return;if(B.hp<=0)return fWin();B.turn='p';B.busy=false;bUI()}
+function pTurn(){if(!B)return;if(B.hp<=0)return fWin();giliranBaru();B.turn='p';B.busy=false;bUI()}
 
 /* ---------- menang / kalah ---------- */
-function fWin(){const m=B.m,d=m.d;B.over=true;B.busy=true;bUI();MA={k:'die',t:0};d.train?SFX.win():SFX.menang();
+function fWin(){if(!B||B.over)return;const m=B.m,d=m.d;B.over=true;B.busy=true;bUI();MA={k:'die',t:0};d.train?SFX.win():SFX.menang();
  setTimeout0(0.75,()=>{SFX.lenyap();const q=monPos();burst(q.x,q.y,q.z,30,0x86efac,5);burst(q.x,q.y,q.z,12,0xffffff,4);shockFX(q.x,q.z,0x86efac,1.3);if(!d.train)coinsFX(q,Math.min(10,3+Math.round(d.koin/4)));if(!d.train)m.g.visible=false;banner(d.boss?'🏆 KEMENANGAN!':'MENANG!');PA={k:'cheer',t:0}});
  B.mins.forEach(o=>{if(!o.dead){o.dead=true;o.a={k:'die',t:0}}});
  setTimeout0(1.7,()=>{let xp=d.xp,k=d.koin;const ex=[],pn=B.pt.size;if(d.boss&&!d.tier&&RS.st.boss>0){xp=Math.round(xp*0.5);k=Math.round(k*0.5)}
   if(d.tier){const key='b_'+m.t;if(RS.st[key]>0){xp=Math.round(xp*0.6);k=Math.round(k*0.6)}RS.st[key]=(RS.st[key]||0)+1;RS.pot.besar++;ex.push('⚗️ Ramuan Besar');if(pn){xp=Math.round(xp*1.2);RS.st.party=(RS.st.party||0)+1;ex.push('🤝 Bonus party +20% XP')}}
   if(d.train){if(trainCD>0)xp=1;trainCD=60}
   if(!d.train){RS.st.mon++;daily('mon');if(Math.random()<(d.boss?1:0.2)){RS.pot.kecil++;ex.push('🧪 Ramuan Kecil')}}
+  if(!d.train)menangLagi(m,ex);
   if(d.boss&&!d.tier){RS.st.boss++;if(!RS.cos.includes('jubah')){RS.cos.push('jubah');RS.cosOn.push('jubah');cosRefresh();ex.push('🦸 Jubah Pahlawan')}}
   m.dead=true;m.rs=d.tier?240:d.boss?180:d.train?1.5:45;const ptn=[...B.pt.values()].map(o=>esc(o.n));
   $('bRes').innerHTML=`<h2>${d.boss?'🏆 Kemenangan Besar!':'🎉 Menang!'}</h2><p><b>${m.name}</b> berhasil dibersihkan!${ptn.length?`<br>👥 Bersama: <b>${ptn.join(', ')}</b>`:''}</p><div class="rw"><span>✨ +${xp} XP</span>${k?`<span>🪙 +${k} koin</span>`:''}${ex.map(x=>`<span>${x}</span>`).join('')}</div><div class="tip">💡 ${d.tip}</div><button type="button" id="bOk">Lanjut</button>`;

@@ -60,7 +60,7 @@ const diKolam=()=>!!zone&&/^(Kolam (8|Dewasa|Tengah|Bayi)|Saung (Kolam|Bayi))/.t
 function pilihMusik(p){if(!started)return'menu';if(B&&!B.m.d.train)return B.over?'':B.m.d.boss?'boss':'tempur';
  siangM=siangM?dayF>0.38:dayF>0.55;
  if(LAIRS.some(l=>Math.hypot(l.x-p.x,l.z-p.z)<17)||HUNT.some(h=>Math.hypot(h.x-p.x,h.z-p.z)<13))return'berburu';
- if(diKota(p))return'kota';if(!siangM)return'malam';return diKolam()?'kolam':'siang'}
+ if(diKota(p)||diDesa(p))return'kota';if(!siangM)return'malam';return diKolam()?'kolam':'siang'}
 
 /* ---------- suasana (loop pelan mengikuti tempat) ---------- */
 const SUA={};
@@ -76,7 +76,7 @@ function suaraTick(dt,p,moving,fast){if(!AC||AC.state!=='running')return;
  if(jalan&&swim&&!wasS)bunyi('cebur',{v:0.8});wasS=swim;
  if(jalan&&!swim&&wasG&&!onG&&vy>3)bunyi('lompat',{v:0.5});wasG=onG;
  if(jalan&&moving&&d<3){if(swim){if((renT-=dt)<=0){renT=fast?0.6:0.95;bunyi('renang',{v:0.55,acak:0.08})}}
-  else if(onG){jrkS+=d;if(jrkS>(RIDE.on?2.3:fast?3.9:2.5)){jrkS=0;const[a,b]=P2(p.x,p.z);if(RIDE.on)bunyi('tapak',{v:0.5,r:petP().id==='dino'?0.62:1,acak:0.1});else bunyi(p.y>0.05||diKota(p)&&p.z>-92||inStreet(a,b)?'langkah-batu':'langkah-rumput',{v:fast?0.42:0.3,acak:0.1})}}}
+  else if(onG){jrkS+=d;if(jrkS>(RIDE.on?2.3:fast?3.9:2.5)){jrkS=0;const[a,b]=P2(p.x,p.z);if(RIDE.on)bunyi('tapak',{v:0.5,r:petP().id==='dino'?0.62:1,acak:0.1});else bunyi(p.y>0.05||diKota(p)&&p.z>-92||inStreet(a,b)&&p.z>-150?'langkah-batu':'langkah-rumput',{v:fast?0.42:0.3,acak:0.1})}}}
  else jrkS=1.6;
  if((sT+=dt)<0.2)return;const e=sT;sT=0;
  // musik: tempur langsung, pindah tempat menunggu 1,5 detik supaya tidak bolak-balik

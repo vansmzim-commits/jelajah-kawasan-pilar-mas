@@ -20,9 +20,9 @@ const TQ=[];let tqT=0;const rtoast=(t,s)=>{TQ.push([t,s])};
 function tqUpdate(dt){tqT-=dt;if(tqT<=0&&TQ.length){const[t,s]=TQ.shift();toast(t,s);tqT=2.1}}
 
 /* ---------- level ---------- */
-const MAXLV=30;
-const xpNeed=lv=>60+lv*40;
-const TITLES=[[1,'Ksatria Pemula'],[3,'Penjelajah Cilik'],[5,'Penjaga Kebersihan'],[7,'Petualang Pemberani'],[9,'Ksatria Bintang'],[12,'Pahlawan Kawasan'],[15,'Ksatria Emas'],[20,'Legenda Pilar Mas'],[25,'Pelindung Agung'],[30,'Raja Ksatria Pilar Mas']];
+const MAXLV=60;
+const xpNeed=lv=>60+lv*40+Math.max(0,lv-29)*140;
+const TITLES=[[1,'Ksatria Pemula'],[3,'Penjelajah Cilik'],[5,'Penjaga Kebersihan'],[7,'Petualang Pemberani'],[9,'Ksatria Bintang'],[12,'Pahlawan Kawasan'],[15,'Ksatria Emas'],[20,'Legenda Pilar Mas'],[25,'Pelindung Agung'],[30,'Raja Ksatria Pilar Mas'],[35,'Penjelajah Seberang'],[40,'Penakluk Gurun'],[45,'Penjaga Puncak Salju'],[50,'Panglima Cahaya'],[55,'Penjinak Naga'],[60,'Kesatria Agung Dua Dunia']];
 const title=(lv=RS.lv)=>{let t=TITLES[0][1];for(const[l,n]of TITLES)if(lv>=l)t=n;return t};
 
 /* ---------- senjata & armor ---------- */
@@ -47,8 +47,8 @@ const EQ=[
  {id:'sepatu-angin',t:'sepatu',n:'Sepatu Angin',ic:'🪽',def:2,spd:0.12,h:280,lv:6,d:'Lari 12% lebih cepat, hemat energi.'}];
 const EQBY=Object.fromEntries(EQ.map(e=>[e.id,e]));
 const SLOT={w:'Senjata',helm:'Helm',zirah:'Zirah',perisai:'Perisai',sepatu:'Sepatu'};
-const upCost=(e,n)=>Math.round((25+e.h*0.25)*(n+1)/5)*5; // biaya tempa +1
-const MAXUP=5;
+const upCost=(e,n)=>Math.round((25+e.h*(e.lv>=18?0.06:0.25))*(n+1)/5)*5; // biaya tempa +1
+const MAXUP=5,maxUp=e=>e.lv>=18?10:MAXUP,batuUp=(e,n)=>n>=MAXUP?n-MAXUP+1:0; // perlengkapan Lv 18+ bisa sampai +10, tahap +6 ke atas butuh Batu Tempa
 // kostum (hanya hiasan)
 const COS=[
  {id:'balon',n:'Balon Bintang',ic:'🎈',h:60,lv:1,d:'Balon emas yang ikut melayang.'},
@@ -56,18 +56,20 @@ const COS=[
  {id:'jejak',n:'Jejak Pelangi',ic:'🌈',h:160,lv:5,d:'Meninggalkan bintang warna-warni saat lari.'},
  {id:'sayap',n:'Sayap Peri',ic:'🧚',h:220,lv:7,d:'Sayap berkilau yang mengepak.'},
  {id:'jubah',n:'Jubah Pahlawan',ic:'🦸',h:0,lv:1,only:'Hadiah kisah: kalahkan Raja Gumpal',d:'Jubah merah berlambang bintang.'},
- {id:'mahkota',n:'Mahkota Bintang',ic:'👑',h:0,lv:1,only:'Hadiah: temukan semua peti harta',d:'Mahkota emas para penemu harta.'}];
+ {id:'mahkota',n:'Mahkota Bintang',ic:'👑',h:0,lv:1,only:'Hadiah: temukan semua peti harta',d:'Mahkota emas para penemu harta.'},
+ {id:'aurasalju',n:'Aura Kristal Salju',ic:'❄️',h:0,lv:1,only:'Hadiah: kalahkan Yeti Styrofoam',d:'Cincin es berputar di kaki.'},
+ {id:'sayapnaga',n:'Sayap Naga Api',ic:'🐲',h:0,lv:1,only:'Hadiah: kalahkan Raja Naga Bara',d:'Sayap naga merah menyala.'}];
 const COSBY=Object.fromEntries(COS.map(c=>[c.id,c]));
-const POT={kecil:{n:'Ramuan Kecil',ic:'🧪',en:40,h:15},besar:{n:'Ramuan Besar',ic:'⚗️',en:100,h:40}};
+const POT={kecil:{n:'Ramuan Kecil',ic:'🧪',en:40,h:15},besar:{n:'Ramuan Besar',ic:'⚗️',en:100,h:40},super:{n:'Ramuan Super',ic:'🏺',en:250,h:110,lv:20}};
 
 /* ---------- statistik pemain ---------- */
 const eqOf=s=>RS.eq[s]?EQBY[RS.eq[s]]:null;
-const enMax=()=>100+RS.at.tahan*12+(RS.lv-1)*3;
-const atkV=()=>{const w=eqOf('w');return 2+Math.floor(RS.lv/2)+RS.at.kuat*2+(w?w.atk+(RS.up[w.id]||0):0)};
-const defV=()=>['helm','zirah','perisai','sepatu'].reduce((s,k)=>{const e=eqOf(k);return s+(e?e.def||0:0)},0)+Math.floor(RS.at.tahan/2);
-const spdV=()=>1+RS.at.lincah*0.03+((eqOf('sepatu')||{}).spd||0);
+const enMax=()=>Math.round((100+RS.at.tahan*12+(RS.lv-1)*3)*(1+jobP('en')+setBonus()));
+const atkV=()=>{const w=eqOf('w');return Math.round((2+Math.floor(RS.lv/2)+RS.at.kuat*2+(w?w.atk+(RS.up[w.id]||0):0))*(1+jobP('atk')+(RS.job?(jobM().m-1)*0.02:0)))};
+const defV=()=>Math.round((['helm','zirah','perisai','sepatu'].reduce((s,k)=>{const e=eqOf(k);return s+(e?(e.def||0)+(RS.up[e.id]||0):0)},0)+Math.floor(RS.at.tahan/2))*(1+jobP('def')));
+const critV=()=>((eqOf('w')||{}).crit||0)+jobP('crit'),blokV=()=>{const e=eqOf('perisai');return e?e.blk+jobP('blk'):0},hindarV=()=>0.1+RS.at.lincah*0.004+jobP('hindar');
+const spdV=()=>1+Math.min(10,RS.at.lincah)*0.03+Math.max(0,RS.at.lincah-10)*0.01+jobP('lari')+((eqOf('sepatu')||{}).spd||0);
 const magV=()=>1.7+RS.at.lincah*0.18;
-RS.en=Math.min(RS.en,enMax());
 
 /* ---------- prestasi ---------- */
 const ACH=[
@@ -104,7 +106,7 @@ let FXL=null;// efek naik level (dibuat di bagian efek)
 function gainXP(n,quiet){if(RS.lv>=MAXLV){RS.xp=0;return}RS.xp+=Math.round(n);if(!quiet)floatTxt('+'+Math.round(n)+' XP','#9fe3ff');
  let up=false;while(RS.lv<MAXLV&&RS.xp>=xpNeed(RS.lv)){RS.xp-=xpNeed(RS.lv);RS.lv++;RS.sp++;up=true;RS.koin+=RS.lv*5}
  if(up){RS.en=enMax();SFX.lvl();FXL&&FXL.play();
-  const un=[...EQ,...COS].filter(e=>e.lv===RS.lv&&!e.only).map(e=>e.n);
+  const un=[...EQ,...COS].filter(e=>e.lv===RS.lv&&!e.only&&!(e.job&&(e.job!==RS.job||!e.h))).map(e=>e.n);
   rtoast('⭐ NAIK LEVEL '+RS.lv+'!',title()+' · +1 poin keahlian · +'+RS.lv*5+' koin');
   if(un.length)rtoast('Barang baru di toko!',un.join(', '));
   if(RS.lv===6)rtoast('⚠️ Raja Gumpal muncul!','Tantang dia di Arena Kota Petualang');
