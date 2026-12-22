@@ -13,34 +13,16 @@ if(!RS.pets||typeof RS.pets!=='object')RS.pets={own:['mochi'],act:'mochi',food:3
 PETS.forEach(p=>{if(!RS.pets.st[p.id])RS.pets.st[p.id]={kn:80,ak:0}});
 const petP=()=>PETBY[RS.pets.act]||PETS[0],petS=()=>RS.pets.st[RS.pets.act],akLv=id=>Math.min(10,1+Math.floor((RS.pets.st[id]||{ak:0}).ak/60));
 const petAtk=()=>{const p=petP();return p.atk+akLv(p.id)*1.5+Math.floor(RS.lv/4)};
+// Mochi memakai rangka kucing dari kode dasar; bentuk lamanya diganti dengan model baru
+{const ruas=CAT.tail;[CAT.body,CAT.head,...CAT.legs,...ruas].forEach(p=>p.children.slice().forEach(c=>{if(c.isMesh)p.remove(c)}));MODELPET.mochi({g:CAT.g,body:CAT.body,legs:CAT.legs,head:CAT.head,ruas})}
 var CATON=true;// kucing Mochi bawaan dipakai bila pet aktif = mochi
 
-/* ---------- model pet baru ---------- */
-function petMesh(id){const g=new THREE.Group();g.userData.nc=true;const body=new THREE.Group();g.add(body);const legs=[];let head,tail;
- const M=c=>new THREE.MeshLambertMaterial({color:c}),leg=(par,x,y,z,len,r,c,foot)=>{const pv=new THREE.Group();pv.position.set(x,y,z);par.add(pv);P_(pv,cylG(r,r*0.9,len,8),M(c),0,-len/2,0,1,1,1,true);if(foot)P_(pv,sphG(r*1.25,8,6),M(foot),0,-len,0.02,1,0.7,1.3);legs.push(pv);return pv};
- if(id==='bobo'){const br=0x9a6233,wt=0xf5efe4,dk=0x5b3a1e;body.position.y=0.4;P_(body,sphG(1,14,10),M(br),0,0,0,0.24,0.22,0.4,true);P_(body,sphG(1,12,8),M(wt),0,-0.06,0.08,0.17,0.15,0.3);
-  head=new THREE.Group();head.position.set(0,0.22,0.38);body.add(head);P_(head,sphG(1,14,10),M(br),0,0,0,0.2,0.19,0.19,true);P_(head,sphG(1,10,8),M(wt),0,-0.06,0.14,0.11,0.09,0.12);P_(head,sphG(0.05,8,6),M(0x111111),0,-0.02,0.26);
-  [-1,1].forEach(s=>{const e=P_(head,BOXG,M(dk),s*0.17,-0.02,-0.02,0.07,0.22,0.12);e.rotation.z=s*0.35;P_(head,sphG(0.035,8,6),eyeK,s*0.08,0.05,0.16);P_(head,sphG(0.012,6,4),eyeW,s*0.072,0.065,0.19)});
-  P_(head,BOXG,M(0xdc2626),0,-0.16,0.02,0.3,0.05,0.26);P_(head,sphG(0.04,8,6),GOLD,0,-0.2,0.15);
-  tail=new THREE.Group();tail.position.set(0,0.1,-0.38);body.add(tail);P_(tail,cylG(0.04,0.03,0.3,6),M(br),0,0.15,0).rotation.x=0;tail.rotation.x=-0.6;
-  [[0.12,0.24],[-0.12,0.24],[0.12,-0.24],[-0.12,-0.24]].forEach(([x,z])=>leg(g,x,0.36,z,0.34,0.05,br,wt));g.userData.h=0.9}
- else if(id==='poni'){const wt=0xfafafa,ho=0x6b4f3a;body.position.y=1.05;P_(body,sphG(1,16,12),M(wt),0,0,0,0.42,0.4,0.8,true);
-  const nk=new THREE.Group();nk.position.set(0,0.25,0.62);body.add(nk);P_(nk,cylG(0.18,0.24,0.75,10),M(wt),0,0.3,0.1).rotation.x=0.55;
-  head=new THREE.Group();head.position.set(0,0.65,0.45);nk.add(head);P_(head,BOXG,M(wt),0,0,0.12,0.3,0.3,0.55,true);P_(head,BOXG,M(0xf9c5d1),0,-0.06,0.4,0.26,0.2,0.08);
-  [-1,1].forEach(s=>{P_(head,coneG(0.06,0.18,6),M(wt),s*0.1,0.22,-0.05);P_(head,sphG(0.05,8,6),eyeK,s*0.16,0.06,0.18);P_(head,sphG(0.018,6,4),eyeW,s*0.17,0.08,0.21)});
-  const RB=[0xef4444,0xf97316,0xfacc15,0x22c55e,0x3b82f6,0xa855f7];RB.forEach((c,i)=>{P_(nk,BOXG,M(c),0,0.72-i*0.1,-0.05-i*0.08,0.06,0.12,0.16).rotation.x=0.5;P_(head,BOXG,M(c),(i-2.5)*0.03,0.2,0.18+((i%2)*0.02),0.04,0.05,0.12)});
-  tail=new THREE.Group();tail.position.set(0,0.15,-0.78);body.add(tail);RB.forEach((c,i)=>{const t=P_(tail,BOXG,M(c),(i-2.5)*0.035,-0.3,-0.05,0.05,0.6,0.05);t.rotation.x=0.25});tail.rotation.x=0.4;
-  // pelana
-  P_(body,cylG(0.44,0.44,0.5,14,true),M(0xb91c1c),0,0.2,-0.02,1,0.5,1).rotation.z=Math.PI/2;P_(body,BOXG,GOLD,0,0.38,-0.02,0.5,0.06,0.46);
-  [[0.22,0.5],[-0.22,0.5],[0.22,-0.5],[-0.22,-0.5]].forEach(([x,z])=>leg(g,x,0.82,z,0.82,0.08,wt,ho));g.userData.h=1.9}
- else if(id==='dino'){const gr=0x4ade80,yl=0xfde68a,or=0xf97316;body.position.y=1.25;P_(body,sphG(1,16,12),M(gr),0,0,0,0.6,0.55,0.9,true);P_(body,sphG(1,12,10),M(yl),0,-0.12,0.25,0.45,0.42,0.6);
-  head=new THREE.Group();head.position.set(0,0.55,0.95);body.add(head);P_(head,sphG(1,14,12),M(gr),0,0,0,0.42,0.36,0.5,true);P_(head,BOXG,M(gr),0,-0.12,0.35,0.5,0.22,0.4);P_(head,BOXG,M(0xffffff),0,-0.22,0.52,0.38,0.05,0.06);
-  [-1,1].forEach(s=>{P_(head,sphG(0.1,10,8),eyeW,s*0.2,0.12,0.3);P_(head,sphG(0.055,8,6),eyeK,s*0.21,0.13,0.38)});
-  for(let i=0;i<6;i++)P_(body,coneG(0.12,0.3,4),M(or),0,0.5-Math.abs(i-1.5)*0.05,0.55-i*0.28).rotation.x=-0.2;
-  tail=new THREE.Group();tail.position.set(0,-0.05,-0.82);body.add(tail);let par=tail;for(let i=0;i<4;i++){const t=new THREE.Group();t.position.set(0,0,i?-0.32:0);par.add(t);P_(t,sphG(0.28-i*0.055,10,8),M(gr),0,0,-0.15,1,0.9,1.3);if(i<3)P_(t,coneG(0.08,0.2,4),M(or),0,0.22-i*0.05,-0.15);par=t}tail.rotation.x=0.15;
-  [-1,1].forEach(s=>{const a=P_(body,cylG(0.07,0.06,0.35,6),M(gr),s*0.4,-0.05,0.7);a.rotation.x=0.9});
-  P_(body,cylG(0.62,0.62,0.55,14,true),M(0x2563eb),0,0.35,-0.05,1,0.5,1).rotation.z=Math.PI/2;P_(body,BOXG,GOLD,0,0.55,-0.05,0.6,0.06,0.5);
-  [[0.34,0.25],[-0.34,0.25],[0.34,-0.35],[-0.34,-0.35]].forEach(([x,z],i)=>leg(g,x,0.95,z,0.95,i<2?0.12:0.16,gr,yl));g.userData.h=2.4}
+/* ---------- rangka pet (bentuknya di e_model_pet.js) ---------- */
+// [tinggi badan, kepala, ekor, putaran ekor, pangkal kaki, tinggi label]
+const RANGKA={bobo:[0.4,[0,0.22,0.38],[0,0.1,-0.38],-0.6,[[0.12,0.36,0.22],[-0.12,0.36,0.22],[0.12,0.36,-0.24],[-0.12,0.36,-0.24]],0.9],
+ poni:[1.05,[0,0.9,1.0],[0,0.2,-0.8],0,[[0.19,0.82,0.46],[-0.19,0.82,0.46],[0.2,0.82,-0.5],[-0.2,0.82,-0.5]],2.3],
+ dino:[1.25,[0,0.78,0.92],[0,-0.03,-0.9],0.1,[[0.33,0.95,-0.12],[-0.33,0.95,-0.12]],2.5]};
+function petMesh(id){const[by,hp,tp,tr,kk,h]=RANGKA[id],g=new THREE.Group();g.userData.nc=true;g.userData.h=h;const body=grup(g,0,by,0),head=grup(body,...hp),tail=grup(body,...tp),legs=kk.map(p=>grup(g,...p));tail.rotation.x=tr;MODELPET[id]({g,body,legs,head,tail});
  const P=PETBY[id];const lb=label(P.n,P.sp+(P.big?' · bisa ditunggangi':' · peliharaanmu'),2.2);lb.position.y=(g.userData.h||1)+0.45;g.add(lb);
  return {g,body,legs,head,tail,lb,ph:0,stuck:0}}
 const PETO={};// mesh pet yang sudah dibuat

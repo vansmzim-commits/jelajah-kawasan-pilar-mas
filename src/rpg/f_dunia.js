@@ -66,24 +66,7 @@ const MT={
  raja:{n:'Raja Gumpal',lv:10,hp:95,atk:14,xp:320,koin:120,boss:true,say:['menjatuhkan gunungan sampah','mengguncang tanah','memanggil bau busuk','meniup angin kotor'],tip:'Kamu mengalahkan Raja Gumpal! Ingat <b>3R</b>: <b>Reduce</b> (kurangi), <b>Reuse</b> (pakai ulang), <b>Recycle</b> (daur ulang).'},
  boneka:{n:'Boneka Latihan',lv:1,hp:20,atk:0,xp:6,koin:0,train:true,say:['bergoyang pelan'],tip:'Latihan selesai! Coba juga 💡 Jurus Pintar, serangannya 2× lebih kuat.'}};
 const MONS=[];
-const eyeW=LM2(0xffffff),eyeK=LM2(0x111111);
-function monMesh(t){const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.userData.body=b;const eyes=(y,z,s=1,sp=0.22)=>{[-1,1].forEach(e=>{P_(b,sphG(0.14*s,10,8),eyeW,e*sp*s,y,z,1,1.15,0.6,true);P_(b,sphG(0.075*s,8,6),eyeK,e*sp*s,y+0.01,z+0.07*s)})};
- if(t==='gumpal'||t==='lumpur'||t==='raja'){const big=t==='raja'?2.4:t==='lumpur'?1.6:1,col=t==='lumpur'?0x6b4f2a:t==='raja'?0x4d7c0f:0x7c8f3a;
-  const m=new THREE.MeshPhongMaterial({color:col,shininess:60,specular:0x445522});P_(b,sphG(0.65,16,12),m,0,0.55,0,1.1,0.85,1,true);P_(b,sphG(0.35,10,8),m,0.45,0.3,0.2,1,0.7,1);P_(b,sphG(0.3,10,8),m,-0.5,0.25,-0.1,1,0.7,1);
-  eyes(0.75,0.5,1.1);const mo=P_(b,new THREE.TorusGeometry(0.16,0.04,6,12,Math.PI),eyeK,0,0.5,0.6);mo.rotation.z=Math.PI;
-  P_(b,new THREE.TorusGeometry(0.16,0.05,6,10,Math.PI*0.8),LM2(0xfacc15),0.15,1.1,0.1).rotation.set(0.3,0.5,0.9);P_(b,BOXG,LM2(0xef4444),-0.3,1.0,0.25,0.22,0.08,0.18).rotation.set(0.4,0.2,0.6);
-  P_(b,cylG(0.06,0.07,0.25,8),new THREE.MeshLambertMaterial({color:0x60a5fa,transparent:true,opacity:.8}),0.35,0.95,-0.2).rotation.z=0.9;
-  if(t==='raja'){P_(b,cylG(0.42,0.42,0.3,10,true),GOLD,0,1.25,0);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;P_(b,coneG(0.1,0.3,4),GOLD,Math.cos(a)*0.4,1.5,Math.sin(a)*0.4);P_(b,sphG(0.06,6,4),i%2?GEMR:GEMB,Math.cos(a)*0.42,1.25,Math.sin(a)*0.42)}
-   const cp=P_(b,BOXG,LM2(0x7e22ce),0,0.55,-0.6,1.2,0.9,0.06);cp.rotation.x=0.25}
-  g.scale.setScalar(big);g.userData.h=1.4*big}
- else if(t==='plastik'){const m=new THREE.MeshPhongMaterial({color:0xf8fafc,transparent:true,opacity:.82,shininess:100,specular:0xffffff});P_(b,sphG(0.5,14,10),m,0,0.9,0,1,1.1,0.9,true);
-  const sk=P_(b,coneG(0.55,0.8,12,true),m,0,0.35,0);sk.rotation.x=Math.PI;[-1,1].forEach(s=>P_(b,new THREE.TorusGeometry(0.16,0.035,6,12,Math.PI),m,s*0.22,1.42,0));eyes(0.95,0.42,1);
-  P_(b,new THREE.TorusGeometry(0.1,0.03,6,10),eyeK,0,0.72,0.46);g.userData.h=1.7;g.userData.float=1}
- else if(t==='kaleng'){P_(b,cylG(0.42,0.42,1.0,16),SILVER,0,0.75,0,1,1,1,true);P_(b,cylG(0.43,0.43,0.45,16),LM2(0xdc2626),0,0.8,0);P_(b,cylG(0.36,0.42,0.06,16),IRON,0,1.28,0);
-  P_(b,new THREE.TorusGeometry(0.08,0.025,6,10),IRON,0.15,1.32,0).rotation.x=Math.PI/2;eyes(0.95,0.42,1);[-1,1].forEach(s=>{P_(b,cylG(0.06,0.06,0.3,6),IRON,s*0.2,0.12,0);P_(b,BOXG,LM2(0x1f2937),s*0.2,0.03,0.06,0.16,0.08,0.24)});g.userData.h=1.5}
- else if(t==='boneka'){g.userData.h=2.6}
- return g}
-function mkMon(t,x,z,home){const d=MT[t];const g=t==='boneka'?new THREE.Group():monMesh(t);g.position.set(x,0,z);scene.add(g);
+function mkMon(t,x,z,home){const d=MT[t];const g=t==='boneka'?new THREE.Group():monMesh(t,true);g.position.set(x,0,z);scene.add(g);
  const lb=label(d.n,(d.boss?'BOSS · ':'')+'Lv '+d.lv,d.boss?3.6:2.6);lb.position.y=(g.userData.h||1.5)/(g.scale.x||1)+0.5;g.add(lb);
  const m={t,d,g,lb,x,z,hx:x,hz:z,home:home||5,tx:x,tz:z,wait:srnd()*3,dead:false,rs:0,hp:d.hp,name:d.n,ph:srnd()*6,verb:'Lawan ',btn:'LAWAN',flash:0,
   talk(){battle(m)}};if(t==='boneka'){m.verb='Latihan dengan ';m.btn='LATIH';lb.visible=false}MONS.push(m);return m}

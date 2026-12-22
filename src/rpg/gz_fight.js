@@ -255,7 +255,7 @@ function fLose(){const m=B.m;B.over=true;B.busy=true;bUI();PA={k:'faint',t:0};ba
   $('bRes').classList.add('on');$('bOk').addEventListener('click',e=>{e.stopPropagation();m.wait=3;fEnd()})})}
 
 /* ---------- kilat putih monster ---------- */
-function flashMon(m,s){if(!m)return;m.g.traverse(o=>{if(!o.isMesh||!o.material||!o.material.emissive||o.material===eyeW||o.material===eyeK)return;if(o.userData.em0===undefined)o.userData.em0=o.material.emissive.getHex();o.material.emissive.setHex(s>0?0xffffff:o.userData.em0)});m.fl=s}
+function flashMon(m,s){if(!m)return;m.g.traverse(o=>{if(!o.isMesh||!o.material||!o.material.emissive)return;if(o.userData.em0===undefined)o.userData.em0=o.material.emissive.getHex();o.material.emissive.setHex(s>0?0xffffff:o.userData.em0)});m.fl=s}
 
 /* ---------- animasi monster saat bertarung (dipanggil tiap frame) ---------- */
 function fightMon(m,dt,t){const g=m.g,b=g.userData.body;m.lb.visible=false;if(!MA)return;const d=HS>0?dt*0.05:dt;MA.t+=d;const k=MA.t;
