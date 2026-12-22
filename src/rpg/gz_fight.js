@@ -15,7 +15,7 @@ function fqRun(){for(let i=0;i<FQ.length;i++){if(FQ[i].t<=FT_){const q=FQ.splice
 /* ---------- efek visual ---------- */
 const FXS=[];// {o,t,d,u(o,k,dt)}
 function fx(o,d,u){scene.add(o);FXS.push({o,t:0,d,u})}
-function fxUpdate(dt){for(let i=FXS.length-1;i>=0;i--){const f=FXS[i];f.t+=dt;const k=Math.min(1,f.t/f.d);f.u(f.o,k,dt);if(k>=1){scene.remove(f.o);f.o.traverse(q=>{if(q.material){if(q.material.map&&q.material.map!==glowTex)q.material.map.dispose();q.material.dispose()}if(q.geometry&&!q.geometry.userData.keep)q.geometry.dispose()});FXS.splice(i,1)}}}
+function fxUpdate(dt){for(let i=FXS.length-1;i>=0;i--){const f=FXS[i];f.t+=dt;const k=Math.min(1,f.t/f.d);f.u(f.o,k,dt);if(k>=1){scene.remove(f.o);f.o.traverse(q=>{if(q.material){if(q.material.map&&q.material.map!==glowTex&&!q.material.map.keep)q.material.map.dispose();q.material.dispose()}if(q.geometry&&!q.geometry.userData.keep)q.geometry.dispose()});FXS.splice(i,1)}}}
 const addM=(c,o=1)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
 const glowS=(c,s=1,o=1)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:c,transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.setScalar(s);return sp};
 // tebasan melengkung
