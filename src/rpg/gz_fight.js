@@ -68,12 +68,10 @@ function stunFX(on,m){if(on&&!STUNG){STUNG=new THREE.Group();for(let i=0;i<3;i++
 const T0=[];function setTimeout0(s,f){T0.push({t:s,f})}
 function t0Update(dt){for(let i=T0.length-1;i>=0;i--){T0[i].t-=dt;if(T0[i].t<=0){const f=T0[i].f;T0.splice(i,1);try{f()}catch(e){console.warn(e)}}}}
 
-/* ---------- suara tambahan ---------- */
-const SFX2={swish:()=>{tone(900,0.09,'sawtooth',0.035,0,0.25);tone(500,0.08,'triangle',0.03,0.03,0.4)},
- spray:()=>{for(let i=0;i<6;i++)tone(1400+Math.random()*900,0.05,'triangle',0.018,i*0.06,0.6)},
- charge:()=>{tone(300,0.35,'sine',0.05,0,3.2)},thud:()=>{tone(90,0.18,'sine',0.12,0,0.4)},
- roar:()=>{tone(140,0.35,'sawtooth',0.07,0,0.55);tone(95,0.4,'square',0.05,0.05,0.6)},
- drink:()=>{for(let i=0;i<4;i++)tone(500+i*90,0.06,'sine',0.05,i*0.08)},boom:()=>{tone(70,0.45,'sawtooth',0.1,0,0.3);tone(1800,0.12,'square',0.03,0,0.2)}};
+/* ---------- suara tempur ---------- */
+const SFX2={swish:()=>bunyi('ayun',{v:0.7,acak:0.08}),spray:()=>bunyi('semprot',{v:0.8}),charge:()=>bunyi('isi',{v:0.6}),thud:()=>bunyi('pukul',{v:0.6,r:0.7}),
+ roar:()=>{const d=B&&B.m.d;d&&d.boss?bunyi('raung',{v:0.9,r:d.tier?0.88:1.05}):bunyi('geram',{v:0.8,r:1.15-Math.min(0.35,(d?d.lv:1)*0.015),acak:0.08})},
+ drink:()=>bunyi('minum'),boom:()=>bunyi('ledak',{v:0.9})};
 
 /* ---------- layar tempur ---------- */
 {const st=document.createElement('style');st.textContent=`
@@ -135,7 +133,7 @@ const BUI=document.createElement('div');BUI.id='bui';BUI.innerHTML=`
 <div id="bQ" class="card"><h3>💡 JURUS PINTAR · jawab untuk serangan 2×</h3><p id="bQq"></p><div class="tm"><i id="bQt"></i></div><div class="ans" id="bQa"></div></div>
 <div id="bBan"></div><div id="bRes" class="card"></div>`;document.body.appendChild(BUI);
 ['pointerdown','touchstart','mousedown'].forEach(ev=>BUI.addEventListener(ev,e=>{if(e.target.closest('button'))e.stopPropagation()},{passive:true}));
-$('bMin').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||!B||b.disabled)return;e.stopPropagation();B.tgt=+b.dataset.t;tone(880,0.05,'sine',0.04);bUI()});
+$('bMin').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||!B||b.disabled)return;e.stopPropagation();B.tgt=+b.dataset.t;SFX.click();bUI()});
 BUI.querySelectorAll('.sk').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();fAct(b.dataset.k)}));
 $('bRun').addEventListener('click',e=>{e.stopPropagation();fRun()});
 addEventListener('keydown',e=>{if(!B||B.over)return;const k={Digit1:'atk',Digit2:'sp',Digit3:'quiz',Digit4:'pot',KeyJ:'atk',Space:'atk'}[e.code];if(k&&!$('bQ').classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();fAct(k)}
@@ -213,8 +211,8 @@ function openQuiz(){B.busy=true;bUI();const[q,o]=QZ[(Math.random()*QZ.length)|0]
  $('bQ').classList.add('on');QT=15;QON=true;QO=o;PA={k:'think',t:0}}
 function answer(j,o,btn){if(!QON||!B)return;QON=false;const btns=[...$('bQa').children];btns.forEach(b=>{b.disabled=true;if(b.textContent===o[0])b.classList.add('ok')});if(btn&&j!==0)btn.classList.add('no');
  const w=eqOf('w'),mg=w&&w.magic;setTimeout0(0.55,()=>{$('bQ').classList.remove('on');if(!B)return;
-  if(j===0){const d=roll(atkV()*(mg?3.2:2.1)*pBoost());RS.quizOk++;daily('quiz');achCheck();banner('💡 JURUS PINTAR!','b');SFX.crit();PA={k:'power',t:0};FW.on=true;
-   const q=monPos();setTimeout0(0.35,()=>{pillarFX(B.m.g.position.x,B.m.g.position.z,mg?0xc084fc:0xffd23f);boltFX(q.clone().add(new THREE.Vector3(0,9,0)),q);boltFX(q.clone().add(new THREE.Vector3(0.6,9,0.3)),q)});
+  if(j===0){const d=roll(atkV()*(mg?3.2:2.1)*pBoost());RS.quizOk++;daily('quiz');achCheck();banner('💡 JURUS PINTAR!','b');SFX.benar();PA={k:'power',t:0};FW.on=true;
+   const q=monPos();setTimeout0(0.35,()=>{SFX.petir();pillarFX(B.m.g.position.x,B.m.g.position.z,mg?0xc084fc:0xffd23f);boltFX(q.clone().add(new THREE.Vector3(0,9,0)),q);boltFX(q.clone().add(new THREE.Vector3(0.6,9,0.3)),q)});
    setTimeout0(0.6,()=>{dmgMon(d,true,0xffe066,1.7,true);SFX2.boom();SHK=0.7;blog(`✅ Benar! <b>Jurus Pintar</b>${mg?' + Tongkat Sihir':''}: <b>-${d}</b>`)});setTimeout0(1.1,()=>{FW.on=false});at(1.75,afterPlayer)}
   else{SFX.fail();banner(j<0?'⏰ WAKTU HABIS':'❌ KURANG TEPAT','r');blog(`Jawaban yang benar: <b>${o[0]}</b>. Ayo coba lagi nanti!`);PA={k:'sad',t:0};at(1.2,afterPlayer)}})}
 
@@ -237,8 +235,8 @@ function monTurn(){if(!B)return;const m=B.m,d=m.d,n=m.name;B.turn='m';B.busy=tru
 function pTurn(){if(!B)return;if(B.hp<=0)return fWin();B.turn='p';B.busy=false;bUI()}
 
 /* ---------- menang / kalah ---------- */
-function fWin(){const m=B.m,d=m.d;B.over=true;B.busy=true;bUI();MA={k:'die',t:0};SFX.win();
- setTimeout0(0.75,()=>{const q=monPos();burst(q.x,q.y,q.z,30,0x86efac,5);burst(q.x,q.y,q.z,12,0xffffff,4);shockFX(q.x,q.z,0x86efac,1.3);if(!d.train)coinsFX(q,Math.min(10,3+Math.round(d.koin/4)));if(!d.train)m.g.visible=false;banner(d.boss?'🏆 KEMENANGAN!':'MENANG!');PA={k:'cheer',t:0}});
+function fWin(){const m=B.m,d=m.d;B.over=true;B.busy=true;bUI();MA={k:'die',t:0};d.train?SFX.win():SFX.menang();
+ setTimeout0(0.75,()=>{SFX.lenyap();const q=monPos();burst(q.x,q.y,q.z,30,0x86efac,5);burst(q.x,q.y,q.z,12,0xffffff,4);shockFX(q.x,q.z,0x86efac,1.3);if(!d.train)coinsFX(q,Math.min(10,3+Math.round(d.koin/4)));if(!d.train)m.g.visible=false;banner(d.boss?'🏆 KEMENANGAN!':'MENANG!');PA={k:'cheer',t:0}});
  B.mins.forEach(o=>{if(!o.dead){o.dead=true;o.a={k:'die',t:0}}});
  setTimeout0(1.7,()=>{let xp=d.xp,k=d.koin;const ex=[],pn=B.pt.size;if(d.boss&&!d.tier&&RS.st.boss>0){xp=Math.round(xp*0.5);k=Math.round(k*0.5)}
   if(d.tier){const key='b_'+m.t;if(RS.st[key]>0){xp=Math.round(xp*0.6);k=Math.round(k*0.6)}RS.st[key]=(RS.st[key]||0)+1;RS.pot.besar++;ex.push('⚗️ Ramuan Besar');if(pn){xp=Math.round(xp*1.2);RS.st.party=(RS.st.party||0)+1;ex.push('🤝 Bonus party +20% XP')}}
@@ -249,7 +247,7 @@ function fWin(){const m=B.m,d=m.d;B.over=true;B.busy=true;bUI();MA={k:'die',t:0}
   $('bRes').innerHTML=`<h2>${d.boss?'🏆 Kemenangan Besar!':'🎉 Menang!'}</h2><p><b>${m.name}</b> berhasil dibersihkan!${ptn.length?`<br>👥 Bersama: <b>${ptn.join(', ')}</b>`:''}</p><div class="rw"><span>✨ +${xp} XP</span>${k?`<span>🪙 +${k} koin</span>`:''}${ex.map(x=>`<span>${x}</span>`).join('')}</div><div class="tip">💡 ${d.tip}</div><button type="button" id="bOk">Lanjut</button>`;
   $('bRes').classList.add('on');$('bOk').addEventListener('click',e=>{e.stopPropagation();fEnd()});$('bOk').focus();
   gainXP(xp);if(k)addKoin(k);rsave(true);storyCheck();achCheck()})}
-function fLose(){const m=B.m;B.over=true;B.busy=true;bUI();PA={k:'faint',t:0};banner('KELELAHAN…','r');SFX.fail();MA={k:'laugh',t:0};
+function fLose(){const m=B.m;B.over=true;B.busy=true;bUI();PA={k:'faint',t:0};banner('KELELAHAN…','r');SFX.kalah();MA={k:'laugh',t:0};
  setTimeout0(1.4,()=>{RS.en=15;rsave(true);$('bRes').innerHTML=`<h2>😵 Kamu kelelahan</h2><p><b>${m.name}</b> kabur sambil tertawa. Jangan menyerah!</p><p>Isi energi dengan jajan, ramuan, atau istirahat gratis di <b>Wisma Bintang</b>, lalu coba lagi.</p>${m.d.tier?`<p><small>👥 Boss sarang lebih mudah dilawan bersama teman: darah boss dibagi dan serangannya terbagi ke semua anggota party.</small></p>`:''}${RS.lv<m.d.lv?`<p><small>Tips: monster ini level ${m.d.lv}. Naikkan levelmu atau beli perlengkapan yang lebih kuat.</small></p>`:''}<button type="button" id="bOk">Oke</button>`;
   $('bRes').classList.add('on');$('bOk').addEventListener('click',e=>{e.stopPropagation();m.wait=3;fEnd()})})}
 

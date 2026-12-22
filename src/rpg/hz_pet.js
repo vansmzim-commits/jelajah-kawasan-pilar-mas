@@ -65,7 +65,7 @@ function petAnim(o,dt,t,mv){o.ph+=mv*dt*(petP().big?2.6:5.5);const a=mv>0.3?Math
 /* ---------- menunggang ---------- */
 const RIDE={on:false};window.__ride=false;
 function rideOn(){const P=petP(),s=petS();if(!P.big||!PET_ON)return;if(s.kn<20){toast(P.ic+' '+P.n+' lapar','Beri makan dulu sebelum ditunggangi (🎒 Tas → 🐾 Peliharaan)');SFX.fail();return}
- if(B||DRIVE||FLY||ACT)return;RIDE.on=true;window.__ride=true;{const o=petObj();o.g.visible=true;if(o.lb)o.lb.visible=false}SFX.magic();const p=pl.position;burst(p.x,1,p.z,14,0xffd23f,3);toast(P.ic+' Naik '+P.n+'!','Lari lebih cepat tanpa menguras energi. Tekan Turun untuk berhenti.');rideBtnR()}
+ if(B||DRIVE||FLY||ACT)return;RIDE.on=true;window.__ride=true;{const o=petObj();o.g.visible=true;if(o.lb)o.lb.visible=false}SFX.pet(P.id);const p=pl.position;burst(p.x,1,p.z,14,0xffd23f,3);toast(P.ic+' Naik '+P.n+'!','Lari lebih cepat tanpa menguras energi. Tekan Turun untuk berhenti.');rideBtnR()}
 function rideOff(){if(!RIDE.on)return;RIDE.on=false;window.__ride=false;{const o=PETO[RS.pets.act];if(o&&o.lb)o.lb.visible=true}if(AD)AD.m.position.y=0;bd.position.y=0;const L=bd.userData.limbs||[];if(L[0])L[0].rotation.x=0;if(L[1])L[1].rotation.x=0;
  const o=PETO[RS.pets.act];if(o){const p=pl.position,a=pl.rotation.y+Math.PI/2;o.g.position.set(p.x+Math.sin(a)*1.8,0,p.z+Math.cos(a)*1.8);if(hit(o.g.position.x,o.g.position.z))o.g.position.set(p.x,0,p.z)}rideBtnR()}
 const _bn={};
@@ -84,8 +84,8 @@ function petBattleStart(){if(RIDE.on)rideOff();if(!PET_ON){CAT.g.visible=false;r
  if(hit(x,z)){x=B.px-sx*(big?2.4:1.5);z=B.pz-sz*(big?2.4:1.5)}o.g.position.set(x,0,z);o.g.rotation.y=B.face;B.pet={x,z,o,k:null,t:0};if(o.lb)o.lb.visible=false;if(o.cat&&CAT.lb)CAT.lb.visible=false}
 function petBattleEnd(){const o=PET_ON?petObj():null;if(o&&o.lb)o.lb.visible=true;if(CAT.lb)CAT.lb.visible=true;petShowOnly()}
 function petStrike(done){const P=petP(),s=petS(),bp=B.pet;if(!bp){done();return}const tg=pickTgt(),to=tg?minPos(tg):monPos();bp.k='atk';bp.t=0;bp.to=to;bp.tg=tg;
- tone(P.big?220:660,0.08,'square',0.04);tone(P.big?160:880,0.06,'triangle',0.04,0.08);
- setTimeout0(0.42,()=>{if(!B)return;const d=roll(petAtk()*pBoost());if(tg&&!tg.dead){dmgMin(tg,d,false,0xfbbf24)}else{const got=dmgMon(d,false,0xfbbf24,0.9);if(P.stun&&Math.random()<P.stun&&B.hp>0){B.stun=true;floatTxt('💫 PUSING','#fde68a')}}
+ SFX.pet(P.id);
+ setTimeout0(0.42,()=>{if(!B)return;SFX.hit();const d=roll(petAtk()*pBoost());if(tg&&!tg.dead){dmgMin(tg,d,false,0xfbbf24)}else{const got=dmgMon(d,false,0xfbbf24,0.9);if(P.stun&&Math.random()<P.stun&&B.hp>0){B.stun=true;floatTxt('💫 PUSING','#fde68a')}}
   floatTxt(P.ic+' '+P.n,'#fde68a',to.clone().add(new THREE.Vector3(0,0.9,0)),0.9);s.ak+=3;s.kn=Math.max(0,s.kn-1);blog(`${P.ic} <b>${P.n}</b> ${P.big?'menyeruduk':'mencakar'}${tg?' '+tg.n:''}: <b>-${d}</b>`)});
  setTimeout0(0.95,done)}
 function petBattleTick(dt){const bp=B&&B.pet;if(!bp)return;const g=bp.o.g;g.visible=true;
@@ -130,10 +130,10 @@ function pPet(){const P=petP(),s=petS(),f=RS.pets.food;
  return h}
 function petAct(a,v){const s=petS();
  if(a==='petfood'){const n=+v||1;if(RS.koin<FOODH*n)return SFX.fail();RS.koin-=FOODH*n;RS.pets.food+=n;RS.st.buy++;SFX.buy()}
- else if(a==='petfeed'){const st=RS.pets.st[v];if(RS.pets.food<1||!st)return SFX.fail();RS.pets.food--;st.kn=Math.min(100,st.kn+35);st.ak+=10;hungryTold=false;SFX.magic();const o=PET_ON?petObj():null;
+ else if(a==='petfeed'){const st=RS.pets.st[v];if(RS.pets.food<1||!st)return SFX.fail();RS.pets.food--;st.kn=Math.min(100,st.kn+35);st.ak+=10;hungryTold=false;SFX.makan();setTimeout(()=>SFX.pet(v),700);const o=PET_ON?petObj():null;
   if(o){const q=o.g.position;burst(q.x,(o.g.userData.h||0.8)*0.7,q.z,12,0xfb7185,2.5);floatTxt('❤️ Nyam!','#fb7185',new THREE.Vector3(q.x,(o.g.userData.h||0.8)+0.4,q.z))}toast(petP().ic+' '+petP().n+' kenyang!','Kenyang '+Math.round(st.kn)+'% · Akrab Lv '+akLv(v));daily('pet');achCheck()}
  else if(a==='petadopt'){const p=PETBY[v];if(!p||RS.koin<p.h||RS.lv<p.lv)return SFX.fail();RS.koin-=p.h;RS.pets.own.push(v);if(RIDE.on)rideOff();RS.pets.act=v;RS.st.buy++;SFX.chest();PET_ON||setPet(true);petShowOnly();const p0=pl.position;burst(p0.x,1.2,p0.z,18,0xffd23f,3);toast(p.ic+' '+p.n+' jadi peliharaanmu!',p.big?'Tekan tombol '+p.ic+' Naik untuk menungganginya':'Dia akan mengikutimu dan membantu bertarung');achCheck()}
- else if(a==='petuse'){if(!RS.pets.own.includes(v))return;if(RIDE.on)rideOff();RS.pets.act=v;SFX.click();if(!PET_ON)setPet(true);const o=petObj(),p=pl.position;o.g.position.set(p.x+1.6,0,p.z+1.6);petShowOnly()}
+ else if(a==='petuse'){if(!RS.pets.own.includes(v))return;if(RIDE.on)rideOff();RS.pets.act=v;SFX.pet(v);if(!PET_ON)setPet(true);const o=petObj(),p=pl.position;o.g.position.set(p.x+1.6,0,p.z+1.6);petShowOnly()}
  else if(a==='petride'){closePanel();RIDE.on?rideOff():rideOn()}
  else if(a==='petshow'){setPet(!PET_ON)}
  petHud()}

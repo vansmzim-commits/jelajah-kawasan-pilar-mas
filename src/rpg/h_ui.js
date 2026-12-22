@@ -106,21 +106,20 @@ function renderPanel(){if(!PANEL)return;const P_=PANEL;
  body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{act(b.dataset.a,b.dataset.v);});hudR()}
 function act(a,v){const e=EQBY[v];
  if(a==='buy'){if(RS.koin<e.h||RS.lv<e.lv)return SFX.fail();RS.koin-=e.h;RS.own.push(v);RS.eq[e.t]=v;RS.st.buy++;SFX.buy();eqRefresh();const p=pl.position;burst(p.x,p.y+1.4,p.z,14,0xffd23f,3);toast('Dibeli & dipakai! '+e.ic,e.n);storyCheck();achCheck()}
- else if(a==='eq'){RS.eq[e.t]=v;SFX.click();eqRefresh();achCheck()}else if(a==='uneq'){RS.eq[v]=null;SFX.click();eqRefresh()}
- else if(a==='forge'){const n=RS.up[v]||0,c=upCost(e,n);if(n>=MAXUP||RS.koin<c)return SFX.fail();RS.koin-=c;RS.up[v]=n+1;RS.st.forge++;SFX.chest();toast('Tempa berhasil! ⚒️',e.n+' +'+(n+1)+' (Serangan +'+(e.atk+n+1)+')');achCheck()}
+ else if(a==='eq'){RS.eq[e.t]=v;SFX.pakai();eqRefresh();achCheck()}else if(a==='uneq'){RS.eq[v]=null;SFX.click();eqRefresh()}
+ else if(a==='forge'){const n=RS.up[v]||0,c=upCost(e,n);if(n>=MAXUP||RS.koin<c)return SFX.fail();RS.koin-=c;RS.up[v]=n+1;RS.st.forge++;SFX.tempa();toast('Tempa berhasil! ⚒️',e.n+' +'+(n+1)+' (Serangan +'+(e.atk+n+1)+')');achCheck()}
  else if(a==='pot'){const P=POT[v];if(RS.koin<P.h)return SFX.fail();RS.koin-=P.h;RS.pot[v]++;RS.st.buy++;SFX.buy();storyCheck()}
  else if(a==='drink'){if(!RS.pot[v])return;RS.pot[v]--;addEn(POT[v].en);SFX.magic();floatTxt('+'+POT[v].en+' ⚡','#4ade80')}
  else if(a==='cbuy'){const c=COSBY[v];if(RS.koin<c.h||RS.lv<c.lv)return SFX.fail();RS.koin-=c.h;RS.cos.push(v);RS.cosOn.push(v);RS.st.buy++;SFX.buy();cosRefresh();storyCheck()}
  else if(a==='con'){if(RS.cosOn.includes(v))RS.cosOn=RS.cosOn.filter(x=>x!==v);else RS.cosOn.push(v);SFX.click();cosRefresh()}
  else if(a==='att'){if(RS.sp<1||RS.at[v]>=10)return;RS.sp--;RS.at[v]++;SFX.buy();if(v==='tahan')addEn(12)}
- else if(a==='snd'){RS.snd=!RS.snd;if(RS.snd)SFX.click()}
  rsave(true);renderPanel()}
 function pProfil(){const at=[['kuat','💪 Kekuatan','Serangan +2 per poin'],['tahan','❤️ Stamina','Energi maks +12, pertahanan +½'],['lincah','👟 Kelincahan','Lari +3%, jangkauan ambil bintang']];
  return `<div class="stg"><div>⚔️ Serangan<b>${atkV()}</b></div><div>🛡️ Pertahanan<b>${defV()}</b></div><div>⚡ Energi maks<b>${enMax()}</b></div><div>👟 Kecepatan<b>${Math.round(spdV()*100)}%</b></div></div>
  <h3>Poin keahlian: ${RS.sp}</h3><p class="s">Dapat 1 poin setiap naik level. Maksimal 10 per keahlian.</p>${at.map(([k,n,d])=>`<div class="it"><span class="ic">${n.split(' ')[0]}</span><span class="tx"><b>${n.split(' ').slice(1).join(' ')} · ${RS.at[k]}/10</b><small>${d}</small></span><button class="rbtn" data-a="att" data-v="${k}" ${RS.sp<1||RS.at[k]>=10?'disabled':''}>+1</button></div>`).join('')}
  <h3>Perlengkapan dipakai</h3>${Object.keys(SLOT).map(s=>{const e=eqOf(s);return `<div class="it ${e?'on':''}"><span class="ic">${e?e.ic:'▫️'}</span><span class="tx"><b>${SLOT[s]}: ${e?e.n+(RS.up[e.id]?' +'+RS.up[e.id]:''):'kosong'}</b><small>${e?statTxt(e):s==='w'?'Beli di Pandai Besi':'Beli di Zirah Kencana'}</small></span>${e?`<button class="rbtn g" data-a="uneq" data-v="${s}">Lepas</button>`:''}</div>`}).join('')}
  <h3>Catatan petualangan</h3><div class="stg"><div>👾 Monster dibersihkan<b>${RS.st.mon}</b></div><div>⭐ Bintang dikumpulkan<b>${RS.st.star}</b></div><div>🎁 Peti dibuka<b>${RS.chests.length}/${CHESTS.length}</b></div><div>🏆 Prestasi<b>${RS.ach.length}/${ACH.length}</b></div><div>🔥 Main beruntun<b>${RS.streak.n} hari</b></div><div>🧭 Tempat dikunjungi<b>${RS.zones.length}</b></div></div>
- <h3>Pengaturan</h3><div class="it"><span class="ic">${RS.snd?'🔊':'🔇'}</span><span class="tx"><b>Efek suara</b><small>Bunyi koin, serangan, dan naik level</small></span><button class="rbtn g" data-a="snd">${RS.snd?'Matikan':'Nyalakan'}</button></div>
+ <h3>Pengaturan</h3>${barisSuara()}
  <p class="s">Kontrol: B buka tas · E bicara/lawan · Shift lari (pakai energi). Progres RPG tersimpan di perangkat ini.</p>`}
 function pTas(){const own=RS.own.map(id=>EQBY[id]).filter(Boolean);
  let h=`<h3>Ramuan</h3>${Object.entries(POT).map(([k,P])=>`<div class="it"><span class="ic">${P.ic}</span><span class="tx"><b>${P.n} × ${RS.pot[k]}</b><small>Isi energi +${P.en}. Bisa juga diminum saat bertarung.</small></span><button class="rbtn" data-a="drink" data-v="${k}" ${RS.pot[k]&&RS.en<enMax()?'':'disabled'}>Minum</button></div>`).join('')}`;

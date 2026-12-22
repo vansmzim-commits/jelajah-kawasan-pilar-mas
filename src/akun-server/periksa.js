@@ -16,6 +16,8 @@ if(!/^[a-z0-9_]{3,16}$/.test(nama))return tolak('NAMA');
 const hex=v=>/^[0-9a-f]{64}$/.test(String(v||''))?String(v):'';
 const h=(j,v)=>hex(v)?sha256('pilarmas|'+j+'|'+nama+'|'+v):'';
 const o={galat:'',aksi,nama,kunci:h('kunci',b.kunci),pulih:h('pulih',b.pulih),pulihBaru:h('pulih',b.pulihBaru),token:h('token',b.token),dasar:Number(b.dasar)||0,data:'',level:1};
+// Ejaan lain dari kata sandi yang sama (huruf besar di awal, spasi di akhir), untuk akun sebelum v1.5.1.
+o.lain=(Array.isArray(b.lain)?b.lain:[]).slice(0,5).map(v=>h('kunci',v)).filter(Boolean);
 if(!o.token)return tolak('TOKEN');
 if(['daftar','masuk','pulih'].includes(aksi)&&!o.kunci)return tolak('KUNCI');
 if((aksi==='daftar'||aksi==='pulih')&&!o.pulih||aksi==='pulih'&&!o.pulihBaru)return tolak('PULIH');
