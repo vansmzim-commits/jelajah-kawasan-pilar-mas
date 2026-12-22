@@ -10,6 +10,8 @@ python3 src/build.py
 - `rpg/*.js`: modul RPG, digabung berurutan sesuai nama file lalu disisipkan ke game dasar.
 - `rpg/a_suara.js`: mesin suara (musik per tempat, efek, suasana). `suara/olah.py` mengolah rekaman mentah ElevenLabs menjadi `game/audio/` dan `suara/musik.json` (titik loop, dibaca `build.py`).
 - `rpg/hy_teman.js`: perlengkapan, kostum, dan pet milik pemain lain. Daftar `EQ`, `COS`, dan `PETS` hanya boleh ditambah di akhir karena nomornya dipakai di jaringan.
+- `rpg/hb_avatar.js`: model avatar buatan pemain (wajah, rambut, baju) di atas rangka Adela. Urutan `SKEMA` dan daftar pilihannya adalah format simpan: hanya boleh ditambah di akhir.
+- `rpg/hc_studio.js`, `studio.css`: layar pembuat avatar dan pemasangannya di game. Kodenya disimpan di `RS.av` dan dikirim ke pemain lain lewat presence `v`.
 - `build.py`: menggabungkan dan memasang kait (hook) ke game dasar.
 - `start_ui.py`: layar awal.
 - `akun.js`: login dan simpan progres online. Kunci localStorage baru yang ikut akun harus ditambahkan ke `KS` di sini **dan** ke `KUNCI` di `akun-server/periksa.js`.

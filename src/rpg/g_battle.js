@@ -43,6 +43,7 @@ const tulang=(A,n)=>{const b=A.bn||(A.bn={});return n in b?b[n]:(b[n]=A.m.getObj
 function bodyPts(H=DIRI){const o={},{root,AD,bd}=H;const yaw=root.rotation.y;o.fwd=_v3.set(Math.sin(yaw),0,Math.cos(yaw)).clone();o.right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));root.updateMatrixWorld(true);
  if(AD&&AD.m.visible){const sc=AD.m.scale.x/1.55,gp=n=>tulang(AD,n)?tulang(AD,n).getWorldPosition(new THREE.Vector3()):root.position.clone();
   o.head=gp('head').addScaledVector(_up,0.29*sc);o.hr=0.26*sc;o.chest=gp('spine_02').addScaledVector(_up,-0.04*sc);o.tw=0.36*sc;o.th=0.4*sc;o.td=0.27*sc;
+  if(AD.pas){const u=AD.pas,S=AD.m.scale.x;o.head=gp('head').addScaledVector(_up,u.hy*S);o.hr=u.hr*S;o.chest=gp('spine_02').addScaledVector(_up,0.006*S);o.tw=u.tw*S;o.th=u.th*S;o.td=u.td*S} // avatar buatan sendiri membawa ukurannya sendiri
   o.handR=gp('hand_r');o.handL=gp('hand_l');o.armR=o.handR.clone().sub(gp('lowerarm_r')).normalize();o.armL=o.handL.clone().sub(gp('lowerarm_l')).normalize();o.footL=gp('foot_l');o.footR=gp('foot_r');o.k=0.85*sc;o.H=1.45*sc;return o}
  const s=bd.scale.x,L=bd.userData.limbs||[],w=(ob,x,y,z)=>ob&&ob.parent?ob.localToWorld(new THREE.Vector3(x,y,z)):bd.localToWorld(new THREE.Vector3(x,y,z));
  if(bd.userData.pingo){const P=bd.userData.pingo;o.head=bd.localToWorld(new THREE.Vector3(0,1.55,0));o.hr=0.34*s;o.chest=bd.localToWorld(new THREE.Vector3(0,0.95,0));o.tw=0.8*s;o.th=0.7*s;o.td=0.7*s;
@@ -73,7 +74,7 @@ function alatPasang(E,H,s,dt,t,moving,fast){
   const pa=E.tali.geometry.attributes.position;pa.setXYZ(0,anc.x,anc.y,anc.z);pa.setXYZ(1,E.balP.x,E.balP.y-0.3,E.balP.z);pa.needsUpdate=true;E.tali.geometry.computeBoundingSphere()}}
 function arahSenjata(d,o){if(FW.on)d.copy(o.armR).cross(o.right).normalize().addScaledVector(o.armR,0.55);
  else if(swingT>0){const u=1-swingT/0.45;d.copy(o.fwd).multiplyScalar(Math.sin(u*Math.PI)*1.2+0.3).addScaledVector(_up,Math.cos(u*Math.PI)*1.3)}}
-function eqUpdate(dt,t,moving,fast){const hide=!pl.visible||swim||!!ACT||DRIVE||FLY;EQG.visible=!hide;if(hide){EQS.balInit=false;return}
+function eqUpdate(dt,t,moving,fast){if(AD&&AD.kedip)AD.kedip(dt);const hide=!pl.visible||swim||!!ACT||DRIVE||FLY;EQG.visible=!hide;if(hide){EQS.balInit=false;return}
  if(swingT>0&&EQS.o.w&&!FW.on)swingT-=dt;alatPasang(EQS,DIRI,{pegang:!!HELD,arah:arahSenjata},dt,t,moving,fast);
  if(RS.cosOn.includes('jejak')&&RS.cos.includes('jejak')&&moving&&Math.random()<(fast?0.7:0.25)){const s=new THREE.Sprite(spkM.clone());s.material.color.setHSL(Math.random(),0.9,0.6);s.position.set(pl.position.x+(Math.random()-.5)*0.5,pl.position.y+0.2+Math.random()*0.4,pl.position.z+(Math.random()-.5)*0.5);s.scale.setScalar(0.45);scene.add(s);TRAIL.push({s,t:0})}
  for(let i=TRAIL.length-1;i>=0;i--){const q=TRAIL[i];q.t+=dt;q.s.position.y+=dt*0.4;q.s.material.opacity=Math.max(0,1-q.t/1.1);if(q.t>1.1){scene.remove(q.s);q.s.material.dispose();TRAIL.splice(i,1)}}}
