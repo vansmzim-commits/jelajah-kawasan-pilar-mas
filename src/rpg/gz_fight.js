@@ -155,7 +155,8 @@ function bUI(){if(!B)return;const m=B.m,w=eqOf('w'),mg=w&&w.magic,pc=RS.pot.keci
  const tn=$('bTurn');tn.textContent=B.over?'':B.turn==='intro'?'⚔️ BERSIAP…':B.turn==='p'?(B.busy?'⚔️ MENYERANG…':'GILIRANMU · pilih jurus'):'⚠️ GILIRAN MONSTER';tn.classList.toggle('m',B.turn==='m');tn.style.display=B.over?'none':''}
 
 /* ---------- mulai & akhiri ---------- */
-function battle(m){if(B||m.dead||DRIVE||FLY||ACT)return;
+function battle(m,ok){if(B||m.dead||DRIVE||FLY||ACT)return;
+ if(!ok&&!m.d.boss&&!m.d.train&&m.d.lv>RS.lv+4)return say('⚠️ '+m.name+' · Lv '+m.d.lv,`Monster ini jauh lebih kuat darimu (levelmu ${RS.lv}). Tempat berburu yang pas untukmu ada di <b>🎒 Tas → 📜 Misi</b>. Tetap mau melawan?`,[{t:'Nanti saja',p:1},{t:'Tetap lawan! ⚔️',f:()=>battle(m,true)}]);
  const pn0=m.d.tier?partyPeers(m).length:0;
  if(m.d.req&&RS.lv<m.d.req-(pn0?4:0))return say(m.name+' 👑',`Sarang ini untuk ksatria <b>Level ${m.d.req}</b> ke atas (levelmu ${RS.lv}).${pn0?'':' Kalau ada teman yang sedang bertarung di sini, kamu boleh membantu mulai <b>Level '+(m.d.req-4)+'</b>.'}<br><br>👥 Boss ini disarankan dilawan bersama <b>${m.d.party}+ pemain</b>.`,[{t:'Siap, aku latihan dulu!',p:1}]);
  if(m.t==='raja'&&RS.lv<6)return say('Raja Gumpal 👑','HOHOHO! Kamu masih terlalu kecil, ksatria cilik! Kembalilah saat sudah <b>Level 6</b>!',[{t:'Aku pasti kembali!',p:1}]);
@@ -317,7 +318,7 @@ function camTick(dt){if(!B)return;const m=B.m,pp=pl.position,mp=new THREE.Vector
 
 /* ---------- detak utama tempur ---------- */
 let ptT=0;
-function fightTick(dt,t){fxUpdate(dt);t0Update(HS>0?dt*0.1:dt);if(HS>0)HS-=dt;lairTick(dt,t);if(!B){if(STUNG)stunFX(false);return}FT_+=dt;fqRun();minTick(dt);
+function fightTick(dt,t){fxUpdate(dt);t0Update(HS>0?dt*0.1:dt);if(HS>0)HS-=dt;lairTick(dt,t);huntTick();if(!B){if(STUNG)stunFX(false);return}FT_+=dt;fqRun();minTick(dt);
  ptT-=dt;if(ptT<=0){ptT=0.25;partyTick()}if(B&&B.m.d.tier&&B.hp<=0&&!B.busy&&!B.over&&B.turn==='p')fWin();if(!B)return;
  if(QON){QT-=dt;$('bQt').style.width=Math.max(0,QT/15*100)+'%';if(QT<=0)answer(-1,QO,null)}
  poseTick(dt);camTick(dt)}
