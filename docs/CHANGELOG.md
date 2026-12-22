@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.3.0 (23 Desember 2026)
+- Tata letak kawasan Pilar Mas dirapikan mengikuti foto udara: promenade dari Rumah Adela ke bundaran air mancur, lalu lurus ke gerbang.
+- Bangunan menghadap jalan: masjid, kedai, cafeteria, Gedung Praktek GHS, Kantor GHS, dan saung bambu.
+- Bangunan yang kurang ditambahkan: kantor, gudang & bengkel Hydro, joglo, kelas HD Star, cafe & resto, toilet, menara air, garasi, kamar bilas & ganti, saung kolam, pasar seni, dan lain-lain.
+- Pagar kawasan, tembok parkiran/kolam, jalan depan, dan halaman selatan tersambung dan tidak bisa ditembus. Jalan masuk hanya lewat gerbang.
+- Alas paving, aspal, rumput, petak taman, lampu, bangku, papan arah, serta pohon dan kelapa yang lebih rinci.
+- Sarang Rawa Plastik & Benteng Asap serta tempat berburu Taman Botol, Rawa Oli, dan Bukit Asap digeser supaya tidak menutup jalan.
+
 ## v2.2.0 (23 Des 2026)
 - Pengaturan **Grafik** dan **Efek visual**, masing-masing Tinggi atau Normal (menu awal dan Tas → Profil → Pengaturan). Disimpan per perangkat; HP yang lebih lemah mulai dari Normal.
 - 18 jurus job dan semua serangan memakai efek baru: api, asap, percikan, petir bercabang, lingkaran sihir, retakan tanah, dan cahaya.
