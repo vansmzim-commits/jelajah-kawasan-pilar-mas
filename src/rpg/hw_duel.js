@@ -27,7 +27,7 @@ ACH.push(['duel1','Ksatria Sportif','🤝','Selesaikan 1 duel dengan pemain lain
  ['duel25','Juara Gelanggang','🏆','Menangkan 25 duel',()=>(RS.st.duelw||0)>=25]);
 
 /* ---------- gelanggang: tiga ring supaya beberapa pasangan bisa berduel bersamaan ---------- */
-const RINGS=[[-39,119],[-22,119],[-5,119]];
+const RINGS=[[-38,124.5],[-21,124.5],[-4,124.5]];
 {const M=new THREE.Matrix4(),O=new THREE.Object3D(),inst=(g,m,list,sh)=>{const q=new THREE.InstancedMesh(g,m,list.length);list.forEach(([x,y,z,s=1,ry=0,c],i)=>{O.position.set(x,y,z);O.scale.setScalar(s);O.rotation.set(0,ry,0);O.updateMatrix();q.setMatrixAt(i,O.matrix);if(c!==undefined)q.setColorAt(i,new THREE.Color(c))});q.frustumCulled=false;q.castShadow=!!sh;q.receiveShadow=!sh;scene.add(q);return q};
  const rata=(r0,r1)=>{const g=new THREE.RingGeometry(r0,r1,56);g.rotateX(-Math.PI/2);return g},W3=0xffffff,C=[0x1e3f86,0x8a2346,0x1f6b4f];
  inst(rata(0.01,6),new THREE.MeshLambertMaterial({color:W3}),RINGS.map(([x,z],i)=>[x,0.05,z,1,0,C[i]]));

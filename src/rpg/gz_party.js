@@ -20,9 +20,9 @@ Object.assign(MT,{
   intro:'🏭 <b>Kaisar Asap</b> bangkit dari bentengnya! Pasukan Kaleng siap tempur!',
   tip:'Kaisar Asap kalah! <b>Jangan membakar sampah</b>: asapnya bikin sesak napas. Pilah sampah dan bawa ke bank sampah.'}});
 const TIERB=[// lokasi sarang (dicari titik lapang terdekat saat game dimuat)
- {t:'ratu',x:-25,z:-25,nm:'Rawa Plastik',c:0x22d3ee,c2:0xf472b6,where:'di lapangan parkir utara'},
+ {t:'ratu',x:-17,z:-16,nm:'Rawa Plastik',c:0x22d3ee,c2:0xf472b6,where:'di lapangan parkir utara'},
  {t:'naga',x:182,z:-76,nm:'Lembah Limbah',c:0x84cc16,c2:0x7c3aed,where:'Kota Petualang, selatan Arena'},
- {t:'kaisar',x:20,z:140,nm:'Benteng Asap',c:0xf97316,c2:0x9ca3af,where:'alun-alun selatan, dekat Kantor Pilar Mas'}];
+ {t:'kaisar',x:61,z:155,nm:'Benteng Asap',c:0xf97316,c2:0x9ca3af,where:'ujung timur halaman selatan, setelah Masjid Jami'}];
 ACH.push(['ratu','Penakluk Ratu Plastik','🎐','Kalahkan Ratu Plastik',()=>(RS.st.b_ratu||0)>=1],
  ['naga','Pemburu Naga Limbah','🐉','Kalahkan Naga Limbah',()=>(RS.st.b_naga||0)>=1],
  ['kaisar','Pahlawan Udara Bersih','🏭','Kalahkan Kaisar Asap',()=>(RS.st.b_kaisar||0)>=1],

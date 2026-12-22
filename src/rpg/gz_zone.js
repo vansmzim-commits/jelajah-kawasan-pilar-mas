@@ -12,10 +12,10 @@ Object.assign(MT,{
  asap:{n:'Gumpalan Asap',lv:24,hp:175,atk:31,xp:400,koin:62,say:['menyembur asap pedih','berputar jadi puting beliung','menutupi pandanganmu'],tip:'Membakar sampah menghasilkan asap beracun. Lebih baik <b>pilah, olah jadi kompos, dan daur ulang</b>.'}});
 const HUNT=[
  {nm:'Padang Latihan',x:128,z:-118,a:1,b:7,c:0x86efac,where:'dekat gerbang Kota Petualang',old:true},
- {nm:'Taman Botol',x:-76,z:0,a:8,b:12,c:0x7dd3fc,t:['botol','botol','kardus','botol','kardus','botol'],where:'sisi barat kawasan'},
+ {nm:'Taman Botol',x:-63,z:86,a:8,b:12,c:0x7dd3fc,t:['botol','botol','kardus','botol','kardus','botol'],where:'halaman Cafe & Resto, barat daya kawasan'},
  {nm:'Lorong Kardus',x:110,z:60,a:12,b:16,c:0xfbbf24,t:['kardus','ban','kardus','ban','ban','kardus','ban'],where:'timur, dekat kolam'},
- {nm:'Rawa Oli',x:-88,z:-84,a:16,b:20,c:0x94a3b8,t:['ban','oli','oli','baterai','oli','ban','oli'],where:'barat laut kawasan'},
- {nm:'Bukit Asap',x:47,z:115,a:20,b:26,c:0xf87171,t:['baterai','asap','baterai','asap','asap','baterai','asap'],where:'tenggara, dekat Benteng Asap'}];
+ {nm:'Rawa Oli',x:-19,z:-73,a:16,b:20,c:0x94a3b8,t:['ban','oli','oli','baterai','oli','ban','oli'],where:'taman utara, dekat Saung Mini Zoo'},
+ {nm:'Bukit Asap',x:61,z:127,a:20,b:26,c:0xf87171,t:['baterai','asap','baterai','asap','asap','baterai','asap'],where:'tenggara, dekat Benteng Asap'}];
 
 /* ---------- model monster baru ---------- */
 /* ---------- papan & monster tiap tempat ---------- */
