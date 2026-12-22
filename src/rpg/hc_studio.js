@@ -84,7 +84,7 @@ function foto(A,K,cvs,W=160){const f=2;if(!RT||RT.width!==W*f){RT&&RT.dispose();
 function fotoCfg(cfg,K,cvs,W){const A=AVA.bangun(cfg,{q:.6,tex:512,thumb:1});if(!A)return false;A.A.Idle.play();A.mx.update(.3);foto(A,K,cvs,W);A.buang();return true}
 // potret di kartu layar awal
 function potret(){const p=id('avp');if(!p||!AVA.siap())return;S=S||panggung();const d=avaCfg();fotoCfg(d||AVA.JADI[1][1],{m:.0,h:.62,a:.28},p,120);window.__muka($('sav'))}
-function kartu(){const ada=!!avaCfg();if(!id('avo'))return;id('avo').textContent=ada?'Ubah':'Buat avatar';id('avt').textContent=ada?'Avatar buatanmu':'Buat avatar sendiri';id('avs').textContent=ada?(CHAR==='kustom'?'Sedang dipakai':'Tersimpan. Pilih “Avatarku” di bawah untuk memakainya.'):'Atur wajah, mata, alis, rambut, warna, sampai bajunya.'}
+function kartu(){const ada=!!avaCfg();if(!id('avo'))return;id('avo').textContent=ada?'Ubah':'Buat avatar';id('avt').textContent=ada?'Avatar buatanmu':'Buat avatar sendiri';id('avs').textContent=ada?(CHAR==='kustom'?'Sedang dipakai':'Tersimpan. Pilih “Avatarku” di Karakter keluarga untuk memakainya.'):'Atur wajah, mata, alis, rambut, warna, sampai bajunya.'}
 
 /* ---------- mengubah pilihan ---------- */
 function ubah(k,v,terus){if(c[k]===v)return;if(!terus||last.k!==k){riw.push(Object.assign({},c));if(riw.length>40)riw.shift()}last={k};c[k]=v;
@@ -137,7 +137,7 @@ function buka(){if(buka_)return;if(ACT||DRIVE||FLY||B||RIDE.on){id('avs').textCo
  document.body.classList.add('studio');tab=d?TABS[2]:TABS[0];isiPanel();const K=KAM[tab.cam];bangunUlang(true);Object.assign(kk,bidik(av,K));id('st-ok').focus({preventScroll:true})}
 function bangunUlang(penuh){const A=AVA.bangun(c,penuh?{studio:1}:{q:.8,tex:512});let w=0,n='Idle';if(av){n=av.cur||'Idle';w=av.A[n]?av.A[n].time:0;av.buang()}av=A;S.putar.add(A.m);A.A[n].play();A.A[n].time=w;A.cur=n;A.mx.update(0)}
 const main_=(n)=>{if(av.cur===n)return;const a=av.A[n],b=av.A[av.cur];a.reset().play();b&&b.crossFadeTo(a,.2,false);av.cur=n};
-function simpan(){SFX.lvl?SFX.lvl():0;RS.av=AVA.kode(c);rsave(true);CHAR='kustom';try{localStorage.setItem('pilarmas-karakter','kustom')}catch(e){}applyChar();id('st-tanya').hidden=true;id('st-ok').disabled=true;id('st-ok').textContent='Tersimpan';pindah(TABS[0]);tab=TABS[0];sapa=1.7;awal=RS.av;if(window.__mpSend)window.__mpSend(true)}
+function simpan(){SFX.lvl?SFX.lvl():0;RS.av=AVA.kode(c);delete RS.avo;rsave(true);CHAR='kustom';try{localStorage.setItem('pilarmas-karakter','kustom')}catch(e){}applyChar();id('st-tanya').hidden=true;id('st-ok').disabled=true;id('st-ok').textContent='Tersimpan';pindah(TABS[0]);tab=TABS[0];sapa=1.7;awal=RS.av;if(window.__mpSend)window.__mpSend(true)}
 function tutup(){if(sapa>0)return keluar();if(AVA.kode(c)!==awal&&riw.length){id('st-tanya').hidden=false;id('st-simpan').focus();return}keluar()}
 function keluar(){buka_=false;sapa=0;document.body.classList.remove('studio');id('st-ok').disabled=false;id('st-ok').textContent='Simpan avatar';tq=[];if(av){av.buang();av=null}R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight);potret();charList();if(!started)$('go').scrollIntoView({block:'nearest'})}
 

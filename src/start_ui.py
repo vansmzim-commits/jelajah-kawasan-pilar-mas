@@ -27,8 +27,8 @@ CSS = r"""
 #nick:focus{outline:none;border-color:#d9a521;background:#fff}
 #sprof{display:flex;gap:6px;flex-wrap:wrap;font:800 12.5px Nunito,sans-serif}
 #sprof span{background:#eef3fa;border-radius:20px;padding:4px 10px}#sprof .lv{background:#10335f;color:#ffd76a}
-#chars{display:flex!important;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;max-height:none!important;padding:2px 2px 8px!important;scrollbar-width:thin}
-#chars button{flex:none;width:96px;scroll-snap-align:start;background:#f2f6fb!important;border:2px solid #dfe6f0!important;color:#10335f!important;min-height:78px}
+#chars{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))!important;gap:8px!important;max-height:none!important;overflow:visible!important}
+#chars button{background:#f2f6fb!important;border:2px solid #dfe6f0!important;color:#10335f!important;min-height:78px}
 #chars button.on{border-color:#d9a521!important;background:#fff6dc!important;box-shadow:0 0 0 2px #d9a521 inset}
 #chars small{color:#6b7f9c!important}#chars .av{width:30px!important;height:30px!important}
 .mrow{display:flex;align-items:center;gap:10px}
@@ -64,6 +64,17 @@ CSS = r"""
 .akbtn{min-height:50px;border:0;border-radius:14px;background:#d9a521;color:#10335f;font:900 16px Nunito,sans-serif;cursor:pointer;padding:6px 12px}.akbtn.alt{background:#eef3fa}.akbtn:disabled{opacity:.6}#aklupa{border:0;background:none;color:#10335f;font:800 13px Nunito,sans-serif;text-decoration:underline;min-height:40px;cursor:pointer}
 .akcode{display:block;text-align:center;font:900 28px/1.2 ui-monospace,monospace;letter-spacing:.06em;background:#fff6dc;border:2px dashed #d9a521;border-radius:14px;padding:14px 6px;user-select:all;-webkit-user-select:all}
 @media(max-height:430px){#akd{padding:6px}#akd .akc{width:min(620px,100%);padding:10px 14px}#akd form:not([hidden]){gap:6px}#akd input,.akbtn{min-height:42px}}
+#start .box,.sx,.card2{grid-template-columns:minmax(0,1fr)}#start .box{overflow-x:hidden}#sprof{min-width:0}#sprof span{overflow-wrap:anywhere}
+@media(min-width:820px){#start .box{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+#klgb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#eef3fa;border:0;border-radius:16px;padding:10px 12px;color:#10335f;cursor:pointer;font-family:Nunito,sans-serif}#klgb.on{background:#fff6dc}
+#klgb>i{flex:none;font-style:normal;font-size:26px;width:44px;text-align:center}#klgb span{flex:1;min-width:0}#klgb b{display:block;font:900 15px/1.25 Nunito,sans-serif}#klgb small{display:block;font:700 12.5px/1.35 Nunito,sans-serif;color:#3f5878}
+#klgb em{flex:none;font:900 14px Nunito,sans-serif;border:2px solid #10335f;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;padding:0 12px}
+#klg{position:fixed;inset:0;z-index:200;display:none;background:rgba(6,18,38,.72);padding:12px;overflow:auto;pointer-events:auto;touch-action:auto}#klg.on{display:grid;place-items:center}
+.klc{width:min(620px,100%);box-sizing:border-box;background:#fff;color:#10335f;border-radius:20px;padding:16px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:Nunito,sans-serif}
+.klc [hidden]{display:none!important}.klc h3{margin:0;font:900 20px Nunito,sans-serif}.klc p{margin:0;font:700 14px/1.45 Nunito,sans-serif;color:#51647f}.klc p:empty{display:none}.klc #klge{color:#b42318;font-weight:800}
+#klgx{width:44px;height:44px;border:0;background:#eef3fa;border-radius:12px;color:#10335f;font-size:16px;cursor:pointer}
+#klgf,#klgd{display:grid;gap:10px}#klgf label{display:grid;gap:4px;font:800 13px Nunito,sans-serif}#klgk{width:100%;box-sizing:border-box;min-height:46px;font:800 16px Nunito,sans-serif;padding:8px 12px;border:2px solid #c3cfdf;border-radius:12px;background:#f5f8fc;color:#10335f;user-select:text;-webkit-user-select:text}#klgk:focus{outline:none;border-color:#d9a521;background:#fff}
+#klgq{justify-self:start;border:0;background:none;color:#10335f;font:800 13px Nunito,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
 @media(max-width:420px){.feat{grid-template-columns:1fr}.emb{width:48px;height:48px}}
 """
 HTML = r"""<div id="start"><div class="box">
@@ -81,16 +92,20 @@ HTML = r"""<div id="start"><div class="box">
 <div class="who"><i id="sav"></i><label><input id="nick" maxlength="16" placeholder="Tulis namamu" aria-label="Nama pemain" autocomplete="off"><span id="sprof"></span></label></div>
 <input id="rcode" type="hidden" value="">
 <button type="button" id="avk"><canvas id="avp" width="2" height="2"></canvas><span><b id="avt">Buat avatar sendiri</b><small id="avs">Atur wajah, mata, alis, rambut, warna, sampai bajunya.</small></span><i id="avo">Buat avatar</i></button>
-<h2>ATAU PILIH KARAKTER</h2><div id="mp"><div id="chars"></div></div>
+<button type="button" id="klgb"><i aria-hidden="true">👨‍👩‍👧</i><span><b>Karakter keluarga</b><small id="klgt">Khusus keluarga, perlu kode.</small></span><em id="klgi">🔒 Buka</em></button>
 <details id="mdet"><summary><span>Misi divisi</span><span class="mbar"><i id="mbar" style="width:0"></i></span><span id="mcount">0/5</span></summary><ul id="mlist"></ul></details>
 <div id="trow">Waktu <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <div id="petrow">Peliharaan 🐱 <button data-p="1">Tampil</button><button data-p="0">Sembunyi</button></div>
 <div id="sndrow"><button type="button" data-s="vm">🎵 Musik</button><button type="button" data-s="ve">🔊 Efek</button></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.0.1 · Pet & monster tampil baru: halus dan detail</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.1.0 · Karakter keluarga terkunci, pet & monster baru</div></div>
 </div>
 </div></div>
+<div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
+<div class="akh"><h3 id="klgj">Karakter keluarga</h3><button type="button" id="klgx" aria-label="Tutup">✕</button></div><p id="klgp"></p>
+<form id="klgf"><label>Kode keluarga<input id="klgk" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" required></label><p id="klge" role="alert"></p><button id="klgo" class="akbtn" type="submit">Buka karakter</button></form>
+<div id="klgd" hidden><div id="chars"></div><button type="button" id="klgq">Kunci lagi di sini</button></div></div></div>
 <div id="akd" role="dialog" aria-modal="true" aria-labelledby="akj"><div class="akc">
 <form id="akform" autocomplete="on"><div class="akh"><h3 id="akj"></h3><button type="button" id="akx" aria-label="Tutup">✕</button></div>
 <div class="aktab"><button type="button" id="akt1">Masuk</button><button type="button" id="akt2">Daftar</button></div>
