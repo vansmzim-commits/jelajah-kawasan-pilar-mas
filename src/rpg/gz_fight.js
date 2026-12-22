@@ -275,7 +275,11 @@ function fightMon(m,dt,t){const g=m.g,b=g.userData.body;m.lb.visible=false;if(!M
 
 /* ---------- pose pemain (dipanggil tiap frame, setelah animasi bawaan) ---------- */
 const _qa=new THREE.Quaternion(),_qp=new THREE.Quaternion(),_qr=new THREE.Quaternion();
-function boneRot(bn,axis,ang){if(!bn||!ang)return;bn.parent.getWorldQuaternion(_qp);_qr.setFromAxisAngle(axis,ang);_qa.copy(_qp).invert().multiply(_qr).multiply(_qp);bn.quaternion.premultiply(_qa);bn.updateMatrixWorld(true)}
+// Animasi bawaan hanya menulis ulang tulang yang nilainya berubah. Karena itu tiap tulang yang
+// diputar di sini dikembalikan dulu di awal frame berikutnya; kalau tidak, putarannya menumpuk
+// (kaki penunggang pet dulu berputar seperti baling-baling).
+const TLG=new Map();rpgLepas=()=>{TLG.forEach((q,b)=>b.quaternion.copy(q));TLG.clear()};
+function boneRot(bn,axis,ang){if(!bn||!ang)return;if(!TLG.has(bn))TLG.set(bn,bn.quaternion.clone());bn.parent.getWorldQuaternion(_qp);_qr.setFromAxisAngle(axis,ang);_qa.copy(_qp).invert().multiply(_qr).multiply(_qp);bn.quaternion.premultiply(_qa);bn.updateMatrixWorld(true)}
 const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
 // P = {k: nama gerak, t: detik}; hasilnya dipakai pemain sendiri dan lawan duel (hw_duel.js)
 function poseHitung(PA,d){PA.t+=d;const k=PA.t;
