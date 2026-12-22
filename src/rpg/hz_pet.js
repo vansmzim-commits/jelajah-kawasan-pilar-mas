@@ -48,7 +48,8 @@ function petObj(){const id=RS.pets.act;if(id==='mochi')return{g:CAT.g,body:CAT.b
 function petShowOnly(){const id=RS.pets.act;CATON=PET_ON&&id==='mochi';CAT.g.visible=CATON;for(const k in PETO)PETO[k].g.visible=PET_ON&&k===id&&!RIDE.on?true:(k===id&&RIDE.on);if(!PET_ON&&RIDE.on)rideOff()}
 
 /* ---------- ikut berjalan (pet selain Mochi) ---------- */
-function petFollow(o,dt,t){const g=o.g,p=pl.position,side=Math.sin(pl.rotation.y+1.9),back=Math.cos(pl.rotation.y+1.9),big=petP().big;
+// pl = badan pemilik pet, big = ukuran pet; dipakai juga untuk pet pemain lain
+function petFollow(o,dt,t,pl=DIRI.root,big=petP().big){const g=o.g,p=pl.position,side=Math.sin(pl.rotation.y+1.9),back=Math.cos(pl.rotation.y+1.9);
  const tx=p.x+side*(big?2.4:1.5),tz=p.z+back*(big?2.4:1.5),dx=tx-g.position.x,dz=tz-g.position.z,d=Math.hypot(dx,dz),dp=Math.hypot(p.x-g.position.x,p.z-g.position.z);
  if(dp>28){const a=pl.rotation.y+Math.PI;for(const r of[2.5,3.5,4.5]){const nx=p.x+Math.sin(a)*r,nz=p.z+Math.cos(a)*r;if(!hit(nx,nz)&&!inPool(nx,nz)){g.position.set(nx,0,nz);break}}}
  let mv=0;if(d>0.6&&dp>(big?2.6:1.7)){const sp=Math.min(16,Math.max(2.2,d*2.6))*dt,m=Math.min(sp,d),vx=dx/d*m,vz=dz/d*m,ok=(x,z)=>!hit(x,z)&&!inPool(x,z);let nx=g.position.x,nz=g.position.z;
@@ -56,8 +57,8 @@ function petFollow(o,dt,t){const g=o.g,p=pl.position,side=Math.sin(pl.rotation.y
   if(nx!==g.position.x||nz!==g.position.z){mv=m/dt;g.position.x=nx;g.position.z=nz;let r=Math.atan2(vx,vz)-g.rotation.y;r=Math.atan2(Math.sin(r),Math.cos(r));g.rotation.y+=r*Math.min(1,dt*10)}
   else if(dp>9&&o.stuck>1.5){g.position.set(p.x-Math.sin(pl.rotation.y)*2,0,p.z-Math.cos(pl.rotation.y)*2);o.stuck=0}o.stuck=mv?0:o.stuck+dt}
  else{let r=Math.atan2(p.x-g.position.x,p.z-g.position.z)-g.rotation.y;r=Math.atan2(Math.sin(r),Math.cos(r));g.rotation.y+=r*Math.min(1,dt*3)}
- g.position.y=groundAt(g.position.x,g.position.z,p.y+0.5);petAnim(o,dt,t,mv)}
-function petAnim(o,dt,t,mv){o.ph+=mv*dt*(petP().big?2.6:5.5);const a=mv>0.3?Math.min(1,mv/4):0;
+ g.position.y=groundAt(g.position.x,g.position.z,p.y+0.5);petAnim(o,dt,t,mv,big)}
+function petAnim(o,dt,t,mv,big=petP().big){o.ph+=mv*dt*(big?2.6:5.5);const a=mv>0.3?Math.min(1,mv/4):0;
  o.legs.forEach((l,i)=>{l.rotation.x=Math.sin(o.ph+(i%2?Math.PI:0)+(i>1?Math.PI/2:0))*0.7*a});
  if(o.body&&!o.cat)o.body.position.y=(o.body.userData.y0??(o.body.userData.y0=o.body.position.y))+Math.abs(Math.sin(o.ph))*0.06*a;
  if(o.tail)o.tail.rotation.y=Math.sin(t/(a?120:400))*0.35;if(o.head&&!o.cat)o.head.rotation.x=Math.sin(t/700)*0.08}
@@ -68,14 +69,14 @@ function rideOn(){const P=petP(),s=petS();if(!P.big||!PET_ON)return;if(s.kn<20){
  if(B||DRIVE||FLY||ACT)return;RIDE.on=true;window.__ride=true;{const o=petObj();o.g.visible=true;if(o.lb)o.lb.visible=false}SFX.pet(P.id);const p=pl.position;burst(p.x,1,p.z,14,0xffd23f,3);toast(P.ic+' Naik '+P.n+'!','Lari lebih cepat tanpa menguras energi. Tekan Turun untuk berhenti.');rideBtnR()}
 function rideOff(){if(!RIDE.on)return;RIDE.on=false;window.__ride=false;{const o=PETO[RS.pets.act];if(o&&o.lb)o.lb.visible=true}if(AD)AD.m.position.y=0;bd.position.y=0;const L=bd.userData.limbs||[];if(L[0])L[0].rotation.x=0;if(L[1])L[1].rotation.x=0;
  const o=PETO[RS.pets.act];if(o){const p=pl.position,a=pl.rotation.y+Math.PI/2;o.g.position.set(p.x+Math.sin(a)*1.8,0,p.z+Math.cos(a)*1.8);if(hit(o.g.position.x,o.g.position.z))o.g.position.set(p.x,0,p.z)}rideBtnR()}
-const _bn={};
+// pose duduk di punggung pet setinggi h
+function poseNaik({root,AD,bd},h){if(AD&&AD.m.visible){AD.m.position.y=h;root.updateMatrixWorld(true);const right=new THREE.Vector3(Math.cos(root.rotation.y),0,-Math.sin(root.rotation.y));
+  for(const[n,a]of[['thigh_l',-1.25],['thigh_r',-1.25],['calf_l',1.35],['calf_r',1.35]])boneRot(tulang(AD,n),right,a)}
+ else{bd.position.y=h;const L=bd.userData.limbs||[];if(L[0])L[0].rotation.x=-1.3;if(L[1])L[1].rotation.x=-1.3}}
 function rideTick(dt,t,moving){const o=petObj(),P=petP();if(!RIDE.on||!o||o.cat)return;
  if(inPool(pl.position.x,pl.position.z)||DRIVE||FLY||ACT){rideOff();return}
  const g=o.g,p=pl.position;g.position.set(p.x,p.y,p.z);g.rotation.y=pl.rotation.y;petAnim(o,dt,t,moving?9:0);
- const h=P.ry+(o.body.position.y-o.body.userData.y0||0);if(AD&&AD.m.visible){AD.m.position.y=h;pl.updateMatrixWorld(true);
-  const right=new THREE.Vector3(Math.cos(pl.rotation.y),0,-Math.sin(pl.rotation.y));['thigh_l','thigh_r','calf_l','calf_r'].forEach(n=>{if(!_bn[n])_bn[n]=AD.m.getObjectByName(n)});
-  boneRot(_bn.thigh_l,right,-1.25);boneRot(_bn.thigh_r,right,-1.25);boneRot(_bn.calf_l,right,1.35);boneRot(_bn.calf_r,right,1.35)}
- else{bd.position.y=h;const L=bd.userData.limbs||[];if(L[0])L[0].rotation.x=-1.3;if(L[1])L[1].rotation.x=-1.3}}
+ const h=P.ry+(o.body.position.y-o.body.userData.y0||0);poseNaik(DIRI,h)}
 
 /* ---------- ikut bertarung ---------- */
 function petCanHelp(){if(!PET_ON||!B||B.m.d.train)return false;return petS().kn>=20}

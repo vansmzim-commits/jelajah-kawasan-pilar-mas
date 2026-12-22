@@ -24,21 +24,24 @@ const roll=v=>Math.max(1,Math.round(v*(0.85+Math.random()*0.3)));
 let swingT=0,hurtT=0,trainCD=0;
 
 /* ---------- perlengkapan tampil di karakter ---------- */
-const EQG=new THREE.Group();EQG.userData.nc=true;scene.add(EQG);
-const EQO={};const EQID={};const COSO={};
+// E = satu set perlengkapan yang terpasang; H = tubuh pemakainya {root,AD,bd}. Dipakai pemain sendiri dan pemain lain (hy_teman.js).
+const setAlat=()=>{const g=new THREE.Group();g.userData.nc=true;scene.add(g);return{g,o:{},id:{},cos:{},tali:null,balP:new THREE.Vector3(),balV:new THREE.Vector3(),balInit:false}};
+const EQS=setAlat(),EQG=EQS.g;
+const DIRI={root:pl,get AD(){return AD},get bd(){return bd}};
 const _v1=new THREE.Vector3(),_v2=new THREE.Vector3(),_v3=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0),_m4=new THREE.Matrix4(),_q=new THREE.Quaternion();
-function eqRefresh(){const want={w:RS.eq.w,helm:RS.eq.helm,zirah:RS.eq.zirah,perisai:RS.eq.perisai,bootL:RS.eq.sepatu,bootR:RS.eq.sepatu};
- for(const k in want){if(EQID[k]===want[k])continue;if(EQO[k]){EQG.remove(EQO[k]);EQO[k]=null}EQID[k]=want[k];if(!want[k])continue;
-  const id=want[k],o=k==='w'?weaponMesh(id):k==='helm'?helmMesh(id):k==='zirah'?armorMesh(id):k==='perisai'?shieldMesh(id):bootMesh(id);o.traverse(q=>{q.userData.nc=true});EQG.add(o);EQO[k]=o}}
-function cosRefresh(){COS.forEach(c=>{const on=RS.cosOn.includes(c.id)&&RS.cos.includes(c.id);if(on&&!COSO[c.id]){const o=cosMesh(c.id);o.traverse(q=>{q.userData.nc=true});EQG.add(o);COSO[c.id]=o}else if(!on&&COSO[c.id]){EQG.remove(COSO[c.id]);delete COSO[c.id]}});
- if(COSO.balon&&!BSTR){BSTR=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xffffff}));EQG.add(BSTR)}if(BSTR)BSTR.visible=!!COSO.balon}
-let BSTR=null;const balP=new THREE.Vector3(),balV=new THREE.Vector3();let balInit=false;
+function alatIsi(E,eq){const want={w:eq.w,helm:eq.helm,zirah:eq.zirah,perisai:eq.perisai,bootL:eq.sepatu,bootR:eq.sepatu};
+ for(const k in want){if(E.id[k]===want[k])continue;if(E.o[k]){E.g.remove(E.o[k]);E.o[k]=null}E.id[k]=want[k];if(!want[k])continue;
+  const id=want[k],o=k==='w'?weaponMesh(id):k==='helm'?helmMesh(id):k==='zirah'?armorMesh(id):k==='perisai'?shieldMesh(id):bootMesh(id);o.traverse(q=>{q.userData.nc=true});E.g.add(o);E.o[k]=o}}
+function kostumIsi(E,ada){COS.forEach(c=>{const on=ada(c.id);if(on&&!E.cos[c.id]){const o=cosMesh(c.id);o.traverse(q=>{q.userData.nc=true});E.g.add(o);E.cos[c.id]=o}else if(!on&&E.cos[c.id]){E.g.remove(E.cos[c.id]);delete E.cos[c.id]}});
+ if(E.cos.balon&&!E.tali){E.tali=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xffffff}));E.g.add(E.tali)}if(E.tali)E.tali.visible=!!E.cos.balon}
+const kostumDipakai=id=>RS.cosOn.includes(id)&&RS.cos.includes(id);
+function eqRefresh(){alatIsi(EQS,RS.eq)}
+function cosRefresh(){kostumIsi(EQS,kostumDipakai)}
 const TRAIL=[];
 // titik pasang tubuh: kepala, dada, tangan, kaki — mengikuti rig Adela atau badan kotak
-const BN={};let bnFor=null;
-function bodyPts(){const o={};const yaw=pl.rotation.y;o.fwd=_v3.set(Math.sin(yaw),0,Math.cos(yaw)).clone();o.right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));pl.updateMatrixWorld(true);
- if(AD&&AD.m.visible){if(bnFor!==AD){bnFor=AD;['head','spine_02','hand_r','hand_l','lowerarm_r','lowerarm_l','foot_l','foot_r'].forEach(n=>BN[n]=AD.m.getObjectByName(n))}
-  const sc=AD.m.scale.x/1.55,gp=n=>BN[n]?BN[n].getWorldPosition(new THREE.Vector3()):pl.position.clone();
+const tulang=(A,n)=>{const b=A.bn||(A.bn={});return n in b?b[n]:(b[n]=A.m.getObjectByName(n)||null)};
+function bodyPts(H=DIRI){const o={},{root,AD,bd}=H;const yaw=root.rotation.y;o.fwd=_v3.set(Math.sin(yaw),0,Math.cos(yaw)).clone();o.right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));root.updateMatrixWorld(true);
+ if(AD&&AD.m.visible){const sc=AD.m.scale.x/1.55,gp=n=>tulang(AD,n)?tulang(AD,n).getWorldPosition(new THREE.Vector3()):root.position.clone();
   o.head=gp('head').addScaledVector(_up,0.29*sc);o.hr=0.26*sc;o.chest=gp('spine_02').addScaledVector(_up,-0.04*sc);o.tw=0.36*sc;o.th=0.4*sc;o.td=0.27*sc;
   o.handR=gp('hand_r');o.handL=gp('hand_l');o.armR=o.handR.clone().sub(gp('lowerarm_r')).normalize();o.armL=o.handL.clone().sub(gp('lowerarm_l')).normalize();o.footL=gp('foot_l');o.footR=gp('foot_r');o.k=0.85*sc;o.H=1.45*sc;return o}
  const s=bd.scale.x,L=bd.userData.limbs||[],w=(ob,x,y,z)=>ob&&ob.parent?ob.localToWorld(new THREE.Vector3(x,y,z)):bd.localToWorld(new THREE.Vector3(x,y,z));
@@ -49,12 +52,13 @@ function bodyPts(){const o={};const yaw=pl.rotation.y;o.fwd=_v3.set(Math.sin(yaw
  o.footL=w(L[0],0,-0.78,0);o.footR=w(L[1],0,-0.78,0);o.k=1.25*s;o.H=2.35*s;return o}
 const _bx=new THREE.Vector3(),_by=new THREE.Vector3(),_bz=new THREE.Vector3();
 function orient(obj,yv,zHint){_by.copy(yv).normalize();_bx.crossVectors(_by,zHint).normalize();if(_bx.lengthSq()<1e-6)_bx.set(1,0,0);_bz.crossVectors(_bx,_by).normalize();_m4.makeBasis(_bx,_by,_bz);obj.quaternion.setFromRotationMatrix(_m4)}
-function eqUpdate(dt,t,moving,fast){const hide=!pl.visible||swim||!!ACT||DRIVE||FLY;EQG.visible=!hide;if(hide){balInit=false;return}
- const o=bodyPts(),yaw=pl.rotation.y;
+// s: {pegang: tangan sedang memegang jajanan, arah(d,o): mengubah arah senjata}
+function alatPasang(E,H,s,dt,t,moving,fast){
+ const o=bodyPts(H),pl=H.root,yaw=pl.rotation.y,EQO=E.o,COSO=E.cos;
  if(EQO.helm){EQO.helm.position.copy(o.head);EQO.helm.rotation.set(0,yaw,0);EQO.helm.scale.setScalar(o.hr)}
  if(EQO.zirah){EQO.zirah.position.copy(o.chest);EQO.zirah.rotation.set(0,yaw,0);EQO.zirah.scale.set(o.tw,o.th,o.td)}
- if(EQO.w){const W_=EQO.w;W_.visible=!HELD;W_.position.copy(o.handR);let d=o.fwd.clone().multiplyScalar(0.9).addScaledVector(_up,0.35).addScaledVector(o.armR,0.55);
-  if(FW.on){d=o.armR.clone().cross(o.right).normalize().addScaledVector(o.armR,0.55)}else if(swingT>0){swingT-=dt;const u=1-swingT/0.45;d=o.fwd.clone().multiplyScalar(Math.sin(u*Math.PI)*1.2+0.3).addScaledVector(_up,Math.cos(u*Math.PI)*1.3)}
+ if(EQO.w){const W_=EQO.w;W_.visible=!s.pegang;W_.position.copy(o.handR);let d=o.fwd.clone().multiplyScalar(0.9).addScaledVector(_up,0.35).addScaledVector(o.armR,0.55);
+  if(s.arah)s.arah(d,o);
   orient(W_,d,o.right);W_.scale.setScalar(o.k);W_.traverse(q=>{if(q.userData.spin)q.rotation.y=t/400})}
  if(EQO.perisai){const S_=EQO.perisai;S_.position.copy(o.handL).addScaledVector(o.right,0.07*o.k).addScaledVector(_up,0.12*o.k);const n=o.right.clone().multiplyScalar(0.8).addScaledVector(o.fwd,0.6).normalize();
   _bz.copy(n);_bx.crossVectors(_up,_bz).normalize();_by.crossVectors(_bz,_bx);_m4.makeBasis(_bx,_by,_bz);S_.quaternion.setFromRotationMatrix(_m4);S_.scale.setScalar(o.k*1.05)}
@@ -64,8 +68,12 @@ function eqUpdate(dt,t,moving,fast){const hide=!pl.visible||swim||!!ACT||DRIVE||
  if(COSO.sayap){const g=COSO.sayap;g.position.copy(o.chest).addScaledVector(o.fwd,-o.td*0.6).addScaledVector(_up,o.th*0.15);g.rotation.set(0,yaw,0);g.scale.setScalar(o.H*0.55);
   const fl=Math.sin(t/(fast?90:220))*(moving?0.5:0.25);g.children.forEach(c=>{c.rotation.y=c.userData.wing*(0.55+fl)})}
  if(COSO.jubah){const g=COSO.jubah;g.position.copy(o.chest).addScaledVector(o.fwd,-o.td*0.58).addScaledVector(_up,o.th*0.45);g.rotation.set(0,yaw,0);const c=g.children[0];c.scale.set(o.tw*1.05,o.H*0.55,1);c.rotation.x=-(moving?(fast?0.75:0.35):0.06)-Math.sin(t/180)*0.05}
- if(COSO.balon){const anc=o.handL.clone(),tgt=pl.position.clone().addScaledVector(o.right,0.5*o.k).addScaledVector(o.fwd,-0.3).add(new THREE.Vector3(0,o.H+0.9,0));if(!balInit){balP.copy(tgt);balV.set(0,0,0);balInit=true}
-  balV.addScaledVector(tgt.clone().sub(balP),dt*14);balV.multiplyScalar(Math.pow(0.08,dt));balP.addScaledVector(balV,dt);COSO.balon.position.copy(balP).add(new THREE.Vector3(0,Math.sin(t/500)*0.1,0));COSO.balon.rotation.set(0,yaw,Math.sin(t/700)*0.15);
-  const pa=BSTR.geometry.attributes.position;pa.setXYZ(0,anc.x,anc.y,anc.z);pa.setXYZ(1,balP.x,balP.y-0.3,balP.z);pa.needsUpdate=true;BSTR.geometry.computeBoundingSphere()}
+ if(COSO.balon){const anc=o.handL.clone(),tgt=pl.position.clone().addScaledVector(o.right,0.5*o.k).addScaledVector(o.fwd,-0.3).add(new THREE.Vector3(0,o.H+0.9,0));if(!E.balInit){E.balP.copy(tgt);E.balV.set(0,0,0);E.balInit=true}
+  E.balV.addScaledVector(tgt.clone().sub(E.balP),dt*14);E.balV.multiplyScalar(Math.pow(0.08,dt));E.balP.addScaledVector(E.balV,dt);COSO.balon.position.copy(E.balP).add(new THREE.Vector3(0,Math.sin(t/500)*0.1,0));COSO.balon.rotation.set(0,yaw,Math.sin(t/700)*0.15);
+  const pa=E.tali.geometry.attributes.position;pa.setXYZ(0,anc.x,anc.y,anc.z);pa.setXYZ(1,E.balP.x,E.balP.y-0.3,E.balP.z);pa.needsUpdate=true;E.tali.geometry.computeBoundingSphere()}}
+function arahSenjata(d,o){if(FW.on)d.copy(o.armR).cross(o.right).normalize().addScaledVector(o.armR,0.55);
+ else if(swingT>0){const u=1-swingT/0.45;d.copy(o.fwd).multiplyScalar(Math.sin(u*Math.PI)*1.2+0.3).addScaledVector(_up,Math.cos(u*Math.PI)*1.3)}}
+function eqUpdate(dt,t,moving,fast){const hide=!pl.visible||swim||!!ACT||DRIVE||FLY;EQG.visible=!hide;if(hide){EQS.balInit=false;return}
+ if(swingT>0&&EQS.o.w&&!FW.on)swingT-=dt;alatPasang(EQS,DIRI,{pegang:!!HELD,arah:arahSenjata},dt,t,moving,fast);
  if(RS.cosOn.includes('jejak')&&RS.cos.includes('jejak')&&moving&&Math.random()<(fast?0.7:0.25)){const s=new THREE.Sprite(spkM.clone());s.material.color.setHSL(Math.random(),0.9,0.6);s.position.set(pl.position.x+(Math.random()-.5)*0.5,pl.position.y+0.2+Math.random()*0.4,pl.position.z+(Math.random()-.5)*0.5);s.scale.setScalar(0.45);scene.add(s);TRAIL.push({s,t:0})}
  for(let i=TRAIL.length-1;i>=0;i--){const q=TRAIL[i];q.t+=dt;q.s.position.y+=dt*0.4;q.s.material.opacity=Math.max(0,1-q.t/1.1);if(q.t>1.1){scene.remove(q.s);q.s.material.dispose();TRAIL.splice(i,1)}}}
