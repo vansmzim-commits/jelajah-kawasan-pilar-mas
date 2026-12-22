@@ -11,7 +11,7 @@ function kena(mult,o={}){if(!B||B.over)return 0;const cr=o.crit||Math.random()<c
  else{const t=o.pierce?null:o.ke&&!o.ke.dead?o.ke:pickTgt();if(t){dmgMin(t,d,cr,c);n=d}else if(B.hp>0)n=dmgMon(d,cr,c,o.s||1,o.pierce)}return n}
 function pusingkan(p){if(!B||B.hp<=0||B.imun>0||Math.random()>=p)return false;B.stun=true;B.imun=B.m.d.boss?3:0;floatTxt('💫 PUSING','#fde68a',monPos().setY(0.4));return true}
 function pulihkan(f){const e=Math.round(enMax()*f);addEn(e);healFX(pl.position);floatTxt('+'+e+' ⚡','#4ade80');return e}
-function partyPulih(){if(B&&B.m.d.tier){B.hl=Math.min(99,B.hl+1);window.__mpSend&&window.__mpSend(true)}}
+function partyPulih(){if(B&&!B.D&&!B.m.d.train){B.hl=Math.min(99,B.hl+1);window.__mpSend&&window.__mpSend(true)}}
 const statusTxt=()=>!B||!B.cd?'':[B.dot&&B.dot.n>0?`${B.dot.ic} ${B.dot.n}`:'',B.jaga>0?'🏰 '+B.jaga:'',B.kuat>0?'🌙 '+B.kuat:'',B.gesit>0?'💨 '+B.gesit:''].filter(Boolean).join(' · ')+' ';
 // dipanggil saat giliran kembali ke pemain
 function giliranBaru(){if(B.D||!B.cd)return;B.gl=(B.gl||0)+1;for(let i=0;i<3;i++)if(B.cd[i]>0)B.cd[i]--;['jaga','kuat','gesit','imun'].forEach(k=>{if(B[k]>0)B[k]--});const p=jobP('pulih');if(p&&RS.en<enMax()){const e=Math.round(enMax()*p);addEn(e);floatTxt('+'+e+' 🌿','#86efac')}}

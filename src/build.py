@@ -118,6 +118,8 @@ R("mpStatus('Masuk room “'+(code||'umum')+'”…')","mpStatus('Menyambungkan 
 R("mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka link game ini dengan kode room yang sama akan muncul di dunia yang sama'+(MP.p2p?' (butuh beberapa detik untuk saling menemukan).':'.'))","mpStatus('Tersambung. Semua pemain otomatis masuk dunia yang sama'+(MP.p2p?' (teman muncul dalam beberapa detik).':'.'))")
 R("var PET_ON=true;",open(D+'/akun.js').read()+"\nvar PET_ON=true;")
 R("mx=px=>6+(px-QX-180)*k,my=py=>6+(py-QY-100)*k;","mx=px=>6+(px-QX-180-MMO[0])*k,my=py=>6+(py-QY-100-MMO[1])*k;")  # MMO = geseran peta kecil di Dunia Seberang
+# v2.4: tanpa font Georgia tulisannya lebih lebar dan terpotong, jadi dibatasi selebar kanvas
+R("g.strokeText('RAJA COFFEE PILAR MAS',w/2,100);g.fillStyle='#e11d2e';g.fillText('RAJA COFFEE PILAR MAS',w/2,100)","g.strokeText('RAJA COFFEE PILAR MAS',w/2,100,w-24);g.fillStyle='#e11d2e';g.fillText('RAJA COFFEE PILAR MAS',w/2,100,w-24)")
 R("sun.target.position.set(q.x,0,q.z)}applyDay(dt,p);","sun.target.position.set(q.x,0,q.z)}applyDay(dt,p);rpgSky&&rpgSky(dt,t,p);")
 open(D+'/../game/index.html','w').write(src)
 print('ok',len(src))

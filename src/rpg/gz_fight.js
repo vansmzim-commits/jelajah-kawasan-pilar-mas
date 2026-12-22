@@ -141,44 +141,45 @@ addEventListener('keydown',e=>{if(!B||B.over)return;const k={Digit1:'atk',Digit2
 function banner(t,cls=''){const b=$('bBan');b.className='';b.textContent=t;void b.offsetWidth;b.className='go '+cls}
 function blog(h){$('bLog').innerHTML=h}
 function bUI(){if(!B)return;if(B.D)return duelUI();const m=B.m,w=eqOf('w'),mg=w&&w.magic,pc=RS.pot.kecil+RS.pot.besar+RS.pot.super;
- $('bE').classList.toggle('boss',!!m.d.boss);$('bEi').textContent=m.d.boss?'👑':m.d.train?'🎯':'👾';$('bEn').textContent=m.name;$('bEl').textContent=(m.d.boss?'BOSS · ':'')+'Lv '+m.d.lv;
+ $('bE').classList.toggle('boss',!!m.d.boss);$('bEi').textContent=m.d.boss?'👑':m.d.train?'🎯':'👾';$('bEn').textContent=m.name;$('bEl').textContent=(m.d.ket?'KETUA · ':m.d.boss?'BOSS · ':'')+'Lv '+m.d.lv;
  const hp=Math.max(0,B.hp)/B.mx*100;$('bEh').style.width=hp+'%';$('bEg').style.width=hp+'%';$('bEt').textContent=Math.max(0,B.hp)+' / '+B.mx;const al=minsAlive();$('bSt').textContent=(B.stun?'💫 Pusing: tidak bisa menyerang 1 giliran. ':'')+statusTxt()+(al.length?`🛡️ ${al.length} anak buah melindungi boss (kerusakan ½). Kalahkan mereka dulu atau pakai 💡 Pintar!`:'');
  BUI.classList.toggle('mins',B.mins.length>0);const mn=$('bMin');if(B.mins.length){const cur=pickTgt();mn.style.display='';mn.innerHTML=`<button type="button" class="mc ${!cur?'on':''}" data-t="-2">👑 Boss</button>`+B.mins.map(o=>`<button type="button" class="mc ${o.dead?'dd':''} ${cur===o?'on':''}" data-t="${o.i}" ${o.dead?'disabled':''}>${MT[o.t].ic||'🥫'}<i><b style="width:${Math.max(0,o.hp)/o.mx*100}%"></b></i></button>`).join('')}else{mn.style.display='none';mn.innerHTML=''}
- const pt=[...B.pt.values()];$('bPty').innerHTML=pt.length?'👥 Party: '+pt.map(o=>`<span class="${o.live?'':'off'}">${esc(o.n)} ⚡${o.h}%</span>`).join(' · '):(m.d.tier?'👥 Sendirian. Ajak teman melawan boss ini!':'');$('bPty').style.display=(pt.length||m.d.tier)?'':'none';$('bPty').classList.toggle('solo',!pt.length);
+ const pt=[...B.pt.values()];$('bPty').innerHTML=pt.length?'👥 Party: '+pt.map(o=>`<span class="${o.live?'':'off'}">${esc(o.n)} ⚡${o.h}%</span>`).join(' · '):(m.d.boss?'👥 Sendirian. Ajak teman melawan musuh ini!':'');$('bPty').style.display=(pt.length||m.d.boss)?'':'none';$('bPty').classList.toggle('solo',!pt.length);
  const en=RS.en/enMax()*100;$('bPh').style.width=en+'%';$('bPg').style.width=en+'%';$('bPt').textContent='⚡ '+Math.round(RS.en)+' / '+enMax();$('bPb').classList.toggle('low',en<25);
  $('bPa').innerHTML='Lv<b>'+RS.lv+'</b>';$('bPn').textContent=(MP&&MP.nick)||'Ksatria';$('bPx').textContent=(RS.job?JOBBY[RS.job].ic+' ':'')+'⚔️ '+atkV()+' serang · 🛡️ '+defV()+' tahan';
  const A=BUI.querySelector('.atk');A.querySelector('i').textContent=w?w.ic:'👊';A.querySelector('span').textContent=w?'Serang':'Pukul';
  const S=BUI.querySelector('.sp');S.querySelector('i').textContent=mg?'✨':'💦';S.querySelector('span').textContent=mg?'Sihir':'Semprot';
- $('bPc').textContent=pc;const lock=B.busy||B.turn!=='p'||B.over;BUI.querySelectorAll('.sk').forEach(b=>{const k=b.dataset.k;b.disabled=lock||(k==='sp'&&RS.en<12)||(k==='pot'&&!pc)});jurusUI(lock);$('bRun').disabled=lock;$('bSk').style.visibility=$('bRun').style.visibility=B.over?'hidden':'';
+ $('bPc').textContent=m.d.train?pc:Math.min(pc,maxPot(m)-(B.pm||0));const lock=B.busy||B.turn!=='p'||B.over;BUI.querySelectorAll('.sk').forEach(b=>{const k=b.dataset.k;b.disabled=lock||(k==='sp'&&RS.en<12)||(k==='pot'&&(!pc||B.pm>=maxPot(m)))});jurusUI(lock);$('bRun').disabled=lock;$('bSk').style.visibility=$('bRun').style.visibility=B.over?'hidden':'';
  const tn=$('bTurn');tn.textContent=B.over?'':B.turn==='intro'?'⚔️ BERSIAP…':B.turn==='p'?(B.busy?'⚔️ MENYERANG…':'GILIRANMU · pilih jurus'):'⚠️ GILIRAN MONSTER';tn.classList.toggle('m',B.turn==='m');tn.style.display=B.over?'none':''}
 
 /* ---------- mulai & akhiri ---------- */
-function battle(m,ok){if(B||m.dead||DRIVE||FLY||ACT)return;
+function battle(m,ok,bt=0){if(B||m.dead||DRIVE||FLY||ACT)return;
  if(!ok&&!m.d.boss&&!m.d.train&&m.d.lv>RS.lv+4)return say('⚠️ '+m.name+' · Lv '+m.d.lv,`Monster ini jauh lebih kuat darimu (levelmu ${RS.lv}). Tempat berburu yang pas untukmu ada di <b>🎒 Tas → 📜 Misi</b>. Tetap mau melawan?`,[{t:'Nanti saja',p:1},{t:'Tetap lawan! ⚔️',f:()=>battle(m,true)}]);
- const pn0=m.d.tier?partyPeers(m).length:0;
+ const pn0=m.d.train?0:partyPeers(m).length;
  if(m.d.req&&RS.lv<m.d.req-(pn0?4:0))return say(m.name+' 👑',`Sarang ini untuk ksatria <b>Level ${m.d.req}</b> ke atas (levelmu ${RS.lv}).${pn0?'':' Kalau ada teman yang sedang bertarung di sini, kamu boleh membantu mulai <b>Level '+(m.d.req-4)+'</b>.'}<br><br>👥 Boss ini disarankan dilawan bersama <b>${m.d.party}+ pemain</b>.`,[{t:'Siap, aku latihan dulu!',p:1}]);
- if(m.t==='raja'&&RS.lv<6)return say('Raja Gumpal 👑','HOHOHO! Kamu masih terlalu kecil, ksatria cilik! Kembalilah saat sudah <b>Level 6</b>!',[{t:'Aku pasti kembali!',p:1}]);
+ if(m.t==='raja'&&RS.lv<6&&!pn0)return say('Raja Gumpal 👑','HOHOHO! Kamu masih terlalu kecil, ksatria cilik! Kembalilah saat sudah <b>Level 6</b>!',[{t:'Aku pasti kembali!',p:1}]);
  if(RS.en<5&&!m.d.train)return say('Energi habis 😴','Kamu terlalu capek untuk bertarung. Jajan, minum ramuan, atau istirahat gratis di <b>Wisma Bintang</b> dulu ya!',[{t:'Oke',p:1}]);
+ if(!ok&&m.d.boss&&!pn0)return ajakan(m);
  closeDlg();if(PANEL)closePanel();const p=pl.position,g=m.g.position;
  // atur jarak tarung
  const want=m.d.tier?6.6:m.d.boss?4.6:m.static?2.4:2.9;let dx=p.x-g.x,dz=p.z-g.z,dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;
  if(pn0){const a=(pn0%2?1:-1)*Math.ceil(pn0/2)*0.62,c=Math.cos(a),sn=Math.sin(a);[dx,dz]=[dx*c-dz*sn,dx*sn+dz*c]}const nx=g.x+dx*want,nz=g.z+dz*want;if(!hit(nx,nz,p.y)){p.x=nx;p.z=nz}
  const face=Math.atan2(g.x-p.x,g.z-p.z);pl.rotation.y=face;if(!m.static)m.g.rotation.y=Math.atan2(p.x-g.x,p.z-g.z);
  B={m,hp:m.d.hp,mx:m.d.hp,stun:false,busy:true,turn:'intro',over:false,face,px:p.x,pz:p.z,mx0:g.x,mz0:g.z,side:Math.sign(Math.sin(yaw-face+Math.PI))||1,
-  myD:0,pt:new Map(),sid:Math.random().toString(36).slice(2,8),mins:[],tgt:-1,aim:null,bt:0,cd:[0,0,0],dot:null,jaga:0,kuat:0,gesit:0,imun:0,hl:0};m.bx=g.x;m.bz=g.z;B.mins=mkMins(m);if(m.d.tier){partyTick();window.__mpSend&&window.__mpSend(true)}
+  myD:0,pt:new Map(),sid:Math.random().toString(36).slice(2,8),mins:[],tgt:-1,aim:null,bt:0,cd:[0,0,0],dot:null,jaga:0,kuat:0,gesit:0,imun:0,hl:0};m.bx=g.x;m.bz=g.z;B.pm=0;B.mins=mkMins(m);if(!m.d.train){for(let i=0;i<bt;i++)bantuMasuk(i);partyTick();window.__mpSend&&window.__mpSend(true)}
  FQ.length=0;FT_=0;MA={k:'roar',t:0};PA={k:'ready',t:0};document.body.classList.add('inbattle');BUI.classList.add('on');$('bRes').classList.remove('on');$('bQ').classList.remove('on');
- camB.init=false;bUI();banner(m.d.boss?'👑 BOSS!':m.d.train?'🎯 LATIHAN':'⚔️ BERTARUNG!',m.d.boss?'b':'');if(!m.d.train)SFX2.roar();
+ camB.init=false;bUI();banner(m.d.ket?'👑 KETUA!':m.d.boss?'👑 BOSS!':m.d.train?'🎯 LATIHAN':'⚔️ BERTARUNG!',m.d.boss?'b':'');if(!m.d.train)SFX2.roar();
  blog(m.d.intro?m.d.intro+(B.mins.length?` (${B.mins.length} anak buah)`:''):m.d.boss?'👑 <b>Raja Gumpal</b> bangkit dari gunungan sampah!':m.d.train?'Boneka latihan tidak akan melawan. Coba semua jurus!':`<b>${m.name}</b> menghadang! Pilih jurusmu.`);
  m.lb.visible=false;petBattleStart();at(0.9,()=>{if(!B)return;B.turn='p';B.busy=false;bUI()})}
 function fRun(){if(B&&B.D)return duelSerah();if(!B||B.busy||B.over)return;const m=B.m;fEnd();toast('Kabur! 🏃','Monster sampah masih berkeliaran…');m.wait=2}
-function fEnd(){const D=B&&B.D,m=D?null:B&&B.m;minsClear();if(AD)AD.m.rotation.x=0;bd.rotation.x=0;bd.position.y=0;if(AD)AD.m.position.y=0;pitch=0.38;B=null;FQ.length=0;FW.on=false;PA=null;MA=null;stunFX(false);document.body.classList.remove('inbattle');BUI.classList.remove('on');$('bQ').classList.remove('on');$('bRes').classList.remove('on');
+function fEnd(){const D=B&&B.D,m=D?null:B&&B.m;bantuPulang();minsClear();if(AD)AD.m.rotation.x=0;bd.rotation.x=0;bd.position.y=0;if(AD)AD.m.position.y=0;pitch=0.38;B=null;FQ.length=0;FW.on=false;PA=null;MA=null;stunFX(false);document.body.classList.remove('inbattle');BUI.classList.remove('on');$('bQ').classList.remove('on');$('bRes').classList.remove('on');
  if(m&&!m.dead&&m.bx!==undefined){m.g.position.x=m.bx;m.g.position.z=m.bz;m.g.position.y=0;const b=m.g.userData.body;if(b){b.scale.set(1,1,1);b.rotation.set(0,0,0)}}flashMon(m,0);petBattleEnd();if(m)m.lb.visible=!m.static;if(D)duelTutup(D);hudR();window.__mpSend&&window.__mpSend(true)}
 
 /* ---------- aksi pemain ---------- */
 function fAct(k){if(!B||B.busy||B.turn!=='p'||B.over)return;if(B.D)return duelAct(k);const m=B.m,w=eqOf('w'),mg=w&&w.magic;
  if(k[0]==='j')return jurus(+k[1]-1);
  if(k==='sp'&&RS.en<12){SFX.fail();blog('Energimu kurang untuk jurus ini! ⚡');return}
- if(k==='pot'&&!(RS.pot.kecil+RS.pot.besar+RS.pot.super))return;
+ if(k==='pot'){if(!(RS.pot.kecil+RS.pot.besar+RS.pot.super))return;if(!m.d.train&&B.pm>=maxPot(m)){SFX.fail();blog(`Maksimal ${maxPot(m)} ramuan dalam satu pertarungan!`);return}B.pm++}
  if(k==='quiz')return openQuiz();
  B.busy=true;bUI();
  if(k==='atk'){const cr=Math.random()<critV(),d=roll(atkV()*(cr?2:1)*pBoost()),tg=pickTgt();B.aim=tg;if(RS.job==='ninja'&&Math.random()<0.2)setTimeout0(0.55,()=>{if(!B||B.over||B.hp<=0)return;SFX2.swish();floatTxt('GANDA!','#86efac');kena(0.6,{col:0x86efac})});(w&&w.jw==='pemanah'?pPanah:pAttack)(cr?1.35:1,()=>{if(!B)return;(cr?SFX.crit:SFX.hit)();if(cr)banner('KRITIS!');
@@ -192,11 +193,11 @@ function fAct(k){if(!B||B.busy||B.turn!=='p'||B.over)return;if(B.D)return duelAc
  else if(k==='pot'){const kr=enMax()-RS.en,ada=['kecil','besar','super'].filter(q=>RS.pot[q]),pk=ada.find(q=>POT[q].en>=kr*0.7)||ada[ada.length-1],P=POT[pk];RS.pot[pk]--;PA={k:'drink',t:0};SFX2.drink();
   setTimeout0(0.55,()=>{addEn(P.en);healFX(pl.position);SFX.magic();floatTxt('+'+P.en+' ⚡','#4ade80');blog(`${P.ic} <b>${P.n}</b>: energi +${P.en}`);rsave();bUI()});at(1.2,afterPlayer);return}
  at(k==='sp'?1.35:1.05,afterPlayer)}
-function afterPlayer(){if(!B)return;B.aim=null;if(B.hp<=0)return fWin();if(petCanHelp()){petStrike(()=>{if(!B)return;if(B.hp<=0)return fWin();monTurn()});return}monTurn()}
+function afterPlayer(){if(!B)return;B.aim=null;if(B.hp<=0)return fWin();if(petCanHelp()){petStrike(()=>{if(!B)return;if(B.hp<=0)return fWin();bantuPukul(monTurn)});return}bantuPukul(monTurn)}
 function pBoost(){const n=partyN();return(n>1?1+0.1*(n-1):1)*(B&&B.kuat>0?1.25:1)}
 function handPos(){const o=bodyPts();return o.handR.clone().addScaledVector(o.fwd,0.3)}
 function monPos(y=0.6){const g=B.m.g.position,h=B.m.g.userData.h||1.5;return new THREE.Vector3(g.x,Math.min(h*0.5,y+h*0.25),g.z)}
-function dmgMon(d,crit,col,s=1,pierce=false){const m=B.m;if(!pierce&&minsAlive().length){d=Math.max(1,Math.round(d*0.5));const q0=monPos();floatTxt('🛡️','#c4b5fd',new THREE.Vector3(q0.x+1,q0.y-0.6,q0.z),1)}B.myD+=d;if(m.d.tier){syncHP();window.__mpSend&&window.__mpSend(true)}else B.hp-=d;const q=monPos();floatTxt((crit?'KRITIS -':'-')+d,crit?'#ffd23f':'#ffffff',new THREE.Vector3(q.x,q.y-1.6,q.z),crit?1.5:1.15);impactFX(q,col,(crit?1.5:1)*s);
+function dmgMon(d,crit,col,s=1,pierce=false){const m=B.m;d=Math.max(1,Math.round(d*jarakLv(m)));if(!pierce&&minsAlive().length){d=Math.max(1,Math.round(d*0.5));const q0=monPos();floatTxt('🛡️','#c4b5fd',new THREE.Vector3(q0.x+1,q0.y-0.6,q0.z),1)}B.myD+=d;if(!m.d.train){syncHP();window.__mpSend&&window.__mpSend(true)}else B.hp-=d;const q=monPos();floatTxt((crit?'KRITIS -':'-')+d,crit?'#ffd23f':'#ffffff',new THREE.Vector3(q.x,q.y-1.6,q.z),crit?1.5:1.15);impactFX(q,col,(crit?1.5:1)*s);
  MA={k:'hit',t:0,kb:crit?1:0.7};flashMon(m,0.12);HS=crit?0.13:0.07;SHK=Math.max(SHK,crit?0.5:0.28);bUI();return d}
 // gerak pemain: tebas
 let PA=null,MA=null;
@@ -226,11 +227,11 @@ function monTurn(){if(!B||B.over)return;if(dotTick())return;const m=B.m,d=m.d,n=
  at(0.62,()=>{if(!B)return;const o=bodyPts();
   if(Math.random()<blokV()){SFX.block();floatTxt('TANGKIS!','#93c5fd');shieldFX(pl.position.clone().setY(1.1),o.fwd);PA={k:'block',t:0};SHK=0.15;blog(`${n} ${act}, tapi <b>ditangkis perisai</b>! 🛡️`)}
   else if(Math.random()<hindarV()+(B.gesit>0?0.3:0)){floatTxt('MELESET','#e5e7eb');PA={k:'dodge',t:0};blog(`${n} ${act}… tapi meleset! 😝`)}
-  else{const dm=Math.max(1,Math.round((d.atk*(0.8+Math.random()*0.4)-defV()*0.6)/(1+0.35*(partyN()-1))*(B.jaga>0?0.4:1)));addEn(-dm);SFX.hurt();SFX2.thud();floatTxt('-'+dm+' ⚡','#fca5a5');hurtT=0.45;SHK=d.boss?0.6:0.35;HS=0.06;PA={k:'hurt',t:0};
+  else{const dm=sakit(d.atk,1+0.35*(partyN()-1));addEn(-dm);SFX.hurt();SFX2.thud();floatTxt('-'+dm+' ⚡','#fca5a5');hurtT=0.45;SHK=d.boss?0.6:0.35;HS=0.06;PA={k:'hurt',t:0};
    impactFX(pl.position.clone().setY(1.2),0xf87171,d.boss?1.4:1);if(d.boss)shockFX(pl.position.x,pl.position.z,0xa855f7,1.2);blog(`${n} ${act}: energi kamu <b>-${dm}</b>`)}bUI()});
- B.bt++;let tt=1.35;
+ B.bt++;if(B.bt===MARAH&&!d.train){banner('😡 '+(d.boss?'BOSS':'MONSTER')+' MENGAMUK!','r');blog(`😡 ${n} mengamuk! Serangannya makin kuat tiap giliran, cepat selesaikan!`)}let tt=1.35;
  minsAlive().forEach((o,i)=>{const t0=tt+i*0.55;at(t0,()=>{if(!B||o.dead)return;o.a={k:'atk',t:0}});at(t0+0.32,()=>{if(!B||o.dead||B.over)return;
-   if(Math.random()<hindarV()+0.02+(B.gesit>0?0.3:0)){floatTxt('MELESET','#e5e7eb');PA={k:'dodge',t:0};return}const dm=Math.max(1,Math.round((o.atk*(0.8+Math.random()*0.4)-defV()*0.6)*(B.jaga>0?0.4:1)));addEn(-dm);SFX.hurt();floatTxt('-'+dm+' ⚡','#fca5a5');hurtT=0.3;SHK=Math.max(SHK,0.2);PA={k:'hurt',t:0};impactFX(pl.position.clone().setY(1.1),0xf87171,0.7);blog(`${o.n} ikut menyerang: energi <b>-${dm}</b>`);bUI()})});
+   if(Math.random()<hindarV()+0.02+(B.gesit>0?0.3:0)){floatTxt('MELESET','#e5e7eb');PA={k:'dodge',t:0};return}const dm=sakit(o.atk,1);addEn(-dm);SFX.hurt();floatTxt('-'+dm+' ⚡','#fca5a5');hurtT=0.3;SHK=Math.max(SHK,0.2);PA={k:'hurt',t:0};impactFX(pl.position.clone().setY(1.1),0xf87171,0.7);blog(`${o.n} ikut menyerang: energi <b>-${dm}</b>`);bUI()})});
  tt+=minsAlive().length*0.55;
  if(d.summon&&B.bt%d.summon===0&&minsAlive().length<d.minN){at(tt+0.1,()=>{if(!B||B.over)return;const free=B.mins.findIndex(o=>o.dead);const i=free>=0?free:B.mins.length;const o=mkMin(m,i,true);if(free>=0){scene.remove(B.mins[free].g);B.mins[free]=o}else B.mins.push(o);MA={k:'roar',t:0};SFX2.roar();blog(`📣 ${n} memanggil anak buah baru!`);banner('📣 BALA BANTUAN!','r');bUI()});tt+=0.9}
  at(tt,()=>{if(!B)return;if(RS.en<=0)return fLose();pTurn()})}
@@ -240,22 +241,24 @@ function pTurn(){if(!B)return;if(B.hp<=0)return fWin();giliranBaru();B.turn='p';
 function fWin(){if(!B||B.over)return;const m=B.m,d=m.d;B.over=true;B.busy=true;bUI();MA={k:'die',t:0};d.train?SFX.win():SFX.menang();
  setTimeout0(0.75,()=>{SFX.lenyap();const q=monPos();burst(q.x,q.y,q.z,30,0x86efac,5);burst(q.x,q.y,q.z,12,0xffffff,4);shockFX(q.x,q.z,0x86efac,1.3);if(!d.train)coinsFX(q,Math.min(10,3+Math.round(d.koin/4)));if(!d.train)m.g.visible=false;banner(d.boss?'🏆 KEMENANGAN!':'MENANG!');PA={k:'cheer',t:0}});
  B.mins.forEach(o=>{if(!o.dead){o.dead=true;o.a={k:'die',t:0}}});
- setTimeout0(1.7,()=>{let xp=d.xp,k=d.koin;const ex=[],pn=B.pt.size;if(d.boss&&!d.tier&&RS.st.boss>0){xp=Math.round(xp*0.5);k=Math.round(k*0.5)}
-  if(d.tier){const key='b_'+m.t;if(RS.st[key]>0){xp=Math.round(xp*0.6);k=Math.round(k*0.6)}RS.st[key]=(RS.st[key]||0)+1;RS.pot.besar++;ex.push('⚗️ Ramuan Besar');if(pn){xp=Math.round(xp*1.2);RS.st.party=(RS.st.party||0)+1;ex.push('🤝 Bonus party +20% XP')}}
+ const b0=B;setTimeout0(1.7,()=>{if(B!==b0)return;let xp=d.xp,k=d.koin;const ex=[],pn=[...B.pt.values()].filter(o=>!o.npc&&o.d>0).length,sl=d.train?1:susutLv(d);if(d.boss&&!d.tier&&RS.st.boss>0){xp=Math.round(xp*0.5);k=Math.round(k*0.5)}
+  if(d.tier){const key='b_'+m.t;if(RS.st[key]>0){xp=Math.round(xp*0.6);k=Math.round(k*0.6)}RS.st[key]=(RS.st[key]||0)+1;if(!d.ket){RS.pot.besar++;ex.push('⚗️ Ramuan Besar')}}
+  if(pn&&!d.train){const b=Math.min(50,pn*25);xp=Math.round(xp*(1+b/100));RS.st.party=(RS.st.party||0)+1;ex.push(`🤝 Bonus party +${b}% XP`)}
+  if(sl<1){xp=Math.max(1,Math.round(xp*sl));k=Math.round(k*sl);ex.push('📉 Monster terlalu lemah untuk levelmu')}
   if(d.train){if(trainCD>0)xp=1;trainCD=60}
-  if(!d.train){RS.st.mon++;daily('mon');if(Math.random()<(d.boss?1:0.2)){RS.pot.kecil++;ex.push('🧪 Ramuan Kecil')}}
+  if(!d.train){RS.st.mon++;daily('mon');if(Math.random()<(d.boss?1:0.15)){RS.pot.kecil++;ex.push('🧪 Ramuan Kecil')}}
   if(!d.train)menangLagi(m,ex);
   if(d.boss&&!d.tier){RS.st.boss++;if(!RS.cos.includes('jubah')){RS.cos.push('jubah');RS.cosOn.push('jubah');cosRefresh();ex.push('🦸 Jubah Pahlawan')}}
-  m.dead=true;m.rs=d.tier?240:d.boss?180:d.train?1.5:45;const ptn=[...B.pt.values()].map(o=>esc(o.n));
+  m.dead=true;m.rs=d.ket?150:d.tier?240:d.boss?180:d.train?1.5:45;const ptn=[...B.pt.values()].map(o=>esc(o.n));
   $('bRes').innerHTML=`<h2>${d.boss?'🏆 Kemenangan Besar!':'🎉 Menang!'}</h2><p><b>${m.name}</b> berhasil dibersihkan!${ptn.length?`<br>👥 Bersama: <b>${ptn.join(', ')}</b>`:''}</p><div class="rw"><span>✨ +${xp} XP</span>${k?`<span>🪙 +${k} koin</span>`:''}${ex.map(x=>`<span>${x}</span>`).join('')}</div><div class="tip">💡 ${d.tip}</div><button type="button" id="bOk">Lanjut</button>`;
   $('bRes').classList.add('on');$('bOk').addEventListener('click',e=>{e.stopPropagation();fEnd()});$('bOk').focus();
   gainXP(xp);if(k)addKoin(k);rsave(true);storyCheck();achCheck()})}
 function fLose(){const m=B.m;B.over=true;B.busy=true;bUI();PA={k:'faint',t:0};banner('KELELAHAN…','r');SFX.kalah();MA={k:'laugh',t:0};
- setTimeout0(1.4,()=>{RS.en=15;rsave(true);$('bRes').innerHTML=`<h2>😵 Kamu kelelahan</h2><p><b>${m.name}</b> kabur sambil tertawa. Jangan menyerah!</p><p>Isi energi dengan jajan, ramuan, atau istirahat gratis di <b>Wisma Bintang</b>, lalu coba lagi.</p>${m.d.tier?`<p><small>👥 Boss sarang lebih mudah dilawan bersama teman: darah boss dibagi dan serangannya terbagi ke semua anggota party.</small></p>`:''}${RS.lv<m.d.lv?`<p><small>Tips: monster ini level ${m.d.lv}. Naikkan levelmu atau beli perlengkapan yang lebih kuat.</small></p>`:''}<button type="button" id="bOk">Oke</button>`;
+ const b0=B;setTimeout0(1.4,()=>{if(B!==b0)return;RS.en=15;rsave(true);$('bRes').innerHTML=`<h2>😵 Kamu kelelahan</h2><p><b>${m.name}</b> kabur sambil tertawa. Jangan menyerah!</p><p>Isi energi dengan jajan, ramuan, atau istirahat gratis di <b>Wisma Bintang</b>, lalu coba lagi.</p>${m.d.boss?`<p><small>👥 Musuh ini dibuat untuk <b>${m.d.party} ksatria</b>. Tekan 📣 Panggil teman, atau ajak Ksatria Bantuan sebelum bertarung.</small></p>`:''}${RS.lv<m.d.lv?`<p><small>Tips: monster ini level ${m.d.lv}. Naikkan levelmu atau beli perlengkapan yang lebih kuat.</small></p>`:''}<button type="button" id="bOk">Oke</button>`;
   $('bRes').classList.add('on');$('bOk').addEventListener('click',e=>{e.stopPropagation();m.wait=3;fEnd()})})}
 
 /* ---------- kilat putih monster ---------- */
-function flashMon(m,s){if(!m)return;m.g.traverse(o=>{if(!o.isMesh||!o.material||!o.material.emissive)return;if(o.userData.em0===undefined)o.userData.em0=o.material.emissive.getHex();o.material.emissive.setHex(s>0?0xffffff:o.userData.em0)});m.fl=s}
+function flashMon(m,s){if(!m)return;m.g.traverse(o=>{if(!o.isMesh||!o.material||!o.material.emissive)return;const u=o.material.userData;if(u.em0===undefined)u.em0=o.material.emissive.getHex();o.material.emissive.setHex(s>0?0xffffff:u.em0)});m.fl=s}
 
 /* ---------- animasi monster saat bertarung (dipanggil tiap frame) ---------- */
 function fightMon(m,dt,t){const g=m.g,b=g.userData.body;m.lb.visible=false;if(!MA)return;const d=HS>0?dt*0.05:dt;MA.t+=d;const k=MA.t;
@@ -328,7 +331,7 @@ function camTick(dt){if(!B)return;const m=B.m,pp=pl.position,mp=new THREE.Vector
 /* ---------- detak utama tempur ---------- */
 let ptT=0;
 function fightTick(dt,t){fxUpdate(dt);t0Update(HS>0?dt*0.1:dt);if(HS>0)HS-=dt;lairTick(dt,t);huntTick();if(!B){if(STUNG)stunFX(false);return}FT_+=dt;fqRun();minTick(dt);
- ptT-=dt;if(ptT<=0){ptT=0.25;partyTick()}if(B&&B.m.d.tier&&B.hp<=0&&!B.busy&&!B.over&&B.turn==='p')fWin();if(!B)return;
+ ptT-=dt;if(ptT<=0){ptT=0.25;partyTick()}if(B&&!B.D&&!B.m.d.train&&B.hp<=0&&!B.busy&&!B.over&&B.turn==='p')fWin();if(!B)return;
  if(QON){QT-=dt;$('bQt').style.width=Math.max(0,QT/B.qt*100)+'%';if(QT<=0)answer(-1,QO,null)}
  poseTick(dt);camTick(dt)}
 function rpgBusyF(){return !!B}

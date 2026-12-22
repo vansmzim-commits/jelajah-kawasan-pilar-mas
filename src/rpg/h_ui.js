@@ -1,26 +1,13 @@
-/* ---------- kisah ksatria (rangkaian misi utama) ---------- */
-const STORY=[
- {n:'Temui Kapten Raka di Balai Ksatria',d:'Kota Petualang ada di utara Kolam Dewasa. Masuk lewat gerbang batu besar, lalu ikuti cahaya emas.',done:()=>RS.met,rw:'Pedang Kayu + Rompi Kulit',give(){}},
- {n:'Bersihkan 3 monster sampah',d:'Monster sampah berkeliaran di Ladang Liar (utara kota). Dekati lalu tekan LAWAN.',done:()=>RS.st.mon>=3,rw:'40 koin',give(){addKoin(40,true)}},
- {n:'Beli perlengkapan pertamamu',d:'Kunjungi Pandai Besi Pak Gatot atau Zirah Kencana Bu Sekar di sisi barat alun-alun.',done:()=>RS.st.buy>=1,rw:'2 Ramuan Kecil',give(){RS.pot.kecil+=2}},
- {n:'Kumpulkan 20 bintang emas',d:'Bintang emas melayang di kawasan & Kota Petualang. Bintang muncul lagi setelah 1 menit.',done:()=>RS.st.star>=20,rw:'60 XP + Balon Bintang',give(){gainXP(60,true);if(!RS.cos.includes('balon'))RS.cos.push('balon')}},
- {n:'Selesaikan 2 misi divisi Pilar Mas',d:'Temui warga bertanda ! di kawasan (Sakil, Bulan, Adel, Nabil, Bang Asep).',done:()=>MIS.filter(m=>ST[m.id].s===2).length>=2,rw:'80 koin',give(){addKoin(80,true)}},
- {n:'Capai Level 6',d:'Kalahkan monster, kumpulkan bintang, dan selesaikan misi harian.',done:()=>RS.lv>=6,rw:'Ramuan Besar',give(){RS.pot.besar++}},
- {n:'Kalahkan Raja Gumpal di Arena',d:'Bos sampah menunggu di tengah Arena Ksatria (timur laut kota). Siapkan ramuan!',done:()=>RS.st.boss>=1,rw:'Jubah Pahlawan + 150 koin',give(){addKoin(150,true)}},
- {n:'Temukan semua 8 peti harta',d:'Baca petunjuknya di tab Peta Harta.',done:()=>RS.chests.length>=CHESTS.length,rw:'Mahkota Bintang',give(){}},
- {n:'Jadilah legenda: capai Level 15',d:'Terus berlatih dan tempa senjatamu, ksatria!',done:()=>RS.lv>=15,rw:'500 koin',give(){addKoin(500,true)}}];
-let stBusy=false;
-function storyCheck(){if(stBusy)return;stBusy=true;try{while(RS.story<STORY.length&&STORY[RS.story].done()){const s=STORY[RS.story];RS.story++;s.give();if(RS.story>1)rtoast('📜 Kisah selesai!',s.n+' · Hadiah: '+s.rw);SFX.win()}}finally{stBusy=false}rsave();hudR()}
-
 /* ---------- misi harian ---------- */
 const DQ={star:['⭐','Kumpulkan 15 bintang',15],mon:['👾','Bersihkan 3 monster sampah',3],jajan:['🍦','Jajan 2 kali',2],zone:['🧭','Kunjungi 6 tempat berbeda',6],swim:['🏊','Berenang 40 detik',40],run:['👟','Lari 300 meter',300],
  talk:['💬','Ngobrol dengan 4 warga',4],pet:['🐱','Elus Mochi 2 kali',2],quiz:['💡','Jawab benar 2 Jurus Pintar',2],ride:['🚙','Naik mobil TIV atau helikopter',1],jurus:['🌀','Pakai jurus job 5 kali',5]};
+const hrXP=()=>Math.max(40,Math.round(xpNeed(RS.lv)*0.06)),hrK=()=>10+RS.lv;// hadiah misi harian mengikuti level
 let giftPending=false;
 function dailyInit(){const d=today();if(RS.daily.d===d)return;const ids=Object.keys(DQ).filter(k=>(k!=='pet'||PET_ON)&&(k!=='jurus'||RS.job));let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))%9973;const pick=[];while(pick.length<3){h=(h*7+13)%9973;const id=ids[h%ids.length];if(!pick.includes(id))pick.push(id)}
  RS.daily={d,q:pick.map(id=>({id,p:0,ok:false})),bonus:false,zs:[]};
  const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();RS.streak.n=RS.streak.last===yd?RS.streak.n+1:1;RS.streak.last=d;giftPending=true;rsave(true)}
-function daily(id,n=1){const q=RS.daily.q.find(x=>x.id===id&&!x.ok);if(!q)return;q.p=Math.min(DQ[id][2],q.p+n);if(q.p>=DQ[id][2]){q.ok=true;SFX.win();rtoast('📅 Misi harian selesai! '+DQ[id][0],DQ[id][1]+' · +40 XP, +15 koin');gainXP(40,true);addKoin(15,true);
-  if(RS.daily.q.every(x=>x.ok)&&!RS.daily.bonus){RS.daily.bonus=true;RS.pot.besar++;addKoin(40,true);rtoast('🌟 Semua misi harian selesai!','Bonus 40 koin + ⚗️ Ramuan Besar. Sampai besok!');achCheck()}}rsave()}
+function daily(id,n=1){const q=RS.daily.q.find(x=>x.id===id&&!x.ok);if(!q)return;q.p=Math.min(DQ[id][2],q.p+n);if(q.p>=DQ[id][2]){q.ok=true;SFX.win();rtoast('📅 Misi harian selesai! '+DQ[id][0],DQ[id][1]+` · +${hrXP()} XP, +${hrK()} koin`);gainXP(hrXP(),true);addKoin(hrK(),true);
+  if(RS.daily.q.every(x=>x.ok)&&!RS.daily.bonus){RS.daily.bonus=true;RS.pot.besar++;addKoin(hrK()*2,true);rtoast('🌟 Semua misi harian selesai!','Bonus '+hrK()*2+' koin + ⚗️ Ramuan Besar. Sampai besok!');achCheck()}}rsave()}
 
 /* ---------- warga Kota Petualang ---------- */
 function dress(n,o){const g=n.g,L=g.userData.limbs;if(o.helm){const h=helmMesh(o.helm);h.position.set(0,2.03,0);h.scale.setScalar(0.31);g.add(h)}
@@ -42,13 +29,12 @@ kNpc('inah','Mbok Inah','Pemilik Wisma Bintang',{shirt:0x15803d,pants:0x78350f,h
 kNpc('bima','Pelatih Bima','Pelatih Arena Ksatria',{shirt:0xb91c1c,pants:0x1f2937,hat:0x7f1d1d},{helm:'helm-emas',zirah:'zirah-emas',w:'pedang-kristal',perisai:'perisai-naga'},()=>talkBima());
 function restInn(){RS.en=enMax();RS.st.rest++;SFX.magic();const p=pl.position;burst(p.x,p.y+1.2,p.z,20,0x86efac,3);floatTxt('Energi penuh!','#86efac');rsave(true);hudR();toast('Segar kembali! ⚡','Energi penuh '+enMax()+'/'+enMax())}
 function talkBima(){const lk=RS.lv<6;say('Pelatih Bima · Arena Ksatria',`Di arena ini kamu bisa berlatih dengan <b>boneka latihan</b> tanpa takut kehabisan energi.${lk?'<br>👑 <b>Raja Gumpal</b> sedang tidur di tengah arena. Dia baru mau bertarung kalau kamu sudah <b>Level 6</b>. Levelmu sekarang '+RS.lv+'.':'<br>👑 <b>Raja Gumpal</b> sudah bangun! Bawa ramuan, pakai perisai, dan gunakan Jurus Pintar!'}`,
- [{t:'Cara bertarung',p:1,f:()=>say('Pelatih Bima','⚔️ <b>Serang</b>: pakai senjatamu.<br>💦 <b>Semprot Air</b>: lebih kuat, pakai 12 energi.<br>💡 <b>Jurus Pintar</b>: jawab soal, serangan 2×!<br>🧪 <b>Ramuan</b>: isi energi.<br>Kalau energimu habis kamu tidak kalah selamanya, cukup istirahat lalu coba lagi. 💪')},{t:'Siap!'}])}
+ [{t:'Cara bertarung',p:1,f:()=>say('Pelatih Bima','⚔️ <b>Serang</b>: pakai senjatamu.<br>💦 <b>Semprot Air</b>: lebih kuat, pakai 12 energi.<br>💡 <b>Jurus Pintar</b>: jawab soal, serangan 2×!<br>🧪 <b>Ramuan</b>: isi energi.<br>👥 <b>Boss</b>: lawan bersama teman atau Ksatria Bantuan.<br>Kalau energimu habis kamu tidak kalah selamanya, cukup istirahat lalu coba lagi. 💪')},{t:'Siap!'}])}
 function talkRaka(){if(!RS.met){say('Kapten Raka · Balai Ksatria','Selamat datang di <b>Kota Petualang</b>, calon ksatria! 🏰<br>Aku Kapten Raka, ketua Balai Ksatria Kebersihan Pilar Mas.',[{t:'Lanjut ➜',p:1,f:()=>say('Kapten Raka','Gawat! Tumpukan sampah di <b>Ladang Liar</b> berubah jadi <b>monster sampah</b>: Gumpal Sampah, Hantu Plastik, Kaleng Nakal… bahkan <b>Raja Gumpal</b> di Arena! 😱',[{t:'Lanjut ➜',p:1,f:()=>say('Kapten Raka','Kamu terpilih jadi <b>Ksatria Kebersihan</b>! Terimalah <b>🪵 Pedang Kayu</b> dan <b>🦺 Rompi Kulit</b> ini. Kalahkan monster, kumpulkan bintang, dan naikkan levelmu!',[{t:'Terima kasih, Kapten! ⚔️',p:1,f:()=>{
    ['pedang-kayu','rompi-kulit'].forEach(id=>{if(!RS.own.includes(id))RS.own.push(id)});RS.eq.w=RS.eq.w||'pedang-kayu';RS.eq.zirah=RS.eq.zirah||'rompi-kulit';RS.met=true;eqRefresh();SFX.lvl();const p=pl.position;burst(p.x,p.y+1.5,p.z,24,0xffd23f,4);
    gainXP(30);storyCheck();achCheck();rsave(true);toast('Perlengkapan dipakai! ⚔️','Buka 🎒 Tas (tombol B) untuk melihat perlengkapanmu')}}])}])}]);return}
- const s=STORY[RS.story];say('Kapten Raka · Balai Ksatria',`Halo, <b>${title()}</b>! Level ${RS.lv}. ⚔️<br>${s?`Tugas kisahmu sekarang: <b>${s.n}</b><br><small>${s.d}</small>`:'Kamu sudah menamatkan semua kisah. Kamu benar-benar Legenda Pilar Mas! 🏆'}`,
-  [{t:'📜 Kisah & misi harian',p:1,f:()=>openPanel('misi')},{t:'🎒 Buka tas',f:()=>openPanel('profil')},{t:'Sampai jumpa'}])}
-const RAKAB=beacon(KN.raka.g.position.x,KN.raka.g.position.z);
+ const s=kisahKini();say('Kapten Raka · Balai Ksatria',`Halo, <b>${title()}</b>! Level ${RS.lv}. ⚔️<br>${s?`Misimu sekarang: <b>${s.n}</b><br><small>${s.d}</small>`:'Kamu sudah menamatkan semua bab. Kamu benar-benar Legenda Pilar Mas! 🏆'}`,
+  [{t:'📜 Lihat misi',p:1,f:()=>openPanel('misi')},{t:'📖 Panduan',f:()=>openPanel('panduan')},{t:'Sampai jumpa'}])}
 
 /* ---------- tampilan: HUD, tombol tas, panel ---------- */
 {const st=document.createElement('style');st.textContent=`
@@ -93,17 +79,17 @@ body.tl #bagBtn,body.dlg #bagBtn{display:none}
 let hudT=0;
 function hudR(){const x=RS.lv>=MAXLV?1:RS.xp/xpNeed(RS.lv),e=RS.en/enMax();$('rlv').textContent='Lv '+RS.lv;$('rtt').textContent=title();$('rkn').textContent='🪙 '+RS.koin;$('rxp').style.width=(x*100)+'%';
  $('ren').style.width=(e*100)+'%';$('rent').textContent='⚡ '+Math.round(RS.en)+'/'+enMax();$('renb').classList.toggle('low',e<0.25);
- const s=STORY[RS.story];$('rq').innerHTML=s?'📜 <b>'+s.n+'</b>':'';$('bagBtn').classList.toggle('new',RS.sp>0);if(typeof startCard==='function')startCard()}
+ kisahHud();$('bagBtn').classList.toggle('new',RS.sp>0);if(typeof startCard==='function')startCard()}
 let PANEL=null,wasPlaying=false;
 function openPanel(tab,shop){if(!started)return;if(!PANEL){wasPlaying=playing;playing=false}PANEL={tab,shop};closeDlg();$('rpg').classList.add('on');renderPanel();SFX.click()}
 function closePanel(){if(!PANEL)return;PANEL=null;$('rpg').classList.remove('on');if($('start').classList.contains('hide'))playing=true}
 const statTxt=e=>[e.job?JOBBY[e.job].ic+' '+JOBBY[e.job].n:'',e.crit?'Kritis +'+Math.round(e.crit*100)+'%':'',e.atk?'⚔️ Serangan +'+e.atk:'',e.def?'🛡️ Pertahanan +'+e.def:'',e.blk?'Tangkis '+Math.round(e.blk*100)+'%':'',e.spd?'👟 Cepat +'+Math.round(e.spd*100)+'%':''].filter(Boolean).join(' · ');
 function renderPanel(){if(!PANEL)return;const P_=PANEL;
  $('rav').innerHTML='Lv<b>'+RS.lv+'</b>';$('rwho').innerHTML=`<b>${(MP&&MP.nick)||'Ksatria'}</b><small>${title()} · 🪙 ${RS.koin} koin</small><div class="rb"><i style="width:${RS.lv>=MAXLV?100:RS.xp/xpNeed(RS.lv)*100}%"></i></div><small style="color:#cfe3ff;font-weight:700">XP ${RS.xp}/${xpNeed(RS.lv)} · ⚡ ${Math.round(RS.en)}/${enMax()}</small>`;
- const tabs=P_.tab==='shop'?[['shop',{gatot:'⚔️ Pandai Besi',sekar:'🛡️ Zirah Kencana',laras:'🧪 Menara Ajaib',mira:'🏪 Toko Petualang'}[P_.shop]],['tas','🎒 Tas']]:[['profil','🧒 Profil'],['job','🥷 Job'],['tas','🎒 Tas'],['misi','📜 Misi'],['duel','⚔️ Duel'],['pet','🐾 Pet'],['prestasi','🏆 Prestasi'],['harta','🗺️ Peta Harta']];
+ const tabs=P_.tab==='shop'?[['shop',{gatot:'⚔️ Pandai Besi',sekar:'🛡️ Zirah Kencana',laras:'🧪 Menara Ajaib',mira:'🏪 Toko Petualang'}[P_.shop]],['tas','🎒 Tas']]:[['profil','🧒 Profil'],['job','🥷 Job'],['tas','🎒 Tas'],['misi','📜 Misi'],['panduan','📖 Panduan'],['duel','⚔️ Duel'],['pet','🐾 Pet'],['prestasi','🏆 Prestasi'],['harta','🗺️ Peta Harta']];
  const cur=P_.view||P_.tab;$('rtabs').innerHTML=tabs.map(([k,n])=>`<button data-k="${k}" class="${k===cur?'on':''}">${n}</button>`).join('');
  $('rtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{P_.view=b.dataset.k;SFX.click();renderPanel()});{const o=$('rtabs').querySelector('.on');if(o)$('rtabs').scrollLeft=Math.max(0,o.offsetLeft-$('rtabs').offsetLeft-60)}
- const body=$('rbody');body.innerHTML=({job:pJob,profil:pProfil,tas:pTas,misi:pMisi,duel:pDuel,pet:pPet,prestasi:pPrestasi,harta:pHarta,shop:pShop})[cur]();
+ const body=$('rbody');body.innerHTML=({job:pJob,profil:pProfil,tas:pTas,misi:pMisi,panduan:pPanduan,duel:pDuel,pet:pPet,prestasi:pPrestasi,harta:pHarta,shop:pShop})[cur]();
  body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{act(b.dataset.a,b.dataset.v);});hudR()}
 // barang yang sedang dipakai dan kostum hadiah tidak bisa dijual; ketukan pertama meminta kepastian, ketukan kedua menjual
 function jual(v){const e=EQBY[v],c=COSBY[v];if(e?!RS.own.includes(v)||RS.eq[e.t]===v:!c||!c.h||!RS.cos.includes(v)||RS.cosOn.includes(v))return SFX.fail();
@@ -114,14 +100,15 @@ function jual(v){const e=EQBY[v],c=COSBY[v];if(e?!RS.own.includes(v)||RS.eq[e.t]
 const jualBtn=(id,n)=>`<button class="rbtn ${PANEL.jual===id?'yk':'g'}" data-a="jual" data-v="${id}">${PANEL.jual===id?'Yakin jual?':'Jual'} 🪙${n.k}${n.b?' 🪨'+n.b:''}</button>`;
 function act(a,v){const e=EQBY[v];if(a==='jual')return jual(v);if(PANEL)PANEL.jual=null;
  if(a==='duel')return duelAjak(v);if(a==='job')return pilihJob(v);if(a==='bur')return burAmbil(+v);if(a==='duelset'){RS.duelOff=!RS.duelOff;SFX.click();duKirim()}
- if(a==='buy'){if(RS.koin<e.h||RS.lv<e.lv||e.job&&e.job!==RS.job||RS.own.includes(v))return SFX.fail();RS.koin-=e.h;RS.own.push(v);RS.eq[e.t]=v;RS.st.buy++;SFX.buy();eqRefresh();const p=pl.position;burst(p.x,p.y+1.4,p.z,14,0xffd23f,3);toast('Dibeli & dipakai! '+e.ic,e.n);storyCheck();achCheck()}
+ if(a==='buy'){if(RS.koin<e.h||RS.lv<e.lv||e.job&&e.job!==RS.job||RS.own.includes(v))return SFX.fail();RS.koin-=e.h;RS.own.push(v);RS.eq[e.t]=v;RS.st.buy++;if(e.lv>=18)kisahEv('beli');SFX.buy();eqRefresh();const p=pl.position;burst(p.x,p.y+1.4,p.z,14,0xffd23f,3);toast('Dibeli & dipakai! '+e.ic,e.n);storyCheck();achCheck()}
  else if(a==='eq'){if(e.job&&e.job!==RS.job)return SFX.fail();RS.eq[e.t]=v;SFX.pakai();eqRefresh();achCheck()}else if(a==='uneq'){RS.eq[v]=null;SFX.click();eqRefresh()}
- else if(a==='forge'){const n=RS.up[v]||0,c=upCost(e,n);const bt=batuUp(e,n);if(n>=maxUp(e)||RS.koin<c||RS.batu<bt)return SFX.fail();RS.koin-=c;RS.batu-=bt;RS.up[v]=n+1;RS.st.forge++;SFX.tempa();toast('Tempa berhasil! ⚒️',e.n+' +'+(n+1)+(e.atk?' (Serangan +'+(e.atk+n+1)+')':' (Pertahanan +'+(e.def+n+1)+')'));achCheck()}
+ else if(a==='forge'){const n=RS.up[v]||0,c=upCost(e,n);const bt=batuUp(e,n);if(n>=maxUp(e)||RS.koin<c||RS.batu<bt)return SFX.fail();RS.koin-=c;RS.batu-=bt;RS.up[v]=n+1;RS.st.forge++;SFX.tempa();toast('Tempa berhasil! ⚒️',e.n+' +'+(n+1)+(e.atk?' (Serangan +'+(e.atk+n+1)+')':' (Pertahanan +'+(e.def+n+1)+')'));achCheck();storyCheck()}
  else if(a==='pot'){const P=POT[v];if(RS.koin<P.h||RS.lv<(P.lv||1))return SFX.fail();RS.koin-=P.h;RS.pot[v]++;RS.st.buy++;SFX.buy();storyCheck()}
  else if(a==='drink'){if(!RS.pot[v])return;RS.pot[v]--;addEn(POT[v].en);SFX.magic();floatTxt('+'+POT[v].en+' ⚡','#4ade80')}
  else if(a==='cbuy'){const c=COSBY[v];if(RS.koin<c.h||RS.lv<c.lv)return SFX.fail();RS.koin-=c.h;RS.cos.push(v);RS.cosOn.push(v);RS.st.buy++;SFX.buy();cosRefresh();storyCheck()}
  else if(a==='con'){if(RS.cosOn.includes(v))RS.cosOn=RS.cosOn.filter(x=>x!==v);else RS.cosOn.push(v);SFX.click();cosRefresh()}
- else if(a==='att'){if(RS.sp<1||RS.at[v]>=20)return;RS.sp--;RS.at[v]++;SFX.buy();if(v==='tahan')addEn(12)}
+ else if(a==='att'){if(RS.sp<1||RS.at[v]>=20)return;RS.sp--;RS.at[v]++;SFX.buy();if(v==='tahan')addEn(12);storyCheck()}
+ else if(a==='arah'){RS.arahOff=!RS.arahOff;SFX.click()}
  rsave(true);renderPanel()}
 function pProfil(){const at=[['kuat','💪 Kekuatan','Serangan +2 per poin'],['tahan','❤️ Stamina','Energi maks +12, pertahanan +½'],['lincah','👟 Kelincahan','Lari +3%, jangkauan ambil bintang']];
  return `<div class="stg"><div>⚔️ Serangan<b>${atkV()}</b></div><div>🛡️ Pertahanan<b>${defV()}</b></div><div>⚡ Energi maks<b>${enMax()}</b></div><div>👟 Kecepatan<b>${Math.round(spdV()*100)}%</b></div></div>
@@ -143,13 +130,11 @@ function pShop(){const k=PANEL.shop;let h='';
   let btn=own?(on?'<button class="rbtn g" disabled>Dipakai ✓</button>':`<button class="rbtn" data-a="eq" data-v="${e.id}">Pakai</button>`):`<button class="rbtn" data-a="buy" data-v="${e.id}" ${lk||RS.koin<e.h?'disabled':''}>${lk?'🔒 Lv '+e.lv:'Beli 🪙'+e.h}</button>`;
   if(own){const bt=batuUp(e,n);btn+=n<maxUp(e)?` <button class="rbtn g" data-a="forge" data-v="${e.id}" ${RS.koin<upCost(e,n)||RS.batu<bt?'disabled':''}>⚒️ +${n+1} · 🪙${upCost(e,n)}${bt?' 🪨'+bt:''}</button>`:` <button class="rbtn g" disabled>+${maxUp(e)} MAX</button>`}
   h+=`<div class="it ${on?'on':''} ${lk?'lock':''}"><span class="ic">${e.ic}</span><span class="tx"><b>${e.n}${n?' +'+n:''}</b><em>${statTxt(e)}${n?' (+'+n+' tempa)':''}</em><small>${e.d}</small></span><span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">${btn}</span></div>`})});return h}
-function pMisi(){const s=STORY[RS.story];let h=`<h3>📜 Kisah Ksatria Kebersihan (${Math.min(RS.story,STORY.length)}/${STORY.length})</h3>`;
- h+=STORY.map((c,i)=>i<RS.story?`<div class="it"><span class="ic">✅</span><span class="tx"><b>${c.n}</b><small>Hadiah diterima: ${c.rw}</small></span></div>`:i===RS.story?`<div class="it on"><span class="ic">⭐</span><span class="tx"><b>${c.n}</b><small>${c.d}</small><em>Hadiah: ${c.rw}</em></span></div>`:'').join('');
- if(RS.story<STORY.length-1)h+=`<p class="s">…dan ${STORY.length-RS.story-1} bab lagi menunggu!</p>`;
- h+=`<h3>📅 Misi harian · hari ke-${RS.streak.n} berturut-turut 🔥</h3><p class="s">Ganti setiap hari. Tiap misi: +40 XP & +15 koin. Selesaikan semua untuk bonus Ramuan Besar!</p>`;
+function pMisi(){let h=kisahPanel();
+ h+=`<h3>📅 Misi harian · hari ke-${RS.streak.n} berturut-turut 🔥</h3><p class="s">Ganti setiap hari. Tiap misi: +${hrXP()} XP & +${hrK()} koin. Selesaikan semua untuk bonus Ramuan Besar!</p>`;
  h+=RS.daily.q.map(q=>{const[ic,n,g]=DQ[q.id];return `<div class="it ${q.ok?'on':''}"><span class="ic">${q.ok?'✅':ic}</span><span class="tx"><b>${n}</b><div class="rb"><i style="width:${q.p/g*100}%"></i></div><small>${Math.floor(q.p)}/${g}</small></span></div>`}).join('');
- h+=burPanel();h+='<h3>👑 Sarang Boss</h3><p class="s">Boss sarang dijaga anak buah. Ajak teman: semua yang melawan boss yang sama otomatis jadi <b>party</b>, darah boss dibagi dan hadiah untuk semua.</p>'+[{t:'raja',where:'Arena Ksatria, Kota Petualang',nm:'Arena'}].concat(TIERB).map(L=>{const d=MT[L.t],n=L.t==='raja'?RS.st.boss:(RS.st['b_'+L.t]||0),req=d.req||6;return `<div class="it ${n?'on':''} ${RS.lv<req?'lock':''}"><span class="ic">${n?'🏆':'👑'}</span><span class="tx"><b>${d.n} · Lv ${d.lv}</b><small>📍 ${L.nm}: ${L.where} · mulai Level ${req}${d.minN?' · '+d.minN+' anak buah':''}${d.party?' · party '+d.party+'+':''}</small></span><em>${n?'Menang '+n+'×':RS.lv<req?'🔒 Lv '+req:'Siap!'}</em></div>`}).join('');
- h+='<h3>🗺️ Tempat Berburu</h3><p class="s">Pilih tempat yang levelnya sesuai denganmu. Monster muncul lagi sekitar 45 detik setelah dikalahkan.</p>'+HUNT.map(H=>{const ok=RS.lv>=H.a&&RS.lv<=H.b+2,lk=RS.lv<H.a-2;return `<div class="it ${ok?'on':''} ${lk?'lock':''}"><span class="ic">${ok?'🎯':lk?'⚠️':'✅'}</span><span class="tx"><b>${H.nm} · Lv ${H.a}–${H.b}</b><small>📍 ${H.where}${H.t?' · '+[...new Set(H.t)].map(t=>MT[t].n).join(', '):' · Gumpal, Hantu Plastik, Kaleng, Lumpur'}</small></span><em>${ok?'Cocok untukmu':lk?'Terlalu kuat':'Mudah'}</em></div>`}).join('');
+ h+=burPanel();h+='<h3>👑 Sarang Boss</h3><p class="s">Boss terlalu kuat untuk dilawan sendirian. Semua pemain yang melawan musuh yang sama otomatis jadi <b>party</b>: serangan digabung, serangan musuh terbagi, dan hadiah untuk semua. Belum ada teman? Ajak <b>Ksatria Bantuan</b> dengan koin.</p>'+[{t:'raja',where:'Arena Ksatria, Kota Petualang',nm:'Arena'}].concat(TIERB).map(L=>{const d=MT[L.t],n=L.t==='raja'?RS.st.boss:(RS.st['b_'+L.t]||0),req=d.req||6;return `<div class="it ${n?'on':''} ${RS.lv<req?'lock':''}"><span class="ic">${n?'🏆':'👑'}</span><span class="tx"><b>${d.n} · Lv ${d.lv}</b><small>📍 ${L.nm}: ${L.where} · mulai Level ${req}${d.minN?' · '+d.minN+' anak buah':''}${d.party?' · party '+d.party+'+':''}</small></span><em>${n?'Menang '+n+'×':RS.lv<req?'🔒 Lv '+req:'Siap!'}</em></div>`}).join('');
+ h+='<h3>🗺️ Tempat Berburu</h3><p class="s">Pilih tempat yang levelnya sesuai denganmu. Monster muncul lagi sekitar 45 detik setelah dikalahkan. Tiap tempat dijaga satu <b>👑 Ketua</b> yang perlu dilawan berdua, hadiahnya jauh lebih besar.</p>'+HUNT.map(H=>{const ok=RS.lv>=H.a&&RS.lv<=H.b+2,lk=RS.lv<H.a-2;return `<div class="it ${ok?'on':''} ${lk?'lock':''}"><span class="ic">${ok?'🎯':lk?'⚠️':'✅'}</span><span class="tx"><b>${H.nm} · Lv ${H.a}–${H.b}</b><small>📍 ${H.where}${H.t?' · '+[...new Set(H.t)].map(t=>MT[t].n).join(', '):' · Gumpal, Hantu Plastik, Kaleng, Lumpur'}</small></span><em>${ok?'Cocok untukmu':lk?'Terlalu kuat':'Mudah, XP sedikit'}</em></div>`}).join('');
  h+='<h3>🏢 Misi divisi Pilar Mas</h3>'+MIS.map(m=>`<div class="it ${ST[m.id].s===2?'on':''}"><span class="ic">${m.icon}</span><span class="tx"><b>${m.div}</b><small>${m.title} · temui ${NAME[m.id]}</small></span><em>${ST[m.id].s===2?'Selesai ✓':ST.active===m.id?'Aktif':'+120 XP'}</em></div>`).join('');return h}
 function pPrestasi(){return `<p class="s">Setiap prestasi memberi +30 XP dan +20 koin. Terbuka ${RS.ach.length}/${ACH.length}.</p><div class="achg">${ACH.map(([id,n,ic,d])=>`<div class="${RS.ach.includes(id)?'on':''}"><i>${ic}</i><b>${n}</b>${d}</div>`).join('')}</div>`}
 function pHarta(){return `<p class="s">Ada ${CHESTS.length} peti harta tersembunyi. Ditemukan: <b>${RS.chests.length}/${CHESTS.length}</b>. Temukan semua untuk mendapat 👑 Mahkota Bintang!</p>`+CHESTS.map((c,i)=>{const f=RS.chests.includes(i);return `<div class="it ${f?'on':''}"><span class="ic">${f?'💰':'🎁'}</span><span class="tx"><b>Peti #${i+1} · ${c.where}</b><small>${f?'Sudah dibuka ✓':'Petunjuk: '+c.clue}</small></span></div>`}).join('')}
