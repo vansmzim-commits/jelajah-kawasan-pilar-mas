@@ -4,7 +4,7 @@
 
 Tantangan, party, dan alur misi.
 
-- Naik level lebih lama: kebutuhan XP = 6 monster selevel di Lv 1, 33 di Lv 20, 75 di Lv 50. Akun lama tetap level, koin, dan barangnya; persentase batang XP dipertahankan.
+- Naik level lebih lama: kebutuhan XP = 6 monster selevel di Lv 1, 28 di Lv 20, 75 di Lv 50. Akun lama tetap level, koin, dan barangnya; persentase batang XP dipertahankan.
 - Darah dan serangan semua musuh dihitung ulang dengan simulasi pemain selevel (`src/rpg/gz_zzz_imbang.js`). Kekuatan boss tetap, tidak naik setelah dikalahkan.
 - 9 Ketua baru, satu di tiap tempat berburu, untuk 2 ksatria. Boss sarang untuk 2 sampai 3 ksatria.
 - Semua monster bisa dilawan bersama; bonus XP party +25% per teman, maksimal +50%. Tombol Panggil teman dan Ksatria Bantuan (dibayar koin, pertama kali gratis di Raja Gumpal).
