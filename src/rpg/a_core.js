@@ -15,21 +15,6 @@ if(!RS||typeof RS.lv!=='number'){RS=rfresh()}else{const f=rfresh();for(const k i
 let rsT=0;const rsave=(now)=>{if(now){try{localStorage.setItem(RKEY,JSON.stringify(RS))}catch(e){}rsT=0}else rsT=rsT||0.6};
 window.__rflush=()=>{if(rsT)rsave(true)};window.__mulai=()=>started;window.__kabar=(a,b)=>toast(a,b); // dipakai AKUN (akun.js ada di luar blok game)
 
-/* ---------- suara kecil (WebAudio, tanpa file) ---------- */
-let AC=null;const actx=()=>{if(!RS.snd)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC};
-function tone(f,d,type='sine',v=0.12,t0=0,slide=0){const a=actx();if(!a)return;const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,f*slide),t+d);
- g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+0.05)}
-const SFX={coin:()=>{tone(988,0.08,'square',0.05);tone(1319,0.16,'square',0.05,0.07)},
- hit:()=>{tone(220,0.12,'sawtooth',0.09,0,0.5);tone(130,0.1,'square',0.06,0.02,0.6)},
- crit:()=>{tone(660,0.08,'square',0.07);tone(990,0.08,'square',0.07,0.06);tone(1480,0.18,'square',0.06,0.12)},
- hurt:()=>tone(300,0.18,'triangle',0.1,0,0.45),block:()=>{tone(1200,0.05,'square',0.05);tone(800,0.12,'triangle',0.07,0.04)},
- magic:()=>{[523,659,784,1047,1319].forEach((f,i)=>tone(f,0.14,'sine',0.07,i*0.05))},
- win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,0.22,'triangle',0.09,i*0.11));tone(1047,0.5,'triangle',0.08,0.48)},
- lvl:()=>{[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,0.25,'square',0.05,i*0.09));tone(1568,0.7,'triangle',0.08,0.6)},
- buy:()=>{tone(784,0.08,'triangle',0.08);tone(1175,0.2,'triangle',0.08,0.08)},
- chest:()=>{[392,494,587,784].forEach((f,i)=>tone(f,0.3,'triangle',0.08,i*0.08))},
- click:()=>tone(660,0.05,'triangle',0.05),fail:()=>{tone(330,0.15,'triangle',0.08);tone(247,0.25,'triangle',0.08,0.13)}};
-
 /* ---------- antrean pesan (toast tidak saling tindih) ---------- */
 const TQ=[];let tqT=0;const rtoast=(t,s)=>{TQ.push([t,s])};
 function tqUpdate(dt){tqT-=dt;if(tqT<=0&&TQ.length){const[t,s]=TQ.shift();toast(t,s);tqT=2.1}}

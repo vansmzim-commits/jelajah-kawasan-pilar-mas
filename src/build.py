@@ -1,8 +1,9 @@
-import sys,glob
+import sys,glob,json
 import os
 D=os.path.dirname(os.path.abspath(__file__))
 src=open(D+'/base-v0.9.4.html').read()
 rpg=''.join(open(f).read()+'\n' for f in sorted(glob.glob(D+'/rpg/*.js')))
+assert rpg.count('/*MUSIK*/{}')==1;rpg=rpg.replace('/*MUSIK*/{}',json.dumps(json.load(open(D+'/suara/musik.json'))))  # titik loop musik dari suara/olah.py
 def R(old,new,cnt=1):
     global src
     n=src.count(old)

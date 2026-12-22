@@ -35,15 +35,15 @@ function rpgNearF(p){if(ACT||DRIVE||FLY||B)return;let best=null,bd_=9;
 
 /* ---------- peristiwa dari game ---------- */
 function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTimeout(storyCheck,50)}
- else if(k==='item'){gainXP(8);SFX.coin()}else if(k==='quiz'){gainXP(10)}
- else if(k==='jajan'){addEn(30);gainXP(5);RS.st.jajan++;daily('jajan');floatTxt('+30 ⚡','#4ade80')}
+ else if(k==='item'){gainXP(8);SFX.coin()}else if(k==='quiz'){SFX.benar();gainXP(10)}
+ else if(k==='jajan'){SFX.makan();addEn(30);gainXP(5);RS.st.jajan++;daily('jajan');floatTxt('+30 ⚡','#4ade80')}
  else if(k==='zone'){if(!v)return;if(!RS.zones.includes(v)){RS.zones.push(v);gainXP(15);achCheck()}RS.daily.zs=RS.daily.zs||[];if(!RS.daily.zs.includes(v)){RS.daily.zs.push(v);daily('zone')}}
- else if(k==='talk'){if(v===CAT){RS.st.pet++;daily('pet');achCheck()}else if(v&&npcs.includes(v)&&v.name){daily('talk');if(!RS.talked.includes(v.name)){RS.talked.push(v.name);gainXP(5)}}}
+ else if(k==='talk'){if(v===CAT){SFX.pet('mochi');RS.st.pet++;daily('pet');achCheck()}else if(v&&npcs.includes(v)&&v.name){daily('talk');if(!RS.talked.includes(v.name)){RS.talked.push(v.name);gainXP(5)}}}
  rsave()}
 
 /* ---------- pembaruan per bingkai ---------- */
 const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=false,tiredT=0;const lp=new THREE.Vector3();
-function rpgTickF(dt,t,p,moving,fast){fightTick(dt,t);petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);if(trainCD>0)trainCD-=dt;
+function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
   popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Temui <b>Kapten Raka</b> (ikuti cahaya emas & titik kuning berkedip di peta) untuk jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
  if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
