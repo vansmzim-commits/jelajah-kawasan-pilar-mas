@@ -86,7 +86,7 @@ HTML = r"""<div id="start"><div class="box">
 <div id="petrow">Peliharaan 🐱 <button data-p="1">Tampil</button><button data-p="0">Sembunyi</button></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.5.1 · perbaikan login akun</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v1.5.2 · progres di HP tidak tertimpa saat login</div></div>
 </div>
 </div></div>
 <div id="akd" role="dialog" aria-modal="true" aria-labelledby="akj"><div class="akc">

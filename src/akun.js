@@ -105,9 +105,13 @@ function pilih(r,s){henti=true;const a=rpg(r.data||{}),l=rpg(potret()),lokal=l.l
  const pakaiSini=async b=>{b.disabled=true;henti=false;A.rev=r.rev;A.sidik=s;delete A.kirim;tulisA();tutup();if(await simpan()&&window.__kabar)window.__kabar('Progres tersimpan','Progres perangkat ini sekarang dipakai di akunmu')};
  info('Pilih progres yang dipakai',['Akunmu juga dimainkan di perangkat lain, jadi ada dua progres. Yang tidak dipilih akan hilang.'],
   [['Pakai yang di akun ('+ringkas(a)+')',pakaiAkun,!lokal],['Pakai yang di perangkat ini ('+ringkas(l)+')',pakaiSini,lokal]])}
-function masukkan(nama,token,r){const lama=potret(),s=sidik(r.data||{});
- if(rpg(lama).lv>1||rpg(lama).xp>0)set(TAMU,JSON.stringify(lama));
- A={nama,token,rev:r.rev,sidik:s};pasang(r.data||{})}
+function masukkan(nama,token,r){window.__rflush&&window.__rflush();const lama=potret(),s=sidik(r.data||{});
+ const l=rpg(lama),a=rpg(r.data||{}),pakaiAkun=()=>{if(l.lv>1||l.xp>0)set(TAMU,JSON.stringify(lama));A={nama,token,rev:r.rev,sidik:s};pasang(r.data||{})};
+ if(l.lv<a.lv||(l.lv===a.lv&&l.xp<=a.xp))return pakaiAkun();
+ // progres tamu di perangkat ini lebih tinggi: jangan ditimpa diam-diam
+ info('Pilih progres yang dipakai',['Progres di perangkat ini lebih tinggi daripada yang tersimpan di akun '+nama+'.'],[
+  ['Pakai yang di perangkat ini ('+ringkas(l)+')',async b=>{b.disabled=true;A={nama,token,rev:r.rev,sidik:s};tulisA();cekSelesai=true;henti=false;gambar();tutup();if(await simpan()&&window.__kabar)window.__kabar('Progres tersimpan','Progres perangkat ini sekarang ada di akun '+nama)},true],
+  ['Pakai yang di akun ('+ringkas(a)+')',pakaiAkun]])}
 const kodeInfo=(kode,lanjut,judul,nama,sandi)=>info(judul,['Nama akun: '+nama,'Kata sandi: '+sandi,'Ini kode pemulihanmu. Foto layar ini sekarang, karena kode hanya muncul sekali.','Kalau lupa kata sandi, kode ini satu-satunya cara membuka akunmu lagi.'],
  [['Salin kode',b=>{(navigator.clipboard?navigator.clipboard.writeText(kode):Promise.reject()).then(()=>{b.textContent='Tersalin ✓'},()=>{b.textContent='Tidak bisa menyalin, catat saja'})}],['Sudah saya simpan',lanjut,true]],kode);
 async function proses(e){e.preventDefault();const nama=el('aknama').value.trim().toLowerCase(),asli=el('aksandi').value,sandi=rapi(asli),m=mode;galat('');
