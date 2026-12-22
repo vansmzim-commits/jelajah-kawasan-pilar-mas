@@ -10,8 +10,9 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 const rfresh=()=>({lv:1,xp:0,koin:0,en:100,sp:0,at:{kuat:0,tahan:0,lincah:0},own:[],up:{},eq:{w:null,helm:null,zirah:null,perisai:null,sepatu:null},
  pot:{kecil:1,besar:0},cos:[],cosOn:[],zones:[],talked:[],st:{star:0,mon:0,boss:0,swim:0,run:0,drive:0,fly:0,pet:0,jajan:0,chest:0,quiz:0,buy:0,forge:0,rest:0},
  ach:[],chests:[],story:0,daily:{d:'',q:[],bonus:false},streak:{last:'',n:0},snd:true,met:false,quizOk:0});
+// v2.4: b bab-misi yang sedang dikerjakan (nomor langkah), p hitungan langkah, d catatan awal statistik
 let RS;try{RS=JSON.parse(localStorage.getItem(RKEY))}catch(e){}
-if(!RS||typeof RS.lv!=='number'){RS=rfresh()}else{const f=rfresh();for(const k in f)if(RS[k]===undefined)RS[k]=f[k];for(const k in f.st)if(RS.st[k]===undefined)RS.st[k]=0;for(const k in f.eq)if(RS.eq[k]===undefined)RS.eq[k]=null}
+if(!RS||typeof RS.lv!=='number'){RS=rfresh();RS.v24=1}else{const f=rfresh();for(const k in f)if(RS[k]===undefined)RS[k]=f[k];for(const k in f.st)if(RS.st[k]===undefined)RS.st[k]=0;for(const k in f.eq)if(RS.eq[k]===undefined)RS.eq[k]=null}
 let rsT=0;const rsave=(now)=>{if(now){try{localStorage.setItem(RKEY,JSON.stringify(RS))}catch(e){}rsT=0}else rsT=rsT||0.6};
 window.__rflush=()=>{if(rsT)rsave(true)};window.__mulai=()=>started;window.__kabar=(a,b)=>toast(a,b); // dipakai AKUN (akun.js ada di luar blok game)
 
@@ -21,7 +22,10 @@ function tqUpdate(dt){tqT-=dt;if(tqT<=0&&TQ.length){const[t,s]=TQ.shift();toast(
 
 /* ---------- level ---------- */
 const MAXLV=60;
-const xpNeed=lv=>60+lv*40+Math.max(0,lv-29)*140;
+// v2.4: kebutuhan XP = jumlah monster selevel yang harus dikalahkan × XP monster selevel (Lv 1: 6 monster, Lv 20: 28, Lv 50: 75)
+const xpMon=lv=>20+5.2*lv+0.46*lv*lv,xpNeed=lv=>Math.round((5+lv+0.008*lv*lv)*xpMon(lv)/10)*10;
+// akun lama: level, koin, dan barang tidak diubah; isi batang XP disesuaikan supaya persentasenya tetap sama
+if(!RS.v24){const lama=60+RS.lv*40+Math.max(0,RS.lv-29)*140;RS.xp=Math.floor(Math.min(0.99,Math.max(0,(RS.xp||0)/lama))*xpNeed(RS.lv));RS.v24=2;try{localStorage.setItem(RKEY,JSON.stringify(RS))}catch(e){}}
 const TITLES=[[1,'Ksatria Pemula'],[3,'Penjelajah Cilik'],[5,'Penjaga Kebersihan'],[7,'Petualang Pemberani'],[9,'Ksatria Bintang'],[12,'Pahlawan Kawasan'],[15,'Ksatria Emas'],[20,'Legenda Pilar Mas'],[25,'Pelindung Agung'],[30,'Raja Ksatria Pilar Mas'],[35,'Penjelajah Seberang'],[40,'Penakluk Gurun'],[45,'Penjaga Puncak Salju'],[50,'Panglima Cahaya'],[55,'Penjinak Naga'],[60,'Kesatria Agung Dua Dunia']];
 const title=(lv=RS.lv)=>{let t=TITLES[0][1];for(const[l,n]of TITLES)if(lv>=l)t=n;return t};
 

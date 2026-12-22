@@ -22,8 +22,8 @@ ZONES.splice(8,0,['Kota Petualang','Kota para Ksatria Kebersihan',917,489,200,1]
 function rpgMMf(){const bn=benuaMM();if(!bn){const[a0,b0]=[mx(790),my(338)],[a1,b1]=[mx(1045),my(640)];mg.fillStyle='rgba(91,154,60,.55)';mg.fillRect(a0,b0,a1-a0,b1-b0);mg.strokeStyle='#d9a521';mg.lineWidth=2;mg.strokeRect(a0,b0,a1-a0,b1-b0);
  mg.fillStyle='rgba(232,220,200,.8)';const[ax,ay]=P2(AX,AZ);mg.beginPath();mg.arc(mx(ax),my(ay),AR/S*k,0,7);mg.fill()}
  const p=pl.position;STARS.forEach(s=>{if(!s.m.visible)return;if(Math.hypot(s.x-p.x,s.z-p.z)>90)return;const[u,v]=P2(s.x,s.z);mg.fillStyle='#ffd23f';mg.fillRect(mx(u)-1.5,my(v)-1.5,3,3)});
- MONS.forEach(m=>{if(m.dead||m.static)return;dot(m.g.position.x,m.g.position.z,m.d.boss?'#7e22ce':'#a855f7',m.d.boss?6:3.5,'#fff')});
- Object.values(KN).forEach(n=>dot(n.g.position.x,n.g.position.z,'#d9a521',4,'#10335f'));if(!RS.met)dot(KN.raka.g.position.x,KN.raka.g.position.z,'#ffd23f',8+Math.sin(performance.now()/200)*2,'#b91c1c')}
+ MONS.forEach(m=>{if(m.dead||m.static)return;dot(m.g.position.x,m.g.position.z,m.d.ket?'#ea580c':m.d.boss?'#7e22ce':'#a855f7',m.d.ket?5:m.d.boss?6:3.5,'#fff')});
+ Object.values(KN).forEach(n=>dot(n.g.position.x,n.g.position.z,'#d9a521',4,'#10335f'));arahMM()}
 
 /* ---------- interaksi terdekat (monster, peti, papan) ---------- */
 const BOARDO={name:'Papan Misi Harian',verb:'Baca ',btn:'BACA',talk(){openPanel('misi')}};
@@ -45,7 +45,7 @@ function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTime
 const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=false,tiredT=0;const lp=new THREE.Vector3();
 function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);benuaTick(dt,t,p);duelTick();petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);kilauTick(dt);if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
-  popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Temui <b>Kapten Raka</b> (ikuti cahaya emas & titik kuning berkedip di peta) untuk jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
+  popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;RS.bab=0;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Ikuti <b>panah emas di tanah</b> untuk menemui <b>Kapten Raka</b> dan jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
  if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
  // energi
  const sp=!swim&&fast&&moving&&!DRIVE&&!FLY&&!RIDE.on;if(ACT){addEn(dt*(ACT.clip==='Tidur'?30:10))}else if(sp){addEn(-dt*5*(RS.eq.sepatu==='sepatu-angin'?0.7:1))}else if(swim&&fast&&moving){addEn(-dt*3)}else if(!B)addEn(dt*(moving?2:3.5));
@@ -55,7 +55,7 @@ function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t
  if(DRIVE&&!wasD){RS.st.drive++;daily('ride');achCheck()}if(FLY&&!wasF){RS.st.fly++;daily('ride');achCheck()}wasD=DRIVE;wasF=FLY;
  // bintang
  const mg_=magV();STARS.forEach(s=>{if(!s.m.visible){s.t-=dt;if(s.t<=0&&Math.hypot(s.x-p.x,s.z-p.z)>12)s.m.visible=true;return}s.m.rotation.y=t/500+s.ph;s.m.position.y=1.25+Math.sin(t/400+s.ph)*0.18;
-  if(!DRIVE&&!FLY&&Math.hypot(s.x-p.x,s.z-p.z)<mg_&&Math.abs(p.y+1-s.m.position.y)<2.5){s.m.visible=false;s.t=60;RS.st.star++;RS.koin+=2;SFX.coin();floatTxt('+2 🪙','#ffd23f');burst(s.x,1.3,s.z,8,0xffd23f,2.5);gainXP(3,true);daily('star');if(RS.st.star%5===0)storyCheck();hudR();rsave()}});
+  if(!DRIVE&&!FLY&&Math.hypot(s.x-p.x,s.z-p.z)<mg_&&Math.abs(p.y+1-s.m.position.y)<2.5){s.m.visible=false;s.t=180;RS.st.star++;RS.koin+=1;SFX.coin();floatTxt('+1 🪙','#ffd23f');burst(s.x,1.3,s.z,8,0xffd23f,2.5);gainXP(3,true);daily('star');if(RS.st.star%5===0)storyCheck();hudR();rsave()}});
  // peti
  CHESTS.forEach(c=>{if(c.opening!==undefined&&c.opening<1){c.opening=Math.min(1,c.opening+dt*1.5);c.lid.rotation.x=-1.9*c.opening}});
  // monster
@@ -63,7 +63,7 @@ function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t
  MONS.forEach(m=>{const g=m.g,b=g.userData.body;
   if(m.dead){m.rs-=dt;if(m.rs<=0&&(m.static||Math.hypot(m.hx-p.x,m.hz-p.z)>16)){m.dead=false;g.visible=true;g.position.set(m.hx,0,m.hz);if(!m.static)burst(m.hx,1,m.hz,10,0xa855f7,2)}return}
   const dpl=Math.hypot(g.position.x-p.x,g.position.z-p.z);m.lb.visible=!m.static&&dpl<(m.d.boss?45:22);if(dpl>110)return;if(dpl<60&&g.userData.gerak)g.userData.gerak(t+m.ph*400);
-  if(m.d.boss)m.lb.material.opacity=RS.lv<6?0.6:1;
+  if(m.d.boss)m.lb.material.opacity=RS.lv<(m.d.req||6)?0.6:1;
   if(b){if(m.g.userData.float){b.position.y=0.25+Math.sin(t/300+m.ph)*0.2;b.rotation.z=Math.sin(t/500+m.ph)*0.12}else{const sq=Math.sin(t/(m.d.boss?260:170)+m.ph);b.scale.set(1+sq*0.06,1-sq*0.08,1+sq*0.06)}
    if(m.flash>0){m.flash-=dt;b.visible=Math.floor(m.flash*20)%2===0}else b.visible=true}
   if(B&&B.m===m){fightMon(m,dt,t);return}
@@ -86,16 +86,16 @@ function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t
  // malam: jendela & cahaya menyala
  const nf=Math.max(0,1-dayF*1.4);WIN.emissiveIntensity=nf*1.15;GLOWS.forEach(s=>{s.material.opacity=Math.max(s.userData.day,nf*0.9)*(0.9+Math.sin(t/90+s.id)*0.1)});
  CHESTS.forEach(c=>{if(c.gl.visible)c.gl.material.opacity=0.55+Math.sin(t/250)*0.3});
- RAKAB.visible=!RS.met&&started;if(RAKAB.visible){RAKAB.children[0].rotation.z+=dt}
+ arahTick(dt,t,p);
  eqUpdate(dt,t,moving,fast);
  if(hurtT>0){hurtT-=dt;$('hurt').style.opacity=Math.min(1,hurtT*2.5)}else $('hurt').style.opacity=0;
  if((hudT+=dt)>0.25){hudT=0;hudR()}if((achT+=dt)>3){achT=0;achCheck()}
  if(rsT>0){rsT-=dt;if(rsT<=0)rsave(true)}}
-function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(60,10+5*n);addKoin(k,true);SFX.chest();rsave(true);
+function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(40,10+3*n);addKoin(k,true);SFX.chest();rsave(true);
  say('🎁 Hadiah Harian',`Selamat datang kembali, ksatria! Hari ke-<b>${n}</b> main berturut-turut 🔥<br>Kamu mendapat <b>${k} koin</b>.<br><small>Misi harian baru sudah siap di 🎒 Tas → 📜 Misi.</small>`,[{t:'Asyik! 🪙',p:1}])}
 
 /* ---------- sambungkan ---------- */
 rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;rpgSky=benuaSky;
 dailyInit();eqRefresh();cosRefresh();hudR();
-window.__rpg={WG,bangunW,tampilW,GFX,terapGfx,PT,JR,ptk,GC,monMesh,monIsi,petMesh,kulit,MT,jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
+window.__rpg={KISAH,ARAH,kisahCek,kisahKini,langkah:()=>RS.al,tuju:()=>ARAH.t,jalur:()=>ARAH.L,panggil,KSB,xpMon,WG,bangunW,tampilW,GFX,terapGfx,PT,JR,ptk,GC,monMesh,monIsi,petMesh,kulit,MT,jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
 }

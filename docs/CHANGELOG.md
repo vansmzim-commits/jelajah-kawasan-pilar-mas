@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.4.0 (23 Desember 2026)
+
+Tantangan, party, dan alur misi.
+
+- Naik level lebih lama: kebutuhan XP = 6 monster selevel di Lv 1, 33 di Lv 20, 75 di Lv 50. Akun lama tetap level, koin, dan barangnya; persentase batang XP dipertahankan.
+- Darah dan serangan semua musuh dihitung ulang dengan simulasi pemain selevel (`src/rpg/gz_zzz_imbang.js`). Kekuatan boss tetap, tidak naik setelah dikalahkan.
+- 9 Ketua baru, satu di tiap tempat berburu, untuk 2 ksatria. Boss sarang untuk 2 sampai 3 ksatria.
+- Semua monster bisa dilawan bersama; bonus XP party +25% per teman, maksimal +50%. Tombol Panggil teman dan Ksatria Bantuan (dibayar koin, pertama kali gratis di Raja Gumpal).
+- Koin lebih sulit: monster setengahnya, bintang +1 dan muncul lagi setelah 3 menit. Ramuan dibatasi 3 per pertarungan, 5 saat melawan boss.
+- 10 bab misi berurutan (75 langkah, `src/rpg/h_zkisah.js`) menggantikan daftar kisah lama, dengan panah di tanah, cahaya tujuan, rute di peta kecil, dan tab Panduan.
+- Perbaikan: monster tidak lagi tetap putih setelah diserang; tulisan RAJA COFFEE PILAR MAS tidak terpotong di perangkat tanpa font Georgia.
+
 ## v2.3.2 (23 Desember 2026)
 - Kak Nara (kasir) dan Pingo kembali di kedai es krim. Sebelumnya mereka tertinggal di letak lama kedai.
 - Empat pedagang baru di lapak Pasar Seni.

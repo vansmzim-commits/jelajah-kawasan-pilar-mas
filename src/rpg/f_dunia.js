@@ -67,7 +67,7 @@ const MT={
  boneka:{n:'Boneka Latihan',lv:1,hp:20,atk:0,xp:6,koin:0,train:true,say:['bergoyang pelan'],tip:'Latihan selesai! Coba juga 💡 Jurus Pintar, serangannya 2× lebih kuat.'}};
 const MONS=[];
 function mkMon(t,x,z,home){const d=MT[t];const g=t==='boneka'?new THREE.Group():monMesh(t,true);g.position.set(x,0,z);scene.add(g);
- const lb=label(d.n,(d.boss?'BOSS · ':'')+'Lv '+d.lv,d.boss?3.6:2.6);lb.position.y=(g.userData.h||1.5)/(g.scale.x||1)+0.5;g.add(lb);
+ const lb=label(d.n,(d.ket?'KETUA · ':d.boss?'BOSS · ':'')+'Lv '+d.lv,d.ket?2.2:d.boss?3.6:2.6);lb.position.y=(g.userData.h||1.5)/(g.scale.x||1)+0.5;g.add(lb);
  const m={t,d,g,lb,x,z,hx:x,hz:z,home:home||5,tx:x,tz:z,wait:srnd()*3,dead:false,rs:0,hp:d.hp,name:d.n,ph:srnd()*6,verb:'Lawan ',btn:'LAWAN',flash:0,
   talk(){battle(m)}};if(t==='boneka'){m.verb='Latihan dengan ';m.btn='LATIH';lb.visible=false}MONS.push(m);return m}
 [[108,-100,'gumpal'],[114,-108,'gumpal'],[134,-104,'plastik'],[146,-112,'gumpal'],[127,-116,'plastik'],[102,-121,'kaleng'],[140,-125,'kaleng'],[118,-134,'lumpur'],[155,-130,'plastik'],[150,-141,'lumpur'],[160,-104,'gumpal'],[106,-140,'kaleng']]

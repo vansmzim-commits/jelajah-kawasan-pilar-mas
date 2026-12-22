@@ -6,15 +6,6 @@ kNpc('jagat','Ki Jagat','Tetua Desa · Guru Job',{shirt:0x7c2d12,pants:0x292524,
 kNpc('mira','Teh Mira','Toko Petualang',{shirt:0x0f766e,pants:0x1f2937,hair:0x2b1d14,sleeve:0x0f766e},{scarf:0xfacc15},()=>say('Teh Mira · Toko Petualang','Wilujeng sumping! Di sini ada senjata job, armor set, dan ramuan untuk ksatria Level 18 ke atas. Bisa tempa sampai <b>+10</b> juga, asal bawa <b>🪨 Batu Tempa</b> dari monster di sini.',[{t:'🏪 Lihat barang',p:1,f:()=>openPanel('shop','mira')},{t:'Nanti saja'}]));
 kNpc('ujang','Kang Ujang','Penginapan Bulan',{shirt:0x1d4ed8,pants:0x374151,hat:0x92400e},{},()=>say('Kang Ujang · Penginapan Bulan','Capek bertualang? Istirahat di sini <b>gratis</b>, energi langsung penuh! 🌙',[{t:'😴 Istirahat',p:1,f:restInn},{t:'Nanti saja'}]));
 
-/* ---------- lanjutan kisah (selalu ditambah di akhir) ---------- */
-STORY.push({n:'Pilih job kesatriamu',d:'Buka 🎒 Tas → 🥷 Job, lalu pilih satu dari 6 job. Pilihan pertama gratis!',done:()=>!!RS.job,rw:'200 koin',give(){addKoin(200,true)}},
- {n:'Temui Ki Jagat di Desa Cahaya',d:'Lewat Gerbang Seberang di tembok utara Kota Petualang, lalu ikuti jalan batu.',done:()=>!!RS.jagat,rw:'2 Ramuan Super',give(){RS.pot.super+=2}},
- {n:'Kalahkan Ratu Jaring Nilon',d:'Sarang Jaring, pojok barat daya Hutan Kristal. Lebih mudah bersama teman!',done:()=>(RS.st.b_ratulaba||0)>=1,rw:'600 koin + 5 Batu Tempa',give(){addKoin(600,true);RS.batu+=5}},
- {n:'Kalahkan Raksasa Rongsok',d:'Benteng Rongsok, pojok tenggara Gurun Rongsok.',done:()=>(RS.st.b_raksasa||0)>=1,rw:'1000 koin + 6 Batu Tempa',give(){addKoin(1000,true);RS.batu+=6}},
- {n:'Kalahkan Yeti Styrofoam',d:'Gua Yeti, pojok timur laut Puncak Salju.',done:()=>(RS.st.b_yeti||0)>=1,rw:'1500 koin + 8 Batu Tempa',give(){addKoin(1500,true);RS.batu+=8}},
- {n:'Kalahkan Raja Naga Bara',d:'Takhta Naga, pojok barat laut Kawah Bara. Ajak party-mu!',done:()=>(RS.st.b_ragabara||0)>=1,rw:'3000 koin + 10 Batu Tempa',give(){addKoin(3000,true);RS.batu+=10}},
- {n:'Capai Level 60',d:'Jadilah Kesatria Agung Dua Dunia!',done:()=>RS.lv>=60,rw:'5000 koin',give(){addKoin(5000,true)}});
-
 /* ---------- papan buronan: satu buruan aktif, tiga pilihan sesuai level ---------- */
 if(!RS.bur||typeof RS.bur!=='object'||!Array.isArray(RS.bur.o))RS.bur={o:[],a:null,n:0,lv:0};
 const BUR={n:q=>5+(q%3)*2};
@@ -29,9 +20,9 @@ function burPanel(){const b=RS.bur;if(!b.a&&(!b.o.length||RS.lv-b.lv>=3))burBaru
 
 /* ---------- hadiah tambahan setelah menang (dipanggil fWin) ---------- */
 function menangLagi(m,ex){const d=m.d;if(RS.job){const n=Math.round(d.lv*(d.boss?4:1));mahir(n);ex.push(JOBBY[RS.job].ic+' +'+n+' mahir')}
- if(d.lv>=24){const n=d.boss?(d.lv>=30?4:1):Math.random()<0.4?1:0;if(n){RS.batu+=n;ex.push('🪨 Batu Tempa ×'+n)}if(d.boss&&d.lv>=30){RS.pot.super++;ex.push('🏺 Ramuan Super')}}
+ if(d.lv>=24){const n=d.boss?(d.ket?2:d.lv>=30?4:1):Math.random()<0.4?1:0;if(n){RS.batu+=n;ex.push('🪨 Batu Tempa ×'+n)}if(d.boss&&!d.ket&&d.lv>=30){RS.pot.super++;ex.push('🏺 Ramuan Super')}}
  const ks={yeti:'aurasalju',ragabara:'sayapnaga'}[m.t];if(ks&&!RS.cos.includes(ks)){RS.cos.push(ks);RS.cosOn.push(ks);cosRefresh();ex.push(COSBY[ks].ic+' '+COSBY[ks].n)}
- const b=RS.bur;if(b.a&&b.a[0]===m.t){b.a[2]++;if(b.a[2]>=b.a[1]){const h=burHadiah(b.a);b.a=null;b.n++;RS.batu+=h.batu;burBaru();rtoast('🎯 Buruan selesai!',`+${h.xp} XP, +${h.koin} koin`+(h.batu?`, 🪨 ${h.batu}`:''));setTimeout0(0.1,()=>{gainXP(h.xp,true);addKoin(h.koin,true)})}else ex.push(`🎯 ${b.a[2]}/${b.a[1]}`)}}
+ kisahEv('bunuh',m.t);const b=RS.bur;if(b.a&&b.a[0]===m.t){b.a[2]++;if(b.a[2]>=b.a[1]){const h=burHadiah(b.a);b.a=null;b.n++;kisahEv('buruan');RS.batu+=h.batu;burBaru();rtoast('🎯 Buruan selesai!',`+${h.xp} XP, +${h.koin} koin`+(h.batu?`, 🪨 ${h.batu}`:''));setTimeout0(0.1,()=>{gainXP(h.xp,true);addKoin(h.koin,true)})}else ex.push(`🎯 ${b.a[2]}/${b.a[1]}`)}}
 ACH.push(['buron5','Pemburu Handal','🎯','Selesaikan 5 buruan',()=>RS.bur.n>=5],['buron25','Pemburu Legendaris','🏹','Selesaikan 25 buruan',()=>RS.bur.n>=25],['seberang','Dua Dunia','🌏','Temui Ki Jagat di Dunia Seberang',()=>!!RS.jagat],['teleport','Penjelajah Kilat','🔷','Aktifkan semua Batu Teleport',()=>RS.tp.length>=TP.length]);
 
 /* ---------- pemberitahuan ---------- */
