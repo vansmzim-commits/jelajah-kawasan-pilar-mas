@@ -9,7 +9,7 @@ def R(old,new,cnt=1):
     n=src.count(old)
     assert n==cnt,(n,old[:80])
     src=src.replace(old,new)
-R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():''};")
+R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0};")
 R("  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}","  rpgAv&&rpgAv(a,dt,t,sp);\n  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}")
 R("const $=id=>document.getElementById(id);","const $=id=>document.getElementById(id);\nvar rpgEv,rpgTick,rpgAv,rpgStudio,rpgNear,rpgMM,rpgCanRun,rpgSpd,rpgPanelOpen,rpgBusy; // kait sistem RPG (diisi di bawah)")
 R("[440,945,750,1073]]; //","[440,945,750,1073],[790,338,1045,640],[892,628,912,656]]; // + Kota Petualang & jembatannya;")

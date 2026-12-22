@@ -31,7 +31,7 @@ function rpgNearF(p){if(ACT||DRIVE||FLY||B)return;let best=null,bd_=9;
  MONS.forEach(m=>{if(m.dead)return;const d=Math.hypot(m.g.position.x-p.x,m.g.position.z-p.z),r=m.d.boss?5.5:m.static?2.4:3.2;if(d<r&&d<bd_){bd_=d;best=m}});
  CHESTS.forEach((c,i)=>{if(RS.chests.includes(i))return;const d=Math.hypot(c.x-p.x,c.z-p.z);if(d<2.4&&d<bd_){bd_=d;best={name:'Peti Harta',verb:'Buka ',btn:'BUKA',talk:()=>openChest(i)}}});
  if(BOARD){const d=Math.hypot(BOARD.x-p.x,BOARD.z-p.z);if(d<2.6&&d<bd_){bd_=d;best=BOARDO}}
- if(!best)return;let dn=99;if(near){const q=near.g?near.g.position:near.at;if(q)dn=Math.hypot(q.x-p.x,q.z-p.z)}if(bd_<dn)near=best}
+ if(!best){if(!near||near===CAT)near=duelNear(p)||near;return}let dn=99;if(near){const q=near.g?near.g.position:near.at;if(q)dn=Math.hypot(q.x-p.x,q.z-p.z)}if(bd_<dn)near=best}
 
 /* ---------- peristiwa dari game ---------- */
 function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTimeout(storyCheck,50)}
@@ -43,7 +43,7 @@ function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTime
 
 /* ---------- pembaruan per bingkai ---------- */
 const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=false,tiredT=0;const lp=new THREE.Vector3();
-function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);if(trainCD>0)trainCD-=dt;
+function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);duelTick();petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
   popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Temui <b>Kapten Raka</b> (ikuti cahaya emas & titik kuning berkedip di peta) untuk jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
  if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
@@ -96,5 +96,5 @@ function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(60,10+5*n);addK
 /* ---------- sambungkan ---------- */
 rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;
 dailyInit();eqRefresh();cosRefresh();hudR();
-window.__rpg={AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
+window.__rpg={AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
 }
