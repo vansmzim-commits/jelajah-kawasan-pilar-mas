@@ -99,12 +99,13 @@ function closePanel(){if(!PANEL)return;PANEL=null;$('rpg').classList.remove('on'
 const statTxt=e=>[e.atk?'⚔️ Serangan +'+e.atk:'',e.def?'🛡️ Pertahanan +'+e.def:'',e.blk?'Tangkis '+Math.round(e.blk*100)+'%':'',e.spd?'👟 Cepat +'+Math.round(e.spd*100)+'%':''].filter(Boolean).join(' · ');
 function renderPanel(){if(!PANEL)return;const P_=PANEL;
  $('rav').innerHTML='Lv<b>'+RS.lv+'</b>';$('rwho').innerHTML=`<b>${(MP&&MP.nick)||'Ksatria'}</b><small>${title()} · 🪙 ${RS.koin} koin</small><div class="rb"><i style="width:${RS.lv>=MAXLV?100:RS.xp/xpNeed(RS.lv)*100}%"></i></div><small style="color:#cfe3ff;font-weight:700">XP ${RS.xp}/${xpNeed(RS.lv)} · ⚡ ${Math.round(RS.en)}/${enMax()}</small>`;
- const tabs=P_.tab==='shop'?[['shop',{gatot:'⚔️ Pandai Besi',sekar:'🛡️ Zirah Kencana',laras:'🧪 Menara Ajaib'}[P_.shop]],['tas','🎒 Tas']]:[['profil','🧒 Profil'],['tas','🎒 Tas'],['misi','📜 Misi'],['pet','🐾 Pet'],['prestasi','🏆 Prestasi'],['harta','🗺️ Peta Harta']];
+ const tabs=P_.tab==='shop'?[['shop',{gatot:'⚔️ Pandai Besi',sekar:'🛡️ Zirah Kencana',laras:'🧪 Menara Ajaib'}[P_.shop]],['tas','🎒 Tas']]:[['profil','🧒 Profil'],['tas','🎒 Tas'],['misi','📜 Misi'],['duel','⚔️ Duel'],['pet','🐾 Pet'],['prestasi','🏆 Prestasi'],['harta','🗺️ Peta Harta']];
  const cur=P_.view||P_.tab;$('rtabs').innerHTML=tabs.map(([k,n])=>`<button data-k="${k}" class="${k===cur?'on':''}">${n}</button>`).join('');
  $('rtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{P_.view=b.dataset.k;SFX.click();renderPanel()});
- const body=$('rbody');body.innerHTML=({profil:pProfil,tas:pTas,misi:pMisi,pet:pPet,prestasi:pPrestasi,harta:pHarta,shop:pShop})[cur]();
+ const body=$('rbody');body.innerHTML=({profil:pProfil,tas:pTas,misi:pMisi,duel:pDuel,pet:pPet,prestasi:pPrestasi,harta:pHarta,shop:pShop})[cur]();
  body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{act(b.dataset.a,b.dataset.v);});hudR()}
 function act(a,v){const e=EQBY[v];
+ if(a==='duel')return duelAjak(v);if(a==='duelset'){RS.duelOff=!RS.duelOff;SFX.click();duKirim()}
  if(a==='buy'){if(RS.koin<e.h||RS.lv<e.lv)return SFX.fail();RS.koin-=e.h;RS.own.push(v);RS.eq[e.t]=v;RS.st.buy++;SFX.buy();eqRefresh();const p=pl.position;burst(p.x,p.y+1.4,p.z,14,0xffd23f,3);toast('Dibeli & dipakai! '+e.ic,e.n);storyCheck();achCheck()}
  else if(a==='eq'){RS.eq[e.t]=v;SFX.pakai();eqRefresh();achCheck()}else if(a==='uneq'){RS.eq[v]=null;SFX.click();eqRefresh()}
  else if(a==='forge'){const n=RS.up[v]||0,c=upCost(e,n);if(n>=MAXUP||RS.koin<c)return SFX.fail();RS.koin-=c;RS.up[v]=n+1;RS.st.forge++;SFX.tempa();toast('Tempa berhasil! ⚒️',e.n+' +'+(n+1)+' (Serangan +'+(e.atk+n+1)+')');achCheck()}
