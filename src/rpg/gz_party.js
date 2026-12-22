@@ -28,44 +28,6 @@ ACH.push(['ratu','Penakluk Ratu Plastik','🎐','Kalahkan Ratu Plastik',()=>(RS.
  ['kaisar','Pahlawan Udara Bersih','🏭','Kalahkan Kaisar Asap',()=>(RS.st.b_kaisar||0)>=1],
  ['party','Kompak Selalu','🤝','Menang melawan boss bersama party',()=>(RS.st.party||0)>=1]);
 
-/* ---------- model boss baru (lebih besar & detail) ---------- */
-const monMesh0=monMesh;
-const GLOWM=c=>new THREE.MeshBasicMaterial({color:c});
-const eyes2=(b,y,z,s=1,sp=0.22,iris=null)=>{[-1,1].forEach(e=>{P_(b,sphG(0.14*s,10,8),iris?GLOWM(iris):eyeW,e*sp*s,y,z,1,1.15,0.6,true);P_(b,sphG(0.075*s,8,6),eyeK,e*sp*s,y+0.01,z+0.07*s)})};
-function crownOn(b,y,r=0.42,n=6){P_(b,cylG(r,r,0.3,12,true),GOLD,0,y,0);for(let i=0;i<n;i++){const a=i/n*Math.PI*2;P_(b,coneG(0.1,0.34,4),GOLD,Math.cos(a)*r,y+0.28,Math.sin(a)*r);P_(b,sphG(0.065,6,4),i%2?GEMR:GEMB,Math.cos(a)*(r+0.02),y,Math.sin(a)*(r+0.02))}}
-monMesh=function(t){
- if(t==='ratu'){const g=monMesh0('plastik'),b=g.userData.body;
-  b.traverse(o=>{if(o.isMesh&&o.material&&o.material.opacity<1&&o.material.transparent){o.material=o.material.clone();o.material.color.setHex(0xe0f2fe);o.material.emissive=new THREE.Color(0x0e3a52)}});
-  crownOn(b,1.62,0.36,5);
-  const cape=new THREE.MeshPhongMaterial({color:0xf472b6,transparent:true,opacity:.75,side:THREE.DoubleSide,shininess:90});P_(b,new THREE.PlaneGeometry(1.2,1.3,1,1),cape,0,0.85,-0.45).rotation.x=0.18;
-  // tongkat kerajaan: sedotan + bintang tutup botol
-  P_(b,cylG(0.04,0.04,1.4,6),GOLD,0.72,0.85,0.15).rotation.z=-0.15;P_(b,sphG(0.14,10,8),GEMB,0.82,1.58,0.15);
-  // tutup botol mengorbit
-  const orb=new THREE.Group();orb.position.y=0.9;b.add(orb);[0x22d3ee,0xf472b6,0xfacc15,0x4ade80,0xa78bfa,0xfb7185].forEach((c,i)=>{const a=i/6*Math.PI*2;P_(orb,cylG(0.13,0.13,0.06,12),new THREE.MeshPhongMaterial({color:c,shininess:80}),Math.cos(a)*1.05,Math.sin(i*1.7)*0.2,Math.sin(a)*1.05).rotation.x=Math.PI/2});
-  g.userData.orb=orb;g.scale.setScalar(2.3);g.userData.h=1.8*2.3;return g}
- if(t==='naga'){const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.userData.body=b;
-  const sk=new THREE.MeshPhongMaterial({color:0x4d5d1f,shininess:50,specular:0x667733}),bl=new THREE.MeshPhongMaterial({color:0x9aa84a,shininess:30}),wg=new THREE.MeshPhongMaterial({color:0x7c3aed,transparent:true,opacity:.8,side:THREE.DoubleSide});
-  P_(b,sphG(0.8,18,14),sk,0,0.78,0,1.15,0.85,1.35,true);P_(b,sphG(0.6,14,10),bl,0,0.62,0.32,1,0.7,1);
-  P_(b,sphG(0.34,12,10),sk,0,1.25,0.72,1,1.1,1);// leher
-  const hd=new THREE.Group();hd.position.set(0,1.6,0.95);b.add(hd);P_(hd,sphG(0.42,14,12),sk,0,0,0,1,0.9,1.05,true);P_(hd,BOXG,sk,0,-0.1,0.42,0.5,0.3,0.5);
-  P_(hd,BOXG,eyeK,0,-0.08,0.68,0.12,0.05,0.04);[-1,1].forEach(s=>{P_(hd,coneG(0.08,0.5,6),SILVER,s*0.22,0.38,-0.08).rotation.x=-0.5;P_(hd,sphG(0.05,6,4),eyeK,s*0.1,-0.02,0.68)});eyes2(hd,0.12,0.3,1.05,0.2,0xfacc15);
-  for(let i=0;i<5;i++)P_(b,coneG(0.12,0.4,5),wg,0,1.45-i*0.06,0.3-i*0.32).rotation.x=-0.35;// duri punggung
-  for(let i=0;i<4;i++){const s=0.42-i*0.08;P_(b,sphG(s,10,8),sk,0,0.55-i*0.08,-1.05-i*0.42)}P_(b,coneG(0.12,0.4,5),wg,0,0.35,-2.75).rotation.x=-Math.PI/2;
-  [-1,1].forEach(s=>{const w=new THREE.Shape();w.moveTo(0,0);w.lineTo(1.3,0.5);w.lineTo(1.0,-0.1);w.lineTo(1.4,-0.5);w.lineTo(0.2,-0.35);const m=P_(b,new THREE.ShapeGeometry(w),wg,s*0.6,1.2,-0.1);m.scale.x=s;m.rotation.y=s*0.35;
-   [0.45,-0.45].forEach(z=>P_(b,cylG(0.14,0.16,0.45,8),sk,s*0.5,0.18,z))});
-  const drip=new THREE.MeshPhongMaterial({color:0x65a30d,transparent:true,opacity:.85,shininess:100});[[0.5,0.4,0.6],[-0.6,0.5,0.3],[0.2,0.3,-0.7]].forEach(([x,y,z])=>P_(b,sphG(0.1,8,6),drip,x,y,z,1,1.6,1));
-  g.userData.hd=hd;g.scale.setScalar(2.2);g.userData.h=2.1*2.2;return g}
- if(t==='kaisar'){const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.userData.body=b;
-  const ir=new THREE.MeshPhongMaterial({color:0x374151,shininess:50,specular:0x9ca3af}),dk=new THREE.MeshPhongMaterial({color:0x1f2937,shininess:30}),rd=LM2(0xb91c1c),em=GLOWM(0xff7a1a);
-  P_(b,cylG(0.62,0.72,1.45,18),ir,0,0.85,0,1,1,1,true);P_(b,cylG(0.64,0.64,0.38,18),rd,0,0.95,0);P_(b,cylG(0.5,0.62,0.18,18),dk,0,1.66,0);
-  [0.45,1.3].forEach(y=>P_(b,new THREE.TorusGeometry(0.66,0.04,6,24),SILVER,0,y,0).rotation.x=Math.PI/2);
-  eyes2(b,1.18,0.56,1.15,0.24,0xff3b30);P_(b,BOXG,eyeK,0,0.78,0.66,0.5,0.06,0.06);
-  const smk=[];[-0.28,0.28].forEach((x,i)=>{const c=P_(b,cylG(0.13,0.15,0.75-i*0.15,10),dk,x,2.05-i*0.07,-0.1);P_(b,new THREE.TorusGeometry(0.14,0.035,6,12),em,x,2.42-i*0.15,-0.1).rotation.x=Math.PI/2;const o=new THREE.Object3D();o.position.set(x,2.5-i*0.15,-0.1);b.add(o);smk.push(o)});
-  [-1,1].forEach(s=>{const a=P_(b,cylG(0.13,0.13,0.9,8),ir,s*0.82,1.0,0.12);a.rotation.z=s*0.6;P_(b,sphG(0.22,10,8),dk,s*1.1,0.62,0.2)});
-  crownOn(b,1.78,0.46,7);[-0.3,0.3].forEach(x=>P_(b,cylG(0.12,0.12,0.4,8),dk,x,0.08,0.1));
-  g.userData.smk=smk;g.scale.setScalar(2.4);g.userData.h=2.2*2.4;return g}
- return monMesh0(t)};
-
 /* ---------- sarang boss ---------- */
 function lairSign(nm,lv,party){const c=document.createElement('canvas');c.width=512;c.height=200;const x=c.getContext('2d');const gr=x.createLinearGradient(0,0,0,200);gr.addColorStop(0,'#1e1b4b');gr.addColorStop(1,'#0f172a');x.fillStyle=gr;x.fillRect(0,0,512,200);
  x.strokeStyle='#e0a92a';x.lineWidth=10;x.strokeRect(5,5,502,190);x.textAlign='center';x.fillStyle='#ffe066';x.font='900 54px Nunito,sans-serif';x.fillText(nm,256,70);
@@ -144,7 +106,7 @@ function dmgMin(o,d,crit,col=0xffffff){if(!o||o.dead)return;o.hp-=d;const q=minP
  o.a={k:'hit',t:0};flashMon(o,0.12);HS=Math.max(HS,0.05);SHK=Math.max(SHK,0.2);
  if(o.hp<=0){o.dead=true;o.a={k:'die',t:0};setTimeout0(0.5,()=>{burst(q.x,q.y,q.z,18,0x86efac,4);shockFX(q.x,q.z,0x86efac,0.7);coinsFX(q,2)});addKoin(3,true);if(B.tgt===o.i)B.tgt=-1;blog(`💥 <b>${o.n}</b> (anak buah) tumbang!${minsAlive().length?'':' Perisai boss <b>hancur</b>!'}`);if(!minsAlive().length)banner('🛡️ PERISAI HANCUR!','b')}
  bUI()}
-function minTick(dt){if(!B||!B.mins)return;const p=pl.position;B.mins.forEach(o=>{const g=o.g,b=g.userData.body;if(!g.parent)return;o.a.t+=HS>0?dt*0.05:dt;const k=o.a.t;
+function minTick(dt){if(!B||!B.mins)return;const p=pl.position;B.mins.forEach((o,i)=>{const g=o.g,b=g.userData.body;if(!g.parent)return;if(g.userData.gerak)g.userData.gerak(FT_*1000+i*700);o.a.t+=HS>0?dt*0.05:dt;const k=o.a.t;
  if(o.fl>0){o.fl-=dt;if(o.fl<=0)flashMon(o,0)}
  const dx=p.x-o.x,dz=p.z-o.z,dl=Math.hypot(dx,dz)||1,ux=dx/dl,uz=dz/dl;let off=0,y=0,s=1;
  if(o.a.k==='spawn'){s=Math.min(1,k/0.4);y=(1-s)*1.2;if(k>0.4)o.a.k='idle'}

@@ -59,9 +59,10 @@ function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t
  // peti
  CHESTS.forEach(c=>{if(c.opening!==undefined&&c.opening<1){c.opening=Math.min(1,c.opening+dt*1.5);c.lid.rotation.x=-1.9*c.opening}});
  // monster
+ if(B)monIsi(B.m.g,true);else monRinci(p);
  MONS.forEach(m=>{const g=m.g,b=g.userData.body;
   if(m.dead){m.rs-=dt;if(m.rs<=0&&(m.static||Math.hypot(m.hx-p.x,m.hz-p.z)>16)){m.dead=false;g.visible=true;g.position.set(m.hx,0,m.hz);if(!m.static)burst(m.hx,1,m.hz,10,0xa855f7,2)}return}
-  const dpl=Math.hypot(g.position.x-p.x,g.position.z-p.z);m.lb.visible=!m.static&&dpl<(m.d.boss?45:22);if(dpl>110)return;
+  const dpl=Math.hypot(g.position.x-p.x,g.position.z-p.z);m.lb.visible=!m.static&&dpl<(m.d.boss?45:22);if(dpl>110)return;if(dpl<60&&g.userData.gerak)g.userData.gerak(t+m.ph*400);
   if(m.d.boss)m.lb.material.opacity=RS.lv<6?0.6:1;
   if(b){if(m.g.userData.float){b.position.y=0.25+Math.sin(t/300+m.ph)*0.2;b.rotation.z=Math.sin(t/500+m.ph)*0.12}else{const sq=Math.sin(t/(m.d.boss?260:170)+m.ph);b.scale.set(1+sq*0.06,1-sq*0.08,1+sq*0.06)}
    if(m.flash>0){m.flash-=dt;b.visible=Math.floor(m.flash*20)%2===0}else b.visible=true}
@@ -96,5 +97,5 @@ function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(60,10+5*n);addK
 /* ---------- sambungkan ---------- */
 rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;rpgSky=benuaSky;
 dailyInit();eqRefresh();cosRefresh();hudR();
-window.__rpg={jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
+window.__rpg={GC,monMesh,monIsi,petMesh,kulit,MT,jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
 }
