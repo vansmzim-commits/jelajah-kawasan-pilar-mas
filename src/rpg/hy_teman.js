@@ -7,8 +7,9 @@
    EQ, COS, dan PETS hanya boleh ditambah di AKHIR supaya versi lama tetap cocok.
    ===================================================================== */
 const SLOTQ=['w','helm','zirah','perisai','sepatu'];
+const no35=n=>n>34?0:n+1; // satu huruf hanya muat 35 barang; daftar lengkapnya ada di presence "x" (jobKode)
 function alatKode(){let k=0;COS.forEach((c,i)=>{if(kostumDipakai(c.id))k|=1<<i});
- return SLOTQ.map(s=>(EQ.findIndex(e=>e.id===RS.eq[s])+1).toString(36)).join('')+k.toString(36).padStart(2,'0')+(PET_ON?PETS.findIndex(p=>p.id===RS.pets.act)+1:0).toString(36)+(RIDE.on?1:0)}
+ return SLOTQ.map(s=>no35(EQ.findIndex(e=>e.id===RS.eq[s])).toString(36)).join('')+k.toString(36).padStart(2,'0')+(PET_ON?PETS.findIndex(p=>p.id===RS.pets.act)+1:0).toString(36)+(RIDE.on?1:0)}
 window.__alat=alatKode;
 function alatBaca(q){const o={eq:{w:null,helm:null,zirah:null,perisai:null,sepatu:null},k:0,pet:null,naik:false};if(typeof q!=='string'||!/^[0-9a-z]{9}$/.test(q))return o;
  SLOTQ.forEach((s,i)=>{const e=EQ[parseInt(q[i],36)-1];if(e&&e.t===s)o.eq[s]=e.id});o.k=parseInt(q.slice(5,7),36);o.pet=PETS[parseInt(q[7],36)-1]||null;o.naik=q[8]==='1'&&!!o.pet&&o.pet.big;return o}
@@ -19,7 +20,7 @@ function petTeman(a,P){if(a.pet){scene.remove(a.pet.o.g);if(a.pet.o.lb){a.pet.o.
  const o=P.id==='mochi'?klonMochi():petMesh(P.id);if(o.lb){o.g.remove(o.lb);o.lb.material.map.dispose();o.lb.material.dispose()}
  o.lb=label(P.n,'Peliharaan '+a.nick,2.2);o.lb.position.y=(o.g.userData.h||0.9)+0.45;o.g.add(o.lb);const p=a.g.position;o.g.position.set(p.x+1.5,0,p.z+1.5);scene.add(o.g);a.pet={P,o}}
 rpgAv=(a,dt,t,sp)=>{const s=a.tgt,H={root:a.g,AD:a.ad,bd:a.body};
- if(a.q!==s.q||!a.alat){a.q=s.q;const n=alatBaca(s.q);if(!a.alat)a.alat=setAlat();a.isi=n;alatIsi(a.alat,n.eq);kostumIsi(a.alat,id=>!!(n.k>>COS.findIndex(c=>c.id===id)&1));if((a.pet&&a.pet.P)!==n.pet&&(a.pet||n.pet))petTeman(a,n.pet)}
+ if(a.q!==s.q||a.x!==s.x||!a.alat){a.q=s.q;a.x=s.x;const n=alatBaca(s.q);jobBaca(a,s.x,n);if(!a.alat)a.alat=setAlat();a.isi=n;alatIsi(a.alat,n.eq);kostumIsi(a.alat,id=>!!(n.k>>COS.findIndex(c=>c.id===id)&1));if((a.pet&&a.pet.P)!==n.pet&&(a.pet||n.pet))petTeman(a,n.pet)}
  avaTeman(a,s,!!a.isi.eq.helm,t);if(a.ad&&a.ad.ava)H.AD=a.ad;duelTubuh(a,H,dt);
  const sembunyi=!a.g.visible||s.d===1||s.d===2,air=s.s===1,naik=a.isi.naik&&!sembunyi&&!air;
  if(a.pet){const o=a.pet.o,big=a.pet.P.big;o.g.visible=!sembunyi&&!(air&&big)&&!a.dPA;if(o.g.visible){

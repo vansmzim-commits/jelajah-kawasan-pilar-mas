@@ -47,15 +47,16 @@ function huntBoard(H){const c=document.createElement('canvas');c.width=384;c.hei
  x.strokeStyle='#3f2410';x.lineWidth=8;x.strokeRect(4,4,376,168);x.textAlign='center';x.fillStyle='#fff7ed';x.font='900 40px Nunito,sans-serif';x.fillText(H.nm,192,62);
  x.fillStyle='#fde68a';x.font='900 46px Nunito,sans-serif';x.fillText('⚔ Lv '+H.a+'–'+H.b,192,122);x.fillStyle='#fed7aa';x.font='800 22px Nunito,sans-serif';x.fillText('Tempat Berburu Monster',192,158);
  const t=new THREE.CanvasTexture(c);t.anisotropy=4;return new THREE.MeshBasicMaterial({map:t})}
-HUNT.forEach(H=>{let x=H.x,z=H.z;if(!H.old){[x,z]=openAt(H.x,H.z,7);H.x=x;H.z=z}
+HUNT.forEach(buatTempat);
+function buatTempat(H){let x=H.x,z=H.z;if(!H.old){[x,z]=openAt(H.x,H.z,7);H.x=x;H.z=z}
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const wd=LM2(0x6b4423);
  // tiang papan menghadap pusat kawasan
- const face=Math.atan2(-x,-z),px=Math.sin(face)*7.5,pz=Math.cos(face)*7.5;[-1,1].forEach(s=>P_(g,cylG(0.09,0.1,2.6,8),wd,px+Math.cos(face)*s*1.05,1.3,pz-Math.sin(face)*s*1.05,1,1,1,true));
+ const face=H.face0===undefined?Math.atan2(-x,-z):H.face0,px=Math.sin(face)*7.5,pz=Math.cos(face)*7.5;[-1,1].forEach(s=>P_(g,cylG(0.09,0.1,2.6,8),wd,px+Math.cos(face)*s*1.05,1.3,pz-Math.sin(face)*s*1.05,1,1,1,true));
  const bd2=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.1),huntBoard(H));bd2.position.set(px+Math.sin(face)*0.06,2.15,pz+Math.cos(face)*0.06);bd2.rotation.y=face;g.add(bd2);
  const bk=bd2.clone();bk.position.set(px-Math.sin(face)*0.06,2.15,pz-Math.cos(face)*0.06);bk.rotation.y=face+Math.PI;g.add(bk);circ.push([x+px,z+pz,0.4]);
  // lingkar batas berburu
  const r=new THREE.Mesh(new THREE.RingGeometry(9.6,9.9,64),new THREE.MeshBasicMaterial({color:H.c,transparent:true,opacity:.45}));r.rotation.x=-Math.PI/2;r.position.y=0.06;g.add(r);
  for(let i=0;i<8;i++){const a=face+0.4+i*0.72;const fl=P_(g,cylG(0.05,0.05,1.2,6),wd,Math.sin(a)*9.75,0.6,Math.cos(a)*9.75);P_(g,BOXG,new THREE.MeshLambertMaterial({color:H.c}),Math.sin(a)*9.75+0.18,1.05,Math.cos(a)*9.75,0.35,0.22,0.02).rotation.y=a}
  const lb=label(H.nm,'Tempat Berburu · Lv '+H.a+'–'+H.b,3);lb.position.set(px,3.6,pz);g.add(lb);H.lb=lb;
- if(H.t)H.t.forEach((t,i)=>{const a=i/H.t.length*Math.PI*2+0.3,rr=3+(i%3)*1.8;let mx=x+Math.cos(a)*rr,mz=z+Math.sin(a)*rr;if(hit(mx,mz)||inPool(mx,mz)){mx=x;mz=z}const m=mkMon(t,mx,mz,7);m.zone=H})});
+ if(H.t)H.t.forEach((t,i)=>{const a=i/H.t.length*Math.PI*2+0.3,rr=3+(i%3)*1.8;let mx=x+Math.cos(a)*rr,mz=z+Math.sin(a)*rr;if(hit(mx,mz)||inPool(mx,mz)){mx=x;mz=z}const m=mkMon(t,mx,mz,7);m.zone=H})}
 function huntTick(){const p=pl.position;HUNT.forEach(H=>{if(H.lb)H.lb.visible=Math.hypot(H.x-p.x,H.z-p.z)<70})}

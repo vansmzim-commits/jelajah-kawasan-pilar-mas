@@ -31,10 +31,10 @@ function tower(x,z,r=3.2,h=10,roofC=0x1d4ed8,fl=true){const g=GRP(x,z,0,KOTA);MK
  if(fl){MK(g,cylG(0.06,0.06,2.4,6),IRON,0,h+2.4+r*1.9,0,1,1,1,0,false);dyn(flag(g,0.05,h+3+r*1.9,0,FLAGTX,1.3,1.9))}
  for(let i=0;i<4;i++){const a=i/4*Math.PI*2+0.4;const w=MK(g,BOXG,WIN,Math.cos(a)*(r+0.02),h*0.62,Math.sin(a)*(r+0.02),0.12,1.3,0.7,-a,false)}
  circ.push([x,z,r+0.4]);return g}
-wall(KX0-0.8,KZ0-0.8,KX0-0.8,KZ1+0.8);wall(KX1+0.8,KZ0-0.8,KX1+0.8,KZ1+0.8);wall(KX0-0.8,KZ0-0.8,KX1+0.8,KZ0-0.8);
+wall(KX0-0.8,KZ0-0.8,KX0-0.8,KZ1+0.8);wall(KX1+0.8,KZ0-0.8,KX1+0.8,KZ1+0.8);wall(KX0-0.8,KZ0-0.8,(KX0+KX1)/2-5.6,KZ0-0.8);wall((KX0+KX1)/2+5.6,KZ0-0.8,KX1+0.8,KZ0-0.8);
 wall(KX0-0.8,KZ1+0.8,GX-5.6,KZ1+0.8);wall(GX+5.6,KZ1+0.8,KX1+0.8,KZ1+0.8);
 [[KX0-0.8,KZ0-0.8],[KX1+0.8,KZ0-0.8],[KX0-0.8,KZ1+0.8],[KX1+0.8,KZ1+0.8]].forEach(([x,z])=>tower(x,z,3.3,10.5));
-tower(KX0-0.8,-82,2.6,8.4,0xb91c1c,false);tower(KX1+0.8,-82,2.6,8.4,0xb91c1c,false);tower((KX0+KX1)/2,KZ0-0.8,2.6,8.4,0xb91c1c,false);
+tower(KX0-0.8,-82,2.6,8.4,0xb91c1c,false);tower(KX1+0.8,-82,2.6,8.4,0xb91c1c,false);[-5.8,5.8].forEach(d=>tower((KX0+KX1)/2+d,KZ0-0.8,1.9,8.6,0xb91c1c));
 // gerbang utama
 {const g=GRP(GX,KZ1+0.8,0,KOTA);
  [-5.6,5.6].forEach(sx=>{MK(g,cylG(2.6,2.9,11,20),M_STONE(4,3),sx,5.5,0);MK(g,cylG(3.05,3.05,0.7,20),M_DSTONE(4,1),sx,11.35,0);

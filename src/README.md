@@ -10,6 +10,8 @@ python3 src/build.py
 - `rpg/*.js`: modul RPG, digabung berurutan sesuai nama file lalu disisipkan ke game dasar.
 - `rpg/a_suara.js`: mesin suara (musik per tempat, efek, suasana). `suara/olah.py` mengolah rekaman mentah ElevenLabs menjadi `game/audio/` dan `suara/musik.json` (titik loop, dibaca `build.py`).
 - `rpg/hy_teman.js`: perlengkapan, kostum, dan pet milik pemain lain. Daftar `EQ`, `COS`, dan `PETS` hanya boleh ditambah di akhir karena nomornya dipakai di jaringan.
+- `rpg/a_job.js`, `rpg/d_job.js`, `rpg/gz_jurus.js`: 6 job (bakat, mahir, senjata, set armor), model senjata/armornya, dan 18 jurus dengan animasi. `JOBS` dan `EQ` hanya boleh ditambah di akhir karena nomornya dipakai di jaringan (presence `x`).
+- `rpg/gz_zzbenua.js`: benua Dunia Seberang (x 10..290, z -432..-152): 4 wilayah, 12 monster, 4 boss, langit/kabut, peta kecil, batu teleport, Peti Kuno. `rpg/h_zdesa.js`: warga Desa Cahaya, papan buronan, lanjutan kisah, hadiah tambahan.
 - `rpg/hw_duel.js`: duel antar pemain. Hanya memakai presence `u`: tiap pemain mengirim catatan jurusnya sendiri dan kedua HP menghitung hasil yang sama. Mengubah angka kerusakan atau format catatan membuat versi lama dan baru tidak cocok.
 - `rpg/hb_avatar.js`: model avatar buatan pemain (wajah, rambut, baju) di atas rangka Adela. Urutan `SKEMA` dan daftar pilihannya adalah format simpan: hanya boleh ditambah di akhir.
 - `rpg/hc_studio.js`, `studio.css`: layar pembuat avatar dan pemasangannya di game. Kodenya disimpan di `RS.av` dan dikirim ke pemain lain lewat presence `v`.
