@@ -121,5 +121,9 @@ R("mx=px=>6+(px-QX-180)*k,my=py=>6+(py-QY-100)*k;","mx=px=>6+(px-QX-180-MMO[0])*
 # v2.4: tanpa font Georgia tulisannya lebih lebar dan terpotong, jadi dibatasi selebar kanvas
 R("g.strokeText('RAJA COFFEE PILAR MAS',w/2,100);g.fillStyle='#e11d2e';g.fillText('RAJA COFFEE PILAR MAS',w/2,100)","g.strokeText('RAJA COFFEE PILAR MAS',w/2,100,w-24);g.fillStyle='#e11d2e';g.fillText('RAJA COFFEE PILAR MAS',w/2,100,w-24)")
 R("sun.target.position.set(q.x,0,q.z)}applyDay(dt,p);","sun.target.position.set(q.x,0,q.z)}applyDay(dt,p);rpgSky&&rpgSky(dt,t,p);")
+# v2.4.2: nomor versi diambil dari tulisan di menu utama; versi.json dibaca halaman lama untuk tahu ada versi baru
+import re;VER=re.search(r'id="load">v(\d+\.\d+\.\d+)',src).group(1)
+R("<title>Jelajah Kawasan Pilar Mas</title>\n","<title>Jelajah Kawasan Pilar Mas</title>\n<script>\n"+open(D+'/pembaruan.js').read().replace('@VERSI@',VER)+"</script>\n")
+open(D+'/../game/versi.json','w').write(json.dumps({'v':VER})+'\n')
 open(D+'/../game/index.html','w').write(src)
 print('ok',len(src))

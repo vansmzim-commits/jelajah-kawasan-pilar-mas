@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.4.2 (23 Desember 2026)
+
+- Game memeriksa versi terbaru sendiri (`versi.json`). Di menu awal langsung dimuat ulang; saat bermain muncul tombol "Versi baru siap". Setiap rilis wajib menyalin `game/versi.json` bersama `game/index.html`.
+
 ## v2.4.1 (23 Desember 2026)
 
 - Semua jajanan (Kedai Es Krim, Cafeteria, Raja Coffee, Pasar Seni) dibayar dengan koin petualang, 5 sampai 18 koin. Uang saku tak terbatas dihapus.
