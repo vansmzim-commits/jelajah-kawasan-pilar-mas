@@ -296,7 +296,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.4.0 · 10 bab misi, Ketua & party</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.4.1 · Belanja memakai koin</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -880,7 +880,7 @@ const signTex=cv(1024,160,(g,w,h)=>{g.fillStyle=kRed;g.fillRect(0,0,w,h);
  g.fillStyle='#1f2937';[78,112].forEach(x=>{g.beginPath();g.arc(x,78,7,0,7);g.fill()});g.fillStyle='#f59e0b';g.beginPath();g.moveTo(85,92);g.lineTo(105,92);g.lineTo(95,106);g.fill();
  g.fillStyle=kRed;g.fillRect(52,118,86,14);
  g.fillStyle='#fff';g.textAlign='left';g.font='900 86px Nunito,sans-serif';g.fillText('PILAR MAS',185,88);g.font='800 40px Nunito,sans-serif';g.fillText('ICE CREAM & TEA',190,138)});
-const menuTex=cv(1024,160,(g,w,h)=>{g.fillStyle=kRed;g.fillRect(0,0,w,h);const it=[['Cone','#fff7e6','5rb'],['Sundae','#7b3f1d','10rb'],['Stroberi','#f472b6','10rb'],['Boba','#c08457','15rb'],['Lemon Tea','#facc15','10rb'],['Es Teh','#b45309','6rb'],['Mango','#fb923c','12rb']];
+const menuTex=cv(1024,160,(g,w,h)=>{g.fillStyle=kRed;g.fillRect(0,0,w,h);const it=[['Cone','#fff7e6','5 koin'],['Sundae','#7b3f1d','10 koin'],['Stroberi','#f472b6','10 koin'],['Boba','#c08457','15 koin'],['Lemon Tea','#facc15','10 koin'],['Es Teh','#b45309','6 koin'],['Mango','#fb923c','12 koin']];
  it.forEach(([n,c,p],i)=>{const x=8+i*145;g.fillStyle='#fff';g.fillRect(x,8,135,144);g.fillStyle=c;g.beginPath();if(i<3){g.moveTo(x+50,70);g.lineTo(x+85,70);g.lineTo(x+67,120);g.fillStyle='#f6c26b';g.fill();g.fillStyle=c;g.beginPath();g.arc(x+67,58,24,0,7);g.fill()}else{g.fillRect(x+48,40,40,78);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(x+48,40,40,8);g.fillStyle='#333';g.fillRect(x+64,22,6,22)}
   g.fillStyle='#111';g.font='800 22px Nunito,sans-serif';g.textAlign='center';g.fillText(n,x+67,140);g.fillStyle=kRed;g.font='900 20px Nunito,sans-serif';g.fillText(p,x+67,24)})});
 const counterTex=cv(512,128,(g,w,h)=>{g.fillStyle=kRed;g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='900 50px Nunito,sans-serif';g.textAlign='center';g.fillText('PILAR MAS',w/2,62);g.font='700 26px Nunito,sans-serif';g.fillText('ICE CREAM & TEA',w/2,100)});
@@ -2110,14 +2110,17 @@ function npc(o){const[x,z]=o.swimmer?W(...o.at):freeSpot(...o.at);const g=o.buil
  if(o.mission||o.guest!==undefined){n.mk=markSprite();n.mk.visible=false;g.add(n.mk)}
  if(o.path){n.pts=o.path.map(p=>freeSpot(...p))}else if(!o.swimmer)circ.push([x,z,0.45]);
  npcs.push(n);return n}
-// ---- kasir kedai, menu pembelian, uang saku, maskot Pingo yang bergerak
-if(ST.uang===undefined){ST.uang=30000;ST.jajan=0;save()}
-const UANG_INF=true; // uang saku Adela tidak terbatas
-const rpF=n=>UANG_INF?'Tak terbatas ∞':'Rp '+n.toLocaleString('id-ID');
-const MENU=[{n:'Es Krim Cone',h:5000,k:'cone',c:0xfff7e6},{n:'Sundae Cokelat',h:10000,k:'sundae',c:0x7b3f1d},{n:'Sundae Stroberi',h:10000,k:'sundae',c:0xf472b6},
- {n:'Boba Milk Tea',h:15000,k:'cup',c:0xc08457},{n:'Lemon Tea',h:10000,k:'cup',c:0xfacc15},{n:'Es Teh Jumbo',h:6000,k:'cup',c:0xb45309},{n:'Mango Smoothie',h:12000,k:'cup',c:0xfb923c}];
+// ---- kasir kedai, menu pembelian, maskot Pingo yang bergerak
+// Semua jajanan dibayar dengan koin petualang; KOIN diisi bagian RPG (src/rpg/h_ui.js). it.h = harga dalam koin
+if(ST.uang!==undefined){delete ST.uang;save()}
+const KOIN={ada:()=>0,bayar:()=>false},enJajan=it=>20+it.h*2,hargaJ=it=>`🪙${it.h} · +${enJajan(it)}⚡`;
+function jajan(it,judul,pesan,menu,o={}){if(!KOIN.bayar(it.h)){say(judul,`Koinmu belum cukup. 😅<br><b>${it.n}</b> harganya 🪙${it.h}, koinmu 🪙${KOIN.ada()}.<br>Cari koin dari misi, monster, dan bintang emas, ya!`,[{t:'Pilih yang lain',f:menu},{t:'Oke',p:1}]);return}
+ ST.jajan=(ST.jajan||0)+1;save();refresh();holdItem(it);
+ say(judul,`Ini <b>${it.n}</b>-nya${pesan}<br>Sisa koin: <b>🪙${KOIN.ada()}</b>`,[{t:o.lagi||'Beli lagi',f:menu},{t:o.oke||'Terima kasih!',p:1}]);toast(it.n+' · -'+it.h+' koin','Sisa koin '+KOIN.ada())}
+const MENU=[{n:'Es Krim Cone',h:5,k:'cone',c:0xfff7e6},{n:'Sundae Cokelat',h:10,k:'sundae',c:0x7b3f1d},{n:'Sundae Stroberi',h:10,k:'sundae',c:0xf472b6},
+ {n:'Boba Milk Tea',h:15,k:'cup',c:0xc08457},{n:'Lemon Tea',h:10,k:'cup',c:0xfacc15},{n:'Es Teh Jumbo',h:6,k:'cup',c:0xb45309},{n:'Mango Smoothie',h:12,k:'cup',c:0xfb923c}];
 let HELD=null,heldT=0;
-function holdItem(it){rpgEv&&rpgEv('jajan');if(HELD){HELD.parent&&HELD.parent.remove(HELD);HELD=null}const g=new THREE.Group();
+function holdItem(it){rpgEv&&rpgEv('jajan',it);if(HELD){HELD.parent&&HELD.parent.remove(HELD);HELD=null}const g=new THREE.Group();
  if(it.k==='cup'){const cup=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.035,0.13,12),new THREE.MeshLambertMaterial({color:it.c,transparent:true,opacity:0.92}));g.add(cup);
   const lid=new THREE.Mesh(new THREE.CylinderGeometry(0.047,0.047,0.012,12),mat(0xffffff));lid.position.y=0.07;g.add(lid);const st=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.006,0.12,6),mat(0xe3172d));st.position.set(0.01,0.12,0);st.rotation.z=0.2;g.add(st)}
  else if(it.k==='sundae'){const cup=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.035,0.07,12),mat(0xffffff));g.add(cup);const ic=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.09,12),mat(0xfff7e6));ic.position.y=0.075;g.add(ic);
@@ -2130,11 +2133,9 @@ function holdItem(it){rpgEv&&rpgEv('jajan');if(HELD){HELD.parent&&HELD.parent.re
   const sc=new THREE.Mesh(new THREE.SphereGeometry(0.042,10,6),mat(it.c));sc.position.y=0.06;g.add(sc)}
  const hand=AD&&AD.m.getObjectByName('hand_r');if(hand){g.position.set(0,0.05,-0.03);hand.add(g)}else{g.scale.setScalar(1.6);g.position.set(-0.55,1.2,0.3);pl.add(g)}
  HELD=g;heldT=25}
-function kedaiMenu(){const opts=MENU.map(it=>({t:`${it.n} · ${rpF(it.h)}`,f:()=>beli(it)}));opts.push({t:'Lihat-lihat dulu',p:1});
- say('Kak Nara · Kasir',`Selamat datang di <b>Pilar Mas Ice Cream &amp; Tea</b>! 🍦<br>Uang saku Adela: <b>${rpF(ST.uang)}</b>. Mau pesan apa?`,opts)}
-function beli(it){if(!UANG_INF&&ST.uang<it.h){say('Kak Nara · Kasir',`Uangnya kurang ${rpF(it.h-ST.uang)}. 😅<br>Selesaikan misi di kawasan, setiap misi dapat <b>Rp 10.000</b>!`,[{t:'Pilih yang lain',f:kedaiMenu},{t:'Oke',p:1}]);return}
- if(!UANG_INF)ST.uang-=it.h;ST.jajan=(ST.jajan||0)+1;save();refresh();holdItem(it);
- say('Kak Nara · Kasir',`Ini <b>${it.n}</b>-nya, selamat menikmati! 😋<br>Sisa uang saku: <b>${rpF(ST.uang)}</b>`,[{t:'Beli lagi',f:kedaiMenu},{t:'Terima kasih!',p:1}]);toast('Jajan: '+it.n,'Sisa uang saku '+rpF(ST.uang))}
+function kedaiMenu(){const opts=MENU.map(it=>({t:`${it.n} · ${hargaJ(it)}`,f:()=>beli(it)}));opts.push({t:'Lihat-lihat dulu',p:1});
+ say('Kak Nara · Kasir',`Selamat datang di <b>Pilar Mas Ice Cream &amp; Tea</b>! 🍦<br>Koinmu: <b>🪙${KOIN.ada()}</b>. Mau pesan apa?`,opts)}
+function beli(it){jajan(it,'Kak Nara · Kasir',', selamat menikmati! 😋',kedaiMenu)}
 // kasir di belakang meja
 const KASIR=(()=>{const[x,z]=KEDAI.L(1.0,-2.2),g=human({shirt:0xe3172d,pants:0x1f2937,hat:0xffffff});g.position.set(x,0,z);g.rotation.y=Math.PI/2+(OFF('kedai-eskrim')[2]||0)*Math.PI/180;scene.add(g);
  const n={g,l:g.userData.limbs,t:3,k:0,wait:0,name:'Kak Nara',role:'Kasir Kedai Es Krim · E pesan',talk:kedaiMenu};n.lb=label(n.name,n.role,2.6);n.lb.position.y=2.95;g.add(n.lb);npcs.push(n);return n})();
@@ -2299,25 +2300,21 @@ function heliVisual(dt,t){const H=HELI,g=H.g;if(!FLY)H.rot=Math.max(0,H.rot-dt*0
  const fl=groundAt(g.position.x,g.position.z,g.position.y),hh=g.position.y-fl;H.sh.visible=hh>0.6;if(H.sh.visible){H.sh.position.set(g.position.x,fl+0.06,g.position.z);H.sh.scale.setScalar(Math.max(0.4,1-hh/80));H.sh.material.opacity=Math.max(0.08,0.3-hh/300)}}
 
 // ---- Pilarmas Cafeteria: kasir & menu (makanan + minuman sesuai papan menu)
-const CAFE_MENU=[{n:'Chicken Katsu + Nasi',h:18000,k:'bowl',c:0xf8f4ea,top:0xd08a3a},{n:'Rice Bowl',h:15000,k:'bowl',c:0xf8f4ea,top:0x9a3412},{n:'Mie Goreng',h:12000,k:'bowl',c:0xd9a441,top:0xf5d76e},{n:'Mie Rebus',h:10000,k:'bowl',c:0xf2c879},
- {n:'Es Teler',h:15000,k:'cup',c:0xfde68a},{n:'Es Teh Manis',h:5000,k:'cup',c:0xb45309},{n:'Es Jeruk',h:8000,k:'cup',c:0xfb923c},{n:'Kopi Susu',h:10000,k:'cup',c:0xa16207},{n:'Cappuccino',h:12000,k:'hot',c:0xc8a27a}];
-function cafeMenu(){const op=CAFE_MENU.map(it=>({t:`${it.k==='bowl'?'🍛':it.k==='hot'?'☕':'🥤'} ${it.n} · ${it.h/1000}K`,f:()=>cafeBeli(it)}));op.push({t:'Nanti dulu',p:1});
- say('Teh Rani · Kasir Cafeteria',`Selamat datang di <b>Pilarmas Cafeteria</b>! ☕<br>Mau makan atau minum apa, Adela?`,op)}
-function cafeBeli(it){if(!UANG_INF&&ST.uang<it.h){say('Teh Rani · Kasir Cafeteria','Uangnya belum cukup, Adela. 😅',[{t:'Oke',p:1}]);return}
- if(!UANG_INF)ST.uang-=it.h;ST.jajan=(ST.jajan||0)+1;save();refresh();holdItem(it);
- say('Teh Rani · Kasir Cafeteria',`Ini <b>${it.n}</b>-nya, selamat menikmati! 😋<br>Silakan duduk di meja bundar depan kios.`,[{t:'Pesan lagi',f:cafeMenu},{t:'Terima kasih!',p:1}]);toast('Beli: '+it.n,'Pilarmas Cafeteria')}
+const CAFE_MENU=[{n:'Chicken Katsu + Nasi',h:18,k:'bowl',c:0xf8f4ea,top:0xd08a3a},{n:'Rice Bowl',h:15,k:'bowl',c:0xf8f4ea,top:0x9a3412},{n:'Mie Goreng',h:12,k:'bowl',c:0xd9a441,top:0xf5d76e},{n:'Mie Rebus',h:10,k:'bowl',c:0xf2c879},
+ {n:'Es Teler',h:15,k:'cup',c:0xfde68a},{n:'Es Teh Manis',h:5,k:'cup',c:0xb45309},{n:'Es Jeruk',h:8,k:'cup',c:0xfb923c},{n:'Kopi Susu',h:10,k:'cup',c:0xa16207},{n:'Cappuccino',h:12,k:'hot',c:0xc8a27a}];
+function cafeMenu(){const op=CAFE_MENU.map(it=>({t:`${it.k==='bowl'?'🍛':it.k==='hot'?'☕':'🥤'} ${it.n} · ${hargaJ(it)}`,f:()=>cafeBeli(it)}));op.push({t:'Nanti dulu',p:1});
+ say('Teh Rani · Kasir Cafeteria',`Selamat datang di <b>Pilarmas Cafeteria</b>! ☕<br>Koinmu: <b>🪙${KOIN.ada()}</b>. Mau makan atau minum apa?`,op)}
+function cafeBeli(it){jajan(it,'Teh Rani · Kasir Cafeteria',', selamat menikmati! 😋<br>Silakan duduk di meja bundar depan kios.',cafeMenu,{lagi:'Pesan lagi'})}
 const arahG=G=>{const d=new THREE.Vector3(0,0,1).transformDirection(G.matrixWorld);return Math.atan2(d.x,d.z)};
 const RANI=(()=>{const C=window.__CAFE;C.G.updateMatrixWorld(true);const v=C.G.localToWorld(new THREE.Vector3(0.4,0,-1.35)),g=human({shirt:0x1b1c1f,pants:0x3f3f46,hat:0x1b1c1f});g.position.set(v.x,0,v.z);g.rotation.y=arahG(C.G);scene.add(g);
  const n={g,l:g.userData.limbs,t:5,k:0,wait:0,name:'Teh Rani',role:'Kasir Pilarmas Cafeteria · E pesan',talk:cafeMenu};n.lb=label(n.name,n.role,2.8);n.lb.position.y=2.95;g.add(n.lb);npcs.push(n);return n})();
 
 // ---- Raja Coffee: penjual Bu Ratna (bakso, mie ayam, angkringan, es potong, kopi)
-const RAJA_MENU=[{n:'Mie Bakso',h:15000,k:'bowl',c:0xe0a96d,top:0x8b5a3c},{n:'Mie Ayam',h:13000,k:'bowl',c:0xf2c879,top:0xb45309},{n:'Nasi Kucing',h:5000,k:'bowl',c:0xf8f4ea,top:0x7c2d12},
- {n:'Sate Usus (3 tusuk)',h:6000,k:'bowl',c:0x9a3412},{n:'Es Potong',h:5000,k:'cone',c:0xf472b6},{n:'Es Teh Raja',h:5000,k:'cup',c:0xb45309},{n:'Kopi Raja',h:8000,k:'hot',c:0x4a2c17}];
-function rajaMenu(){const op=RAJA_MENU.map(it=>({t:`${it.k==='bowl'?'🍜':it.k==='hot'?'☕':it.k==='cup'?'🥤':'🍡'} ${it.n} · ${it.h/1000}K`,f:()=>rajaBeli(it)}));op.push({t:'Nanti dulu',p:1});
- say('Bu Ratna · Raja Coffee',`Monggo, Adela! Selamat datang di <b>Raja Coffee Pilar Mas</b>. 😊<br>Mau bakso, angkringan, atau es potong?<br><i>Makan di lantai atas juga boleh, naik tangga merah di kanan.</i>`,op)}
-function rajaBeli(it){if(!UANG_INF&&ST.uang<it.h){say('Bu Ratna · Raja Coffee','Uangnya kurang, Nak. 😅',[{t:'Oke',p:1}]);return}
- if(!UANG_INF)ST.uang-=it.h;ST.jajan=(ST.jajan||0)+1;save();refresh();holdItem(it);
- say('Bu Ratna · Raja Coffee',`Ini <b>${it.n}</b>-nya, masih hangat! 😋<br>Duduk di bangku warna-warni atau di rooftop, ya.`,[{t:'Pesan lagi',f:rajaMenu},{t:'Matur nuwun!',p:1}]);toast('Beli: '+it.n,'Raja Coffee Pilar Mas')}
+const RAJA_MENU=[{n:'Mie Bakso',h:15,k:'bowl',c:0xe0a96d,top:0x8b5a3c},{n:'Mie Ayam',h:13,k:'bowl',c:0xf2c879,top:0xb45309},{n:'Nasi Kucing',h:5,k:'bowl',c:0xf8f4ea,top:0x7c2d12},
+ {n:'Sate Usus (3 tusuk)',h:6,k:'bowl',c:0x9a3412},{n:'Es Potong',h:5,k:'cone',c:0xf472b6},{n:'Es Teh Raja',h:5,k:'cup',c:0xb45309},{n:'Kopi Raja',h:8,k:'hot',c:0x4a2c17}];
+function rajaMenu(){const op=RAJA_MENU.map(it=>({t:`${it.k==='bowl'?'🍜':it.k==='hot'?'☕':it.k==='cup'?'🥤':'🍡'} ${it.n} · ${hargaJ(it)}`,f:()=>rajaBeli(it)}));op.push({t:'Nanti dulu',p:1});
+ say('Bu Ratna · Raja Coffee',`Monggo! Selamat datang di <b>Raja Coffee Pilar Mas</b>. 😊<br>Koinmu: <b>🪙${KOIN.ada()}</b>. Mau bakso, angkringan, atau es potong?<br><i>Makan di lantai atas juga boleh, naik tangga merah di kanan.</i>`,op)}
+function rajaBeli(it){jajan(it,'Bu Ratna · Raja Coffee',', masih hangat! 😋<br>Duduk di bangku warna-warni atau di rooftop, ya.',rajaMenu,{lagi:'Pesan lagi',oke:'Matur nuwun!'})}
 const RATNA=(()=>{RAJA.G.updateMatrixWorld(true);const v=RAJA.G.localToWorld(new THREE.Vector3(3.65,0,-0.35)),g=human({shirt:0xec4899,pants:0x1f2937,hair:0x1c1410});g.position.set(v.x,0,v.z);scene.add(g);
  const n={g,l:g.userData.limbs,t:7,k:0,wait:0,name:'Bu Ratna',role:'Penjual Raja Coffee · E pesan',talk:rajaMenu};n.lb=label(n.name,n.role,2.8);n.lb.position.y=2.95;g.add(n.lb);npcs.push(n);return n})();
 
@@ -2329,8 +2326,8 @@ const SINTA=(()=>{const C=window.__GHS;C.G.updateMatrixWorld(true);const v=C.G.l
 const PINGO=(()=>{const P=mkPingo(1.05);P.g.userData.nc=true;scene.add(P.g);const lb=label('Pingo','Maskot Kedai · E sapa',2.4);lb.position.y=2.55;P.g.add(lb);
  const A=KEDAI.L(-4.6,5.0),Bp=KEDAI.L(4.4,5.6);P.g.position.set(A[0],0,A[1]);
  return Object.assign(P,{lb,A,B:Bp,to:1,wait:0,ph:0,dance:0,name:'Pingo',
-  talk(){P.dance=3;const m=['Halo Adela! Es krim di sini manis dan dingin! 🍦','Coba Boba Milk Tea-nya, favorit Pingo!','Pingo suka menari! Ayo jajan di Pilar Mas Ice Cream & Tea!'];
-   say('Pingo · Maskot Kedai',m[(Math.random()*3)|0]+`<br>Uang saku Adela: <b>${rpF(ST.uang)}</b>`,[{t:'Ke kasir',p:1}])}})})();
+  talk(){P.dance=3;const m=['Halo! Es krim di sini manis dan dingin! 🍦','Coba Boba Milk Tea-nya, favorit Pingo!','Pingo suka menari! Ayo jajan di Pilar Mas Ice Cream & Tea!'];
+   say('Pingo · Maskot Kedai',m[(Math.random()*3)|0]+`<br>Koinmu: <b>🪙${KOIN.ada()}</b>`,[{t:'Ke kasir',p:1}])}})})();
 function pingoUpdate(dt,t,p){const P=PINGO,g=P.g,dp=Math.hypot(p.x-g.position.x,p.z-g.position.z);P.lb.visible=dp<14;
  if(P.dance>0)P.dance-=dt;const near=dp<4.5;let walking=false;
  if(!near&&P.dance<=0){if(P.wait>0)P.wait-=dt;else{const T=P.to?P.B:P.A,ex=T[0]-g.position.x,ez=T[1]-g.position.z,el=Math.hypot(ex,ez);
@@ -2433,7 +2430,7 @@ function closeDlg(){$('dlg').classList.remove('on');document.body.classList.remo
 /* ---------- alur misi ---------- */
 function start(id){const prev=ST.active;if(ST[id].s<1)ST[id].s=1;ST.active=id;save();refresh();toast('Misi dimulai: '+MISBY[id].div,MISBY[id].title);
  if(prev&&prev!==id&&ST[prev].s<2)setTimeout(()=>toast('Misi '+MISBY[prev].div+' dijeda','Progresnya tetap tersimpan'),2700)}
-function complete(id){rpgEv&&rpgEv('mission',id);ST[id].s=2;ST.uang=(ST.uang||0)+10000;if(ST.active===id)ST.active=null;save();refresh();toast('Misi selesai! '+MISBY[id].icon,'Lencana '+MISBY[id].div+' didapat');
+function complete(id){rpgEv&&rpgEv('mission',id);ST[id].s=2;if(ST.active===id)ST.active=null;save();refresh();toast('Misi selesai! '+MISBY[id].icon,'Lencana '+MISBY[id].div+' didapat');
  if(MIS.every(m=>ST[m.id].s===2))setTimeout(()=>say('Kawasan Pilar Mas','🎉 Selamat! Semua misi selesai. Kamu resmi jadi <b>Duta Kawasan Pilar Mas</b>. Silakan jelajah bebas, coba juga suasana malam dari menu.',[{t:'Mantap!',p:1}]),1500)}
 const offer=(id,text,yes)=>{const s=ST[id];const note=ST.active&&ST.active!==id&&ST[ST.active].s<2?`<br><small>Misi ${MISBY[ST.active].div} yang sedang jalan akan dijeda.</small>`:'';
  say(NAME[id],text+note,[{t:yes,p:1,f:()=>start(id)},{t:'Nanti dulu'}])};
@@ -2469,7 +2466,7 @@ function hudText(){const a=ST.active;if(!a)return MIS.every(m=>ST[m.id].s===2)?'
  if(a==='gh')return ST.gh.tray?`Antar pesanan ke tamu <span class="n">${ST.gh.served.length}/3</span>`:'Ambil pesanan di <span class="n">Raja Coffee</span>';
  if(a==='net')return `Perbaiki router WiFi <span class="n">${ST.net.fixed.length}/4</span>`;
  if(a==='pool')return `Ambil pelampung di kolam <span class="n">${ST.pool.got.length}/6</span>`}
-function refresh(){const a=ST.active;{const u=$('uang');if(u)u.textContent='💰 Uang saku '+rpF(ST.uang||0)+(ST.jajan?' · Jajan '+ST.jajan+'x':'')}
+function refresh(){const a=ST.active;
  gal.forEach((g,i)=>g.visible=a==='hydro'&&!ST.hydro.got.includes(i));pickB.visible=a==='hydro'&&ST.hydro.got.length===8;
  rings.forEach((r,i)=>r.visible=a==='pool'&&!ST.pool.got.includes(i));
  tray.visible=trayB.visible=a==='gh'&&!ST.gh.tray;
@@ -5266,6 +5263,7 @@ body.tl #bagBtn,body.dlg #bagBtn{display:none}
  p.addEventListener('click',e=>{if(e.target===p)closePanel()});$('rpgX').addEventListener('click',closePanel);
  const hu=document.createElement('div');hu.id='hurt';document.body.appendChild(hu);
  const hp=$('help');if(hp)hp.textContent=hp.textContent.replace('Esc menu','B tas · Esc menu')}
+KOIN.ada=()=>RS.koin;KOIN.bayar=h=>{if(RS.koin<h){SFX.fail();return false}RS.koin-=h;rsave(true);hudR();return true};// kasir jajanan memakai koin petualang
 let hudT=0;
 function hudR(){const x=RS.lv>=MAXLV?1:RS.xp/xpNeed(RS.lv),e=RS.en/enMax();$('rlv').textContent='Lv '+RS.lv;$('rtt').textContent=title();$('rkn').textContent='🪙 '+RS.koin;$('rxp').style.width=(x*100)+'%';
  $('ren').style.width=(e*100)+'%';$('rent').textContent='⚡ '+Math.round(RS.en)+'/'+enMax();$('renb').classList.toggle('low',e<0.25);
@@ -6329,15 +6327,13 @@ KSB.forEach(k=>{const W=rinciWarga(k.g,k.n,k.look,k);if(W)WG.push(W)});
 
 /* Pedagang di empat lapak Pasar Seni Pilar Mas (v2.3.2). Lapak dibangun pasarSeni() di src/tata.js; sumbu lapaknya diputar -90 derajat. */
 {const[X,Z]=TT(1005,558);
-[[-9.4,'Ceu Euis','Oleh-oleh','Mochi Sukabumi-nya baru matang, masih lembut!',{shirt:0xef4444,pants:0x1f2937,hair:0x1c1410},[['Mochi Kacang',10000,'bowl',0xf8f4ea,0xd9a066],['Mochi Pandan',10000,'bowl',0x9bd08a,0xf8f4ea],['Opak Ketan',8000,'bowl',0xf0d9a8]]],
- [-3.2,'Mang Dadang','Jajanan','Cilok sama cirengnya hangat, sok dicoba!',{shirt:0x2563eb,pants:0x374151,hat:0xffffff},[['Cilok Bumbu Kacang',5000,'bowl',0xe8dcc6,0x8b5a2b],['Cireng Rujak',7000,'bowl',0xf3e3c0,0xb45309],['Bubur Ayam Sukabumi',12000,'bowl',0xf8f4ea,0xd08a3a]]],
- [3.2,'Teh Yanti','Jus buah','Buahnya segar, langsung dipetik tadi pagi.',{shirt:0x16a34a,pants:0x1f2937,hair:0x2b1d14},[['Jus Mangga',8000,'cup',0xfb923c],['Jus Jambu',8000,'cup',0xf472b6],['Jus Alpukat',10000,'cup',0x9ccc65]]],
- [9.4,'Kang Jajang','Es tradisional','Panas-panas begini paling pas minum es!',{shirt:0xf59e0b,pants:0x1f2937,hat:0x7c2d12},[['Es Doger',8000,'cup',0xf9a8d4],['Es Cendol',7000,'cup',0x86b86b],['Es Potong',5000,'cone',0xf472b6]]]
+[[-9.4,'Ceu Euis','Oleh-oleh','Mochi Sukabumi-nya baru matang, masih lembut!',{shirt:0xef4444,pants:0x1f2937,hair:0x1c1410},[['Mochi Kacang',10,'bowl',0xf8f4ea,0xd9a066],['Mochi Pandan',10,'bowl',0x9bd08a,0xf8f4ea],['Opak Ketan',8,'bowl',0xf0d9a8]]],
+ [-3.2,'Mang Dadang','Jajanan','Cilok sama cirengnya hangat, sok dicoba!',{shirt:0x2563eb,pants:0x374151,hat:0xffffff},[['Cilok Bumbu Kacang',5,'bowl',0xe8dcc6,0x8b5a2b],['Cireng Rujak',7,'bowl',0xf3e3c0,0xb45309],['Bubur Ayam Sukabumi',12,'bowl',0xf8f4ea,0xd08a3a]]],
+ [3.2,'Teh Yanti','Jus buah','Buahnya segar, langsung dipetik tadi pagi.',{shirt:0x16a34a,pants:0x1f2937,hair:0x2b1d14},[['Jus Mangga',8,'cup',0xfb923c],['Jus Jambu',8,'cup',0xf472b6],['Jus Alpukat',10,'cup',0x9ccc65]]],
+ [9.4,'Kang Jajang','Es tradisional','Panas-panas begini paling pas minum es!',{shirt:0xf59e0b,pants:0x1f2937,hat:0x7c2d12},[['Es Doger',8,'cup',0xf9a8d4],['Es Cendol',7,'cup',0x86b86b],['Es Potong',5,'cone',0xf472b6]]]
 ].forEach(([a,nama,lapak,sapa,look,isi],i)=>{const judul=nama+' · '+lapak,g=human(look);g.position.set(X+3.65,0,Z+a);g.rotation.y=-Math.PI/2;scene.add(g);
- const beli=it=>{if(!UANG_INF&&ST.uang<it.h)return say(judul,'Uangnya belum cukup. Nanti mampir lagi, ya!',[{t:'Oke',p:1}]);
-   if(!UANG_INF)ST.uang-=it.h;ST.jajan=(ST.jajan||0)+1;save();refresh();holdItem(it);
-   say(judul,`Ini <b>${it.n}</b>-nya. Hatur nuhun!`,[{t:'Beli lagi',f:menu},{t:'Sama-sama!',p:1}]);toast('Beli: '+it.n,'Pasar Seni Pilar Mas')},
-  menu=()=>say(judul,`Wilujeng sumping di <b>Pasar Seni</b>!<br>${sapa}`,[...isi.map(([n,h,k,c,top])=>({t:`${n} · ${h/1000}K`,f:()=>beli({n,h,k,c,top})})),{t:'Nanti dulu',p:1}]),
+ const beli=it=>jajan(it,judul,'. Hatur nuhun!',menu,{oke:'Sama-sama!'}),
+  menu=()=>say(judul,`Wilujeng sumping di <b>Pasar Seni</b>!<br>${sapa}<br>Koinmu: <b>🪙${KOIN.ada()}</b>`,[...isi.map(([n,h,k,c,top])=>({t:`${n} · ${hargaJ({h})}`,f:()=>beli({n,h,k,c,top})})),{t:'Nanti dulu',p:1}]),
   n={g,l:g.userData.limbs,t:2+i*2,k:0,wait:0,name:nama,role:lapak+' · E beli',talk:menu};
  n.lb=label(n.name,n.role,2.8);n.lb.position.y=2.95;g.add(n.lb);npcs.push(n)})}
 
@@ -6755,7 +6751,7 @@ function rpgNearF(p){if(ACT||DRIVE||FLY||B)return;let best=null,bd_=9;for(const 
 /* ---------- peristiwa dari game ---------- */
 function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTimeout(storyCheck,50)}
  else if(k==='item'){gainXP(8);SFX.coin()}else if(k==='quiz'){SFX.benar();gainXP(10)}
- else if(k==='jajan'){SFX.makan();addEn(30);gainXP(5);RS.st.jajan++;daily('jajan');floatTxt('+30 ⚡','#4ade80')}
+ else if(k==='jajan'){const e=enJajan(v);SFX.makan();addEn(e);gainXP(5);RS.st.jajan++;daily('jajan');floatTxt('+'+e+' ⚡','#4ade80')}
  else if(k==='zone'){if(!v)return;if(!RS.zones.includes(v)){RS.zones.push(v);gainXP(15);achCheck()}RS.daily.zs=RS.daily.zs||[];if(!RS.daily.zs.includes(v)){RS.daily.zs.push(v);daily('zone')}}
  else if(k==='talk'){if(v===CAT){SFX.pet('mochi');RS.st.pet++;daily('pet');achCheck()}else if(v&&npcs.includes(v)&&v.name){daily('talk');if(!RS.talked.includes(v.name)){RS.talked.push(v.name);gainXP(5)}}}
  rsave()}
