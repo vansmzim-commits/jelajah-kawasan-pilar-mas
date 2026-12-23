@@ -72,13 +72,15 @@ const COSBY=Object.fromEntries(COS.map(c=>[c.id,c]));
 const POT={kecil:{n:'Ramuan Kecil',ic:'🧪',en:40,h:15},besar:{n:'Ramuan Besar',ic:'⚗️',en:100,h:40},super:{n:'Ramuan Super',ic:'🏺',en:250,h:110,lv:20}};
 
 /* ---------- statistik pemain ---------- */
+// batas poin per keahlian mengikuti level: 20 sampai Lv 61, lalu +1 tiap 3 level (Lv 100: 33, Lv 130: 43), jadi semua poin selalu bisa dipakai
+const atMax=(lv=RS.lv)=>Math.max(20,Math.ceil((lv-1)/3));
 const eqOf=s=>RS.eq[s]?EQBY[RS.eq[s]]:null;
 const enMax=()=>Math.round((100+RS.at.tahan*12+(RS.lv-1)*3)*(1+jobP('en')+setBonus()));
 const atkV=()=>{const w=eqOf('w');return Math.round((2+Math.floor(RS.lv/2)+RS.at.kuat*2+(w?w.atk+(RS.up[w.id]||0):0))*(1+jobP('atk')+(RS.job?(jobM().m-1)*0.02:0)))};
 const defV=()=>Math.round((['helm','zirah','perisai','sepatu'].reduce((s,k)=>{const e=eqOf(k);return s+(e?(e.def||0)+(RS.up[e.id]||0):0)},0)+Math.floor(RS.at.tahan/2))*(1+jobP('def')));
 const critV=()=>((eqOf('w')||{}).crit||0)+jobP('crit'),blokV=()=>{const e=eqOf('perisai');return e?e.blk+jobP('blk'):0},hindarV=()=>0.1+RS.at.lincah*0.004+jobP('hindar');
-const spdV=()=>1+Math.min(10,RS.at.lincah)*0.03+Math.max(0,RS.at.lincah-10)*0.01+jobP('lari')+((eqOf('sepatu')||{}).spd||0);
-const magV=()=>1.7+RS.at.lincah*0.18;
+const spdV=()=>1+Math.min(10,RS.at.lincah)*0.03+Math.max(0,Math.min(20,RS.at.lincah)-10)*0.01+Math.max(0,RS.at.lincah-20)*0.005+jobP('lari')+((eqOf('sepatu')||{}).spd||0);
+const magV=()=>1.7+Math.min(20,RS.at.lincah)*0.18; // lari dan jangkauan ditahan setelah 20 poin supaya karakter tetap mudah dikendalikan
 
 /* ---------- prestasi ---------- */
 const ACH=[

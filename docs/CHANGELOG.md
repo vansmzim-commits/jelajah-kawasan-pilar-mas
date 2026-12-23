@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.24.0 (24 Desember 2026)
+
+Batas poin keahlian ikut naik bersama level, untuk semua pemain.
+
+- Kekuatan, Stamina, dan Kelincahan tetap maksimal 20 sampai Level 61, lalu naik 1 setiap 3 level: 33 di Level 100 dan 43 di Level 130. Di Level 130 ketiganya bisa penuh, jadi tidak ada poin yang tersisa.
+- Efek Kekuatan dan Stamina per poin tidak berubah. Setelah 20 poin, Kelincahan menambah lari 0,5% per poin (sebelumnya 1%) supaya karakter tetap mudah dikendalikan, dan kesempatan menghindar tetap naik.
+- Tombol +10 muncul kalau poin yang tersimpan banyak.
+
 ## v2.23.0 (24 Desember 2026)
 
 Robot RAKSA dipahat ulang, dua kali lebih besar, dan dikemudikan dari kokpit.
