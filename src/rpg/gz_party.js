@@ -82,11 +82,12 @@ const kunci=m=>m.kc||(m.kc=m.d.train?'':'4'+(m.d.boss?m.t:'m'+MONS.indexOf(m)));
 const ikut=()=>[...B.pt.values()].reduce((s,o)=>s+(o.npc?o.d:0),0);
 window.__fp=()=>B&&!B.D&&!B.m.d.train?{b:kunci(B.m),s:B.sid,d:Math.round(B.myD+ikut()),h:Math.round(RS.en/enMax()*100),o:B.over?1:0,j:jobNo(),hl:B.hl}:0;
 function partyPeers(m){const out=[];if(window.__ptest)window.__ptest.forEach(q=>{if(q.b===kunci(m))out.push(q)});if(typeof MP==='undefined'||!MP.av)return out;
- for(const[k,a]of MP.av){const f=a.tgt&&a.tgt.f;if(!f||typeof f!=='object'||f.b!==kunci(m)||f.o)continue;out.push({k:k+':'+String(f.s).slice(0,12),n:a.nick,d:Math.max(0,Math.min(99999,+f.d||0)),h:Math.max(0,Math.min(100,+f.h||0)),j:JOBS[(+f.j|0)-1]||null,hl:Math.max(0,Math.min(99,+f.hl|0))})}return out}
+ for(const[k,a]of MP.av){const f=a.tgt&&a.tgt.f;if(!f||typeof f!=='object'||f.b!==kunci(m))continue;const id=k+':'+String(f.s).slice(0,12);if(f.o&&!(B&&B.m===m&&B.pt.has(id)))continue;// teman yang sudah selesai: pukulan terakhirnya tetap dihitung
+  out.push({k:id,o:!!f.o,n:a.nick,d:Math.max(0,Math.min(99999,+f.d||0)),h:Math.max(0,Math.min(100,+f.h||0)),j:JOBS[(+f.j|0)-1]||null,hl:Math.max(0,Math.min(99,+f.hl|0))})}return out}
 function partyTick(){if(!B||B.D||B.m.d.train||B.over)return;const m=B.m,seen=new Set();
  for(const q of partyPeers(m)){seen.add(q.k);const o=B.pt.get(q.k);
   if(!o){B.pt.set(q.k,{n:(q.j?q.j.ic+' ':'')+q.n,d:q.d,h:q.h,hl:q.hl||0,live:true});blog(`🤝 <b>${esc(q.n)}</b> bergabung dalam party!`);SFX.magic&&SFX.magic();bUI();continue}
-  o.live=true;o.h=q.h;if((q.hl||0)>o.hl){o.hl=q.hl;const e=Math.round(enMax()*0.15);addEn(e);healFX(pl.position);SFX.magic();floatTxt('+'+e+' ⚡','#4ade80');blog(`💚 <b>${esc(q.n)}</b> memulihkan energimu: +${e}`)}if(q.d>o.d){const dl=q.d-o.d;o.d=q.d;const pos=monPos();floatTxt(`${q.n} -${dl}`,'#f9a8d4',new THREE.Vector3(pos.x+(Math.random()-.5)*1.5,pos.y-1.2,pos.z),1);impactFX(pos,0xf9a8d4,0.8);if(MA&&MA.k!=='atk'&&MA.k!=='die')MA={k:'hit',t:0,kb:0.4};SFX.hit()}}
+  o.live=!q.o;o.h=q.h;if((q.hl||0)>o.hl){o.hl=q.hl;const e=Math.round(enMax()*0.15);addEn(e);healFX(pl.position);SFX.magic();floatTxt('+'+e+' ⚡','#4ade80');blog(`💚 <b>${esc(q.n)}</b> memulihkan energimu: +${e}`)}if(q.d>o.d){const dl=q.d-o.d;o.d=q.d;const pos=monPos();floatTxt(`${q.n} -${dl}`,'#f9a8d4',new THREE.Vector3(pos.x+(Math.random()-.5)*1.5,pos.y-1.2,pos.z),1);impactFX(pos,0xf9a8d4,0.8);if(MA&&MA.k!=='atk'&&MA.k!=='die')MA={k:'hit',t:0,kb:0.4};SFX.hit()}}
  for(const[k,o]of B.pt)if(!o.npc&&!seen.has(k)&&o.live){o.live=false}
  syncHP();bUI()}
 function syncHP(){if(!B)return;let s=B.myD;for(const o of B.pt.values())s+=o.d;B.hp=Math.max(0,Math.round(B.mx-s))}
