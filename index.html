@@ -7,7 +7,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.15.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.15.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -316,7 +316,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.15.0 · Gerakan Lebih Hidup</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.15.1 · Terbang Pulang dari Pulau Langit</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -6540,9 +6540,11 @@ const GL1=[LGC[0],LGC[1]+40],GTL1=gerbangLangit(GL1[0],GL1[1],Math.PI,'Gerbang T
 BNO.push({name:'Gerbang Langit',verb:'Masuk ',btn:'NAIK',x:GL0[0],z:GL0[1],r:5,talk(){if(RS.lv<LVL_)return say('🌌 Gerbang Langit',`Gerbang ini menuju <b>Pulau Langit</b>, kepulauan terbang untuk ksatria <b>Level ${LVL_} sampai 100</b>. Levelmu sekarang <b>${RS.lv}</b>. Teruslah berlatih di Kawah Bara!`,[{t:'Aku akan kembali!',p:1}]);naikLangit()}},
  {name:'Gerbang Turun',verb:'Masuk ',btn:'TURUN',x:GL1[0],z:GL1[1],r:5,talk(){turunLangit()}});
 const KLB=document.createElement('div');KLB.style.cssText='position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0%,#d9f0ff 45%,#9fc9ff 100%);transition:opacity .28s';document.body.appendChild(KLB);
-let pdL=false;function pindahL(x,z,yw,a,b,y=0){if(pdL)return;pdL=true;SFX.magic();SFX2.charge();KLB.style.opacity=1;setTimeout(()=>{const p=pl.position;p.set(x,y,z);vy=0;yaw=yw;pl.rotation.y=yaw+Math.PI;if(PET_ON&&!RIDE.on){const o=petObj();o.g.position.set(x+1.5,0,z+1)}cam.position.set(x+Math.sin(yaw)*9,y+5,z+Math.cos(yaw)*9);burst(x,y+1.2,z,26,0xbfe6ff,5);toast(a,b);window.__mpSend&&window.__mpSend(true);setTimeout(()=>{KLB.style.opacity=0;pdL=false},180)},300)}
+let pdL=false;function pindahL(x,z,yw,a,b,y=0){if(pdL)return;pdL=true;SFX.magic();SFX2.charge();KLB.style.opacity=1;setTimeout(()=>{const p=pl.position;p.set(x,y,z);vy=0;yaw=yw;pl.rotation.y=yaw+Math.PI;if(FLY){HELI.g.position.copy(p);HELI.h=HELI.g.rotation.y=pl.rotation.y;HELI.sync()}if(PET_ON&&!RIDE.on){const o=petObj();o.g.position.set(x+1.5,0,z+1)}cam.position.set(x+Math.sin(yaw)*9,y+5,z+Math.cos(yaw)*9);burst(x,y+1.2,z,26,0xbfe6ff,5);toast(a,b);window.__mpSend&&window.__mpSend(true);setTimeout(()=>{KLB.style.opacity=0;pdL=false},180)},300)}
 function naikLangit(y){if(B||DRIVE||ACT)return;const awal=!RS.langit;if(!RS.langit)RS.langit=1;rsave();pindahL(LGC[0],LGC[1]+25,0,'🌌 Pulau Langit','Kota Mega, di atas awan',y||0);if(awal)setTimeout(()=>POPS.push(()=>say('🌌 Selamat datang di Pulau Langit!','Kepulauan terbang untuk Level <b>60 sampai 100</b>.<br>🌸 Taman Sakura Lv 60–70 · 🌩️ Lembah Petir Lv 70–80<br>🏛️ Reruntuhan Emas Lv 80–90 · 🌌 Rimba Bintang Lv 90–100<br>Di ujung utara menunggu <b>Kaisar Naga Nebula</b>. Temui <b>Nyi Mega</b> dulu!',[{t:'Ayo jelajahi! ⚔️',p:1}])),900)}
 function turunLangit(){if(B||DRIVE||ACT)return;const a=hadap(...GL0);pindahL(GL0[0]+Math.sin(a)*6.4,GL0[1]+Math.cos(a)*6.4,a+Math.PI,'🏘️ Dunia Seberang','Kembali ke daratan')}
+// pulang dengan naga atau helikopter: menembus awan, lalu tetap terbang di selatan pulau yang terlihat dari Dunia Seberang, menghadap Kota Petualang
+function turunTerbang(){if(B||DRIVE||ACT||pdL)return;pindahL(PLJ[0],PLJ[2]+72,Math.PI,'☁️ Menembus awan','Dunia Seberang. Terus ke selatan untuk pulang ke Pilar Mas',72)}
 // batu teleport di pulau
 TP.push(...PUL.filter(P=>P.i!==5).map(P=>({id:'lg'+P.id,n:P.n+(P.a?` (Lv ${P.a}–${P.b})`:''),ic:P.ic,at:P.i===4?openAt(LGC[0]+12,LGC[1]+20,2):openAt(...tt(P,-25,-10),2)})));
 buatTP(TP.slice(-5));
@@ -6575,7 +6577,7 @@ const GMP=(()=>{const n=110,g=new THREE.InstancedBufferGeometry(),q=new THREE.Pl
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setIndex(id);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false,fog:false}));m.position.set(-62,-32,-1296);m.rotation.y=.9;m.userData.nc=true;LGROUP.add(m)}
 const LS=PUL.map(P=>P.sky.slice(0,3).map(h=>new THREE.Color(h))),LK={a:new THREE.Color(0x2f7de0),b:new THREE.Color(0x8fd0ff),c:new THREE.Color(0xfff0dc),s:1,bt:0,on:false},CUL=[[0xffb7d5,-.7,1.3,.3],[0xc4b5fd,.9,1.6,.22],[0xffe08a,.35,.4,.24],[0x9bf6ff,.45,.25,.34],[0xffffff,.2,.6,.2],[0xf0abfc,.8,.3,.34]],_l1=new THREE.Color(),_l2=new THREE.Color();
 const GNG=scene.children.filter(o=>o.userData.gunung);
-let kltT=4,lgT=0;
+let kltT=4,lgT=0,tolakL=false;
 function langitSky(dt,t,p){const di=diLgt(p);LGROUP.visible=di;if(di!==GNG.di){GNG.di=di;GNG.forEach(o=>o.visible=!di)}if(!di){if(LK.on){LK.on=false;scene.fog.near=140;scene.fog.far=720;cam.far=CF0;cam.updateProjectionMatrix();PRT.visible=false;PRT.userData.x=undefined}return}
  const P=pulauDekat(p.x,p.z),k=LK.on?Math.min(1,dt*.9):1,S_=LS[P.i],[,,,sn,bt]=P.sky,sg=t/1000;LK.a.lerp(S_[0],k);LK.b.lerp(S_[1],k);LK.c.lerp(S_[2],k);LK.s+=(sn-LK.s)*k;LK.bt+=(bt-LK.bt)*k;LK.on=true;
  // siang/malam tetap berlaku, tetapi tidak pernah segelap di bawah
@@ -6595,7 +6597,7 @@ let KLT=0;
  if((lgT-=dt)<=0){lgT=.35;const jr=GFX.r?.5:GFX.g?1.15:.85;for(const k in LIN){const q=LIN[k];if(di){const d=Math.hypot(q.P.x-p.x,q.P.z-p.z)-q.P.r,dk=d<14;q.m.visible=d<q.d*(q.d>300?1:jr);if(q.d>100)q.m.castShadow=q.sh&&dk;if(q.j)q.m.geometry=dk&&!GFX.r?q.g:q.j}if(q.d<100)q.m.count=GFX.r?q.n>>2:GFX.g?q.n:q.n*.6|0}
   const dk=p.z<-70&&!di;JAUHP.visible=dk&&(!GFX.r||p.z<-200);GTL.visible=GTL.userData.bm.visible=dk;GTL1.visible=di;
   // naik dengan tunggangan terbang: mendekati pulau yang terlihat dari bawah
-  if(!di&&!pdL&&p.y>80&&RS.lv>=LVL_&&Math.hypot(p.x-PLJ[0],p.z-PLJ[2])<45)naikLangit(30)}
+  const dkt=!di&&!pdL&&p.y>80&&Math.hypot(p.x-PLJ[0],p.z-PLJ[2])<45;if(dkt&&RS.lv>=LVL_)naikLangit(30);else if(dkt&&!tolakL)toast('🌌 Pulau Langit','Terbuka mulai Level '+LVL_+'. Levelmu sekarang '+RS.lv);tolakL=dkt}
  if(!di)return;const Z=PUSAR;Z.k.rotation.y=t/2600;Z.o.position.y=7.2+Math.sin(t/1100)*.35;Z.rg.forEach((r,i)=>r.rotation.set(t/(1900+i*500)+i,t/(2500-i*300),i));Z.kc.forEach((q,i)=>{const a=t/2300+i*1.047;q.position.set(Math.cos(a)*5,Math.sin(t/800+i)*.6,Math.sin(a)*5);q.rotation.y=t/500});Z.gl.material.opacity=.4+Math.sin(t/500)*.1;
  KABUTA.forEach(([s,w,i])=>{s.material.opacity=.42+Math.sin(t/600+i*2)*.12;s.material.rotation=t/6000+i})}}
 
@@ -6604,7 +6606,7 @@ let KLT=0;
   mg.strokeStyle='#f3ead6';mg.lineWidth=6;JBT.forEach(j=>{mg.beginPath();mg.moveTo(X(j[0]),Y(j[1]));mg.lineTo(X(j[2]),Y(j[3]));mg.stroke()});PUL.forEach(P=>{mg.fillStyle=P.mm;mg.strokeStyle='#fff';mg.lineWidth=2.5;mg.beginPath();for(let i=0;i<=40;i++){const q=i/40*6.2832,r=tepiP(P,q);mg.lineTo(X(P.x+Math.sin(q)*r),Y(P.z+Math.cos(q)*r))}mg.fill();mg.stroke()});
   mg.strokeStyle='#f3ead6';mg.lineWidth=3.5;JLL.forEach(([a,b,c,d])=>{mg.beginPath();mg.moveTo(X(a),Y(b));mg.lineTo(X(c),Y(d));mg.stroke()});HUNT.forEach(H=>{if(H.z>-1000)return;mg.strokeStyle='#fff';mg.lineWidth=2;mg.beginPath();mg.arc(X(H.x),Y(H.z),9,0,7);mg.stroke()});TP.forEach(T=>{if(T.z<-1000)dot(T.x,T.z,RS.tp.includes(T.id)?'#38bdf8':'#94a3b8',5,'#fff')});return true}}
 {const z=(n,s,x,y,r)=>ZONES.push([n,s,...P2(x,y),r/S]);HUNT.slice(-4).forEach(H=>z(H.nm,'Tempat berburu Lv '+H.a+'–'+H.b,H.x,H.z,12));LAIRS.slice(-4).forEach(L=>z(L.nm,'Sarang '+MT[L.t].n+' · Lv '+MT[L.t].lv,L.x,L.z,16));z('Gerbang Langit','Jalan ke Pulau Langit · Lv 60+',GL0[0],GL0[1],8);PUL.forEach(P=>z(P.n,P.sub,P.x,P.z,P.r))}
-window.__langit={PUL,JBT,naikLangit,turunLangit,LGROUP,PLJ,langitDarat,GL0,LIN};
+window.__langit={PUL,JBT,naikLangit,turunLangit,turunTerbang,LGROUP,PLJ,langitDarat,GL0,LIN};
 
 /* =====================================================================
    TANTANGAN v2.4 — angka kekuatan musuh, Ketua tempat berburu,
@@ -7069,7 +7071,7 @@ function kisahPanel(){const s=kisahKini(),i=RS.al.i,bn=s?s.bab:BAB.length;let h=
 function pPanduan(){const H=HUNT.find(h=>RS.lv<=h.b)||HUNT[HUNT.length-1],d=(j,t)=>`<div class="pd"><b class="j">${j}</b>${t}</div>`;return d('👫 Main bareng teman','Buka <b>Teman</b> untuk mengajak pemain online berteman. Teman bisa langsung datang ke tempatmu, di mana pun kamu berada. Saat bertarung, tekan <b>🆘 Panggil teman</b>.')
  +d('🧭 Bingung mau ke mana?','Ikuti <b>panah emas</b> di tanah. Tulisan 📜 di pojok kiri atas adalah misimu sekarang. Ketuk tulisan itu untuk penjelasan.')
  +d('⭐ Cara naik level',`1. Kerjakan misi bab, XP-nya paling besar.<br>2. Ambil 🎯 buruan dan 📅 misi harian.<br>3. Berburu di tempat yang cocok. Untuk Level ${RS.lv}: <b>${H.nm}</b> (${H.where}).<br>Monster yang jauh lebih lemah hanya memberi sedikit XP.`)
- +d('🌌 Pulau Langit',`Untuk Level 60 sampai 100. Masuk lewat <b>Gerbang Langit</b> di utara Desa Cahaya. Setelah pernah ke sana, kamu bisa pulang pergi dengan 🔷 Batu Teleport.`)
+ +d('🌌 Pulau Langit',`Untuk Level 60 sampai 100. Masuk lewat <b>Gerbang Langit</b> di utara Desa Cahaya. Setelah pernah ke sana, kamu bisa pulang pergi dengan 🔷 Batu Teleport. Bisa juga terbang: naik helikopter setinggi 80 m lebih ke pulau yang terlihat di atas Desa Cahaya. Untuk pulang, terbang ke atas awan di luar pulau, lalu tahan tombol turun.`)
  +d('👥 Melawan boss','Boss 👑 dan Ketua terlalu kuat untuk satu orang. Berdiri dekat boss, tekan LAWAN, lalu pilih <b>📣 Panggil teman</b>. Siapa pun yang melawan musuh yang sama jadi party: XP bonus sampai +50%.<br>Tidak ada teman? Pilih <b>🛡️ Ksatria Bantuan</b>.')
  +d('⚔️ Menang bertarung','Isi energi dulu sebelum mulai. Kalahkan anak buah lebih dulu, baru boss. <b>💡 Pintar</b> menembus perisai boss. Ramuan dibatasi 3 kali, atau 5 kali saat melawan boss. Setelah 24 giliran musuh mengamuk.')
  +d('🪙 Mencari koin','Koin terbanyak dari misi bab, buruan, dan Ketua. Simpan koin untuk senjata dulu, baru armor. Barang lama bisa dijual di 🎒 Tas.')
@@ -8456,7 +8458,9 @@ petShowOnly();petHud();
 const NAGA_TINGGI=130;
 const LANGIT_=[-160,290,-1540,-1080];// wilayah pulau terbang: di luar daratannya langit terbuka
 const diLangit=(x,z)=>x>LANGIT_[0]&&x<LANGIT_[1]&&z>LANGIT_[2]&&z<LANGIT_[3];
-const nagaIn=(x,z)=>heliIn(x,z)||x>BX0-6&&x<BX1+6&&z>BZ0-6&&z<KZ0+40||diLangit(x,z);
+// helikopter dan naga memakai wilayah terbang yang sama: kawasan lama, Dunia Seberang, dan Pulau Langit
+{const f=heliIn;heliIn=(x,z)=>f(x,z)||x>BX0-6&&x<BX1+6&&z>BZ0-6&&z<KZ0+40||diLangit(x,z)}
+const nagaIn=(x,z)=>heliIn(x,z);
 const nagaAtap=(x,z)=>diLangit(x,z)?60:NAGA_TINGGI;
 // ketinggian aman: di bawahnya bangunan dan batas wilayah menghalangi
 const nagaAman=(x,z)=>diLangit(x,z)?3:8;
@@ -8482,7 +8486,7 @@ function nagaTick(dt){const p=pl.position,o=petObj(),bisa=playing&&!dlgOpen&&!PA
   if(y<=lantai_+0.02){y=lantai_;if(kolam){NG.vs=Math.max(0,NG.vs);if(NG.turun){NG.turun=false;toast('Belum bisa mendarat','Di bawahmu air. Cari daratan dulu')}}
    else if(NG.vs<=0){const sekalian=NG.turun;p.y=y;nagaUdara(false);onG=true;dustFX(p.x,p.z,14);SFX2.thud();if(sekalian){rideOff();return}}}
   p.y=y;
-  if(NG.air){$('alt').textContent='🐉 Ketinggian '+Math.round(y)+' m';const f=groundAt(p.x,p.z,y),k=y-f;NGB.visible=k>0.5&&!(diLangit(p.x,p.z)&&hit(p.x,p.z));NGB.position.set(p.x,f+0.08,p.z);NGB.rotation.y=pl.rotation.y;NGB.scale.setScalar(Math.max(0.5,1-k/160));NGB.material.opacity=Math.max(0.08,0.3-k/300);
+  if(NG.air){$('alt').textContent='🐉 Ketinggian '+Math.round(y)+' m';const f=groundAt(p.x,p.z,y),k=y-f;NGB.visible=k>0.5&&!(diLangit(p.x,p.z)&&hit(p.x,p.z));NGB.position.set(p.x,f+0.08,p.z);NGB.rotation.y=pl.rotation.y;NGB.scale.setScalar(Math.max(0.5,1-k/160));NGB.material.opacity=Math.max(0.08,0.3-k/300);terbangPulang(dt,turun||NG.turun);
    if((NG.kp=(NG.kp||0)+dt)>(NG.vs>1?0.75:1.15)){NG.kp=0;SFX2.swish()}}}
  o.air=NG.air;
  // sekali ketuk = satu semburan utuh; ditahan = terus menyembur
@@ -8529,6 +8533,17 @@ const apiHijau=(p,n,s=1)=>apiP(p,n,s,{c:0xc4ff5a,c1:0x067a26,n:0.75});
 // semburan saat membantu bertarung
 function nagaTempur(bp,dt){const o=bp.o,k=bp.t,g=o.g;g.position.set(bp.x,0,bp.z);g.rotation.y=Math.atan2(bp.to.x-bp.x,bp.to.z-bp.z);o.api=k>0.15&&k<0.85;petAnim(o,dt,FT_*1000,0);if(!o.api)return;
  g.updateMatrixWorld(true);o.mulut.getWorldPosition(_nm);{const d=bp.to.clone().sub(_nm),L=d.length()+1;d.normalize().L=L;nagaApi(o,dt,d,1.3)};if((bp.ta=(bp.ta||0)-dt)<=0&&k>0.35){bp.ta=0.12;apiHijau(bp.to,5,1.1)}}
+/* ---------- pulang dari Pulau Langit ---------- */
+// di atas awan (bukan di dekat tepi pulau atau jembatan): tahan Turun untuk menembus awan. Terbang melewati batas wilayah juga berarti pulang.
+const atasAwan=p=>diLangit(p.x,p.z)&&![[0,0],[4,0],[-4,0],[0,4],[0,-4]].some(([a,b])=>langitDarat(p.x+a,p.z+b));
+let plgT=0,plgTahu=false;
+function terbangPulang(dt,turun){const p=pl.position;if(!diLangit(p.x,p.z)||B||!playing||dlgOpen){plgT=0;return}
+ if(!plgTahu){plgTahu=true;setTimeout(()=>toast('Mau terbang pulang?','Terbang ke atas awan di luar pulau, lalu tahan '+(sentuh()?'▼ Turun':'C')),3200)}
+ const awan=atasAwan(p),tepi=p.x<LANGIT_[0]+3||p.x>LANGIT_[1]-3||p.z<LANGIT_[2]+3||p.z>LANGIT_[3]-3;if(awan)$('alt').textContent+=' · tahan '+(sentuh()?'▼':'C')+' untuk pulang';
+ plgT=awan&&turun&&p.y<10?plgT+dt:0;if(tepi||plgT>.25){plgT=0;NG.turun=false;turunTerbang()}}
+{const f=heliUpdate;heliUpdate=function(dt,t){f(dt,t);const H=HELI,p=pl.position;if(diLangit(p.x,p.z)&&p.y>60){p.y=H.g.position.y=Math.max(60,p.y-20*dt);H.vs=Math.min(0,H.vs)}terbangPulang(dt,keys.KeyC||keys.ShiftLeft||keys.ShiftRight||HKEY.dn)}}
+// helikopter yang diparkir di pulau menunggu selama pemain masih di pulau
+{const f=heliVisual;heliVisual=function(dt,t){if(!FLY&&diLangit(HELI.g.position.x,HELI.g.position.z)&&diLangit(pl.position.x,pl.position.z))HELI.lama=0;f(dt,t)}}
 window.__ngk=()=>nagaNaik()?(NG.air?1:0)+(NG.api>0?2:0):0;
 {const f=rpgNearF;rpgNearF=function(p){if(NG.air){near=null;return}f(p)}}
 {const f=petAnim;petAnim=function(o,dt,t,mv,big){if(o.naga)nagaPadam(o,dt);f(o,dt,t,mv,big);if(o.naga&&o.api&&!B&&o!==PETO.naga)nagaApi(o,dt)}}// api milik GM terlihat juga oleh pemain lain
