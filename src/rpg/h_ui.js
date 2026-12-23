@@ -67,7 +67,7 @@ body.tl #bagBtn,body.dlg #bagBtn{display:none}
 .rbar{display:inline-block;width:110px;height:10px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;vertical-align:middle;margin:0 6px}.rbar i{display:block;height:100%;border-radius:6px}
 .bt{display:grid;gap:4px;margin-bottom:8px;font-size:14px}.bt div{display:flex;align-items:center;flex-wrap:wrap}.bt span{min-width:128px;font-weight:800}.bt small{color:#cfe3ff}
 .tip{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(34,197,94,.18);font-size:14px}
-#hurt{position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 90px rgba(239,68,68,.75);opacity:0;transition:opacity .25s}
+#hurt{position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 70px rgba(239,68,68,.38);opacity:0;transition:opacity .3s}
 @media(max-width:600px){#rpgh .r1{font-size:12px}.bt span{min-width:100px}.rbar{width:84px}}`;document.head.appendChild(st)}
 {const h=document.createElement('div');h.id='rpgh';h.innerHTML='<div class="r1"><span class="lv" id="rlv">Lv 1</span><span class="tt" id="rtt"></span><span class="kn" id="rkn">🪙 0</span></div><div class="rb" title="XP"><i id="rxp"></i></div><div class="rb en" id="renb"><i id="ren"></i><span id="rent"></span></div><div id="rq"></div>';
  const u=$('uang');u.parentNode.insertBefore(h,u.nextSibling);h.addEventListener('click',()=>openPanel('profil'));

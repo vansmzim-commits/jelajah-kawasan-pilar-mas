@@ -140,7 +140,7 @@ function duelMain(who){const D=B.D,A=D[who],Z=D[who==='me'?'op':'me'],j=A.g.subs
  const X=who==='me'?{me:1}:{a:D.a},Y=who==='me'?{a:D.a}:{me:1};
  const T=duelFx(t,X,Y,{f,mg:duMagic(X),sound:1,big:1},()=>{if(!B||B.D!==D)return;Z.vh=Z.hp;A.vh=A.hp;const at_=duPos(Y);
   if(t==='p'){floatTxt('+'+DHEAL+' ❤️','#4ade80',duPos(X).setY(-0.3));blog(`${nm} <b>bertahan</b> 🛡️: +${DHEAL} HP, serangan berikutnya hanya ½`)}
-  else if(raw){floatTxt((f&&t==='a'?'KRITIS -':'-')+dm,f&&t==='a'?'#ffd23f':'#fff',at_.clone().setY(-0.3),f?1.5:1.15);HS=f?0.12:0.06;SHK=Math.max(SHK,f?0.55:0.3);if(who==='op')hurtT=0.4;
+  else if(raw){floatTxt((f&&t==='a'?'KRITIS -':'-')+dm,f&&t==='a'?'#ffd23f':'#fff',at_.clone().setY(-0.3),f?1.5:1.15);if(f)HS=0.05;if(who==='op')hurtT=0.4;
    duPose(Y,tahan?'block':'hurt');if(tahan){SFX.block();shieldFX(duPos(Y).setY(1.1),duArah(Y,X))}else SFX.hurt();
    if(f&&t==='a')banner('KRITIS!');blog(`${nm}: ${{a:'⚔️ serangan',s:duMagic(X)?'✨ Sihir Bintang':'💦 Semprot Air',q:'💡 Jurus Pintar'}[t]} <b>-${dm}</b>${tahan?' · 🛡️ ditahan!':''}`)}
   else if(who==='op')blog(`${nm} mencoba 💡 Jurus Pintar, tapi jawabannya kurang tepat`);bUI()});
@@ -170,7 +170,7 @@ function duelTubuh(a,H,dt){const u=duBaca(a),D=B&&B.D&&B.D.id===u.i&&u.i?B.D:nul
  // penonton: jurus baru di catatan → mainkan animasinya
  if(!D){const n=u.g.length/4;if(a.dk!==u.k){a.dk=u.k;a.dj=n}else if(n>a.dj){a.dj=n;const Z=duCari(u.t),d=Math.hypot(a.g.position.x-pl.position.x,a.g.position.z-pl.position.z);if(Z&&d<45){const j=u.g.slice(-4),raw=Math.min(DMAX[j[0]],parseInt(j.slice(1,3),36));
    duelFx(j[0],{a},{a:Z},{f:j[3]==='1',mg:duMagic({a}),sound:d<20&&!B},()=>{if(raw)Z.dPA={k:'hurt',t:0}})}}}
- if(!a.dPA)a.dPA={k:'ready',t:0};const P=poseHitung(a.dPA,HS>0?dt*0.08:dt);
+ if(!a.dPA)a.dPA={k:'ready',t:0};const P=poseHalus(a.dPH||(a.dPH={}),poseHitung(a.dPA,HS>0?dt*0.08:dt),dt);
  if(D){const fx_=Math.sin(D.of),fz_=Math.cos(D.of);a.g.position.set(D.ox+fx_*P.lunge,0,D.oz+fz_*P.lunge);a.g.rotation.y=D.of+P.twist}
  a.lb.material.opacity=D?0:1;// namanya sudah ada di bar HP
  G.rotation.x=P.lean;G.position.y=P.hop;
