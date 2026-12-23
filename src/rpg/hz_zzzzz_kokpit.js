@@ -3,7 +3,7 @@
    kokpit, duduk di kursi kendali, lalu robotnya menyala.
    KKP.f : 'katrol' → 'masuk' → 'nyala' → selesai (KKP.jadi dipanggil)
    Sesudah itu pemain bisa berganti pandangan: dari luar atau dari dalam
-   kokpit (tombol 👁 atau Q). Pilihannya disimpan di perangkat.
+   kokpit (tombol 👁 atau V). Pilihannya disimpan di perangkat.
    Satuan ruang kokpit: 1 = 1 meter, kursi di titik asal, menghadap +z.
    ===================================================================== */
 const KKP={on:false,f:'',t:0,o:null,id:null,jadi:null,dalam:false,at:new THREE.Vector3(),n:0};try{KKP.dalam=localStorage.getItem('pilarmas-kokpit')==='1'}catch(e){}
@@ -40,9 +40,9 @@ body.kkp #hud,body.kkp #mm,body.kkp #nav,body.kkp #sos,body.kkp #aksi,body.kkp #
 #kkX{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));pointer-events:auto;min-height:42px;padding:0 18px;border-radius:21px;border:1.5px solid rgba(255,255,255,.45);background:rgba(9,20,50,.8);color:#fff;font:900 14px Nunito,sans-serif;cursor:pointer}
 #mkV{pointer-events:auto;margin:7px 0 0 5px;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid rgba(77,255,228,.55);background:rgba(77,255,228,.14);color:#fff;font:900 12.5px Nunito,sans-serif;cursor:pointer}@media (max-height:430px){#mkV{margin-top:5px;min-height:34px;font-size:11px;padding:0 7px}#mkX{padding-left:7px!important;padding-right:7px!important;font-size:11px!important}#kkT b{font-size:15px}#kkT span{font-size:12.5px}}`;document.head.appendChild(s);
  $('kkX').addEventListener('click',()=>{SFX.click();kokpitUsai()});const v=document.createElement('button');v.type='button';v.id='mkV';$('mkX').after(v);v.addEventListener('click',()=>{SFX.click();kokpitGanti()});kokpitTulis()}
-function kokpitTulis(){$('mkV').textContent=KKP.dalam?'👁 Luar':'👁 Kokpit';$('mkV').title='Ganti pandangan (Q)'}
+function kokpitTulis(){$('mkV').textContent=KKP.dalam?'👁 Luar':'👁 Kokpit';$('mkV').title='Ganti pandangan (V)'}
 function kokpitGanti(){KKP.dalam=!KKP.dalam;try{localStorage.setItem('pilarmas-kokpit',KKP.dalam?'1':'0')}catch(e){}kokpitTulis()}
-addEventListener('keydown',v=>{if(KKP.on){if(v.code==='Escape'||v.code==='Space'||v.code==='Enter')kokpitUsai();v.preventDefault();v.stopImmediatePropagation();return}if(RKA.on&&v.code==='KeyQ'&&!v.repeat&&!dlgOpen&&!PANEL&&!/INPUT|TEXTAREA/.test(v.target&&v.target.tagName||'')){v.preventDefault();v.stopImmediatePropagation();kokpitGanti()}},true);
+addEventListener('keydown',v=>{if(KKP.on){if(v.code==='Escape'||v.code==='Space'||v.code==='Enter')kokpitUsai();v.preventDefault();v.stopImmediatePropagation();return}if(RKA.on&&v.code==='KeyV'&&!v.repeat&&!dlgOpen&&!PANEL&&!/INPUT|TEXTAREA/.test(v.target&&v.target.tagName||'')){v.preventDefault();v.stopImmediatePropagation();kokpitGanti()}},true);
 const teksK=(a,b)=>{const e=$('kkT');if(e.children[0].textContent!==a)e.children[0].textContent=a;if(e.children[1].textContent!==b)e.children[1].textContent=b};
 
 /* ---------- adegan naik ---------- */
