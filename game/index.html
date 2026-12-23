@@ -7,7 +7,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.11.2',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.12.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -316,7 +316,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.11.2 · Konser Pilar Mas</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.12.0 · Konser 15 Lagu</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -8319,7 +8319,7 @@ window.__gmSiap=gmSiap;if(AKUN.gm())gmSiap();
    Semua yang menonton ikut mengirim n dan e, jadi konser tetap jalan walau pemilihnya keluar.
    Kalau dua orang memilih bersamaan, yang mulai lebih dulu dipakai dan yang lain masuk antrean.
    ===================================================================== */
-const LAGU=[{"id": "hari-spesialmu", "n": "Hari Spesialmu di Pilar Mas", "p": "Lagu Pilar Mas", "ic": "🎂", "f": "lagu-hari-spesialmu.mp3", "d": 160.01, "bpm": 103}, {"id": "siang", "n": "Siang di Pilar Mas", "p": "Instrumen Pilar Mas", "ic": "☀️", "f": "musik-siang.mp3", "d": 85.45, "bpm": 104}, {"id": "kota", "n": "Kota Petualang", "p": "Instrumen Pilar Mas", "ic": "🏰", "f": "musik-kota.mp3", "d": 70.89, "bpm": 108}, {"id": "kolam", "n": "Ombak Kolam Dewasa", "p": "Instrumen Pilar Mas", "ic": "🌊", "f": "musik-kolam.mp3", "d": 62.48, "bpm": 118}, {"id": "malam", "n": "Malam Berbintang", "p": "Instrumen Pilar Mas", "ic": "🌙", "f": "musik-malam.mp3", "d": 47.83, "bpm": 152}, {"id": "boss", "n": "Lagu Para Ksatria", "p": "Instrumen Pilar Mas", "ic": "⚔️", "f": "musik-boss.mp3", "d": 77.32, "bpm": 107}],LAGUBY=Object.fromEntries(LAGU.map(l=>[l.id,l]));
+const LAGU=[{"id": "hari-spesialmu", "n": "Hari Spesialmu di Pilar Mas", "p": "Lagu ulang tahun", "ic": "🎂", "f": "lagu-hari-spesialmu.mp3", "d": 160.01, "bpm": 103}, {"id": "ultah", "n": "Selamat Ulang Tahun di Pilar Mas", "p": "Lagu ulang tahun ceria", "ic": "🎈", "f": "lagu-ultah.mp3", "d": 202.04, "bpm": 130}, {"id": "ayo-bermain", "n": "Pilar Mas, Ayo Bermain", "p": "Lagu anak Pilar Mas", "ic": "🎪", "f": "lagu-ayo-bermain.mp3", "d": 213.62, "bpm": 124}, {"id": "liburan", "n": "Liburan Keluarga Cerah", "p": "Lagu liburan", "ic": "🏖️", "f": "lagu-liburan.mp3", "d": 99.24, "bpm": 121}, {"id": "hd-star", "n": "HD STAR, Let Your Star Shine!", "p": "Lagu anak HD Star", "ic": "⭐", "f": "lagu-hd-star.mp3", "d": 210.02, "bpm": 88}, {"id": "soda-lemon", "n": "Soda Lemon", "p": "Pop dance", "ic": "🍋", "f": "lagu-soda-lemon.mp3", "d": 189.59, "bpm": 130}, {"id": "teman-cinta", "n": "Antara Teman dan Cinta", "p": "Pop", "ic": "💌", "f": "lagu-teman-cinta.mp3", "d": 217.25, "bpm": 99}, {"id": "cinta-pertama", "n": "Cinta Pertama yang Tetap Tinggal", "p": "Balada", "ic": "🌧️", "f": "lagu-cinta-pertama.mp3", "lambat": 1, "d": 261.76, "bpm": 69}, {"id": "namamu", "n": "Namamu di Halaman Pertama", "p": "Balada retro", "ic": "📖", "f": "lagu-namamu.mp3", "lambat": 1, "d": 240.02, "bpm": 71}, {"id": "waktu-sama", "n": "Di Waktu yang Sama", "p": "Soul", "ic": "🕰️", "f": "lagu-waktu-sama.mp3", "lambat": 1, "d": 242.83, "bpm": 71}, {"id": "air-mata", "n": "Kumpulkan Air Mataku", "p": "Balada", "ic": "💧", "f": "lagu-air-mata.mp3", "lambat": 1, "d": 307.99, "bpm": 66}, {"id": "air-murni", "n": "Air Murni dari Sukabumi", "p": "Hydro Pilar Mas", "ic": "🚰", "f": "lagu-air-murni.mp3", "d": 62.88, "bpm": 128}, {"id": "child-star", "n": "Let Your Child's Star Shine", "p": "HD Star Course", "ic": "🌟", "f": "lagu-child-star.mp3", "d": 137.62, "bpm": 98}, {"id": "ghs", "n": "Global Hospitality Sukabumi", "p": "Global Hospitality Sukabumi", "ic": "🏨", "f": "lagu-ghs.mp3", "d": 204.03, "bpm": 111}, {"id": "potensi", "n": "Potensi Masa Depan Anda", "p": "Global Hospitality Sukabumi", "ic": "🎓", "f": "lagu-potensi.mp3", "d": 156.87, "bpm": 130}],LAGUBY=Object.fromEntries(LAGU.map(l=>[l.id,l]));
 const KSH=6,KSA=5;// detik hitungan mundur dan penutup
 const KS={on:null,habis:new Set(),stop:null,lanjut:null,mulaiL:0,jg:0,kam:false,k:0,t:0,d:999,sig:'',siar:null,dt_:null};
 const ksT=()=>KS.on?jamD()-KS.on.t0:-99,ksDur=()=>KS.on?LAGUBY[KS.on.l].d:0;
