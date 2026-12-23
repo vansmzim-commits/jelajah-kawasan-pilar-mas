@@ -237,9 +237,11 @@ const GL1=[LGC[0],LGC[1]+40],GTL1=gerbangLangit(GL1[0],GL1[1],Math.PI,'Gerbang T
 BNO.push({name:'Gerbang Langit',verb:'Masuk ',btn:'NAIK',x:GL0[0],z:GL0[1],r:5,talk(){if(RS.lv<LVL_)return say('🌌 Gerbang Langit',`Gerbang ini menuju <b>Pulau Langit</b>, kepulauan terbang untuk ksatria <b>Level ${LVL_} sampai 100</b>. Levelmu sekarang <b>${RS.lv}</b>. Teruslah berlatih di Kawah Bara!`,[{t:'Aku akan kembali!',p:1}]);naikLangit()}},
  {name:'Gerbang Turun',verb:'Masuk ',btn:'TURUN',x:GL1[0],z:GL1[1],r:5,talk(){turunLangit()}});
 const KLB=document.createElement('div');KLB.style.cssText='position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0%,#d9f0ff 45%,#9fc9ff 100%);transition:opacity .28s';document.body.appendChild(KLB);
-let pdL=false;function pindahL(x,z,yw,a,b,y=0){if(pdL)return;pdL=true;SFX.magic();SFX2.charge();KLB.style.opacity=1;setTimeout(()=>{const p=pl.position;p.set(x,y,z);vy=0;yaw=yw;pl.rotation.y=yaw+Math.PI;if(PET_ON&&!RIDE.on){const o=petObj();o.g.position.set(x+1.5,0,z+1)}cam.position.set(x+Math.sin(yaw)*9,y+5,z+Math.cos(yaw)*9);burst(x,y+1.2,z,26,0xbfe6ff,5);toast(a,b);window.__mpSend&&window.__mpSend(true);setTimeout(()=>{KLB.style.opacity=0;pdL=false},180)},300)}
+let pdL=false;function pindahL(x,z,yw,a,b,y=0){if(pdL)return;pdL=true;SFX.magic();SFX2.charge();KLB.style.opacity=1;setTimeout(()=>{const p=pl.position;p.set(x,y,z);vy=0;yaw=yw;pl.rotation.y=yaw+Math.PI;if(FLY){HELI.g.position.copy(p);HELI.h=HELI.g.rotation.y=pl.rotation.y;HELI.sync()}if(PET_ON&&!RIDE.on){const o=petObj();o.g.position.set(x+1.5,0,z+1)}cam.position.set(x+Math.sin(yaw)*9,y+5,z+Math.cos(yaw)*9);burst(x,y+1.2,z,26,0xbfe6ff,5);toast(a,b);window.__mpSend&&window.__mpSend(true);setTimeout(()=>{KLB.style.opacity=0;pdL=false},180)},300)}
 function naikLangit(y){if(B||DRIVE||ACT)return;const awal=!RS.langit;if(!RS.langit)RS.langit=1;rsave();pindahL(LGC[0],LGC[1]+25,0,'🌌 Pulau Langit','Kota Mega, di atas awan',y||0);if(awal)setTimeout(()=>POPS.push(()=>say('🌌 Selamat datang di Pulau Langit!','Kepulauan terbang untuk Level <b>60 sampai 100</b>.<br>🌸 Taman Sakura Lv 60–70 · 🌩️ Lembah Petir Lv 70–80<br>🏛️ Reruntuhan Emas Lv 80–90 · 🌌 Rimba Bintang Lv 90–100<br>Di ujung utara menunggu <b>Kaisar Naga Nebula</b>. Temui <b>Nyi Mega</b> dulu!',[{t:'Ayo jelajahi! ⚔️',p:1}])),900)}
 function turunLangit(){if(B||DRIVE||ACT)return;const a=hadap(...GL0);pindahL(GL0[0]+Math.sin(a)*6.4,GL0[1]+Math.cos(a)*6.4,a+Math.PI,'🏘️ Dunia Seberang','Kembali ke daratan')}
+// pulang dengan naga atau helikopter: menembus awan, lalu tetap terbang di selatan pulau yang terlihat dari Dunia Seberang, menghadap Kota Petualang
+function turunTerbang(){if(B||DRIVE||ACT||pdL)return;pindahL(PLJ[0],PLJ[2]+72,Math.PI,'☁️ Menembus awan','Dunia Seberang. Terus ke selatan untuk pulang ke Pilar Mas',72)}
 // batu teleport di pulau
 TP.push(...PUL.filter(P=>P.i!==5).map(P=>({id:'lg'+P.id,n:P.n+(P.a?` (Lv ${P.a}–${P.b})`:''),ic:P.ic,at:P.i===4?openAt(LGC[0]+12,LGC[1]+20,2):openAt(...tt(P,-25,-10),2)})));
 buatTP(TP.slice(-5));
@@ -272,7 +274,7 @@ const GMP=(()=>{const n=110,g=new THREE.InstancedBufferGeometry(),q=new THREE.Pl
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setIndex(id);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false,fog:false}));m.position.set(-62,-32,-1296);m.rotation.y=.9;m.userData.nc=true;LGROUP.add(m)}
 const LS=PUL.map(P=>P.sky.slice(0,3).map(h=>new THREE.Color(h))),LK={a:new THREE.Color(0x2f7de0),b:new THREE.Color(0x8fd0ff),c:new THREE.Color(0xfff0dc),s:1,bt:0,on:false},CUL=[[0xffb7d5,-.7,1.3,.3],[0xc4b5fd,.9,1.6,.22],[0xffe08a,.35,.4,.24],[0x9bf6ff,.45,.25,.34],[0xffffff,.2,.6,.2],[0xf0abfc,.8,.3,.34]],_l1=new THREE.Color(),_l2=new THREE.Color();
 const GNG=scene.children.filter(o=>o.userData.gunung);
-let kltT=4,lgT=0;
+let kltT=4,lgT=0,tolakL=false;
 function langitSky(dt,t,p){const di=diLgt(p);LGROUP.visible=di;if(di!==GNG.di){GNG.di=di;GNG.forEach(o=>o.visible=!di)}if(!di){if(LK.on){LK.on=false;scene.fog.near=140;scene.fog.far=720;cam.far=CF0;cam.updateProjectionMatrix();PRT.visible=false;PRT.userData.x=undefined}return}
  const P=pulauDekat(p.x,p.z),k=LK.on?Math.min(1,dt*.9):1,S_=LS[P.i],[,,,sn,bt]=P.sky,sg=t/1000;LK.a.lerp(S_[0],k);LK.b.lerp(S_[1],k);LK.c.lerp(S_[2],k);LK.s+=(sn-LK.s)*k;LK.bt+=(bt-LK.bt)*k;LK.on=true;
  // siang/malam tetap berlaku, tetapi tidak pernah segelap di bawah
@@ -292,7 +294,7 @@ let KLT=0;
  if((lgT-=dt)<=0){lgT=.35;const jr=GFX.r?.5:GFX.g?1.15:.85;for(const k in LIN){const q=LIN[k];if(di){const d=Math.hypot(q.P.x-p.x,q.P.z-p.z)-q.P.r,dk=d<14;q.m.visible=d<q.d*(q.d>300?1:jr);if(q.d>100)q.m.castShadow=q.sh&&dk;if(q.j)q.m.geometry=dk&&!GFX.r?q.g:q.j}if(q.d<100)q.m.count=GFX.r?q.n>>2:GFX.g?q.n:q.n*.6|0}
   const dk=p.z<-70&&!di;JAUHP.visible=dk&&(!GFX.r||p.z<-200);GTL.visible=GTL.userData.bm.visible=dk;GTL1.visible=di;
   // naik dengan tunggangan terbang: mendekati pulau yang terlihat dari bawah
-  if(!di&&!pdL&&p.y>80&&RS.lv>=LVL_&&Math.hypot(p.x-PLJ[0],p.z-PLJ[2])<45)naikLangit(30)}
+  const dkt=!di&&!pdL&&p.y>80&&Math.hypot(p.x-PLJ[0],p.z-PLJ[2])<45;if(dkt&&RS.lv>=LVL_)naikLangit(30);else if(dkt&&!tolakL)toast('🌌 Pulau Langit','Terbuka mulai Level '+LVL_+'. Levelmu sekarang '+RS.lv);tolakL=dkt}
  if(!di)return;const Z=PUSAR;Z.k.rotation.y=t/2600;Z.o.position.y=7.2+Math.sin(t/1100)*.35;Z.rg.forEach((r,i)=>r.rotation.set(t/(1900+i*500)+i,t/(2500-i*300),i));Z.kc.forEach((q,i)=>{const a=t/2300+i*1.047;q.position.set(Math.cos(a)*5,Math.sin(t/800+i)*.6,Math.sin(a)*5);q.rotation.y=t/500});Z.gl.material.opacity=.4+Math.sin(t/500)*.1;
  KABUTA.forEach(([s,w,i])=>{s.material.opacity=.42+Math.sin(t/600+i*2)*.12;s.material.rotation=t/6000+i})}}
 
@@ -301,4 +303,4 @@ let KLT=0;
   mg.strokeStyle='#f3ead6';mg.lineWidth=6;JBT.forEach(j=>{mg.beginPath();mg.moveTo(X(j[0]),Y(j[1]));mg.lineTo(X(j[2]),Y(j[3]));mg.stroke()});PUL.forEach(P=>{mg.fillStyle=P.mm;mg.strokeStyle='#fff';mg.lineWidth=2.5;mg.beginPath();for(let i=0;i<=40;i++){const q=i/40*6.2832,r=tepiP(P,q);mg.lineTo(X(P.x+Math.sin(q)*r),Y(P.z+Math.cos(q)*r))}mg.fill();mg.stroke()});
   mg.strokeStyle='#f3ead6';mg.lineWidth=3.5;JLL.forEach(([a,b,c,d])=>{mg.beginPath();mg.moveTo(X(a),Y(b));mg.lineTo(X(c),Y(d));mg.stroke()});HUNT.forEach(H=>{if(H.z>-1000)return;mg.strokeStyle='#fff';mg.lineWidth=2;mg.beginPath();mg.arc(X(H.x),Y(H.z),9,0,7);mg.stroke()});TP.forEach(T=>{if(T.z<-1000)dot(T.x,T.z,RS.tp.includes(T.id)?'#38bdf8':'#94a3b8',5,'#fff')});return true}}
 {const z=(n,s,x,y,r)=>ZONES.push([n,s,...P2(x,y),r/S]);HUNT.slice(-4).forEach(H=>z(H.nm,'Tempat berburu Lv '+H.a+'–'+H.b,H.x,H.z,12));LAIRS.slice(-4).forEach(L=>z(L.nm,'Sarang '+MT[L.t].n+' · Lv '+MT[L.t].lv,L.x,L.z,16));z('Gerbang Langit','Jalan ke Pulau Langit · Lv 60+',GL0[0],GL0[1],8);PUL.forEach(P=>z(P.n,P.sub,P.x,P.z,P.r))}
-window.__langit={PUL,JBT,naikLangit,turunLangit,LGROUP,PLJ,langitDarat,GL0,LIN};
+window.__langit={PUL,JBT,naikLangit,turunLangit,turunTerbang,LGROUP,PLJ,langitDarat,GL0,LIN};
