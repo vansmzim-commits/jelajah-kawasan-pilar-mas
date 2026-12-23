@@ -80,7 +80,7 @@ function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t
  const nf=Math.max(0,1-dayF*1.4);WIN.emissiveIntensity=nf*1.15;GLOWS.forEach(s=>{s.material.opacity=Math.max(s.userData.day,nf*0.9)*(0.9+Math.sin(t/90+s.id)*0.1)});
  CHESTS.forEach(c=>{if(c.gl.visible)c.gl.material.opacity=0.55+Math.sin(t/250)*0.3});
  arahTick(dt,t,p);
- eqUpdate(dt,t,moving,fast);
+ TEMPA.pantul(.3+.7*Math.min(1,dayF*1.2));eqUpdate(dt,t,moving,fast);lihatTick(dt);
  if(hurtT>0){hurtT-=dt;$('hurt').style.opacity=Math.min(1,hurtT*2.5)}else $('hurt').style.opacity=0;
  if((hudT+=dt)>0.25){hudT=0;hudR()}if((achT+=dt)>3){achT=0;achCheck()}
  if(rsT>0){rsT-=dt;if(rsT<=0)rsave(true)}}

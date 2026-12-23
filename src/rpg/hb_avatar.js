@@ -486,7 +486,7 @@ function bangun(c,o={}){if(!REST)return null;c=bersih(c);const U=ukuran(c),B=ran
  if(A.Jump){A.Jump.setLoop(THREE.LoopOnce);A.Jump.clampWhenFinished=true}
  let kd=2+Math.random()*3,kt2=0;
  return{m:root,mx,A,cur:null,ava:1,c,K,U,J,
-  pas:{hy:K.cy-J.head.y+.004,hr:.166*K.hk+(hj?.022:0),tw:(spl(LX,yS+.03)+.020)*2.05,th:.265,td:(spl(LZ,yS+.03)+.022)*2.05},
+  pas:{bw:c.bawah,at:c.atas,hy:K.cy-J.head.y+.004,hr:.166*K.hk+(hj?.022:0),tw:(spl(LX,yS+.03)+.020)*2.05,th:.265,td:(spl(LZ,yS+.03)+.022)*2.05},
   kedip(dt){if(!tt)return;kd-=dt;if(kd<=0){kt2=.13;kd=2.2+Math.random()*3.5}if(kt2>0){kt2-=dt;mm.map=tt}else mm.map=tw},
   buang(){mx.stopAllAction();root.parent&&root.parent.remove(root);root.traverse(q=>{if(q.isSkinnedMesh)q.geometry.dispose()});bahan.forEach(b=>b.dispose());tex.forEach(t=>t.dispose());sk.dispose&&sk.dispose()}}}
 

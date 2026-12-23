@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.10.0 (23 Desember 2026)
+
+Semua perlengkapan pemain dibuat ulang, dan tiap bagian bisa ditampilkan atau disembunyikan.
+
+- Model baru untuk 42 senjata, 8 helm, 8 zirah, 8 perisai, 7 sepatu, dan 5 kostum (Sayap Peri, Sayap Naga Api, Sayap Nebula, Jubah Pahlawan, Mahkota Bintang). Logamnya memantulkan cahaya, permatanya menyala, dan pantulannya meredup di malam hari.
+- Zirah kini punya pelindung bahu, lengan, pinggang, dan paha yang ikut bergerak bersama badan.
+- 🎒 Tas → 🧒 Profil: cermin yang bisa diputar, dan tombol Tampil/Sembunyi untuk Senjata, Helm, Zirah, Perisai, dan Sepatu, juga semuanya sekaligus. Kekuatan tidak berubah, pemain lain melihat pilihan yang sama, dan senjata tetap terlihat saat bertarung.
+- Toko dan Tas menampilkan gambar asli tiap barang, bukan emoji.
+- Pemain lain, patung toko, dan mode Ringan memakai model yang lebih ringan supaya HP tetap lancar.
+
 ## v2.9.1 (23 Desember 2026)
 
 - Di HP kecil yang dipegang tegak, tombol Naik pet tidak lagi menutupi tombol lompat.
