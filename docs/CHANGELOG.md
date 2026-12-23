@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.9.1 (23 Desember 2026)
+
+- Di HP kecil yang dipegang tegak, tombol Naik pet tidak lagi menutupi tombol lompat.
+- Di jendela komputer yang pendek, tombol Naik dan Api pindah ke kolom kedua supaya tidak keluar layar.
+
 ## v2.9.0 (23 Desember 2026)
 
 Pulau Langit: kepulauan terbang untuk Level 60 sampai 100.
