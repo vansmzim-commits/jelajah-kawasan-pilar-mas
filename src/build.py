@@ -139,6 +139,14 @@ R("mx=px=>6+(px-QX-180)*k,my=py=>6+(py-QY-100)*k;","mx=px=>6+(px-QX-180-MMO[0])*
 R("g.strokeText('RAJA COFFEE PILAR MAS',w/2,100);g.fillStyle='#e11d2e';g.fillText('RAJA COFFEE PILAR MAS',w/2,100)","g.strokeText('RAJA COFFEE PILAR MAS',w/2,100,w-24);g.fillStyle='#e11d2e';g.fillText('RAJA COFFEE PILAR MAS',w/2,100,w-24)")
 R("sun.target.position.set(q.x,0,q.z)}applyDay(dt,p);","sun.target.position.set(q.x,0,q.z)}applyDay(dt,p);rpgSky&&rpgSky(dt,t,p);")
 # v2.4.2: nomor versi diambil dari tulisan di menu utama; versi.json dibaca halaman lama untuk tahu ada versi baru
+# v2.15: gerak kaki jalan dan lari dihitung gz_zgerak.js mengikuti kecepatan; klip Walk/Run hanya untuk yang jauh.
+# Yang dikirim ke pemain lain (MYAN) tetap nama klip lama.
+R("adAct(n,ts);AD.mx.update(dt)","{const q=/^(Walk|Run)$/.test(n)&&window.__lk&&window.__lk();adAct(q?'Idle':n,q?1:ts)}AD.mx.update(dt)")
+R("avAct(a,n,ts);a.ad.mx.update(dt)","{const q=/^(Walk|Run)$/.test(n)&&window.__lkA&&window.__lkA(a);avAct(a,q?'Idle':n,q?1:ts)}a.ad.mx.update(dt)")
+# mulai melangkah bertahap, tidak langsung kecepatan penuh
+R("sp=(swim?(fast?5.5:3.6):(fast?13:7))*dt*(rpgSpd?rpgSpd():1);","sp=(swim?(fast?5.5:3.6):(fast?13:7))*dt*(rpgSpd?rpgSpd():1)*(LJ=Math.min(1,LJ+dt*4));")
+R(" else walk*=0.85;"," else{walk*=0.85;LJ=0.3}")
+R("var langitDarat,","let LJ=0.3;var langitDarat,")
 import re;VER=re.search(r'id="load">v(\d+\.\d+\.\d+)',src).group(1)
 R("<title>Jelajah Kawasan Pilar Mas</title>\n","<title>Jelajah Kawasan Pilar Mas</title>\n<script>\n"+open(D+'/pembaruan.js').read().replace('@VERSI@',VER)+"</script>\n")
 open(D+'/../game/versi.json','w').write(json.dumps({'v':VER})+'\n')

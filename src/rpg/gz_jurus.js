@@ -71,6 +71,4 @@ function jurus(i){if(!RS.job||!B||B.busy||B.turn!=='p')return;const J=JOBBY[RS.j
 @media (max-height:430px){#bSk{transform:scale(.8)!important}}`;document.head.appendChild(st)}
 addEventListener('keydown',e=>{if(!B||B.over||B.D||$('bQ').classList.contains('on'))return;const k={Digit5:'j1',Digit6:'j2',Digit7:'j3'}[e.code];if(k){e.preventDefault();e.stopImmediatePropagation();fAct(k)}},true);
 function jurusUI(lock){BUI.classList.toggle('job',!!RS.job);if(!RS.job)return;const J=JOBBY[RS.job],m=jobM().m;J.sk.forEach((s,i)=>{const b=BUI.querySelector('.j'+(i+1)),tutup=m<BUKA[i],cd=B.cd?B.cd[i]:0,c=biaya(s);b.querySelector('i').textContent=s.ic;b.querySelector('span').textContent=s.n;b.querySelector('em').textContent=tutup||!c?'':c+'⚡';b.querySelector('u').textContent=tutup?'🔒':cd>0?cd:'';b.classList.toggle('cd',tutup||cd>0);b.disabled=lock||tutup||cd>0||RS.en<=c;b.setAttribute('aria-label',s.n+(tutup?', terbuka di mahir '+BUKA[i]:''))})}
-// pose baru: memanah dan berputar
-{const p0=poseHitung;poseHitung=function(PA,d){if(PA.k==='panah'){PA.t+=d;const k=PA.t,u=k<0.22?ease(k/0.22):k<0.5?1:Math.max(0,1-ease((k-0.5)/0.3));if(k>0.85)PA.k='ready';return{lunge:k>0.3&&k<0.42?-0.12:0,twist:0.45*u,arm:-1.5*u,lean:-0.04*u,hop:0,armL:-1.35*u}}
- if(PA.k==='putar'){PA.t+=d;const k=PA.t,u=Math.min(1,k/0.8);if(k>0.85)PA.k='ready';return{lunge:Math.sin(u*Math.PI)*0.45,twist:ease(u)*Math.PI*2,arm:-1.5*Math.sin(u*Math.PI),lean:0.1,hop:Math.sin(u*Math.PI)*0.2,armL:-1.5*Math.sin(u*Math.PI)}}return p0(PA,d)}}
+

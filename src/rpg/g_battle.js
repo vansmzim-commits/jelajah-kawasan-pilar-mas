@@ -90,7 +90,7 @@ function alatPasang(E,H,s,dt,t,moving,fast){
   if(s.arah)s.arah(d,o);
   orient(W_,d,o.right);W_.scale.setScalar(o.k);W_.traverse(q=>{if(q.userData.spin)q.rotation.y=t/400})}
  if(EQO.w2){const W2=EQO.w2;W2.visible=!s.pegang;W2.position.copy(o.handL);const d=o.fwd.clone().multiplyScalar(0.9).addScaledVector(_up,0.35).addScaledVector(o.armL,0.55);orient(W2,d,o.right);W2.scale.setScalar(o.k)}
- if(EQO.perisai){const S_=EQO.perisai;S_.visible=!EQO.w2;S_.position.copy(o.handL).addScaledVector(o.right,0.07*o.k).addScaledVector(_up,0.12*o.k);const n=o.right.clone().multiplyScalar(0.8).addScaledVector(o.fwd,0.6).normalize();
+ if(EQO.perisai){const S_=EQO.perisai;S_.visible=!EQO.w2;S_.position.copy(o.handL).addScaledVector(o.right,0.07*o.k).addScaledVector(_up,0.12*o.k);const mj=Math.max(0,o.armL.dot(o.fwd)),n=o.right.clone().multiplyScalar(0.8-0.75*mj).addScaledVector(o.fwd,0.6+0.4*mj).normalize();// tangan ke depan: perisai ikut menghadap lawan
   _bz.copy(n);_bx.crossVectors(_up,_bz).normalize();_by.crossVectors(_bz,_bx);_m4.makeBasis(_bx,_by,_bz);S_.quaternion.setFromRotationMatrix(_m4);S_.scale.setScalar(o.k*1.05)}
  if(COSO.mahkota){const c=COSO.mahkota;c.position.copy(o.head).addScaledVector(_up,o.hr*(EQO.helm?1.25:0.95));c.rotation.set(0,yaw+t/2000,0);c.scale.setScalar(o.hr*0.62)}
  for(const a of[COSO.aura,COSO.aurasalju,COSO.auraemas])if(a){a.position.set(pl.position.x,pl.position.y+0.06,pl.position.z);a.rotation.y=t/600;a.scale.setScalar(o.H/1.6*(1+Math.sin(t/300)*0.05))}
@@ -100,7 +100,7 @@ function alatPasang(E,H,s,dt,t,moving,fast){
  if(COSO.balon){const anc=o.handL.clone(),tgt=pl.position.clone().addScaledVector(o.right,0.5*o.k).addScaledVector(o.fwd,-0.3).add(new THREE.Vector3(0,o.H+0.9,0));if(!E.balInit){E.balP.copy(tgt);E.balV.set(0,0,0);E.balInit=true}
   E.balV.addScaledVector(tgt.clone().sub(E.balP),dt*14);E.balV.multiplyScalar(Math.pow(0.08,dt));E.balP.addScaledVector(E.balV,dt);COSO.balon.position.copy(E.balP).add(new THREE.Vector3(0,Math.sin(t/500)*0.1,0));COSO.balon.rotation.set(0,yaw,Math.sin(t/700)*0.15);
   const pa=E.tali.geometry.attributes.position;pa.setXYZ(0,anc.x,anc.y,anc.z);pa.setXYZ(1,E.balP.x,E.balP.y-0.3,E.balP.z);pa.needsUpdate=true;E.tali.geometry.computeBoundingSphere()}}
-function arahSenjata(d,o){if(FW.on)d.copy(o.armR).cross(o.right).normalize().addScaledVector(o.armR,0.55);
+function arahSenjata(d,o){if(B&&DIRI.arahW)d.copy(DIRI.arahW);else if(FW.on)d.copy(o.armR).cross(o.right).normalize().addScaledVector(o.armR,0.55);
  else if(swingT>0){const u=1-swingT/0.45;d.copy(o.fwd).multiplyScalar(Math.sin(u*Math.PI)*1.2+0.3).addScaledVector(_up,Math.cos(u*Math.PI)*1.3)}}
 function eqUpdate(dt,t,moving,fast){if(AD&&AD.kedip)AD.kedip(dt);const hide=!pl.visible||swim||!!ACT||DRIVE||FLY;EQG.visible=!hide;if(hide){EQS.balInit=false;return}
  if(swingT>0&&EQS.o.w&&!FW.on)swingT-=dt;alatPasang(EQS,DIRI,{pegang:!!HELD,arah:arahSenjata},dt,t,moving,fast);

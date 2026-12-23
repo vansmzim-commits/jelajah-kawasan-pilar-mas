@@ -106,9 +106,9 @@ function duelMulai(id,k,penantang){const a=duCari(id);if(!a){DU.out=null;return}
  p.set(px,0,pz);pl.rotation.y=face;vy=0;CATON=false;if(PETO[RS.pets.act]&&PETO[RS.pets.act].lb)PETO[RS.pets.act].lb.visible=false;
  const sisi=dl=>({hp:DHP,vh:DHP,ch:1,gd:!dl,g:'',n:0,q:false});
  const D={id,k,a,n:a.nick,l:duBaca(a).l,me:sisi(duluan),op:sisi(!duluan),turn:duluan?'me':'op',intro:true,step:false,ready:false,gone:0,wait:0,oe:0,ox:R_[0]-s*1.6,oz:R_[1],of:-face};
- a.dPA={k:'ready',t:0};
+ a.dPA={k:'masuk',t:0};a.gr=null;
  B={D,m:{t:'duel',name:D.n,d:{lv:D.l,duel:true,say:[]},get g(){return D.a.g},bx:D.ox,bz:D.oz,lb:{visible:false}},hp:DHP,mx:DHP,stun:false,busy:true,turn:'intro',over:false,face,px,pz,mx0:D.ox,mz0:D.oz,side:s,myD:0,pt:new Map(),sid:k,mins:[],tgt:-1,aim:null,bt:0};
- DU.last=id;FQ.length=0;FT_=0;MA=null;PA={k:'ready',t:0};document.body.classList.add('inbattle');BUI.classList.add('on','duel');BUI.classList.remove('mins');$('bRes').classList.remove('on');$('bQ').classList.remove('on');camB.init=false;
+ DU.last=id;FQ.length=0;FT_=0;MA=null;PA={k:'masuk',t:0};document.body.classList.add('inbattle');BUI.classList.add('on','duel');BUI.classList.remove('mins');$('bRes').classList.remove('on');$('bQ').classList.remove('on');camB.init=false;
  duKirim();bUI();banner('⚔️ DUEL!');SFX.crit();blog(`Duel persahabatan melawan <b>${esc(D.n)}</b>. ${duluan?'Kamu':'Lawan'} mulai duluan!`);at(1.5,()=>{D.intro=false})}
 
 /* ---------- tampilan ---------- */
@@ -155,7 +155,7 @@ const duAkar=X=>X.me?pl:X.a.g,duPos=X=>{const p=duAkar(X).position;return new TH
 const duArah=(X,Y)=>duPos(Y).sub(duPos(X)).setY(0).normalize();
 const duMagic=X=>{const id=X.me?RS.eq.w:X.a.isi&&X.a.isi.eq.w;return !!(id&&EQBY[id].magic)};
 function duPose(X,k){if(X.me)PA={k,t:0};else X.a.dPA={k,t:0}}
-function duTangan(X){const o=bodyPts(X.me?DIRI:X.a.H||{root:X.a.g,AD:X.a.ad,bd:X.a.body});return o.handR.clone().addScaledVector(o.fwd,0.3)}
+function duTangan(X){const T=X.me?B&&B.tg:X.a.dPA&&X.a.tg;if(T)return T.clone();const o=bodyPts(X.me?DIRI:X.a.H||{root:X.a.g,AD:X.a.ad,bd:X.a.body});return o.handR.clone().addScaledVector(o.fwd,0.3)}
 function duelFx(t,X,Y,{f,mg,sound},kena){const s=sound?SFX2:null,fw=duArah(X,Y),tuju=()=>duPos(Y),senj=d=>{if(X.me){FW.on=true;setTimeout0(d,()=>{FW.on=false})}};
  if(t==='a'){duPose(X,'atk');senj(0.75);s&&s.swish();const p=duAkar(X).position;dustFX(p.x,p.z,4);setTimeout0(0.3,()=>{const q=tuju();slashFX(q.clone().addScaledVector(fw,-0.5),fw,f?0xffd23f:0xe0f2fe,f?1.3:1,X.me?1:-1);impactFX(q,f?0xffd23f:0xffffff,f?1.5:1);sound&&(f?SFX.crit:SFX.hit)();kena()});return 1.15}
  if(t==='s'){if(mg){duPose(X,'cast');senj(0.9);s&&s.charge();setTimeout0(0.32,()=>{sound&&SFX.magic();starFX(duTangan(X),tuju(),0.45,()=>{s&&s.boom();kena()})})}
@@ -165,18 +165,16 @@ function duelFx(t,X,Y,{f,mg,sound},kena){const s=sound?SFX2:null,fw=duArah(X,Y),
  duPose(X,'block');sound&&SFX.block();shieldFX(duPos(X),fw);healFX(duAkar(X).position);setTimeout0(0.2,kena);return 1}
 
 /* ---------- tubuh lawan (dipanggil rpgAv sebelum perlengkapan dipasang) ---------- */
-function duelTubuh(a,H,dt){const u=duBaca(a),D=B&&B.D&&B.D.id===u.i&&u.i?B.D:null;a.H=H;if(D)D.a=a;const G=H.AD?H.AD.m:a.body;
- if(!D&&u.s!==2){if(a.dPA){a.lb.material.opacity=1;a.dPA=null;a.dj=null;G.rotation.x=0;if(!H.AD)a.body.position.y=0}return}
+function duelTubuh(a,H,dt){const u=duBaca(a),D=B&&B.D&&B.D.id===u.i&&u.i?B.D:null;a.H=H;if(D)D.a=a;
+ if(!D&&u.s!==2){if(a.dPA){a.lb.material.opacity=1;a.dPA=null;a.dj=null;a.gr=null;a.tg=null;a.arahW=null}return}
  // penonton: jurus baru di catatan → mainkan animasinya
  if(!D){const n=u.g.length/4;if(a.dk!==u.k){a.dk=u.k;a.dj=n}else if(n>a.dj){a.dj=n;const Z=duCari(u.t),d=Math.hypot(a.g.position.x-pl.position.x,a.g.position.z-pl.position.z);if(Z&&d<45){const j=u.g.slice(-4),raw=Math.min(DMAX[j[0]],parseInt(j.slice(1,3),36));
    duelFx(j[0],{a},{a:Z},{f:j[3]==='1',mg:duMagic({a}),sound:d<20&&!B},()=>{if(raw)Z.dPA={k:'hurt',t:0}})}}}
- if(!a.dPA)a.dPA={k:'ready',t:0};const P=poseHalus(a.dPH||(a.dPH={}),poseHitung(a.dPA,HS>0?dt*0.08:dt),dt);
- if(D){const fx_=Math.sin(D.of),fz_=Math.cos(D.of);a.g.position.set(D.ox+fx_*P.lunge,0,D.oz+fz_*P.lunge);a.g.rotation.y=D.of+P.twist}
+ if(!a.dPA)a.dPA={k:'ready',t:0};
+ if(D)a.g.position.set(D.ox,0,D.oz);
  a.lb.material.opacity=D?0:1;// namanya sudah ada di bar HP
- G.rotation.x=P.lean;G.position.y=P.hop;
- if(H.AD){a.g.updateMatrixWorld(true);const y=a.g.rotation.y,r=new THREE.Vector3(Math.cos(y),0,-Math.sin(y));boneRot(tulang(H.AD,'upperarm_r'),r,P.arm);boneRot(tulang(H.AD,'lowerarm_r'),r,P.arm*0.12);boneRot(tulang(H.AD,'upperarm_l'),r,P.armL)}
- else poseLengan(a.body,P)}
-const duAyun=a=>a.dPA&&/^(atk|power|cast)$/.test(a.dPA.k)?(d,o)=>d.copy(o.armR).cross(o.right).normalize().addScaledVector(o.armR,0.55):null;
+ gerakDuel(a,H,dt)}
+const duAyun=a=>a.dPA&&a.arahW?d=>d.copy(a.arahW):null;
 
 /* ---------- selesai ---------- */
 function duelSerah(){const D=B.D;if(B.over)return;if(!D.yakin){D.yakin=true;const r=$('bRun');r.textContent='Yakin menyerah?';setTimeout(()=>{if(B&&B.D===D&&!B.over){D.yakin=false;r.textContent='🏳️ Menyerah'}},3000);return}DU.out.e=1;duelUsai('l','Kamu menyerah.')}
