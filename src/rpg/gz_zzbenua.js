@@ -175,7 +175,8 @@ function kumpulLama(){const b=new THREE.Box3();CALON.forEach(o=>{if(o.parent!==s
  scene.remove=function(...a){a.forEach(o=>{o&&o.parent===LAMA?LAMA.remove(o):_rm(o)});return scene}}
 
 /* ---------- detak ---------- */
-let bnT=0,lamaT=3;
+let bnT=0,lamaT=3;// jarak pandang mode Ringan: kabut lebih dekat, yang di baliknya tidak digambar
+let rgF=0;function ringanKabut(){if(GFX.r){const a=scene.fog;if(a.far>190){a.near=70;a.far=190}if(cam.far!==215){cam.far=215;cam.updateProjectionMatrix()}rgF=1}else if(rgF){rgF=0;scene.fog.near=140;scene.fog.far=720;cam.far=CF0;cam.updateProjectionMatrix()}}
 function benuaTick(dt,t,p){const dk=p.z<-70;if(lamaT>0&&started&&(lamaT-=dt)<=0)kumpulLama();LAMA.visible=!(p.z<BZ1-14)||!!DRIVE||!!FLY||!!(B&&B.D);if((bnT-=dt)<=0){bnT=0.4;const wi=wilAt(p.x,p.z);
   BNM.forEach(m=>{m.visible=p.z<-60&&Math.hypot(m.position.x-p.x,m.position.z-p.z)<230});
   for(const k in INS){const q=INS[k];if(q.w===4){q.m.visible=p.z<20;continue}const w=WIL[q.w];q.m.visible=dk&&Math.max(0,Math.abs(w.cx-p.x)-70)+Math.max(0,Math.abs(w.cz-p.z)-70)<120}
@@ -186,3 +187,4 @@ function benuaTick(dt,t,p){const dk=p.z<-70;if(lamaT>0&&started&&(lamaT-=dt)<=0)
  PETI2.forEach(P=>{if(P.bk!==undefined&&P.bk<1){P.bk=Math.min(1,P.bk+dt*1.6);P.lid.rotation.x=-1.7*P.bk}});
  if(dk){LAVAM.map.offset.x=Math.sin(t/9000)*0.3;LAVAM.map.offset.y=t/26000%1}
  desaTick(dt)}
+{const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);ringanKabut()}}

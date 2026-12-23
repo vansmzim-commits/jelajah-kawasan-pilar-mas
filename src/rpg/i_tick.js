@@ -1,14 +1,6 @@
 /* ---------- gabungkan bangunan statis supaya ringan di HP ---------- */
-function mergeKota(){KOTA.updateMatrixWorld(true);const groups=new Map(),kill=[];
- KOTA.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material))return;let q=o;while(q&&q!==KOTA){if(q.userData.dyn)return;q=q.parent}if(o.matrixWorld.determinant()<0)return;
-  const wp=new THREE.Vector3().setFromMatrixPosition(o.matrixWorld),k=o.material.uuid+(o.castShadow?'s':'n')+'|'+Math.floor(wp.x/28)+','+Math.floor(wp.z/28);if(!groups.has(k))groups.set(k,{m:o.material,cs:o.castShadow,list:[]});groups.get(k).list.push(o);kill.push(o)});
- let n=0;groups.forEach(({m,cs,list})=>{if(list.length<2){kill.splice(kill.indexOf(list[0]),1);return}const pos=[],nor=[],uv=[];
-  list.forEach(o=>{let g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);const P=g.attributes.position.array,N=g.attributes.normal?g.attributes.normal.array:null,U=g.attributes.uv?g.attributes.uv.array:null,c=P.length/3;
-   for(let i=0;i<P.length;i++)pos.push(P[i]);for(let i=0;i<c*3;i++)nor.push(N?N[i]:0);for(let i=0;i<c*2;i++)uv.push(U?U[i]:0);g.dispose()});
-  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-  G.computeBoundingSphere();const cc=G.boundingSphere.center.clone();G.translate(-cc.x,-cc.y,-cc.z);const M_=new THREE.Mesh(G,m);M_.position.copy(cc);M_.castShadow=cs;M_.receiveShadow=true;scene.add(M_);if(cc.z<-158)BNM.push(M_);n++});
- kill.forEach(o=>o.parent&&o.parent.remove(o));return n}
-mergeKota();
+function mergeKota(){return gabungBenda(KOTA,scene,m=>{m.receiveShadow=true;if(m.position.z<-158)BNM.push(m)})}
+mergeKota();gabungLepas();
 // bunga di bedeng (instanced)
 {const cols=[0xef4444,0xfacc15,0xec4899,0xffffff,0xa855f7],im=new THREE.InstancedMesh(sphG(0.13,6,4),new THREE.MeshLambertMaterial({color:0xffffff}),FLW.length),o=new THREE.Object3D(),c=new THREE.Color();
  FLW.forEach(([x,y,z,k],i)=>{o.position.set(x,y,z);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.setHex(cols[k%5]))});scene.add(im)}
@@ -44,7 +36,7 @@ function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTime
 
 /* ---------- pembaruan per bingkai ---------- */
 const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=false,tiredT=0;const lp=new THREE.Vector3();
-function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);benuaTick(dt,t,p);duelTick();petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);kilauTick(dt);kendaraanTick();if(trainCD>0)trainCD-=dt;
+function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);benuaTick(dt,t,p);duelTick();petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);jauhTick(p);kilauTick(dt);kendaraanTick();if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
   popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;RS.bab=0;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Ikuti <b>panah emas di tanah</b> untuk menemui <b>Kapten Raka</b> dan jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
  if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
@@ -98,5 +90,5 @@ function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(40,10+3*n);addK
 /* ---------- sambungkan ---------- */
 rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;rpgSky=benuaSky;
 dailyInit();eqRefresh();cosRefresh();hudR();
-window.__rpg={KISAH,ARAH,kisahCek,kisahKini,langkah:()=>RS.al,tuju:()=>ARAH.t,jalur:()=>ARAH.L,panggil,KSB,xpMon,WG,bangunW,tampilW,GFX,terapGfx,PT,JR,ptk,GC,monMesh,monIsi,petMesh,kulit,MT,jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,MOBIL,mbl:()=>DRIVE&&MBL,carTabrak,near:()=>near,MPav:()=>MP.av,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
+window.__rpg={JAUH,JGRP,ASLI,KISAH,ARAH,kisahCek,kisahKini,langkah:()=>RS.al,tuju:()=>ARAH.t,jalur:()=>ARAH.L,panggil,KSB,xpMon,WG,bangunW,tampilW,GFX,terapGfx,PT,JR,ptk,GC,monMesh,monIsi,petMesh,kulit,MT,jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,MOBIL,mbl:()=>DRIVE&&MBL,carTabrak,near:()=>near,MPav:()=>MP.av,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
 }

@@ -287,7 +287,7 @@ function gerakMobil(C,dt,t,pakai){const v=C.v,b=C.body;if(pakai||C.lagi){C.roda.
 MOBIL.forEach(C=>C.gerak=gerakMobil);
 // malam: pantulan cat meredup dan lampu sorot menyala di depan mobil yang dipakai
 let diKdr=false;
-function kendaraanTick(){const p=pl.position,jauh=GFX.g?230:150;[...MOBIL,HELI].forEach(C=>C.g.visible=Math.hypot(C.g.position.x-p.x,C.g.position.z-p.z)<jauh);
+function kendaraanTick(){const p=pl.position,jauh=GFX.r?110:GFX.g?230:150;[...MOBIL,HELI].forEach(C=>C.g.visible=Math.hypot(C.g.position.x-p.x,C.g.position.z-p.z)<jauh);
  // peliharaan ikut naik: tidak terlihat selama berkendara, lalu muncul lagi di samping pemain
  const naik=DRIVE||FLY;if(PET_ON){if(naik)petObj().g.visible=false;else if(diKdr){petShowOnly();petObj().g.position.set(p.x+1.2,p.y,p.z+1.2)}}diKdr=naik;
  const u=.22+.78*dayF;['cat','kaca','krom','rinci','baja'].forEach(k=>KM[k].reflectivity=KM[k].userData.r*u);const n=Math.max(0,1-dayF*1.6);SOROT.visible=DRIVE&&n>.02;if(SOROT.visible){const g=MBL.g.position,s=Math.sin(MBL.h),c=Math.cos(MBL.h),l=MBL.l+5.2;SOROT.material.opacity=.6*n;SOROT.position.set(g.x+s*l,g.y+.09,g.z+c*l);SOROT.rotation.y=MBL.h+Math.PI}}

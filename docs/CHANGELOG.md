@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.5.1 (23 Desember 2026)
+
+Lebih ringan di HP.
+
+- Ribuan bentuk penyusun bangunan digabung per bahan (`src/rpg/gz_zzzz_gabung.js`). Perintah gambar tiap bingkai turun dari 3.300-5.600 menjadi 650-1.100 dengan tampilan yang sama.
+- Benda kecil, warga, dan monster yang jauh tidak digambar.
+- Mode grafik baru **Ringan**: tanpa bayangan, jarak pandang lebih dekat, 340-540 perintah gambar.
+- HP dengan memori kecil langsung memakai mode yang sesuai. Kalau gambar tetap patah-patah, ketajaman lalu mode grafik diturunkan sendiri, kecuali pemain memilih modenya sendiri.
+
 ## v2.5.0 (23 Desember 2026)
 
 Semua kendaraan dibuat ulang dan bisa dikendarai.

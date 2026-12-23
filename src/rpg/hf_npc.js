@@ -115,7 +115,7 @@ function bangunW(W,semua){const r=RINCI;RINCI=!!GFX.g||semua;try{do{TAHAP[W.i++]
 npcs.forEach(n=>{const W=rinciWarga(n.g,n.name,n.look,n);if(W)WG.push(W)});
 {const f=buildChar;buildChar=function(c){const g=f(c);if(!c.pingo&&c.id!=='bintang-bola'){const W=rinciWarga(g,c.n,c.look,null);if(W){bangunW(W,true);if(!W.gagal)tampilW(W,true)}}return g}}
 if(!CHBY[CHAR].rig)applyChar();
-function npcTick(dt,t,p){let kerja=false;const D=GFX.g?42:24;WG.forEach(W=>{if(W.gagal)return;const g=W.g,d=Math.hypot(g.position.x-p.x,g.position.z-p.z);if(d>D+4){W.on&&tampilW(W,false);return}if(d>D)return;
+function npcTick(dt,t,p){let kerja=false;const D=GFX.r?14:GFX.g?42:24;WG.forEach(W=>{if(W.gagal)return;const g=W.g,d=Math.hypot(g.position.x-p.x,g.position.z-p.z);if(d>D+4){W.on&&tampilW(W,false);return}if(d>D)return;
   if(W.i<TAHAP.length){if(!kerja){kerja=true;bangunW(W)}return}tampilW(W,true);
   // hidup: bernapas, berkedip, dan menoleh ke pemain
   W.b.scale.y=1+Math.sin(t/900+W.kedip)*.004;W.kedip+=dt;W.kl.visible=W.kedip%3.7<.13;if(W.o.rb!=='helm'&&!W.o.egg&&W.o.tp!=='x'){let a=0;if(d<9){a=Math.atan2(p.x-g.position.x,p.z-g.position.z)-g.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));a=Math.max(-.6,Math.min(.6,a))}else a=Math.sin(t/2600+W.kedip*.05)*.35;if(W.n&&W.n.name==='Kak Laras')a=0;W.h.rotation.y+=(a-W.h.rotation.y)*Math.min(1,dt*4);W.h.rotation.x=Math.sin(t/1700)*.03}})}

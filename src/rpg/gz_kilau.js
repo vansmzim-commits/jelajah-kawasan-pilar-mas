@@ -4,7 +4,7 @@
    Semua partikel digambar dalam satu panggilan gambar (satu Points).
    Pengaturan disimpan per perangkat, bukan di akun: HP bisa berbeda-beda.
    ===================================================================== */
-const GFX=(()=>{const lemah=(navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4;let s={};try{s=JSON.parse(localStorage.getItem('pilarmas-grafik'))||{}}catch(e){}return{g:s.g??(lemah?0:1),e:s.e??(lemah?0:1),ingat:!!s.ingat}})();
+const GFX=(()=>{const mem=navigator.deviceMemory||8,inti=navigator.hardwareConcurrency||8,lemah=mem<=4||inti<=4,sangat=mem<=2||mem<=4&&inti<=4;let s={};try{s=JSON.parse(localStorage.getItem('pilarmas-grafik'))||{}}catch(e){}return{g:s.g??(lemah?0:1),e:s.e??(lemah?0:1),r:s.r??(sangat&&s.g===undefined?1:0),p:!!s.p}})();
 const simpanGfx=()=>{try{localStorage.setItem('pilarmas-grafik',JSON.stringify(GFX))}catch(e){}};
 const FXQ=()=>GFX.e?1:0.4;
 
@@ -171,17 +171,22 @@ function pitaUpdate(dt){PITA.forEach(T=>{if(!T.P.length){T.m.visible=false;retur
 
 /* ---------- mode grafik ---------- */
 let bayT=0,ukT=0,ukN=0;
-function terapGfx(){const n=GFX.g;R.setPixelRatio(Math.min(devicePixelRatio||1,n?2:1.25));const z=n?3072:1024;if(sun.shadow.mapSize.x!==z){sun.shadow.mapSize.set(z,z);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}R.shadowMap.autoUpdate=!!n;R.shadowMap.needsUpdate=true;
+// ketajaman gambar; skala diturunkan sendiri kalau HP kewalahan
+let skala=1;const setSkala=()=>R.setPixelRatio(Math.min(devicePixelRatio||1,GFX.r?1:GFX.g?2:1.25)*skala),nyala=(k,v)=>k==='g'?(v===2?!!GFX.r:!GFX.r&&GFX.g===v):GFX[k]===v;
+function terapGfx(){const n=GFX.g;setSkala();sun.castShadow=!GFX.r;const z=n?3072:1024;if(sun.shadow.mapSize.x!==z){sun.shadow.mapSize.set(z,z);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}R.shadowMap.autoUpdate=!!n;R.shadowMap.needsUpdate=true;
  if(GFX.e&&!LAMPU){LAMPU=new THREE.PointLight(0xffffff,0,16,1.6);LAMPU.userData.nc=true;scene.add(LAMPU)}else if(!GFX.e&&LAMPU){scene.remove(LAMPU);LAMPU=null}
- document.querySelectorAll('[data-gfx]').forEach(b=>{const[k,v]=b.dataset.gfx.split('');const on=GFX[k]===+v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+ document.querySelectorAll('[data-gfx]').forEach(b=>{const[k,v]=b.dataset.gfx.split('');const on=nyala(k,+v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 {const an=GFX.g?Math.min(8,R.capabilities.getMaxAnisotropy()):2;scene.traverse(o=>{(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.map&&m.map.anisotropy<an)m.map.anisotropy=an})})}
-const tombolGfx=k=>`<span class="gfx" role="group"><button type="button" data-gfx="${k}1">Tinggi</button><button type="button" data-gfx="${k}0">Normal</button></span>`;
-const barisGrafik=()=>{setTimeout(terapTombol,0);return[['g','🖥️','Grafik','Tinggi: gambar tajam, bayangan halus. Normal: lebih ringan'],['e','✨','Efek visual','Tinggi: efek jurus dan senjata penuh. Normal: lebih sedikit']].map(([k,ic,n,d])=>`<div class="it"><span class="ic">${ic}</span><span class="tx"><b>${n}</b><small>${d}</small></span>${tombolGfx(k)}</div>`).join('')};
-function terapTombol(){document.querySelectorAll('[data-gfx]').forEach(b=>{const on=GFX[b.dataset.gfx[0]]===+b.dataset.gfx[1];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+const tombolGfx=k=>`<span class="gfx" role="group"><button type="button" data-gfx="${k}1">Tinggi</button><button type="button" data-gfx="${k}0">Normal</button>${k==='g'?'<button type="button" data-gfx="g2">Ringan</button>':''}</span>`;
+const barisGrafik=()=>{setTimeout(terapTombol,0);return[['g','🖥️','Grafik','Tinggi: gambar tajam, bayangan halus. Normal: lebih ringan. Ringan: untuk HP yang patah-patah'],['e','✨','Efek visual','Tinggi: efek jurus dan senjata penuh. Normal: lebih sedikit']].map(([k,ic,n,d])=>`<div class="it"><span class="ic">${ic}</span><span class="tx"><b>${n}</b><small>${d}</small></span>${tombolGfx(k)}</div>`).join('')};
+function terapTombol(){document.querySelectorAll('[data-gfx]').forEach(b=>{const on=nyala(b.dataset.gfx[0],+b.dataset.gfx[1]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 {const st=document.createElement('style');st.textContent='.gfx{display:inline-flex;gap:4px;flex:none}.gfx button[data-gfx]{font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:20px;border:2px solid #9fb3cc;background:#fff;color:#10335f;cursor:pointer;min-height:40px;opacity:.75}.gfx button[data-gfx].on{background:#d9a521;color:#10335f;border-color:#d9a521;opacity:1}#grrow .gfx button[data-gfx].on{background:#10335f;color:#fff;border-color:#10335f}#grrow{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;color:#5b6f8c;font-weight:900;font-size:13px}#grrow>span{display:inline-flex;gap:6px;align-items:center}';document.head.appendChild(st);
  const el=$('grrow');if(el)el.innerHTML=`<span>Grafik ${tombolGfx('g')}</span><span>Efek visual ${tombolGfx('e')}</span>`}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gfx]');if(!b)return;GFX[b.dataset.gfx[0]]=+b.dataset.gfx[1];simpanGfx();terapGfx();SFX.click&&SFX.click()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gfx]');if(!b)return;const k=b.dataset.gfx[0],v=+b.dataset.gfx[1];if(k==='g'){GFX.r=v===2?1:0;GFX.g=v===1?1:0;GFX.p=true;skala=1;ukT=ukN=0}else GFX.e=v;simpanGfx();terapGfx();SFX.click&&SFX.click()});
 terapGfx();
-function kilauTick(dt){ptkUpdate(dt);pitaUpdate(dt);if(LAMPU){lampuT+=dt;LAMPU.intensity=.55*Math.min(2.6,lampuI)*Math.max(0,1-lampuT/lampuD)}if(PANAS.visible&&(bayT>30))PANAS.visible=false;bayT++;if(!GFX.g)R.shadowMap.needsUpdate=bayT%2===0;
- // kalau terasa berat di mode Tinggi, beri tahu sekali saja
- if(playing&&!GFX.ingat&&(GFX.g||GFX.e)){ukT+=dt;ukN++;if(ukT>25){const fps=ukN/ukT;ukT=ukN=0;if(fps<22){GFX.ingat=true;simpanGfx();toast('Gambar terasa patah-patah?','Buka 🎒 Tas, bagian Pengaturan, lalu pilih Grafik dan Efek visual Normal.')}}}}
+function kilauTick(dt){ptkUpdate(dt);pitaUpdate(dt);if(LAMPU){lampuT+=dt;LAMPU.intensity=.55*Math.min(2.6,lampuI)*Math.max(0,1-lampuT/lampuD)}if(PANAS.visible&&(bayT>30))PANAS.visible=false;bayT++;if(!GFX.g&&!GFX.r)R.shadowMap.needsUpdate=bayT%2===0;
+ ukurLaju()}
+// kalau terasa berat: kurangi ketajaman dulu, lalu turunkan mode (kecuali pemain memilih modenya sendiri)
+let ukL=0;function ukurLaju(){const n=performance.now(),d=n-ukL;ukL=n;if(!playing||d>600||document.hidden){return}if((ukT+=d)<0)return;ukN++;if(ukT<4000)return;const fps=ukN*1000/ukT;ukT=ukN=0;if(fps>=27)return;
+ const bawah=GFX.r?.65:.75;if(skala>bawah){skala=Math.max(bawah,skala-.15);setSkala();return}
+ if(GFX.p||GFX.r)return;if(GFX.g){GFX.g=0;GFX.e=0}else GFX.r=1;skala=1;ukT=-3000;simpanGfx();terapGfx();toast('Grafik diringankan','Supaya lancar di HP ini. Bisa diubah di 🎒 Tas, bagian Pengaturan.')}
