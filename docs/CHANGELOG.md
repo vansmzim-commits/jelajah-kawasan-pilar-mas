@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.13.1 (23 Desember 2026)
+
+- Tiga lagu dikeluarkan dari Mesin Lagu: Air Murni dari Sukabumi, Global Hospitality Sukabumi, dan Potensi Masa Depan Anda. Sekarang ada 12 lagu.
+
 ## v2.13.0 (23 Desember 2026)
 
 - 🔁 Putar semua lagu di Mesin Lagu: semua lagu tampil bergantian dan berulang dari awal sampai dihentikan. Tombol ⏹ Hentikan ada di bawah layar dan di Mesin Lagu.
