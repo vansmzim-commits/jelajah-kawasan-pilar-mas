@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.8.0 (23 Desember 2026)
+
+Naga Limbah jadi tunggangan terbang khusus GM.
+
+- Model naga baru yang lebih detail (`src/rpg/e_model_pet_naga.js`): sisik, tanduk beruas, rahang yang membuka, sayap dua sendi, ekor empat ruas, perhiasan emas, dan pelana zamrud.
+- Terbang sampai 130 m (`src/rpg/hz_zterbang.js`). Komputer: Spasi naik, C turun, Shift lebih cepat, F api, R mendarat dan turun. HP: tombol Naik, Turun, dan Api.
+- Semburan api hijau menyapu kiri dan kanan. Monster biasa yang terkena hilang 45 detik tanpa memberi XP atau koin; boss tidak terpengaruh.
+- Naga ikut menyembur saat membantu bertarung, dan pemain lain dengan versi ini bisa melihatnya.
+- Hanya akun GM yang sesinya diterima server akun yang bisa memakainya. Boss Naga Limbah di sarangnya tetap ada.
+- Tombol Naik/Turun pet tidak lagi menutupi tombol Teman.
+
 ## v2.7.1 (23 Desember 2026)
 
 - Misi "Kalahkan 1 Boneka Latihan" sekarang selesai setelah pemain menang melawan boneka. Sejak v2.4.0 kemenangan itu tidak dihitung, jadi pemain baru tertahan di misi kedua.

@@ -17,6 +17,7 @@ let A=null;try{A=JSON.parse(get(AK))}catch(e){}if(!A||!A.nama||!A.token)A=null;
 const tulisA=()=>set(AK,A?JSON.stringify(A):null);
 // Dinilai sebelum game mengubah apa pun, supaya pembaruan harian saat game dibuka tidak dianggap progres baru.
 const awal=potret(),belumTerkirim=!!A&&sidik(awal)!==A.sidik;
+let gmYa=false;
 let status='',sibuk=false,henti=false,muatUlang=false,cekSelesai=!A;
 
 /* ---------- kunci & server ---------- */
@@ -51,10 +52,14 @@ async function simpan(akhir){if(!A||!cekSelesai||henti||muatUlang)return false;i
  const siapa=A.token;sibuk=true;A.kirim=s;tulisA();if(!akhir)tampil('Menyimpan…');
  const r=await kirim({aksi:'simpan',nama:A.nama,token:A.token,dasar:A.rev,data:d},akhir);sibuk=false;
  if(!A||A.token!==siapa||muatUlang)return false;
- if(r.ok){catat(r.rev,s);tampil('Tersimpan '+jam());return true}
+ if(r.ok){catat(r.rev,s);tampil('Tersimpan '+jam());gmCek();return true}
  if(r.galat==='BENTROK'){beda(r);return false}
  if(r.galat==='SESI'||r.galat==='TIDAK_ADA'){putus();return false}
  tampil(r.galat==='BESAR'?PESAN.BESAR:'Belum tersimpan online, dicoba lagi otomatis',true);return false}
+// Akun GM (pengelola game). Yang disimpan hanya sidik nama akunnya; cara mengganti ada di src/README.md.
+// Dicek hanya setelah server menerima sesi akun, jadi mengganti nama di penyimpanan browser saja tidak cukup.
+const GM_SIDIK=['6d4bf52a63eb865880d1fd31248cd5951c563c6cf4092f77606558b48e380307'];
+async function gmCek(){if(gmYa||!A)return;const n=A.nama,s=await turunan('gm',n,n);if(A&&A.nama===n&&GM_SIDIK.includes(s)){gmYa=true;window.__gmSiap&&window.__gmSiap()}}
 const jam=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
 function putus(){A=null;tulisA();status=PESAN.SESI;gambar()}
 // Progres di server lebih baru daripada yang dikenal perangkat ini.
@@ -67,7 +72,7 @@ async function cek(){if(!A)return;tampil('Mengecek progres…');const siapa=A.to
  if(!A||A.token!==siapa||muatUlang)return;
  if(r.galat==='SESI'||r.galat==='TIDAK_ADA'){cekSelesai=true;return putus()}
  if(!r.ok){tampil('Belum tersambung ke akun, dicoba lagi otomatis',true);setTimeout(cek,20000);return}
- cekSelesai=true;if(r.data){beda(r);return}tampil('Tersimpan online');if(belumTerkirim)simpan()}
+ cekSelesai=true;gmCek();if(r.data){beda(r);return}tampil('Tersimpan online');if(belumTerkirim)simpan()}
 
 /* ---------- tampilan ---------- */
 const el=id=>document.getElementById(id);
@@ -144,5 +149,5 @@ function pasangUI(){gambar();if(!AKTIF)return;
  setInterval(simpan,JEDA);
  addEventListener('visibilitychange',()=>{if(document.hidden)simpan(true)});addEventListener('pagehide',()=>simpan(true));addEventListener('online',()=>simpan());
  cek()}
-return{pasangUI,simpan,buka,info:()=>A&&{nama:A.nama,rev:A.rev}}})();
+return{pasangUI,simpan,buka,gm:()=>gmYa,info:()=>A&&{nama:A.nama,rev:A.rev}}})();
 AKUN.pasangUI();
