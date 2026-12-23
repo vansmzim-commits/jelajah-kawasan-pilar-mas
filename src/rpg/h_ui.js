@@ -87,10 +87,10 @@ function closePanel(){if(!PANEL)return;PANEL=null;$('rpg').classList.remove('on'
 const statTxt=e=>[e.job?JOBBY[e.job].ic+' '+JOBBY[e.job].n:'',e.crit?'Kritis +'+Math.round(e.crit*100)+'%':'',e.atk?'⚔️ Serangan +'+e.atk:'',e.def?'🛡️ Pertahanan +'+e.def:'',e.blk?'Tangkis '+Math.round(e.blk*100)+'%':'',e.spd?'👟 Cepat +'+Math.round(e.spd*100)+'%':''].filter(Boolean).join(' · ');
 function renderPanel(){if(!PANEL)return;const P_=PANEL;
  $('rav').innerHTML='Lv<b>'+RS.lv+'</b>';$('rwho').innerHTML=`<b>${(MP&&MP.nick)||'Ksatria'}</b><small>${title()} · 🪙 ${RS.koin} koin</small><div class="rb"><i style="width:${RS.lv>=MAXLV?100:RS.xp/xpNeed(RS.lv)*100}%"></i></div><small style="color:#cfe3ff;font-weight:700">XP ${RS.xp}/${xpNeed(RS.lv)} · ⚡ ${Math.round(RS.en)}/${enMax()}</small>`;
- const tabs=P_.tab==='shop'?[['shop',{gatot:'⚔️ Pandai Besi',sekar:'🛡️ Zirah Kencana',laras:'🧪 Menara Ajaib',mira:'🏪 Toko Petualang'}[P_.shop]],['tas','🎒 Tas']]:[['profil','🧒 Profil'],['teman','👫 Teman'],['job','🥷 Job'],['tas','🎒 Tas'],['misi','📜 Misi'],['panduan','📖 Panduan'],['duel','⚔️ Duel'],['pet','🐾 Pet'],['prestasi','🏆 Prestasi'],['harta','🗺️ Peta Harta']];
+ const tabs=P_.tab==='konser'?[['konser','🎤 Konser Pilar Mas']]:P_.tab==='shop'?[['shop',{gatot:'⚔️ Pandai Besi',sekar:'🛡️ Zirah Kencana',laras:'🧪 Menara Ajaib',mira:'🏪 Toko Petualang'}[P_.shop]],['tas','🎒 Tas']]:[['profil','🧒 Profil'],['teman','👫 Teman'],['job','🥷 Job'],['tas','🎒 Tas'],['misi','📜 Misi'],['panduan','📖 Panduan'],['duel','⚔️ Duel'],['pet','🐾 Pet'],['prestasi','🏆 Prestasi'],['harta','🗺️ Peta Harta']];
  const cur=P_.view||P_.tab;$('rtabs').innerHTML=tabs.map(([k,n])=>`<button data-k="${k}" class="${k===cur?'on':''}">${n}</button>`).join('');
  $('rtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{P_.view=b.dataset.k;SFX.click();renderPanel()});{const o=$('rtabs').querySelector('.on');if(o)$('rtabs').scrollLeft=Math.max(0,o.offsetLeft-$('rtabs').offsetLeft-60)}
- const body=$('rbody');body.innerHTML=({job:pJob,profil:pProfil,tas:pTas,misi:pMisi,panduan:pPanduan,duel:pDuel,teman:pTeman,pet:pPet,prestasi:pPrestasi,harta:pHarta,shop:pShop})[cur]();
+ const body=$('rbody');body.innerHTML=({job:pJob,profil:pProfil,tas:pTas,misi:pMisi,panduan:pPanduan,duel:pDuel,teman:pTeman,konser:pKonser,pet:pPet,prestasi:pPrestasi,harta:pHarta,shop:pShop})[cur]();
  body.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{act(b.dataset.a,b.dataset.v);});if($('cermin'))cerminIsi();hudR()}
 // barang yang sedang dipakai dan kostum hadiah tidak bisa dijual; ketukan pertama meminta kepastian, ketukan kedua menjual
 function jual(v){const e=EQBY[v],c=COSBY[v];if(e?!RS.own.includes(v)||RS.eq[e.t]===v:!c||!c.h||!RS.cos.includes(v)||RS.cosOn.includes(v))return SFX.fail();
@@ -99,7 +99,7 @@ function jual(v){const e=EQBY[v],c=COSBY[v];if(e?!RS.own.includes(v)||RS.eq[e.t]
  PANEL.jual=null;const n=e?jualNilai(e):{k:Math.floor(c.h/2),b:0};if(e){RS.own=RS.own.filter(x=>x!==v);delete RS.up[v]}else RS.cos=RS.cos.filter(x=>x!==v);
  RS.koin+=n.k;RS.batu+=n.b;SFX.buy();toast('Terjual! 🪙 +'+n.k+(n.b?' · 🪨 +'+n.b:''),(e||c).n);rsave(true);renderPanel()}
 const jualBtn=(id,n)=>`<button class="rbtn ${PANEL.jual===id?'yk':'g'}" data-a="jual" data-v="${id}">${PANEL.jual===id?'Yakin jual?':'Jual'} 🪙${n.k}${n.b?' 🪨'+n.b:''}</button>`;
-function act(a,v){const e=EQBY[v];if(a==='jual')return jual(v);if(PANEL)PANEL.jual=null;if(a.startsWith('tm'))return tmAct(a,v);if(a==='hd')hdAct(v);
+function act(a,v){const e=EQBY[v];if(a==='jual')return jual(v);if(PANEL)PANEL.jual=null;if(a.startsWith('tm'))return tmAct(a,v);if(a.startsWith('ks'))return ksAct(a,v);if(a==='hd')hdAct(v);
  if(a==='duel')return duelAjak(v);if(a==='job')return pilihJob(v);if(a==='bur')return burAmbil(+v);if(a==='duelset'){RS.duelOff=!RS.duelOff;SFX.click();duKirim()}
  if(a==='buy'){if(RS.koin<e.h||RS.lv<e.lv||e.job&&e.job!==RS.job||RS.own.includes(v))return SFX.fail();RS.koin-=e.h;RS.own.push(v);RS.eq[e.t]=v;RS.st.buy++;if(e.lv>=18)kisahEv('beli');SFX.buy();eqRefresh();const p=pl.position;burst(p.x,p.y+1.4,p.z,14,0xffd23f,3);toast('Dibeli & dipakai! '+e.ic,e.n);storyCheck();achCheck()}
  else if(a==='eq'){if(e.job&&e.job!==RS.job)return SFX.fail();RS.eq[e.t]=v;SFX.pakai();eqRefresh();achCheck()}else if(a==='uneq'){RS.eq[v]=null;SFX.click();eqRefresh()}

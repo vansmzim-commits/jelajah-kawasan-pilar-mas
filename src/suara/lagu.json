@@ -1,0 +1,47 @@
+[
+ {
+  "id": "siang",
+  "n": "Siang di Pilar Mas",
+  "p": "Instrumen Pilar Mas",
+  "ic": "☀️",
+  "f": "musik-siang.mp3",
+  "d": 85.45,
+  "bpm": 104
+ },
+ {
+  "id": "kota",
+  "n": "Kota Petualang",
+  "p": "Instrumen Pilar Mas",
+  "ic": "🏰",
+  "f": "musik-kota.mp3",
+  "d": 70.89,
+  "bpm": 108
+ },
+ {
+  "id": "kolam",
+  "n": "Ombak Kolam Dewasa",
+  "p": "Instrumen Pilar Mas",
+  "ic": "🌊",
+  "f": "musik-kolam.mp3",
+  "d": 62.48,
+  "bpm": 118
+ },
+ {
+  "id": "malam",
+  "n": "Malam Berbintang",
+  "p": "Instrumen Pilar Mas",
+  "ic": "🌙",
+  "f": "musik-malam.mp3",
+  "d": 47.83,
+  "bpm": 152
+ },
+ {
+  "id": "boss",
+  "n": "Lagu Para Ksatria",
+  "p": "Instrumen Pilar Mas",
+  "ic": "⚔️",
+  "f": "musik-boss.mp3",
+  "d": 77.32,
+  "bpm": 107
+ }
+]

@@ -57,7 +57,7 @@ function putar(n,s=1.6){if(n===mauM)return;mauM=n;musStop(s);if(!n)return;
  .catch(e=>{console.warn('musik',n,e);if(mauM===n)setTimeout(()=>{if(mauM===n)mauM=''},15000)})}
 const diKota=p=>p.x>KX0-2&&p.x<KX1+2&&p.z>KZ0-2&&p.z<KZ1;
 const diKolam=()=>!!zone&&/^(Kolam (8|Dewasa|Tengah|Bayi)|Saung (Kolam|Bayi))/.test(zone[0]);
-function pilihMusik(p){if(!started)return'menu';if(B&&!B.m.d.train)return B.over?'':B.m.d.boss?'boss':'tempur';
+function pilihMusik(p){if(!started)return'menu';if(B&&!B.m.d.train)return B.over?'':B.m.d.boss?'boss':'tempur';if(ksDengar()>.2)return'';
  siangM=siangM?dayF>0.38:dayF>0.55;
  if(LAIRS.some(l=>Math.hypot(l.x-p.x,l.z-p.z)<17)||HUNT.some(h=>Math.hypot(h.x-p.x,h.z-p.z)<13))return'berburu';
  if(p.z<-1000){const P=pulauDekat(p.x,p.z).i;return P===4?'kota':P===3||P===5||!siangM?'malam':'siang'}if(diKota(p)||diDesa(p))return'kota';if(!siangM)return'malam';return diKolam()?'kolam':'siang'}
