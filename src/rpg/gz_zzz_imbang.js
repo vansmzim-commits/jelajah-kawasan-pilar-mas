@@ -12,7 +12,7 @@ MT.raja.party=2;MT.raja.koin=200;
 for(const t in ANGKA){const d=MT[t],[h,a,n,mh,ma]=ANGKA[t];d.hp=h;d.atk=a;d.koin=Math.max(3,Math.round(d.koin*(d.boss?0.6:0.5)));if(n){d.minN=n;d.minHp=mh;d.minAtk=ma}}
 
 /* ---------- Ketua: satu musuh kuat di tiap tempat berburu, untuk 2 ksatria ---------- */
-const KETUA=[['lumpur',7,620,25,56,14],['botol',12,1000,34,75,21],['ban',16,1170,46,88,26],['baterai',20,1520,48,115,33],['asap',26,1850,66,140,44],['golem',32,2150,75,160,46],['robot',40,2750,93,205,60],['freon',50,3350,93,255,67],['phoenix',59,3600,122,275,82],['drone',69,4320,131,333,88],['golempetir',79,4710,139,363,93],['mimik',89,5600,170,431,114],['komet',99,5980,177,460,119]];
+const KETUA=[['lumpur',7,620,25,56,14],['botol',12,1000,34,75,21],['ban',16,1170,46,88,26],['baterai',20,1520,48,115,33],['asap',26,1850,66,140,44],['golem',32,2150,75,160,46],['robot',40,2750,93,205,60],['freon',50,3350,93,255,67],['phoenix',59,3600,122,275,82],['drone',69,4320,131,333,88],['golempetir',79,4710,139,363,93],['mimik',89,5600,170,431,114],['komet',99,5980,177,460,119],['kutudebu',107,6500,203,500,140],['ulatnox',115,7100,212,540,150],['golemnox',123,7900,232,600,168],['prajurit',129,8500,240,640,176]];
 KETUA.forEach(([t,lv,hp,atk,mh,ma],i)=>{const k='k'+i,o=MT[t],H=HUNT[i],[uh,us,uf]=UKUR[t];
  MT[k]={ic:'👑',n:'Ketua '+o.n,lv,hp,atk,xp:Math.round(4*xpMon(lv)),koin:Math.round(o.koin*(i>8?4:5)),boss:true,ket:true,tier:1,req:Math.max(4,lv-3),party:2,min:t,minN:2,minHp:mh,minAtk:ma,say:o.say,tip:o.tip,intro:`👑 <b>Ketua ${o.n}</b> penjaga ${H.nm} maju bersama dua pengawalnya!`};
  UKUR[k]=[uh*1.75,(us||1)*1.75,uf];MODEL[k]=MODEL[t];

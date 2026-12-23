@@ -47,6 +47,14 @@ const JWL={pendekar:[['Pedang Mega Putih','Ditempa dari petir pertama di musim h
  tabib:[['Tongkat Embun Langit','Setetes embunnya menyegarkan satu desa.'],['Tongkat Fajar Abadi','Bersinar seperti matahari terbit.']],ninja:[['Kujang Kilat','Lebih cepat dari suaranya sendiri.'],['Kujang Gerhana','Tajam dan sunyi seperti gerhana.']]};
 const TKL=[[65,62,14000],[85,82,24000]];
 JOBS.forEach(J=>{const[ic,f,cr]=JW[J.id];JWL[J.id].forEach(([n,d],q)=>{const[lv,atk,h]=TKL[q],e={id:J.id+'-'+(q+4),t:'w',n,ic,atk:Math.round(atk*f),h,lv,d,job:J.id,jw:J.id,tk:q+4};if(cr)e.crit=cr;if(J.id==='penyihir'||J.id==='tabib')e.magic=true;if(J.id==='penjaga')e.stun=0.2;EQ.push(e)})});
+// v2.19: perlengkapan Bulan (Lv 105 dan 118), ditambahkan di akhir supaya nomor barang lama tetap
+const SETSB=[{id:'orbit',n:'Orbit',lv:105,b:0.28,c:0xeef6fb,c2:0x2de2c5,s:[[39,20000],[54,27000],[44,23500],[25,19000]]},{id:'kuasar',n:'Kuasar',lv:118,b:0.32,c:0x2a1216,c2:0xffb02e,s:[[48,29000],[66,38000],[54,33500],[31,27000]]}];
+SETSB.forEach((S_,i)=>{SETS.push(S_);[['helm','Helm','🪖'],['zirah','Zirah','🥋'],['perisai','Perisai','🛡️'],['sepatu','Sepatu','🥾']].forEach(([t,n,ic],k)=>{const[def,h]=S_.s[k],e={id:t+'-'+S_.id,t,n:n+' '+S_.n,ic,def,h,lv:S_.lv,set:S_.id,d:`Buatan Bengkel Orbit, Bulan. Pakai 4 bagian Set ${S_.n}: energi +${Math.round(S_.b*100)}%.`};if(t==='perisai')e.blk=[0.42,0.44][i];if(t==='sepatu')e.spd=[0.24,0.26][i];SETBY[e.id]=S_;EQ.push(e)})});
+const JWB={pendekar:[['Pedang Plasma Orbit','Bilah plasma yang memotong baja seperti kertas.'],['Pedang Kuasar','Secercah cahaya bintang purba di tanganmu.']],penjaga:[['Palu Gravitasi','Menarik musuh sebelum menghantamnya.'],['Palu Supernova','Pukulannya seterang ledakan bintang.']],
+ pemanah:[['Busur Rel Magnet','Panahnya melesat dengan rel magnet.'],['Busur Kuasar','Anak panahnya terbuat dari cahaya.']],penyihir:[['Tongkat Reaktor','Reaktor mini berputar di ujungnya.'],['Tongkat Inti Kuasar','Energinya cukup untuk menerangi satu kota.']],
+ tabib:[['Tongkat Nano Medis','Robot kecilnya menyembuhkan dalam sekejap.'],['Tongkat Bumi Baru','Menyimpan benih pertama yang tumbuh di Bulan.']],ninja:[['Kujang Laser','Tipis, sunyi, dan sangat panas.'],['Kujang Bayang Bulan','Hanya terlihat saat cahaya Bumi memantul.']]};
+const TKB=[[105,104,32000],[118,128,46000]];
+JOBS.forEach(J=>{const[ic,f,cr]=JW[J.id];JWB[J.id].forEach(([n,d],q)=>{const[lv,atk,h]=TKB[q],e={id:J.id+'-'+(q+6),t:'w',n,ic,atk:Math.round(atk*f),h,lv,d,job:J.id,jw:J.id,tk:q+6};if(cr)e.crit=cr;if(J.id==='penyihir'||J.id==='tabib')e.magic=true;if(J.id==='penjaga')e.stun=0.2;EQ.push(e)})});
 EQ.forEach(e=>{EQBY[e.id]=e});
 function setBonus(){const a=['helm','zirah','perisai','sepatu'].map(k=>SETBY[RS.eq[k]]);return a[0]&&a.every(s=>s===a[0])?a[0].b:0}
 for(const k in RS.eq)if(RS.eq[k]&&!EQBY[RS.eq[k]])RS.eq[k]=null;
@@ -76,4 +84,4 @@ function jobBaca(a,x,n){if(typeof x!=='string'||!/^[0-9a-z]{13}$/.test(x))return
 ACH.push(['job1','Kesatria Sejati','🥷','Pilih job pertamamu',()=>!!RS.job],['mahir5','Jurus Makin Hebat','🌀','Capai tingkat mahir 5 di satu job',()=>Object.values(RS.jb).some(o=>o.m>=5)],
  ['mahir10','Guru Besar','🎓','Capai tingkat mahir 10 di satu job',()=>Object.values(RS.jb).some(o=>o.m>=10)],['serba','Serba Bisa','🎭','Capai tingkat mahir 3 di 3 job',()=>Object.values(RS.jb).filter(o=>o.m>=3).length>=3],
  ['setlengkap','Satu Set Lengkap','🥋','Pakai 4 bagian armor dari set yang sama',()=>setBonus()>0],['tempa10','Empu Agung','⚒️','Tempa perlengkapan sampai +10',()=>Object.values(RS.up).some(v=>v>=10)],
- ['lv40','Naik Level 40','🎖️','Capai level 40',()=>RS.lv>=40],['lv60','Naik Level 60','👑','Capai level 60',()=>RS.lv>=60],['lv80','Naik Level 80','🌩️','Capai level 80',()=>RS.lv>=80],['lv100','Level 100!','🌌','Capai level 100',()=>RS.lv>=100]);
+ ['lv40','Naik Level 40','🎖️','Capai level 40',()=>RS.lv>=40],['lv60','Naik Level 60','👑','Capai level 60',()=>RS.lv>=60],['lv80','Naik Level 80','🌩️','Capai level 80',()=>RS.lv>=80],['lv100','Level 100!','🌌','Capai level 100',()=>RS.lv>=100],['lv130','Level 130!','🌙','Capai level 130 di Bulan',()=>RS.lv>=130]);

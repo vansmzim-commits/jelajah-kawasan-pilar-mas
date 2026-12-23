@@ -56,10 +56,10 @@ function mulaiLangkah(i){RS.al={i,p:0,b:KISAH[i]&&KISAH[i].t==='stat'?nilaiS(KIS
 // akun lama yang sudah naik level langsung ke bab yang sesuai; tidak ada yang diulang dan tidak ada yang dikurangi
 {const ARAH0=!RS.al||typeof RS.al.i!=='number';if(ARAH0){let i=0;if(RS.v24===2&&RS.met){i=KISAH.findIndex(s=>s.lv>RS.lv&&s.bab<10);if(i<0)i=menangK('ragabara')?KISAH.findIndex(s=>s.bab===10):KISAH.findIndex(s=>s.v==='ragabara')}
  RS.al={i,p:0,b:KISAH[i]&&KISAH[i].t==='stat'?nilaiS(KISAH[i].v):0}}}
-function kisahEv(t,v){const s=kisahKini();if(!s||s.t!==t||(t==='bunuh'&&s.v!==v))return;RS.al.p++;if(RS.al.p<s.g)rtoast(`📜 ${RS.al.p}/${s.g}`,s.n)}
+function kisahEv(t,v){const s=kisahKini();if(!s||s.t!==t||((t==='bunuh'||t==='bln')&&s.v!==v))return;RS.al.p++;if(RS.al.p<s.g)rtoast(`📜 ${RS.al.p}/${s.g}`,s.n)}
 let stBusy=false,kisahBuka=-1;
 function storyCheck(){if(stBusy)return;stBusy=true;try{let s;while((s=kisahKini())&&kemajuan(s)>=s.g){const h=hadiahK(s),i=RS.al.i;mulaiLangkah(i+1);gainXP(h.xp,true);addKoin(h.k,true);if(s.besar===4){RS.pot.besar+=2;if(s.lv>=27)RS.batu+=6}if(s.sup)RS.pot.super+=s.sup;
-  SFX.win();rtoast('✅ Misi selesai!',s.n+' · '+hadiahT(s));const q=KISAH[i+1];if(!q)rtoast('🏆 Semua bab tamat!','Kamu Penguasa Langit');else if(q.bab===s.bab)rtoast('📜 Misi berikutnya',q.n)}
+  SFX.win();rtoast('✅ Misi selesai!',s.n+' · '+hadiahT(s));const q=KISAH[i+1];if(!q)rtoast('🏆 Semua bab tamat!','Kamu Pelindung Dua Dunia');else if(q.bab===s.bab)rtoast('📜 Misi berikutnya',q.n)}
  }finally{stBusy=false}rsave();hudR()}
 const kisahCek=storyCheck;
 function babBuka(){const s=kisahKini();if(!s||RS.bab===s.bab||!RS.intro)return;const b=BAB[s.bab];RS.bab=s.bab;rsave();POPS.push(()=>say(`${b.ic} Bab ${s.bab+1}: ${b.n}`,`${b.c}<br><br>📜 Misi pertama: <b>${s.n}</b><br><small>Level ${b.a} sampai ${b.z}. Ikuti panah emas di tanah.</small>`,[{t:'Siap! ⚔️',p:1},{t:'📖 Panduan',f:()=>openPanel('panduan')}]))}
@@ -72,15 +72,16 @@ const buruanT=()=>RS.bur.a?monT(RS.bur.a[0]):null;
 function wargaT(){const L=npcs.filter(n=>n.mission&&ST[n.mission]&&ST[n.mission].s!==2);return ST.active?null:L.sort((a,b)=>jarakP(a.g.position.x,a.g.position.z)-jarakP(b.g.position.x,b.g.position.z))[0]||null}
 function dekatB(){let b=null,bd=1e9;for(const s of STARS){if(!s.m.visible)continue;const d=jarakP(s.x,s.z);if(d<bd){bd=d;b=s}}return b}
 function tujuan(){const s=kisahKini();if(!s||RS.arahOff)return null;let o=s.to?s.to():s.t==='bunuh'||s.t==='boss'?monT(s.v):s.t==='lv'?buruT():null;if(!o&&s.t==='boss')o=MONS.find(m=>m.t===s.v);if(!o)return null;
- const m=o.d&&o.g?o:null,q=o.g&&o.g.position?o.g.position:o,di=diLgt(pl.position);if(diLgt(q)!==di){const[x,z]=di?GL1:GL0;return{x,z,hx:x,hz:z,m:null}}return{x:q.x,z:q.z,hx:m?m.hx:q.x,hz:m?m.hz:q.z,m}}
+ const m=o.d&&o.g?o:null,q=o.g&&o.g.position?o.g.position:o,di=dunia(pl.position),ke=dunia(q);if(ke!==di){const[x,z]=di===1?GL1:di===2?PULB:ke===1?GL0:AXLIFT;return{x,z,hx:x,hz:z,m:null}}return{x:q.x,z:q.z,hx:m?m.hx:q.x,hz:m?m.hz:q.z,m}}
 
 /* ---------- peta jalan: kisi 2 m yang diisi sedikit demi sedikit, lalu jarak dari tujuan ---------- */
-const AR0=-440,AR1=310,AZ0=-440,AZ1=200,SLK=2,NX=(AR1-AR0)/SLK|0,NZ0=(AZ1-AZ0)/SLK|0,PZ0=-1550,NZ=NZ0+240,KISI=new Uint8Array(NX*NZ),JRK=new Uint16Array(NX*NZ),ANT=new Int32Array(NX*NZ);// bit 1 bebas, 2 bisa ke kanan, 4 bisa ke bawah; baris NZ0 ke atas = Pulau Langit
-const ARAH={t:null,L:[],P:[],i:0,il:NX*NZ0,siap:false,k:-1,ganti:true,T:0,Tj:0},buntu=(x,z)=>hit(x,z)||inPool(x,z);
-const kx=c=>AR0+(c%NX+0.5)*SLK,kz=c=>{const b=c/NX|0;return b<NZ0?AZ0+(b+0.5)*SLK:PZ0+(b-NZ0+0.5)*SLK},sel=(x,z)=>{const a=(x-AR0)/SLK|0,b=z<-1000?(z<PZ0?-1:NZ0+((z-PZ0)/SLK|0)):(z-AZ0)/SLK|0;return a<0||b<0||a>=NX||b>=NZ?-1:b*NX+a};
+const AR0=-440,AR1=310,AZ0=-440,AZ1=200,SLK=2,NX=(AR1-AR0)/SLK|0,NZ0=(AZ1-AZ0)/SLK|0,PZ0=-1550,NZ1=NZ0+240,NZ=NZ1+228,BZ0_=-1628,BX0_=525,KISI=new Uint8Array(NX*NZ),JRK=new Uint16Array(NX*NZ),ANT=new Int32Array(NX*NZ);// bit 1 bebas, 2 bisa ke kanan, 4 bisa ke bawah; baris NZ0 ke atas = Pulau Langit
+const ARAH={t:null,L:[],P:[],i:0,il:NX*NZ0,ib:1e9,ibn:NX*NZ1,siap:false,k:-1,ganti:true,T:0,Tj:0},buntu=(x,z)=>hit(x,z)||inPool(x,z);
+const kx=c=>(c<NX*NZ1?AR0:BX0_)+(c%NX+0.5)*SLK,kz=c=>{const b=c/NX|0;return b<NZ0?AZ0+(b+0.5)*SLK:b<NZ1?PZ0+(b-NZ0+0.5)*SLK:BZ0_+(b-NZ1+0.5)*SLK},sel=(x,z)=>{const bl=z<-1000&&x>400,a=(x-(bl?BX0_:AR0))/SLK|0,b=bl?(z<BZ0_?-1:NZ1+((z-BZ0_)/SLK|0)):z<-1000?(z<PZ0?-1:NZ0+((z-PZ0)/SLK|0)):(z-AZ0)/SLK|0;return a<0||b<0||a>=NX||b>=NZ||z<-1000&&!bl&&b>=NZ1?-1:b*NX+a};// baris NZ1 ke atas = Bulan (mulai x = BX0_)
 // dunia tempat pemain berada diisi lebih dulu (ARAH.i untuk daratan, ARAH.il untuk Pulau Langit)
-function kisiIsi(ms){const t0=performance.now(),n0=NX*NZ0,n1=NX*NZ,L=diLgt(pl.position);while(ARAH.i<n0||ARAH.il<n1){const k=L?ARAH.il<n1:ARAH.i>=n0;if(!ARAH.siap&&(L?ARAH.il>=n1:ARAH.i>=n0))break;const c=k?ARAH.il++:ARAH.i++,x=kx(c),z=kz(c);if(!buntu(x,z))KISI[c]=1|(buntu(x+1,z)?0:2)|(buntu(x,z+1)?0:4);if((c&15)===0&&performance.now()-t0>ms)break}
- const s=L?ARAH.il>=n1:ARAH.i>=n0;if(s!==ARAH.siap){ARAH.siap=s;ARAH.ganti=true;if(!s){ARAH.P=[];ARAH.L=[]}}}
+const dunia=p=>diBln(p)?2:diLgt(p)?1:0;// 0 daratan, 1 Pulau Langit, 2 Bulan
+function kisiIsi(ms){const t0=performance.now(),n0=NX*NZ0,n1=NX*NZ1,n2=NX*NZ,L=dunia(pl.position),K=['i','il','ib'],N=[n0,n1,n2],bl=BLN.siap;if(bl&&ARAH.ib>n2)ARAH.ib=n1;while(ARAH.i<n0||ARAH.il<n1||ARAH.ib<n2){const j=ARAH[K[L]]<N[L]?L:ARAH.i<n0?0:ARAH.il<n1?1:2;if(!ARAH.siap&&j!==L)break;const c=ARAH[K[j]]++,x=kx(c),z=kz(c);if(!buntu(x,z))KISI[c]=1|(buntu(x+1,z)?0:2)|(buntu(x,z+1)?0:4);if((c&15)===0&&performance.now()-t0>ms)break}
+ const s=ARAH[K[L]]>=N[L]&&(L<2||bl);if(s!==ARAH.siap){ARAH.siap=s;ARAH.ganti=true;if(!s){ARAH.P=[];ARAH.L=[]}}}
 const bebasDekat=(x,z)=>{const c=sel(x,z);if(c<0)return -1;for(let r=0;r<5;r++){let b=-1,bd=1e9;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const q=c+j*NX+i;if(q<0||q>=KISI.length||!(KISI[q]&1))continue;const d=(kx(q)-x)**2+(kz(q)-z)**2;if(d<bd){bd=d;b=q}}if(b>=0)return b}return -1};
 const tetangga=(c,f)=>{const v=KISI[c],x=c%NX;if(v&2&&x<NX-1&&KISI[c+1]&1)f(c+1);if(v&4&&c+NX<KISI.length&&KISI[c+NX]&1)f(c+NX);if(x>0&&(KISI[c-1]&3)===3)f(c-1);if(c>=NX&&(KISI[c-NX]&5)===5)f(c-NX)};
 function hitungJarak(k){ARAH.k=k;JRK.fill(65535);if(k<0)return;let a=0,b=0;ANT[b++]=k;JRK[k]=0;while(a<b){const c=ANT[a++],d=JRK[c]+1;tetangga(c,q=>{if(JRK[q]===65535){JRK[q]=d;ANT[b++]=q}})}}
@@ -95,7 +96,7 @@ const NP=12,JEJ=(()=>{// panah emas bertepi biru tua supaya terbaca di jalan ter
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
  const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}),NP);m.frustumCulled=false;m.visible=false;m.userData.nc=true;m.renderOrder=2;scene.add(m);return m})(),JO=new THREE.Object3D();
 const CHY=beacon(0,0,0xffc21a);CHY.userData.nc=true;
-function arahTick(dt,t,p){bantuTick(dt);if(!started)return;if(!ARAH.siap||ARAH.i<NX*NZ0||ARAH.il<NX*NZ||diLgt(p)!==ARAH.lgt){ARAH.lgt=diLgt(p);kisiIsi(2.5)}
+function arahTick(dt,t,p){bantuTick(dt);if(!started)return;if(!ARAH.siap||ARAH.i<NX*NZ0||ARAH.il<NX*NZ1||ARAH.ib<NX*NZ||dunia(p)!==ARAH.lgt){if(dunia(p)!==ARAH.lgt)ARAH.ganti=true;ARAH.lgt=dunia(p);kisiIsi(2.5)}
  if(playing&&!B){babBuka();if(RS.v24===2){RS.v24=3;rsave(true);const s=kisahKini();POPS.unshift(()=>say('⚔️ BARU! Petualangan lebih menantang',`Level ${RS.lv}, koin, dan semua barangmu <b>tetap sama</b>.<br>Yang baru: monster lebih kuat, <b>👑 Ketua</b> di tiap tempat berburu, boss untuk party, dan <b>${BAB.length} bab misi</b> dengan penunjuk jalan.${s?`<br>Kamu langsung mulai di <b>Bab ${s.bab+1}: ${BAB[s.bab].n}</b>.`:''}`,[{t:'Mengerti! 💪',p:1},{t:'📖 Panduan',f:()=>openPanel('panduan')}]))}}
  if((ARAH.T-=dt)<=0){ARAH.T=0.4;const q=tujuan(),a=ARAH.t;ARAH.t=q;if(!q){ARAH.P=[];ARAH.L=[]}else if(ARAH.siap&&!B){const k=bebasDekat(q.hx,q.hz);if(ARAH.ganti||k!==ARAH.k){ARAH.ganti=false;hitungJarak(k)}rute(p,q)}}
  const q=ARAH.t,on=q&&!B&&!DRIVE&&!FLY,d=q?jarakP(q.x,q.z):0;CHY.visible=!!(on&&d>3.5&&d<150);if(CHY.visible){CHY.position.set(q.m?q.m.g.position.x:q.x,lantai(q.x,q.z),q.m?q.m.g.position.z:q.z);CHY.children[0].rotation.z+=dt}
@@ -115,7 +116,7 @@ function arahMM(){const q=ARAH.t;if(!q)return;const X=x=>mx(P2(x,0)[0]),Y=z=>my(
  $('rq').addEventListener('click',e=>{e.stopPropagation();const s=kisahKini();openPanel(s&&s.tab||'misi')})}
 
 /* ---------- halaman misi & panduan ---------- */
-function kisahPanel(){const s=kisahKini(),i=RS.al.i,bn=s?s.bab:BAB.length;let h='<div class="bb">'+BAB.map((b,k)=>`<span class="${k<bn?'ok':k===bn?'on':''}">${k<bn?'✓':b.ic} ${k===bn?`Bab ${k+1}: ${b.n}`:k+1}</span>`).join('')+'</div>';if(!s)return h+'<p class="s">🏆 Semua bab tamat. Kamu Penguasa Langit!</p>';const b=BAB[s.bab],p=Math.min(s.g,Math.max(0,kemajuan(s)));
+function kisahPanel(){const s=kisahKini(),i=RS.al.i,bn=s?s.bab:BAB.length;let h='<div class="bb">'+BAB.map((b,k)=>`<span class="${k<bn?'ok':k===bn?'on':''}">${k<bn?'✓':b.ic} ${k===bn?`Bab ${k+1}: ${b.n}`:k+1}</span>`).join('')+'</div>';if(!s)return h+'<p class="s">🏆 Semua bab tamat. Kamu Pelindung Dua Dunia dan Bulan!</p>';const b=BAB[s.bab],p=Math.min(s.g,Math.max(0,kemajuan(s)));
  h+=`<h3>${b.ic} Bab ${s.bab+1}: ${b.n} · Level ${b.a}–${b.z}</h3><div class="it on"><span class="ic">⭐</span><span class="tx"><b>${s.n}</b><small>${s.d}</small>${s.g>1?`<div class="rb"><i style="width:${p/s.g*100}%"></i></div><small>${p}/${s.g}</small>`:''}<em>Hadiah: ${hadiahT(s)}</em></span></div>`;
  h+=`<div class="it"><span class="ic">🧭</span><span class="tx"><b>Penunjuk jalan</b><small>Panah emas di tanah dan cahaya di tujuan</small></span><button class="rbtn ${RS.arahOff?'':'g'}" data-a="arah">${RS.arahOff?'Nyalakan':'Matikan'}</button></div>`;
  return h+KISAH.map((q,k)=>q.bab!==s.bab||k===i?'':`<div class="it ${k<i?'':'lock'}"><span class="ic">${k<i?'✅':'🔒'}</span><span class="tx"><b>${q.n}</b></span></div>`).join('')}

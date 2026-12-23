@@ -21,12 +21,13 @@ const TQ=[];let tqT=0;const rtoast=(t,s)=>{TQ.push([t,s])};
 function tqUpdate(dt){tqT-=dt;if(tqT<=0&&TQ.length){const[t,s]=TQ.shift();toast(t,s);tqT=2.1}}
 
 /* ---------- level ---------- */
-const MAXLV=100,ribu=n=>Math.round(n).toLocaleString('id-ID');
+const MAXLV=130,LVBULAN=100,ribu=n=>Math.round(n).toLocaleString('id-ID');
 // v2.4: kebutuhan XP = jumlah monster selevel yang harus dikalahkan × XP monster selevel (Lv 1: 6 monster, Lv 20: 28, Lv 50: 75)
-const xpMon=lv=>20+5.2*lv+0.46*lv*lv,xpNeed=lv=>Math.round((5+lv+0.008*Math.min(60,lv)**2)*xpMon(lv)/10)*10; // di atas Lv 60 jumlah monster per level naik lebih landai (Lv 60: 94, Lv 99: 133)
+const xpMon=lv=>20+5.2*lv+0.46*lv*lv,xpNeed=lv=>Math.round((lv<100?5+lv+0.008*Math.min(60,lv)**2:62+(lv-100)*.6)*xpMon(lv)/10)*10;// v2.19: di Bulan (Lv 100+) sekitar 62-80 monster per level, karena sebagian besar XP datang dari misi dan robot RAKSA
+// // di atas Lv 60 jumlah monster per level naik lebih landai (Lv 60: 94, Lv 99: 133)
 // akun lama: level, koin, dan barang tidak diubah; isi batang XP disesuaikan supaya persentasenya tetap sama
 if(!RS.v24){const lama=60+RS.lv*40+Math.max(0,RS.lv-29)*140;RS.xp=Math.floor(Math.min(0.99,Math.max(0,(RS.xp||0)/lama))*xpNeed(RS.lv));RS.v24=2;try{localStorage.setItem(RKEY,JSON.stringify(RS))}catch(e){}}
-const TITLES=[[1,'Ksatria Pemula'],[3,'Penjelajah Cilik'],[5,'Penjaga Kebersihan'],[7,'Petualang Pemberani'],[9,'Ksatria Bintang'],[12,'Pahlawan Kawasan'],[15,'Ksatria Emas'],[20,'Legenda Pilar Mas'],[25,'Pelindung Agung'],[30,'Raja Ksatria Pilar Mas'],[35,'Penjelajah Seberang'],[40,'Penakluk Gurun'],[45,'Penjaga Puncak Salju'],[50,'Panglima Cahaya'],[55,'Penjinak Naga'],[60,'Kesatria Agung Dua Dunia'],[65,'Penapak Langit'],[70,'Sahabat Paus Awan'],[75,'Penunggang Badai'],[80,'Penakluk Petir'],[85,'Penjaga Reruntuhan'],[90,'Pewaris Emas Langit'],[95,'Pejalan Bintang'],[100,'Kaisar Kesatria Langit']];
+const TITLES=[[1,'Ksatria Pemula'],[3,'Penjelajah Cilik'],[5,'Penjaga Kebersihan'],[7,'Petualang Pemberani'],[9,'Ksatria Bintang'],[12,'Pahlawan Kawasan'],[15,'Ksatria Emas'],[20,'Legenda Pilar Mas'],[25,'Pelindung Agung'],[30,'Raja Ksatria Pilar Mas'],[35,'Penjelajah Seberang'],[40,'Penakluk Gurun'],[45,'Penjaga Puncak Salju'],[50,'Panglima Cahaya'],[55,'Penjinak Naga'],[60,'Kesatria Agung Dua Dunia'],[65,'Penapak Langit'],[70,'Sahabat Paus Awan'],[75,'Penunggang Badai'],[80,'Penakluk Petir'],[85,'Penjaga Reruntuhan'],[90,'Pewaris Emas Langit'],[95,'Pejalan Bintang'],[100,'Kaisar Kesatria Langit'],[105,'Penapak Bulan'],[110,'Pilot RAKSA'],[115,'Perisai Luna Raya'],[120,'Penakluk Kristal'],[125,'Cahaya Sisi Gelap'],[130,'Pelindung Dua Dunia dan Bulan']];
 const title=(lv=RS.lv)=>{let t=TITLES[0][1];for(const[l,n]of TITLES)if(lv>=l)t=n;return t};
 
 /* ---------- senjata & armor ---------- */

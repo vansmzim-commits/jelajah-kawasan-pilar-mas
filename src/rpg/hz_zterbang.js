@@ -114,7 +114,7 @@ body.inbattle #apiBtn,body.inbattle #hup,body.inbattle #hdn{display:none!importa
 /* ---------- izin GM ---------- */
 // permintaan pemilik game: akun GM langsung level maksimal dengan 10 juta koin. Sekali saja per progres (RS.gmb), koin yang dibelanjakan tidak diisi lagi
 const GM_KOIN=1e7;
-function gmBekal(){if(RS.gmb)return;RS.gmb=1;const n=Math.max(0,MAXLV-RS.lv);RS.lv+=n;RS.sp+=n;RS.xp=0;RS.koin=Math.max(RS.koin,GM_KOIN);RS.en=enMax();rsave(true);hudR();
+function gmBekal(){if(RS.gmb)return;RS.gmb=1;const n=Math.max(0,100-RS.lv);RS.lv+=n;RS.sp+=n;RS.xp=0;RS.koin=Math.max(RS.koin,GM_KOIN);RS.en=enMax();rsave(true);hudR();
  POPS.push(()=>say('👑 Bekal GM',`Levelmu sekarang <b>${RS.lv}</b> dan koinmu <b>${ribu(RS.koin)}</b>.${n?`<br>Kamu juga mendapat <b>${n} poin kemampuan</b>. Bagikan di 🎒 Tas.`:''}`))}
 function gmSiap(){if(GM.ya)return;GM.ya=true;const baru=RS.pets.gm===undefined;
  if(RS.pets.gm&&!RIDE.on&&!B){RS.pets.lalu=RS.pets.act;RS.pets.act='naga';if(PET_ON)petObj();petShowOnly();petHud()}
