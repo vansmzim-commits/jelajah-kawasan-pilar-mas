@@ -9,7 +9,9 @@
 const NAGA_TINGGI=130;
 const LANGIT_=[-160,290,-1540,-1080];// wilayah pulau terbang: di luar daratannya langit terbuka
 const diLangit=(x,z)=>x>LANGIT_[0]&&x<LANGIT_[1]&&z>LANGIT_[2]&&z<LANGIT_[3];
-const nagaIn=(x,z)=>heliIn(x,z)||x>BX0-6&&x<BX1+6&&z>BZ0-6&&z<KZ0+40||diLangit(x,z);
+// helikopter dan naga memakai wilayah terbang yang sama: kawasan lama, Dunia Seberang, dan Pulau Langit
+{const f=heliIn;heliIn=(x,z)=>f(x,z)||x>BX0-6&&x<BX1+6&&z>BZ0-6&&z<KZ0+40||diLangit(x,z)}
+const nagaIn=(x,z)=>heliIn(x,z);
 const nagaAtap=(x,z)=>diLangit(x,z)?60:NAGA_TINGGI;
 // ketinggian aman: di bawahnya bangunan dan batas wilayah menghalangi
 const nagaAman=(x,z)=>diLangit(x,z)?3:8;
@@ -35,7 +37,7 @@ function nagaTick(dt){const p=pl.position,o=petObj(),bisa=playing&&!dlgOpen&&!PA
   if(y<=lantai_+0.02){y=lantai_;if(kolam){NG.vs=Math.max(0,NG.vs);if(NG.turun){NG.turun=false;toast('Belum bisa mendarat','Di bawahmu air. Cari daratan dulu')}}
    else if(NG.vs<=0){const sekalian=NG.turun;p.y=y;nagaUdara(false);onG=true;dustFX(p.x,p.z,14);SFX2.thud();if(sekalian){rideOff();return}}}
   p.y=y;
-  if(NG.air){$('alt').textContent='🐉 Ketinggian '+Math.round(y)+' m';const f=groundAt(p.x,p.z,y),k=y-f;NGB.visible=k>0.5&&!(diLangit(p.x,p.z)&&hit(p.x,p.z));NGB.position.set(p.x,f+0.08,p.z);NGB.rotation.y=pl.rotation.y;NGB.scale.setScalar(Math.max(0.5,1-k/160));NGB.material.opacity=Math.max(0.08,0.3-k/300);
+  if(NG.air){$('alt').textContent='🐉 Ketinggian '+Math.round(y)+' m';const f=groundAt(p.x,p.z,y),k=y-f;NGB.visible=k>0.5&&!(diLangit(p.x,p.z)&&hit(p.x,p.z));NGB.position.set(p.x,f+0.08,p.z);NGB.rotation.y=pl.rotation.y;NGB.scale.setScalar(Math.max(0.5,1-k/160));NGB.material.opacity=Math.max(0.08,0.3-k/300);terbangPulang(dt,turun||NG.turun);
    if((NG.kp=(NG.kp||0)+dt)>(NG.vs>1?0.75:1.15)){NG.kp=0;SFX2.swish()}}}
  o.air=NG.air;
  // sekali ketuk = satu semburan utuh; ditahan = terus menyembur
@@ -82,6 +84,17 @@ const apiHijau=(p,n,s=1)=>apiP(p,n,s,{c:0xc4ff5a,c1:0x067a26,n:0.75});
 // semburan saat membantu bertarung
 function nagaTempur(bp,dt){const o=bp.o,k=bp.t,g=o.g;g.position.set(bp.x,0,bp.z);g.rotation.y=Math.atan2(bp.to.x-bp.x,bp.to.z-bp.z);o.api=k>0.15&&k<0.85;petAnim(o,dt,FT_*1000,0);if(!o.api)return;
  g.updateMatrixWorld(true);o.mulut.getWorldPosition(_nm);{const d=bp.to.clone().sub(_nm),L=d.length()+1;d.normalize().L=L;nagaApi(o,dt,d,1.3)};if((bp.ta=(bp.ta||0)-dt)<=0&&k>0.35){bp.ta=0.12;apiHijau(bp.to,5,1.1)}}
+/* ---------- pulang dari Pulau Langit ---------- */
+// di atas awan (bukan di dekat tepi pulau atau jembatan): tahan Turun untuk menembus awan. Terbang melewati batas wilayah juga berarti pulang.
+const atasAwan=p=>diLangit(p.x,p.z)&&![[0,0],[4,0],[-4,0],[0,4],[0,-4]].some(([a,b])=>langitDarat(p.x+a,p.z+b));
+let plgT=0,plgTahu=false;
+function terbangPulang(dt,turun){const p=pl.position;if(!diLangit(p.x,p.z)||B||!playing||dlgOpen){plgT=0;return}
+ if(!plgTahu){plgTahu=true;setTimeout(()=>toast('Mau terbang pulang?','Terbang ke atas awan di luar pulau, lalu tahan '+(sentuh()?'▼ Turun':'C')),3200)}
+ const awan=atasAwan(p),tepi=p.x<LANGIT_[0]+3||p.x>LANGIT_[1]-3||p.z<LANGIT_[2]+3||p.z>LANGIT_[3]-3;if(awan)$('alt').textContent+=' · tahan '+(sentuh()?'▼':'C')+' untuk pulang';
+ plgT=awan&&turun&&p.y<10?plgT+dt:0;if(tepi||plgT>.25){plgT=0;NG.turun=false;turunTerbang()}}
+{const f=heliUpdate;heliUpdate=function(dt,t){f(dt,t);const H=HELI,p=pl.position;if(diLangit(p.x,p.z)&&p.y>60){p.y=H.g.position.y=Math.max(60,p.y-20*dt);H.vs=Math.min(0,H.vs)}terbangPulang(dt,keys.KeyC||keys.ShiftLeft||keys.ShiftRight||HKEY.dn)}}
+// helikopter yang diparkir di pulau menunggu selama pemain masih di pulau
+{const f=heliVisual;heliVisual=function(dt,t){if(!FLY&&diLangit(HELI.g.position.x,HELI.g.position.z)&&diLangit(pl.position.x,pl.position.z))HELI.lama=0;f(dt,t)}}
 window.__ngk=()=>nagaNaik()?(NG.air?1:0)+(NG.api>0?2:0):0;
 {const f=rpgNearF;rpgNearF=function(p){if(NG.air){near=null;return}f(p)}}
 {const f=petAnim;petAnim=function(o,dt,t,mv,big){if(o.naga)nagaPadam(o,dt);f(o,dt,t,mv,big);if(o.naga&&o.api&&!B&&o!==PETO.naga)nagaApi(o,dt)}}// api milik GM terlihat juga oleh pemain lain

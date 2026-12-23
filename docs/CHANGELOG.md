@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.15.1 (23 Desember 2026)
+
+Terbang pulang dari Pulau Langit.
+
+- Naga GM dan helikopter bisa pulang dari Pulau Langit: terbang ke atas awan di luar pulau lalu tahan Turun, atau terus terbang melewati batas wilayah. Keduanya muncul di langit Dunia Seberang dan tetap terbang.
+- Helikopter sekarang bisa terbang ke Dunia Seberang dan naik ke Pulau Langit (Level 60 ke atas). Dulu helikopter hanya bisa di kawasan Pilar Mas dan Kota Petualang.
+- Helikopter yang diparkir di pulau menunggu selama pemain masih di sana.
+
 ## v2.15.0 (23 Desember 2026)
 
 Gerakan bertarung, jalan, dan lari dibuat lebih hidup.
