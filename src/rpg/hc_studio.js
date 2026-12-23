@@ -14,11 +14,11 @@ const avaCfg=()=>AVA.baca(RS.av);
 {let c=null;try{c=localStorage.getItem('pilarmas-karakter')}catch(e){}if(c==='kustom'&&avaCfg())CHAR='kustom'}
 {const f=applyChar;applyChar=function(){AVA.ambilRangka(RIGS['adela.json']);const c=CHAR==='kustom'?avaCfg():null;
   if(!c){if(AVD){AVD.buang();AVD=null}f();return}
-  AVCH.look=lookDari(c);f();if(!AVA.siap())return;const kunci=RS.av+(RS.eq.helm?'h':'');
-  if(!AVD||AVD.kunci!==kunci){if(HELD&&HELD.parent)HELD.parent.remove(HELD);if(AVD)AVD.buang();AVD=AVA.bangun(c,{helm:!!RS.eq.helm});AVD.kunci=kunci;pl.add(AVD.m)}
+  AVCH.look=lookDari(c);f();if(!AVA.siap())return;const kunci=RS.av+(eqTampil().helm?'h':'');
+  if(!AVD||AVD.kunci!==kunci){if(HELD&&HELD.parent)HELD.parent.remove(HELD);if(AVD)AVD.buang();AVD=AVA.bangun(c,{helm:!!eqTampil().helm});AVD.kunci=kunci;pl.add(AVD.m)}
   AD=AVD;AD.m.visible=true;AD.mx.stopAllAction();AD.cur=null;adAct('Idle');AD.mx.update(0);bd.visible=false}}
 // rambut dimampatkan saat helm dipakai, jadi bentuknya dibangun ulang ketika helm berubah
-{const f=eqRefresh;eqRefresh=function(){f();if(AVD&&AVD.kunci!==RS.av+(RS.eq.helm?'h':''))applyChar()}}
+{const f=eqRefresh;eqRefresh=function(){f();if(AVD&&AVD.kunci!==RS.av+(eqTampil().helm?'h':''))applyChar()}}
 window.__ava=()=>CHAR==='kustom'&&avaCfg()?RS.av:'';
 // pemain lain: bangun avatar dari kode yang diterima, paling banyak satu tiap 0,25 detik
 let avaJeda=0;

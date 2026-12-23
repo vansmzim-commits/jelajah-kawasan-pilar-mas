@@ -29,14 +29,42 @@ const setAlat=()=>{const g=new THREE.Group();g.userData.nc=true;scene.add(g);ret
 const EQS=setAlat(),EQG=EQS.g;
 const DIRI={root:pl,get AD(){return AD},get bd(){return bd}};
 const _v1=new THREE.Vector3(),_v2=new THREE.Vector3(),_v3=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0),_m4=new THREE.Matrix4(),_q=new THREE.Quaternion();
-function alatIsi(E,eq){const want={w:eq.w,w2:eq.w&&EQBY[eq.w].jw==='ninja'?eq.w:null,helm:eq.helm,zirah:eq.zirah,perisai:eq.perisai,bootL:eq.sepatu,bootR:eq.sepatu};
+function alatIsi(E,eq){const want={w:eq.w,w2:eq.w&&EQBY[eq.w].jw==='ninja'?eq.w:null,helm:eq.helm,perisai:eq.perisai};BAGIAN.forEach(b=>want[b[0]]=eq[b[1]]);
+ if(eq.zirah&&ZIRAH.gaya(eq.zirah)==='kulit')['atas_l','atas_r','paha_l','paha_r'].forEach(k=>want[k]=null);
  for(const k in want){if(E.id[k]===want[k])continue;if(E.o[k]){E.g.remove(E.o[k]);E.o[k]=null}E.id[k]=want[k];if(!want[k])continue;
-  const id=want[k],o=k==='w'||k==='w2'?weaponMesh(id):k==='helm'?helmMesh(id):k==='zirah'?armorMesh(id):k==='perisai'?shieldMesh(id):bootMesh(id);o.traverse(q=>{q.userData.nc=true});E.g.add(o);E.o[k]=o}}
+  const id=want[k],b=BAGBY[k],o=k==='w'||k==='w2'?weaponMesh(id):k==='helm'?helmMesh(id):k==='perisai'?shieldMesh(id):ZIRAH.bagian(b[2],ZIRAH.gaya(id),b[3]<0);o.traverse(q=>{q.userData.nc=true});E.g.add(o);E.o[k]=o}}
+// bagian zirah & sepatu: [nama, slot, bentuk, sisi, tulang, geser dari pangkal tulang]
+const BAGIAN=[['dada','zirah','dada',0,'spine_02',.006],['pinggang','zirah','pinggang',0,'pelvis',0]];[['l',1],['r',-1]].forEach(([k,s])=>BAGIAN.push(['bahu_'+k,'zirah','bahu',s,'upperarm_'+k,0],['lengan_'+k,'zirah','lengan',s,'lowerarm_'+k,0],['atas_'+k,'zirah','lenganAtas',s,'upperarm_'+k,0],['paha_'+k,'zirah','paha',s,'thigh_'+k,0],['betis_'+k,'sepatu','betis',s,'calf_'+k,0],['kaki_'+k,'sepatu','kaki',s,'foot_'+k,0]));
+const BAGBY=Object.fromEntries(BAGIAN.map(b=>[b[0],b]));
+// posisi istirahat tiap tulang (dari kebalikan matriks ikat), dihitung sekali per tubuh
+function rangkaDiam(A){if(A.rd)return A.rd;let s=null;A.m.traverse(o=>{if(!s&&o.isSkinnedMesh)s=o});if(!s)return A.rd={};const o={};s.skeleton.bones.forEach((b,i)=>{const M=s.skeleton.boneInverses[i];o[b.name]={b,inv:M,p:new THREE.Vector3().setFromMatrixPosition(M.clone().invert())}});return A.rd=o}
+const _zp=new THREE.Vector3(),_zs=new THREE.Vector3(),_zq=new THREE.Quaternion(),_zq2=new THREE.Quaternion(),_zm=new THREE.Matrix4(),_ya=new THREE.Vector3(),_yb=new THREE.Vector3();
+// rok, sarung, dan tunik menutupi pelindung kaki di bawahnya
+const tutupRok=(p,bt)=>bt==='paha'?p.bw>4||p.at===7:bt==='betis'&&p.bw>5;
+// zirah & sepatu mengikuti tulang badan, jadi ikut membungkuk, mengayun, dan melangkah
+function zirahPasang(E,H,o){const O=E.o,ada=O.dada||O.kaki_l;if(!ada)return;const{root,AD,bd}=H;
+ if(AD&&AD.m.visible){const D=rangkaDiam(AD),S=AD.m.scale.x,lb=o.tw/S/.263,tb=o.td/S/.182,gm=Math.pow((lb+tb)/2,.7),kulitB=(n,p)=>{const d=D[n];if(!d)return null;_zm.multiplyMatrices(d.b.matrixWorld,d.inv);_zm.decompose(_zp,_zq,_zs);return p.applyMatrix4(_zm)};
+  for(const[k,,bt,s,tl,g]of BAGIAN){const m=O[k];if(!m)continue;const d=D[tl];if(!d||H.jauh&&/^(atas|paha|lengan)_/.test(k)||AD.pas&&tutupRok(AD.pas,bt)){m.visible=false;continue}m.visible=true;const lg=AD.pas&&[1,1,1.2,1.25,1.24][AD.pas.bw]||1;
+   if(bt==='bahu'){kulitB('spine_02',_ya);_zq2.copy(_zq)}
+   kulitB(tl,m.position.copy(d.p).setY(d.p.y+g));m.quaternion.copy(_zq);
+   if(bt==='dada')m.scale.set(o.tw,o.th,o.td);
+   else if(bt==='pinggang')m.scale.set(lb*S,S,tb*S);
+   else if(bt==='bahu'){m.quaternion.copy(_zq2).slerp(_zq,.5);m.scale.setScalar(S*gm)}
+   else if(bt==='lengan'||bt==='lenganAtas'){const h=D[(bt==='lengan'?'hand_':'lowerarm_')+(s>0?'l':'r')];_ya.copy(d.p).sub(h.p);const L=_ya.length()/(bt==='lengan'?.134:.158);_ya.normalize();_bz.set(0,0,1);_bx.crossVectors(_ya,_bz).normalize();_bz.crossVectors(_bx,_ya);_zm.makeBasis(_bx,_ya,_bz);m.quaternion.multiply(_zq2.setFromRotationMatrix(_zm));m.scale.set(S*gm,S*L,S*gm)}
+   else if(bt==='betis'){const f=D['foot_'+(s>0?'l':'r')],L=(d.p.y-f.p.y)/.218;m.scale.set(S*gm*(1+(lg-1)*.7),S*L,S*gm*(1+(lg-1)*.7))}
+   else if(bt==='paha'){const f=D['calf_'+(s>0?'l':'r')],L=(d.p.y-f.p.y)/.235;m.scale.set(S*gm*lg,S*L,S*gm*lg)}
+   else m.scale.setScalar(S)}return}
+ // badan kotak (dipakai sebelum rangka termuat)
+ const s=bd.scale.x,L=bd.userData.limbs,k=2.7*s;for(const[n,,bt,sd]of BAGIAN){const m=O[n];if(!m)continue;const ang=!L?null:/bahu|lengan/.test(bt)?L[sd<0?2:3]:L[sd<0?1:0];m.visible=bt==='dada'||!!ang&&!bd.userData.pingo;if(!m.visible)continue;
+  if(bt==='dada'){m.position.copy(o.chest);m.rotation.set(0,root.rotation.y,0);if(bd.userData.pingo)m.scale.set(o.tw*1.32,o.th*1.15,o.td*1.6);else m.scale.set(o.tw*1.12,o.th*1.04,o.td*1.3)}else if(bt==='pinggang'){m.position.copy(o.chest).addScaledVector(_up,-o.th*.62);m.rotation.set(0,root.rotation.y,0);m.scale.set(o.tw/.263,k,o.td/.182)}
+  else{m.position.copy(ang.localToWorld(_zp.set(0,bt==='bahu'||bt==='lenganAtas'||bt==='paha'?0:bt==='lengan'?-.32:bt==='betis'?-.38:-.62,0)));ang.getWorldQuaternion(m.quaternion);m.scale.setScalar(bt==='kaki'?k*.95:k)}}}
 function kostumIsi(E,ada){COS.forEach(c=>{const on=ada(c.id);if(on&&!E.cos[c.id]){const o=cosMesh(c.id);o.traverse(q=>{q.userData.nc=true});E.g.add(o);E.cos[c.id]=o}else if(!on&&E.cos[c.id]){E.g.remove(E.cos[c.id]);delete E.cos[c.id]}});
  if(E.cos.balon&&!E.tali){E.tali=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xffffff}));E.g.add(E.tali)}if(E.tali)E.tali.visible=!!E.cos.balon}
 const kostumDipakai=id=>RS.cosOn.includes(id)&&RS.cos.includes(id);
-function eqRefresh(){alatIsi(EQS,RS.eq)}
-function cosRefresh(){kostumIsi(EQS,kostumDipakai)}
+// karakter sendiri memakai model rinci, kecuali di mode Ringan
+const rinciku=f=>{const T=TEMPA.TINGKAT,a=T.rinci;T.rinci=!GFX.r;try{f()}finally{T.rinci=a}};
+function eqRefresh(){if(EQS.rc!==!GFX.r){EQS.rc=!GFX.r;for(const k in EQS.id)if(EQS.o[k])EQS.id[k]=0}rinciku(()=>alatIsi(EQS,eqTampil()))}
+function cosRefresh(){rinciku(()=>kostumIsi(EQS,kostumDipakai))}
 const TRAIL=[];
 // titik pasang tubuh: kepala, dada, tangan, kaki — mengikuti rig Adela atau badan kotak
 const tulang=(A,n)=>{const b=A.bn||(A.bn={});return n in b?b[n]:(b[n]=A.m.getObjectByName(n)||null)};
@@ -57,14 +85,13 @@ function orient(obj,yv,zHint){_by.copy(yv).normalize();_bx.crossVectors(_by,zHin
 function alatPasang(E,H,s,dt,t,moving,fast){
  const o=bodyPts(H),pl=H.root,yaw=pl.rotation.y,EQO=E.o,COSO=E.cos;
  if(EQO.helm){EQO.helm.position.copy(o.head);EQO.helm.rotation.set(0,yaw,0);EQO.helm.scale.setScalar(o.hr)}
- if(EQO.zirah){EQO.zirah.position.copy(o.chest);EQO.zirah.rotation.set(0,yaw,0);EQO.zirah.scale.set(o.tw,o.th,o.td)}
+ zirahPasang(E,H,o);
  if(EQO.w){const W_=EQO.w;W_.visible=!s.pegang;W_.position.copy(o.handR);let d=o.fwd.clone().multiplyScalar(0.9).addScaledVector(_up,0.35).addScaledVector(o.armR,0.55);
   if(s.arah)s.arah(d,o);
   orient(W_,d,o.right);W_.scale.setScalar(o.k);W_.traverse(q=>{if(q.userData.spin)q.rotation.y=t/400})}
  if(EQO.w2){const W2=EQO.w2;W2.visible=!s.pegang;W2.position.copy(o.handL);const d=o.fwd.clone().multiplyScalar(0.9).addScaledVector(_up,0.35).addScaledVector(o.armL,0.55);orient(W2,d,o.right);W2.scale.setScalar(o.k)}
  if(EQO.perisai){const S_=EQO.perisai;S_.visible=!EQO.w2;S_.position.copy(o.handL).addScaledVector(o.right,0.07*o.k).addScaledVector(_up,0.12*o.k);const n=o.right.clone().multiplyScalar(0.8).addScaledVector(o.fwd,0.6).normalize();
   _bz.copy(n);_bx.crossVectors(_up,_bz).normalize();_by.crossVectors(_bz,_bx);_m4.makeBasis(_bx,_by,_bz);S_.quaternion.setFromRotationMatrix(_m4);S_.scale.setScalar(o.k*1.05)}
- if(EQO.bootL){[['bootL',o.footL],['bootR',o.footR]].forEach(([k,p])=>{const b=EQO[k];b.position.copy(p);b.position.y=Math.max(pl.position.y,p.y-0.08*o.k);b.rotation.set(0,yaw,0);b.scale.setScalar(o.k*0.95)})}
  if(COSO.mahkota){const c=COSO.mahkota;c.position.copy(o.head).addScaledVector(_up,o.hr*(EQO.helm?1.25:0.95));c.rotation.set(0,yaw+t/2000,0);c.scale.setScalar(o.hr*0.62)}
  for(const a of[COSO.aura,COSO.aurasalju,COSO.auraemas])if(a){a.position.set(pl.position.x,pl.position.y+0.06,pl.position.z);a.rotation.y=t/600;a.scale.setScalar(o.H/1.6*(1+Math.sin(t/300)*0.05))}
  for(const g of[COSO.sayap,COSO.sayapnaga,COSO.sayapnebula])if(g){g.position.copy(o.chest).addScaledVector(o.fwd,-o.td*0.6).addScaledVector(_up,o.th*0.15);g.rotation.set(0,yaw,0);g.scale.setScalar(o.H*0.55);

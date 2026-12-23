@@ -9,7 +9,7 @@
 const SLOTQ=['w','helm','zirah','perisai','sepatu'];
 const no35=n=>n>34?0:n+1; // satu huruf hanya muat 35 barang; daftar lengkapnya ada di presence "x" (jobKode)
 function alatKode(){let k=0;COS.forEach((c,i)=>{if(kostumDipakai(c.id))k|=1<<i});
- return SLOTQ.map(s=>no35(EQ.findIndex(e=>e.id===RS.eq[s])).toString(36)).join('')+k.toString(36).padStart(2,'0')+(PET_ON?PETS.findIndex(p=>p.id===RS.pets.act)+1:0).toString(36)+(RIDE.on?1:0)}
+ const q=eqTampil();return SLOTQ.map(s=>no35(EQ.findIndex(e=>e.id===q[s])).toString(36)).join('')+k.toString(36).padStart(2,'0')+(PET_ON?PETS.findIndex(p=>p.id===RS.pets.act)+1:0).toString(36)+(RIDE.on?1:0)}
 window.__alat=alatKode;
 function alatBaca(q){const o={eq:{w:null,helm:null,zirah:null,perisai:null,sepatu:null},k:0,pet:null,naik:false};if(typeof q!=='string'||!/^[0-9a-z]{9}$/.test(q))return o;
  SLOTQ.forEach((s,i)=>{const e=EQ[parseInt(q[i],36)-1];if(e&&e.t===s)o.eq[s]=e.id});o.k=parseInt(q.slice(5,7),36);o.pet=PETS[parseInt(q[7],36)-1]||null;o.naik=q[8]==='1'&&!!o.pet&&o.pet.big;return o}
@@ -27,6 +27,6 @@ rpgAv=(a,dt,t,sp)=>{const s=a.tgt,H={root:a.g,AD:a.ad,bd:a.body};
   if(naik){o.g.position.copy(a.g.position);o.g.rotation.y=a.g.rotation.y;petAnim(o,dt,t,sp>0.6?Math.max(9,Math.min(sp,30)):0,big);poseNaik(H,a.pet.P.ry+(o.body.position.y-(o.body.userData.y0||0)))}else petFollow(o,dt,t,a.g,big);
   o.lb.visible=!naik&&Math.hypot(o.g.position.x-pl.position.x,o.g.position.z-pl.position.z)<9}}
  if(!naik&&a.naik&&!a.ad)a.body.position.y=0;a.naik=naik;if(a.lbY===undefined)a.lbY=a.lb.position.y;a.lb.position.y=a.lbY+(naik?a.pet.P.ry:0);
- const hide=sembunyi||air||/^(Mandi|CuciTangan|Tidur)$/.test(s.a);a.alat.g.visible=!hide;if(hide)a.alat.balInit=false;else alatPasang(a.alat,H,{arah:duAyun(a)},dt,t,sp>0.6,sp>9)};
+ const hide=sembunyi||air||/^(Mandi|CuciTangan|Tidur)$/.test(s.a);a.alat.g.visible=!hide;if(hide)a.alat.balInit=false;else H.jauh=Math.hypot(a.g.position.x-pl.position.x,a.g.position.z-pl.position.z)>(GFX.r?11:GFX.g?34:20),alatPasang(a.alat,H,{arah:duAyun(a)},dt,t,sp>0.6,sp>9)};
 {const f=dropAv;dropAv=a=>{f(a);if(a.heli)scene.remove(a.heli);petTeman(a,null);if(a.ad&&a.ad.ava)a.ad.buang();if(a.alat)scene.remove(a.alat.g)}}
 

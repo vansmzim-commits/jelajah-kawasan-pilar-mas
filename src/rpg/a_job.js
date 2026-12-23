@@ -69,7 +69,7 @@ function pJob(){let h=`<p class="s">Setiap job punya bakat, 3 jurus, dan senjata
   ${J.sk.map((s,i)=>`<small style="margin-top:3px;${o.m<BUKA[i]?'opacity:.6':''}">${o.m<BUKA[i]?'🔒 Mahir '+BUKA[i]:s.ic} <b style="display:inline;font-size:12px">${s.n}</b>: ${s.d}</small>`).join('')}</span>
   ${on?'<button class="rbtn g" disabled>Dipakai ✓</button>':`<button class="rbtn" data-a="job" data-v="${J.id}" ${RS.lv<5||RS.job&&RS.koin<HGANTI?'disabled':''}>${RS.job?'Ganti 🪙'+HGANTI:'Pilih'}</button>`}</div>`}).join('')}
 /* ---------- presence "x": job (1 huruf), level (2), 5 perlengkapan (masing-masing 2); basis 36 ---------- */
-window.__job=()=>jobNo().toString(36)+RS.lv.toString(36).padStart(2,'0')+SLOTQ.map(s=>(EQ.findIndex(e=>e.id===RS.eq[s])+1).toString(36).padStart(2,'0')).join('');
+window.__job=()=>{const q=eqTampil();return jobNo().toString(36)+RS.lv.toString(36).padStart(2,'0')+SLOTQ.map(s=>(EQ.findIndex(e=>e.id===q[s])+1).toString(36).padStart(2,'0')).join('')};
 function jobBaca(a,x,n){if(typeof x!=='string'||!/^[0-9a-z]{13}$/.test(x))return;SLOTQ.forEach((s,i)=>{const e=EQ[parseInt(x.substr(3+i*2,2),36)-1];n.eq[s]=e&&e.t===s?e.id:null});
  const J=JOBS[parseInt(x[0],36)-1],lv=Math.min(MAXLV,parseInt(x.slice(1,3),36)),kt=(J?J.id:'')+lv;if(a.jk===kt)return;a.jk=kt;a.job=J||null;const l=a.lb,y=l.position.y,o=l.material.opacity;
  a.lb=label(a.nick,(J?J.ic+' '+J.n+' · ':'')+'Lv '+lv,2.4);a.lb.position.y=y;a.lb.material.opacity=o;a.g.add(a.lb);a.g.remove(l);l.material.map.dispose();l.material.dispose()}
