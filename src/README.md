@@ -37,6 +37,7 @@ python3 src/build.py
 - Kunci kamera (`rpg/j_kunci.js`): `KUNCI`, `kameraKunci(true/false)`, disimpan di localStorage `pilarmas-kamera`. Tombol `#kamBtn`, baris `#kamrow` di menu awal, tombol K.
 - Gerak badan (`rpg/gz_zgerak.js`): pose 30 angka dipasang dengan kinematika balik (`pasangPose`). Gerakan umum ada di `GRK`, jurus di `JG` (detiknya harus sama dengan saat kena di `gz_jurus.js`), kuda-kuda di `KUDA`, monster di `gerakMon`, jalan dan lari di `langkahPose`. Jurus baru wajib punya klip di `JG`.
 - `rpg/hw_duel.js`: duel antar pemain. Hanya memakai presence `u`: tiap pemain mengirim catatan jurusnya sendiri dan kedua HP menghitung hasil yang sama. Mengubah angka kerusakan atau format catatan membuat versi lama dan baru tidak cocok.
+- `rpg/hz_zzzzz_posisi.js`: posisi terakhir (localStorage `pilarmas-posisi`, per perangkat, tidak ikut akun). `psTetap()` = keadaan yang posisinya tidak boleh dicatat; adegan baru yang memindahkan pemain sementara harus ditambahkan di sana.
 - `rpg/hx_sahabat.js`: berteman, minta bantuan, dan datang ke tempat teman. Hanya memakai presence `b`; kode teman dan daftarnya ada di `RS.tm`, jadi ikut akun.
 - `rpg/hb_avatar.js`: model avatar buatan pemain (wajah, rambut, baju) di atas rangka Adela. Urutan `SKEMA` dan daftar pilihannya adalah format simpan: hanya boleh ditambah di akhir.
 - `rpg/hc_studio.js`, `studio.css`: layar pembuat avatar dan pemasangannya di game. Kodenya disimpan di `RS.av` dan dikirim ke pemain lain lewat presence `v`.
