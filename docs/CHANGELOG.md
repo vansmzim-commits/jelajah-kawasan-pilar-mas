@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.22.1 (24 Desember 2026)
+
+- Perbaikan: jembatan putih ke pintu roket PILAR MAS 1 bisa dilewati lagi. Kaki dudukan roket di tanah menghalangi pemain di ketinggian 102 meter, sehingga tulisan "Masuk ke Roket" tidak pernah muncul.
+- Lift Menara menurunkan pemain tepat di depan jembatan.
+
 ## v2.22.0 (23 Desember 2026)
 
 Petualangan Bulan untuk Level 100 ke atas.

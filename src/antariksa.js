@@ -138,7 +138,7 @@ function bangunAntariksa(){const A=AXB,Gx=A.G;Gx.userData.nc=true;scene.add(Gx);
  /* == landasan luncur == */
  {const[px,pz]=A.pad,K=susunA(px,pz),H=A.dudukan;
   // meja luncur: enam kaki, cincin baja, saluran api dua arah
-  for(let i=0;i<6;i++){const a=i/6*6.283+.52,x=Math.cos(a)*9.2,z=Math.sin(a)*9.2;K.C(x,H/2-1.2,z,1.05,1.3,H-2.4,0xc9ced4,14);K.B(x,.5,z,3.4,1,3.4,0x9aa1a9,-a);K.bulat(x,z,1.7);const b=(i+1)/6*6.283+.52;batang(K,[x,3,z],[Math.cos(b)*9.2,11,Math.sin(b)*9.2],.4,0x8b939d)}
+  for(let i=0;i<6;i++){const a=i/6*6.283+.52,x=Math.cos(a)*9.2,z=Math.sin(a)*9.2;K.C(x,H/2-1.2,z,1.05,1.3,H-2.4,0xc9ced4,14);K.B(x,.5,z,3.4,1,3.4,0x9aa1a9,-a);K.padat(x,z,1.6,1.6,-a,-1,A.dudukan+4);const b=(i+1)/6*6.283+.52;batang(K,[x,3,z],[Math.cos(b)*9.2,11,Math.sin(b)*9.2],.4,0x8b939d)}
   for(let i=0;i<30;i++){const a=(i+.5)/30*6.283;K.B(Math.cos(a)*7.6,H-1.2,Math.sin(a)*7.6,5.4,2.4,1.75,i%2?0x7b838d:0x868e98,-a);if(i%3===0)bj(K,Math.cos(a)*5.1,H+.25,Math.sin(a)*5.1,1.1,.9,.6,0xd9a521,-a)}
   K.muka('baja',[[-5,.1,7.5],[5,.1,7.5],[5,5.5,0],[-5,5.5,0]],0x59616b);K.muka('baja',[[5,.1,-7.5],[-5,.1,-7.5],[-5,5.5,0],[5,5.5,0]],0x59616b);K.padat(0,0,5,5);
   K.lantai(0,17,10,19,.14,0x4b4f55,'beton',4);[-1,1].forEach(s=>{K.B(s*5.6,.8,17,1,1.6,19,0xb9bcc0);K.padat(s*5.6,17,.5,9.5);for(let j=0;j<6;j++)K.C(s*4.9,.5,9.5+j*3,.2,.2,.7,0x38bdf8,8)});
