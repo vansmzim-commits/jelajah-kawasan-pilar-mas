@@ -147,6 +147,17 @@ R("avAct(a,n,ts);a.ad.mx.update(dt)","{const q=/^(Walk|Run)$/.test(n)&&window.__
 R("sp=(swim?(fast?5.5:3.6):(fast?13:7))*dt*(rpgSpd?rpgSpd():1);","sp=(swim?(fast?5.5:3.6):(fast?13:7))*dt*(rpgSpd?rpgSpd():1)*(LJ=Math.min(1,LJ+dt*4));")
 R(" else walk*=0.85;"," else{walk*=0.85;LJ=0.3}")
 R("var langitDarat,","let LJ=0.3;var langitDarat,")
+# v2.17: kamera bebas ke segala arah. pitch > KMIN: kamera naik dan menunduk seperti biasa. pitch < KMIN: kamera tetap
+# di belakang pemain dekat tanah (tidak menembus lantai) dan hanya pandangannya yang mendongak sebesar KDG.
+R("let onG=true;const keys={};","const KMIN=0.06,pitchK=()=>Math.max(KMIN,pitch);let KDG=0;\nlet onG=true;const keys={};")
+R("pitch=Math.max(0.12,Math.min(1.1,pitch+(e.clientY-drag.y)*0.004))","pitch=Math.max(-1.45,Math.min(1.4,pitch+(e.clientY-drag.y)*0.006))")
+R("addEventListener('pointerup',e=>{if(drag&&drag.id===e.pointerId)drag=null});","['pointerup','pointercancel'].forEach(v=>addEventListener(v,e=>{if(drag&&drag.id===e.pointerId)drag=null}));")
+R("camV.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));","{const k=pitchK();camV.set(Math.sin(yaw)*Math.cos(k),Math.sin(k),Math.cos(yaw)*Math.cos(k))}")
+R("cp.set(p.x+Math.sin(yaw)*Math.cos(pitch)*camD,p.y+1.6+(window.__camY||0)+Math.sin(pitch)*camD,p.z+Math.cos(yaw)*Math.cos(pitch)*camD);","const k=pitchK();cp.set(p.x+Math.sin(yaw)*Math.cos(k)*camD,p.y+1.6+(window.__camY||0)+Math.sin(k)*camD,p.z+Math.cos(yaw)*Math.cos(k)*camD);")
+# dari atas kepala kamera mengikuti lebih rapat, supaya tidak tertinggal lalu berbalik arah saat pemain berlari
+R("cam.position.lerp(cp,Math.min(1,dt*GSR.v));","cam.position.lerp(cp,Math.min(1,dt*(GSR.v+Math.max(0,k-1.1)*60)));")
+R("p.z+GSR.z)}\n","p.z+GSR.z);KDG+=(k-pitch-KDG)*Math.min(1,dt*GSR.v);if(KDG>1e-4)cam.rotateX(Math.min(KDG,Math.max(0,1.48-Math.atan2(p.y+1.6+(window.__camY||0)+GSR.y-cam.position.y,Math.hypot(p.x+GSR.x-cam.position.x,p.z+GSR.z-cam.position.z)))))}else KDG=0;\n")
+R("seret mouse putar kamera","seret mouse lihat ke segala arah")
 import re;VER=re.search(r'id="load">v(\d+\.\d+\.\d+)',src).group(1)
 R("<title>Jelajah Kawasan Pilar Mas</title>\n","<title>Jelajah Kawasan Pilar Mas</title>\n<script>\n"+open(D+'/pembaruan.js').read().replace('@VERSI@',VER)+"</script>\n")
 open(D+'/../game/versi.json','w').write(json.dumps({'v':VER})+'\n')
