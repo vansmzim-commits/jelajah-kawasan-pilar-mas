@@ -1,5 +1,12 @@
 # Riwayat versi
 
+## v2.12.0 (23 Desember 2026)
+
+- 14 lagu baru di Mesin Lagu, jadi 15 lagu Pilar Mas, HD Star, Hydro Pilar Mas, dan Global Hospitality Sukabumi. Lima musik instrumental sementara dikeluarkan dari daftar.
+- Lirik tampil untuk 13 lagu. Waktunya dicocokkan dengan suara penyanyi. Liburan Keluarga Cerah tidak punya lirik, dan lirik Soda Lemon belum bisa dicocokkan.
+- Lirik Hari Spesialmu di Pilar Mas kini pas dengan nyanyiannya, tidak lagi mengikuti waktu di videonya.
+- Gerak band di lagu balada mengikuti tempo yang pelan (`"lambat":1` di `src/suara/lagu.json`).
+
 ## v2.11.1 (23 Desember 2026)
 
 - Lagu pertama Pilar Mas di Mesin Lagu: 🎂 Hari Spesialmu di Pilar Mas, lagu ulang tahun (2:40).

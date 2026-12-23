@@ -5,7 +5,8 @@ Pakai: python3 src/suara/olah_lagu.py                      olah ulang semua lagu
 Hasil: game/audio/lagu-ID.mp3 (112 kbps, kenyaringan disamakan), game/audio/lagu-ID.json (ketukan dan kekuatan lagu
 untuk gerak band, lampu, dan layar), serta satu baris di src/suara/lagu.json.
 Lirik (boleh tidak ada): src/suara/lirik/ID.lrc, tiap baris [menit:detik]teks; baris tanpa teks mengosongkan layar. Sesudahnya jalankan python3 src/build.py.
-Lagu dihapus dengan membuang barisnya dari lagu.json dan kedua berkasnya. Butuh ffmpeg dan numpy."""
+Lagu dihapus dengan membuang barisnya dari lagu.json dan kedua berkasnya. Balada yang ketukannya terbaca
+dua kali terlalu cepat diberi "lambat":1 di lagu.json, lalu diolah ulang. Butuh ffmpeg dan numpy."""
 import sys,json,re,base64,subprocess,pathlib
 import numpy as np
 R=pathlib.Path(__file__).resolve().parents[2];AUD=R/'game/audio';DAF=R/'src/suara/lagu.json'
@@ -28,7 +29,7 @@ def sandi(f,ke):
 def halus(x,n):
     n=max(1,int(n));p=np.pad(x,(n//2,n-1-n//2),mode='edge');return np.convolve(p,np.ones(n)/n,'valid')
 
-def periksa(x):
+def periksa(x,lambat=False):
     """ketukan, kekuatan, dan 8 pita suara dari gelombang mono"""
     N=2048;w=np.hanning(N).astype(np.float32);x=np.pad(x,(N//2,N));n=(len(x)-N)//HOP
     S=np.empty((n,N//2+1),np.float32)
@@ -52,6 +53,8 @@ def periksa(x):
     i=len(o)-int(T)+int(sc[-int(T):].argmax());B=[]
     while i>=0:B.append(i);i=dr[i]
     B=np.array(B[::-1])/fr
+    if lambat:# lagu pelan yang terbaca dua kali lebih cepat: pakai ketukan selang-seling yang lebih kuat
+        q=np.interp(B,np.arange(n)/fr,o);B=B[int(q[1::2].mean()>q[::2].mean())::2];T*=2
     # hitungan pertama tiap birama: ketukan dengan nada bawah paling kuat
     bas=S[:,(hz>35)&(hz<130)].sum(1);q=np.interp(B,np.arange(n)/fr,halus(bas,4));m=int(np.argmax([q[k::4].mean() for k in range(4)])) if len(B)>8 else 0
     # kekuatan 0..1 dan 8 pita, LAJU kali per detik
@@ -77,7 +80,7 @@ def olah(l,asal=None):
     if asal:sandi(asal,AUD/l['f'])
     # musik game berulang; untuk konser cukup sampai titik ulangnya
     s=json.loads((R/'src/suara/musik.json').read_text()).get(l['f'][6:-4],{}).get('b') if l['f'].startswith('musik-') else None
-    h=periksa(baca(AUD/l['f'],s));l['d']=h['d'];l['bpm']=round(h['bpm']);k=lirik(l['id']);h.update({'l':k} if k else {});(AUD/f"lagu-{l['id']}.json").write_text(json.dumps(h,separators=(',',':')))
+    h=periksa(baca(AUD/l['f'],s),l.get('lambat'));l['d']=h['d'];l['bpm']=round(h['bpm']);k=lirik(l['id']);h.update({'l':k} if k else {});(AUD/f"lagu-{l['id']}.json").write_text(json.dumps(h,separators=(',',':')))
     print(f"{l['id']}: {h['d']:.0f} dtk, {h['bpm']} ketuk/menit, {len(h['b'])} ketukan, puncak {h['p']}")
 
 if __name__=='__main__':
@@ -85,7 +88,7 @@ if __name__=='__main__':
     if A:
         i,f,j,p=A[:4]
         assert re.fullmatch(r'[a-z0-9-]{1,24}',i),'ID hanya huruf kecil, angka, dan tanda hubung'
-        l=dict(id=i,n=j,p=p,ic=A[4] if len(A)>4 else '🎵',f=f'lagu-{i}.mp3');olah(l,f)
+        k=next((q for q in D if q['id']==i),{});l=dict(({'lambat':1} if k.get('lambat') else {}),id=i,n=j,p=p,ic=A[4] if len(A)>4 else '🎵',f=f'lagu-{i}.mp3');olah(l,f)
         k=next((k for k,q in enumerate(D) if q['id']==i),None)
         if k is None:D.append(l)
         else:D[k]=l
