@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.7.1 (23 Desember 2026)
+
+- Misi "Kalahkan 1 Boneka Latihan" sekarang selesai setelah pemain menang melawan boneka. Sejak v2.4.0 kemenangan itu tidak dihitung, jadi pemain baru tertahan di misi kedua.
+
 ## v2.7.0 (23 Desember 2026)
 
 Berteman dan saling membantu.
