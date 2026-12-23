@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.22.2 (24 Desember 2026)
+
+- Akun GM langsung Level 130 dan kelima robot RAKSA terbuka. Diberikan sekali; koin dan progres yang sudah ada tidak berubah.
+
 ## v2.22.1 (24 Desember 2026)
 
 - Perbaikan: jembatan putih ke pintu roket PILAR MAS 1 bisa dilewati lagi. Kaki dudukan roket di tanah menghalangi pemain di ketinggian 102 meter, sehingga tulisan "Masuk ke Roket" tidak pernah muncul.
