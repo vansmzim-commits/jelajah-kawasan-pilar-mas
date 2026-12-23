@@ -3,7 +3,7 @@
    #hud  kiri atas : kartu pemain (ketuk = Karakter) dan pelacak misi
    #mm   kanan atas: peta kecil, tempat, jumlah pemain
    #nav  di kiri peta kecil : Tas, Pet, Misi, Teman, Menu
-   #sos  di bawah peta kecil: Chat, Sapa, Mic
+   #sos  di bawah peta kecil: Chat, Sapa, Mic, Kamera
    #aksi kanan bawah        : tombol yang muncul sesuai keadaan (Naik, Api). Tombol situasi baru cukup dimasukkan ke sini
    HP tegak: #nav dan #sos menurun di tepi kanan. Layar pendek (HP mendatar): semuanya mengecil lewat --t dan --pw/--ph.
    ===================================================================== */
@@ -24,7 +24,7 @@
 #hud #zone,#mmk #zone{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mmk #online{margin:0;font-size:11px;white-space:nowrap;flex:none}#online.on:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:4px}
 #nav,#sos,#aksi{position:fixed;display:flex;gap:6px;z-index:3}
 #nav{top:var(--tp);right:calc(var(--kn) + var(--pw) + 8px)}
-#sos{top:calc(var(--tp) + var(--ph) + 8px);right:var(--kn);min-width:var(--pw)}#sos .ibtn{flex:1;width:auto;min-width:38px}
+#sos{top:calc(var(--tp) + var(--ph) + 8px);right:var(--kn);min-width:var(--pw)}#sos .ibtn{flex:1;width:auto;min-width:38px}#sos .ibtn{font-size:10px}#kamBtn{letter-spacing:-.02em}
 #aksi{right:var(--kn);bottom:16px;flex-direction:row-reverse}#aksi .ibtn{width:64px;height:64px}
 .ibtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:var(--t);height:var(--t);padding:0;border:0;border-radius:12px;background:rgba(10,29,59,.86);color:#fff;font:800 11.5px/1 Nunito,sans-serif;cursor:pointer;touch-action:manipulation}
 .ibtn .ikg{width:22px;height:22px}.ibtn:active{transform:scale(.95)}#nav .ibtn .ikg{color:#ffd76a}
@@ -49,7 +49,7 @@ body.touch{--t:50px;--pw:158px;--ph:112px}body.touch #aksi{right:180px;bottom:30
  #joy{width:112px;height:112px;bottom:16px;left:18px}#knob{width:48px!important;height:48px!important;margin:-24px 0 0 -24px!important;left:50%!important;top:50%!important}
  #run{bottom:16px}#talk{bottom:16px;width:62px;height:62px}#jump{bottom:88px}body.touch #aksi{right:168px;bottom:18px}body.touch #aksi .ibtn{width:52px;height:52px}
  #dlg{bottom:8px;max-height:72vh}body.touch #chat{bottom:12px;left:150px;width:min(300px,calc(100vw - 420px))}}
-@media (max-height:430px){:root,body.touch{--t:42px;--pw:124px;--ph:80px}.ibtn{font-size:9.5px;gap:2px;border-radius:10px}.ibtn .ikg{width:18px;height:18px}#nav,#sos{gap:4px}#sos .ibtn{height:38px}#sos{top:calc(var(--tp) + var(--ph) + 5px)}
+@media (max-height:430px){:root,body.touch{--t:42px;--pw:124px;--ph:80px}.ibtn{font-size:9.5px;gap:2px;border-radius:10px}.ibtn .ikg{width:18px;height:18px}#nav,#sos{gap:4px}#sos .ibtn{height:38px;font-size:9px}#sos{top:calc(var(--tp) + var(--ph) + 5px)}
  #hud{width:200px}#rpgh{padding:5px 9px 6px 5px;gap:8px}.fto{width:38px;height:38px}.fto .lv{font-size:11px;line-height:14px}#rnm{font-size:12.5px}#rkn{font-size:11.5px}#rpgh .rb.en{height:12px;margin-top:3px}#rent{line-height:12px;font-size:9.5px}#rpgh .rb{height:4px;margin-top:3px}#mis{display:none}#mmk{font-size:10px;padding:2px 6px}#mmk #online{font-size:10px}
  #joy{width:92px;height:92px;bottom:10px;left:14px}#knob{width:40px!important;height:40px!important;margin:-20px 0 0 -20px!important}
  #run{bottom:10px;right:12px;width:58px;height:58px;font-size:12px}#talk{bottom:10px;right:78px;width:54px;height:54px;font-size:11px}#jump{bottom:76px;right:18px;width:44px;height:44px}body.touch #aksi{right:140px;bottom:11px}

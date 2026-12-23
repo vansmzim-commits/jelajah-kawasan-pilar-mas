@@ -1,6 +1,6 @@
 # Riwayat versi
 
-## v2.20.0 (23 Desember 2026)
+## v2.21.0 (23 Desember 2026)
 
 Semua menu dan tombol di layar ditata ulang.
 
@@ -12,6 +12,14 @@ Semua menu dan tombol di layar ditata ulang.
 - Semua saklar (waktu, arah misi, pet, permintaan teman, duel, suara, grafik) dikumpulkan di Pengaturan.
 - Emoji di tombol dan judul menu diganti ikon garis yang seragam.
 - Tombol komputer: I Karakter, B Tas, P Pet, M Misi, Esc Menu atau tutup.
+- Tombol Kamera (kunci kamera) berjajar dengan tombol obrolan, dan saklarnya ada di Pengaturan.
+
+## v2.20.0 (23 Desember 2026)
+
+Kamera bisa dikunci.
+
+- Tombol Kamera di layar (atau K di komputer) memilih kamera bebas atau terkunci. Pilihannya juga ada di menu awal dan diingat di perangkat.
+- Saat terkunci, kamera mengikuti pemain dari belakang dan berputar pelan sendiri, dan geseran layar diabaikan. Pemain baru tetap mulai dengan kamera bebas.
 
 ## v2.19.0 (23 Desember 2026)
 
