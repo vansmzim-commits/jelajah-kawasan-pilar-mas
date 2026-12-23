@@ -1,5 +1,12 @@
 # Riwayat versi
 
+## v2.20.0 (23 Desember 2026)
+
+Kamera bisa dikunci.
+
+- Tombol Kamera di layar (atau K di komputer) memilih kamera bebas atau terkunci. Pilihannya juga ada di menu awal dan diingat di perangkat.
+- Saat terkunci, kamera mengikuti pemain dari belakang dan berputar pelan sendiri, dan geseran layar diabaikan. Pemain baru tetap mulai dengan kamera bebas.
+
 ## v2.19.0 (23 Desember 2026)
 
 Letak bangunan di semua peta dirapikan seperti area awal.
