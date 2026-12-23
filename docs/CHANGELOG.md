@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.13.2 (23 Desember 2026)
+
+- Let Your Child's Star Shine (HD Star Course) dikeluarkan dari Mesin Lagu karena bukan lagu. Sekarang ada 11 lagu.
+
 ## v2.13.1 (23 Desember 2026)
 
 - Tiga lagu dikeluarkan dari Mesin Lagu: Air Murni dari Sukabumi, Global Hospitality Sukabumi, dan Potensi Masa Depan Anda. Sekarang ada 12 lagu.
