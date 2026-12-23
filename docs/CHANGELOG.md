@@ -1,6 +1,6 @@
 # Riwayat versi
 
-## v2.25.0 (24 Desember 2026)
+## v2.25.1 (24 Desember 2026)
 
 Perlengkapan Bulan dibuat ulang dengan desain teknologi. Angka kekuatan dan harganya tidak berubah.
 
@@ -8,6 +8,12 @@ Perlengkapan Bulan dibuat ulang dengan desain teknologi. Angka kekuatan dan harg
 - Set Kuasar (Lv 118): baju tempur hitam bersudut dengan tenaga emas di celah pelatnya, helm bersirip, dan perisai empat pelat.
 - 12 senjata baru bentuknya: Pedang Saber Orbit dan Pedang Saber Kuasar (dulu Pedang Plasma Orbit dan Pedang Kuasar), palu berpendorong, busur rel magnet, tongkat reaktor, tongkat lubang hitam, tongkat nano medis, tongkat kubah benih, dan kujang laser.
 - Efek pukulan dan jejak ayunan senjata Bulan memakai warna energinya sendiri: plasma toska dan surya jingga.
+
+## v2.24.1 (24 Desember 2026)
+
+- Memuat ulang halaman tidak lagi mengembalikan pemain ke titik awal. Posisi, arah badan, dan arah kamera terakhir diingat di semua wilayah: kawasan Pilar Mas, Kota Petualang, Dunia Seberang, Pulau Langit, Pangkalan Antariksa, dan Bulan. Berlaku juga saat game memuat versi baru.
+- Kalau halaman dimuat ulang saat berkendara, kendaraannya ikut menunggu di samping pemain. Saat terbang, pemain muncul di tanah terdekat yang tadi dilewati. Saat bertarung atau menjalankan misi robot, pemain kembali ke tempat sebelum pertarungan.
+- Tombol baru di Menu > Pengaturan: Kembali ke titik awal.
 
 ## v2.24.0 (24 Desember 2026)
 

@@ -38,6 +38,7 @@ function pAtur(){return '<h3>Permainan</h3>'+barisAtur('utama','Waktu di dunia',
  +barisAtur('harta','Penunjuk jalan','Panah emas di tanah dan cahaya di tujuan misi',saklar(!RS.arahOff,'arah','','Penunjuk jalan'))
  +barisAtur('kamera','Kunci kamera','Kamera mengikuti dari belakang, layar tidak perlu digeser',saklar(KUNCI,'kamera','','Kunci kamera'))
  +barisAtur('pet','Tampilkan pet','Kalau mati, pet tidak ikut berjalan dan bertarung',saklar(PET_ON,'petshow','','Tampilkan pet'))
+ +barisAtur('utama','Kembali ke titik awal','Posisi terakhirmu diingat. Pakai ini kalau terjepit atau ingin pulang','<button type="button" class="rbtn" data-a="titikawal">Pulang</button>')
  +'<h3>Bersama pemain lain</h3>'+barisAtur('teman','Terima permintaan teman','Pemain lain boleh mengajakmu berteman',saklar(!RS.tmOff,'tmset','','Terima permintaan teman'))
  +barisAtur('duel','Terima ajakan duel','Pemain lain boleh menantangmu',saklar(!RS.duelOff,'duelset','','Terima ajakan duel'))}
 function pTombol(){const t=document.body.classList.contains('touch'),L=t?[['Lingkaran kiri','Jalan'],['LARI','Lari, memakai energi'],['Panah atas','Lompat'],['BICARA','Bicara, lawan monster, buka peti, naik kendaraan'],['Geser layar','Melihat ke segala arah'],['Kamera','Mengunci atau membebaskan kamera'],['Foto pemain','Buka Karakter'],['Teks misi','Buka Misi']]
