@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.11.0 (23 Desember 2026)
+
+Konser Pilar Mas: pertunjukan di Panggung Hiburan dengan lagu yang dipilih pemain.
+
+- Mesin Lagu di depan panggung (atau tombol Pilih lagu konser saat dekat panggung) membuka daftar lagu. Lagu berikutnya bisa diantrekan selagi konser berjalan.
+- Band enam orang: vokalis, gitaris, basis, drummer, pemain keyboard, dan pemain angklung. Gerak band, lampu, layar LED, dan penonton mengikuti ketukan dan kekuatan lagunya.
+- Suasana di sekitar panggung meredup selama konser, lalu ada asap, confetti, dan kembang api di puncak lagu.
+- Tombol 💃 Joget dan 🎥 Kamera konser. Bergerak menghentikan keduanya.
+- Semua pemain online menonton lagu yang sama di detik yang sama. Volume lagu mengikuti jarak ke panggung dan pengaturan Musik latar.
+- Lagu baru ditambah dengan `src/suara/olah_lagu.py`; untuk sementara daftarnya berisi 5 musik game.
+
 ## v2.10.0 (23 Desember 2026)
 
 Semua perlengkapan pemain dibuat ulang, dan tiap bagian bisa ditampilkan atau disembunyikan.

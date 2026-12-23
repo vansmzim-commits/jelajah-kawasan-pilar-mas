@@ -4,12 +4,13 @@ D=os.path.dirname(os.path.abspath(__file__))
 src=open(D+'/base-v0.9.4.html').read()
 rpg=''.join(open(f).read()+'\n' for f in sorted(glob.glob(D+'/rpg/*.js')))
 assert rpg.count('/*MUSIK*/{}')==1;rpg=rpg.replace('/*MUSIK*/{}',json.dumps(json.load(open(D+'/suara/musik.json'))))  # titik loop musik dari suara/olah.py
+assert rpg.count('/*LAGU*/[]')==1;rpg=rpg.replace('/*LAGU*/[]',json.dumps(json.load(open(D+'/suara/lagu.json')),ensure_ascii=False))  # daftar lagu konser dari suara/olah_lagu.py
 def R(old,new,cnt=1):
     global src
     n=src.count(old)
     assert n==cnt,(n,old[:80])
     src=src.replace(old,new)
-R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0,x:window.__job?window.__job():'',b:window.__teman?window.__teman():0,k:DRIVE?MOBIL.indexOf(MBL):0,g:window.__ngk?window.__ngk():0};")
+R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0,x:window.__job?window.__job():'',b:window.__teman?window.__teman():0,k:DRIVE?MOBIL.indexOf(MBL):0,g:window.__ngk?window.__ngk():0,m:window.__konser?window.__konser():0};")
 R("  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}","  rpgAv&&rpgAv(a,dt,t,sp);\n  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}")
 R("const $=id=>document.getElementById(id);","const $=id=>document.getElementById(id);\nvar rpgEv,rpgTick,rpgAv,rpgStudio,rpgLepas,rpgNear,rpgMM,rpgCanRun,rpgSpd,rpgPanelOpen,rpgBusy,rpgSky,MMO=[0,0]; // kait sistem RPG (diisi di bawah)")
 R("[440,945,750,1073]]; //","[440,945,750,1073],[790,338,1045,640],[892,628,912,656],[598,-325,1249,327],[908,320,928,345]]; // + Kota Petualang & jembatannya, Dunia Seberang & jalan gerbang utaranya;")
