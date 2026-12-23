@@ -1,5 +1,5 @@
 /* =====================================================================
-   RAKSA v2.19 — robot tempur yang bisa dinaiki (rancangan sendiri)
+   RAKSA v2.22 — robot tempur yang bisa dinaiki (rancangan sendiri)
    Dua kelas diilhami dua aliran robot terkenal dari Jepang: robot berbentuk
    manusia, dan robot berbentuk hewan yang bersahabat dengan pilotnya.
      GARUDA     manusia, serba bisa, keris energi dan senapan cahaya

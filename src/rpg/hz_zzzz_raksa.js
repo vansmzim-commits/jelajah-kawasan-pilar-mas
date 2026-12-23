@@ -1,5 +1,5 @@
 /* =====================================================================
-   RAKSA v2.19 — robot tempur yang dinaiki: gerak, senjata, musuh raksasa,
+   RAKSA v2.22 — robot tempur yang dinaiki: gerak, senjata, musuh raksasa,
    dan sembilan misi. Bentuk robot: e_model_raksa.js, alien: e_monster_bulan.js.
    Pertarungan di sini langsung (bukan bergiliran), tetapi tetap ramah mata:
    kamera tidak bergoyang, tidak ada kilat putih, dan setiap serangan musuh

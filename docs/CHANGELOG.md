@@ -1,5 +1,38 @@
 # Riwayat versi
 
+## v2.22.0 (23 Desember 2026)
+
+Petualangan Bulan untuk Level 100 ke atas.
+
+- Perjalanan ke Bulan dengan roket PILAR MAS 1: lepas landas, menghindari batu antariksa, mengorbit, lalu mendaratkan kapal sendiri. Bisa dilewati, dan ada penerbangan pulang.
+- Kota Luna Raya di bawah kubah kaca: 16 menara, 8 bangunan layanan, kereta magnet, pelabuhan, tambang helium, ladang surya, dan Hanggar RAKSA. Robot dan drone AI bekerja sendiri di seluruh kota.
+- Lima robot tempur RAKSA yang bisa dinaiki, desain asli game ini: GARUDA, MACAN, BADAK, ELANG, dan GATOTKACA. Bisa ditingkatkan di Lab RAKSA.
+- Sembilan misi robot, 8 jenis alien Nox, dan 3 boss.
+- Cerita Bab 16 sampai 20 dengan 10 warga baru.
+- Level maksimal menjadi 130, 12 senjata baru, serta set armor Orbit (Lv 105) dan Kuasar (Lv 118).
+- Gravitasi rendah, jetpack, helm kaca, dan pemandu LUMI saat berada di Bulan.
+
+## v2.21.0 (23 Desember 2026)
+
+Semua menu dan tombol di layar ditata ulang.
+
+- Satu jendela untuk satu urusan: Karakter, Tas, Pet, Misi, Teman, Panduan, dan Pengaturan. Pet tidak lagi berada di dalam Tas. Dulu sepuluh tab bercampur di satu panel.
+- Tombol Menu membuka halaman berisi semua jendela, toko, layar penuh, dan menu awal.
+- Tas berupa petak barang bergambar dengan rincian di samping. Senjata, armor, ramuan, dan kostum dipisah.
+- Toko memakai tampilan yang sama, dengan halaman beli dan jual terpisah.
+- Layar permainan: kartu pemain dan misi aktif di kiri atas, peta kecil dengan nama tempat dan jumlah pemain online di kanan atas, tombol obrolan di bawahnya, dan satu baris tombol menu. Tombol Naik dan Api hanya muncul bila dapat dipakai.
+- Semua saklar (waktu, arah misi, pet, permintaan teman, duel, suara, grafik) dikumpulkan di Pengaturan.
+- Emoji di tombol dan judul menu diganti ikon garis yang seragam.
+- Tombol komputer: I Karakter, B Tas, P Pet, M Misi, Esc Menu atau tutup.
+- Tombol Kamera (kunci kamera) berjajar dengan tombol obrolan, dan saklarnya ada di Pengaturan.
+
+## v2.20.0 (23 Desember 2026)
+
+Kamera bisa dikunci.
+
+- Tombol Kamera di layar (atau K di komputer) memilih kamera bebas atau terkunci. Pilihannya juga ada di menu awal dan diingat di perangkat.
+- Saat terkunci, kamera mengikuti pemain dari belakang dan berputar pelan sendiri, dan geseran layar diabaikan. Pemain baru tetap mulai dengan kamera bebas.
+
 ## v2.19.0 (23 Desember 2026)
 
 Letak bangunan di semua peta dirapikan seperti area awal.

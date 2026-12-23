@@ -1,5 +1,5 @@
 /* =====================================================================
-   CERITA BULAN v2.19 — warga Luna Raya, toko, dan Bab 16–20 (Lv 100–130).
+   CERITA BULAN v2.22 — warga Luna Raya, toko, dan Bab 16–20 (Lv 100–130).
    Bentuk kota: gz_zzm_bulan.js. Perjalanan: hz_zzzz_bulan.js. Robot dan
    misi tempur: hz_zzzz_raksa.js.
    RS.bl = {v: pernah tiba, s: tempat yang sudah dikenal, m: bit misi selesai,

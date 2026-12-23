@@ -300,8 +300,8 @@ function ksPilih(l){const sm=l==='*';if(!sm&&!LAGUBY[l])return;
 const ksPanelBaru=()=>{if(PANEL&&(PANEL.view||PANEL.tab)==='konser')renderPanel()};
 function pKonser(){const o=KS.on,T=ksT(),baris=(ic,n,s,btn,kl='')=>`<div class="it ${kl}"><span class="ic">${ic}</span><span class="tx"><b>${n}</b><small>${s}</small></span>${btn}</div>`,tb=(a,v,t,g='')=>`<button class="rbtn ${g}" data-a="${a}" data-v="${v}">${t}</button>`;let h='';
  if(!RS.vm)h+=baris('🔇','Musik sedang mati','Nyalakan supaya lagunya terdengar',tb('ksbunyi','','Nyalakan'));
- if(o){const L=LAGUBY[o.l];h+='<h3>🎤 Sedang tampil</h3>'+baris(L.ic,L.n,`${o.sm?'🔁 Putar semua':L.p} · ${o.nick?'pilihan '+esc(o.nick)+' · ':''}sisa ${mmss(L.d-Math.max(0,T))}`,ksBolehHenti()?tb('ksstop','','Hentikan','g'):'','on')}
- h+=`<h3>🎵 ${o?'Pilih lagu berikutnya':'Pilih lagu konser'}</h3><p class="s">${o?o.sm?'Lagu pilihanmu tampil sesudah lagu ini, lalu daftarnya berlanjut dari situ.':'Lagu pilihanmu tampil sesudah lagu ini selesai.':'Band Pilar Mas akan membawakannya. Semua pemain yang online ikut menonton.'}</p>`;
+ if(o){const L=LAGUBY[o.l];h+='<h3>Sedang tampil</h3>'+baris(L.ic,L.n,`${o.sm?'🔁 Putar semua':L.p} · ${o.nick?'pilihan '+esc(o.nick)+' · ':''}sisa ${mmss(L.d-Math.max(0,T))}`,ksBolehHenti()?tb('ksstop','','Hentikan','g'):'','on')}
+ h+=`<h3>${o?'Pilih lagu berikutnya':'Pilih lagu konser'}</h3><p class="s">${o?o.sm?'Lagu pilihanmu tampil sesudah lagu ini, lalu daftarnya berlanjut dari situ.':'Lagu pilihanmu tampil sesudah lagu ini selesai.':'Band Pilar Mas akan membawakannya. Semua pemain yang online ikut menonton.'}</p>`;
  if(LAGU.length>1&&!(o&&o.sm))h+=baris('🔁','Putar semua lagu',`${LAGU.length} lagu bergantian, berulang sampai dihentikan`,KS.lanjut==='*'?tb('kspilih','*','Batal','g'):tb('kspilih','*',!o?'Mainkan':o.h?'Nyalakan':'Berikutnya'),KS.lanjut==='*'?'on':'');
  if(LAGU.length>1&&!o)h+=baris('🎲','Kejutkan aku','Lagunya dipilih secara acak',tb('ksacak','','Mainkan'));
  return h+LAGU.map(L=>baris(L.ic||'🎵',L.n,`${L.p} · ${mmss(L.d)}`,KS.lanjut===L.id?tb('kspilih',L.id,'Batal','g'):tb('kspilih',L.id,o?'Berikutnya':'Mainkan'),KS.lanjut===L.id?'on':'')).join('')}

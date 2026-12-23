@@ -1,5 +1,5 @@
 /* =====================================================================
-   PERJALANAN KE BULAN v2.19 — lanjutan peluncuran PILAR MAS 1.
+   PERJALANAN KE BULAN v2.22 — lanjutan peluncuran PILAR MAS 1.
    1 pembakaran menuju Bulan, 2 jelajah 3 hari (hindari batu antariksa),
    3 mendekati Bulan, 4 mendarat sendiri di Luna Raya, lalu berjalan keluar.
    Tidak ada tahap yang bisa gagal total; hasilnya hanya memengaruhi hadiah.

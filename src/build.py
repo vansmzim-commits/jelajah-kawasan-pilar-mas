@@ -118,7 +118,7 @@ R(" {const d=Math.hypot(p.x-CAT.g.position.x"," if(PET_ON&&CATON){const d=Math.h
 R("const mpStatus=t=>{$('mpst').textContent=t};","const mpStatus=t=>{$('mpst').textContent=t;const sv=$('srv');if(sv)sv.classList.toggle('off',/belum bisa|Gagal|terputus/.test(t))};")
 R("MP.code=cleanCode(localStorage.getItem('pilarmas-room'))","MP.code='' /* v1.1: satu server untuk semua pemain */")
 R("$('rcode').addEventListener('change',","if(0)$('rcode').addEventListener('change',")
-R("el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online · room ${MP.code||'umum'}`:''}","el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online`:'';const sc=$('scount'),sv=$('srv');if(sc)sc.textContent=MP.ch?`👥 ${MP.av.size+1} online`:'–';if(sv)sv.classList.toggle('on',!!MP.ch)}")
+R("el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online · room ${MP.code||'umum'}`:''}","el.textContent=MP.ch?`${MP.av.size+1} online`:'';const sc=$('scount'),sv=$('srv');if(sc)sc.textContent=MP.ch?`👥 ${MP.av.size+1} online`:'–';if(sv)sv.classList.toggle('on',!!MP.ch)}")
 R("mpStatus('Masuk room “'+(code||'umum')+'”…')","mpStatus('Menyambungkan ke server…')")
 R("mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka link game ini dengan kode room yang sama akan muncul di dunia yang sama'+(MP.p2p?' (butuh beberapa detik untuk saling menemukan).':'.'))","mpStatus('Tersambung. Semua pemain otomatis masuk dunia yang sama'+(MP.p2p?' (teman muncul dalam beberapa detik).':'.'))")
 # v2.6: daratan Pulau Langit (z < -1000) ditentukan src/rpg/gz_zzlangit.js
@@ -149,6 +149,16 @@ R("cp.set(p.x+Math.sin(yaw)*Math.cos(pitch)*camD,p.y+1.6+(window.__camY||0)+Math
 R("cam.position.lerp(cp,Math.min(1,dt*GSR.v));","cam.position.lerp(cp,Math.min(1,dt*(GSR.v+Math.max(0,k-1.1)*60)));")
 R("p.z+GSR.z)}\n","p.z+GSR.z);KDG+=(k-pitch-KDG)*Math.min(1,dt*GSR.v);if(KDG>1e-4)cam.rotateX(Math.min(KDG,Math.max(0,1.48-Math.atan2(p.y+1.6+(window.__camY||0)+GSR.y-cam.position.y,Math.hypot(p.x+GSR.x-cam.position.x,p.z+GSR.z-cam.position.z)))))}else KDG=0;\n")
 R("seret mouse putar kamera","seret mouse lihat ke segala arah")
+# v2.21: tombol Menu membuka jendela menu (h_menu.js), menu awal dibuka dari sana; tulisan tombol mic tidak menimpa ikonnya
+R("$('menuBtn').addEventListener('click',openMenu);","")
+R("b.textContent='🎤 Mic ON';","b.lastChild.textContent='Nyala';")
+R("b.textContent=on?'🎤 Mic ON':'🔇 Mic OFF'","b.lastChild.textContent=on?'Nyala':'Mati'")
+# gaya tombol HUD lama; sekarang di rpg/j_layout.js
+src,n=re.subn(r"^#menuBtn\{position:fixed.*\n|^#waveBtn,#chatBtn,#micBtn\{position:fixed.*\n|^#chatBtn\{top:298px\}.*\n|^@media\(max-width:600px\)\{#menuBtn.*\n","",src,flags=re.M);assert n==4,n
+# v2.20: kunci kamera (src/rpg/j_kunci.js)
+R("if(!drag||drag.id!==e.pointerId)return;yaw-=","if(!drag||drag.id!==e.pointerId)return;if(window.__kunciTick&&KUNCI){__kunciGeser(e.clientX-drag.x,e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY;return}yaw-=")
+R("else if(!(rpgBusy&&rpgBusy())){camHit(p);","else if(!(rpgBusy&&rpgBusy())){if(KUNCI)__kunciTick(dt,l>0.1);camHit(p);")
+R("seret mouse lihat ke segala arah","seret mouse lihat ke segala arah · K kunci kamera")
 import re;VER=re.search(r'id="load">v(\d+\.\d+\.\d+)',src).group(1)
 R("<title>Jelajah Kawasan Pilar Mas</title>\n","<title>Jelajah Kawasan Pilar Mas</title>\n<script>\n"+open(D+'/pembaruan.js').read().replace('@VERSI@',VER)+"</script>\n")
 # v2.19: peta kecil = potret game dari atas (px foto u 163,5..1066,5 dan v 83,5..793,8), disimpan di dalam halaman

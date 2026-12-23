@@ -1,5 +1,5 @@
 /* =====================================================================
-   MODEL ALIEN BULAN v2.19 — musuh Lv 100–130. Kaum Nox berkulit ungu tua
+   MODEL ALIEN BULAN v2.22 — musuh Lv 100–130. Kaum Nox berkulit ungu tua
    dengan pendar hijau toska, dan mesin tambang yang mereka bajak.
    Alat pahatnya di e_model.js. Model yang sama dipakai dalam ukuran raksasa
    saat dilawan dengan robot RAKSA.

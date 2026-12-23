@@ -71,13 +71,9 @@ function tmPulang(){const b=TM.back;if(!b)return;if(!tmBisa()){SFX.fail();return
 function tmMenang(ex){if(!TM.tolong||TM.tolong!==B)return;TM.tolong=null;RS.st.tolong=(RS.st.tolong||0)+1;ex.push('💚 Menolong teman')}
 
 /* ---------- tombol ---------- */
-{const b=document.createElement('button');b.id='temanBtn';b.className='card';b.type='button';b.innerHTML='<span class="dot"></span>';document.body.appendChild(b);b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();openPanel('teman')});
- const h=document.createElement('button');h.id='bTmn';h.type='button';h.hidden=true;BUI.appendChild(h);h.addEventListener('click',e=>{e.stopPropagation();if(B&&!B.D&&!B.over&&!TM.h)tmPanggil(B.m)});
- const st=document.createElement('style');st.textContent=`#temanBtn{position:fixed;color:#fff;cursor:pointer;background:linear-gradient(135deg,#15803d,#22a55a);border-color:#bbf7d0}
-#temanBtn .dot{display:none;position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;box-sizing:border-box;padding:0 4px;border-radius:9px;background:#0f5132;border:2px solid #fff;font:900 10px/14px Nunito,sans-serif;text-align:center}#temanBtn .dot.on{display:block}#temanBtn .dot.baru{background:#ef4444}
-body.tl #temanBtn{display:none!important}
-#bTmn{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(max(10px,env(safe-area-inset-top)) + 48px);pointer-events:auto;font:900 12px Nunito,sans-serif;padding:8px 14px;border-radius:20px;border:2px solid #bbf7d0;background:#15803d;color:#fff;min-height:40px;cursor:pointer}#bTmn[hidden]{display:none}#bTmn:disabled{opacity:.75;cursor:default}
-#rpg .tmb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none}`;document.head.appendChild(st)}
+{const h=document.createElement('button');h.id='bTmn';h.type='button';h.hidden=true;BUI.appendChild(h);h.addEventListener('click',e=>{e.stopPropagation();if(B&&!B.D&&!B.over&&!TM.h)tmPanggil(B.m)});
+ const st=document.createElement('style');st.textContent=`#bTmn{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(max(10px,env(safe-area-inset-top)) + 48px);pointer-events:auto;font:900 12px Nunito,sans-serif;padding:8px 14px;border-radius:20px;border:2px solid #bbf7d0;background:#15803d;color:#fff;min-height:40px;cursor:pointer}#bTmn[hidden]{display:none}#bTmn:disabled{opacity:.75;cursor:default}
+`;document.head.appendChild(st)}
 function tmTombol(){const n=tmOnline().length,q=TM.minta.size,d=$('temanBtn').querySelector('.dot');if(d){d.textContent=q||n||'';d.classList.toggle('on',q+n>0);d.classList.toggle('baru',q>0)}
  const h=$('bTmn'),ada=!!B&&!B.D&&!B.m.d.train&&!B.over&&n>0;h.hidden=!ada;if(ada){h.disabled=!!TM.h;h.textContent=TM.h?'📣 Teman dipanggil':'🆘 Panggil teman'}}
 
@@ -111,19 +107,18 @@ function tmTick(paksa){const w=jamD();if(!paksa&&w-TM.t<0.25)return;TM.t=w;let s
  if(simpan)rsave();tmTombol();tmKartu();
  if(PANEL&&(PANEL.view||PANEL.tab)==='teman'&&tmSig()!==TM.sig)renderPanel()}
 
-/* ---------- tab Teman di Tas ---------- */
+/* ---------- halaman Teman ---------- */
 const tmSig=()=>[...TM.on].map(([i,a])=>[i,a.nick,tmBaca(a).l,tmBaca(a).n,tmTeman(i)?tmKabar(a):'',TM.minta.has(i),TM.ingin.has(i)].join()).join('|')+RS.tm.l.length+(TM.h?1:0)+(MP.ch?1:0)+(MP.av?MP.av.size:0);
 function pTeman(){TM.sig=tmSig();const L=RS.tm.l.slice().sort((a,b)=>TM.on.has(b.i)-TM.on.has(a.i)||b.t-a.t),on=tmOnline().length,lain=[...TM.on].filter(([i])=>!tmTeman(i)&&!TM.minta.has(i)),lama=(MP.av?MP.av.size:0)-TM.on.size;
  const baris=(ic,n,s,btn,kl='')=>`<div class="it ${kl}"><span class="ic">${ic}</span><span class="tx"><b>${n}</b><small>${s}</small></span><span class="tmb">${btn}</span></div>`,tb=(a,v,t,g,x='')=>`<button class="rbtn ${g}" data-a="${a}" data-v="${v}" ${x}>${t}</button>`;
- let h='';if(TM.minta.size)h+='<h3>👋 Ingin berteman denganmu</h3>'+[...TM.minta].map(([i,q])=>baris('🧒',esc(q.n)+' · Lv '+q.l,'Terima kalau kamu mengenalnya',tb('tmtolak',i,'Tolak','g')+tb('tmya',i,'Terima','')) ).join('');
- h+=`<h3>👫 Temanmu (${on} online dari ${L.length})</h3>`;
+ let h='';if(TM.minta.size)h+='<h3>Ingin berteman denganmu</h3>'+[...TM.minta].map(([i,q])=>baris('🧒',esc(q.n)+' · Lv '+q.l,'Terima kalau kamu mengenalnya',tb('tmtolak',i,'Tolak','g')+tb('tmya',i,'Terima','')) ).join('');
+ h+=`<h3>Temanmu (${on} online dari ${L.length})</h3>`;
  if(on)h+=baris('🆘',TM.h?'Teman-temanmu sudah dipanggil':'Butuh bantuan?',TM.h?'Tunggu sebentar, mereka bisa langsung datang':'Semua teman yang online mendapat panggilan dan bisa langsung datang',tb('tmpanggil','',TM.h?'Dipanggil ✓':'Panggil','',TM.h?'disabled':''));
  if(TM.back)h+=baris('↩️','Kembali ke tempat semula','📍 '+esc(TM.back.n),tb('tmpulang','','Kembali','g'));
  h+=L.length?L.map(f=>{const a=TM.on.get(f.i),m=a&&tmLawan(a),y=TM.hapus===f.i;return baris(a?'🟢':'⚪',esc(f.n)+' · Lv '+(+f.l||1),a?esc(tmKabar(a)):'Terakhir online '+tmLalu(f.t),tb('tmhapus',f.i,y?'Yakin hapus?':'Hapus',y?'yk':'g')+(a?tb('tmdatang',f.i,m?'💚 Bantu':'Datang',''):''),a?'on':'')}).join(''):'<p class="s">Belum punya teman. Ajak pemain yang sedang online di bawah ini, atau dekati pemain lain lalu tekan <b>AJAK</b>.</p>';
- h+='<h3>🌍 Pemain lain yang online</h3>'+(lain.length?lain.map(([i,a])=>{const v=tmBaca(a),q=TM.ingin.has(i);return baris('🧒',esc(a.nick)+' · Lv '+v.l,q?'Menunggu jawabannya':v.n?'Tidak menerima permintaan teman':'Bisa diajak berteman',tb('tmajak',i,q?'Terkirim ✓':'+ Teman','',q||v.n?'disabled':''))}).join(''):`<p class="s">${!MP.ch?'Belum tersambung ke multiplayer.':on?'Semua pemain yang online sudah jadi temanmu.':'Belum ada pemain lain yang online. Bagikan link game ke temanmu.'}</p>`);
+ h+='<h3>Pemain lain yang online</h3>'+(lain.length?lain.map(([i,a])=>{const v=tmBaca(a),q=TM.ingin.has(i);return baris('🧒',esc(a.nick)+' · Lv '+v.l,q?'Menunggu jawabannya':v.n?'Tidak menerima permintaan teman':'Bisa diajak berteman',tb('tmajak',i,q?'Terkirim ✓':'+ Teman','',q||v.n?'disabled':''))}).join(''):`<p class="s">${!MP.ch?'Belum tersambung ke multiplayer.':on?'Semua pemain yang online sudah jadi temanmu.':'Belum ada pemain lain yang online. Bagikan link game ke temanmu.'}</p>`);
  if(lama>0)h+=`<p class="s">${lama} pemain lain belum bisa diajak berteman karena memakai game versi lama atau akun yang sama.</p>`;
- return h+`<h3>Pengaturan</h3>`+baris(RS.tmOff?'🔕':'🔔','Terima permintaan teman: '+(RS.tmOff?'mati':'nyala'),'Kalau mati, pemain lain tidak bisa mengajakmu berteman.',tb('tmset','',RS.tmOff?'Nyalakan':'Matikan','g'))+
- `<p class="s">Hanya teman yang bisa langsung datang ke tempatmu. Daftar teman ikut tersimpan di akunmu.</p>`}
+ return h+'<p class="s">Hanya teman yang bisa langsung datang ke tempatmu. Daftar teman ikut tersimpan di akunmu.</p>'}
 function tmAct(a,v){if(a!=='tmhapus')TM.hapus=null;
  if(a==='tmdatang')return tmDatang(v);if(a==='tmpulang')return tmPulang();
  if(a==='tmhapus'){if(TM.hapus!==v){TM.hapus=v;TM.hapusT=performance.now();SFX.click()}else{if(performance.now()-TM.hapusT<450)return;TM.hapus=null;SFX.click();tmHapus(v)}}

@@ -1,5 +1,5 @@
 /* =====================================================================
-   BULAN v2.19 — Kota Luna Raya dan permukaan Bulan untuk Level 100–130
+   BULAN v2.22 — Kota Luna Raya dan permukaan Bulan untuk Level 100–130
    Wilayah terpisah di timur Pulau Langit (x 625..1175, z -1625..-1175),
    lantai y = 0 seperti dunia lain. Bentuk kota baru dibangun saat pemain
    pertama kali menuju Bulan (bulanBangun), jadi tidak memperlambat pembukaan
