@@ -11,6 +11,10 @@ Naga Limbah jadi tunggangan terbang khusus GM.
 - Hanya akun GM yang sesinya diterima server akun yang bisa memakainya. Boss Naga Limbah di sarangnya tetap ada.
 - Tombol Naik/Turun pet tidak lagi menutupi tombol Teman.
 
+## v2.7.1 (23 Desember 2026)
+
+- Misi "Kalahkan 1 Boneka Latihan" sekarang selesai setelah pemain menang melawan boneka. Sejak v2.4.0 kemenangan itu tidak dihitung, jadi pemain baru tertahan di misi kedua.
+
 ## v2.7.0 (23 Desember 2026)
 
 Berteman dan saling membantu.
