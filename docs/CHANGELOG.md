@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.8.0 (23 Desember 2026)
+
+Naga Limbah jadi tunggangan terbang khusus GM. Nomor 2.6 dan 2.7 disediakan untuk server main bareng (PR 35) dan fitur berteman (PR 37).
+
+- Model naga baru yang lebih detail (`src/rpg/e_model_pet_naga.js`): sisik, tanduk beruas, rahang yang membuka, sayap dua sendi, ekor empat ruas, perhiasan emas, dan pelana zamrud.
+- Terbang sampai 130 m (`src/rpg/hz_zterbang.js`). Komputer: Spasi naik, C turun, Shift lebih cepat, F api, R mendarat dan turun. HP: tombol Naik, Turun, dan Api.
+- Semburan api hijau menyapu kiri dan kanan. Monster biasa yang terkena hilang 45 detik tanpa memberi XP atau koin; boss tidak terpengaruh.
+- Naga ikut menyembur saat membantu bertarung, dan pemain lain dengan versi ini bisa melihatnya.
+- Hanya akun GM yang sesinya diterima server akun yang bisa memakainya. Boss Naga Limbah di sarangnya tetap ada.
+
 ## v2.5.2 (23 Desember 2026)
 
 - Kalau pemain memilih sendiri mode grafik Tinggi, ketajaman gambar tidak lagi diturunkan otomatis.

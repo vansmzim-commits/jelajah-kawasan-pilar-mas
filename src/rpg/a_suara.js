@@ -39,7 +39,7 @@ const SFX={coin:()=>bunyi('koin',{v:0.55}),hit:()=>bunyi('pukul',{acak:0.08}),cr
  magic:()=>bunyi('sihir',{v:0.7}),win:()=>jingle('misi',2.6),lvl:()=>jingle('level',3),menang:()=>jingle('menang',4.5),kalah:()=>jingle('kalah',4),
  buy:()=>bunyi('beli',{v:0.8}),chest:()=>bunyi('peti',{v:0.9}),click:()=>bunyi('klik',{v:0.5}),fail:()=>bunyi('gagal',{v:0.7}),benar:()=>bunyi('benar',{v:0.8}),
  petir:()=>bunyi('petir'),lenyap:()=>bunyi('lenyap'),tempa:()=>bunyi('tempa',{v:0.8}),pakai:()=>bunyi('pakai',{v:0.7}),makan:()=>bunyi('makan',{v:0.8}),
- pet:id=>bunyi({mochi:'meong',bobo:'guk',poni:'ringkik',dino:'dino'}[id]||'meong',{v:0.8,acak:0.06})};
+ pet:id=>id==='naga'?bunyi('raung',{v:0.7,acak:0.05}):bunyi({mochi:'meong',bobo:'guk',poni:'ringkik',dino:'dino'}[id]||'meong',{v:0.8,acak:0.06})};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#dlg button,#start button,#start summary');if(b)SFX.click()},true);
 
 /* ---------- musik ---------- */
@@ -76,7 +76,7 @@ function suaraTick(dt,p,moving,fast){if(!AC||AC.state!=='running')return;
  if(jalan&&swim&&!wasS)bunyi('cebur',{v:0.8});wasS=swim;
  if(jalan&&!swim&&wasG&&!onG&&vy>3)bunyi('lompat',{v:0.5});wasG=onG;
  if(jalan&&moving&&d<3){if(swim){if((renT-=dt)<=0){renT=fast?0.6:0.95;bunyi('renang',{v:0.55,acak:0.08})}}
-  else if(onG){jrkS+=d;if(jrkS>(RIDE.on?2.3:fast?3.9:2.5)){jrkS=0;const[a,b]=P2(p.x,p.z);if(RIDE.on)bunyi('tapak',{v:0.5,r:petP().id==='dino'?0.62:1,acak:0.1});else bunyi(p.y>0.05||diKota(p)&&p.z>-92||inStreet(a,b)&&p.z>-150?'langkah-batu':'langkah-rumput',{v:fast?0.42:0.3,acak:0.1})}}}
+  else if(onG){jrkS+=d;if(jrkS>(RIDE.on?2.3:fast?3.9:2.5)){jrkS=0;const[a,b]=P2(p.x,p.z);if(RIDE.on)bunyi('tapak',{v:0.5,r:petP().id==='naga'?0.5:petP().id==='dino'?0.62:1,acak:0.1});else bunyi(p.y>0.05||diKota(p)&&p.z>-92||inStreet(a,b)&&p.z>-150?'langkah-batu':'langkah-rumput',{v:fast?0.42:0.3,acak:0.1})}}}
  else jrkS=1.6;
  if((sT+=dt)<0.2)return;const e=sT;sT=0;
  // musik: tempur langsung, pindah tempat menunggu 1,5 detik supaya tidak bolak-balik
