@@ -75,7 +75,7 @@ function axEfek(T,dt,d){const ac=(n)=>(Math.random()-.5)*2*n;RK.puff+=dt;if(d>52
 
 /* ---------- menjauhkan pemain dari api ---------- */
 function axTribun(p,pesan){p.set(AXB.tribun[0]-3+Math.random()*4,0,AXB.tribun[1]-6+Math.random()*12);p.y=groundAt(p.x,p.z,9);vy=0;yaw=Math.atan2(p.x-PX,p.z-PZ);pl.rotation.y=yaw+Math.PI;if(PET_ON&&!RIDE.on){const o=petObj();o.g.position.set(p.x+1.2,p.y,p.z+1)}if(pesan)toast('🧯 Area dikosongkan','Kamu dipindahkan ke Tribun Penonton yang aman');window.__mpSend&&window.__mpSend(true)}
-function axAman(T,p){if(RK.naik||DRIVE||FLY||NG.air||B||ACT)return;const dk=p.y>90&&Math.hypot(p.x-AXB.menara[0],p.z-AXB.menara[1])<20;if(dk?T>-25&&T<104:T>-9&&T<104&&Math.hypot(p.x-PX,p.z-PZ)<50)axTribun(p,true)}
+function axAman(T,p){if(RK.naik||BLJ.on||DRIVE||FLY||NG.air||B||ACT)return;const dk=p.y>90&&Math.hypot(p.x-AXB.menara[0],p.z-AXB.menara[1])<20;if(dk?T>-25&&T<104:T>-9&&T<104&&Math.hypot(p.x-PX,p.z-PZ)<50)axTribun(p,true)}
 
 /* ---------- lift, naik roket, uji mesin ---------- */
 const AXK_=(()=>{const e=document.createElement('div');e.id='axGelap';document.body.appendChild(e);return e})();
@@ -160,7 +160,7 @@ function axTick(dt,t){const p=pl.position,T=axWaktu(),jr=axJarak(p);RK.d=Math.hy
  // gravitasi ringan di dalam kubah
  if(!onG&&!FLY&&!DRIVE&&!B&&!NG.air&&!RK.naik&&Math.hypot(p.x-AXB.kubah[0],p.z-AXB.kubah[1])<AXB.kubah[2]-1)vy+=16.4*dt;
  if(RK.kam&&RK.kp&&Math.hypot(p.x-RK.kp.x,p.z-RK.kp.z)>.6){RK.kam=false;axHud()}
- if(started&&playing&&!RS.v216){RS.v216=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🚀 BARU! Pangkalan Antariksa',`Roket <b>PILAR MAS 1</b> setinggi 124 meter berdiri di sebelah barat Pilar Mas! Ikuti jalan depan ke arah barat sampai gerbang roket.<br>Ikuti <b>Program Astronot</b>, tonton peluncuran, lalu terbang mengitari Bumi. Semua level boleh ikut.${RS.lv>=MAXLV?'<br>🌙 Untukmu yang sudah Level 100, <b>Bab 15</b> juga sudah terbuka.':''}`,[{t:'Ayo ke sana! 🚀',p:1}]))}}
+ if(started&&playing&&!RS.v216){RS.v216=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🚀 BARU! Pangkalan Antariksa',`Roket <b>PILAR MAS 1</b> setinggi 124 meter berdiri di sebelah barat Pilar Mas! Ikuti jalan depan ke arah barat sampai gerbang roket.<br>Ikuti <b>Program Astronot</b>, tonton peluncuran, lalu terbang mengitari Bumi. Semua level boleh ikut.${RS.lv>=LVBULAN?'<br>🌙 Untukmu yang sudah Level 100, <b>Bab 15</b> juga sudah terbuka.':''}`,[{t:'Ayo ke sana! 🚀',p:1}]))}}
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);axTick(dt,t)}}
 {const f=rpgBusyF;rpgBusyF=function(){return f()||!!RK.naik||!!RK.mini}}
 {const f=rpgNearF;rpgNearF=function(p){if(RK.naik||RK.mini){near=null;return}f(p)}}

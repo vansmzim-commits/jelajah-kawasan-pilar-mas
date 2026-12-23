@@ -7,7 +7,7 @@
      Reruntuhan Emas Lv 80–90  Rimba Bintang  Lv 90–100
    Naiknya lewat Gerbang Langit di utara Desa Cahaya.
    ===================================================================== */
-const LGC=[65,-1300],diLgt=p=>p.z<-1000;
+const LGC=[65,-1300],diLgt=p=>p.z<-1000&&p.x<400;
 // a,b: rentang level · w: warna · sky: [atas, tengah, cakrawala, kuat matahari, bintang]
 const PUL=[
  {id:'taman',n:'Taman Sakura',ic:'🌸',a:60,b:70,x:-70,z:-1175,r:82,c:0xf9a8d4,mm:'#7cc46a',sub:'Bunga berguguran di atas awan',sky:[0x3c86ea,0x9fd2ff,0xffe3ea,1,0],tn:[0x6fae4e,0x8ac65f,0x557f3c],bt:[0x9a7a5c,0x6d5442,0x5d7f45]},
@@ -301,6 +301,6 @@ let KLT=0;
 /* ---------- peta kecil & zona ---------- */
 {const f=benuaMM;benuaMM=function(){const p=pl.position;if(!diLgt(p))return f();const[a,b]=P2(p.x,p.z);MMO[0]=a-QX-180-158/k;MMO[1]=b-QY-100-123/k;const X=x=>mx(P2(x,0)[0]),Y=z=>my(P2(0,z)[1]);mg.fillStyle='#b9dcf5';mg.fillRect(0,0,328,258);mg.fillStyle='rgba(255,255,255,.5)';[[-120,-1300],[250,-1300],[70,-1120],[-20,-1540],[330,-1500],[330,-1100],[-190,-1080]].forEach(([x,z])=>{mg.beginPath();mg.ellipse(X(x),Y(z),46,16,0,0,7);mg.fill()});
   mg.strokeStyle='#f3ead6';mg.lineWidth=6;JBT.forEach(j=>{mg.beginPath();mg.moveTo(X(j[0]),Y(j[1]));mg.lineTo(X(j[2]),Y(j[3]));mg.stroke()});PUL.forEach(P=>{mg.fillStyle=P.mm;mg.strokeStyle='#fff';mg.lineWidth=2.5;mg.beginPath();for(let i=0;i<=40;i++){const q=i/40*6.2832,r=tepiP(P,q);mg.lineTo(X(P.x+Math.sin(q)*r),Y(P.z+Math.cos(q)*r))}mg.fill();mg.stroke()});
-  mg.strokeStyle='#f3ead6';mg.lineWidth=3.5;JLL.forEach(([a,b,c,d])=>{mg.beginPath();mg.moveTo(X(a),Y(b));mg.lineTo(X(c),Y(d));mg.stroke()});HUNT.forEach(H=>{if(H.z>-1000)return;mg.strokeStyle='#fff';mg.lineWidth=2;mg.beginPath();mg.arc(X(H.x),Y(H.z),9,0,7);mg.stroke()});TP.forEach(T=>{if(T.z<-1000)dot(T.x,T.z,RS.tp.includes(T.id)?'#38bdf8':'#94a3b8',5,'#fff')});return true}}
+  mg.strokeStyle='#f3ead6';mg.lineWidth=3.5;JLL.forEach(([a,b,c,d])=>{mg.beginPath();mg.moveTo(X(a),Y(b));mg.lineTo(X(c),Y(d));mg.stroke()});HUNT.forEach(H=>{if(!diLgt(H))return;mg.strokeStyle='#fff';mg.lineWidth=2;mg.beginPath();mg.arc(X(H.x),Y(H.z),9,0,7);mg.stroke()});TP.forEach(T=>{if(T.z<-1000)dot(T.x,T.z,RS.tp.includes(T.id)?'#38bdf8':'#94a3b8',5,'#fff')});return true}}
 {const z=(n,s,x,y,r)=>ZONES.push([n,s,...P2(x,y),r/S]);HUNT.slice(-4).forEach(H=>z(H.nm,'Tempat berburu Lv '+H.a+'–'+H.b,H.x,H.z,12));LAIRS.slice(-4).forEach(L=>z(L.nm,'Sarang '+MT[L.t].n+' · Lv '+MT[L.t].lv,L.x,L.z,16));z('Gerbang Langit','Jalan ke Pulau Langit · Lv 60+',GL0[0],GL0[1],8);PUL.forEach(P=>z(P.n,P.sub,P.x,P.z,P.r))}
 window.__langit={PUL,JBT,naikLangit,turunLangit,turunTerbang,LGROUP,PLJ,langitDarat,GL0,LIN};

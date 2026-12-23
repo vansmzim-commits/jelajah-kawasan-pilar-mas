@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.22.0 (23 Desember 2026)
+
+Petualangan Bulan untuk Level 100 ke atas.
+
+- Perjalanan ke Bulan dengan roket PILAR MAS 1: lepas landas, menghindari batu antariksa, mengorbit, lalu mendaratkan kapal sendiri. Bisa dilewati, dan ada penerbangan pulang.
+- Kota Luna Raya di bawah kubah kaca: 16 menara, 8 bangunan layanan, kereta magnet, pelabuhan, tambang helium, ladang surya, dan Hanggar RAKSA. Robot dan drone AI bekerja sendiri di seluruh kota.
+- Lima robot tempur RAKSA yang bisa dinaiki, desain asli game ini: GARUDA, MACAN, BADAK, ELANG, dan GATOTKACA. Bisa ditingkatkan di Lab RAKSA.
+- Sembilan misi robot, 8 jenis alien Nox, dan 3 boss.
+- Cerita Bab 16 sampai 20 dengan 10 warga baru.
+- Level maksimal menjadi 130, 12 senjata baru, serta set armor Orbit (Lv 105) dan Kuasar (Lv 118).
+- Gravitasi rendah, jetpack, helm kaca, dan pemandu LUMI saat berada di Bulan.
+
 ## v2.21.0 (23 Desember 2026)
 
 Semua menu dan tombol di layar ditata ulang.
