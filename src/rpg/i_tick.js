@@ -31,10 +31,11 @@ function rpgNearF(p){if(ACT||DRIVE||FLY||B)return;let best=null,bd_=9;for(const 
  MONS.forEach(m=>{if(m.dead)return;const d=Math.hypot(m.g.position.x-p.x,m.g.position.z-p.z),r=m.d.boss?5.5:m.static?2.4:3.2;if(d<r&&d<bd_){bd_=d;best=m}});
  CHESTS.forEach((c,i)=>{if(RS.chests.includes(i))return;const d=Math.hypot(c.x-p.x,c.z-p.z);if(d<2.4&&d<bd_){bd_=d;best={name:'Peti Harta',verb:'Buka ',btn:'BUKA',talk:()=>openChest(i)}}});
  if(BOARD){const d=Math.hypot(BOARD.x-p.x,BOARD.z-p.z);if(d<2.6&&d<bd_){bd_=d;best=BOARDO}}
- if(!best){if(!near||near===CAT)near=duelNear(p)||near;return}let dn=99;if(near&&near!==CAT){const q=near.g?near.g.position:near.at;if(q)dn=Math.hypot(q.x-p.x,q.z-p.z)}if(bd_<dn)near=best}
+ if(!best){if(!near||near===CAT)near=duelNear(p)||near;return}let dn=99;if(near&&near.jarak)dn=near.jarak(p);else if(near&&near!==CAT){const q=near.g?near.g.position:near.at;if(q)dn=Math.hypot(q.x-p.x,q.z-p.z)}if(bd_<dn)near=best}
 
 /* ---------- peristiwa dari game ---------- */
 function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTimeout(storyCheck,50)}
+ else if(k==='klakson'){klakson(v);return}else if(k==='tabrak'){benturan(v);return}
  else if(k==='item'){gainXP(8);SFX.coin()}else if(k==='quiz'){SFX.benar();gainXP(10)}
  else if(k==='jajan'){const e=enJajan(v);SFX.makan();addEn(e);gainXP(5);RS.st.jajan++;daily('jajan');floatTxt('+'+e+' ⚡','#4ade80')}
  else if(k==='zone'){if(!v)return;if(!RS.zones.includes(v)){RS.zones.push(v);gainXP(15);achCheck()}RS.daily.zs=RS.daily.zs||[];if(!RS.daily.zs.includes(v)){RS.daily.zs.push(v);daily('zone')}}
@@ -43,7 +44,7 @@ function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTime
 
 /* ---------- pembaruan per bingkai ---------- */
 const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=false,tiredT=0;const lp=new THREE.Vector3();
-function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);benuaTick(dt,t,p);duelTick();petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);kilauTick(dt);if(trainCD>0)trainCD-=dt;
+function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);benuaTick(dt,t,p);duelTick();petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);kilauTick(dt);kendaraanTick();if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
   popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;RS.bab=0;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Ikuti <b>panah emas di tanah</b> untuk menemui <b>Kapten Raka</b> dan jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
  if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
@@ -97,5 +98,5 @@ function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(40,10+3*n);addK
 /* ---------- sambungkan ---------- */
 rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;rpgSky=benuaSky;
 dailyInit();eqRefresh();cosRefresh();hudR();
-window.__rpg={KISAH,ARAH,kisahCek,kisahKini,langkah:()=>RS.al,tuju:()=>ARAH.t,jalur:()=>ARAH.L,panggil,KSB,xpMon,WG,bangunW,tampilW,GFX,terapGfx,PT,JR,ptk,GC,monMesh,monIsi,petMesh,kulit,MT,jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
+window.__rpg={KISAH,ARAH,kisahCek,kisahKini,langkah:()=>RS.al,tuju:()=>ARAH.t,jalur:()=>ARAH.L,panggil,KSB,xpMon,WG,bangunW,tampilW,GFX,terapGfx,PT,JR,ptk,GC,monMesh,monIsi,petMesh,kulit,MT,jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,MOBIL,mbl:()=>DRIVE&&MBL,carTabrak,near:()=>near,MPav:()=>MP.av,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
 }

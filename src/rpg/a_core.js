@@ -90,7 +90,7 @@ const ACH=[
  ['boss','Penakluk Raja Gumpal','🏆','Kalahkan Raja Gumpal',()=>RS.st.boss>=1],
  ['duta','Duta Kawasan','🎖️','Selesaikan 5 misi divisi',()=>MIS.every(m=>ST[m.id].s===2)],
  ['renang','Ikan Kecil','🐟','Berenang total 60 detik',()=>RS.st.swim>=60],
- ['sopir','Sopir Cilik','🚙','Naik mobil TIV',()=>RS.st.drive>=1],
+ ['sopir','Sopir Cilik','🚙','Kendarai mobil apa saja',()=>RS.st.drive>=1],
  ['pilot','Pilot Muda','🚁','Terbangkan helikopter',()=>RS.st.fly>=1],
  ['mochi','Sahabat Mochi','🐱','Elus Mochi 5 kali',()=>RS.st.pet>=5],
  ['peti3','Pemburu Harta','🗝️','Buka 3 peti harta',()=>RS.chests.length>=3],

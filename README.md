@@ -30,7 +30,7 @@ Game 3D open world di browser yang meniru Kawasan Pilar Mas, Sukabumi. Pemain me
 | Menu (misi, karakter, multiplayer, waktu, tata letak) | Esc | Tombol menu |
 | Tas RPG (profil, perlengkapan, misi, prestasi, peta harta) | B | Tombol 🎒 Tas |
 
-Di dalam mobil TIV: W/S maju-mundur, A/D belok, Shift ngebut, Spasi paku jangkar, E turun.
+Di dalam mobil: W/S maju-mundur, A/D belok, Shift ngebut, Spasi klakson (paku jangkar di TIV), E turun.
 
 ## Fitur utama
 
@@ -42,7 +42,7 @@ Di dalam mobil TIV: W/S maju-mundur, A/D belok, Shift ngebut, Spasi paku jangkar
   - Pilar Mas Ice Cream & Tea
   - Pilarmas Cafeteria
   - Raja Coffee Pilar Mas (dua lantai, dengan tangga)
-- **Mobil TIV** yang bisa dikendarai.
+- **Lima mobil dan helikopter** yang semuanya bisa dikendarai.
 - **Bangunan yang mengikuti foto**: gerbang, kanopi dalam, depot Hydro Pilar Mas, panggung hiburan, dan Menara Pandang Pilar Mas Sukabumi.
 - Siang/malam, minimap, NPC berjalan, dan editor tata letak fasilitas.
 

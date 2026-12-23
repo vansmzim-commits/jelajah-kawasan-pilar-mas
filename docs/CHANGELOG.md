@@ -1,5 +1,18 @@
 # Riwayat versi
 
+## v2.5.0 (23 Desember 2026)
+
+Semua kendaraan dibuat ulang dan bisa dikendarai.
+
+- Model baru: Mobil Keluarga, Minibus Pilar Mas, Mobil Sport, Pickup Hydro, Mobil TIV, dan Helikopter PM-01 (`src/rpg/e_model_kendaraan.js`).
+- Empat mobil parkir yang dulu hanya pajangan sekarang bisa dinaiki. Tiap mobil punya laju, tarikan, dan kelincahan sendiri.
+- Tombol NAIK muncul dari semua sisi kendaraan. Dulu TIV tidak bisa dinaiki dari depan atau belakang.
+- Roda berputar dan berbelok, badan miring saat menikung, debu saat ngebut, lampu sorot di malam hari, klakson, dan penunjuk laju.
+- Mobil yang terjepit bisa keluar lagi. Kendaraan yang ditinggal jauh kembali ke tempat parkirnya setelah 45 detik.
+- Pemain lain melihat mobil yang benar (presence `k`); versi lama menampilkannya sebagai TIV.
+- Pickup Hydro dipindah ke halaman terbuka di dekat lingkaran antar galon, karena letak lamanya menembus tangga panggung.
+- Peliharaan ikut naik selama berkendara.
+
 ## v2.4.2 (23 Desember 2026)
 
 - Game memeriksa versi terbaru sendiri (`versi.json`). Di menu awal langsung dimuat ulang; saat bermain muncul tombol "Versi baru siap". Setiap rilis wajib menyalin `game/versi.json` bersama `game/index.html`.

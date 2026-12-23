@@ -1,6 +1,6 @@
 /* ---------- misi harian ---------- */
 const DQ={star:['⭐','Kumpulkan 15 bintang',15],mon:['👾','Bersihkan 3 monster sampah',3],jajan:['🍦','Jajan 2 kali',2],zone:['🧭','Kunjungi 6 tempat berbeda',6],swim:['🏊','Berenang 40 detik',40],run:['👟','Lari 300 meter',300],
- talk:['💬','Ngobrol dengan 4 warga',4],pet:['🐱','Elus Mochi 2 kali',2],quiz:['💡','Jawab benar 2 Jurus Pintar',2],ride:['🚙','Naik mobil TIV atau helikopter',1],jurus:['🌀','Pakai jurus job 5 kali',5]};
+ talk:['💬','Ngobrol dengan 4 warga',4],pet:['🐱','Elus Mochi 2 kali',2],quiz:['💡','Jawab benar 2 Jurus Pintar',2],ride:['🚙','Naik mobil atau helikopter',1],jurus:['🌀','Pakai jurus job 5 kali',5]};
 const hrXP=()=>Math.max(40,Math.round(xpNeed(RS.lv)*0.06)),hrK=()=>10+RS.lv;// hadiah misi harian mengikuti level
 let giftPending=false;
 function dailyInit(){const d=today();if(RS.daily.d===d)return;const ids=Object.keys(DQ).filter(k=>(k!=='pet'||PET_ON)&&(k!=='jurus'||RS.job));let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))%9973;const pick=[];while(pick.length<3){h=(h*7+13)%9973;const id=ids[h%ids.length];if(!pick.includes(id))pick.push(id)}
