@@ -2,7 +2,14 @@
 const PH2=(c,e=0,sh=80,o)=>new THREE.MeshPhongMaterial(Object.assign({color:c,emissive:e,specular:0xffffff,shininess:sh},o||{}));
 const NYALA=(g,y,c,s,sy=s)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:c,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.8}));sp.position.y=y;sp.scale.set(s,sy,1);g.add(sp);return sp};
 function bilah(pts,m,d=0.022){const s=new THREE.Shape();pts.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));const geo=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:0.008,bevelSize:0.008,bevelSegments:1});geo.translate(0,0,-d/2);return new THREE.Mesh(geo,m)}
-function senjataJob(j,tk){const g=new THREE.Group(),gr=(c,h=0.18)=>{P_(g,cylG(0.022,0.025,h,8),LM2(c),0,h/2-0.06,0);P_(g,sphG(0.034,10,8),GOLD,0,-0.08,0)};
+// tingkat langit: bentuk tingkat 4 dengan bahan baru, sayap kecil, dan permata yang mengorbit
+const LGTW=[{m:PH2(0xeaf4ff,0x1b3b5c,130),t:PH2(0x60a5fa,0x1e3a8a,110),h:new THREE.MeshBasicMaterial({color:0xbfeaff}),g:0x7dd3fc,p:PH2(0x38bdf8,0x0369a1,130)},{m:PH2(0x4338ca,0x2a1470,130),t:PH2(0xf0abfc,0x86198f,120),h:new THREE.MeshBasicMaterial({color:0xffc6ff}),g:0xd58bff,p:PH2(0xfde68a,0xb45309,130)}];
+function senjataLangit(j,q){const g=senjataJob(j,3),M=LGTW[q],y=j==='penjaga'?0.76:j==='pemanah'?0.05:j==='penyihir'||j==='tabib'?1:0.16,x=j==='pemanah'?0.16:0;
+ g.traverse(o=>{if(o.isSprite){o.material.color.setHex(M.g);return}if(!o.isMesh)return;const c=o.material;o.material=c===GOLD||c===SILVER?M.t:c===GEMR||c===GEMB?M.p:c.isMeshBasicMaterial?M.h:c===MDLEATHER||c===eyeKJ?c:M.m});
+ [-1,1].forEach(s=>{const w=bilah([[0,0],[0.1,0.05],[0.25,0.2],[0.19,0.03],[0.2,-0.05],[0.07,-0.06]],M.t,0.012);w.scale.set(s*(q?1.15:1),q?1.15:1,1);w.position.set(x+s*0.04,y,j==='penjaga'?0.16:0);g.add(w)});
+ const o=new THREE.Group();o.position.set(x,j==='penjaga'?1.06:j==='penyihir'||j==='tabib'?1.02:0.34,0);o.userData.spin=1;g.add(o);for(let i=0;i<3+q*2;i++){const a=i/(3+q*2)*6.283;P_(o,new THREE.OctahedronGeometry(0.022+q*0.006),M.p,Math.cos(a)*0.17,Math.sin(a*2)*0.04,Math.sin(a)*0.17,1,1.7,1)}
+ if(q)P_(o,new THREE.TorusGeometry(0.17,0.006,5,30),M.h,0,0,0).rotation.x=1.35;return g}
+function senjataJob(j,tk){if(tk>3)return senjataLangit(j,tk-4);const g=new THREE.Group(),gr=(c,h=0.18)=>{P_(g,cylG(0.022,0.025,h,8),LM2(c),0,h/2-0.06,0);P_(g,sphG(0.034,10,8),GOLD,0,-0.08,0)};
  const glow=[null,0x7dd3fc,0xa78bfa,0xffa53a][tk];
  if(j==='pendekar'){gr([0x5b3a1e,0x1e3a8a,0x4c1d95,0x7f1d1d][tk]);const m=[SILVER,PH2(0xcfe8ff,0x12283a),PH2(0xfde047,0x6b4e00),PH2(0xff7a3a,0x8a1f00)][tk],w=0.045+tk*0.012,L=0.72+tk*0.13;
   if(tk===0)g.add(bilah([[-0.03,0.14],[0.035,0.14],[0.09,0.55],[0.08,0.76],[0.0,0.84],[-0.03,0.5]],m));
@@ -30,10 +37,12 @@ function senjataJob(j,tk){const g=new THREE.Group(),gr=(c,h=0.18)=>{P_(g,cylG(0.
  if(glow&&j!=='penyihir'&&j!=='tabib'&&j!=='pemanah')NYALA(g,j==='penjaga'?0.76:0.5,glow,0.35+tk*0.12,j==='penjaga'?0.6:0.9);
  return g}
 const eyeKJ=LM2(0x111111);
-function setMesh(t,id){const S_=SETBY[id],i=SETS.indexOf(S_),g=new THREE.Group(),m=PH2(S_.c,0,70),m2=PH2(S_.c2,i===2?0x7c2d12:0x222211,90);
+function setMesh(t,id){const S_=SETBY[id],i=SETS.indexOf(S_),g=new THREE.Group(),m=PH2(S_.c,0,70),m2=PH2(S_.c2,[0x222211,0x222211,0x7c2d12,0x0c4a6e,0x701a75][i],90);
  if(t==='helm'){P_(g,new THREE.SphereGeometry(1,20,12,0,Math.PI*2,0,Math.PI*0.56),m,0,0.02,0,1.14,1.18,1.14);P_(g,new THREE.TorusGeometry(1.12,0.09,6,24),m2,0,0.2,0).rotation.x=Math.PI/2;[-1,1].forEach(s=>P_(g,BOXG,m,s*1.0,-0.28,0.1,0.12,0.65,0.75));P_(g,new THREE.OctahedronGeometry(0.18),i===2?GEMR:GEMB,0,0.42,1.12);
   if(i===0){for(let k=0;k<5;k++)P_(g,BOXG,m2,0,1.15+Math.sin(k/4*Math.PI)*0.35,0.7-k*0.35,0.1,0.55,0.34)}
   else if(i===1)[-1,1].forEach(s=>{for(let k=0;k<3;k++){const c=P_(g,cylG(0.05,0.08,0.7-k*0.12,6),MWOODL,s*(0.75+k*0.3),1.0+k*0.25,0);c.rotation.z=-s*(0.5+k*0.35)}P_(g,sphG(0.2,8,6),LM2(0x4ade80),s*0.95,0.5,0.4,0.4,1,0.8)});
+  else if(i===3){[-1,1].forEach(s=>[0,1,2].forEach(k=>{const w=bilah([[0,0],[0.5,0.25],[1.15,0.75],[0.9,0.2],[0.4,-0.12]],k===1?m2:m,0.05);w.scale.set((0.8-k*0.16)*s,0.85-k*0.16,1);w.position.set(s*1.02,0.42-k*0.3,-0.15);w.rotation.y=s*0.55;g.add(w)}));P_(g,coneG(0.13,0.75,6),m2,0,1.35,0.25)}
+  else if(i===4){const h=P_(g,new THREE.TorusGeometry(1.15,0.055,6,36),m2,0,0.75,-0.75);for(let k=0;k<7;k++){const a=(k-3)*0.42;P_(g,coneG(0.09,k===3?0.75:0.5,4),m2,Math.sin(a)*1.32,0.75+Math.cos(a)*1.32,-0.75).rotation.z=-a}[-1,1].forEach(s=>{const c=P_(g,coneG(0.16,0.95,6),m2,s*0.8,1.05,0.2);c.rotation.set(-0.25,0,-s*0.3)})}
   else{[-1,1].forEach(s=>{const c=P_(g,coneG(0.2,1.2,8),m2,s*0.85,1.05,-0.1);c.rotation.set(-0.5,0,-s*0.45)});for(let k=0;k<4;k++)P_(g,coneG(0.16,0.5,5),m2,0,1.25-k*0.12,0.3-k*0.42).rotation.x=-0.3-k*0.25}}
  else if(t==='zirah'){P_(g,cylG(0.5,0.47,1,18),m,0,0,0,1.1,0.98,1.12);P_(g,cylG(0.5,0.5,0.13,18),m2,0,-0.42,0,1.14,1,1.16);for(let k=0;k<3;k++)P_(g,new THREE.TorusGeometry(0.5,0.022,6,22),m2,0,0.05-k*0.13,0,1.12,1.14,1).rotation.x=Math.PI/2;
   [-1,1].forEach(s=>{P_(g,new THREE.SphereGeometry(0.33,12,8,0,Math.PI*2,0,Math.PI/2),m,s*0.63,0.44,0,1,0.85,1.12);P_(g,new THREE.TorusGeometry(0.33,0.035,6,16),m2,s*0.63,0.44,0).rotation.x=Math.PI/2;if(i)P_(g,coneG(0.1,0.4,6),m2,s*0.75,0.8,0).rotation.z=-s*0.5});
