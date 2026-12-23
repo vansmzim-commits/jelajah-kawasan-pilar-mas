@@ -66,7 +66,9 @@ const teksBatu=()=>gget('mdtx',()=>{const n=256,r=ACAK(911),K={},ks=f=>K[f]||(K[
  for(let i=0;i<150;i++)kw.push([r()*n,r()*n,1.5+Math.pow(r(),4)*13]);const kr=new Float32Array(n*n);kw.forEach(([a,b,c])=>{const m=Math.ceil(c*1.5);for(let y=-m;y<=m;y++)for(let x=-m;x<=m;x++){const d=Math.hypot(x,y)/c;if(d>1.5)continue;const k=(((Math.floor(b)+y)%n+n)%n)*n+((Math.floor(a)+x)%n+n)%n;kr[k]+=d<1?-(1-d*d)*.5+d*d*d*.22:.22*(1-(d-1)*2)}});
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=y*n+x,w=nz(x,y,8)*9,f=nz(x,y,6)*.4+nz(x,y,14)*.27+nz(x,y,34)*.18+nz(x,y,80)*.15,rt=Math.min(1,.12+Math.min(sel(x+w,y+f*22,7)*3.4,.35+sel(x+f*14,y+w,17)*3.2));D[k*4]=f*255;D[k*4+1]=rt*255;D[k*4+2]=Math.max(0,Math.min(1,.5+kr[k]))*255;D[k*4+3]=255}
  const t=new THREE.DataTexture(D,n,n,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t});
-function bahanBatu(tanah){const m=new THREE.MeshPhongMaterial({vertexColors:true,specular:tanah?0x0c0c10:0x1c1c22,shininess:tanah?8:20});m.extensions={derivatives:true};m.onBeforeCompile=q=>{q.uniforms.tB={value:teksBatu()};
+/* empat lampu sesaat dari ledakan dan laser, dihitung di bahan tanah dan batu */
+const LMV={value:[0,1,2,3].map(()=>new THREE.Vector4(0,-9999,0,1))},LMC={value:[0,1,2,3].map(()=>new THREE.Vector3())};
+function bahanBatu(tanah){const m=new THREE.MeshPhongMaterial({vertexColors:true,specular:tanah?0x0c0c10:0x1c1c22,shininess:tanah?8:20});m.extensions={derivatives:true};m.onBeforeCompile=q=>{q.uniforms.tB={value:teksBatu()};q.uniforms.uLv=LMV;q.uniforms.uLc=LMC;
  q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 wP;varying vec3 wN;').replace('#include <project_vertex>',`#include <project_vertex>
   vec4 wq=vec4(transformed,1.);vec3 wn=objectNormal;
   #ifdef USE_INSTANCING
@@ -74,7 +76,7 @@ function bahanBatu(tanah){const m=new THREE.MeshPhongMaterial({vertexColors:true
   #endif
   wP=(modelMatrix*wq).xyz-vec3(${MDC[0]}.,0.,${MDC[1]}.);wN=normalize(mat3(modelMatrix)*wn);`);
  q.fragmentShader=q.fragmentShader.replace('#include <lights_phong_pars_fragment>',`#include <lights_phong_pars_fragment>
-  varying vec3 wP;varying vec3 wN;uniform sampler2D tB;
+  varying vec3 wP;varying vec3 wN;uniform sampler2D tB;uniform vec4 uLv[4];uniform vec3 uLc[4];
   vec3 tigaA(vec3 p,vec3 b,float s){return texture2D(tB,p.zy*s).xyz*b.x+texture2D(tB,p.xz*s).xyz*b.y+texture2D(tB,p.xy*s).xyz*b.z;}
   vec3 timbul(vec3 n,float h){vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition),a=cross(dy,n),b=cross(n,dx);float d=dot(dx,a);vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b);return normalize(abs(d)*n-g);}`)
   .replace('#include <color_fragment>',`#include <color_fragment>
@@ -83,6 +85,8 @@ function bahanBatu(tanah){const m=new THREE.MeshPhongMaterial({vertexColors:true
   float lp=texture2D(tB,vec2(.31,wP.y*.021+t1.x*.05)).x;float tr=mix(.8+t1.x*.42,(.52+lp*.62)*(.74+.26*t1.y)*(.8+t1.x*.4),cr);
   tr*=mix(1.,mix(.84+t2.z*.32,(.8+.2*t2.y)*(.8+t2.x*.42),cr),dk);diffuseColor.rgb*=tr*${tanah?'.86':'1.1'};
   float hg=mix(t1.z*1.7+t1.x*1.2,t1.x*3.4+t1.y*.75+lp*1.8,cr)*${tanah?'1.':'.42'}+mix(t2.z*.42+t2.x*.16,t2.y*.2+t2.x*.8,cr)*dk*${tanah?'1.':'.45'};`)
+  .replace('#include <envmap_fragment>',`#include <envmap_fragment>
+  for(int i=0;i<4;i++){vec3 lv=uLv[i].xyz-wP;float ld=length(lv),la=max(0.,1.-ld/uLv[i].w);outgoingLight+=uLc[i]*(diffuseColor.rgb*1.5+.05)*la*la*(.3+.9*max(0.,dot(normalize(wN),lv/max(ld,.01))));}`)
   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=timbul(normal,hg*(1.-smoothstep(260.,520.,jr)));')};m.customProgramCacheKey=()=>'mdBatu'+(tanah?1:0);return m}
 /* bongkah batu: bola yang dipahat bidang-bidang datar, sudutnya aus */
 const bongkah=(k,d)=>gget('mdbk'+k+d,()=>{const g=new THREE.IcosahedronGeometry(1,d),p=g.attributes.position,r=ACAK(50+k*17),B=[];for(let i=0;i<15;i++){const z=r()*2-1,a=r()*6.283,q=Math.sqrt(1-z*z);B.push([Math.cos(a)*q,z,Math.sin(a)*q,.62+r()*.3])}const N={},C=[];for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i),s=1.12;for(const[a,b,c,h]of B){const t=x*a+y*b+z*c;if(t>.05)s=Math.min(s,h/t)}s*=1+.05*Math.sin(x*9+k)*Math.sin(y*8+z*7);p.setXYZ(i,x*s,y*s,z*s)}g.computeVertexNormals();const n=g.attributes.normal,ky=i=>[p.getX(i),p.getY(i),p.getZ(i)].map(v=>Math.round(v*400)).join();for(let i=0;i<p.count;i++){const q=N[ky(i)]=N[ky(i)]||[0,0,0];q[0]+=n.getX(i);q[1]+=n.getY(i);q[2]+=n.getZ(i)}for(let i=0;i<p.count;i++){const q=N[ky(i)],l=Math.hypot(...q)||1;n.setXYZ(i,q[0]/l,q[1]/l,q[2]/l);const v=.7+.3*halus(-.6,.7,p.getY(i));C.push(v,v,v)}g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return g});
