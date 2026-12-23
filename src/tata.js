@@ -15,7 +15,7 @@ const _tb=new THREE.BoxGeometry(1,1,1).toNonIndexed(),_ts=new THREE.IcosahedronG
 // penggabung bentuk: satu bangunan = satu mesh per bahan, supaya ringan di HP
 function susun(x,z,ry=0){const L={},c=Math.cos(ry),s=Math.sin(ry),own=[];
  const q=k=>L[k]||(L[k]={p:[],n:[],c:[],t:[]});
- const S0={x,z,ry,own,dunia:(a,b)=>[x+a*c+b*s,z-a*s+b*c],
+ const S0={x,z,ry,own,L,dunia:(a,b)=>[x+a*c+b*s,z-a*s+b*c],
   geo(k,g,col,px,py,pz,sx,sy,sz,rx=0,r=0,rz=0){if(g.index)g=g.toNonIndexed();_to.position.set(px,py,pz);_to.scale.set(sx,sy,sz);_to.rotation.set(rx,r,rz,'YXZ');_to.updateMatrix();const o=q(k),P=g.attributes.position,N=g.attributes.normal,nm=new THREE.Matrix3().getNormalMatrix(_to.matrix),v=new THREE.Vector3();_tcl.set(col);
    for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(_to.matrix);o.p.push(v.x,v.y,v.z);v.fromBufferAttribute(N,i).applyMatrix3(nm).normalize();o.n.push(v.x,v.y,v.z);o.c.push(_tcl.r,_tcl.g,_tcl.b);o.t.push(0,0)}return S0},
   B:(px,py,pz,sx,sy,sz,col,ry2=0,rx=0,rz=0)=>S0.geo('polos',_tb,col,px,py,pz,sx,sy,sz,rx,ry2,rz),

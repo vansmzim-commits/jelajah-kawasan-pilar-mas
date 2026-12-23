@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.17.0 (23 Desember 2026)
+
+Grafik Pangkalan Antariksa dibuat jauh lebih detail.
+
+- Truk tangki, pengangkut roket, dan penjelajah bulan dibentuk ulang: kabin membulat, roda berpelek, kaca, lampu, tangga, dan tangki mengilap.
+- Tangki bahan bakar dan tangki bola punya sambungan las, kubah, tangga melingkar, pagar, pipa, dan katup.
+- Hanggar, pabrik, pusat kendali, galeri, dan menara mendapat tekstur panel, rusuk baja, jendela, dan perlengkapan.
+- Gunung di sekeliling peta menjadi bukit berhutan. Rumput, beton, pohon, semak, pot bunga, dan awan di pangkalan juga baru.
+- Mode Ringan menyembunyikan awan dan rumpun rumput, dan mengurangi pohon di luar pagar.
+
 ## v2.16.0 (23 Desember 2026)
 
 Pangkalan Antariksa: roket raksasa di sebelah barat Pilar Mas.
