@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.26.0 (24 Desember 2026)
+
+Kelima RAKSA dipahat ulang supaya sekelas model kit robot modern. Kekuatan dan harganya tidak berubah.
+
+- GARUDA: badan lebih ramping, rangka dalam emas mengilap yang terlihat di sela zirah, zirah putih biru berlapis dengan garis panel dan tulisan kecil, meriam pinggul, dan sepasang sayap besar berisi lima bulu bercahaya.
+- MACAN: menjadi macan putih dengan kepala baji, mata celah menyala, taring dan cakar emas, surai dari bilah bersusun, bahu berbingkai, dan sendi merah yang terbuka.
+- GATOTKACA, BADAK, dan ELANG: rangka logam yang memantulkan cahaya studio serta garis panel di zirahnya.
+
 ## v2.25.2 (24 Desember 2026)
 
 - Kaki pemain tidak lagi terbenam di landasan Pelabuhan Luna, lantai Hanggar RAKSA, dan pelat Tambang Es.
