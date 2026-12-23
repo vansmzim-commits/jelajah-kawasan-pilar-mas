@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## v2.24.1 (24 Desember 2026)
+
+- Memuat ulang halaman tidak lagi mengembalikan pemain ke titik awal. Posisi, arah badan, dan arah kamera terakhir diingat di semua wilayah: kawasan Pilar Mas, Kota Petualang, Dunia Seberang, Pulau Langit, Pangkalan Antariksa, dan Bulan. Berlaku juga saat game memuat versi baru.
+- Kalau halaman dimuat ulang saat berkendara, kendaraannya ikut menunggu di samping pemain. Saat terbang, pemain muncul di tanah terdekat yang tadi dilewati. Saat bertarung atau menjalankan misi robot, pemain kembali ke tempat sebelum pertarungan.
+- Tombol baru di Menu > Pengaturan: Kembali ke titik awal.
+
 ## v2.24.0 (24 Desember 2026)
 
 Batas poin keahlian ikut naik bersama level, untuk semua pemain.

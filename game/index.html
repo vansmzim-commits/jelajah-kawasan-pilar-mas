@@ -7,7 +7,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.24.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.24.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -311,7 +311,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.24.0 · Menu Baru yang Rapi</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.24.1 · Posisi Terakhir Diingat</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -488,7 +488,7 @@ function pasangUI(){gambar();if(!AKTIF)return;
  addEventListener('visibilitychange',()=>{if(document.hidden)simpan(true)});addEventListener('pagehide',()=>simpan(true));addEventListener('online',()=>simpan());
  if(gmPernah())gmCek().catch(()=>{});
  cek()}
-return{pasangUI,simpan,buka,gm:()=>gmYa,info:()=>A&&{nama:A.nama,rev:A.rev}}})();
+return{pasangUI,simpan,buka,muat:()=>muatUlang,gm:()=>gmYa,info:()=>A&&{nama:A.nama,rev:A.rev}}})();
 AKUN.pasangUI();
 
 var PET_ON=true;try{PET_ON=localStorage.getItem('pilarmas-peliharaan')!=='0'}catch(e){}
@@ -7803,6 +7803,7 @@ function pAtur(){return '<h3>Permainan</h3>'+barisAtur('utama','Waktu di dunia',
  +barisAtur('harta','Penunjuk jalan','Panah emas di tanah dan cahaya di tujuan misi',saklar(!RS.arahOff,'arah','','Penunjuk jalan'))
  +barisAtur('kamera','Kunci kamera','Kamera mengikuti dari belakang, layar tidak perlu digeser',saklar(KUNCI,'kamera','','Kunci kamera'))
  +barisAtur('pet','Tampilkan pet','Kalau mati, pet tidak ikut berjalan dan bertarung',saklar(PET_ON,'petshow','','Tampilkan pet'))
+ +barisAtur('utama','Kembali ke titik awal','Posisi terakhirmu diingat. Pakai ini kalau terjepit atau ingin pulang','<button type="button" class="rbtn" data-a="titikawal">Pulang</button>')
  +'<h3>Bersama pemain lain</h3>'+barisAtur('teman','Terima permintaan teman','Pemain lain boleh mengajakmu berteman',saklar(!RS.tmOff,'tmset','','Terima permintaan teman'))
  +barisAtur('duel','Terima ajakan duel','Pemain lain boleh menantangmu',saklar(!RS.duelOff,'duelset','','Terima ajakan duel'))}
 function pTombol(){const t=document.body.classList.contains('touch'),L=t?[['Lingkaran kiri','Jalan'],['LARI','Lari, memakai energi'],['Panah atas','Lompat'],['BICARA','Bicara, lawan monster, buka peti, naik kendaraan'],['Geser layar','Melihat ke segala arah'],['Kamera','Mengunci atau membebaskan kamera'],['Foto pemain','Buka Karakter'],['Teks misi','Buka Misi']]
@@ -7995,7 +7996,7 @@ function jual(v){const e=EQBY[v],c=COSBY[v];if(e?!RS.own.includes(v)||RS.eq[e.t]
  RS.koin+=n.k;RS.batu+=n.b;SFX.buy();toast('Terjual! 🪙 +'+n.k+(n.b?' · 🪨 +'+n.b:''),(e||c).n);rsave(true);renderPanel()}
 const jualBtn=(id,n)=>`<button class="rbtn ${PANEL.jual===id?'yk':'g'}" data-a="jual" data-v="${id}">${PANEL.jual===id?'Yakin jual?':'Jual'} ${hargaK(n.k)}${n.b?hargaB(n.b):''}</button>`;
 function act(a,v){const e=EQBY[v];if(a==='jual')return jual(v);if(PANEL)PANEL.jual=null;if(a==='pilih'){PANEL.pil[PANEL.view||PANEL.tab]=v;SFX.click();return renderPanel()}if(a==='ke')return keHalaman(v);if(a.startsWith('tm'))return tmAct(a,v);if(a.startsWith('ks'))return ksAct(a,v);if(a==='hd')hdAct(v);
- if(a==='duel')return duelAjak(v);if(a==='job')return pilihJob(v);if(a==='bur')return burAmbil(+v);if(a==='kamera'){kameraKunci(!KUNCI,true);SFX.click()}if(a==='duelset'){RS.duelOff=!RS.duelOff;SFX.click();duKirim()}
+ if(a==='duel')return duelAjak(v);if(a==='job')return pilihJob(v);if(a==='bur')return burAmbil(+v);if(a==='kamera'){kameraKunci(!KUNCI,true);SFX.click()}if(a==='titikawal')return keTitikAwal();if(a==='duelset'){RS.duelOff=!RS.duelOff;SFX.click();duKirim()}
  if(a==='buy'){if(RS.koin<e.h||RS.lv<e.lv||e.job&&e.job!==RS.job||RS.own.includes(v))return SFX.fail();RS.koin-=e.h;RS.own.push(v);RS.eq[e.t]=v;RS.st.buy++;if(e.lv>=18)kisahEv('beli');SFX.buy();eqRefresh();const p=pl.position;burst(p.x,p.y+1.4,p.z,14,0xffd23f,3);toast('Dibeli & dipakai! '+e.ic,e.n);storyCheck();achCheck()}
  else if(a==='eq'){if(e.job&&e.job!==RS.job)return SFX.fail();RS.eq[e.t]=v;SFX.pakai();eqRefresh();achCheck()}else if(a==='uneq'){RS.eq[v]=null;SFX.click();eqRefresh()}
  else if(a==='forge'){const n=RS.up[v]||0,c=upCost(e,n);const bt=batuUp(e,n);if(n>=maxUp(e)||RS.koin<c||RS.batu<bt)return SFX.fail();RS.koin-=c;RS.batu-=bt;RS.up[v]=n+1;RS.st.forge++;SFX.tempa();toast('Tempa berhasil! ⚒️',e.n+' +'+(n+1)+(e.atk?' (Serangan +'+(e.atk+n+1)+')':' (Pertahanan +'+(e.def+n+1)+')'));achCheck();storyCheck()}
@@ -10724,6 +10725,36 @@ const _kqP=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math
 
 /* bukit daratan Bumi yang mengintip di balik pegunungan Bulan disembunyikan selama pemain di Bulan */
 {const f=konserTick;let L=null,dl=false;konserTick=function(dt,t){f(dt,t);const b=diBln(pl.position)&&BLN.siap;if(b===dl)return;dl=b;if(b&&!L){const B3=new THREE.Box3(),z=new THREE.Vector3();L=scene.children.filter(o=>{if(!o.isMesh||!o.geometry||!o.visible)return false;B3.setFromObject(o);B3.getSize(z);return B3.min.z>-1000&&B3.max.x>200&&z.x>200&&z.y>60})}if(L)L.forEach(o=>o.visible=!b)}}
+
+/* =====================================================================
+   POSISI TERAKHIR v2.23 — memuat ulang halaman tidak mengembalikan pemain ke titik awal.
+   Yang disimpan (localStorage, per perangkat, tidak ikut akun): tempat terakhir yang aman untuk berdiri.
+     x y z, r arah badan, w arah kamera, k nomor kendaraan + 1 (urutan MOBIL, helikopter = 99), a pemilik (nama akun atau '')
+   Saat bertarung, duel, misi robot, di dalam roket, atau memakai benda, catatan sebelumnya dibiarkan.
+   Saat terbang atau berkendara yang dicatat adalah titik di bawahnya, kalau bisa diinjak.
+   ===================================================================== */
+const PSK='pilarmas-posisi',psNama=()=>(AKUN.info()||{}).nama||'';let psT=1,psAkhir='';
+const psTetap=()=>!started||AKUN.muat()||B||ACT||TL.on||DU.back||RK.naik||BLJ.on||BLJ.akhir||KKP.on||pdL||RKA.M;
+function psCatat(){if(psTetap())return;const p=pl.position,terbang=FLY||NG.air,y=terbang||DRIVE?groundAt(p.x,p.z,p.y+.4):p.y,b=v=>Math.round(v*100)/100;
+ // selama dikendarai badan kendaraan tidak menghalangi hit(), jadi titiknya sah bila tanahnya bebas
+ if(![p.x,p.y,p.z].every(Number.isFinite)||hit(p.x,p.z,y))return;
+ const s=JSON.stringify({x:b(p.x),y:b(Math.max(0,y)),z:b(p.z),r:b(pl.rotation.y),w:b(yaw),k:DRIVE?MOBIL.indexOf(MBL)+1:FLY?99:0,a:psNama()});
+ if(s===psAkhir)return;psAkhir=s;try{localStorage.setItem(PSK,s)}catch(e){}}
+function psPulihkan(){let s;try{s=JSON.parse(localStorage.getItem(PSK))}catch(e){}
+ if(!s||s.a!==psNama()||![s.x,s.y,s.z,s.r,s.w].every(Number.isFinite))return;
+ // wilayah berlevel hanya untuk progres yang memang sudah membukanya
+ const di={x:s.x,z:s.z};if(diBln(di)){if(!RS.bl.v&&RS.lv<LVBULAN)return;if(!BLN.siap)bulanBangun()}else if(s.z<-1000&&!RS.langit&&RS.lv<LVL_)return;
+ // kendaraan yang sedang dipakai ikut dipindahkan, pemain berdiri di sampingnya
+ const C=s.k===99?HELI:s.k?MOBIL[s.k-1]:null;let x=s.x,z=s.z,y=groundAt(x,z,s.y+.4);
+ if(C&&y<.3){C.ob[2]=-99;const muat=!carTabrak(C,x,z,s.r);C.ob[2]=C.w;if(muat)C.taruh(x,z,s.r)}
+ if(hit(x,z,y)){const t=tmTempat(x,z);if(!t)return;[x,z]=t;y=groundAt(x,z,.4)}
+ pl.position.set(x,y,z);pl.rotation.y=s.r;yaw=s.w;vy=0;cam.position.set(x+Math.sin(yaw)*9,y+5,z+Math.cos(yaw)*9);
+ if(PET_ON){const o=petObj();o.g.position.set(x+1.5,y,z+1)}}
+try{psPulihkan()}catch(e){console.warn('posisi terakhir tidak bisa dipasang',e)}
+{const f=rpgTickF;rpgTickF=function(dt,...a){f(dt,...a);if((psT-=dt)<=0){psT=1;psCatat()}}}
+addEventListener('pagehide',psCatat);document.addEventListener('visibilitychange',()=>{if(document.hidden)psCatat()});
+// pengganti kebiasaan lama "muat ulang supaya kembali ke awal", juga jalan keluar kalau pemain terjepit
+function keTitikAwal(){if(!tmBisa()||RKA.on||KKP.on||RK.naik||BLJ.on||pdL){SFX.fail();return toast('Belum bisa kembali','Turun dari kendaraan atau selesaikan kegiatanmu dulu')}closePanel();if(RIDE.on)rideOff();tpPergi(TP[0])}
 
 /* ---------- gabungkan bangunan statis supaya ringan di HP ---------- */
 function mergeKota(){return gabungBenda(KOTA,scene,m=>{m.receiveShadow=true;if(m.position.z<-158)BNM.push(m)})}

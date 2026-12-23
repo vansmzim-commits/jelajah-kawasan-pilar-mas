@@ -153,5 +153,5 @@ function pasangUI(){gambar();if(!AKTIF)return;
  addEventListener('visibilitychange',()=>{if(document.hidden)simpan(true)});addEventListener('pagehide',()=>simpan(true));addEventListener('online',()=>simpan());
  if(gmPernah())gmCek().catch(()=>{});
  cek()}
-return{pasangUI,simpan,buka,gm:()=>gmYa,info:()=>A&&{nama:A.nama,rev:A.rev}}})();
+return{pasangUI,simpan,buka,muat:()=>muatUlang,gm:()=>gmYa,info:()=>A&&{nama:A.nama,rev:A.rev}}})();
 AKUN.pasangUI();
