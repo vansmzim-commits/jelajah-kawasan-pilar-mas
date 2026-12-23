@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.11.1 (23 Desember 2026)
+
+- Lagu pertama Pilar Mas di Mesin Lagu: 🎂 Hari Spesialmu di Pilar Mas, lagu ulang tahun (2:40).
+- Lirik ikut tampil di layar LED panggung dan di bawah layar pemain. Lirik tiap lagu ditulis di `src/suara/lirik/ID.lrc`.
+
 ## v2.11.0 (23 Desember 2026)
 
 Konser Pilar Mas: pertunjukan di Panggung Hiburan dengan lagu yang dipilih pemain.
