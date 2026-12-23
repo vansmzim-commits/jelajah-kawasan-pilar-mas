@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.24.0 (24 Desember 2026)
+
+Perlengkapan Bulan dibuat ulang dengan desain teknologi. Angka kekuatan dan harganya tidak berubah.
+
+- Set Orbit (Lv 105): eksosuit astronot putih dengan helm berkaca data, ransel daya, pendorong di bahu dan betis, sepatu magnet, dan perisai medan energi segi enam.
+- Set Kuasar (Lv 118): baju tempur hitam bersudut dengan tenaga emas di celah pelatnya, helm bersirip, dan perisai empat pelat.
+- 12 senjata baru bentuknya: Pedang Saber Orbit dan Pedang Saber Kuasar (dulu Pedang Plasma Orbit dan Pedang Kuasar), palu berpendorong, busur rel magnet, tongkat reaktor, tongkat lubang hitam, tongkat nano medis, tongkat kubah benih, dan kujang laser.
+- Efek pukulan dan jejak ayunan senjata Bulan memakai warna energinya sendiri: plasma toska dan surya jingga.
+
 ## v2.23.0 (24 Desember 2026)
 
 Robot RAKSA dipahat ulang, dua kali lebih besar, dan dikemudikan dari kokpit.
