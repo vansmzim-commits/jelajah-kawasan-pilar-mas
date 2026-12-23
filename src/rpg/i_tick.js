@@ -11,8 +11,7 @@ mergeKota();gabungLepas();
 ZONES.splice(8,0,['Kota Petualang','Kota para Ksatria Kebersihan',917,489,200,1]);
 
 /* ---------- penanda di peta kecil ---------- */
-function rpgMMf(){const bn=benuaMM();if(!bn){const[a0,b0]=[mx(790),my(338)],[a1,b1]=[mx(1045),my(640)];mg.fillStyle='rgba(91,154,60,.55)';mg.fillRect(a0,b0,a1-a0,b1-b0);mg.strokeStyle='#d9a521';mg.lineWidth=2;mg.strokeRect(a0,b0,a1-a0,b1-b0);
- mg.fillStyle='rgba(232,220,200,.8)';const[ax,ay]=P2(AX,AZ);mg.beginPath();mg.arc(mx(ax),my(ay),AR/S*k,0,7);mg.fill()}
+function rpgMMf(){const bn=benuaMM();if(!bn){const[a0,b0]=[mx(790),my(338)],[a1,b1]=[mx(1045),my(640)];mg.strokeStyle='#d9a521';mg.lineWidth=2;mg.strokeRect(a0,b0,a1-a0,b1-b0);}
  const p=pl.position;STARS.forEach(s=>{if(!s.m.visible)return;if(Math.hypot(s.x-p.x,s.z-p.z)>90)return;const[u,v]=P2(s.x,s.z);mg.fillStyle='#ffd23f';mg.fillRect(mx(u)-1.5,my(v)-1.5,3,3)});
  MONS.forEach(m=>{if(m.dead||m.static)return;dot(m.g.position.x,m.g.position.z,m.d.ket?'#ea580c':m.d.boss?'#7e22ce':'#a855f7',m.d.ket?5:m.d.boss?6:3.5,'#fff')});
  Object.values(KN).forEach(n=>dot(n.g.position.x,n.g.position.z,'#d9a521',4,'#10335f'));arahMM()}
