@@ -86,7 +86,7 @@ function suaraTick(dt,p,moving,fast){if(!AC||AC.state!=='running')return;
  // suasana
  const luar=started&&!B?1:0,k=diKolam()?1:0,dh=Math.hypot(HELI.g.position.x-pl.position.x,HELI.g.position.z-pl.position.z),h=HELI.rot*(FLY?1:Math.max(0,1-dh/45));
  suasana('s-siang',luar*(siangM?(k?0.25:0.6):0)*(FLY||DRIVE?0.3:1));suasana('s-malam',luar*(siangM?0:0.6)*(FLY||DRIVE?0.3:1));suasana('s-kolam',luar*k*(siangM?0.7:0.25));
- suasana('s-heli',h>0.03?h*0.8:0,0.55+HELI.rot*0.4+Math.abs(HELI.v)/26*0.1);suasana('s-mesin',DRIVE?0.55:0,0.85+Math.min(1,Math.abs(CAR.v)/22)*0.9);
+ suasana('s-heli',h>0.03?h*0.8:0,0.55+HELI.rot*0.4+Math.abs(HELI.v)/26*0.1);suasana('s-mesin',DRIVE?0.55:0,(DRIVE&&MBL.nada||0.85)+(DRIVE?Math.min(1,Math.abs(MBL.v)/MBL.vb)*0.9:0));
  suasana('s-mandi',ACT&&ACT.s.kind!=='tidur'?0.8:0)}
 
 /* ---------- pengaturan ---------- */

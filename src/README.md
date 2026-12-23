@@ -10,6 +10,7 @@ python3 src/build.py
 - `rpg/*.js`: modul RPG, digabung berurutan sesuai nama file lalu disisipkan ke game dasar.
 - `rpg/a_suara.js`: mesin suara (musik per tempat, efek, suasana). `suara/olah.py` mengolah rekaman mentah ElevenLabs menjadi `game/audio/` dan `suara/musik.json` (titik loop, dibaca `build.py`).
 - `rpg/e_model.js`: alat pahat model (`Pahat` untuk kulit mulus, `Rakit` untuk bagian keras, mata, gigi, mahkota, sayap). `rpg/e_model_pet.js`: 4 pet. `rpg/e_monster.js`: semua monster dan boss; bentuknya baru dihitung saat pemain mendekat (`monRinci`) atau bertarung (`monIsi`). Kunci bentuk tersimpan harus unik untuk tiap bagian.
+- `rpg/e_model_kendaraan.js`: model semua kendaraan (`badanMobil`, `kabinMobil`, `tempel`) dan geraknya. Cara mengendarainya ada di `base-v0.9.4.html` (`MOBIL`, `driveUpdate`). Urutan `MOBIL` dikirim ke pemain lain, jadi hanya boleh ditambah di akhir.
 - `rpg/hy_teman.js`: perlengkapan, kostum, dan pet milik pemain lain. Daftar `EQ`, `COS`, dan `PETS` hanya boleh ditambah di akhir karena nomornya dipakai di jaringan.
 - `rpg/a_job.js`, `rpg/d_job.js`, `rpg/gz_jurus.js`: 6 job (bakat, mahir, senjata, set armor), model senjata/armornya, dan 18 jurus dengan animasi. `JOBS` dan `EQ` hanya boleh ditambah di akhir karena nomornya dipakai di jaringan (presence `x`).
 - `gz_kilau.js` : mode grafik/efek, mesin partikel, versi baru semua efek jurus, efek senjata (`UNSUR`)
