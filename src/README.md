@@ -26,3 +26,5 @@ python3 src/build.py
 - `start_ui.py`: layar awal.
 - `akun.js`: login dan simpan progres online. Kunci localStorage baru yang ikut akun harus ditambahkan ke `KS` di sini **dan** ke `KUNCI` di `akun-server/periksa.js`.
 - `akun-server/*.js`: isi node Code "Periksa" dan "Putuskan" di workflow n8n "GAME · Akun Pilar Mas" (`POST /webhook/game/akun`, tabel `game_akun`). Kalau diubah di sini, salin juga ke n8n lalu publish.
+- `server_main.js`: sambungan game ke server main bareng, dengan `p2pRoom` sebagai cadangan. Alamatnya di `../game/server.json` (`{"url":"wss://game.pilarmas.online"}`), yang juga harus disalin ke gh-pages. Isian presence baru yang sering berubah ditambahkan ke `SRVL`; server tidak perlu diganti.
+- `main-server/`: server main bareng (Node.js + `ws`). `npm test` menguji aturannya, `uji-beban.js` meniru ratusan pemain, `pasang.sh` memasang atau memperbaruinya di VPS (Caddy untuk HTTPS, layanan `pilarmas-game` dan `pilarmas-caddy`).
