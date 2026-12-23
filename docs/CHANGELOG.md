@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.5.4 (23 Desember 2026)
+
+- Misi "Kalahkan 1 Boneka Latihan" sekarang selesai setelah pemain menang melawan boneka. Sejak v2.4.0 kemenangan itu tidak dihitung, jadi pemain baru tertahan di misi kedua.
+
 ## v2.5.2 (23 Desember 2026)
 
 - Kalau pemain memilih sendiri mode grafik Tinggi, ketajaman gambar tidak lagi diturunkan otomatis.
