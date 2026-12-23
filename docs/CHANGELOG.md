@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.29.0 (24 Desember 2026)
+
+Pangkalan Antariksa menjadi tempat belajar luar angkasa.
+
+- 50 papan pengetahuan bergambar dengan fakta dari NASA, ESA, dan sumber lain yang ditulis di tiap kartu. Topiknya: pusat kendali, tata surya, Bulan, penjelajahan, cara kerja roket, bintang, dan Indonesia di antariksa.
+- Pusat Kendali dibangun ulang: meja petugas dengan tiga layar, operator, lemari komputer, dan peta dunia dengan siang dan malam sesuai waktu sebenarnya.
+- Galeri Bulan dibangun ulang dengan langit bintang, tata surya gantung, dan pajangan baru.
+- Area baru: Jalur Tata Surya, Taman Bintang dengan teropong, dan Taman Roket berisi model roket sungguhan.
+- Buku Antariksa di menu: baca ulang semua kartu, tombol Bacakan (kalau perangkat punya suara bahasa Indonesia), petunjuk arah, dan timbangan berat badan di planet lain.
+- Kuis Ilmuwan Cilik: 10 soal acak dengan penjelasan, hadiah koin sekali sehari.
+- Perbaikan: pohon yang menutupi gerbang Kubah Bulan ditebang.
+
 ## v2.28.0 (24 Desember 2026)
 
 Efek tempur RAKSA dan suasana Medan Titan dibuat jauh lebih detail.
