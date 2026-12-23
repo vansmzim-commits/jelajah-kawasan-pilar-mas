@@ -11,6 +11,11 @@ Pulau Langit: kepulauan terbang untuk Level 60 sampai 100.
 - Set Awan dan senjata Level 65, Set Nebula dan senjata Level 85, dan 2 kostum hadiah boss.
 - 4 bab misi baru (Bab 11–14) dengan penunjuk jalan, 4 Peti Langit, dan 3 warga: Nyi Mega, Mang Angin, Teh Embun.
 
+## v2.8.1 (23 Desember 2026)
+
+- Masuk akun di level maksimal tidak lagi mengganti progres perangkat diam-diam. Kalau level dan XP sama tetapi isinya berbeda, pemain memilih progres mana yang dipakai.
+- Kalau sesi akun berakhir saat bermain, muncul pemberitahuan bahwa progres hanya tersimpan di perangkat ini.
+
 ## v2.8.0 (23 Desember 2026)
 
 Naga Limbah jadi tunggangan terbang khusus GM.

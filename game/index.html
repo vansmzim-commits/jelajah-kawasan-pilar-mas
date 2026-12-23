@@ -400,7 +400,7 @@ async function simpan(akhir){if(!A||!cekSelesai||henti||muatUlang)return false;i
 const GM_SIDIK=['6d4bf52a63eb865880d1fd31248cd5951c563c6cf4092f77606558b48e380307'];
 async function gmCek(){if(gmYa||!A)return;const n=A.nama,s=await turunan('gm',n,n);if(A&&A.nama===n&&GM_SIDIK.includes(s)){gmYa=true;window.__gmSiap&&window.__gmSiap()}}
 const jam=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-function putus(){A=null;tulisA();status=PESAN.SESI;gambar()}
+function putus(){const n=A&&A.nama;A=null;tulisA();status=PESAN.SESI;gambar();if(n&&mulai()&&window.__kabar)window.__kabar('Akun '+n+' terputus','Progres sekarang hanya tersimpan di perangkat ini. Masuk lagi lewat menu awal')}
 // Progres di server lebih baru daripada yang dikenal perangkat ini.
 function beda(r){const s=sidik(r.data||{});
  if(s===A.sidik||s===A.kirim){catat(r.rev,s);tampil('');setTimeout(simpan,50);return}  // kiriman kita sendiri yang jawabannya hilang
@@ -451,9 +451,10 @@ function pilih(r,s){henti=true;const a=rpg(r.data||{}),l=rpg(potret()),lokal=l.l
   [['Pakai yang di akun ('+ringkas(a)+')',pakaiAkun,!lokal],['Pakai yang di perangkat ini ('+ringkas(l)+')',pakaiSini,lokal]])}
 function masukkan(nama,token,r){window.__rflush&&window.__rflush();const lama=potret(),s=sidik(r.data||{});
  const l=rpg(lama),a=rpg(r.data||{}),pakaiAkun=()=>{if(l.lv>1||l.xp>0)set(TAMU,JSON.stringify(lama));A={nama,token,rev:r.rev,sidik:s};pasang(r.data||{})};
- if(l.lv<a.lv||(l.lv===a.lv&&l.xp<=a.xp))return pakaiAkun();
- // progres tamu di perangkat ini lebih tinggi: jangan ditimpa diam-diam
- info('Pilih progres yang dipakai',['Progres di perangkat ini lebih tinggi daripada yang tersimpan di akun '+nama+'.'],[
+ const sama=l.lv===a.lv&&l.xp===a.xp&&l.lv>1; // di level maksimal XP selalu 0, jadi seri belum tentu progresnya sama
+ if(sidik(lama)===s||l.lv<a.lv||(l.lv===a.lv&&l.xp<=a.xp&&!sama))return pakaiAkun();
+ // progres di perangkat ini lebih tinggi atau berbeda: jangan ditimpa diam-diam
+ info('Pilih progres yang dipakai',[sama?'Progres di perangkat ini berbeda dengan yang tersimpan di akun '+nama+'. Yang tidak dipilih tidak dipakai lagi di akun ini.':'Progres di perangkat ini lebih tinggi daripada yang tersimpan di akun '+nama+'.'],[
   ['Pakai yang di perangkat ini ('+ringkas(l)+')',async b=>{b.disabled=true;A={nama,token,rev:r.rev,sidik:s};tulisA();cekSelesai=true;henti=false;gambar();tutup();if(await simpan()&&window.__kabar)window.__kabar('Progres tersimpan','Progres perangkat ini sekarang ada di akun '+nama)},true],
   ['Pakai yang di akun ('+ringkas(a)+')',pakaiAkun]])}
 const kodeInfo=(kode,lanjut,judul,nama,sandi)=>info(judul,['Nama akun: '+nama,'Kata sandi: '+sandi,'Ini kode pemulihanmu. Foto layar ini sekarang, karena kode hanya muncul sekali.','Kalau lupa kata sandi, kode ini satu-satunya cara membuka akunmu lagi.'],
@@ -5770,7 +5771,7 @@ const M_UB=(rx,ry,o)=>{const m=gmat(T_UBIN,rx,ry,o);m.color.setHex(0xd2cabb);ret
 JLL.forEach(([a,b,c,d,w],i)=>{const pt=PUL.find(P=>P.pusat&&Math.hypot((a+c)/2-P.x,(b+d)/2-P.z)<P.r);if(pt){const l=Math.hypot(c-a,d-b),u=4.9/l,x=(c-a)*u,z=(d-b)*u;if(Math.hypot(a-pt.pusat[0],b-pt.pusat[1])<.1){a+=x;b+=z}else{c-=x;d-=z}}const L=Math.hypot(c-a,d-b),g=GRP((a+c)/2,(b+d)/2,Math.atan2(c-a,d-b),KOTA),o=new THREE.Mesh(new THREE.PlaneGeometry(w,L),M_UB(w/4,L/4,-2-i%2));o.rotation.x=-Math.PI/2;o.position.y=0.05+(i%3)*.004;o.receiveShadow=true;g.add(o);[-1,1].forEach(s=>BX(g,.28,.16,L,M_MARBLE(),s*(w/2+.1),.08,0,0,false))});
 PUL.slice(0,4).forEach(P=>{const o=new THREE.Mesh(new THREE.CircleGeometry(5.2,36),M_UB(2.6,2.6,-5));o.rotation.x=-Math.PI/2;o.position.set(P.pusat[0],.07,P.pusat[1]);o.receiveShadow=true;KOTA.add(o)});
 // bukit batu dengan air terjun yang mengisi telaga, lalu jatuh dari tepi pulau
-PUL.slice(0,4).forEach(P=>{const[x,z]=P.bkt,[tx,tz]=P.tlg,ry=Math.atan2(tx-x,tz-z),b=P.bt.map(hexC),n=52,p=[],c=[],R0=15,H=13,LP=12,sB=a=>1+.1*Math.sin(a*4+P.s)+.05*Math.sin(a*9+P.s*2),pt=(i,k)=>{const a=(i%n)/n*6.2832,u=Math.min(1,k/LP),s=sB(a),da=Math.atan2(Math.sin(a-ry),Math.cos(a-ry)),cr=Math.exp(-((da/.34)**4)),no=(hR(i%n,k+P.i*13)-.5),r=k>LP?0:((1.08-.3*Math.pow(u,1.35)+.035*Math.sin(k*2.2+Math.sin(a*3)))*s+(k&&k<LP?no*.09:0))*(1-cr)+cr*(.72*sB(ry)+(k<LP?no*.03:0));// ceruk di belakang air terjunreturn[Math.sin(a)*R0*r,k>LP?H+.7:k===LP?H:u*H+(k?no*.55:0),Math.cos(a)*R0*r]};
+PUL.slice(0,4).forEach(P=>{const[x,z]=P.bkt,[tx,tz]=P.tlg,ry=Math.atan2(tx-x,tz-z),b=P.bt.map(hexC),n=52,p=[],c=[],R0=15,H=13,LP=12,sB=a=>1+.1*Math.sin(a*4+P.s)+.05*Math.sin(a*9+P.s*2),pt=(i,k)=>{const a=(i%n)/n*6.2832,u=Math.min(1,k/LP),s=sB(a),da=Math.atan2(Math.sin(a-ry),Math.cos(a-ry)),cr=Math.exp(-((da/.34)**4)),no=(hR(i%n,k+P.i*13)-.5),r=k>LP?0:((1.08-.3*Math.pow(u,1.35)+.035*Math.sin(k*2.2+Math.sin(a*3)))*s+(k&&k<LP?no*.09:0))*(1-cr)+cr*(.72*sB(ry)+(k<LP?no*.03:0));/* ceruk di belakang air terjun */return[Math.sin(a)*R0*r,k>LP?H+.7:k===LP?H:u*H+(k?no*.55:0),Math.cos(a)*R0*r]};
  for(let k=0;k<=LP;k++)for(let i=0;i<n;i++){const A=pt(i,k),B_=pt(i+1,k),D=pt(i,k+1),E_=pt(i+1,k+1),ln=.5+.5*Math.sin(k*1.9+Math.sin(i*.3)*1.1),q=k===LP?hexC(P.tn[1]):k===LP-1?campur(b[2],b[0],hR(i,5)*.6):campur(b[0],b[1],Math.min(1,ln*.6+.3*hR(i,k))),f=.86+.24*hR(i+3,k);[[A,B_,D],[B_,E_,D]].forEach(T=>T.forEach(v=>{p.push(...v);c.push(q[0]*f,q[1]*f,q[2]*f)}))}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();const m=new THREE.Mesh(g,TBG);m.position.set(x,0,z);m.castShadow=m.receiveShadow=true;m.userData.nc=true;LGROUP.add(m);circ.push([x,z,R0*1.02]);
  const T=new THREE.Mesh(new THREE.CircleGeometry(1,48),TLG_);T.rotation.x=-Math.PI/2;T.scale.set(8.2,7,1);T.position.set(tx,.1,tz);T.userData.nc=true;LGROUP.add(T);ell.push([tx,tz,7.6,6.5]);circ.push([(x+tx)/2,(z+tz)/2,4]);
