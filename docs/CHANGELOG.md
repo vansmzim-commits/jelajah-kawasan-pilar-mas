@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## v2.13.0 (23 Desember 2026)
+
+- 🔁 Putar semua lagu di Mesin Lagu: semua lagu tampil bergantian dan berulang dari awal sampai dihentikan. Tombol ⏹ Hentikan ada di bawah layar dan di Mesin Lagu.
+- Pemain lain bisa memilih lagu berikutnya; daftarnya lalu berlanjut dari lagu itu.
+- Putar semua tetap jalan walau yang menyalakannya keluar. Sesudah itu siapa pun boleh menghentikannya.
+
 ## v2.12.1 (23 Desember 2026)
 
 - Akun GM langsung menjadi level 100 dengan 10 juta koin dan poin kemampuan untuk setiap level yang ditambahkan. Diberikan sekali; akun lain tidak berubah.
