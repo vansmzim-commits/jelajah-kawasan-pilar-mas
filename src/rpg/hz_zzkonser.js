@@ -1,7 +1,7 @@
 /* =====================================================================
    KONSER PILAR MAS v2.11 — pertunjukan di Panggung Hiburan dengan lagu pilihan pemain
    Lagu     : src/suara/lagu.json, ditambah dengan src/suara/olah_lagu.py. audio/lagu-<id>.json berisi
-              ketukan (b), hitungan pertama birama (m), kekuatan (e), 8 pita suara (q), dan puncak (p),
+              ketukan (b), hitungan pertama birama (m), kekuatan (e), 8 pita suara (q), puncak (p), dan lirik (l: [detik, teks]),
               jadi band dan lampu tetap selaras walau suaranya dimatikan.
    Koordinat: semua isi konser ada di SG, yang menempel di panggung: +z ke penonton, lantai panggung y = 1,02.
    Jaringan : hanya lewat presence "m", karena presence selalu berisi keadaan terakhir:
@@ -224,11 +224,14 @@ function cahayaTick(R,T,dt){const A=KS.terang,k=KT.sorot,c=KT.sc.array,l=KT.lc.a
   else{const j=i-7,x=-6+j*2.4,s=x<0?-1:1,m=Math.sin(b*Math.PI/8+j*.8),n=Math.cos(b*Math.PI/8+j*1.3);ks__v3.set(s*(.25+.35*Math.abs(m))+.2*n,1,-.12+.3*n).normalize();_q1.setFromUnitVectors(TURUN,ks__v3);_m1.compose(ks__v2.set(x,7.3,3.6),_q1,_v4.set(2.4,46,2.4));k.setMatrixAt(i,_m1);a=(.3+.35*R.K+.15*R.n)*A*(R.main?1:.4);c[i*4]=w.r;c[i*4+1]=w.g;c[i*4+2]=w.b;c[i*4+3]=a}}
  k.instanceMatrix.needsUpdate=KT.lantai.instanceMatrix.needsUpdate=KT.sc.needsUpdate=KT.lc.needsUpdate=true;
  const u=KT.led.material.uniforms;u.uT.value+=dt*(.6+R.K);u.uB.value=R.n;u.uE.value=R.K;u.uA.value=Math.min(1,KS.terang*1.4);u.uP.value=Math.floor(R.b/16+1)%4;u.uC1.value.copy(R.c1);u.uC2.value.copy(R.c2);for(let i=0;i<8;i++)u.uQ.value[i]=R.q[i];
- const jd=T<7||akhir||R.main&&R.b%64>56?1:0;u.uJ.value+=(jd-u.uJ.value)*Math.min(1,dt*4);
- const tl=T<-3||T>=0&&T<ksDur()?'judul':T<0?String(Math.ceil(-T)):'akhir';if(KT.tulis!==tl+KS.on.n){KT.tulis=tl+KS.on.n;layarTulis(tl)}
+ const li=ksLirik(T),jd=T<7||akhir||li||R.main&&R.b%64>56?1:0;u.uJ.value+=(jd-u.uJ.value)*Math.min(1,dt*4);
+ const tl=li?'~'+li[2]:T<-3||T>=0&&T<ksDur()?'judul':T<0?String(Math.ceil(-T)):'akhir';if(KT.tulis!==tl+KS.on.n){KT.tulis=tl+KS.on.n;layarTulis(tl,li)}
  KT.garis.material.color.copy(R.c1).lerp(R.c2,.5+.5*Math.sin(b*Math.PI/2)).multiplyScalar(A*(.45+.55*R.n+.2*R.K))}
-function layarTulis(x){const c=KT.jc,g=c.getContext('2d'),W=c.width,H=c.height,L=LAGUBY[KS.on.l];g.clearRect(0,0,W,H);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const tl=(s,y,p,w,f='900')=>{g.font=`${f} ${p}px Nunito,Arial,sans-serif`;const m=g.measureText(s).width;if(m>W-90){p=Math.floor(p*(W-90)/m);g.font=`${f} ${p}px Nunito,Arial,sans-serif`}g.lineWidth=p*.16;g.strokeStyle='rgba(6,14,34,.85)';g.strokeText(s,W/2,y);g.fillStyle=w;g.fillText(s,W/2,y)};
- if(/^\d$/.test(x))tl(x,H*.42,400,'#ffd23f');else if(x==='akhir'){tl('Terima kasih!',H*.27,130,'#ffd23f');tl('KONSER PILAR MAS',H*.48,58,'#ffffff')}else{tl('KONSER PILAR MAS',H*.12,46,'#ffd23f');tl(L.n,H*.33,122,'#ffffff');tl(L.p,H*.52,58,'#bfe6ff');if(KS.on.nick)tl('Pilihan '+KS.on.nick,H*.67,40,'#ffe9a8','800')}
+// baris lirik saat ini: [teks, baris berikutnya, nomor], atau null
+function ksLirik(T){const J=KS.on&&DATA[KS.on.l],l=J&&J.l;if(!l||T<0||T>=ksDur())return null;let i=-1;while(i<l.length-1&&l[i+1][0]<=T)i++;return i>=0&&l[i][1]?[l[i][1],l[i+1]&&l[i+1][1]||'',i]:null}
+function layarTulis(x,li){const c=KT.jc,g=c.getContext('2d'),W=c.width,H=c.height,L=LAGUBY[KS.on.l];g.clearRect(0,0,W,H);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const tl=(s,y,p,w,f='900')=>{g.font=`${f} ${p}px Nunito,Arial,sans-serif`;const m=g.measureText(s).width;if(m>W-90){p=Math.floor(p*(W-90)/m);g.font=`${f} ${p}px Nunito,Arial,sans-serif`}g.lineWidth=p*.16;g.strokeStyle='rgba(6,14,34,.85)';g.strokeText(s,W/2,y);g.fillStyle=w;g.fillText(s,W/2,y)};
+ if(li){g.font='900 104px Nunito,Arial,sans-serif';const br=s=>{if(g.measureText(s).width<=W-80)return[s];const k=s.split(' ');let m=1e9,h=[s];for(let i=1;i<k.length;i++){const a=k.slice(0,i).join(' '),b=k.slice(i).join(' '),w=Math.max(g.measureText(a).width,g.measureText(b).width);if(w<m){m=w;h=[a,b]}}return h},b=br(li[0]);b.forEach((s,i)=>tl(s,H*(b.length>1?.15+i*.18:.24),104,'#fff6cf'));if(li[1])tl(li[1],H*.52,46,'#bfe6ff','800')}
+ else if(/^\d$/.test(x))tl(x,H*.42,400,'#ffd23f');else if(x==='akhir'){tl('Terima kasih!',H*.27,130,'#ffd23f');tl('KONSER PILAR MAS',H*.48,58,'#ffffff')}else{tl('KONSER PILAR MAS',H*.12,46,'#ffd23f');tl(L.n,H*.33,122,'#ffffff');tl(L.p,H*.52,58,'#bfe6ff');if(KS.on.nick)tl('Pilihan '+KS.on.nick,H*.67,40,'#ffe9a8','800')}
  KT.jt.needsUpdate=true}
 
 /* ---------- asap, confetti, kembang api ---------- */
@@ -292,13 +295,13 @@ function pKonser(){const o=KS.on,T=ksT(),baris=(ic,n,s,btn,kl='')=>`<div class="
  if(LAGU.length>1&&!o)h+=baris('🎲','Kejutkan aku','Lagunya dipilih secara acak',tb('ksacak','','Mainkan'));
  return h+LAGU.map(L=>baris(L.ic||'🎵',L.n,`${L.p} · ${mmss(L.d)}`,KS.lanjut===L.id?tb('kspilih',L.id,'Batal','g'):tb('kspilih',L.id,o?'Berikutnya':'Mainkan'),KS.lanjut===L.id?'on':'')).join('')}
 function ksAct(a,v){if(a==='kspilih')ksPilih(v);else if(a==='ksacak')ksPilih(LAGU[Math.random()*LAGU.length|0].id);else if(a==='ksstop'){if(KS.on&&KS.on.h){SFX.click();ksSelesai(true)}}else if(a==='ksbunyi'){RS.vm=60;volume();rsave(true);tombolSuara();SFX.click();ksPanelBaru()}}
-{const e=document.createElement('div');e.id='ksBar';e.className='card';e.innerHTML='<button type="button" id="ksJdl"><b></b><i><u></u></i></button><button type="button" id="ksJg">💃<span>Joget</span></button><button type="button" id="ksKm">🎥<span>Kamera</span></button>';document.body.appendChild(e);
+{const e=document.createElement('div');e.id='ksBar';e.className='card';e.innerHTML='<div id="ksLrc"></div><button type="button" id="ksJdl"><b></b><i><u></u></i></button><button type="button" id="ksJg">💃<span>Joget</span></button><button type="button" id="ksKm">🎥<span>Kamera</span></button>';document.body.appendChild(e);
  const st=document.createElement('style');st.textContent=`#ksBar{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);display:none;align-items:center;gap:6px;padding:5px 6px;border-radius:26px;z-index:4;max-width:calc(100vw - 24px);border-color:#fbcfe8}#ksBar.on{display:flex}
 #ksBar button{font:900 13px Nunito,sans-serif;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.35);border-radius:22px;min-height:42px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap}#ksBar button.on{background:#db2777;border-color:#fbcfe8}#ksBar #ksJdl{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;border:0;background:linear-gradient(135deg,#7c3aed,#db2777);width:178px;min-width:0}
-#ksJdl b{display:block;overflow:hidden;text-overflow:ellipsis;text-align:center;font-size:13px;line-height:1.15}#ksJdl i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}#ksJdl u{display:block;height:100%;width:0;background:#ffd23f}#ksBar:not(.main) #ksJg,#ksBar:not(.main) #ksKm,#ksBar:not(.main) #ksJdl i{display:none}
+#ksJdl b{display:block;overflow:hidden;text-overflow:ellipsis;text-align:center;font-size:13px;line-height:1.15}#ksJdl i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}#ksJdl u{display:block;height:100%;width:0;background:#ffd23f}#ksLrc{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);width:max-content;max-width:min(86vw,560px);text-align:center;font:900 17px/1.25 Nunito,sans-serif;color:#fff6cf;text-shadow:0 0 5px #06102a,0 1px 3px #06102a,0 0 12px #06102a;pointer-events:none}#ksLrc:empty{display:none}#ksBar:not(.main) #ksJg,#ksBar:not(.main) #ksKm,#ksBar:not(.main) #ksJdl i{display:none}
 body.touch #ksBar{bottom:max(10px,env(safe-area-inset-bottom))}body.touch.ks #chat{bottom:74px!important}body.tl #ksBar,body.dlg #ksBar,body.inbattle #ksBar{display:none!important}
 @media (orientation:portrait){body.touch #ksBar{bottom:186px}body.touch.ks #chat{bottom:250px!important}}
-@media (max-height:430px){#ksBar{padding:3px 4px}#ksBar button{min-height:40px;padding:0 9px;font-size:12px}#ksBar #ksJdl{width:128px}#ksJdl b{font-size:11.5px}}
+@media (max-height:430px){#ksLrc{font-size:14px;bottom:calc(100% + 4px)}#ksBar{padding:3px 4px}#ksBar button{min-height:40px;padding:0 9px;font-size:12px}#ksBar #ksJdl{width:128px}#ksJdl b{font-size:11.5px}}
 @media (max-width:760px) and (orientation:landscape){#ksBar button span{display:none}}`;document.head.appendChild(st);
  e.addEventListener('pointerdown',q=>q.stopPropagation());$('ksJdl').addEventListener('click',()=>openPanel('konser'));
  $('ksJg').addEventListener('click',()=>{KS.jg=KS.jg?0:1;KS.jp=pl.position.clone();SFX.click();if(KS.jg&&RIDE.on)toast('Turun dulu dari tunggangan','Lalu kamu bisa ikut joget');duKirim();ksBar()});$('ksKm').addEventListener('click',()=>{KS.kam=!KS.kam;KS.kt=0;KS.jp=pl.position.clone();SFX.click();ksBar()})}
@@ -307,7 +310,7 @@ function ksBar(){const o=KS.on,dekat=started&&KS.d<(o?48:22)&&!B&&!DRIVE&&!FLY&&
 
 /* ---------- detak ---------- */
 const KSP=ksW(0,0,4);
-function konserTick(dt,t){const p=pl.position;KS.dt=dt;KS.d=Math.hypot(p.x-KSP.x,p.z-KSP.z);KS.t+=dt;if(KS.t>.2){KS.t=0;ksTukar();ksBar();if(!KS.on&&KS.lanjut&&jamD()>KS.mulaiL){const l=KS.lanjut;KS.lanjut=null;if(KS.d<70)ksPilih(l);else rtoast('Antrean lagu dibatalkan','Kamu sudah jauh dari panggung')}}
+function konserTick(dt,t){{const l=KS.on?ksLirik(ksT()):null,s=l?l[0]:'';if(KS.lrc!==s){KS.lrc=s;$('ksLrc').textContent=s}}const p=pl.position;KS.dt=dt;KS.d=Math.hypot(p.x-KSP.x,p.z-KSP.z);KS.t+=dt;if(KS.t>.2){KS.t=0;ksTukar();ksBar();if(!KS.on&&KS.lanjut&&jamD()>KS.mulaiL){const l=KS.lanjut;KS.lanjut=null;if(KS.d<70)ksPilih(l);else rtoast('Antrean lagu dibatalkan','Kamu sudah jauh dari panggung')}}
  const lihat=KS.d<(GFX.r?60:100);KS.alat.visible=lihat;KS.lb.visible=KS.d<40;
  let T=ksT();if(KS.on&&T>ksDur()+KSA){ksSelesai();T=-99}lagu(T);const o=KS.on;
  const mau=o&&T<ksDur()+KSA-1.2?1:0;KS.terang=(KS.terang||0)+(mau-(KS.terang||0))*Math.min(1,dt*1.8);KS.k+=((mau?Math.max(0,Math.min(1,1-(KS.d-26)/26)):0)-KS.k)*Math.min(1,dt*1.6);

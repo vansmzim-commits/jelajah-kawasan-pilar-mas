@@ -1,5 +1,14 @@
 [
  {
+  "id": "hari-spesialmu",
+  "n": "Hari Spesialmu di Pilar Mas",
+  "p": "Lagu Pilar Mas",
+  "ic": "🎂",
+  "f": "lagu-hari-spesialmu.mp3",
+  "d": 160.01,
+  "bpm": 103
+ },
+ {
   "id": "siang",
   "n": "Siang di Pilar Mas",
   "p": "Instrumen Pilar Mas",

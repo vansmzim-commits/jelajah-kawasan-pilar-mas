@@ -3,7 +3,8 @@
 Pakai: python3 src/suara/olah_lagu.py                      olah ulang semua lagu di lagu.json yang memakai berkas musik game
        python3 src/suara/olah_lagu.py ID BERKAS "JUDUL" "PENYANYI" [IKON]
 Hasil: game/audio/lagu-ID.mp3 (112 kbps, kenyaringan disamakan), game/audio/lagu-ID.json (ketukan dan kekuatan lagu
-untuk gerak band, lampu, dan layar), serta satu baris di src/suara/lagu.json. Sesudahnya jalankan python3 src/build.py.
+untuk gerak band, lampu, dan layar), serta satu baris di src/suara/lagu.json.
+Lirik (boleh tidak ada): src/suara/lirik/ID.lrc, tiap baris [menit:detik]teks; baris tanpa teks mengosongkan layar. Sesudahnya jalankan python3 src/build.py.
 Lagu dihapus dengan membuang barisnya dari lagu.json dan kedua berkasnya. Butuh ffmpeg dan numpy."""
 import sys,json,re,base64,subprocess,pathlib
 import numpy as np
@@ -68,11 +69,15 @@ def periksa(x):
     b64=lambda v:base64.b64encode(np.clip(np.round(v*255),0,255).astype(np.uint8).tobytes()).decode()
     return dict(d=round(dur,2),bpm=round(60*fr/T,1),b=[round(float(v),3) for v in B],m=m,r=LAJU,e=b64(J),q=b64(np.stack(Q,1).ravel()),p=sorted(round(p,2) for p in PK))
 
+def lirik(i):
+    f=R/f'src/suara/lirik/{i}.lrc'
+    return [[round(int(a)*60+float(b),2),t.strip()] for a,b,t in re.findall(r'^\[(\d+):([\d.]+)\](.*)$',f.read_text(),re.M)] if f.exists() else None
+
 def olah(l,asal=None):
     if asal:sandi(asal,AUD/l['f'])
     # musik game berulang; untuk konser cukup sampai titik ulangnya
     s=json.loads((R/'src/suara/musik.json').read_text()).get(l['f'][6:-4],{}).get('b') if l['f'].startswith('musik-') else None
-    h=periksa(baca(AUD/l['f'],s));l['d']=h['d'];l['bpm']=round(h['bpm']);(AUD/f"lagu-{l['id']}.json").write_text(json.dumps(h,separators=(',',':')))
+    h=periksa(baca(AUD/l['f'],s));l['d']=h['d'];l['bpm']=round(h['bpm']);k=lirik(l['id']);h.update({'l':k} if k else {});(AUD/f"lagu-{l['id']}.json").write_text(json.dumps(h,separators=(',',':')))
     print(f"{l['id']}: {h['d']:.0f} dtk, {h['bpm']} ketuk/menit, {len(h['b'])} ketukan, puncak {h['p']}")
 
 if __name__=='__main__':
