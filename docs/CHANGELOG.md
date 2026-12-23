@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.27.0 (24 Desember 2026)
+
+Medan Titan: wilayah luas khusus RAKSA di Bulan, dengan pertarungan bebas dari segala arah.
+
+- Cekungan Titan, lebar lebih dari satu kilometer, dengan enam daerah: Padang Kawah, Hutan Kristal, Ngarai Lava, Reruntuhan Purba, Sarang Titan, dan Kawah Raja. Masuk lewat Kapten Sagara di Hanggar RAKSA setelah misi Simulasi selesai.
+- Lima jenis titan berkeliaran bebas, ditambah enam Kolosus setinggi 22 sampai 62 meter: Kura Gunung, Cacing Kristal, Kala Bara, Arca Penjaga, Gurita Nebula, dan Raja Titan. Inti emasnya harus dihancurkan untuk membuka zirahnya.
+- 17 misi berurutan, lalu kontrak yang terus berganti. Ada 5 pos untuk direbut (perbaikan, ganti robot, pindah cepat), kapsul penambang untuk diselamatkan, sarang titan, dan 36 kristal tenaga.
+- Kendali semua RAKSA dirombak, juga di 9 misi lama: bidikan di tengah layar dengan bantuan bidik, senjata laser, pedang laser, rudal pengejar, dan senjata berat (basoka, granat plasma, atau sinar dada) yang berbeda untuk tiap robot, melesat, perisai, jet, dan kunci sasaran.
+- HP: tombol melingkar di bawah ibu jari kanan, tombol tembak bisa digeser untuk membidik, tongkat gerak muncul di tempat jari menyentuh. Komputer: mouse untuk membidik, klik kiri laser, klik kanan pedang, E rudal, Q senjata berat, R jurus, Shift melesat, Spasi jet, C perisai, T kunci, M peta, K panduan. Pandangan kokpit pindah dari Q ke V.
+- Kalah tidak menghilangkan apa pun. Memuat ulang halaman melanjutkan di tempat yang sama.
+
 ## v2.26.0 (24 Desember 2026)
 
 Kelima RAKSA dipahat ulang supaya sekelas model kit robot modern. Kekuatan dan harganya tidak berubah.
