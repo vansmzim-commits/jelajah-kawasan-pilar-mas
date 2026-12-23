@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.12.1 (23 Desember 2026)
+
+- Akun GM langsung menjadi level 100 dengan 10 juta koin dan poin kemampuan untuk setiap level yang ditambahkan. Diberikan sekali; akun lain tidak berubah.
+- Jumlah koin ditampilkan dengan pemisah ribuan.
+
 ## v2.12.0 (23 Desember 2026)
 
 - 14 lagu baru di Mesin Lagu, jadi 15 lagu Pilar Mas, HD Star, Hydro Pilar Mas, dan Global Hospitality Sukabumi. Lima musik instrumental sementara dikeluarkan dari daftar.
