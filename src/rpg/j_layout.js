@@ -22,8 +22,8 @@
 #dtxt{font-size:15px!important;margin:5px 0 10px!important}#dopts button{font-size:14px!important;padding:8px 14px!important;min-height:42px}
 .ibtn{display:flex!important;align-items:center;gap:6px;padding:0 12px!important;min-height:38px!important;font:900 13px Nunito,sans-serif!important;border-radius:20px!important}
 .ibtn i{font-style:normal;font-size:15px}
-#menuBtn,#waveBtn,#chatBtn,#micBtn,#bagBtn{right:12px!important;left:auto!important;bottom:auto!important}
-#bagBtn{top:156px!important}#menuBtn{top:200px!important}#waveBtn{top:244px!important}#chatBtn{top:288px!important}#micBtn{top:332px!important}
+#menuBtn,#waveBtn,#chatBtn,#micBtn,#bagBtn,#temanBtn{right:12px!important;left:auto!important;bottom:auto!important}
+#bagBtn{top:156px!important}#menuBtn{top:200px!important}#waveBtn{top:244px!important}#chatBtn{top:288px!important}#micBtn{top:332px!important}#temanBtn{top:376px!important}
 #mm{width:150px!important;height:118px!important}
 /* --- sentuh: ikon bulat dengan label kecil --- */
 body.touch .ibtn{flex-direction:column;justify-content:center;gap:0;width:50px;height:50px;padding:0!important;border-radius:50%!important;min-height:0!important;font-size:9px!important;line-height:1}
@@ -45,7 +45,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #fsBtn{position:fixed;color:#fff;cursor:pointer}
 body:not(.touch) #fsBtn{display:none!important}
 body.touch #fsBtn{top:124px;right:292px}
-@media (orientation:portrait){body.touch #fsBtn{top:404px!important;right:12px!important}}
+@media (orientation:landscape){body.touch #temanBtn{top:124px!important;right:348px!important}}
+@media (orientation:landscape) and (max-height:500px){body.touch #temanBtn{top:116px!important}}
+@media (orientation:portrait){body.touch #fsBtn{top:404px!important;right:12px!important}body.touch #temanBtn{top:124px!important;right:68px!important}}
 /* layar landscape sangat pendek (HP di dalam aplikasi, tinggi < 430px) */
 @media (max-height:430px){
  #hud{width:188px!important;padding:5px 8px!important;border-radius:11px}
@@ -54,8 +56,8 @@ body.touch #fsBtn{top:124px;right:292px}
  #hud #rq,#hud #rq b{font-size:10.5px!important}#hud #rq{margin-top:3px;-webkit-line-clamp:1}
  #mm,body.touch #mm{width:108px!important;height:76px!important;top:8px!important;right:8px!important}
  body.touch .ibtn{width:40px!important;height:40px!important}body.touch .ibtn i{font-size:15px}body.touch .ibtn span{font-size:7.5px}
- body.touch #bagBtn,body.touch #menuBtn,body.touch #waveBtn,body.touch #chatBtn,body.touch #micBtn,body.touch #fsBtn{top:8px!important}
- body.touch #bagBtn{right:124px!important}body.touch #menuBtn{right:168px!important}body.touch #waveBtn{right:212px!important}body.touch #chatBtn{right:256px!important}body.touch #micBtn{right:300px!important}body.touch #fsBtn{right:344px!important}
+ body.touch #bagBtn,body.touch #menuBtn,body.touch #waveBtn,body.touch #chatBtn,body.touch #micBtn,body.touch #temanBtn,body.touch #fsBtn{top:8px!important}
+ body.touch #bagBtn{right:124px!important}body.touch #menuBtn{right:168px!important}body.touch #waveBtn{right:212px!important}body.touch #chatBtn{right:256px!important}body.touch #micBtn{right:300px!important}body.touch #fsBtn{right:344px!important}body.touch #temanBtn{right:388px!important}
  #joy{width:92px!important;height:92px!important;bottom:10px!important;left:14px!important}#knob{width:40px!important;height:40px!important;margin:-20px 0 0 -20px!important}
  #run{bottom:10px!important;right:12px!important;width:58px!important;height:58px!important;font-size:12px!important}
  #talk{bottom:10px!important;right:78px!important;width:54px!important;height:54px!important;font-size:11px!important}
@@ -64,7 +66,7 @@ body.touch #fsBtn{top:124px;right:292px}
  #chat{bottom:8px!important;left:118px!important}
  #toast{top:8%!important}
 }
-@media (max-height:430px) and (max-width:620px){#hud{width:160px!important}body.touch #fsBtn,body.touch #micBtn{display:none!important}}
+@media (max-height:430px) and (max-width:620px){#hud{width:160px!important}body.touch #fsBtn,body.touch #micBtn{display:none!important}body.touch #temanBtn{right:300px!important}}
 
 body.inbattle #fsBtn,body.inbattle #hud,body.inbattle #mm,body.inbattle .ibtn,body.inbattle #joy,body.inbattle #run,body.inbattle #jump,body.inbattle #talk,body.inbattle #prompt,body.inbattle #help,body.inbattle #chat,body.inbattle #toast{display:none!important}
 #rot{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:rgba(6,18,40,.92);color:#fff;text-align:center;padding:24px}
@@ -75,7 +77,7 @@ body.inbattle #fsBtn,body.inbattle #hud,body.inbattle #mm,body.inbattle .ibtn,bo
 @media (prefers-reduced-motion:reduce){#rot .ph{animation:none}}
 `;document.head.appendChild(st)}
 // tombol: ikon + label
-[['bagBtn','🎒','Tas'],['menuBtn','☰','Menu'],['waveBtn','👋','Sapa'],['chatBtn','💬','Chat'],['micBtn','🎤','Mic']].forEach(([id,ic,tx])=>{const b=$(id);if(!b)return;const dot=b.querySelector('.dot');b.innerHTML=`<i>${ic}</i><span>${tx}</span>`;if(dot)b.appendChild(dot);b.classList.add('ibtn');b.setAttribute('aria-label',tx)});
+[['bagBtn','🎒','Tas'],['menuBtn','☰','Menu'],['waveBtn','👋','Sapa'],['chatBtn','💬','Chat'],['micBtn','🎤','Mic'],['temanBtn','👫','Teman']].forEach(([id,ic,tx])=>{const b=$(id);if(!b)return;const dot=b.querySelector('.dot');b.innerHTML=`<i>${ic}</i><span>${tx}</span>`;if(dot)b.appendChild(dot);b.classList.add('ibtn');b.setAttribute('aria-label',tx)});
 // ajakan memutar HP + layar penuh landscape saat mulai
 {const r=document.createElement('div');r.id='rot';r.innerHTML='<div><span class="ph">📱</span><b>Putar HP-mu ke posisi mendatar</b><p>Game ini paling nyaman dimainkan dengan layar landscape.</p><button type="button" id="rotNo">Main tegak saja</button></div>';document.body.appendChild(r);
  let skip=false;try{skip=sessionStorage.getItem('pilarmas-tegak')==='1'}catch(e){}

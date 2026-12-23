@@ -20,6 +20,7 @@ python3 src/build.py
 - `rpg/hd_keluarga.js`: tombol Karakter keluarga dan kuncinya. Yang disimpan hanya sidik kode (`KLG_SIDIK`), jangan pernah menulis kodenya di repo. Ganti kode: hitung `hashlib.pbkdf2_hmac('sha256', kode, b'pilarmas-keluarga-v1', 200000).hex()` dengan kode huruf kecil tanpa spasi dan tanda hubung, lalu ganti `KLG_SIDIK`; semua orang perlu memasukkan kode baru.
 - `hf_npc.js` : badan rinci NPC dan karakter lama (`WRG` = gaya tiap warga)
 - `rpg/hw_duel.js`: duel antar pemain. Hanya memakai presence `u`: tiap pemain mengirim catatan jurusnya sendiri dan kedua HP menghitung hasil yang sama. Mengubah angka kerusakan atau format catatan membuat versi lama dan baru tidak cocok.
+- `rpg/hx_sahabat.js`: berteman, minta bantuan, dan datang ke tempat teman. Hanya memakai presence `b`; kode teman dan daftarnya ada di `RS.tm`, jadi ikut akun.
 - `rpg/hb_avatar.js`: model avatar buatan pemain (wajah, rambut, baju) di atas rangka Adela. Urutan `SKEMA` dan daftar pilihannya adalah format simpan: hanya boleh ditambah di akhir.
 - `rpg/hc_studio.js`, `studio.css`: layar pembuat avatar dan pemasangannya di game. Kodenya disimpan di `RS.av` dan dikirim ke pemain lain lewat presence `v`.
 - `build.py`: menggabungkan dan memasang kait (hook) ke game dasar.
