@@ -10,10 +10,10 @@ def R(old,new,cnt=1):
     n=src.count(old)
     assert n==cnt,(n,old[:80])
     src=src.replace(old,new)
-R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0,x:window.__job?window.__job():'',b:window.__teman?window.__teman():0,k:DRIVE?MOBIL.indexOf(MBL):0,g:window.__ngk?window.__ngk():0,m:window.__konser?window.__konser():0};")
+R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0,x:window.__job?window.__job():'',b:window.__teman?window.__teman():0,k:DRIVE?MOBIL.indexOf(MBL):0,g:window.__ngk?window.__ngk():0,m:window.__konser?window.__konser():0,l:window.__roket?window.__roket():0};")
 R("  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}","  rpgAv&&rpgAv(a,dt,t,sp);\n  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}")
 R("const $=id=>document.getElementById(id);","const $=id=>document.getElementById(id);\nvar rpgEv,rpgTick,rpgAv,rpgStudio,rpgLepas,rpgNear,rpgMM,rpgCanRun,rpgSpd,rpgPanelOpen,rpgBusy,rpgSky,MMO=[0,0]; // kait sistem RPG (diisi di bawah)")
-R("[440,945,750,1073]]; //","[440,945,750,1073],[790,338,1045,640],[892,628,912,656],[598,-325,1249,327],[908,320,928,345]]; // + Kota Petualang & jembatannya, Dunia Seberang & jalan gerbang utaranya;")
+R("[440,945,750,1073]]; //","[440,945,750,1073],[790,338,1045,640],[892,628,912,656],[598,-325,1249,327],[908,320,928,345],[-420.3,405.6,212,1140.5]]; // + Pangkalan Antariksa (x -428..-156, z -118..198), Kota Petualang & jembatannya, Dunia Seberang & jalan gerbang utaranya;")
 # ---------- v2.3: tata letak kawasan (src/tata.js) ----------
 import re
 R("for(let i=0;i<POLY.length;i++){const A=POLY[i],B=POLY[(i+1)%POLY.length];if(i===GATE)continue;wallLine(A,B,2,2,false)}","// pagar keliling: pagar() di src/tata.js")
@@ -59,7 +59,7 @@ R("let seed=7;const rnd=","""// tajuk pohon: beberapa gumpal daun; kelapa: sembi
 function tajuk(){const P=[],N=[],v=new THREE.Vector3();[[0,0,0,1.7],[1.1,-.35,.6,1.15],[-1.05,-.3,-.5,1.2],[-.4,-.4,1.1,1.05],[.2,.95,-.2,1.15]].forEach(([a,b,c,r])=>{const g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);N.push(v.x,v.y,v.z);P.push(a+v.x*r,b+v.y*r*.88,c+v.z*r)}});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g}
 function daunKelapa(){const P=[];for(let i=0;i<9;i++){const a=i/9*Math.PI*2,c=Math.cos(a),s=Math.sin(a),q=[[0,.1,.12],[1,.62,.42],[2.1,.35,.4],[3,-.75,.05]],t=([r,y,w],k)=>[c*r-s*w*k,y-Math.abs(k)*w*.45,s*r+c*w*k];for(let j=0;j<3;j++)for(const k of[-1,1]){const A=t(q[j],0),B=t(q[j+1],0),C=t(q[j+1],k),D=t(q[j],k);[[A,B,C],[A,C,D],[A,C,B],[A,D,C]].forEach(f=>f.forEach(v=>P.push(...v)))}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();return g}
 let seed=7;const rnd=""")
-R("plantTrees();\n",open(D+'/tata.js').read()+"tataBangunan();plantTrees();tataTaman();\n")
+R("plantTrees();\n",open(D+'/tata.js').read()+open(D+'/antariksa.js').read()+"tataBangunan();plantTrees();tataTaman();bangunAntariksa();\n")
 R("at:sh('kantor',690,1012)","at:Q(428,316)")
 R("...sh('gor',1058,300),8)","...P2(-14,167.5),3.6,0.4)")
 R("sign('Kantor Pilar Mas','Group',...sh('kantor',722,1060),12);","sign('Kantor Pilar Mas','Group',...Q(385,303),13);")

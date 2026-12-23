@@ -105,7 +105,8 @@ function tataBangunan(){
  pagar([TT(356,241),TT(444,241)]);pagar([TT(462,241),TT(566,243)]);// batas parkiran & taman utara (ada celah jalan)
  /* == jalan depan & halaman selatan == */
  const J=(a,b)=>W(a,b);
- pagar([J(265,537),J(235,537),J(235,923),J(211,923),J(211,946),J(441,946),J(441,1072),J(749,1072),J(749,946),J(919,946),J(919,928)],{gaya:'kayu'});
+ /* ujung barat jalan depan terbuka: gerbang Pangkalan Antariksa (src/antariksa.js) */
+ pagar([J(265,537),J(235,537),J(235,923),J(211,923)],{gaya:'kayu'});pagar([J(211,946),J(441,946),J(441,1072),J(749,1072),J(749,946),J(919,946),J(919,928)],{gaya:'kayu'});
  pagar([J(441,948.5),J(749,948.5)],{gaya:'kayu',celah:[[0,64,77]]});
 
  /* == sisi barat == */

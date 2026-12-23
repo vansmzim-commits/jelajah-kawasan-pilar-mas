@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.16.0 (23 Desember 2026)
+
+Pangkalan Antariksa: roket raksasa di sebelah barat Pilar Mas.
+
+- Lahan kosong di barat Pilar Mas menjadi Pangkalan Antariksa dengan 14 area: landasan luncur, menara penangkap, hanggar perakitan, pabrik roket, stasiun bahan bakar, Kubah Bulan, sentrifugal, pusat kendali, galeri, tribun, uji mesin, radar, asrama dan kantin, serta bundaran Bumi. Masuk dari ujung barat jalan depan atau lewat batu teleport.
+- Roket PILAR MAS 1 setinggi 124 meter dengan 33 mesin dan menara 146 meter, mengikuti ukuran Starship V3.
+- Roket berangkat sendiri tiap 10 menit, atau dimulai pemain lewat Komandan Bayu. Pendorong dan kapalnya pulang dan ditangkap lengan menara. Semua pemain di pangkalan melihat peluncuran yang sama.
+- Program Astronot: 8 latihan untuk semua level (jelajah, suku cadang, lompat di gravitasi Bulan, sentrifugal, isi bahan bakar, kuis, dan terbang).
+- Pemain yang lulus latihan bisa naik lift, masuk ke roket, lalu terbang mengitari Bumi dan melihat Bulan dari dekat.
+- Bab 15 untuk Level 100 menyambungkan cerita ke Misi Bulan, yang dibuat di tahap berikutnya.
+- Helikopter dan naga bisa terbang di atas pangkalan.
+
 ## v2.15.1 (23 Desember 2026)
 
 Terbang pulang dari Pulau Langit.
