@@ -54,7 +54,7 @@ function petAnim(o,dt,t,mv,big=petP().big){if(o.naga){nagaAnim(o,dt,t,mv);return
 
 /* ---------- menunggang ---------- */
 const RIDE={on:false};window.__ride=false;
-function rideOn(){const P=petP(),s=petS();if(!P.big||!PET_ON)return;if(s.kn<20){toast(P.ic+' '+P.n+' lapar','Beri makan dulu sebelum ditunggangi (🎒 Tas → 🐾 Peliharaan)');SFX.fail();return}
+function rideOn(){const P=petP(),s=petS();if(!P.big||!PET_ON)return;if(s.kn<20){toast(P.ic+' '+P.n+' lapar','Beri makan dulu sebelum ditunggangi di menu Pet');SFX.fail();return}
  if(B||DRIVE||FLY||ACT)return;RIDE.on=true;window.__ride=true;{const o=petObj();o.g.visible=true;if(o.lb)o.lb.visible=false}SFX.pet(P.id);const p=pl.position;burst(p.x,1,p.z,14,0xffd23f,3);toast(P.ic+' Naik '+P.n+'!','Lari lebih cepat tanpa menguras energi. Tekan Turun untuk berhenti.');rideBtnR()}
 function rideOff(){if(!RIDE.on)return;if(NG.air)nagaPaksa();RIDE.on=false;window.__ride=false;{const o=PETO[RS.pets.act];if(o&&o.lb)o.lb.visible=true}if(AD)AD.m.position.y=0;bd.position.y=0;const L=bd.userData.limbs||[];if(L[0])L[0].rotation.x=0;if(L[1])L[1].rotation.x=0;
  const o=PETO[RS.pets.act];if(o){const p=pl.position,a=pl.rotation.y+Math.PI/2;const j=o.jr?3:1.8;o.g.position.set(p.x+Math.sin(a)*j,p.y,p.z+Math.cos(a)*j);if(hit(o.g.position.x,o.g.position.z))o.g.position.set(p.x,0,p.z)}rideBtnR()}
@@ -90,36 +90,29 @@ function petBattleTick(dt){const bp=B&&B.pet;if(!bp)return;const g=bp.o.g;g.visi
 /* ---------- lapar & HUD ---------- */
 let petT=0,hungryTold=false;
 function petTick(dt,t,moving){if(!started)return;const s=petS();if(petP().gm)s.kn=100;
- if(PET_ON&&playing){petT+=dt;if(petT>=20){petT=0;s.kn=Math.max(0,s.kn-1);if(s.kn<20&&!hungryTold){hungryTold=true;const P=petP();toast(P.ic+' '+P.n+' lapar!','Beri makan di 🎒 Tas → 🐾 Peliharaan supaya mau ikut bertarung')}if(s.kn>=20)hungryTold=false;petHud()}}
+ if(PET_ON&&playing){petT+=dt;if(petT>=20){petT=0;s.kn=Math.max(0,s.kn-1);if(s.kn<20&&!hungryTold){hungryTold=true;const P=petP();toast(P.ic+' '+P.n+' lapar!','Buka menu Pet dan beri makan supaya mau ikut bertarung')}if(s.kn>=20)hungryTold=false;petHud()}}
  if(B){petBattleTick(dt);return}
  if(!PET_ON)return;const id=RS.pets.act;
  if(id!=='mochi'){const o=petObj();if(RIDE.on)rideTick(dt,t,moving);else petFollow(o,dt,t)}}
-const PH=document.createElement('div');PH.id='petHud';$('hud').appendChild(PH);
-function petHud(){const P=petP(),s=petS();PH.style.display=PET_ON?'':'none';PH.innerHTML=`${P.ic} <span class="nm">${P.n}</span> · 🍖 <span class="${s.kn<20?'lo':''}">${Math.round(s.kn)}%</span> · ❤️ Akrab ${akLv(P.id)}`;rideBtnR()}
-{const st=document.createElement('style');st.textContent=`#petHud{order:5;font-size:11px;margin-top:4px;color:#fde68a;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#petHud .lo{color:#fca5a5}#petHud .nm{color:#fff}
-#rideBtn{position:fixed;color:#fff;cursor:pointer;display:none!important;background:linear-gradient(135deg,#7c3aed,#db2777)!important;border-color:#fbcfe8!important}#rideBtn.show{display:flex!important}
-body:not(.touch) #rideBtn{right:12px!important;top:420px!important}body.touch #rideBtn{top:124px;right:408px}
-@media (orientation:portrait){body.touch #rideBtn{top:180px!important;right:68px!important}}
-@media (max-height:430px){#petHud{font-size:10px;margin-top:2px}body.touch #rideBtn{top:56px!important;right:124px!important;width:40px!important;height:40px!important}}
-body.inbattle #rideBtn{display:none!important}`;document.head.appendChild(st)}
-const RB=document.createElement('button');RB.id='rideBtn';RB.type='button';RB.className='card ibtn';RB.innerHTML='<i>🐴</i><span>Naik</span>';document.body.appendChild(RB);
+// batang kecil di tombol Pet = kenyang
+function petHud(){const s=petS(),b=$('petBtn'),i=b.querySelector('u i');b.querySelector('u').hidden=!PET_ON;i.style.width=s.kn+'%';i.style.background=s.kn<20?'#ef4444':'';b.classList.toggle('tanda',PET_ON&&s.kn<20);rideBtnR()}
+const RB=document.createElement('button');RB.id='rideBtn';RB.type='button';RB.className='ibtn';RB.title='Naik atau turun (R)';RB.innerHTML=ik('naik')+'<span>Naik</span>';$('aksi').appendChild(RB);
 RB.addEventListener('pointerdown',e=>e.stopPropagation());RB.addEventListener('click',e=>{e.stopPropagation();rideGanti()});
 addEventListener('keydown',e=>{const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;if(e.code==='KeyR'&&started&&!B&&!PANEL&&!dlgOpen)rideGanti()});
-function rideBtnR(){const P=petP();RB.classList.toggle('show',!!(PET_ON&&P.big&&started));RB.querySelector('i').textContent=P.ic;RB.querySelector('span').textContent=RIDE.on?'Turun':'Naik';RB.setAttribute('aria-label',RIDE.on?'Turun dari '+P.n:'Naik '+P.n)}
+function rideBtnR(){const P=petP();RB.classList.toggle('show',!!(PET_ON&&P.big&&started));RB.querySelector('span').textContent=RIDE.on?'Turun':'Naik';RB.setAttribute('aria-label',RIDE.on?'Turun dari '+P.n:'Naik '+P.n)}
 
 /* ---------- panel 🐾 Peliharaan ---------- */
-function pPet(){const P=petP(),s=petS(),f=RS.pets.food;
- let h=`<p class="s">🍖 Makanan pet: <b>${f}</b> · 🪙 Koinmu: <b>${ribu(RS.koin)}</b>. Pet yang kenyang (≥20%) ikut membantu menyerang setiap giliranmu. Makin akrab, makin kuat!</p>
- <div class="it"><span class="ic">🍖</span><span class="tx"><b>Makanan Pet</b><small>Kenyang +35%, akrab naik. 🪙${FOODH} per bungkus.</small></span><span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="rbtn" data-a="petfood" data-v="1" ${RS.koin<FOODH?'disabled':''}>Beli 1</button><button class="rbtn" data-a="petfood" data-v="5" ${RS.koin<FOODH*5?'disabled':''}>Beli 5 · 🪙${FOODH*5}</button></span></div>
- <h3>Pet yang sedang ikut</h3><div class="it on"><span class="ic">${P.ic}</span><span class="tx"><b>${P.n} · ${P.sp}${PET_ON?'':' (disembunyikan)'}</b>
- <small>🍖 Kenyang ${Math.round(s.kn)}%</small><div class="rb"><i style="width:${s.kn}%;${s.kn<20?'background:#ef4444':''}"></i></div>
- <small>❤️ Akrab Lv ${akLv(P.id)} · ⚔️ Bantuan serangan ${Math.round(petAtk())}${P.big?' · 🐎 bisa ditunggangi (tombol '+P.ic+' Naik / tombol R)':''}</small></span>
- <span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="rbtn" data-a="petfeed" data-v="${P.id}" ${f<1||s.kn>=100?'disabled':''}>Beri makan</button>${P.big&&PET_ON?`<button class="rbtn g" data-a="petride">${RIDE.on?'Turun':'Naik'}</button>`:''}<button class="rbtn g" data-a="petshow">${PET_ON?'Sembunyikan':'Tampilkan'}</button></span></div>
- <h3>Semua peliharaan</h3>`;
- h+=PETS.filter(p=>!p.gm||GM.ya).map(p=>{const own=punyaPet(p.id),on=RS.pets.act===p.id,lk=RS.lv<p.lv,st=RS.pets.st[p.id];
-  const btn=own?(on?'<button class="rbtn g" disabled>Ikut ✓</button>':`<button class="rbtn" data-a="petuse" data-v="${p.id}">Ajak</button>`):`<button class="rbtn" data-a="petadopt" data-v="${p.id}" ${lk||RS.koin<p.h?'disabled':''}>${lk?'🔒 Lv '+p.lv:'Adopsi 🪙'+p.h}</button>`;
-  return `<div class="it ${on?'on':''} ${lk&&!own?'lock':''}"><span class="ic">${p.ic}</span><span class="tx"><b>${p.n} · ${p.sp} ${p.gm?'<em>KHUSUS GM · terbang & api hijau</em>':p.big?'<em>BESAR · bisa ditunggangi</em>':'<em>KECIL · mengikuti</em>'}</b><small>${p.d}${own?` · 🍖 ${Math.round(st.kn)}% · ❤️ Akrab ${akLv(p.id)}`:''}</small></span>${btn}</div>`}).join('');
- return h}
+function pPet(){const P=petP(),s=petS(),f=RS.pets.food,a=akLv(P.id);
+ return `<div class="ptk"><span class="ptg">${ikon('pet:'+P.id,P.ic)}</span><div><h2>${P.n}</h2><p class="s">${P.sp}. ${P.d}${PET_ON?'':'<br><b>Sedang disembunyikan.</b>'}</p>
+ <div class="bar"><span>Kenyang</span><span>${Math.round(s.kn)}%</span><div class="rb en ${s.kn<20?'low':''}"><i style="width:${s.kn}%"></i></div></div>
+ <dl class="ang"><div><dt>Keakraban</dt><dd>Lv ${a}</dd></div><div><dt>Bantuan serangan</dt><dd>${Math.round(petAtk())}</dd></div></dl>
+ <div class="rkb"><button class="rbtn" data-a="petfeed" data-v="${P.id}" ${f<1||s.kn>=100?'disabled':''}>${s.kn>=100?'Sudah kenyang':'Beri makan'}</button>${P.big&&PET_ON?`<button class="rbtn g" data-a="petride">${ik('naik')}${RIDE.on?'Turun':'Naik'}</button>`:''}<button class="rbtn g" data-a="petshow">${PET_ON?'Sembunyikan':'Tampilkan'}</button></div></div></div>
+ <h3>Makanan</h3><div class="it"><span class="ic">🍖</span><span class="tx"><b>Makanan Pet × ${f}</b><small>Kenyang +35% dan keakraban naik. Pet yang kenyang minimal 20% ikut menyerang setiap giliranmu.</small></span><span class="tmb"><button class="rbtn g" data-a="petfood" data-v="1" ${RS.koin<FOODH?'disabled':''}>Beli 1 ${hargaK(FOODH)}</button><button class="rbtn g" data-a="petfood" data-v="5" ${RS.koin<FOODH*5?'disabled':''}>Beli 5 ${hargaK(FOODH*5)}</button></span></div>`}
+function pPetSemua(){return '<h3>Koleksi pet</h3><p class="s">Satu pet bisa ikut bersamamu. Pet besar bisa ditunggangi.</p>'+PETS.filter(p=>!p.gm||GM.ya).map(p=>{const own=punyaPet(p.id),on=RS.pets.act===p.id,lk=RS.lv<p.lv,st=RS.pets.st[p.id];
+  const btn=own?(on?'<button class="rbtn g" disabled>Sedang ikut</button>':`<button class="rbtn" data-a="petuse" data-v="${p.id}">Ajak</button>`):`<button class="rbtn" data-a="petadopt" data-v="${p.id}" ${lk||RS.koin<p.h?'disabled':''}>${lk?'Level '+p.lv:'Adopsi '+hargaK(p.h)}</button>`;
+  return `<div class="it ${on?'on':''} ${lk&&!own?'lock':''}"><span class="ic">${ikon('pet:'+p.id,p.ic)}</span><span class="tx"><b>${p.n} <em>${p.gm?'Khusus GM':p.big?'Bisa ditunggangi':'Mengikuti'}</em></b><small>${p.sp}. ${p.d}${own?` Kenyang ${Math.round(st.kn)}%, akrab Lv ${akLv(p.id)}.`:''}</small></span>${btn}</div>`}).join('')}
+{const st=document.createElement('style');st.textContent=`.ptk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.ptg .ik{width:94%;height:94%}.ptg{width:170px;height:170px;border-radius:14px;display:grid;place-items:center;font-size:92px;background:radial-gradient(circle at 50% 40%,#5d8fd0,#1b3f74 62%,#0d2750)}
+@media(max-height:500px),(max-width:700px){.ptk{gap:12px}.ptg{width:112px;height:112px;font-size:60px}}`;document.head.appendChild(st)}
 function petAct(a,v){const s=petS();if(NG.air&&/^pet(use|adopt|show)$/.test(a)){SFX.fail();toast('Mendarat dulu','Turunkan naga sampai menyentuh tanah');return}
 
  if(a==='petfood'){const n=+v||1;if(RS.koin<FOODH*n)return SFX.fail();RS.koin-=FOODH*n;RS.pets.food+=n;RS.st.buy++;SFX.buy()}

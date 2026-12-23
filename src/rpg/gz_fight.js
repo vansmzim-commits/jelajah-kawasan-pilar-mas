@@ -162,7 +162,7 @@ function bUI(){if(!B)return;if(B.D)return duelUI();const m=B.m,w=eqOf('w'),mg=w&
 
 /* ---------- mulai & akhiri ---------- */
 function battle(m,ok,bt=0){if(B||m.dead||DRIVE||FLY||ACT)return;
- if(!ok&&!m.d.boss&&!m.d.train&&m.d.lv>RS.lv+4)return say('⚠️ '+m.name+' · Lv '+m.d.lv,`Monster ini jauh lebih kuat darimu (levelmu ${RS.lv}). Tempat berburu yang pas untukmu ada di <b>🎒 Tas → 📜 Misi</b>. Tetap mau melawan?`,[{t:'Nanti saja',p:1},{t:'Tetap lawan! ⚔️',f:()=>battle(m,true)}]);
+ if(!ok&&!m.d.boss&&!m.d.train&&m.d.lv>RS.lv+4)return say('⚠️ '+m.name+' · Lv '+m.d.lv,`Monster ini jauh lebih kuat darimu (levelmu ${RS.lv}). Tempat berburu yang pas untukmu ada di <b>menu Misi → Berburu</b>. Tetap mau melawan?`,[{t:'Nanti saja',p:1},{t:'Tetap lawan! ⚔️',f:()=>battle(m,true)}]);
  const pn0=m.d.train?0:partyPeers(m).length;
  if(m.d.req&&RS.lv<m.d.req-(pn0?4:0))return say(m.name+' 👑',`Sarang ini untuk ksatria <b>Level ${m.d.req}</b> ke atas (levelmu ${RS.lv}).${pn0?'':' Kalau ada teman yang sedang bertarung di sini, kamu boleh membantu mulai <b>Level '+(m.d.req-4)+'</b>.'}<br><br>👥 Boss ini disarankan dilawan bersama <b>${m.d.party}+ pemain</b>.`,[{t:'Siap, aku latihan dulu!',p:1}]);
  if(m.t==='raja'&&RS.lv<6&&!pn0)return say('Raja Gumpal 👑','HOHOHO! Kamu masih terlalu kecil, ksatria cilik! Kembalilah saat sudah <b>Level 6</b>!',[{t:'Aku pasti kembali!',p:1}]);

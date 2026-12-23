@@ -67,7 +67,7 @@ function pJob(){let h=`<p class="s">Setiap job punya bakat, 3 jurus, dan senjata
  return h+JOBS.slice().sort((a,b)=>(b.id===RS.job)-(a.id===RS.job)).map(J=>{const on=J.id===RS.job,o=RS.jb[J.id]||{m:1,x:0};
   return `<div class="it ${on?'on':''}" style="align-items:flex-start"><span class="ic">${J.ic}</span><span class="tx"><b>${J.n} · Mahir ${o.m}/${MAXM}</b><small>${J.d}</small><em>${J.b}</em>${on?`<div class="rb"><i style="width:${o.m>=MAXM?100:o.x/mNeed(o.m)*100}%"></i></div><small>${o.m>=MAXM?'Mahir sempurna!':'Poin mahir '+o.x+'/'+mNeed(o.m)+' · didapat dari mengalahkan monster'}</small>`:''}
   ${J.sk.map((s,i)=>`<small style="margin-top:3px;${o.m<BUKA[i]?'opacity:.6':''}">${o.m<BUKA[i]?'🔒 Mahir '+BUKA[i]:s.ic} <b style="display:inline;font-size:12px">${s.n}</b>: ${s.d}</small>`).join('')}</span>
-  ${on?'<button class="rbtn g" disabled>Dipakai ✓</button>':`<button class="rbtn" data-a="job" data-v="${J.id}" ${RS.lv<5||RS.job&&RS.koin<HGANTI?'disabled':''}>${RS.job?'Ganti 🪙'+HGANTI:'Pilih'}</button>`}</div>`}).join('')}
+  ${on?'<button class="rbtn g" disabled>Dipakai</button>':`<button class="rbtn" data-a="job" data-v="${J.id}" ${RS.lv<5||RS.job&&RS.koin<HGANTI?'disabled':''}>${RS.job?'Ganti 🪙'+HGANTI:'Pilih'}</button>`}</div>`}).join('')}
 /* ---------- presence "x": job (1 huruf), level (2), 5 perlengkapan (masing-masing 2); basis 36 ---------- */
 window.__job=()=>{const q=eqTampil();return jobNo().toString(36)+RS.lv.toString(36).padStart(2,'0')+SLOTQ.map(s=>(EQ.findIndex(e=>e.id===q[s])+1).toString(36).padStart(2,'0')).join('')};
 function jobBaca(a,x,n){if(typeof x!=='string'||!/^[0-9a-z]{13}$/.test(x))return;SLOTQ.forEach((s,i)=>{const e=EQ[parseInt(x.substr(3+i*2,2),36)-1];n.eq[s]=e&&e.t===s?e.id:null});
