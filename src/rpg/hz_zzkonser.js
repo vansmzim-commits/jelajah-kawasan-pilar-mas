@@ -7,12 +7,16 @@
    Jaringan : hanya lewat presence "m", karena presence selalu berisi keadaan terakhir:
      l lagu · n 4 huruf acak pertunjukan · e detik lagu (kelipatan 2) · h 1 = yang memilih lagunya
      s 1 = dihentikan pemilihnya · j 1 = sedang joget
+     a 1 = putar semua (berulang sampai dihentikan) · q lagu yang diminta tampil berikutnya
+   Putar semua: tiap pemain menghitung sendiri lagu berikutnya. n = 2 huruf rangkaian + 2 angka urutan (basis 36),
+   jadi semuanya sampai di lagu dan detik yang sama tanpa menunggu pemilihnya.
    Semua yang menonton ikut mengirim n dan e, jadi konser tetap jalan walau pemilihnya keluar.
    Kalau dua orang memilih bersamaan, yang mulai lebih dulu dipakai dan yang lain masuk antrean.
    ===================================================================== */
 const LAGU=/*LAGU*/[],LAGUBY=Object.fromEntries(LAGU.map(l=>[l.id,l]));
+const KSJ=2.4,KSMJ=3;// putar semua: jeda sesudah lagu dan hitungan mundur lagu berikutnya
 const KSH=6,KSA=5;// detik hitungan mundur dan penutup
-const KS={on:null,habis:new Set(),stop:null,lanjut:null,mulaiL:0,jg:0,kam:false,k:0,t:0,d:999,sig:'',siar:null,dt_:null};
+const KS={henti:new Map(),wk:0,on:null,habis:new Set(),stop:null,lanjut:null,mulaiL:0,jg:0,kam:false,k:0,t:0,d:999,sig:'',siar:null,dt_:null};
 const ksT=()=>KS.on?jamD()-KS.on.t0:-99,ksDur=()=>KS.on?LAGUBY[KS.on.l].d:0;
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 
@@ -264,62 +268,70 @@ let SRK=null;function soraki(v){if(!AC||AC.state!=='running'||!RS.ve||B)return;c
 /* ---------- jaringan ---------- */
 const KSN={j:0};
 function ksBaca(a){const r=a&&a.tgt&&a.tgt.m;if(!r||typeof r!=='object')return KSN;if(a.kr===r)return a.kv;a.kr=r;const v={j:r.j===1};
- if(typeof r.l==='string'&&LAGUBY[r.l]&&typeof r.n==='string'&&/^[a-z0-9]{4}$/.test(r.n)&&Number.isInteger(r.e)&&r.e>=-KSH&&r.e<=LAGUBY[r.l].d+KSA){v.l=r.l;v.n=r.n;v.e=r.e;v.h=r.h===1;v.s=r.s===1}
+ if(typeof r.l==='string'&&LAGUBY[r.l]&&typeof r.n==='string'&&/^[a-z0-9]{4}$/.test(r.n)&&Number.isInteger(r.e)&&r.e>=-KSH&&r.e<=LAGUBY[r.l].d+KSA){v.l=r.l;v.n=r.n;v.e=r.e;v.h=r.h===1;v.s=r.s===1;v.a=r.a===1;if(v.a&&typeof r.q==='string'&&LAGUBY[r.q])v.q=r.q}
  // detik lagu baru dipercaya saat angkanya berganti; angka pertama yang terlihat bisa sudah lewat sampai 2 detik
  const w=jamD();if(v.n){if(a.kn===v.n&&a.ke!==v.e)v.t0=w-v.e;else if(v.e===-KSH)v.t0=w-v.e;v.w=w}a.kn=v.n;a.ke=v.e;return a.kv=v}
-window.__konser=()=>{const r={},o=KS.on;if(ksJoget())r.j=1;if(o){r.l=o.l;r.n=o.n;r.e=Math.max(-KSH,Math.floor(ksT()/2)*2);if(o.h)r.h=1}else if(KS.stop){r.l=KS.stop.l;r.n=KS.stop.n;r.e=0;r.h=1;r.s=1}else if(!r.j)return 0;return r};
-function ksTukar(){const w=jamD();if(KS.stop&&w>KS.stop.t)KS.stop=null;if(!MP.av)return;let P=null,Pa=null,tuan=false;
+window.__konser=()=>{const r={},o=KS.on;if(ksJoget())r.j=1;if(o){r.l=o.l;r.n=o.n;r.e=Math.max(-KSH,Math.floor(ksT()/2)*2);if(o.h)r.h=1;if(o.sm){r.a=1;if(LAGUBY[KS.lanjut])r.q=KS.lanjut}}else if(KS.stop){if(KS.stop.a)r.a=1;r.l=KS.stop.l;r.n=KS.stop.n;r.e=0;r.h=1;r.s=1}else if(!r.j)return 0;return r};
+const ksRk=n=>n.slice(0,2),ksDihenti=n=>(KS.henti.get(ksRk(n))||0)>jamD(),ksBolehHenti=()=>{const o=KS.on;return!!o&&(o.h||!!o.sm&&jamD()-(o.hw||0)>10)};// pemilihnya sudah pergi: siapa pun boleh menghentikan
+function ksTukar(){const w=jamD();if(KS.stop&&w>KS.stop.t)KS.stop=null;if(!MP.av)return;let P=null,Pa=null;if(KS.on&&!KS.on.hw)KS.on.hw=w;
  for(const a of MP.av.values()){const v=ksBaca(a);if(!v.n)continue;
-  if(v.s){if(v.h&&KS.on&&KS.on.n===v.n){toast('Konser dihentikan',a.nick+' menghentikan pertunjukannya');ksSelesai(true)}KS.habis.add(v.n);continue}
-  if(KS.habis.has(v.n)||w-v.w>12)continue;// pengirimnya diam terlalu lama
-  if(KS.on&&KS.on.n===v.n){if(v.h){tuan=true;KS.on.nick=a.nick}if(v.t0!==undefined&&(!KS.on.yakin||v.h)&&!KS.on.h){if(!KS.on.yakin||Math.abs(v.t0-KS.on.t0)>.35)KS.on.t0=v.t0;KS.on.yakin=true;v.t0=undefined}continue}
-  const m=v.t0!==undefined?v.t0:w-v.e-1;if(!P||m<P.t0-1||Math.abs(m-P.t0)<=1&&v.n<P.n){P={l:v.l,n:v.n,t0:m,yakin:v.t0!==undefined,h:false,nick:v.h?a.nick:'',e:v.e}}}
+  if(v.s){if(v.h&&v.a)KS.henti.set(ksRk(v.n),w+600);if(v.h&&KS.on&&(KS.on.n===v.n||v.a&&KS.on.sm&&ksRk(KS.on.n)===ksRk(v.n))){toast('Konser dihentikan',a.nick+' menghentikan pertunjukannya');ksSelesai(true)}KS.habis.add(v.n);continue}
+  if(KS.habis.has(v.n)||w-v.w>12||v.a&&ksDihenti(v.n))continue;// pengirimnya diam terlalu lama
+  if(KS.on&&KS.on.n===v.n){if(v.l!==KS.on.l){if(v.a&&v.l<KS.on.l)ksMulai(Object.assign(KS.on,{l:v.l,lj:1}));continue}if(v.a&&!KS.on.sm){KS.on.sm=true;ksPanelBaru()}if(v.h){KS.on.hw=w;KS.on.nick=a.nick}if(v.t0!==undefined&&(!KS.on.yakin||v.h)&&!KS.on.h){if(!KS.on.yakin||Math.abs(v.t0-KS.on.t0)>.35)KS.on.t0=v.t0;KS.on.yakin=true;v.t0=undefined}continue}
+  const m=v.t0!==undefined?v.t0:w-v.e-1;if(!P||m<P.t0-1||Math.abs(m-P.t0)<=1&&v.n<P.n){P={l:v.l,n:v.n,t0:m,yakin:v.t0!==undefined,h:false,nick:v.h?a.nick:'',e:v.e,sm:v.a}}}
  if(!P||P.e>LAGUBY[P.l].d-4)return;const o=KS.on;
  if(!o)return ksMulai(P);
  // dua pertunjukan sekaligus: yang mulai lebih dulu menang
- if(P.t0<o.t0-2||Math.abs(P.t0-o.t0)<=2&&P.n<o.n){if(o.h){KS.lanjut=o.l;toast((P.nick||'Pemain lain')+' memilih lebih dulu','Lagumu tampil sesudah ini')}KS.habis.add(o.n);ksMulai(P)}}
+ if(P.t0<o.t0-2||Math.abs(P.t0-o.t0)<=2&&P.n<o.n){if(o.h){KS.lanjut=!o.sm?o.l:P.sm?null:'*';toast((P.nick||'Pemain lain')+' memilih lebih dulu',KS.lanjut?'Pilihanmu tampil sesudah ini':'Semua lagu diputar bergantian')}KS.habis.add(o.n);ksMulai(P)}}
 
 /* ---------- mulai, selesai, pilih ---------- */
-function ksMulai(o){KS.on=o;KS.R=null;KS.tT=ksT();KS.br=-1;KS.t0=0;ksData(o.l);if(o.h||KS.d<60){SFX.magic()}else if(started&&o.nick)rtoast('🎤 Konser dimulai di Panggung Hiburan',`${esc(o.nick)} memutar ${LAGUBY[o.l].n}. Ayo menonton!`);duKirim();ksPanelBaru()}
-function ksSelesai(putus){const o=KS.on;if(!o)return;KS.habis.add(o.n);if(KS.habis.size>60)KS.habis.delete(KS.habis.values().next().value);if(putus&&o.h)KS.stop={l:o.l,n:o.n,t:jamD()+8};KS.on=null;KS.R=null;KS.jg=0;KS.kam=false;BD.forEach(q=>{q.g.visible=false;q.lt=null});KS.mulaiL=jamD()+2.5+Math.random()*1.5;duKirim();ksPanelBaru()}
-function ksPilih(l){if(!LAGUBY[l])return;
- if(KS.on){if(KS.lanjut===l)KS.lanjut=null;else{KS.lanjut=l;toast('Masuk antrean 🎵',LAGUBY[l].n+' tampil sesudah lagu ini')}SFX.click();return ksPanelBaru()}
- KS.lanjut=null;KS.stop=null;ksMulai({l,n:Math.random().toString(36).slice(2,6).padEnd(4,'0'),t0:jamD()+KSH,h:true,yakin:true,nick:MP.nick||'Pemain'});if(PANEL)closePanel();toast('🎤 '+LAGUBY[l].n,'Konser dimulai sebentar lagi!')}
+function ksMulai(o){KS.on=o;KS.R=null;KS.tT=ksT();KS.br=-1;KS.t0=0;ksData(o.l);if(o.lj);else if(o.h||KS.d<60){SFX.magic()}else if(started&&o.nick)rtoast('🎤 Konser dimulai di Panggung Hiburan',`${esc(o.nick)} memutar ${o.sm?'semua lagu':LAGUBY[o.l].n}. Ayo menonton!`);duKirim();ksPanelBaru()}
+function ksSelesai(putus){const o=KS.on;if(!o)return;KS.habis.add(o.n);if(KS.habis.size>60)KS.habis.delete(KS.habis.values().next().value);if(putus&&o.h){KS.stop={l:o.l,n:o.n,t:jamD()+8,a:o.sm};if(o.sm)KS.henti.set(ksRk(o.n),jamD()+600)}KS.on=null;KS.R=null;KS.jg=0;KS.kam=false;BD.forEach(q=>{q.g.visible=false;q.lt=null});KS.mulaiL=jamD()+2.5+Math.random()*1.5;duKirim();ksPanelBaru()}
+// putar semua: pindah ke lagu berikutnya. Permintaan pemain didahulukan, lalu daftarnya berlanjut dari lagu itu
+function ksLanjut(){const o=KS.on,w=jamD(),q=[];if(LAGUBY[KS.lanjut])q.push(KS.lanjut);for(const a of MP.av?MP.av.values():[]){const v=a.kv;if(v&&v.q&&v.n===o.n&&w-v.w<12)q.push(v.q)}q.sort();
+ let l=o.l,t0=o.t0,k=parseInt(o.n.slice(2),36),p=q[0];KS.habis.add(o.n);do{t0+=LAGUBY[l].d+KSJ+KSMJ;l=p||LAGU[(LAGU.findIndex(x=>x.id===l)+1)%LAGU.length].id;p=null;k=(k+1)%1296}while(w>t0+LAGUBY[l].d+KSJ);
+ if(KS.lanjut===l||KS.lanjut==='*')KS.lanjut=null;ksMulai(Object.assign({},o,{l,t0,n:ksRk(o.n)+k.toString(36).padStart(2,'0'),lj:1}))}
+function ksPilih(l){const sm=l==='*';if(!sm&&!LAGUBY[l])return;
+ if(sm&&KS.on&&KS.on.h){KS.on.sm=true;KS.lanjut=null;SFX.click();toast('🔁 Putar semua menyala','Lagu berganti sendiri sampai dihentikan');duKirim();return ksPanelBaru()}
+ if(KS.on){if(KS.lanjut===l)KS.lanjut=null;else{KS.lanjut=l;toast('Masuk antrean 🎵',(sm?'Semua lagu':LAGUBY[l].n)+' tampil sesudah lagu ini')}SFX.click();return ksPanelBaru()}
+ KS.lanjut=null;KS.stop=null;if(sm)l=LAGU[0].id;ksMulai({l,sm,n:Math.random().toString(36).slice(2,6).padEnd(4,'0'),t0:jamD()+KSH,h:true,yakin:true,nick:MP.nick||'Pemain'});if(PANEL)closePanel();toast(sm?'🔁 Putar semua lagu':'🎤 '+LAGUBY[l].n,sm?'Lagu berganti sendiri sampai dihentikan':'Konser dimulai sebentar lagi!')}
 
 /* ---------- panel dan tombol ---------- */
 const ksPanelBaru=()=>{if(PANEL&&(PANEL.view||PANEL.tab)==='konser')renderPanel()};
 function pKonser(){const o=KS.on,T=ksT(),baris=(ic,n,s,btn,kl='')=>`<div class="it ${kl}"><span class="ic">${ic}</span><span class="tx"><b>${n}</b><small>${s}</small></span>${btn}</div>`,tb=(a,v,t,g='')=>`<button class="rbtn ${g}" data-a="${a}" data-v="${v}">${t}</button>`;let h='';
  if(!RS.vm)h+=baris('🔇','Musik sedang mati','Nyalakan supaya lagunya terdengar',tb('ksbunyi','','Nyalakan'));
- if(o){const L=LAGUBY[o.l];h+='<h3>🎤 Sedang tampil</h3>'+baris(L.ic,L.n,`${L.p} · ${o.nick?'pilihan '+esc(o.nick)+' · ':''}sisa ${mmss(L.d-Math.max(0,T))}`,o.h?tb('ksstop','','Hentikan','g'):'','on')}
- h+=`<h3>🎵 ${o?'Pilih lagu berikutnya':'Pilih lagu konser'}</h3><p class="s">${o?'Lagu pilihanmu tampil sesudah lagu ini selesai.':'Band Pilar Mas akan membawakannya. Semua pemain yang online ikut menonton.'}</p>`;
+ if(o){const L=LAGUBY[o.l];h+='<h3>🎤 Sedang tampil</h3>'+baris(L.ic,L.n,`${o.sm?'🔁 Putar semua':L.p} · ${o.nick?'pilihan '+esc(o.nick)+' · ':''}sisa ${mmss(L.d-Math.max(0,T))}`,ksBolehHenti()?tb('ksstop','','Hentikan','g'):'','on')}
+ h+=`<h3>🎵 ${o?'Pilih lagu berikutnya':'Pilih lagu konser'}</h3><p class="s">${o?o.sm?'Lagu pilihanmu tampil sesudah lagu ini, lalu daftarnya berlanjut dari situ.':'Lagu pilihanmu tampil sesudah lagu ini selesai.':'Band Pilar Mas akan membawakannya. Semua pemain yang online ikut menonton.'}</p>`;
+ if(LAGU.length>1&&!(o&&o.sm))h+=baris('🔁','Putar semua lagu',`${LAGU.length} lagu bergantian, berulang sampai dihentikan`,KS.lanjut==='*'?tb('kspilih','*','Batal','g'):tb('kspilih','*',!o?'Mainkan':o.h?'Nyalakan':'Berikutnya'),KS.lanjut==='*'?'on':'');
  if(LAGU.length>1&&!o)h+=baris('🎲','Kejutkan aku','Lagunya dipilih secara acak',tb('ksacak','','Mainkan'));
  return h+LAGU.map(L=>baris(L.ic||'🎵',L.n,`${L.p} · ${mmss(L.d)}`,KS.lanjut===L.id?tb('kspilih',L.id,'Batal','g'):tb('kspilih',L.id,o?'Berikutnya':'Mainkan'),KS.lanjut===L.id?'on':'')).join('')}
-function ksAct(a,v){if(a==='kspilih')ksPilih(v);else if(a==='ksacak')ksPilih(LAGU[Math.random()*LAGU.length|0].id);else if(a==='ksstop'){if(KS.on&&KS.on.h){SFX.click();ksSelesai(true)}}else if(a==='ksbunyi'){RS.vm=60;volume();rsave(true);tombolSuara();SFX.click();ksPanelBaru()}}
-{const e=document.createElement('div');e.id='ksBar';e.className='card';e.innerHTML='<div id="ksLrc"></div><button type="button" id="ksJdl"><b></b><i><u></u></i></button><button type="button" id="ksJg">💃<span>Joget</span></button><button type="button" id="ksKm">🎥<span>Kamera</span></button>';document.body.appendChild(e);
+function ksAct(a,v){if(a==='kspilih')ksPilih(v);else if(a==='ksacak')ksPilih(LAGU[Math.random()*LAGU.length|0].id);else if(a==='ksstop'){if(ksBolehHenti()){KS.on.h=true;KS.lanjut=null;SFX.click();ksSelesai(true)}}else if(a==='ksbunyi'){RS.vm=60;volume();rsave(true);tombolSuara();SFX.click();ksPanelBaru()}}
+{const e=document.createElement('div');e.id='ksBar';e.className='card';e.innerHTML='<div id="ksLrc"></div><button type="button" id="ksJdl"><b></b><i><u></u></i></button><button type="button" id="ksJg">💃<span>Joget</span></button><button type="button" id="ksKm">🎥<span>Kamera</span></button><button type="button" id="ksHt" aria-label="Hentikan konser">⏹️<span>Hentikan</span></button>';document.body.appendChild(e);
  const st=document.createElement('style');st.textContent=`#ksBar{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);display:none;align-items:center;gap:6px;padding:5px 6px;border-radius:26px;z-index:4;max-width:calc(100vw - 24px);border-color:#fbcfe8}#ksBar.on{display:flex}
 #ksBar button{font:900 13px Nunito,sans-serif;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.35);border-radius:22px;min-height:42px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap}#ksBar button.on{background:#db2777;border-color:#fbcfe8}#ksBar #ksJdl{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;border:0;background:linear-gradient(135deg,#7c3aed,#db2777);width:178px;min-width:0}
-#ksJdl b{display:block;overflow:hidden;text-overflow:ellipsis;text-align:center;font-size:13px;line-height:1.15}#ksJdl i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}#ksJdl u{display:block;height:100%;width:0;background:#ffd23f}#ksLrc{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);width:max-content;max-width:min(86vw,560px);text-align:center;font:900 17px/1.25 Nunito,sans-serif;color:#fff6cf;text-shadow:0 0 5px #06102a,0 1px 3px #06102a,0 0 12px #06102a;pointer-events:none}#ksLrc:empty{display:none}#ksBar:not(.main) #ksJg,#ksBar:not(.main) #ksKm,#ksBar:not(.main) #ksJdl i{display:none}
+#ksJdl b{display:block;overflow:hidden;text-overflow:ellipsis;text-align:center;font-size:13px;line-height:1.15}#ksJdl i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}#ksJdl u{display:block;height:100%;width:0;background:#ffd23f}#ksLrc{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);width:max-content;max-width:min(86vw,560px);text-align:center;font:900 17px/1.25 Nunito,sans-serif;color:#fff6cf;text-shadow:0 0 5px #06102a,0 1px 3px #06102a,0 0 12px #06102a;pointer-events:none}#ksLrc:empty{display:none}#ksBar #ksHt{min-width:42px;justify-content:center}#ksBar:not(.sm) #ksHt{display:none}#ksBar:not(.main) #ksJg,#ksBar:not(.main) #ksKm,#ksBar:not(.main) #ksJdl i{display:none}
 body.touch #ksBar{bottom:max(10px,env(safe-area-inset-bottom))}body.touch.ks #chat{bottom:74px!important}body.tl #ksBar,body.dlg #ksBar,body.inbattle #ksBar{display:none!important}
 @media (orientation:portrait){body.touch #ksBar{bottom:186px}body.touch.ks #chat{bottom:250px!important}}
 @media (max-height:430px){#ksLrc{font-size:14px;bottom:calc(100% + 4px)}#ksBar{padding:3px 4px}#ksBar button{min-height:40px;padding:0 9px;font-size:12px}#ksBar #ksJdl{width:128px}#ksJdl b{font-size:11.5px}}
-@media (max-width:760px) and (orientation:landscape){#ksBar button span{display:none}}`;document.head.appendChild(st);
+@media (max-width:760px) and (orientation:landscape),(max-width:480px){#ksBar button span{display:none}}`;document.head.appendChild(st);
  e.addEventListener('pointerdown',q=>q.stopPropagation());$('ksJdl').addEventListener('click',()=>openPanel('konser'));
- $('ksJg').addEventListener('click',()=>{KS.jg=KS.jg?0:1;KS.jp=pl.position.clone();SFX.click();if(KS.jg&&RIDE.on)toast('Turun dulu dari tunggangan','Lalu kamu bisa ikut joget');duKirim();ksBar()});$('ksKm').addEventListener('click',()=>{KS.kam=!KS.kam;KS.kt=0;KS.jp=pl.position.clone();SFX.click();ksBar()})}
-function ksBar(){const o=KS.on,dekat=started&&KS.d<(o?48:22)&&!B&&!DRIVE&&!FLY&&!ACT&&!PANEL&&$('start').classList.contains('hide')&&!dlgOpen,e=$('ksBar');e.classList.toggle('on',dekat);document.body.classList.toggle('ks',dekat);if(!dekat)return;e.classList.toggle('main',!!o&&ksT()<ksDur());const j=o?LAGUBY[o.l].ic+' '+LAGUBY[o.l].n:'🎵 Pilih lagu konser';if(KS.jdl!==j){KS.jdl=j;$('ksJdl').querySelector('b').textContent=j}
+ $('ksHt').addEventListener('click',()=>ksAct('ksstop'));$('ksJg').addEventListener('click',()=>{KS.jg=KS.jg?0:1;KS.jp=pl.position.clone();SFX.click();if(KS.jg&&RIDE.on)toast('Turun dulu dari tunggangan','Lalu kamu bisa ikut joget');duKirim();ksBar()});$('ksKm').addEventListener('click',()=>{KS.kam=!KS.kam;KS.kt=0;KS.jp=pl.position.clone();SFX.click();ksBar()})}
+function ksBar(){const o=KS.on,dekat=started&&KS.d<(o?48:22)&&!B&&!DRIVE&&!FLY&&!ACT&&!PANEL&&$('start').classList.contains('hide')&&!dlgOpen,e=$('ksBar');e.classList.toggle('on',dekat);document.body.classList.toggle('ks',dekat);if(!dekat)return;e.classList.toggle('main',!!o&&(o.sm||ksT()<ksDur()));e.classList.toggle('sm',!!o&&!!o.sm&&ksBolehHenti());const j=o?(o.sm?'🔁':LAGUBY[o.l].ic)+' '+LAGUBY[o.l].n:'🎵 Pilih lagu konser';if(KS.jdl!==j){KS.jdl=j;$('ksJdl').querySelector('b').textContent=j}
  if(o)$('ksJdl').querySelector('u').style.width=Math.max(0,Math.min(100,ksT()/ksDur()*100))+'%';for(const[i,v]of[['ksJg',KS.jg],['ksKm',KS.kam]]){$(i).classList.toggle('on',!!v);$(i).setAttribute('aria-pressed',!!v)}}
 
 /* ---------- detak ---------- */
 const KSP=ksW(0,0,4);
 function konserTick(dt,t){{const l=KS.on?ksLirik(ksT()):null,s=l?l[0]:'';if(KS.lrc!==s){KS.lrc=s;$('ksLrc').textContent=s}}const p=pl.position;KS.dt=dt;KS.d=Math.hypot(p.x-KSP.x,p.z-KSP.z);KS.t+=dt;if(KS.t>.2){KS.t=0;ksTukar();ksBar();if(!KS.on&&KS.lanjut&&jamD()>KS.mulaiL){const l=KS.lanjut;KS.lanjut=null;if(KS.d<70)ksPilih(l);else rtoast('Antrean lagu dibatalkan','Kamu sudah jauh dari panggung')}}
  const lihat=KS.d<(GFX.r?60:100);KS.alat.visible=lihat;KS.lb.visible=KS.d<40;
- let T=ksT();if(KS.on&&T>ksDur()+KSA){ksSelesai();T=-99}lagu(T);const o=KS.on;
+ {const w=jamD(),o=KS.on;if(o&&o.sm&&w-KS.wk>15&&MP.av&&MP.av.size){ksSelesai();KS.habis.delete(o.n)}KS.wk=w}// lama tidak aktif: ikuti lagi pemain lain, siapa tahu sudah dihentikan
+ let T=ksT();if(KS.on&&KS.on.sm&&T>ksDur()+KSJ){ksLanjut();T=ksT()}if(KS.on&&T>ksDur()+KSA){ksSelesai();T=-99}lagu(T);const o=KS.on;
  const mau=o&&T<ksDur()+KSA-1.2?1:0;KS.terang=(KS.terang||0)+(mau-(KS.terang||0))*Math.min(1,dt*1.8);KS.k+=((mau?Math.max(0,Math.min(1,1-(KS.d-26)/26)):0)-KS.k)*Math.min(1,dt*1.6);
  if(KT){const v=(!!o||KS.terang>.02)&&KS.d<130;KT.led.visible=KT.garis.visible=KT.sorot.visible=KT.lantai.visible=v;const q=!!o&&KS.d<75;for(const k in KT.pen.D)KT.pen.D[k].visible=q}
  if(!o){if(KT&&KT.led.visible)redup();if(KS.d>160&&BD.some(q=>q.D))bandBuang();return}
  if(KS.d>130)return;if(!KT)ksBangun();bandSiapkan();const R=ksIrama(T);R.dekat=KS.d<70;bandTick(R,T,t);cahayaTick(R,T,dt);if(KS.d<75)penontonTick(R,T);ledakTick(R,T,dt);KS.neon.material.color.copy(R.c1);
  // bergerak menghentikan joget dan kamera konser
  if(KS.jp&&(KS.jg||KS.kam)&&Math.hypot(p.x-KS.jp.x,p.z-KS.jp.z)>.35){KS.jp=null;KS.jg=0;KS.kam=false;ksBar()}
- if(T>=ksDur())KS.jg=0;if(ksJoget())jogetPose(DIRI,0,KS)}
+ if(T>=ksDur()&&!o.sm)KS.jg=0;if(ksJoget())jogetPose(DIRI,0,KS)}
 function redup(){const a=KS.terang;KT.led.material.uniforms.uA.value=a;KT.garis.material.color.multiplyScalar(.93);for(const[c,n]of[[KT.sc,13],[KT.lc,7]]){for(let i=0;i<n;i++)c.array[i*4+3]*=.92;c.needsUpdate=true}}
 
 /* ---------- suasana meredup dan kamera konser (dipanggil sesudah kamera dan langit dihitung) ---------- */
