@@ -66,8 +66,8 @@ function alatPasang(E,H,s,dt,t,moving,fast){
   _bz.copy(n);_bx.crossVectors(_up,_bz).normalize();_by.crossVectors(_bz,_bx);_m4.makeBasis(_bx,_by,_bz);S_.quaternion.setFromRotationMatrix(_m4);S_.scale.setScalar(o.k*1.05)}
  if(EQO.bootL){[['bootL',o.footL],['bootR',o.footR]].forEach(([k,p])=>{const b=EQO[k];b.position.copy(p);b.position.y=Math.max(pl.position.y,p.y-0.08*o.k);b.rotation.set(0,yaw,0);b.scale.setScalar(o.k*0.95)})}
  if(COSO.mahkota){const c=COSO.mahkota;c.position.copy(o.head).addScaledVector(_up,o.hr*(EQO.helm?1.25:0.95));c.rotation.set(0,yaw+t/2000,0);c.scale.setScalar(o.hr*0.62)}
- for(const a of[COSO.aura,COSO.aurasalju])if(a){a.position.set(pl.position.x,pl.position.y+0.06,pl.position.z);a.rotation.y=t/600;a.scale.setScalar(o.H/1.6*(1+Math.sin(t/300)*0.05))}
- for(const g of[COSO.sayap,COSO.sayapnaga])if(g){g.position.copy(o.chest).addScaledVector(o.fwd,-o.td*0.6).addScaledVector(_up,o.th*0.15);g.rotation.set(0,yaw,0);g.scale.setScalar(o.H*0.55);
+ for(const a of[COSO.aura,COSO.aurasalju,COSO.auraemas])if(a){a.position.set(pl.position.x,pl.position.y+0.06,pl.position.z);a.rotation.y=t/600;a.scale.setScalar(o.H/1.6*(1+Math.sin(t/300)*0.05))}
+ for(const g of[COSO.sayap,COSO.sayapnaga,COSO.sayapnebula])if(g){g.position.copy(o.chest).addScaledVector(o.fwd,-o.td*0.6).addScaledVector(_up,o.th*0.15);g.rotation.set(0,yaw,0);g.scale.setScalar(o.H*0.55);
   const fl=Math.sin(t/(fast?90:220))*(moving?0.5:0.25);g.children.forEach(c=>{c.rotation.y=c.userData.wing*(0.55+fl)})}
  if(COSO.jubah){const g=COSO.jubah;g.position.copy(o.chest).addScaledVector(o.fwd,-o.td*0.58).addScaledVector(_up,o.th*0.45);g.rotation.set(0,yaw,0);const c=g.children[0];c.scale.set(o.tw*1.05,o.H*0.55,1);c.rotation.x=-(moving?(fast?0.75:0.35):0.06)-Math.sin(t/180)*0.05}
  if(COSO.balon){const anc=o.handL.clone(),tgt=pl.position.clone().addScaledVector(o.right,0.5*o.k).addScaledVector(o.fwd,-0.3).add(new THREE.Vector3(0,o.H+0.9,0));if(!E.balInit){E.balP.copy(tgt);E.balV.set(0,0,0);E.balInit=true}

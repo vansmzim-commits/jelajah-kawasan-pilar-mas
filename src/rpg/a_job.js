@@ -36,10 +36,17 @@ const TKW=[[5,9,0],[18,20,1200],[34,31,3600],[50,45,8500]];
 JOBS.forEach(J=>{const[ic,f,cr,l]=JW[J.id];l.forEach(([n,d],tk)=>{const[lv,atk,h]=TKW[tk],e={id:J.id+'-'+tk,t:'w',n,ic,atk:Math.round(atk*f),h,lv,d,job:J.id,jw:J.id,tk};if(cr)e.crit=cr;if(J.id==='penyihir'||J.id==='tabib')e.magic=true;if(J.id==='penjaga')e.stun=0.2;EQ.push(e)})});
 
 /* ---------- 3 set armor baru; memakai 4 bagian dari set yang sama memberi bonus energi ---------- */
-const SETS=[{id:'samudra',n:'Samudra',lv:18,b:0.08,c:0x2563eb,c2:0xbae6fd,s:[[8,700],[11,900],[9,800],[5,600]]},{id:'rimba',n:'Zamrud Rimba',lv:34,b:0.12,c:0x059669,c2:0xfde047,s:[[12,2200],[17,2800],[14,2500],[8,1900]]},{id:'bara',n:'Naga Bara',lv:50,b:0.16,c:0xb91c1c,c2:0xfb923c,s:[[17,5200],[24,6800],[19,6000],[11,4800]]}];
+const SETS=[{id:'samudra',n:'Samudra',lv:18,b:0.08,c:0x2563eb,c2:0xbae6fd,s:[[8,700],[11,900],[9,800],[5,600]]},{id:'rimba',n:'Zamrud Rimba',lv:34,b:0.12,c:0x059669,c2:0xfde047,s:[[12,2200],[17,2800],[14,2500],[8,1900]]},{id:'bara',n:'Naga Bara',lv:50,b:0.16,c:0xb91c1c,c2:0xfb923c,s:[[17,5200],[24,6800],[19,6000],[11,4800]]},
+ {id:'awan',n:'Awan Suci',lv:65,b:0.2,c:0xf1f5f9,c2:0x38bdf8,s:[[24,8800],[33,11500],[27,10000],[15,8000]]},{id:'nebula',n:'Nebula',lv:85,b:0.24,c:0x312e81,c2:0xe879f9,s:[[31,15000],[43,20000],[35,17500],[20,14000]]}];
 const SETBY={};
 SETS.forEach((S_,i)=>[['helm','Helm','🪖'],['zirah','Zirah','🥋'],['perisai','Perisai','🛡️'],['sepatu','Sepatu','🥾']].forEach(([t,n,ic],k)=>{const[def,h]=S_.s[k],e={id:t+'-'+S_.id,t,n:n+' '+S_.n,ic,def,h,lv:S_.lv,set:S_.id,d:`Bagian Set ${S_.n}. Pakai 4 bagian: energi +${Math.round(S_.b*100)}%.`};
- if(t==='perisai')e.blk=[0.3,0.33,0.36][i];if(t==='sepatu')e.spd=[0.14,0.16,0.18][i];SETBY[e.id]=S_;EQ.push(e)}));
+ if(t==='perisai')e.blk=[0.3,0.33,0.36,0.38,0.4][i];if(t==='sepatu')e.spd=[0.14,0.16,0.18,0.2,0.22][i];SETBY[e.id]=S_;EQ.push(e)}));
+// v2.6: senjata tingkat langit (tk 4 & 5). Ditambahkan setelah set armor supaya nomor barang lama tidak bergeser
+const JWL={pendekar:[['Pedang Mega Putih','Ditempa dari petir pertama di musim hujan.'],['Pedang Nebula','Bilahnya menyimpan sejuta bintang.']],penjaga:[['Palu Guntur Langit','Setiap pukulan disusul guruh.'],['Palu Bintang Jatuh','Kepalanya terbuat dari meteor.']],
+ pemanah:[['Busur Sayap Mega','Panahnya terbang bersama angin tinggi.'],['Busur Orion','Membidik seperti rasi bintang pemburu.']],penyihir:[['Tongkat Mata Badai','Pusaran badai terkurung di ujungnya.'],['Tongkat Lubang Bintang','Cahaya pun berputar di sekelilingnya.']],
+ tabib:[['Tongkat Embun Langit','Setetes embunnya menyegarkan satu desa.'],['Tongkat Fajar Abadi','Bersinar seperti matahari terbit.']],ninja:[['Kujang Kilat','Lebih cepat dari suaranya sendiri.'],['Kujang Gerhana','Tajam dan sunyi seperti gerhana.']]};
+const TKL=[[65,62,14000],[85,82,24000]];
+JOBS.forEach(J=>{const[ic,f,cr]=JW[J.id];JWL[J.id].forEach(([n,d],q)=>{const[lv,atk,h]=TKL[q],e={id:J.id+'-'+(q+4),t:'w',n,ic,atk:Math.round(atk*f),h,lv,d,job:J.id,jw:J.id,tk:q+4};if(cr)e.crit=cr;if(J.id==='penyihir'||J.id==='tabib')e.magic=true;if(J.id==='penjaga')e.stun=0.2;EQ.push(e)})});
 EQ.forEach(e=>{EQBY[e.id]=e});
 function setBonus(){const a=['helm','zirah','perisai','sepatu'].map(k=>SETBY[RS.eq[k]]);return a[0]&&a.every(s=>s===a[0])?a[0].b:0}
 for(const k in RS.eq)if(RS.eq[k]&&!EQBY[RS.eq[k]])RS.eq[k]=null;
@@ -69,4 +76,4 @@ function jobBaca(a,x,n){if(typeof x!=='string'||!/^[0-9a-z]{13}$/.test(x))return
 ACH.push(['job1','Kesatria Sejati','🥷','Pilih job pertamamu',()=>!!RS.job],['mahir5','Jurus Makin Hebat','🌀','Capai tingkat mahir 5 di satu job',()=>Object.values(RS.jb).some(o=>o.m>=5)],
  ['mahir10','Guru Besar','🎓','Capai tingkat mahir 10 di satu job',()=>Object.values(RS.jb).some(o=>o.m>=10)],['serba','Serba Bisa','🎭','Capai tingkat mahir 3 di 3 job',()=>Object.values(RS.jb).filter(o=>o.m>=3).length>=3],
  ['setlengkap','Satu Set Lengkap','🥋','Pakai 4 bagian armor dari set yang sama',()=>setBonus()>0],['tempa10','Empu Agung','⚒️','Tempa perlengkapan sampai +10',()=>Object.values(RS.up).some(v=>v>=10)],
- ['lv40','Naik Level 40','🎖️','Capai level 40',()=>RS.lv>=40],['lv60','Naik Level 60','👑','Capai level 60',()=>RS.lv>=60]);
+ ['lv40','Naik Level 40','🎖️','Capai level 40',()=>RS.lv>=40],['lv60','Naik Level 60','👑','Capai level 60',()=>RS.lv>=60],['lv80','Naik Level 80','🌩️','Capai level 80',()=>RS.lv>=80],['lv100','Level 100!','🌌','Capai level 100',()=>RS.lv>=100]);

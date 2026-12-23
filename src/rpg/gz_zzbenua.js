@@ -136,8 +136,9 @@ ACH.push(['petikuno','Arkeolog Muda','🗝️','Buka semua Peti Kuno di Dunia Se
 if(!Array.isArray(RS.tp))RS.tp=[];
 const TP=[{id:'awal',n:'Titik Awal Kawasan',ic:'🏡',at:openAt(pl.position.x+5,pl.position.z+8,2)},{id:'kota',n:'Alun-alun Kota Petualang',ic:'🏰',at:openAt(GX+7,-34.5,2)},{id:'desa',n:'Desa Cahaya',ic:'🏘️',at:V0}]
  .concat(WIL.map((w,i)=>{const a=Math.atan2(w.cx-V0[0],w.cz-V0[1]);return{id:w.id,n:w.n+' (Lv '+w.a+'–'+w.b+')',ic:['🌳','🏜️','🏔️','🌋'][i],at:openAt(w.cx-Math.sin(a)*2,w.cz-Math.cos(a)*2,2)}}));
-TP.forEach(T=>{const[x,z]=T.at,g=GRP(x,z,0,scene),big=T.id==='desa'?1.5:1;T.x=x;T.z=z;g.scale.setScalar(big);MK(g,cylG(1.3,1.5,0.35,8),M_DSTONE(2,1),0,0.17,0);MK(g,cylG(1.05,1.05,0.06,8),GOLD,0,0.37,0,1,1,1,0,false);T.c=MK(g,KR0,PH2(0x7dd3fc,0x0369a1,130),0,1.75,0,1.3,1.1,1.3);T.c.userData.nc=true;T.r=MK(g,new THREE.TorusGeometry(0.85,0.05,6,28),GOLD,0,1.7,0,1,1,1,0,false);T.gl=glowS(0x7dd3fc,3.4,0.5);T.gl.position.y=1.7;g.add(T.gl);
- const l=label('Batu Teleport',T.n,2.8);l.position.y=3.6;g.add(l);T.lb=l;circ.push([x,z,1.35*big]);BNO.push({name:'Batu Teleport',verb:'Sentuh ',btn:'SENTUH',x,z,r:3.6*big,talk:()=>tpBuka(T)})});
+buatTP(TP);
+function buatTP(D){D.forEach(T=>{const[x,z]=T.at,g=GRP(x,z,0,scene),big=T.id==='desa'?1.5:1;T.x=x;T.z=z;g.scale.setScalar(big);MK(g,cylG(1.3,1.5,0.35,8),M_DSTONE(2,1),0,0.17,0);MK(g,cylG(1.05,1.05,0.06,8),GOLD,0,0.37,0,1,1,1,0,false);T.c=MK(g,KR0,PH2(0x7dd3fc,0x0369a1,130),0,1.75,0,1.3,1.1,1.3);T.c.userData.nc=true;T.r=MK(g,new THREE.TorusGeometry(0.85,0.05,6,28),GOLD,0,1.7,0,1,1,1,0,false);T.gl=glowS(0x7dd3fc,3.4,0.5);T.gl.position.y=1.7;g.add(T.gl);
+ const l=label('Batu Teleport',T.n,2.8);l.position.y=3.6;g.add(l);T.lb=l;circ.push([x,z,1.35*big]);BNO.push({name:'Batu Teleport',verb:'Sentuh ',btn:'SENTUH',x,z,r:3.6*big,talk:()=>tpBuka(T)})})}
 function tpTemu(T){if(RS.tp.includes(T.id))return;RS.tp.push(T.id);SFX.magic();burst(T.x,1.8,T.z,22,0x7dd3fc,4);rtoast('🔷 Batu Teleport aktif!',T.n);gainXP(20,true);rsave()}
 function tpBuka(T){tpTemu(T);const l=TP.filter(q=>q!==T&&RS.tp.includes(q.id));say('🔷 Batu Teleport · '+T.n,l.length?'Mau pindah ke mana?':'Batu ini sudah aktif. Sentuh batu lain di Kota Petualang dan Dunia Seberang supaya bisa berpindah di antaranya!',l.map((q,i)=>({t:q.ic+' '+q.n,p:!i,f:()=>tpPergi(q)})).concat([{t:l.length?'Tetap di sini':'Oke',p:!l.length}]))}
 function tpPergi(T){if(B||DRIVE||FLY||ACT)return;const p=pl.position;SFX.magic();burst(p.x,p.y+1.2,p.z,26,0x7dd3fc,5);const a=hadap(T.x,T.z),bl=T.id==='desa'?[0,3.4]:[Math.sin(a)*2.6,Math.cos(a)*2.6];let x=T.x+bl[0],z=T.z+bl[1];if(hit(x,z))[x,z]=openAt(T.x,T.z,0);if(hit(x,z))for(let k=0;k<16;k++){const u=T.x+Math.sin(k*0.4)*3.2,v=T.z+Math.cos(k*0.4)*3.2;if(!hit(u,v)){x=u;z=v;break}}
@@ -163,7 +164,7 @@ const BNC=document.createElement('canvas');BNC.width=328;BNC.height=258;
 function benuaMM(){const p=pl.position,on=p.z<BZ1+2;MMO[0]=on?278:0;MMO[1]=on?-744:0;if(!on)return false;
  if(!BNC.ok){BNC.ok=1;const g=BNC.getContext('2d'),X=x=>mx(P2(x,0)[0]),Y=z=>my(P2(0,z)[1]);g.fillStyle='#16406f';g.fillRect(0,0,328,258);[[0,BX0,V0[1],V0[0],BZ1],[1,V0[0],V0[1],BX1,BZ1],[2,V0[0],BZ0,BX1,V0[1]],[3,BX0,BZ0,V0[0],V0[1]]].forEach(([i,a,b,c,d])=>{g.fillStyle=WIL[i].mm;g.fillRect(X(a),Y(b),X(c)-X(a),Y(d)-Y(b))});
   g.strokeStyle='#e8dcc8';g.lineWidth=4;JLN.forEach(([a,b,c,d])=>{g.beginPath();g.moveTo(X(a),Y(b));g.lineTo(X(c),Y(d));g.stroke()});g.fillStyle='#e8dcc8';g.beginPath();g.arc(X(V0[0]),Y(V0[1]),18,0,7);g.fill();g.strokeStyle='#d9a521';g.lineWidth=3;g.strokeRect(X(BX0),Y(BZ0),X(BX1)-X(BX0),Y(BZ1)-Y(BZ0));
-  HUNT.slice(-4).forEach(H=>{g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(X(H.x),Y(H.z),8,0,7);g.stroke()})}
+  HUNT.forEach(H=>{if(H.w===undefined||H.w>3)return;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(X(H.x),Y(H.z),8,0,7);g.stroke()})}
  mg.drawImage(BNC,0,0);TP.forEach(T=>{if(T.z<BZ1)dot(T.x,T.z,RS.tp.includes(T.id)?'#38bdf8':'#94a3b8',5,'#fff')});return true}
 
 /* ---------- dunia lama disembunyikan saat pemain sudah jauh di benua (hemat baterai) ---------- */
@@ -178,10 +179,10 @@ function kumpulLama(){const b=new THREE.Box3();CALON.forEach(o=>{if(o.parent!==s
 let bnT=0,lamaT=3;// jarak pandang mode Ringan: kabut lebih dekat, yang di baliknya tidak digambar
 let rgF=0;function ringanKabut(){if(GFX.r){const a=scene.fog;if(a.far>190){a.near=70;a.far=190}if(cam.far!==215){cam.far=215;cam.updateProjectionMatrix()}rgF=1}else if(rgF){rgF=0;scene.fog.near=140;scene.fog.far=720;cam.far=CF0;cam.updateProjectionMatrix()}}
 function benuaTick(dt,t,p){const dk=p.z<-70;if(lamaT>0&&started&&(lamaT-=dt)<=0)kumpulLama();LAMA.visible=!(p.z<BZ1-14)||!!DRIVE||!!FLY||!!(B&&B.D);if((bnT-=dt)<=0){bnT=0.4;const wi=wilAt(p.x,p.z);
-  BNM.forEach(m=>{m.visible=p.z<-60&&Math.hypot(m.position.x-p.x,m.position.z-p.z)<230});
-  for(const k in INS){const q=INS[k];if(q.w===4){q.m.visible=p.z<20;continue}const w=WIL[q.w];q.m.visible=dk&&Math.max(0,Math.abs(w.cx-p.x)-70)+Math.max(0,Math.abs(w.cz-p.z)-70)<120}
+  BNM.forEach(m=>{m.visible=p.z<-60&&Math.hypot(m.position.x-p.x,m.position.z-p.z)<(p.z<-1000&&!GFX.r?330:230)});
+  for(const k in INS){const q=INS[k];if(q.w===4){q.m.visible=p.z<20&&p.z>-1000;continue}const w=WIL[q.w];q.m.visible=dk&&Math.max(0,Math.abs(w.cx-p.x)-70)+Math.max(0,Math.abs(w.cz-p.z)-70)<120}
   TP.forEach(T=>{const d=Math.hypot(T.x-p.x,T.z-p.z);T.lb.visible=d<26;if(started&&playing&&d<4.5)tpTemu(T)});
-  LAIRS.forEach(L=>{if(L.jauh)L.g.visible=Math.hypot(L.x-p.x,L.z-p.z)<170});HUNT.slice(-4).forEach(H=>{});
+  LAIRS.forEach(L=>{if(L.jauh)L.g.visible=Math.hypot(L.x-p.x,L.z-p.z)<170});
   if(B)B.m.g.visible=true;else MONS.forEach(m=>{if(m.bn&&!m.dead)m.g.visible=Math.hypot(m.g.position.x-p.x,m.g.position.z-p.z)<(m.d.boss?160:95)})}
  TP.forEach((T,i)=>{const on=RS.tp.includes(T.id);T.c.rotation.y=t/900+i;T.c.position.y=1.75+Math.sin(t/600+i)*0.12;T.r.rotation.set(Math.PI/2+Math.sin(t/800+i)*0.35,t/700,0);T.gl.material.opacity=on?0.55:0.12});
  PETI2.forEach(P=>{if(P.bk!==undefined&&P.bk<1){P.bk=Math.min(1,P.bk+dt*1.6);P.lid.rotation.x=-1.7*P.bk}});

@@ -116,6 +116,9 @@ R("$('rcode').addEventListener('change',","if(0)$('rcode').addEventListener('cha
 R("el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online · room ${MP.code||'umum'}`:''}","el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online`:'';const sc=$('scount'),sv=$('srv');if(sc)sc.textContent=MP.ch?`👥 ${MP.av.size+1} online`:'–';if(sv)sv.classList.toggle('on',!!MP.ch)}")
 R("mpStatus('Masuk room “'+(code||'umum')+'”…')","mpStatus('Menyambungkan ke server…')")
 R("mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka link game ini dengan kode room yang sama akan muncul di dunia yang sama'+(MP.p2p?' (butuh beberapa detik untuk saling menemukan).':'.'))","mpStatus('Tersambung. Semua pemain otomatis masuk dunia yang sama'+(MP.p2p?' (teman muncul dalam beberapa detik).':'.'))")
+# v2.6: daratan Pulau Langit (z < -1000) ditentukan src/rpg/gz_zzlangit.js
+R("const hit=(x,z,y=0)=>{const[px,py]=P2(x,z);if(!inPoly(px,py)&&!inStreet(px,py))return true;","const hit=(x,z,y=0)=>{if(z<-1000){if(!langitDarat||!langitDarat(x,z))return true}else{const[px,py]=P2(x,z);if(!inPoly(px,py)&&!inStreet(px,py))return true}")
+R("var rpgEv,rpgTick,","var langitDarat,rpgEv,rpgTick,")
 R("var PET_ON=true;",open(D+'/akun.js').read()+"\nvar PET_ON=true;")
 R("mx=px=>6+(px-QX-180)*k,my=py=>6+(py-QY-100)*k;","mx=px=>6+(px-QX-180-MMO[0])*k,my=py=>6+(py-QY-100-MMO[1])*k;")  # MMO = geseran peta kecil di Dunia Seberang
 # v2.4: tanpa font Georgia tulisannya lebih lebar dan terpotong, jadi dibatasi selebar kanvas

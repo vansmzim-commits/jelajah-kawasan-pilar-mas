@@ -21,12 +21,12 @@ const TQ=[];let tqT=0;const rtoast=(t,s)=>{TQ.push([t,s])};
 function tqUpdate(dt){tqT-=dt;if(tqT<=0&&TQ.length){const[t,s]=TQ.shift();toast(t,s);tqT=2.1}}
 
 /* ---------- level ---------- */
-const MAXLV=60;
+const MAXLV=100;
 // v2.4: kebutuhan XP = jumlah monster selevel yang harus dikalahkan × XP monster selevel (Lv 1: 6 monster, Lv 20: 28, Lv 50: 75)
-const xpMon=lv=>20+5.2*lv+0.46*lv*lv,xpNeed=lv=>Math.round((5+lv+0.008*lv*lv)*xpMon(lv)/10)*10;
+const xpMon=lv=>20+5.2*lv+0.46*lv*lv,xpNeed=lv=>Math.round((5+lv+0.008*Math.min(60,lv)**2)*xpMon(lv)/10)*10; // di atas Lv 60 jumlah monster per level naik lebih landai (Lv 60: 94, Lv 99: 133)
 // akun lama: level, koin, dan barang tidak diubah; isi batang XP disesuaikan supaya persentasenya tetap sama
 if(!RS.v24){const lama=60+RS.lv*40+Math.max(0,RS.lv-29)*140;RS.xp=Math.floor(Math.min(0.99,Math.max(0,(RS.xp||0)/lama))*xpNeed(RS.lv));RS.v24=2;try{localStorage.setItem(RKEY,JSON.stringify(RS))}catch(e){}}
-const TITLES=[[1,'Ksatria Pemula'],[3,'Penjelajah Cilik'],[5,'Penjaga Kebersihan'],[7,'Petualang Pemberani'],[9,'Ksatria Bintang'],[12,'Pahlawan Kawasan'],[15,'Ksatria Emas'],[20,'Legenda Pilar Mas'],[25,'Pelindung Agung'],[30,'Raja Ksatria Pilar Mas'],[35,'Penjelajah Seberang'],[40,'Penakluk Gurun'],[45,'Penjaga Puncak Salju'],[50,'Panglima Cahaya'],[55,'Penjinak Naga'],[60,'Kesatria Agung Dua Dunia']];
+const TITLES=[[1,'Ksatria Pemula'],[3,'Penjelajah Cilik'],[5,'Penjaga Kebersihan'],[7,'Petualang Pemberani'],[9,'Ksatria Bintang'],[12,'Pahlawan Kawasan'],[15,'Ksatria Emas'],[20,'Legenda Pilar Mas'],[25,'Pelindung Agung'],[30,'Raja Ksatria Pilar Mas'],[35,'Penjelajah Seberang'],[40,'Penakluk Gurun'],[45,'Penjaga Puncak Salju'],[50,'Panglima Cahaya'],[55,'Penjinak Naga'],[60,'Kesatria Agung Dua Dunia'],[65,'Penapak Langit'],[70,'Sahabat Paus Awan'],[75,'Penunggang Badai'],[80,'Penakluk Petir'],[85,'Penjaga Reruntuhan'],[90,'Pewaris Emas Langit'],[95,'Pejalan Bintang'],[100,'Kaisar Kesatria Langit']];
 const title=(lv=RS.lv)=>{let t=TITLES[0][1];for(const[l,n]of TITLES)if(lv>=l)t=n;return t};
 
 /* ---------- senjata & armor ---------- */
@@ -64,7 +64,9 @@ const COS=[
  {id:'jubah',n:'Jubah Pahlawan',ic:'🦸',h:0,lv:1,only:'Hadiah kisah: kalahkan Raja Gumpal',d:'Jubah merah berlambang bintang.'},
  {id:'mahkota',n:'Mahkota Bintang',ic:'👑',h:0,lv:1,only:'Hadiah: temukan semua peti harta',d:'Mahkota emas para penemu harta.'},
  {id:'aurasalju',n:'Aura Kristal Salju',ic:'❄️',h:0,lv:1,only:'Hadiah: kalahkan Yeti Styrofoam',d:'Cincin es berputar di kaki.'},
- {id:'sayapnaga',n:'Sayap Naga Api',ic:'🐲',h:0,lv:1,only:'Hadiah: kalahkan Raja Naga Bara',d:'Sayap naga merah menyala.'}];
+ {id:'sayapnaga',n:'Sayap Naga Api',ic:'🐲',h:0,lv:1,only:'Hadiah: kalahkan Raja Naga Bara',d:'Sayap naga merah menyala.'},
+ {id:'auraemas',n:'Halo Matahari',ic:'🌞',h:0,lv:1,only:'Hadiah: kalahkan Kolosus Emas',d:'Cincin matahari berputar di kaki.'},
+ {id:'sayapnebula',n:'Sayap Nebula',ic:'🌌',h:0,lv:1,only:'Hadiah: kalahkan Kaisar Naga Nebula',d:'Sayap naga bertabur cahaya bintang.'}]; // hanya boleh ditambah di akhir, paling banyak 10
 const COSBY=Object.fromEntries(COS.map(c=>[c.id,c]));
 const POT={kecil:{n:'Ramuan Kecil',ic:'🧪',en:40,h:15},besar:{n:'Ramuan Besar',ic:'⚗️',en:100,h:40},super:{n:'Ramuan Super',ic:'🏺',en:250,h:110,lv:20}};
 

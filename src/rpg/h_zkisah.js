@@ -1,5 +1,5 @@
 /* =====================================================================
-   ALUR MISI v2.4 — 10 bab berurutan dari Level 1 sampai 60, dengan
+   ALUR MISI v2.4 — 14 bab berurutan dari Level 1 sampai 100, dengan
    penunjuk jalan (jejak panah di tanah, cahaya di tujuan, titik di peta)
    dan halaman Panduan. RS.al = {i: langkah, p: hitungan, b: catatan awal}
    ===================================================================== */
@@ -13,13 +13,17 @@ const BAB=[
  {n:'Hutan Kristal',ic:'🌳',a:27,z:33,c:'Gerbang Seberang terbuka! Temui <b>Ki Jagat</b> di Desa Cahaya, lalu bebaskan hutan dari Ratu Jaring Nilon.'},
  {n:'Gurun Rongsok',ic:'🏜️',a:33,z:41,c:'Besi tua hidup kembali di padang pasir. <b>Raksasa Rongsok</b> menunggu di bentengnya.'},
  {n:'Puncak Salju',ic:'🏔️',a:41,z:50,c:'Badai styrofoam menutupi gunung. Hanya party yang kompak bisa mengalahkan <b>Yeti Styrofoam</b>.'},
- {n:'Kawah Bara',ic:'🌋',a:50,z:60,c:'Bab terakhir. <b>Raja Naga Bara</b> adalah musuh terkuat di dua dunia. Jadilah Kesatria Agung!'}];
+ {n:'Kawah Bara',ic:'🌋',a:50,z:60,c:'<b>Raja Naga Bara</b> adalah musuh terkuat di dua dunia. Setelah ia kalah, jalan ke langit akan terbuka.'},
+ {n:'Pulau di Atas Awan',ic:'🌸',a:60,z:70,c:'Sebuah pulau melayang di atas Desa Cahaya! Masuk lewat <b>Gerbang Langit</b>, lalu tolong <b>Paus Plastik</b> yang tersesat di lautan awan.'},
+ {n:'Badai Lembah Petir',ic:'🌩️',a:70,z:80,c:'Kilat tidak pernah berhenti di lembah kristal. Penyebabnya <b>Kraken Kabel</b>, yang menyedot seluruh listrik pulau.'},
+ {n:'Kota Emas yang Hilang',ic:'🏛️',a:80,z:90,c:'Patung-patung kuno bergerak sendiri. Di Kuil Matahari, <b>Kolosus Emas</b> menjaga harta seribu tahun.'},
+ {n:'Kaisar Naga Nebula',ic:'👑',a:90,z:100,c:'Bab terakhir. Lewati Rimba Bintang, lalu hadapi <b>Kaisar Naga Nebula</b> di istananya. Kumpulkan party terkuatmu!'}];
 // B bunuh · L level · S statistik (dihitung sejak langkah dimulai) · K musuh besar (sekali menang cukup)
 const KISAH=[];{let bab=0;const T=(lv,t,n,d,o)=>KISAH.push(Object.assign({bab,lv,t,n,d,g:1},o));
  const B_=(lv,m,g,d)=>T(lv,'bunuh',`Kalahkan ${g} ${MT[m].n}`,`📍 ${diMana(m)}. ${d||'Ikuti panah emas di tanah, dekati monster, lalu tekan LAWAN.'}`,{v:m,g});
  const L_=(lv,d)=>T(lv,'lv','Capai Level '+lv,d||'Lanjutkan berburu di tempat yang ditunjuk panah. Ambil juga 🎯 buruan dan misi harian supaya lebih cepat.',{v:lv,g:lv,kecil:1});
  const S_=(lv,s,g,n,d,o)=>T(lv,'stat',n,d,Object.assign({v:s,g},o));
- const K_=(lv,m)=>{const d=MT[m];T(lv,'boss','Kalahkan '+d.n,`${d.ket?'👑 Penjaga':'👑 Boss di'} ${d.ket?HUNT[+m[1]].nm:m==='raja'?'Arena Ksatria':TIERB.find(x=>x.t===m).nm}. Untuk ${d.party} ksatria: panggil teman, atau ajak Ksatria Bantuan.`,{v:m,besar:d.ket?2:4})};
+ const K_=(lv,m)=>{const d=MT[m];T(lv,'boss','Kalahkan '+d.n,`${d.ket?'👑 Penjaga':'👑 Boss di'} ${d.ket?HUNT[+m.slice(1)].nm:m==='raja'?'Arena Ksatria':TIERB.find(x=>x.t===m).nm}. Untuk ${d.party} ksatria: panggil teman, atau ajak Ksatria Bantuan.`,{v:m,besar:d.ket?2:4})};
  T(1,'met','Temui Kapten Raka di Balai Ksatria','Ikuti panah emas ke Kota Petualang, di utara Kolam Dewasa. Dekati Kapten Raka lalu tekan Bicara.',{to:()=>KN.raka,rw:'Pedang Kayu + Rompi Kulit'});
  B_(1,'boneka',1,'Belajar bertarung tanpa takut kalah. Coba ⚔️ Serang, 💦 Semprot, dan 💡 Jurus Pintar.');B_(1,'gumpal',4);
  S_(2,'star',10,'Kumpulkan 10 bintang emas','Bintang emas melayang di jalan dan taman. Sentuh untuk mengambilnya.',{to:()=>dekatB()});
@@ -38,20 +42,24 @@ const KISAH=[];{let bab=0;const T=(lv,t,n,d,o)=>KISAH.push(Object.assign({bab,lv
  bab=6;T(27,'jagat','Temui Ki Jagat di Desa Cahaya','Lewat Gerbang Seberang di tembok utara Kota Petualang, lalu ikuti jalan batu.',{to:()=>KN.jagat,sup:2});B_(27,'jamur',12);B_(29,'laba',12);B_(31,'golem',12);K_(31,'k5');L_(32);K_(32,'ratulaba');
  bab=7;B_(33,'kala',14);L_(35);B_(36,'kaktus',14);S_(37,'forge',4,'Tempa perlengkapan 4 kali','Tempa +6 ke atas butuh 🪨 Batu Tempa dari monster Dunia Seberang.',{to:()=>KN.mira});B_(38,'robot',14);K_(39,'k6');L_(40);K_(40,'raksasa');
  bab=8;B_(41,'bola',15);L_(43);B_(45,'serigala',15);T(46,'buruan','Selesaikan 4 buruan','Ambil buruan di 🎒 Tas → 📜 Misi.',{tab:'misi',to:()=>buruanT(),g:4});B_(48,'freon',15);K_(48,'k7');L_(50);K_(50,'yeti');
- bab=9;B_(51,'arang',16);L_(53);B_(54,'magma',16);L_(56);B_(57,'phoenix',16);K_(57,'k8');L_(59);K_(59,'ragabara');L_(60)}
+ bab=9;B_(51,'arang',16);L_(53);B_(54,'magma',16);L_(56);B_(57,'phoenix',16);K_(57,'k8');L_(59);K_(59,'ragabara');L_(60);
+ bab=10;T(60,'mega','Temui Nyi Mega di Pulau Langit','Masuk lewat Gerbang Langit di utara Desa Cahaya. Nyi Mega tinggal di Balai Penjaga Langit, di tepi alun-alun Kota Mega.',{to:()=>KN.mega,sup:3});B_(61,'layang',16);L_(63);B_(64,'balon',16);T(65,'beli','Beli perlengkapan Level 65','Mang Angin di Kota Mega menjual Set Awan dan senjata Level 65.',{to:()=>KN.angin});B_(67,'drone',16);K_(68,'k9');L_(69);K_(69,'paus');L_(70);
+ bab=11;B_(71,'awanasam',18);L_(73);B_(74,'ubur',18);T(75,'buruan','Selesaikan 5 buruan','Ambil buruan di 🎒 Tas → 📜 Misi.',{tab:'misi',to:()=>buruanT(),g:5});B_(77,'golempetir',18);K_(78,'k10');L_(79);K_(79,'kraken');L_(80);
+ bab=12;B_(81,'gargoyle',18);L_(83);B_(84,'penjaga',18);T(85,'beli','Beli perlengkapan Level 85','Mang Angin di Kota Mega menjual Set Nebula dan senjata Level 85.',{to:()=>KN.angin});B_(87,'mimik',18);K_(88,'k11');L_(89);K_(89,'kolosus');L_(90);
+ bab=13;B_(91,'satelit',20);L_(93);B_(94,'ngengat',20);T(95,'buruan','Selesaikan 6 buruan','Ambil buruan di 🎒 Tas → 📜 Misi.',{tab:'misi',to:()=>buruanT(),g:6});B_(97,'komet',20);K_(98,'k12');L_(99);K_(99,'nebula');L_(100)}
 const nilaiS=s=>s==='quiz'?RS.quizOk:RS.st[s]||0,menangK=t=>t==='raja'?RS.st.boss:RS.st['b_'+t]||0;
 const kisahKini=()=>KISAH[RS.al.i];
-const kemajuan=s=>({met:()=>RS.met?1:0,lv:()=>RS.lv,stat:()=>nilaiS(s.v)-RS.al.b,boss:()=>menangK(s.v),poin:()=>RS.at.kuat+RS.at.tahan+RS.at.lincah,misi:()=>MIS.filter(m=>ST[m.id].s===2).length,job:()=>RS.job?1:0,jagat:()=>RS.jagat?1:0,peti:()=>RS.chests.length}[s.t]||(()=>RS.al.p))();
+const kemajuan=s=>({met:()=>RS.met?1:0,lv:()=>RS.lv,stat:()=>nilaiS(s.v)-RS.al.b,boss:()=>menangK(s.v),poin:()=>RS.at.kuat+RS.at.tahan+RS.at.lincah,misi:()=>MIS.filter(m=>ST[m.id].s===2).length,job:()=>RS.job?1:0,jagat:()=>RS.jagat?1:0,mega:()=>RS.mega?1:0,beli:()=>Math.max(RS.al.p,EQ.some(e=>e.lv>=s.lv&&RS.own.includes(e.id))?1:0),peti:()=>RS.chests.length}[s.t]||(()=>RS.al.p))();
 const hadiahK=s=>({xp:Math.round(xpNeed(s.lv)*(s.kecil?0.08:s.besar?0.3:0.35)/5)*5,k:s.k||(20+s.lv*6)*(s.besar||1)});
 const hadiahT=s=>{const h=hadiahK(s);return `+${h.xp} XP · 🪙 ${h.k}${s.besar===4?' · ⚗️ 2'+(s.lv>=27?' · 🪨 6':''):''}${s.sup?' · 🏺 '+s.sup:''}${s.rw?' · '+s.rw:''}`};
 function mulaiLangkah(i){RS.al={i,p:0,b:KISAH[i]&&KISAH[i].t==='stat'?nilaiS(KISAH[i].v):0};ARAH.ganti=true}
 // akun lama yang sudah naik level langsung ke bab yang sesuai; tidak ada yang diulang dan tidak ada yang dikurangi
-{const ARAH0=!RS.al||typeof RS.al.i!=='number';if(ARAH0){let i=0;if(RS.v24===2&&RS.met){i=KISAH.findIndex(s=>s.lv>RS.lv);if(i<0)i=menangK('ragabara')?KISAH.length:KISAH.findIndex(s=>s.v==='ragabara')}
+{const ARAH0=!RS.al||typeof RS.al.i!=='number';if(ARAH0){let i=0;if(RS.v24===2&&RS.met){i=KISAH.findIndex(s=>s.lv>RS.lv&&s.bab<10);if(i<0)i=menangK('ragabara')?KISAH.findIndex(s=>s.bab===10):KISAH.findIndex(s=>s.v==='ragabara')}
  RS.al={i,p:0,b:KISAH[i]&&KISAH[i].t==='stat'?nilaiS(KISAH[i].v):0}}}
 function kisahEv(t,v){const s=kisahKini();if(!s||s.t!==t||(t==='bunuh'&&s.v!==v))return;RS.al.p++;if(RS.al.p<s.g)rtoast(`📜 ${RS.al.p}/${s.g}`,s.n)}
 let stBusy=false,kisahBuka=-1;
 function storyCheck(){if(stBusy)return;stBusy=true;try{let s;while((s=kisahKini())&&kemajuan(s)>=s.g){const h=hadiahK(s),i=RS.al.i;mulaiLangkah(i+1);gainXP(h.xp,true);addKoin(h.k,true);if(s.besar===4){RS.pot.besar+=2;if(s.lv>=27)RS.batu+=6}if(s.sup)RS.pot.super+=s.sup;
-  SFX.win();rtoast('✅ Misi selesai!',s.n+' · '+hadiahT(s));const q=KISAH[i+1];if(!q)rtoast('🏆 Semua bab tamat!','Kamu Kesatria Agung Dua Dunia');else if(q.bab===s.bab)rtoast('📜 Misi berikutnya',q.n)}
+  SFX.win();rtoast('✅ Misi selesai!',s.n+' · '+hadiahT(s));const q=KISAH[i+1];if(!q)rtoast('🏆 Semua bab tamat!','Kamu Penguasa Langit');else if(q.bab===s.bab)rtoast('📜 Misi berikutnya',q.n)}
  }finally{stBusy=false}rsave();hudR()}
 const kisahCek=storyCheck;
 function babBuka(){const s=kisahKini();if(!s||RS.bab===s.bab||!RS.intro)return;const b=BAB[s.bab];RS.bab=s.bab;rsave();POPS.push(()=>say(`${b.ic} Bab ${s.bab+1}: ${b.n}`,`${b.c}<br><br>📜 Misi pertama: <b>${s.n}</b><br><small>Level ${b.a} sampai ${b.z}. Ikuti panah emas di tanah.</small>`,[{t:'Siap! ⚔️',p:1},{t:'📖 Panduan',f:()=>openPanel('panduan')}]))}
@@ -64,13 +72,15 @@ const buruanT=()=>RS.bur.a?monT(RS.bur.a[0]):null;
 function wargaT(){const L=npcs.filter(n=>n.mission&&ST[n.mission]&&ST[n.mission].s!==2);return ST.active?null:L.sort((a,b)=>jarakP(a.g.position.x,a.g.position.z)-jarakP(b.g.position.x,b.g.position.z))[0]||null}
 function dekatB(){let b=null,bd=1e9;for(const s of STARS){if(!s.m.visible)continue;const d=jarakP(s.x,s.z);if(d<bd){bd=d;b=s}}return b}
 function tujuan(){const s=kisahKini();if(!s||RS.arahOff)return null;let o=s.to?s.to():s.t==='bunuh'||s.t==='boss'?monT(s.v):s.t==='lv'?buruT():null;if(!o&&s.t==='boss')o=MONS.find(m=>m.t===s.v);if(!o)return null;
- const m=o.d&&o.g?o:null,q=o.g&&o.g.position?o.g.position:o;return{x:q.x,z:q.z,hx:m?m.hx:q.x,hz:m?m.hz:q.z,m}}
+ const m=o.d&&o.g?o:null,q=o.g&&o.g.position?o.g.position:o,di=diLangit(pl.position);if(diLangit(q)!==di){const[x,z]=di?GL1:GL0;return{x,z,hx:x,hz:z,m:null}}return{x:q.x,z:q.z,hx:m?m.hx:q.x,hz:m?m.hz:q.z,m}}
 
 /* ---------- peta jalan: kisi 2 m yang diisi sedikit demi sedikit, lalu jarak dari tujuan ---------- */
-const AR0=-180,AR1=310,AZ0=-440,AZ1=200,SLK=2,NX=(AR1-AR0)/SLK|0,NZ=(AZ1-AZ0)/SLK|0,KISI=new Uint8Array(NX*NZ),JRK=new Uint16Array(NX*NZ),ANT=new Int32Array(NX*NZ);// bit 1 bebas, 2 bisa ke kanan, 4 bisa ke bawah
-const ARAH={t:null,L:[],P:[],i:0,siap:false,k:-1,ganti:true,T:0,Tj:0},buntu=(x,z)=>hit(x,z)||inPool(x,z);
-const kx=c=>AR0+(c%NX+0.5)*SLK,kz=c=>AZ0+((c/NX|0)+0.5)*SLK,sel=(x,z)=>{const a=(x-AR0)/SLK|0,b=(z-AZ0)/SLK|0;return a<0||b<0||a>=NX||b>=NZ?-1:b*NX+a};
-function kisiIsi(ms){const t0=performance.now(),n=NX*NZ;while(ARAH.i<n){const c=ARAH.i++,x=kx(c),z=kz(c);if(!buntu(x,z))KISI[c]=1|(buntu(x+1,z)?0:2)|(buntu(x,z+1)?0:4);if((c&15)===0&&performance.now()-t0>ms)return}ARAH.siap=true;ARAH.ganti=true}
+const AR0=-180,AR1=310,AZ0=-440,AZ1=200,SLK=2,NX=(AR1-AR0)/SLK|0,NZ0=(AZ1-AZ0)/SLK|0,PZ0=-1550,NZ=NZ0+240,KISI=new Uint8Array(NX*NZ),JRK=new Uint16Array(NX*NZ),ANT=new Int32Array(NX*NZ);// bit 1 bebas, 2 bisa ke kanan, 4 bisa ke bawah; baris NZ0 ke atas = Pulau Langit
+const ARAH={t:null,L:[],P:[],i:0,il:NX*NZ0,siap:false,k:-1,ganti:true,T:0,Tj:0},buntu=(x,z)=>hit(x,z)||inPool(x,z);
+const kx=c=>AR0+(c%NX+0.5)*SLK,kz=c=>{const b=c/NX|0;return b<NZ0?AZ0+(b+0.5)*SLK:PZ0+(b-NZ0+0.5)*SLK},sel=(x,z)=>{const a=(x-AR0)/SLK|0,b=z<-1000?(z<PZ0?-1:NZ0+((z-PZ0)/SLK|0)):(z-AZ0)/SLK|0;return a<0||b<0||a>=NX||b>=NZ?-1:b*NX+a};
+// dunia tempat pemain berada diisi lebih dulu (ARAH.i untuk daratan, ARAH.il untuk Pulau Langit)
+function kisiIsi(ms){const t0=performance.now(),n0=NX*NZ0,n1=NX*NZ,L=diLangit(pl.position);while(ARAH.i<n0||ARAH.il<n1){const k=L?ARAH.il<n1:ARAH.i>=n0;if(!ARAH.siap&&(L?ARAH.il>=n1:ARAH.i>=n0))break;const c=k?ARAH.il++:ARAH.i++,x=kx(c),z=kz(c);if(!buntu(x,z))KISI[c]=1|(buntu(x+1,z)?0:2)|(buntu(x,z+1)?0:4);if((c&15)===0&&performance.now()-t0>ms)break}
+ const s=L?ARAH.il>=n1:ARAH.i>=n0;if(s!==ARAH.siap){ARAH.siap=s;ARAH.ganti=true;if(!s){ARAH.P=[];ARAH.L=[]}}}
 const bebasDekat=(x,z)=>{const c=sel(x,z);if(c<0)return -1;for(let r=0;r<5;r++){let b=-1,bd=1e9;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const q=c+j*NX+i;if(q<0||q>=KISI.length||!(KISI[q]&1))continue;const d=(kx(q)-x)**2+(kz(q)-z)**2;if(d<bd){bd=d;b=q}}if(b>=0)return b}return -1};
 const tetangga=(c,f)=>{const v=KISI[c],x=c%NX;if(v&2&&x<NX-1&&KISI[c+1]&1)f(c+1);if(v&4&&c+NX<KISI.length&&KISI[c+NX]&1)f(c+NX);if(x>0&&(KISI[c-1]&3)===3)f(c-1);if(c>=NX&&(KISI[c-NX]&5)===5)f(c-NX)};
 function hitungJarak(k){ARAH.k=k;JRK.fill(65535);if(k<0)return;let a=0,b=0;ANT[b++]=k;JRK[k]=0;while(a<b){const c=ANT[a++],d=JRK[c]+1;tetangga(c,q=>{if(JRK[q]===65535){JRK[q]=d;ANT[b++]=q}})}}
@@ -85,8 +95,8 @@ const NP=12,JEJ=(()=>{// panah emas bertepi biru tua supaya terbaca di jalan ter
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
  const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}),NP);m.frustumCulled=false;m.visible=false;m.userData.nc=true;m.renderOrder=2;scene.add(m);return m})(),JO=new THREE.Object3D();
 const CHY=beacon(0,0,0xffc21a);CHY.userData.nc=true;
-function arahTick(dt,t,p){bantuTick(dt);if(!started)return;if(!ARAH.siap)kisiIsi(2.5);
- if(playing&&!B){babBuka();if(RS.v24===2){RS.v24=3;rsave(true);const s=kisahKini();POPS.unshift(()=>say('⚔️ BARU! Petualangan lebih menantang',`Level ${RS.lv}, koin, dan semua barangmu <b>tetap sama</b>.<br>Yang baru: monster lebih kuat, <b>👑 Ketua</b> di tiap tempat berburu, boss untuk party, dan <b>10 bab misi</b> dengan penunjuk jalan.${s?`<br>Kamu langsung mulai di <b>Bab ${s.bab+1}: ${BAB[s.bab].n}</b>.`:''}`,[{t:'Mengerti! 💪',p:1},{t:'📖 Panduan',f:()=>openPanel('panduan')}]))}}
+function arahTick(dt,t,p){bantuTick(dt);if(!started)return;if(!ARAH.siap||ARAH.i<NX*NZ0||ARAH.il<NX*NZ||diLangit(p)!==ARAH.lgt){ARAH.lgt=diLangit(p);kisiIsi(2.5)}
+ if(playing&&!B){babBuka();if(RS.v24===2){RS.v24=3;rsave(true);const s=kisahKini();POPS.unshift(()=>say('⚔️ BARU! Petualangan lebih menantang',`Level ${RS.lv}, koin, dan semua barangmu <b>tetap sama</b>.<br>Yang baru: monster lebih kuat, <b>👑 Ketua</b> di tiap tempat berburu, boss untuk party, dan <b>${BAB.length} bab misi</b> dengan penunjuk jalan.${s?`<br>Kamu langsung mulai di <b>Bab ${s.bab+1}: ${BAB[s.bab].n}</b>.`:''}`,[{t:'Mengerti! 💪',p:1},{t:'📖 Panduan',f:()=>openPanel('panduan')}]))}}
  if((ARAH.T-=dt)<=0){ARAH.T=0.4;const q=tujuan(),a=ARAH.t;ARAH.t=q;if(!q){ARAH.P=[];ARAH.L=[]}else if(ARAH.siap&&!B){const k=bebasDekat(q.hx,q.hz);if(ARAH.ganti||k!==ARAH.k){ARAH.ganti=false;hitungJarak(k)}rute(p,q)}}
  const q=ARAH.t,on=q&&!B&&!DRIVE&&!FLY,d=q?jarakP(q.x,q.z):0;CHY.visible=!!(on&&d>3.5&&d<150);if(CHY.visible){CHY.position.set(q.m?q.m.g.position.x:q.x,lantai(q.x,q.z),q.m?q.m.g.position.z:q.z);CHY.children[0].rotation.z+=dt}
  JEJ.visible=!!(on&&d>5&&ARAH.L.length>1);if(JEJ.visible){const L=ARAH.L;let sg=0,u=1.8+(t/800%1)*2.4,n=0;const P0=[[p.x,p.z],...L.slice(1)];
@@ -105,12 +115,13 @@ function arahMM(){const q=ARAH.t;if(!q)return;const X=x=>mx(P2(x,0)[0]),Y=z=>my(
  $('rq').addEventListener('click',e=>{e.stopPropagation();const s=kisahKini();openPanel(s&&s.tab||'misi')})}
 
 /* ---------- halaman misi & panduan ---------- */
-function kisahPanel(){const s=kisahKini(),i=RS.al.i,bn=s?s.bab:BAB.length;let h='<div class="bb">'+BAB.map((b,k)=>`<span class="${k<bn?'ok':k===bn?'on':''}">${k<bn?'✓':b.ic} ${k===bn?`Bab ${k+1}: ${b.n}`:k+1}</span>`).join('')+'</div>';if(!s)return h+'<p class="s">🏆 Semua bab tamat. Kamu Kesatria Agung Dua Dunia!</p>';const b=BAB[s.bab],p=Math.min(s.g,Math.max(0,kemajuan(s)));
+function kisahPanel(){const s=kisahKini(),i=RS.al.i,bn=s?s.bab:BAB.length;let h='<div class="bb">'+BAB.map((b,k)=>`<span class="${k<bn?'ok':k===bn?'on':''}">${k<bn?'✓':b.ic} ${k===bn?`Bab ${k+1}: ${b.n}`:k+1}</span>`).join('')+'</div>';if(!s)return h+'<p class="s">🏆 Semua bab tamat. Kamu Penguasa Langit!</p>';const b=BAB[s.bab],p=Math.min(s.g,Math.max(0,kemajuan(s)));
  h+=`<h3>${b.ic} Bab ${s.bab+1}: ${b.n} · Level ${b.a}–${b.z}</h3><div class="it on"><span class="ic">⭐</span><span class="tx"><b>${s.n}</b><small>${s.d}</small>${s.g>1?`<div class="rb"><i style="width:${p/s.g*100}%"></i></div><small>${p}/${s.g}</small>`:''}<em>Hadiah: ${hadiahT(s)}</em></span></div>`;
  h+=`<div class="it"><span class="ic">🧭</span><span class="tx"><b>Penunjuk jalan</b><small>Panah emas di tanah dan cahaya di tujuan</small></span><button class="rbtn ${RS.arahOff?'':'g'}" data-a="arah">${RS.arahOff?'Nyalakan':'Matikan'}</button></div>`;
  return h+KISAH.map((q,k)=>q.bab!==s.bab||k===i?'':`<div class="it ${k<i?'':'lock'}"><span class="ic">${k<i?'✅':'🔒'}</span><span class="tx"><b>${q.n}</b></span></div>`).join('')}
 function pPanduan(){const H=HUNT.find(h=>RS.lv<=h.b)||HUNT[HUNT.length-1],d=(j,t)=>`<div class="pd"><b class="j">${j}</b>${t}</div>`;return d('🧭 Bingung mau ke mana?','Ikuti <b>panah emas</b> di tanah. Tulisan 📜 di pojok kiri atas adalah misimu sekarang. Ketuk tulisan itu untuk penjelasan.')
  +d('⭐ Cara naik level',`1. Kerjakan misi bab, XP-nya paling besar.<br>2. Ambil 🎯 buruan dan 📅 misi harian.<br>3. Berburu di tempat yang cocok. Untuk Level ${RS.lv}: <b>${H.nm}</b> (${H.where}).<br>Monster yang jauh lebih lemah hanya memberi sedikit XP.`)
+ +d('🌌 Pulau Langit',`Untuk Level 60 sampai 100. Masuk lewat <b>Gerbang Langit</b> di utara Desa Cahaya. Setelah pernah ke sana, kamu bisa pulang pergi dengan 🔷 Batu Teleport.`)
  +d('👥 Melawan boss','Boss 👑 dan Ketua terlalu kuat untuk satu orang. Berdiri dekat boss, tekan LAWAN, lalu pilih <b>📣 Panggil teman</b>. Siapa pun yang melawan musuh yang sama jadi party: XP bonus sampai +50%.<br>Tidak ada teman? Pilih <b>🛡️ Ksatria Bantuan</b>.')
  +d('⚔️ Menang bertarung','Isi energi dulu sebelum mulai. Kalahkan anak buah lebih dulu, baru boss. <b>💡 Pintar</b> menembus perisai boss. Ramuan dibatasi 3 kali, atau 5 kali saat melawan boss. Setelah 24 giliran musuh mengamuk.')
  +d('🪙 Mencari koin','Koin terbanyak dari misi bab, buruan, dan Ketua. Simpan koin untuk senjata dulu, baru armor. Barang lama bisa dijual di 🎒 Tas.')
