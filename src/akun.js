@@ -61,7 +61,7 @@ async function simpan(akhir){if(!A||!cekSelesai||henti||muatUlang)return false;i
 const GM_SIDIK=['6d4bf52a63eb865880d1fd31248cd5951c563c6cf4092f77606558b48e380307'];
 async function gmCek(){if(gmYa||!A)return;const n=A.nama,s=await turunan('gm',n,n);if(A&&A.nama===n&&GM_SIDIK.includes(s)){gmYa=true;window.__gmSiap&&window.__gmSiap()}}
 const jam=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-function putus(){A=null;tulisA();status=PESAN.SESI;gambar()}
+function putus(){const n=A&&A.nama;A=null;tulisA();status=PESAN.SESI;gambar();if(n&&mulai()&&window.__kabar)window.__kabar('Akun '+n+' terputus','Progres sekarang hanya tersimpan di perangkat ini. Masuk lagi lewat menu awal')}
 // Progres di server lebih baru daripada yang dikenal perangkat ini.
 function beda(r){const s=sidik(r.data||{});
  if(s===A.sidik||s===A.kirim){catat(r.rev,s);tampil('');setTimeout(simpan,50);return}  // kiriman kita sendiri yang jawabannya hilang
@@ -112,9 +112,10 @@ function pilih(r,s){henti=true;const a=rpg(r.data||{}),l=rpg(potret()),lokal=l.l
   [['Pakai yang di akun ('+ringkas(a)+')',pakaiAkun,!lokal],['Pakai yang di perangkat ini ('+ringkas(l)+')',pakaiSini,lokal]])}
 function masukkan(nama,token,r){window.__rflush&&window.__rflush();const lama=potret(),s=sidik(r.data||{});
  const l=rpg(lama),a=rpg(r.data||{}),pakaiAkun=()=>{if(l.lv>1||l.xp>0)set(TAMU,JSON.stringify(lama));A={nama,token,rev:r.rev,sidik:s};pasang(r.data||{})};
- if(l.lv<a.lv||(l.lv===a.lv&&l.xp<=a.xp))return pakaiAkun();
- // progres tamu di perangkat ini lebih tinggi: jangan ditimpa diam-diam
- info('Pilih progres yang dipakai',['Progres di perangkat ini lebih tinggi daripada yang tersimpan di akun '+nama+'.'],[
+ const sama=l.lv===a.lv&&l.xp===a.xp&&l.lv>1; // di level maksimal XP selalu 0, jadi seri belum tentu progresnya sama
+ if(sidik(lama)===s||l.lv<a.lv||(l.lv===a.lv&&l.xp<=a.xp&&!sama))return pakaiAkun();
+ // progres di perangkat ini lebih tinggi atau berbeda: jangan ditimpa diam-diam
+ info('Pilih progres yang dipakai',[sama?'Progres di perangkat ini berbeda dengan yang tersimpan di akun '+nama+'. Yang tidak dipilih tidak dipakai lagi di akun ini.':'Progres di perangkat ini lebih tinggi daripada yang tersimpan di akun '+nama+'.'],[
   ['Pakai yang di perangkat ini ('+ringkas(l)+')',async b=>{b.disabled=true;A={nama,token,rev:r.rev,sidik:s};tulisA();cekSelesai=true;henti=false;gambar();tutup();if(await simpan()&&window.__kabar)window.__kabar('Progres tersimpan','Progres perangkat ini sekarang ada di akun '+nama)},true],
   ['Pakai yang di akun ('+ringkas(a)+')',pakaiAkun]])}
 const kodeInfo=(kode,lanjut,judul,nama,sandi)=>info(judul,['Nama akun: '+nama,'Kata sandi: '+sandi,'Ini kode pemulihanmu. Foto layar ini sekarang, karena kode hanya muncul sekali.','Kalau lupa kata sandi, kode ini satu-satunya cara membuka akunmu lagi.'],
