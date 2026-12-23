@@ -59,7 +59,7 @@ R("let seed=7;const rnd=","""// tajuk pohon: beberapa gumpal daun; kelapa: sembi
 function tajuk(){const P=[],N=[],v=new THREE.Vector3();[[0,0,0,1.7],[1.1,-.35,.6,1.15],[-1.05,-.3,-.5,1.2],[-.4,-.4,1.1,1.05],[.2,.95,-.2,1.15]].forEach(([a,b,c,r])=>{const g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);N.push(v.x,v.y,v.z);P.push(a+v.x*r,b+v.y*r*.88,c+v.z*r)}});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g}
 function daunKelapa(){const P=[];for(let i=0;i<9;i++){const a=i/9*Math.PI*2,c=Math.cos(a),s=Math.sin(a),q=[[0,.1,.12],[1,.62,.42],[2.1,.35,.4],[3,-.75,.05]],t=([r,y,w],k)=>[c*r-s*w*k,y-Math.abs(k)*w*.45,s*r+c*w*k];for(let j=0;j<3;j++)for(const k of[-1,1]){const A=t(q[j],0),B=t(q[j+1],0),C=t(q[j+1],k),D=t(q[j],k);[[A,B,C],[A,C,D],[A,C,B],[A,D,C]].forEach(f=>f.forEach(v=>P.push(...v)))}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();return g}
 let seed=7;const rnd=""")
-R("plantTrees();\n",open(D+'/tata.js').read()+open(D+'/antariksa.js').read()+"tataBangunan();plantTrees();tataTaman();bangunAntariksa();\n")
+R("plantTrees();\n",open(D+'/tata.js').read()+open(D+'/antariksa_bahan.js').read()+open(D+'/antariksa.js').read()+"tataBangunan();plantTrees();tataTaman();bangunAntariksa();\n")
 R("at:sh('kantor',690,1012)","at:Q(428,316)")
 R("...sh('gor',1058,300),8)","...P2(-14,167.5),3.6,0.4)")
 R("sign('Kantor Pilar Mas','Group',...sh('kantor',722,1060),12);","sign('Kantor Pilar Mas','Group',...Q(385,303),13);")
@@ -147,7 +147,7 @@ R("avAct(a,n,ts);a.ad.mx.update(dt)","{const q=/^(Walk|Run)$/.test(n)&&window.__
 R("sp=(swim?(fast?5.5:3.6):(fast?13:7))*dt*(rpgSpd?rpgSpd():1);","sp=(swim?(fast?5.5:3.6):(fast?13:7))*dt*(rpgSpd?rpgSpd():1)*(LJ=Math.min(1,LJ+dt*4));")
 R(" else walk*=0.85;"," else{walk*=0.85;LJ=0.3}")
 R("var langitDarat,","let LJ=0.3;var langitDarat,")
-# v2.17: kamera bebas ke segala arah. pitch > KMIN: kamera naik dan menunduk seperti biasa. pitch < KMIN: kamera tetap
+# v2.18: kamera bebas ke segala arah. pitch > KMIN: kamera naik dan menunduk seperti biasa. pitch < KMIN: kamera tetap
 # di belakang pemain dekat tanah (tidak menembus lantai) dan hanya pandangannya yang mendongak sebesar KDG.
 R("let onG=true;const keys={};","const KMIN=0.06,pitchK=()=>Math.max(KMIN,pitch);let KDG=0;\nlet onG=true;const keys={};")
 R("pitch=Math.max(0.12,Math.min(1.1,pitch+(e.clientY-drag.y)*0.004))","pitch=Math.max(-1.45,Math.min(1.4,pitch+(e.clientY-drag.y)*0.006))")

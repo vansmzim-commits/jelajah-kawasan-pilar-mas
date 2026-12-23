@@ -1,6 +1,6 @@
 # Riwayat versi
 
-## v2.17.0 (23 Desember 2026)
+## v2.18.0 (23 Desember 2026)
 
 Kamera bebas ke segala arah.
 
@@ -9,6 +9,16 @@ Kamera bebas ke segala arah.
 - Berlaku juga saat naik mobil, helikopter, naga, dan pet. Saat bertarung kamera tetap diam seperti sebelumnya.
 - Geser atas bawah sekarang secepat geser kiri kanan.
 - Asap roket menjelang peluncuran tidak bisa lagi membuat permainan macet bila waktu antar gambar sempat mundur.
+
+## v2.17.0 (23 Desember 2026)
+
+Grafik Pangkalan Antariksa dibuat jauh lebih detail.
+
+- Truk tangki, pengangkut roket, dan penjelajah bulan dibentuk ulang: kabin membulat, roda berpelek, kaca, lampu, tangga, dan tangki mengilap.
+- Tangki bahan bakar dan tangki bola punya sambungan las, kubah, tangga melingkar, pagar, pipa, dan katup.
+- Hanggar, pabrik, pusat kendali, galeri, dan menara mendapat tekstur panel, rusuk baja, jendela, dan perlengkapan.
+- Gunung di sekeliling peta menjadi bukit berhutan. Rumput, beton, pohon, semak, pot bunga, dan awan di pangkalan juga baru.
+- Mode Ringan menyembunyikan awan dan rumpun rumput, dan mengurangi pohon di luar pagar.
 
 ## v2.16.0 (23 Desember 2026)
 
