@@ -72,14 +72,14 @@ const buruanT=()=>RS.bur.a?monT(RS.bur.a[0]):null;
 function wargaT(){const L=npcs.filter(n=>n.mission&&ST[n.mission]&&ST[n.mission].s!==2);return ST.active?null:L.sort((a,b)=>jarakP(a.g.position.x,a.g.position.z)-jarakP(b.g.position.x,b.g.position.z))[0]||null}
 function dekatB(){let b=null,bd=1e9;for(const s of STARS){if(!s.m.visible)continue;const d=jarakP(s.x,s.z);if(d<bd){bd=d;b=s}}return b}
 function tujuan(){const s=kisahKini();if(!s||RS.arahOff)return null;let o=s.to?s.to():s.t==='bunuh'||s.t==='boss'?monT(s.v):s.t==='lv'?buruT():null;if(!o&&s.t==='boss')o=MONS.find(m=>m.t===s.v);if(!o)return null;
- const m=o.d&&o.g?o:null,q=o.g&&o.g.position?o.g.position:o,di=diLangit(pl.position);if(diLangit(q)!==di){const[x,z]=di?GL1:GL0;return{x,z,hx:x,hz:z,m:null}}return{x:q.x,z:q.z,hx:m?m.hx:q.x,hz:m?m.hz:q.z,m}}
+ const m=o.d&&o.g?o:null,q=o.g&&o.g.position?o.g.position:o,di=diLgt(pl.position);if(diLgt(q)!==di){const[x,z]=di?GL1:GL0;return{x,z,hx:x,hz:z,m:null}}return{x:q.x,z:q.z,hx:m?m.hx:q.x,hz:m?m.hz:q.z,m}}
 
 /* ---------- peta jalan: kisi 2 m yang diisi sedikit demi sedikit, lalu jarak dari tujuan ---------- */
 const AR0=-180,AR1=310,AZ0=-440,AZ1=200,SLK=2,NX=(AR1-AR0)/SLK|0,NZ0=(AZ1-AZ0)/SLK|0,PZ0=-1550,NZ=NZ0+240,KISI=new Uint8Array(NX*NZ),JRK=new Uint16Array(NX*NZ),ANT=new Int32Array(NX*NZ);// bit 1 bebas, 2 bisa ke kanan, 4 bisa ke bawah; baris NZ0 ke atas = Pulau Langit
 const ARAH={t:null,L:[],P:[],i:0,il:NX*NZ0,siap:false,k:-1,ganti:true,T:0,Tj:0},buntu=(x,z)=>hit(x,z)||inPool(x,z);
 const kx=c=>AR0+(c%NX+0.5)*SLK,kz=c=>{const b=c/NX|0;return b<NZ0?AZ0+(b+0.5)*SLK:PZ0+(b-NZ0+0.5)*SLK},sel=(x,z)=>{const a=(x-AR0)/SLK|0,b=z<-1000?(z<PZ0?-1:NZ0+((z-PZ0)/SLK|0)):(z-AZ0)/SLK|0;return a<0||b<0||a>=NX||b>=NZ?-1:b*NX+a};
 // dunia tempat pemain berada diisi lebih dulu (ARAH.i untuk daratan, ARAH.il untuk Pulau Langit)
-function kisiIsi(ms){const t0=performance.now(),n0=NX*NZ0,n1=NX*NZ,L=diLangit(pl.position);while(ARAH.i<n0||ARAH.il<n1){const k=L?ARAH.il<n1:ARAH.i>=n0;if(!ARAH.siap&&(L?ARAH.il>=n1:ARAH.i>=n0))break;const c=k?ARAH.il++:ARAH.i++,x=kx(c),z=kz(c);if(!buntu(x,z))KISI[c]=1|(buntu(x+1,z)?0:2)|(buntu(x,z+1)?0:4);if((c&15)===0&&performance.now()-t0>ms)break}
+function kisiIsi(ms){const t0=performance.now(),n0=NX*NZ0,n1=NX*NZ,L=diLgt(pl.position);while(ARAH.i<n0||ARAH.il<n1){const k=L?ARAH.il<n1:ARAH.i>=n0;if(!ARAH.siap&&(L?ARAH.il>=n1:ARAH.i>=n0))break;const c=k?ARAH.il++:ARAH.i++,x=kx(c),z=kz(c);if(!buntu(x,z))KISI[c]=1|(buntu(x+1,z)?0:2)|(buntu(x,z+1)?0:4);if((c&15)===0&&performance.now()-t0>ms)break}
  const s=L?ARAH.il>=n1:ARAH.i>=n0;if(s!==ARAH.siap){ARAH.siap=s;ARAH.ganti=true;if(!s){ARAH.P=[];ARAH.L=[]}}}
 const bebasDekat=(x,z)=>{const c=sel(x,z);if(c<0)return -1;for(let r=0;r<5;r++){let b=-1,bd=1e9;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const q=c+j*NX+i;if(q<0||q>=KISI.length||!(KISI[q]&1))continue;const d=(kx(q)-x)**2+(kz(q)-z)**2;if(d<bd){bd=d;b=q}}if(b>=0)return b}return -1};
 const tetangga=(c,f)=>{const v=KISI[c],x=c%NX;if(v&2&&x<NX-1&&KISI[c+1]&1)f(c+1);if(v&4&&c+NX<KISI.length&&KISI[c+NX]&1)f(c+NX);if(x>0&&(KISI[c-1]&3)===3)f(c-1);if(c>=NX&&(KISI[c-NX]&5)===5)f(c-NX)};
@@ -95,7 +95,7 @@ const NP=12,JEJ=(()=>{// panah emas bertepi biru tua supaya terbaca di jalan ter
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
  const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}),NP);m.frustumCulled=false;m.visible=false;m.userData.nc=true;m.renderOrder=2;scene.add(m);return m})(),JO=new THREE.Object3D();
 const CHY=beacon(0,0,0xffc21a);CHY.userData.nc=true;
-function arahTick(dt,t,p){bantuTick(dt);if(!started)return;if(!ARAH.siap||ARAH.i<NX*NZ0||ARAH.il<NX*NZ||diLangit(p)!==ARAH.lgt){ARAH.lgt=diLangit(p);kisiIsi(2.5)}
+function arahTick(dt,t,p){bantuTick(dt);if(!started)return;if(!ARAH.siap||ARAH.i<NX*NZ0||ARAH.il<NX*NZ||diLgt(p)!==ARAH.lgt){ARAH.lgt=diLgt(p);kisiIsi(2.5)}
  if(playing&&!B){babBuka();if(RS.v24===2){RS.v24=3;rsave(true);const s=kisahKini();POPS.unshift(()=>say('⚔️ BARU! Petualangan lebih menantang',`Level ${RS.lv}, koin, dan semua barangmu <b>tetap sama</b>.<br>Yang baru: monster lebih kuat, <b>👑 Ketua</b> di tiap tempat berburu, boss untuk party, dan <b>${BAB.length} bab misi</b> dengan penunjuk jalan.${s?`<br>Kamu langsung mulai di <b>Bab ${s.bab+1}: ${BAB[s.bab].n}</b>.`:''}`,[{t:'Mengerti! 💪',p:1},{t:'📖 Panduan',f:()=>openPanel('panduan')}]))}}
  if((ARAH.T-=dt)<=0){ARAH.T=0.4;const q=tujuan(),a=ARAH.t;ARAH.t=q;if(!q){ARAH.P=[];ARAH.L=[]}else if(ARAH.siap&&!B){const k=bebasDekat(q.hx,q.hz);if(ARAH.ganti||k!==ARAH.k){ARAH.ganti=false;hitungJarak(k)}rute(p,q)}}
  const q=ARAH.t,on=q&&!B&&!DRIVE&&!FLY,d=q?jarakP(q.x,q.z):0;CHY.visible=!!(on&&d>3.5&&d<150);if(CHY.visible){CHY.position.set(q.m?q.m.g.position.x:q.x,lantai(q.x,q.z),q.m?q.m.g.position.z:q.z);CHY.children[0].rotation.z+=dt}

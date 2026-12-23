@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.9.0 (23 Desember 2026)
+
+Pulau Langit: kepulauan terbang untuk Level 60 sampai 100.
+
+- Enam pulau di atas lautan awan, dihubungkan jembatan marmer: Kota Mega (kota aman), Taman Sakura (Lv 60–70), Lembah Petir (Lv 70–80), Reruntuhan Emas (Lv 80–90), Rimba Bintang (Lv 90–100), dan Istana Nebula. Luas yang bisa dijelajahi sekitar 83.000 m². Tiap pulau punya langit, tanaman, air terjun, dan cuaca sendiri.
+- Jalan naik: Gerbang Langit di utara Desa Cahaya mulai Level 60, 5 Batu Teleport baru, atau terbang dengan naga GM ke pulau yang terlihat di atas desa.
+- Level maksimal 100. Kebutuhan XP Level 1–60 tidak berubah.
+- 12 monster baru, 4 Ketua, dan 4 boss: Paus Plastik (70), Kraken Kabel (80), Kolosus Emas (90), Kaisar Naga Nebula (100).
+- Set Awan dan senjata Level 65, Set Nebula dan senjata Level 85, dan 2 kostum hadiah boss.
+- 4 bab misi baru (Bab 11–14) dengan penunjuk jalan, 4 Peti Langit, dan 3 warga: Nyi Mega, Mang Angin, Teh Embun.
+
 ## v2.8.0 (23 Desember 2026)
 
 Naga Limbah jadi tunggangan terbang khusus GM.
