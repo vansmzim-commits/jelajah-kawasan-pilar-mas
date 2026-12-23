@@ -92,7 +92,7 @@ const AB=document.createElement('button');AB.id='apiBtn';AB.type='button';AB.cla
 AB.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();NG.tekan=true;try{AB.setPointerCapture(e.pointerId)}catch(x){}});['pointerup','pointercancel','lostpointercapture'].forEach(v=>AB.addEventListener(v,()=>{NG.tekan=false}));AB.addEventListener('contextmenu',e=>e.preventDefault());
 {const f=rideBtnR;rideBtnR=function(){f();AB.classList.toggle('show',nagaNaik()&&!!started)}}
 {const st=document.createElement('style');st.textContent=`#apiBtn{position:fixed;color:#fff;cursor:pointer;touch-action:none;display:none!important;background:linear-gradient(135deg,#3f7d0c,#0f9d3a)!important;border-color:#d9f99d!important}#apiBtn.show{display:flex!important}#apiBtn.on{filter:brightness(1.35)}
-body:not(.touch) #apiBtn{right:12px!important;top:420px!important}body.touch #apiBtn{right:100px!important;bottom:112px!important;width:62px!important;height:62px!important}
+body:not(.touch) #apiBtn{right:12px!important;top:464px!important}body.touch #apiBtn{right:100px!important;bottom:112px!important;width:62px!important;height:62px!important}
 body.touch.naga-udara #hup,body.touch.naga-udara #hdn{display:block}body.touch.naga-udara #jump,body.touch.naga-udara #run{display:none!important}
 body.inbattle #apiBtn,body.inbattle #hup,body.inbattle #hdn{display:none!important}
 @media (max-height:500px){body.touch.naga-udara #hup{bottom:88px}body.touch.naga-udara #hdn{bottom:16px}}

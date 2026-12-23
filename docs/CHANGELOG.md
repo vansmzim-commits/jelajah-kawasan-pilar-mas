@@ -2,13 +2,27 @@
 
 ## v2.8.0 (23 Desember 2026)
 
-Naga Limbah jadi tunggangan terbang khusus GM. Nomor 2.6 dan 2.7 disediakan untuk server main bareng (PR 35) dan fitur berteman (PR 37).
+Naga Limbah jadi tunggangan terbang khusus GM.
 
 - Model naga baru yang lebih detail (`src/rpg/e_model_pet_naga.js`): sisik, tanduk beruas, rahang yang membuka, sayap dua sendi, ekor empat ruas, perhiasan emas, dan pelana zamrud.
 - Terbang sampai 130 m (`src/rpg/hz_zterbang.js`). Komputer: Spasi naik, C turun, Shift lebih cepat, F api, R mendarat dan turun. HP: tombol Naik, Turun, dan Api.
 - Semburan api hijau menyapu kiri dan kanan. Monster biasa yang terkena hilang 45 detik tanpa memberi XP atau koin; boss tidak terpengaruh.
 - Naga ikut menyembur saat membantu bertarung, dan pemain lain dengan versi ini bisa melihatnya.
 - Hanya akun GM yang sesinya diterima server akun yang bisa memakainya. Boss Naga Limbah di sarangnya tetap ada.
+- Tombol Naik/Turun pet tidak lagi menutupi tombol Teman.
+
+## v2.7.0 (23 Desember 2026)
+
+Berteman dan saling membantu.
+
+- Tombol baru **👫 Teman**: ajak pemain online berteman, lihat teman yang online, tempatnya, dan apa yang sedang ia lakukan.
+- **Datang**: langsung pindah ke tempat teman di mana pun, termasuk Dunia Seberang. Ada tombol untuk kembali ke tempat semula.
+- Kalau teman sedang melawan monster atau boss, tombolnya menjadi **Bantu** dan pemain langsung ikut bertarung sebagai party.
+- **🆘 Panggil teman** di layar pertarungan dan di tab Teman: semua teman yang online mendapat kartu ajakan.
+- Dekati pemain lain lalu tekan AJAK untuk berteman, berduel, atau menyapa.
+- Teman tampil sebagai titik hijau di peta kecil. Daftar teman ikut tersimpan di akun (paling banyak 30).
+- Permintaan teman bisa ditolak atau dimatikan, dan teman bisa dihapus.
+- Nomor v2.6.0 disimpan untuk server main bareng (PR 35).
 
 ## v2.5.2 (23 Desember 2026)
 
