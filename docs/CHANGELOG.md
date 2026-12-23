@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.18.0 (23 Desember 2026)
+
+Kamera bebas ke segala arah.
+
+- Geser layar (HP) atau seret mouse (komputer) sekarang bisa melihat sampai lurus ke atas dan hampir lurus ke bawah. Dulu kamera berhenti sebelum bisa mendongak, jadi puncak roket tidak terlihat dari bawah.
+- Saat mendongak, kamera tetap di belakang pemain dan tidak menembus tanah. Pemain tetap bisa berjalan sambil melihat ke atas.
+- Berlaku juga saat naik mobil, helikopter, naga, dan pet. Saat bertarung kamera tetap diam seperti sebelumnya.
+- Geser atas bawah sekarang secepat geser kiri kanan.
+- Asap roket menjelang peluncuran tidak bisa lagi membuat permainan macet bila waktu antar gambar sempat mundur.
+
 ## v2.17.0 (23 Desember 2026)
 
 Grafik Pangkalan Antariksa dibuat jauh lebih detail.

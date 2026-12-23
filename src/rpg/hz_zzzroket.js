@@ -61,7 +61,7 @@ function axPose(T){const r=AXB.roket,ada=T>-900,b=r.b,k=r.k;if(!ada)T=-900;const
 
 /* ---------- asap di landasan, uap dingin, bunyi ---------- */
 function axEfek(T,dt,d){const ac=(n)=>(Math.random()-.5)*2*n;RK.puff+=dt;if(d>520){gemuruh(0);return}
- const L=RK.L,bn=(r)=>{RK.sb=(RK.sb||0)+dt*r*(GFX.r?.4:GFX.e?1:.6);const n=Math.floor(RK.sb);RK.sb-=n;return n};
+ const L=RK.L,bn=(r)=>{RK.sb=(RK.sb||0)+dt*r*(GFX.r?.4:GFX.e?1:.6);const n=Math.max(0,Math.floor(RK.sb));RK.sb-=n;return n};
  if(!L){if(RK.puff>.5&&d<260){RK.puff=0;kepul(PX+4.6,PY+66+ac(2),PZ+ac(2),{vx:2.5,vy:-1.4,s:1.5,s1:6,T:3.2,a:.4})}}
  else{if(T<-3)for(let i=bn(T>-20?9:4);i--;){const h=Math.random()<.5?68:30+Math.random()*60;kepul(PX+(Math.random()<.5?-4.8:4.8),PY+h,PZ+ac(3),{vx:ac(3),vy:-2,vz:ac(3),s:2,s1:9,T:3.4,a:.5})}
   if(T>-7&&T<9)for(let i=bn(T<-2?30:70);i--;){const a=Math.random()*6.283,v=(T<-2?12:34)*(.5+Math.random()*.7),sl=Math.random()<.45;kepul(PX+(sl?ac(4):Math.cos(a)*7),2+Math.random()*3,PZ+(sl?12:Math.sin(a)*7),{vx:sl?ac(14):Math.cos(a)*v,vy:1+Math.random()*4,vz:sl?v*1.1:Math.sin(a)*v,s:8,s1:34+Math.random()*24,T:6+Math.random()*5,a:.85,d:.5,h:T>-2?Math.random()*.6:0,p:1})}
@@ -172,7 +172,7 @@ function axLangit(dt,t,p){if(GFX.r&&AXB.G.visible&&diAx(p)){const a=scene.fog;a.
  else{if(RK.fk){RK.fk=0;scene.fog.near=140;scene.fog.far=720}kaS=null;
   if(RK.mini){const k=RK.mini.j==='putar'?[AXB.sentri[0]+19,8.5,AXB.sentri[1]+17,AXB.sentri[0],2.5,AXB.sentri[1]]:[AXB.tangki[0]+34,13,AXB.tangki[1]+40,AXB.tangki[0]-4,11,AXB.tangki[1]-6];cam.position.lerp(_ka.set(k[0],k[1],k[2]),Math.min(1,dt*5));cam.lookAt(k[3],k[4],k[5])}
   else if(RK.kam&&!B&&!PANEL&&!FLY&&!DRIVE){const T=RK.T,r=AXB.roket,s=T>=70||T>AXPIS&&T<30?r.k:r.b;_ka.set(PX+s.position.x,PY+s.position.y+(s===r.b?T<AXPIS?52:34:24),PZ+s.position.z);RK.tl=RK.tl||_ka.clone();RK.tl.lerp(_ka,Math.min(1,dt*(T>0&&T<AXPIS?12:3)));const d=RK.tl.distanceTo(p),a=Math.atan2(p.x-PX,p.z-PZ);const q=AXB.tribun;if(Math.abs(p.x-q[0])<9&&Math.abs(p.z-q[1])<14)cam.position.set(q[0]-11,5,p.z);else cam.position.set(p.x-Math.sin(a)*1.6,p.y+2.4,p.z-Math.cos(a)*1.6);cam.lookAt(RK.tl);fov=Math.max(20,Math.min(66,2*Math.atan(86/d)*57.3));if(cam.far!==1600){cam.far=1600;cam.updateProjectionMatrix();RK.fj=1}}
-  else{RK.tl=null;if(diAx(p)&&!B&&!PANEL&&!ACT&&!FLY&&!DRIVE&&!NG.air&&p.y<20){RK.ang=Math.min(1,(RK.ang||0)+dt*.8)}else RK.ang=Math.max(0,(RK.ang||0)-dt*2);if(RK.ang>0)cam.rotateX(.2*RK.ang);if(RK.fj){RK.fj=0;cam.far=CF0;cam.updateProjectionMatrix()}}}
+  else{RK.tl=null;if(diAx(p)&&!B&&!PANEL&&!ACT&&!FLY&&!DRIVE&&!NG.air&&p.y<20){RK.ang=Math.min(1,(RK.ang||0)+dt*.8)}else RK.ang=Math.max(0,(RK.ang||0)-dt*2);if(RK.ang>0)cam.rotateX(.2*RK.ang*Math.max(0,1-KDG*1.6));if(RK.fj){RK.fj=0;cam.far=CF0;cam.updateProjectionMatrix()}}}
  if(!RK.naik){const f=RK.kam?cam.fov+(fov-cam.fov)*Math.min(1,dt*4):60+6*(RK.ang||0);if(Math.abs(cam.fov-f)>.02){cam.fov=f;cam.updateProjectionMatrix()}}}
 {const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);axLangit(dt,t,p)}}
 
