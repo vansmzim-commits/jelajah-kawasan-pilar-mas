@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.23.0 (24 Desember 2026)
+
+Robot RAKSA dipahat ulang, dua kali lebih besar, dan dikemudikan dari kokpit.
+
+- Kelima robot dibuat ulang dengan pelat zirah berlapis, sendi, piston, roket punggung, dan senjata yang lebih rinci. GARUDA dan GATOTKACA setinggi 18 sampai 20 meter; MACAN, BADAK, dan ELANG berupa robot hewan dengan rangka mekanik yang terlihat.
+- Hanggar, kamera, jangkauan senjata, dan musuh ikut diperbesar.
+- Pilot naik ke robot dengan tali katrol, masuk lewat pintu kokpit, lalu menyalakan sistemnya. Adegannya bisa dilewati.
+- Tombol Kokpit (atau Q) mengganti pandangan dari luar ke dalam kokpit.
+- Latihan dan pertempuran besar pindah ke Padang Kristal, di sebelah Pelabuhan Luna.
+- Misi Kejar Pencuri Inti sedikit lebih mudah.
+
 ## v2.22.2 (24 Desember 2026)
 
 - Akun GM langsung Level 130 dan kelima robot RAKSA terbuka. Diberikan sekali; koin dan progres yang sudah ada tidak berubah.
