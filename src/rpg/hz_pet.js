@@ -76,13 +76,13 @@ function petBattleStart(){if(RIDE.on)rideOff();if(!PET_ON){CAT.g.visible=false;r
  if(hit(x,z)){x=B.px-sx*jr;z=B.pz-sz*jr}o.g.position.set(x,0,z);o.g.rotation.y=B.face;B.pet={x,z,o,k:null,t:0};if(o.lb)o.lb.visible=false;if(o.cat&&CAT.lb)CAT.lb.visible=false}
 function petBattleEnd(){const o=PET_ON?petObj():null;if(o&&o.lb)o.lb.visible=true;if(CAT.lb)CAT.lb.visible=true;petShowOnly()}
 function petStrike(done){const P=petP(),s=petS(),bp=B.pet;if(!bp){done();return}const tg=pickTgt(),to=tg?minPos(tg):monPos();bp.k=P.gm?'api':'atk';bp.t=0;bp.to=to;bp.tg=tg;
- SFX.pet(P.id);
+ SFX.pet(P.id);if(!P.gm)setTimeout0(0.2,()=>{if(B&&B.pet){const q=bp.o.g.position;serangFX(new THREE.Vector3(q.x,0.7,q.z),to,0.22,0xfbbf24,0.8)}});
  setTimeout0(0.42,()=>{if(!B)return;SFX.hit();const d=roll(petAtk()*pBoost());if(tg&&!tg.dead){dmgMin(tg,d,false,0xfbbf24)}else{const got=dmgMon(d,false,0xfbbf24,0.9);if(P.stun&&Math.random()<P.stun&&B.hp>0){B.stun=true;floatTxt('💫 PUSING','#fde68a')}}
   floatTxt(P.ic+' '+P.n,'#fde68a',to.clone().add(new THREE.Vector3(0,0.9,0)),0.9);s.ak+=3;s.kn=Math.max(0,s.kn-1);blog(`${P.ic} <b>${P.n}</b> ${P.gm?'menyemburkan api hijau ke':P.big?'menyeruduk':'mencakar'}${tg?' '+tg.n:''}: <b>-${d}</b>`)});
  setTimeout0(0.95,done)}
 function petBattleTick(dt){const bp=B&&B.pet;if(!bp)return;const g=bp.o.g;g.visible=true;
  if(bp.k==='atk'){bp.t+=dt;const k=bp.t;let u=0;if(k<0.18)u=-0.15*(k/0.18);else if(k<0.42)u=(k-0.18)/0.24;else if(k<0.85)u=1-(k-0.42)/0.43;else{bp.k=null;u=0}
-  const tx=bp.to.x-(bp.to.x-bp.x)*0.25,tz=bp.to.z-(bp.to.z-bp.z)*0.25;g.position.set(bp.x+(tx-bp.x)*Math.max(0,u),Math.max(0,Math.sin(Math.max(0,u)*Math.PI))*0.5,bp.z+(tz-bp.z)*Math.max(0,u));g.rotation.y=Math.atan2(bp.to.x-bp.x,bp.to.z-bp.z);
+  const jx_=bp.to.x-bp.x,jz_=bp.to.z-bp.z,mj=Math.min(1,LANGKAH*1.3/(Math.hypot(jx_,jz_)||1))*ease(u);g.position.set(bp.x+jx_*mj,0.12*Math.sin(ease(u)*Math.PI),bp.z+jz_*mj);g.rotation.y=Math.atan2(bp.to.x-bp.x,bp.to.z-bp.z);
   petAnim(bp.o.cat?{legs:bp.o.legs,tail:bp.o.tail,ph:FT_*12,ay:u>0&&u<1?1:0}:bp.o,dt,FT_*1000,u>0&&u<1?8:0)}
  else if(bp.k==='api'){bp.t+=dt;nagaTempur(bp,dt);if(bp.t>1)bp.k=null}
  else{g.position.set(bp.x,0,bp.z);const m=B.m;if(bp.o.naga)petAnim(bp.o,dt,FT_*1000,0);g.rotation.y=Math.atan2(m.bx-bp.x,m.bz-bp.z);if(bp.o.tail)bp.o.tail.rotation.y=Math.sin(FT_*6)*0.4}}

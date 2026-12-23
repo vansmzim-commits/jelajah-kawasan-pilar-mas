@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.14.0 (23 Desember 2026)
+
+Pertarungan dibuat nyaman di mata.
+
+- Kamera diam selama bertarung. Dulu kamera jalan-jalan ikut menimpa kamera tempur dan menoleh mengikuti pemain yang maju mundur, sehingga seluruh layar terayun 6 sampai 9 derajat tiap serangan. Kalau ada tembok atau tribun yang menghalangi, kamera dinaikkan sekali di awal.
+- Guncangan layar dihapus.
+- Pemain, monster, anak buah, pet, dan Ksatria Bantuan hanya melangkah pendek. Serangan monster dan pet sampai ke sasaran lewat bola tenaga, bukan badan yang melesat bolak-balik. Gerak badan dihaluskan supaya jurus beruntun tidak menyentak.
+- Monster yang kena pukul berwarna hangat sesaat, tidak lagi putih menyala. Cahaya jurus, petir, tepi merah saat kena serang, tulisan besar, dan angka kerusakan dilembutkan.
+- Sesudah bertarung kamera kembali ke pemain dengan pelan. Berlaku juga untuk duel.
+
 ## v2.13.2 (23 Desember 2026)
 
 - Let Your Child's Star Shine (HD Star Course) dikeluarkan dari Mesin Lagu karena bukan lagu. Sekarang ada 11 lagu.

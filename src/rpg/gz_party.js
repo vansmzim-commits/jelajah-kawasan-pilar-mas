@@ -106,16 +106,17 @@ function minsAlive(){return B&&B.mins?B.mins.filter(o=>!o.dead):[]}
 function pickTgt(){const al=minsAlive();if(B.tgt===-2||!al.length)return null;const sel=B.mins[B.tgt];if(sel&&!sel.dead)return sel;return al[0]}
 function aimPos(){return B&&B.aim?minPos(B.aim):monPos()}
 function dmgMin(o,d,crit,col=0xffffff){if(!o||o.dead)return;o.hp-=d;const q=minPos(o);floatTxt((crit?'KRITIS -':'-')+d,crit?'#ffd23f':'#ffffff',new THREE.Vector3(q.x,q.y+1.2,q.z),crit?1.3:1);impactFX(q,col,crit?1.2:0.8);
- o.a={k:'hit',t:0};flashMon(o,0.12);HS=Math.max(HS,0.05);SHK=Math.max(SHK,0.2);
+ o.a={k:'hit',t:0};flashMon(o,0.18);
  if(o.hp<=0){o.dead=true;o.a={k:'die',t:0};setTimeout0(0.5,()=>{burst(q.x,q.y,q.z,18,0x86efac,4);shockFX(q.x,q.z,0x86efac,0.7);coinsFX(q,2)});addKoin(1,true);if(B.tgt===o.i)B.tgt=-1;blog(`💥 <b>${o.n}</b> (anak buah) tumbang!${minsAlive().length?'':' Perisai boss <b>hancur</b>!'}`);if(!minsAlive().length)banner('🛡️ PERISAI HANCUR!','b')}
  bUI()}
 function minTick(dt){if(!B||!B.mins)return;const p=pl.position;B.mins.forEach((o,i)=>{const g=o.g,b=g.userData.body;if(!g.parent)return;if(g.userData.gerak)g.userData.gerak(FT_*1000+i*700);o.a.t+=HS>0?dt*0.05:dt;const k=o.a.t;
  if(o.fl>0){o.fl-=dt;if(o.fl<=0)flashMon(o,0)}
  const dx=p.x-o.x,dz=p.z-o.z,dl=Math.hypot(dx,dz)||1,ux=dx/dl,uz=dz/dl;let off=0,y=0,s=1;
  if(o.a.k==='spawn'){s=Math.min(1,k/0.4);y=(1-s)*1.2;if(k>0.4)o.a.k='idle'}
- else if(o.a.k==='hit'){off=-Math.sin(Math.min(1,k/0.3)*Math.PI)*0.6;if(k>0.3)o.a.k='idle'}
- else if(o.a.k==='atk'){if(k<0.25)off=-k/0.25*0.3;else if(k<0.45){const u=(k-0.25)/0.2;off=-0.3+u*(dl-1.0+0.3);y=Math.sin(u*Math.PI)*0.4}else if(k<0.8){off=(dl-1.0)*(1-(k-0.45)/0.35)}else o.a.k='idle'}
- else if(o.a.k==='die'){const u=Math.min(1,k/0.5);s=Math.max(0.01,1-u);g.rotation.y+=dt*18;y=u*1.2;if(u>=1){scene.remove(g)}}
+ else if(o.a.k==='hit'){off=-Math.sin(Math.min(1,k/0.45)*Math.PI)*0.18;if(k>0.45)o.a.k='idle'}
+ else if(o.a.k==='atk'){const mj=Math.max(0,Math.min(LANGKAH,dl-1));if(k<0.14)off=-0.1*ease(k/0.14);else if(k<0.34)off=-0.1+(mj+0.1)*ease((k-0.14)/0.2);else if(k<0.9)off=mj*(1-ease((k-0.34)/0.56));else o.a.k='idle'}
+ else if(o.a.k==='die'){const u=Math.min(1,k/0.5);s=Math.max(0.01,1-u);g.rotation.y+=dt*2.5;y=u*0.5;if(u>=1){scene.remove(g)}}
  else{y=g.userData.float?0.2+Math.sin(FT_*3+o.i)*0.12:0;const sq=Math.sin(FT_*6+o.i);if(b&&!g.userData.float)b.scale.set(1+sq*0.05,1-sq*0.07,1+sq*0.05)}
+ off=luwes(o.hl||(o.hl={}),{off},['off'],dt,14).off;
  g.position.set(o.x+ux*off,y,o.z+uz*off);if(o.a.k!=='die')g.rotation.y=Math.atan2(dx,dz);if(b&&(o.a.k==='spawn'||o.a.k==='die'))b.scale.setScalar(s);else if(b&&o.a.k!=='idle')b.scale.set(1,1,1)})}
 function minsClear(){if(!B||!B.mins)return;B.mins.forEach(o=>{scene.remove(o.g)});B.mins=[]}
