@@ -1229,7 +1229,7 @@ landmark('kantor-ghs','Kantor GHS (halaman & kolam ikan)',300,1198,()=>{
 
 // pegunungan di kejauhan
 for(let i=0;i<16;i++){const a=i/16*Math.PI*2+0.2,dd=470+(i*73)%180,r=120+(i*37)%110,hh=80+(i*29)%80;
- const m=new THREE.Mesh(new THREE.ConeGeometry(r,hh,7),mat(i%2?0x5f8f55:0x4d7a46));m.position.set(Math.cos(a)*dd,hh/2-6,Math.sin(a)*dd);scene.add(m)}
+ const m=new THREE.Mesh(new THREE.ConeGeometry(r,hh,7),mat(i%2?0x5f8f55:0x4d7a46));m.position.set(Math.cos(a)*dd,hh/2-6,Math.sin(a)*dd);m.userData.nc=m.userData.gunung=true;scene.add(m)}
 
 /* ---------- model GLB Rev3 (dari foto asli): masjid, aula beratap A, gedung putih 2 lantai ---------- */
 // model kotak-kotak lama tetap jadi cadangan bila model gagal dimuat

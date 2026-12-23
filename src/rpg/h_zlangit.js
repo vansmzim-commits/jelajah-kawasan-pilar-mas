@@ -1,0 +1,13 @@
+/* =====================================================================
+   WARGA PULAU LANGIT v2.6 — Nyi Mega (tetua), Mang Angin (toko),
+   Teh Embun (penginapan), kabar baru, dan daftar Peti Langit
+   ===================================================================== */
+kNpc('mega','Nyi Mega','Tetua Kota Mega',{shirt:0x4338ca,pants:0x312e81,hair:0xf1f5f9,sleeve:0x4338ca},{scarf:0xfacc15},()=>{RS.mega=true;storyCheck();rsave();say('Nyi Mega · Tetua Kota Mega',`Sampurasun, <b>${title()}</b>. Selamat datang di <b>Pulau Langit</b>. Dahulu pulau ini tempat bintang beristirahat, sekarang monster menguasainya.<br>🌸 Taman Sakura Lv 60–70 · 🌩️ Lembah Petir Lv 70–80<br>🏛️ Reruntuhan Emas Lv 80–90 · 🌌 Rimba Bintang Lv 90–100<br>Di istana utara menunggu <b>Kaisar Naga Nebula</b>.`,[{t:'🎯 Papan buronan',p:1,f:()=>openPanel('misi')},{t:'🗺️ Peti Langit',f:()=>openPanel('harta')},{t:'Terima kasih, Nyi'}])});
+kNpc('angin','Mang Angin','Toko Awan Suci',{shirt:0x0284c7,pants:0x1e293b,hair:0x2b1d14,sleeve:0x0284c7},{scarf:0xffffff},()=>say('Mang Angin · Toko Awan Suci','Mangga, silakan! Ada <b>Set Awan</b> untuk Level 65, <b>Set Nebula</b> untuk Level 85, ramuan, dan tempa sampai <b>+10</b>. Semuanya pakai koin.',[{t:'🏪 Lihat barang',p:1,f:()=>openPanel('shop','mira')},{t:'Nanti saja'}]));
+kNpc('embun','Teh Embun','Wisma Embun',{shirt:0x7c3aed,pants:0x4c1d95,hair:0x3b1d14,sleeve:0x7c3aed},{},()=>say('Teh Embun · Wisma Embun','Tidur di atas awan itu paling empuk. Istirahat di sini <b>gratis</b>, energi langsung penuh! ☁️',[{t:'😴 Istirahat',p:1,f:restInn},{t:'Nanti saja'}]));
+
+/* ---------- kabar satu kali untuk pemain yang sudah pernah main ---------- */
+let kbLg=false;
+{const f=desaTick;desaTick=function(){f();if(kbLg||!started||!playing)return;kbLg=true;if(RS.v26)return;RS.v26=true;rsave();if(!RS.intro||RS.lv<5)return;
+ POPS.push(()=>say('🌌 BARU! Pulau Langit',`Kepulauan terbang muncul di atas Desa Cahaya! Level maksimal sekarang <b>100</b>, dengan 4 pulau berburu, 12 monster baru, 4 boss, dan senjata baru.<br>${RS.lv>=LVL_?'Kamu sudah cukup kuat. Masuklah lewat <b>Gerbang Langit</b> di utara Desa Cahaya.':`Gerbangnya terbuka mulai <b>Level ${LVL_}</b>. Levelmu sekarang <b>${RS.lv}</b>.`}`,[{t:'Siap! ⚔️',p:1}]))}}
+{const p0=pHarta;pHarta=function(){return p0()+`<h3>🎁 Peti Langit di Pulau Langit · ${RS.peti3.length}/${PETI3.length}</h3>`+PETI3.map(P=>{const f=RS.peti3.includes(P.i);return `<div class="it ${f?'on':''}"><span class="ic">${f?'💎':'🎁'}</span><span class="tx"><b>Peti Langit #${P.i+1}</b><small>${f?'Sudah dibuka ✓':'Petunjuk: '+P.clue}</small></span></div>`}).join('')}}
