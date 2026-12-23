@@ -7,7 +7,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.19.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.20.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -283,7 +283,7 @@ body.studio #studio{display:grid}
 <div id="tlbar" class="card"><button data-a="rl">⟲ Putar</button><button data-a="rr">Putar ⟳</button><button data-a="undo">↶ Urungkan</button><button data-a="orig">Posisi asli</button><button data-a="snap">Grid 1 m: ON</button><button data-a="view">🔄 Pandangan</button><button data-a="code">📋 Salin kode</button><button data-a="cancel">Batal</button><button data-a="save" class="pri">✔ Simpan</button></div>
 <textarea id="tlcode" readonly aria-label="Kode tata letak"></textarea></div>
 <div id="toast" class="card"><b id="tt"></b><span id="ts"></span></div>
-<div id="help" class="card">WASD/panah jalan · Shift lari · Spasi lompat · E bicara · Q sapa · T chat · Esc menu · seret mouse lihat ke segala arah</div>
+<div id="help" class="card">WASD/panah jalan · Shift lari · Spasi lompat · E bicara · Q sapa · T chat · Esc menu · seret mouse lihat ke segala arah · K kunci kamera</div>
 <div id="prompt" class="card"><kbd>E</kbd> <span id="pverb">Bicara dengan </span><b id="pname"></b></div>
 <button id="menuBtn" class="card">☰ Misi</button><button id="waveBtn" class="card">👋 Sapa</button><button id="chatBtn" class="card">💬 Chat</button><button id="micBtn" class="card">🎤 Mic</button>
 <div id="chat"><div id="clog" aria-live="polite"></div><form id="cform"><input id="cin" maxlength="120" placeholder="Ketik pesan…" aria-label="Pesan chat" autocomplete="off"><button id="csend" type="submit">Kirim</button></form></div>
@@ -313,10 +313,11 @@ body.studio #studio{display:grid}
 <div id="trow">Waktu <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <div id="petrow">Peliharaan 🐱 <button data-p="1">Tampil</button><button data-p="0">Sembunyi</button></div>
 <div id="sndrow"><button type="button" data-s="vm">🎵 Musik</button><button type="button" data-s="ve">🔊 Suara efek</button></div>
+<div id="kamrow">Kamera 🎥 <button type="button" data-k="0">Bebas</button><button type="button" data-k="1">Terkunci</button></div>
 <div id="grrow"></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.19.0 · Semua Peta Dirapikan</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.20.0 · Kunci Kamera</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -2801,7 +2802,7 @@ let onG=true;const keys={};let yaw=-Math.PI/2,pitch=0.38,jx=0,jy=0,run=false,vy=
 addEventListener('keydown',e=>{if(ed.classList.contains('on'))return;const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;if(e.code==='KeyQ'){if(playing&&!dlgOpen)wave();return}if(e.code==='KeyT'){if(playing&&!dlgOpen){e.preventDefault();chatOpen()}return}if(e.code==='Escape'){$('start').classList.contains('hide')?openMenu():started&&closeMenu();return}
  if(e.code==='KeyE'||(e.code==='Enter'&&!dlgOpen)){if(!dlgOpen&&playing)interact();return}keys[e.code]=true;if(e.code==='Space'&&DRIVE&&playing&&!dlgOpen){e.preventDefault();if(!e.repeat)tombolMobil();return}if(e.code==='Space'&&FLY)e.preventDefault();if(e.code==='Space'&&onG&&playing&&!dlgOpen&&!ACT&&!DRIVE&&!FLY)vy=7});addEventListener('keyup',e=>keys[e.code]=false);
 let drag=null;$('c').addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY}});
-addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*0.006;pitch=Math.max(-1.45,Math.min(1.4,pitch+(e.clientY-drag.y)*0.006));drag.x=e.clientX;drag.y=e.clientY});
+addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;if(window.__kunciTick&&KUNCI){__kunciGeser(e.clientX-drag.x,e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY;return}yaw-=(e.clientX-drag.x)*0.006;pitch=Math.max(-1.45,Math.min(1.4,pitch+(e.clientY-drag.y)*0.006));drag.x=e.clientX;drag.y=e.clientY});
 ['pointerup','pointercancel'].forEach(v=>addEventListener(v,e=>{if(drag&&drag.id===e.pointerId)drag=null}));
 const joy=$('joy'),knob=$('knob');let jid=null;
 const jmove=e=>{const r=joy.getBoundingClientRect();let dx=e.clientX-r.left-65,dy=e.clientY-r.top-65;const l=Math.hypot(dx,dy);if(l>50){dx*=50/l;dy*=50/l}jx=dx/50;jy=dy/50;knob.style.transform=`translate(${dx}px,${dy}px)`};
@@ -3166,7 +3167,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,0.0
  else routers.forEach(r=>r.led.visible=true);
  [pickB,trayB,...routers.map(r=>r.bc)].forEach(b=>{if(b.visible)b.children[0].rotation.z+=dt});
 
- if(TL.on)tlCam(dt);else if(!(rpgBusy&&rpgBusy())){camHit(p);const k=pitchK();cp.set(p.x+Math.sin(yaw)*Math.cos(k)*camD,p.y+1.6+(window.__camY||0)+Math.sin(k)*camD,p.z+Math.cos(yaw)*Math.cos(k)*camD);GSR.v=Math.min(8,GSR.v+dt*4);cam.position.lerp(cp,Math.min(1,dt*(GSR.v+Math.max(0,k-1.1)*60)));cam.lookAt(p.x+GSR.x,p.y+1.6+(window.__camY||0)+GSR.y,p.z+GSR.z);KDG+=(k-pitch-KDG)*Math.min(1,dt*GSR.v);if(KDG>1e-4)cam.rotateX(Math.min(KDG,Math.max(0,1.48-Math.atan2(p.y+1.6+(window.__camY||0)+GSR.y-cam.position.y,Math.hypot(p.x+GSR.x-cam.position.x,p.z+GSR.z-cam.position.z)))))}else KDG=0;
+ if(TL.on)tlCam(dt);else if(!(rpgBusy&&rpgBusy())){if(KUNCI)__kunciTick(dt,l>0.1);camHit(p);const k=pitchK();cp.set(p.x+Math.sin(yaw)*Math.cos(k)*camD,p.y+1.6+(window.__camY||0)+Math.sin(k)*camD,p.z+Math.cos(yaw)*Math.cos(k)*camD);GSR.v=Math.min(8,GSR.v+dt*4);cam.position.lerp(cp,Math.min(1,dt*(GSR.v+Math.max(0,k-1.1)*60)));cam.lookAt(p.x+GSR.x,p.y+1.6+(window.__camY||0)+GSR.y,p.z+GSR.z);KDG+=(k-pitch-KDG)*Math.min(1,dt*GSR.v);if(KDG>1e-4)cam.rotateX(Math.min(KDG,Math.max(0,1.48-Math.atan2(p.y+1.6+(window.__camY||0)+GSR.y-cam.position.y,Math.hypot(p.x+GSR.x-cam.position.x,p.z+GSR.z-cam.position.z)))))}else KDG=0;
  {const q=TL.on?TL.t:p;sun.position.set(q.x+40,80,q.z+25);sun.target.position.set(q.x,0,q.z)}applyDay(dt,p);rpgSky&&rpgSky(dt,t,p);
  if((zt+=dt)>0.25){zt=0;if(playing)zoneCheck()}
  drawMM();mpDots();R.render(scene,cam)}
@@ -9739,6 +9740,33 @@ rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.o
 dailyInit();eqRefresh();cosRefresh();hudR();
 window.__rpg={JAUH,JGRP,ASLI,KISAH,ARAH,kisahCek,kisahKini,langkah:()=>RS.al,tuju:()=>ARAH.t,jalur:()=>ARAH.L,panggil,KSB,xpMon,WG,bangunW,tampilW,GFX,terapGfx,PT,JR,ptk,GC,monMesh,monIsi,petMesh,kulit,MT,jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,MOBIL,mbl:()=>DRIVE&&MBL,carTabrak,near:()=>near,MPav:()=>MP.av,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,TM,tmDatang,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
 }
+
+/* v2.20: kunci kamera. Terkunci = kamera menunduk tetap, pelan-pelan berputar sendiri ke belakang pemain, dan geseran
+   layar diabaikan. Bebas = v2.18 (geser ke segala arah). Pilihan disimpan per perangkat, bukan per akun.
+   kameraKunci(true/false) mengubahnya dari mana saja; tombol dan baris menu ikut berubah. */
+var KUNCI=false;try{KUNCI=localStorage.getItem('pilarmas-kamera')==='kunci'}catch(e){}
+{const st=document.createElement('style');st.textContent=`
+#kamBtn{position:fixed;color:#fff;cursor:pointer;right:112px;top:156px}#kamBtn.on{background:#fff!important;color:#10335f!important;border-color:#d9a521!important}
+@media (orientation:landscape){body.touch #kamBtn{top:180px;right:12px}}
+@media (orientation:portrait){body.touch #kamBtn{top:236px;right:68px}}
+@media (max-height:500px){body.touch #kamBtn{top:172px}}
+@media (max-height:430px){body.touch #kamBtn{top:92px!important;right:12px!important}}
+@media (max-height:520px){body:not(.touch) #kamBtn{top:244px;right:112px}}
+body.tl #kamBtn{display:none!important}
+#kamrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#5b6f8c;font-weight:900;font-size:13px}#kamrow button{font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:20px;border:2px solid #d5deea;background:transparent;color:#10335f;cursor:pointer;min-height:36px}#kamrow button.on{background:#10335f;color:#fff;border-color:#10335f}`;document.head.appendChild(st);
+const b=document.createElement('button');b.id='kamBtn';b.type='button';b.className='card ibtn';b.innerHTML='<i></i><span></span>';document.body.appendChild(b);
+const segar=()=>{b.classList.toggle('on',KUNCI);b.setAttribute('aria-pressed',KUNCI);b.setAttribute('aria-label',KUNCI?'Kamera terkunci, tekan untuk membebaskan':'Kamera bebas, tekan untuk mengunci');b.firstChild.textContent=KUNCI?'🔒':'🔓';b.lastChild.textContent='Kamera';
+ document.querySelectorAll('#kamrow button').forEach(q=>{const on=(q.dataset.k==='1')===KUNCI;q.classList.toggle('on',on);q.setAttribute('aria-pressed',on)})};
+window.kameraKunci=(v,diam)=>{KUNCI=!!v;try{localStorage.setItem('pilarmas-kamera',KUNCI?'kunci':'bebas')}catch(e){}segar();
+ if(!diam)KUNCI?toast('🔒 Kamera terkunci','Kamera mengikuti dari belakang, tidak perlu digeser'):toast('🔓 Kamera bebas','Geser layar untuk melihat ke segala arah')};
+b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();kameraKunci(!KUNCI);b.blur()});
+document.querySelectorAll('#kamrow button').forEach(q=>q.addEventListener('click',()=>kameraKunci(q.dataset.k==='1',true)));
+addEventListener('keydown',e=>{if(e.code!=='KeyK'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||!playing||dlgOpen||/^(INPUT|TEXTAREA)$/.test((e.target&&e.target.tagName)||''))return;kameraKunci(!KUNCI)});
+// geser layar saat terkunci: diingatkan sekali saja
+let geser=0,ingat=false;window.__kunciGeser=(dx,dy)=>{if(!playing||ingat)return;geser+=Math.hypot(dx,dy);if(geser>120){ingat=true;toast('🔒 Kamera sedang terkunci','Tekan tombol Kamera untuk melihat bebas')}};
+// dipanggil tiap gambar sebelum kamera ditempatkan. Lari ke arah kamera (mundur) tidak memutar kamera.
+window.__kunciTick=(dt,jalan)=>{pitch+=(.38-pitch)*Math.min(1,dt*5);if(!jalan||DRIVE||FLY)return;const d=pl.rotation.y+Math.PI-yaw,c=Math.cos(d);yaw+=Math.sin(d)*Math.max(0,Math.min(1,(c+.5)*2))*.8*dt};
+segar()}
 
 /* =====================================================================
    TATA LETAK v1.2 — HUD ringkas ala game mobile, nyaman untuk landscape
