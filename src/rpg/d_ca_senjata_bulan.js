@@ -1,5 +1,5 @@
 /* =====================================================================
-   SENJATA BULAN v2.24 — 12 senjata teknologi (Lv 105 Orbit, Lv 118 Kuasar).
+   SENJATA BULAN v2.25 — 12 senjata teknologi (Lv 105 Orbit, Lv 118 Kuasar).
    Tiap senjata = mesin padat (isi) + energi tembus pandang (energi) +
    bagian yang berputar (putar). Sumbu +y, genggaman di sekitar y 0,
    panjangnya mengikuti ujungS di gz_kilau.js.

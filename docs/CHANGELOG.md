@@ -1,6 +1,6 @@
 # Riwayat versi
 
-## v2.24.0 (24 Desember 2026)
+## v2.25.0 (24 Desember 2026)
 
 Perlengkapan Bulan dibuat ulang dengan desain teknologi. Angka kekuatan dan harganya tidak berubah.
 
@@ -8,6 +8,14 @@ Perlengkapan Bulan dibuat ulang dengan desain teknologi. Angka kekuatan dan harg
 - Set Kuasar (Lv 118): baju tempur hitam bersudut dengan tenaga emas di celah pelatnya, helm bersirip, dan perisai empat pelat.
 - 12 senjata baru bentuknya: Pedang Saber Orbit dan Pedang Saber Kuasar (dulu Pedang Plasma Orbit dan Pedang Kuasar), palu berpendorong, busur rel magnet, tongkat reaktor, tongkat lubang hitam, tongkat nano medis, tongkat kubah benih, dan kujang laser.
 - Efek pukulan dan jejak ayunan senjata Bulan memakai warna energinya sendiri: plasma toska dan surya jingga.
+
+## v2.24.0 (24 Desember 2026)
+
+Batas poin keahlian ikut naik bersama level, untuk semua pemain.
+
+- Kekuatan, Stamina, dan Kelincahan tetap maksimal 20 sampai Level 61, lalu naik 1 setiap 3 level: 33 di Level 100 dan 43 di Level 130. Di Level 130 ketiganya bisa penuh, jadi tidak ada poin yang tersisa.
+- Efek Kekuatan dan Stamina per poin tidak berubah. Setelah 20 poin, Kelincahan menambah lari 0,5% per poin (sebelumnya 1%) supaya karakter tetap mudah dikendalikan, dan kesempatan menghindar tetap naik.
+- Tombol +10 muncul kalau poin yang tersimpan banyak.
 
 ## v2.23.0 (24 Desember 2026)
 

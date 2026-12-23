@@ -96,7 +96,7 @@ function act(a,v){const e=EQBY[v];if(a==='jual')return jual(v);if(PANEL)PANEL.ju
  else if(a==='drink'){if(!RS.pot[v])return;RS.pot[v]--;addEn(POT[v].en);SFX.magic();floatTxt('+'+POT[v].en+' ⚡','#4ade80')}
  else if(a==='cbuy'){const c=COSBY[v];if(RS.koin<c.h||RS.lv<c.lv)return SFX.fail();RS.koin-=c.h;RS.cos.push(v);RS.cosOn.push(v);RS.st.buy++;SFX.buy();cosRefresh();storyCheck()}
  else if(a==='con'){if(RS.cosOn.includes(v))RS.cosOn=RS.cosOn.filter(x=>x!==v);else RS.cosOn.push(v);SFX.click();cosRefresh()}
- else if(a==='att'){if(RS.sp<1||RS.at[v]>=20)return;RS.sp--;RS.at[v]++;SFX.buy();if(v==='tahan')addEn(12);storyCheck()}
+ else if(a==='att'){const[k,x]=v.split(':'),n=Math.min(+x||1,RS.sp,atMax()-RS.at[k]);if(!(n>0))return;RS.sp-=n;RS.at[k]+=n;SFX.buy();if(k==='tahan')addEn(12*n);storyCheck()}
  else if(a==='waktu'){ST.time=v;if(v==='auto')clock=0;save();menuList();SFX.click()}
  else if(a==='arah'){RS.arahOff=!RS.arahOff;SFX.click()}
  rsave(true);renderPanel()}

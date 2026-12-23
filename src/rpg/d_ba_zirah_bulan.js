@@ -1,5 +1,5 @@
 /* =====================================================================
-   ZIRAH BULAN v2.24 — dua set armor teknologi buatan Bengkel Orbit.
+   ZIRAH BULAN v2.25 — dua set armor teknologi buatan Bengkel Orbit.
    ORBIT  (Lv 105): eksosuit astronot, pelat keramik putih di atas baju
                     tekan gelap, lampu toska, aksen oranye.
    KUASAR (Lv 118): baju tempur hitam bersudut, tenaga bintang emas
