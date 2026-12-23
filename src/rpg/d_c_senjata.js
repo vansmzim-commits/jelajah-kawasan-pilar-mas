@@ -93,9 +93,8 @@ const PUTAR={'tongkat-bintang':[1,0,T=>{T.bintang(B.emas,null,null,.13,5,.45,.35
  'tabib-3':[1.03,0,T=>{for(let i=0;i<6;i++){const a=i*PI/3;T.daun(bh(0xb8ff9a,0,.4,.4),[Math.cos(a)*.24,Math.sin(a*3)*.03,Math.sin(a)*.24],[0,-a,.6],.06,.018,B.emas)}}],
  'pendekar-5':[.36,0,T=>orbit(T,GYZ.nebula.ny,5,.16)],'penjaga-4':[1.06,0,T=>orbit(T,GYZ.awan.gm,4,.14)],'penjaga-5':[.78,0,T=>orbit(T,GYZ.nebula.ny,6,.36)],'pemanah-5':[.05,.16,T=>orbit(T,GYZ.nebula.ny,5,.16)],'tabib-4':[1.05,0,T=>orbit(T,GYZ.awan.gm,5,.17)],'tabib-5':[1.03,0,T=>orbit(T,pm(0xffe07a,1),6,.24)],'ninja-5':[.14,0,T=>orbit(T,GYZ.nebula.ny,4,.1)]};
 const orbit=(T,b,n,r)=>{for(let i=0;i<n;i++){const a=i/n*2*PI;T.permata(b,[Math.cos(a)*r,Math.sin(a*2)*r*.25,Math.sin(a)*r],null,[.013,.024,.013])}};
-// v2.19: senjata Bulan memakai bentuk tingkat 4 dan 5 dengan warna baru, sedikit lebih besar, dan cincin energi
-const RONA=[[.46,-.12],[.32,.06]],_h={h:0,s:0,l:0},_w=new THREE.Color();
-function rona(m,q){const g=m.geometry;if(!g.userData.rn){g.userData.rn=1;const a=g.attributes.color;for(let i=0;i<a.count;i++){_w.setRGB(a.getX(i),a.getY(i),a.getZ(i)).getHSL(_h);if(_h.s<.12)continue;const emas=_h.h>.04&&_h.h<.18;_w.setHSL(emas?(q?.1:.04):q?(_h.h+.36)%1:(_h.h+.92)%1,Math.min(1,_h.s*1.1),_h.l);a.setXYZ(i,_w.r,_w.g,_w.b)}a.needsUpdate=true}return m}
-function buat(id){const e=EQBY[id],b=e&&e.tk>5?e.tk-6:-1,g=new THREE.Group(),m=mesh('w:'+id,T=>e&&e.jw?POHON[e.jw](T,b<0?e.tk:b+4):(UMUM[id]||UMUM['pedang-besi'])(T));g.add(b<0?m:rona(m,b));if(b>=0)m.scale.setScalar(1.08+b*.05);const q=PUTAR[b<0?id:e.jw+'-'+(b+4)]||b>=0&&[.55,0,T=>{T.cincin(b?GYZ.kuasar.ny:GYZ.orbit.ny,null,[1.2,0,0],.12,.006,30);T.cincin(b?GYZ.kuasar.t:GYZ.orbit.t,null,[1.9,.4,0],.15,.005,30)}];if(q){const p=new THREE.Group();p.position.set(q[1],q[0],0);p.userData.spin=1;p.userData.dyn=true;const o=mesh('wp:'+id,q[2]);p.add(b<0?o:rona(o,b));g.add(p)}return g}
-return{buat}})();
+// BULAN: senjata teknologi (d_ca_senjata_bulan.js): {isi, energi, putar:[tinggi, x, isi]}
+const BULAN={};
+function buat(id){const e=EQBY[id],M=BULAN[id],g=new THREE.Group(),q=M?M.putar:PUTAR[id];g.add(mesh('w:'+id,M?M.isi:T=>e&&e.jw?POHON[e.jw](T,e.tk):(UMUM[id]||UMUM['pedang-besi'])(T)));if(M)g.add(TEMPA.energi('w:'+id,M.energi));if(q){const p=new THREE.Group();p.position.set(q[1],q[0],0);p.userData.spin=1;p.userData.dyn=true;p.add(mesh('wp:'+id,q[2]));g.add(p)}return g}
+return{buat,BULAN}})();
 function weaponMesh(id){return SENJATA.buat(id)}

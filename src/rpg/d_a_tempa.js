@@ -38,7 +38,7 @@ class Tempa{
  // badan putar dari profil [r,y]
  bubut(b,T,p,r,s,n=20,w){return this.lembar((u,v)=>{const x=v*(T.length-1),i=Math.min(T.length-2,x|0),f=x-i,R_=T[i][0]+(T[i+1][0]-T[i][0])*f,y=T[i][1]+(T[i+1][1]-T[i][1])*f,a=u*PI*2;return[Math.sin(a)*R_,y,Math.cos(a)*R_]},n,T.length-1,b,{p,r,s,w,bv:1})}
  // lembaran f(u,v) → [x,y,z]; w(u,v) → [warna, pendar]
- lembar(f,nu,nv,b,o={}){nu=ks(nu,2);if(!o.bv)nv=ks(nv,Math.min(nv,2));const jl=()=>{const e=1e-3,P=(u,v)=>V(...f(u,v)),o0=this.k,G=[],Nn=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu,v=j/nv,p=P(u,v),a=P(Math.min(1,u+e),v).sub(P(Math.max(0,u-e),v)),c=P(u,Math.min(1,v+e)).sub(P(u,Math.max(0,v-e)));if(a.lengthSq()<1e-14)a.copy(P(Math.min(1,u+e),Math.abs(v-.01)).sub(P(Math.max(0,u-e),Math.abs(v-.01))));if(c.lengthSq()<1e-14)c.set(0,1,0);G.push(p);Nn.push(a.cross(c).normalize())}
+ lembar(f,nu,nv,b,o={}){if(!o.tetap)nu=ks(nu,2);if(!o.bv)nv=ks(nv,Math.min(nv,2));const jl=()=>{const e=1e-3,P=(u,v)=>V(...f(u,v)),o0=this.k,G=[],Nn=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const u=i/nu,v=j/nv,p=P(u,v),a=P(Math.min(1,u+e),v).sub(P(Math.max(0,u-e),v)),c=P(u,Math.min(1,v+e)).sub(P(u,Math.max(0,v-e)));if(a.lengthSq()<1e-14)a.copy(P(Math.min(1,u+e),Math.abs(v-.01)).sub(P(Math.max(0,u-e),Math.abs(v-.01))));if(c.lengthSq()<1e-14)c.set(0,1,0);G.push(p);Nn.push(a.cross(c).normalize())}
    // sisi luar = menjauhi poros
    const C=o.C?V(...o.C):null;let t=0;G.forEach((p,i)=>{const d=C?p.clone().sub(C):V(p.x,0,p.z);t+=d.dot(Nn[i])});const bl=o.balik?t>0:t<0;
    G.forEach((p,i)=>{const n=bl?Nn[i].negate():Nn[i],x=o.w&&o.w((i%(nu+1))/nu,(i/(nu+1)|0)/nv);this._t(p,n,b,x&&x[0],x?x[1]:undefined)});
@@ -94,4 +94,10 @@ const LUAR=BAJA.clone();LUAR.envMap=LINGK;LUAR.onBeforeCompile=s=>{BAJA.onBefore
 const pantul=v=>{BAJA.envMapIntensity=LUAR.envMapIntensity=v};
 // satu mesh jadi; bentuknya dihitung sekali per kunci lalu dipakai bersama semua pemain
 function mesh(kunci,f,cermin,luar){const o=new THREE.Mesh(gget('zt#'+(TINGKAT.rinci?'':'r#')+kunci+(cermin?'#c':''),()=>{const T=new Tempa();f(T);return T.jadi(cermin)}),luar?LUAR:BAJA);o.castShadow=true;o.userData.dyn=true;return o}
-return{V,PI,hx,mix,sm,spl,bh,B,lain,Tempa,BAJA,pantul,uNyala,TINGKAT,mesh}})();
+/* energi tembus pandang (bilah saber, medan perisai, kaca helm): satu bahan bersama, tanpa cahaya dari luar.
+   Kuatnya dari aG; logam 0 = padat di tengah (bilah), 1 = terang di tepi (kaca, gelembung); kasar = kepekatan paling rendah. */
+const PENDAR=new THREE.ShaderMaterial({uniforms:{uNy:uNyala},transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+ vertexShader:'attribute float aG;attribute vec2 aMR;attribute vec3 color;varying vec3 vC,vN,vP;varying float vG;varying vec2 vM;void main(){vC=color;vG=aG;vM=aMR;vN=normalMatrix*normal;vec4 p=modelViewMatrix*vec4(position,1.);vP=p.xyz;gl_Position=projectionMatrix*p;}',
+ fragmentShader:'uniform float uNy;varying vec3 vC,vN,vP;varying float vG;varying vec2 vM;void main(){float f=abs(dot(normalize(vN),normalize(vP)));float a=max(mix(pow(f,1.7),pow(1.-f,1.8),vM.x),vM.y)*min(vG,1.)*uNy;gl_FragColor=vec4(vC*a,a*.6);}'});PENDAR.userData.keep=1;
+function energi(kunci,f){const o=mesh('e:'+kunci,f);o.material=PENDAR;o.castShadow=false;o.renderOrder=4;return o}
+return{V,PI,hx,mix,sm,spl,bh,B,lain,Tempa,BAJA,pantul,uNyala,TINGKAT,mesh,energi}})();

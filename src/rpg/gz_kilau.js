@@ -85,14 +85,15 @@ const selubung=(geo,m,c,p,sc,dur,f,a=1)=>{const o=new THREE.Mesh(geo,energi(m,c,
 const UNSUR={
  alam:{c:0x86efac,c1:0x16a34a,sel:'daun',n:1,s:.13,g:.5},baja:{c:0xe0f2fe,c1:0x7dd3fc,sel:'bintang',s:.17},pelangi:{cs:[0xff5d5d,0xffb13d,0xffe95c,0x5dff8f,0x5dc8ff,0xc98bff],c:0xffd23f,sel:'bintang',s:.24},
  bintang:{c:0xfff0a0,c1:0x8be9ff,sel:'bintang',s:.26},es:{c:0xffffff,c1:0x67d5ff,sel:'salju',s:.13,g:.5},petir:{c:0xffffff,c1:0x3b9bff,sel:'garis',s:.26,v:2.2},cahaya:{c:0xfff6cf,c1:0xffb52e,sel:'bintang',s:.24,up:.5},
- api:{c:0xffd070,c1:0xe0330a,sel:'api',s:.3,up:1.1,r:0},bayang:{c:0xc4b5fd,c1:0x5b21b6,sel:'lembut',s:.24,up:.35},bunga:{c:0xffd6ea,c1:0xf472b6,sel:'bunga',n:1,s:.15,g:.5},racun:{c:0xd9f99d,c1:0x4d9a0a,sel:'lembut',s:.2,up:.5}};
-const WARNA_U={alam:0x9df5b4,baja:0xcfe9ff,pelangi:0xffd23f,bintang:0xffe680,es:0x8fe3ff,petir:0x5fb0ff,cahaya:0xffd86b,api:0xff7a26,bayang:0xa78bfa,bunga:0xff9ccb,racun:0xa3e635};
-const US={'pedang-kayu':'alam','pedang-besi':'baja','palu-pelangi':'pelangi','tongkat-bintang':'bintang','pedang-kristal':'es','pedang-cahaya':'cahaya'},UJ={pendekar:['baja','petir','cahaya','api','petir','bintang','petir','cahaya'],penjaga:['alam','baja','es','api','petir','bintang','petir','api'],pemanah:['alam','baja','es','cahaya','es','bintang','petir','cahaya'],penyihir:['api','petir','bintang','bayang','petir','bayang','es','api'],tabib:['alam','bunga','racun','cahaya','es','cahaya','es','alam'],ninja:['baja','bayang','racun','cahaya','petir','bayang','petir','cahaya']};
+ api:{c:0xffd070,c1:0xe0330a,sel:'api',s:.3,up:1.1,r:0},bayang:{c:0xc4b5fd,c1:0x5b21b6,sel:'lembut',s:.24,up:.35},bunga:{c:0xffd6ea,c1:0xf472b6,sel:'bunga',n:1,s:.15,g:.5},racun:{c:0xd9f99d,c1:0x4d9a0a,sel:'lembut',s:.2,up:.5},
+ plasma:{c:0xeafffb,c1:0x18d8b8,sel:'garis',s:.2,v:1.4},surya:{c:0xfff0c0,c1:0xff7a14,sel:'bintang',s:.24,up:.4}};
+const WARNA_U={alam:0x9df5b4,baja:0xcfe9ff,pelangi:0xffd23f,bintang:0xffe680,es:0x8fe3ff,petir:0x5fb0ff,cahaya:0xffd86b,api:0xff7a26,bayang:0xa78bfa,bunga:0xff9ccb,racun:0xa3e635,plasma:0x2de2c5,surya:0xff9a2e};
+const US={'pedang-kayu':'alam','pedang-besi':'baja','palu-pelangi':'pelangi','tongkat-bintang':'bintang','pedang-kristal':'es','pedang-cahaya':'cahaya'},UJ={pendekar:['baja','petir','cahaya','api','petir','bintang','plasma','surya'],penjaga:['alam','baja','es','api','petir','bintang','plasma','surya'],pemanah:['alam','baja','es','cahaya','es','bintang','plasma','surya'],penyihir:['api','petir','bintang','bayang','petir','bayang','plasma','surya'],tabib:['alam','bunga','racun','cahaya','es','cahaya','plasma','surya'],ninja:['baja','bayang','racun','cahaya','petir','bayang','plasma','surya']};
 const unsur=id=>{const e=EQBY[id];return e?e.jw?UJ[e.jw][e.tk]:US[id]||'baja':'baja'};
 const taburU=(p,u,n,o)=>{const U=UNSUR[u];sembur(p,n,Object.assign({sel:U.sel,n:U.n,c:U.c,c1:U.c1,cs:U.cs,s:U.s*1.7,s1:U.s*.5,g:U.g?3:0,up:1+(U.up||0),v:3,t:.8,d:1.5,vr:3,r:U.r},o))};
 // benturan khas tiap unsur
 function kenaU(p,u,s=1){taburU(p,u,12*s);if(u==='api'){apiP(p,9*s,s);asapP(p,3*s,0.7*s)}else if(u==='es')for(let i=banyak(6*s);i--;){const m=new THREE.Mesh(kristal,new THREE.MeshPhongMaterial({color:0xc9f3ff,emissive:0x1b6f92,transparent:true,opacity:.9,shininess:130})),v=V3(serak(3.5),acak(5,2),serak(3.5));m.position.copy(p);m.scale.setScalar(acak(.2,.08));fx(m,.75,(o,k,dt)=>{v.y-=13*dt;o.position.addScaledVector(v,dt);o.rotation.x+=dt*9;o.rotation.z+=dt*7;o.material.opacity=1-k*k})}
- else if(u==='petir')for(let i=0;i<2;i++)boltFX(V3(p.x+serak(1.4),p.y+acak(2.4,1),p.z+serak(1.4)),p,0x7cc0ff,.05);else if(u==='bayang')asapP(p,5*s,.7*s,0x3b1a78)}
+ else if(u==='petir'||u==='plasma')for(let i=0;i<2;i++)boltFX(V3(p.x+serak(1.4),p.y+acak(2.4,1),p.z+serak(1.4)),p,WARNA_U[u],.05);else if(u==='bayang')asapP(p,5*s,.7*s,0x3b1a78)}
 const unsurku=()=>B&&!B.D&&RS.eq.w?unsur(RS.eq.w):null;
 
 /* ---------- efek dasar versi baru ---------- */
