@@ -1,9 +1,14 @@
 # Riwayat versi
 
-## v2.8.1 (23 Desember 2026)
+## v2.8.2 (23 Desember 2026)
 
 - Di HP kecil yang dipegang tegak, tombol Naik pet tidak lagi menutupi tombol lompat.
 - Di jendela komputer yang pendek, tombol Naik dan Api pindah ke kolom kedua supaya tidak keluar layar.
+
+## v2.8.1 (23 Desember 2026)
+
+- Masuk akun di level maksimal tidak lagi mengganti progres perangkat diam-diam. Kalau level dan XP sama tetapi isinya berbeda, pemain memilih progres mana yang dipakai.
+- Kalau sesi akun berakhir saat bermain, muncul pemberitahuan bahwa progres hanya tersimpan di perangkat ini.
 
 ## v2.8.0 (23 Desember 2026)
 
