@@ -103,15 +103,6 @@
   "bpm": 66
  },
  {
-  "id": "air-murni",
-  "n": "Air Murni dari Sukabumi",
-  "p": "Hydro Pilar Mas",
-  "ic": "🚰",
-  "f": "lagu-air-murni.mp3",
-  "d": 62.88,
-  "bpm": 128
- },
- {
   "id": "child-star",
   "n": "Let Your Child's Star Shine",
   "p": "HD Star Course",
@@ -119,23 +110,5 @@
   "f": "lagu-child-star.mp3",
   "d": 137.62,
   "bpm": 98
- },
- {
-  "id": "ghs",
-  "n": "Global Hospitality Sukabumi",
-  "p": "Global Hospitality Sukabumi",
-  "ic": "🏨",
-  "f": "lagu-ghs.mp3",
-  "d": 204.03,
-  "bpm": 111
- },
- {
-  "id": "potensi",
-  "n": "Potensi Masa Depan Anda",
-  "p": "Global Hospitality Sukabumi",
-  "ic": "🎓",
-  "f": "lagu-potensi.mp3",
-  "d": 156.87,
-  "bpm": 130
  }
 ]
