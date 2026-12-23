@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.28.0 (24 Desember 2026)
+
+Efek tempur RAKSA dan suasana Medan Titan dibuat jauh lebih detail.
+
+- Ledakan: bola api bergejolak, asap, percikan, gelombang kejut, pecahan batu yang memantul, dan bekas hangus membara di tanah. Cahayanya menerangi tanah dan batu di sekitarnya.
+- Senjata: energi mengalir di dalam laser dan sinar dada, sabetan pedang berpijar, jejak api dan asap rudal, perisai heksagon yang menyala saat terkena, serta semburan jet yang menerbangkan debu.
+- Titan: peluru plasma berputar, debu di tiap langkah Kolosus, dan tubuh yang roboh menjadi abu saat dikalahkan.
+- Tiap daerah punya partikel suasana sendiri: debu, serbuk kristal, bara, dan spora.
+- Mode Tinggi mendapat pendar cahaya lembut. Mode Normal memakai efek yang sama dengan jumlah lebih sedikit, dan mode Ringan tetap hemat.
+- Perbaikan: warna sinar titan sekarang sesuai jenis titannya.
+
 ## v2.27.0 (24 Desember 2026)
 
 Medan Titan: wilayah luas khusus RAKSA di Bulan, dengan pertarungan bebas dari segala arah.

@@ -21,7 +21,7 @@ const ATLAS=cv(512,256,g=>{const di=(i,f)=>{g.save();g.translate((i%4)*128+64,(i
  di(6,()=>{g.scale(1,0.1);g.fillStyle=rad(60,[[0,1],[.45,.85],[1,0]]);g.beginPath();g.arc(0,0,60,0,7);g.fill()});
  di(7,()=>{for(let i=0;i<5;i++){g.save();g.rotate(i*1.2566);g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.ellipse(0,-27,16,25,0,0,7);g.fill();g.strokeStyle='rgba(170,170,170,.7)';g.lineWidth=2;g.stroke();g.restore()}g.fillStyle='#ffe';g.beginPath();g.arc(0,0,11,0,7);g.fill()})});
 ATLAS.generateMipmaps=false;ATLAS.minFilter=THREE.LinearFilter;
-const PMAX=1200,PT=[],PTG=new THREE.BufferGeometry(),PA_={p:new Float32Array(PMAX*3),c:new Float32Array(PMAX*4),s:new Float32Array(PMAX*4)};
+const PMAX=1800,PT=[],PTG=new THREE.BufferGeometry(),PA_={p:new Float32Array(PMAX*3),c:new Float32Array(PMAX*4),s:new Float32Array(PMAX*4)};
 Object.entries({position:['p',3],aC:['c',4],aS:['s',4]}).forEach(([n,[k,z]])=>{const a=new THREE.BufferAttribute(PA_[k],z);a.setUsage(THREE.DynamicDrawUsage);PTG.setAttribute(n,a)});PTG.setDrawRange(0,0);
 const PTM=new THREE.ShaderMaterial({uniforms:{uT:{value:ATLAS},uH:{value:600}},transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
  vertexShader:'attribute vec4 aC,aS;varying vec4 vC;varying vec3 vS;uniform float uH;void main(){vC=aC;vS=aS.yzw;vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(aS.x*uH/max(.3,-m.z),420.);}',
@@ -29,7 +29,7 @@ const PTM=new THREE.ShaderMaterial({uniforms:{uT:{value:ATLAS},uH:{value:600}},t
 const PTO=new THREE.Points(PTG,PTM);PTO.frustumCulled=false;PTO.renderOrder=9;PTO.userData.nc=true;scene.add(PTO);
 const _pc=new THREE.Color(),_pu=new THREE.Vector3(),_pr=new THREE.Vector3();
 // o: v[x,y,z] g gravitasi d hambatan t umur s,s1 ukuran c,c1 warna a pekat sel n(1=menutup, 0=bercahaya) r,vr putaran
-function ptk(x,y,z,o){if(PT.length>=PMAX*(GFX.e?1:0.45))return;const v=o.v||[0,0,0],a=_pc.setHex(o.c??0xffffff).toArray(),b=o.c1===undefined?a:_pc.setHex(o.c1).toArray();PT.push({x,y,z,vx:v[0],vy:v[1],vz:v[2],g:o.g||0,d:o.d||0,t:0,T:o.t||0.6,s:o.s||0.3,s1:o.s1??(o.s||0.3)*0.3,a,b,o:o.a??1,sel:SEL[o.sel]||0,n:o.n||0,r:o.sel==='garis'?0:o.r??Math.random()*6.28,vr:o.vr||0,lt:o.lt})}
+function ptk(x,y,z,o){if(PT.length>=PMAX*(GFX.e?1:0.36))return;const v=o.v||[0,0,0],a=_pc.setHex(o.c??0xffffff).toArray(),b=o.c1===undefined?a:_pc.setHex(o.c1).toArray();PT.push({x,y,z,vx:v[0],vy:v[1],vz:v[2],g:o.g||0,d:o.d||0,t:0,T:o.t||0.6,s:o.s||0.3,s1:o.s1??(o.s||0.3)*0.3,a,b,o:o.a??1,sel:SEL[o.sel]||0,n:o.n||0,r:o.sel==='garis'?0:o.r??Math.random()*6.28,vr:o.vr||0,lt:o.lt})}
 const acak=(a,b=0)=>b+(a-b)*Math.random(),serak=r=>(Math.random()-.5)*2*r;
 const banyak=n=>{const q=n*FXQ();return Math.floor(q)+(Math.random()<q%1?1:0)};
 // semburan ke segala arah; o.v kecepatan, o.up dorongan ke atas, o.rad sebaran awal, o.cs daftar warna
@@ -38,7 +38,7 @@ const apiP=(p,n,s=1,o)=>sembur(p,n,Object.assign({sel:'api',c:0xffd070,c1:0xd02a
 const asapP=(p,n,s=1,c=0x4b4640,o)=>sembur(p,n,Object.assign({sel:'asap',n:1,c,v:1.1*s,up:1.3*s,rad:0.4*s,t:1.3,s:0.8*s,s1:2.4*s,a:.5,d:1.2,vr:0.5},o));
 const percik=(p,n,c=0xffd27a,v=7,o)=>sembur(p,n,Object.assign({sel:'garis',c:0xffffff,c1:c,v,up:v*0.3,g:13,d:0.8,t:0.45,s:0.42,s1:0.14,rad:0.08},o));
 function ptkUpdate(dt){const N=PT.length;if(!N){PTG.setDrawRange(0,0);return}cam.updateMatrixWorld();_pr.setFromMatrixColumn(cam.matrixWorld,0);_pu.setFromMatrixColumn(cam.matrixWorld,1);
- for(let i=PT.length-1;i>=0;i--){const q=PT[i];q.t+=dt;if(q.t>=q.T){PT[i]=PT[PT.length-1];PT.pop();continue}const h=Math.max(0,1-q.d*dt);q.vx*=h;q.vz*=h;q.vy=q.vy*h-q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;if(q.y<0.05&&q.g>0){q.y=0.05;q.vy*=-0.35;q.vx*=0.6;q.vz*=0.6}q.r+=q.vr*dt}
+ for(let i=PT.length-1;i>=0;i--){const q=PT[i];q.t+=dt;if(q.t>=q.T){PT[i]=PT[PT.length-1];PT.pop();continue}const h=Math.max(0,1-q.d*dt);q.vx*=h;q.vz*=h;q.vy=q.vy*h-q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;const la=q.g>0?(MDN.on?tgM(q.x,q.z):0)+.05:0;if(q.g>0&&q.y<la){q.y=la;q.vy*=-0.35;q.vx*=0.6;q.vz*=0.6}q.r+=q.vr*dt}
  const{p,c,s}=PA_;PT.forEach((q,i)=>{const k=q.t/q.T,f=q.lt?Math.sin(Math.PI*k):k<0.12?k/0.12:1-Math.pow((k-0.12)/0.88,1.6);p[i*3]=q.x;p[i*3+1]=q.y;p[i*3+2]=q.z;for(let j=0;j<3;j++)c[i*4+j]=q.a[j]+(q.b[j]-q.a[j])*k;c[i*4+3]=q.o*f;s[i*4]=q.s+(q.s1-q.s)*k;
   s[i*4+1]=q.sel===6?Math.atan2(q.vx*_pu.x+q.vy*_pu.y+q.vz*_pu.z,q.vx*_pr.x+q.vy*_pr.y+q.vz*_pr.z):q.r;s[i*4+2]=q.sel;s[i*4+3]=q.n});
  PTG.setDrawRange(0,PT.length);['position','aC','aS'].forEach(n=>{const a=PTG.attributes[n];a.updateRange.count=PT.length*a.itemSize;a.needsUpdate=true});PTM.uniforms.uH.value=R.domElement.height/(2*Math.tan(cam.fov*Math.PI/360))}
