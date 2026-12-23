@@ -3,16 +3,10 @@
    kameraKunci(true/false) mengubahnya dari mana saja; tombol dan baris menu ikut berubah. */
 var KUNCI=false;try{KUNCI=localStorage.getItem('pilarmas-kamera')==='kunci'}catch(e){}
 {const st=document.createElement('style');st.textContent=`
-#kamBtn{position:fixed;color:#fff;cursor:pointer;right:112px;top:156px}#kamBtn.on{background:#fff!important;color:#10335f!important;border-color:#d9a521!important}
-@media (orientation:landscape){body.touch #kamBtn{top:180px;right:12px}}
-@media (orientation:portrait){body.touch #kamBtn{top:236px;right:68px}}
-@media (max-height:500px){body.touch #kamBtn{top:172px}}
-@media (max-height:430px){body.touch #kamBtn{top:92px!important;right:12px!important}}
-@media (max-height:520px){body:not(.touch) #kamBtn{top:244px;right:112px}}
-body.tl #kamBtn{display:none!important}
+#kamBtn.on{background:#fff;color:#10335f}
 #kamrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#5b6f8c;font-weight:900;font-size:13px}#kamrow button{font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:20px;border:2px solid #d5deea;background:transparent;color:#10335f;cursor:pointer;min-height:36px}#kamrow button.on{background:#10335f;color:#fff;border-color:#10335f}`;document.head.appendChild(st);
-const b=document.createElement('button');b.id='kamBtn';b.type='button';b.className='card ibtn';b.innerHTML='<i></i><span></span>';document.body.appendChild(b);
-const segar=()=>{b.classList.toggle('on',KUNCI);b.setAttribute('aria-pressed',KUNCI);b.setAttribute('aria-label',KUNCI?'Kamera terkunci, tekan untuk membebaskan':'Kamera bebas, tekan untuk mengunci');b.firstChild.textContent=KUNCI?'🔒':'🔓';b.lastChild.textContent='Kamera';
+const b=document.createElement('button');b.id='kamBtn';b.type='button';b.className='ibtn';b.innerHTML='<i></i><span>Kamera</span>';$('sos').appendChild(b);// wadahnya diatur di j_layout.js
+const segar=()=>{b.classList.toggle('on',KUNCI);b.setAttribute('aria-pressed',KUNCI);b.setAttribute('aria-label',KUNCI?'Kamera terkunci, tekan untuk membebaskan':'Kamera bebas, tekan untuk mengunci');b.firstChild.innerHTML=ikonMenu(KUNCI?'kunci':'buka');
  document.querySelectorAll('#kamrow button').forEach(q=>{const on=(q.dataset.k==='1')===KUNCI;q.classList.toggle('on',on);q.setAttribute('aria-pressed',on)})};
 window.kameraKunci=(v,diam)=>{KUNCI=!!v;try{localStorage.setItem('pilarmas-kamera',KUNCI?'kunci':'bebas')}catch(e){}segar();
  if(!diam)KUNCI?toast('🔒 Kamera terkunci','Kamera mengikuti dari belakang, tidak perlu digeser'):toast('🔓 Kamera bebas','Geser layar untuk melihat ke segala arah')};

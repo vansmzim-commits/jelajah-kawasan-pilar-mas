@@ -101,23 +101,22 @@ window.__ngk=()=>nagaNaik()?(NG.air?1:0)+(NG.api>0?2:0):0;
 {const f=petTick;petTick=function(dt,t,moving){f(dt,t,moving);if(!nagaNaik()&&window.__camJ){window.__camJ=0;window.__camY=0;NG.api=0;NG.tekan=false;if(PETO.naga)PETO.naga.air=PETO.naga.api=false}}}
 
 /* ---------- tombol ---------- */
-const AB=document.createElement('button');AB.id='apiBtn';AB.type='button';AB.className='card ibtn';AB.innerHTML='<i>🔥</i><span>Api</span>';AB.setAttribute('aria-label','Semburan api hijau');document.body.appendChild(AB);
+const AB=document.createElement('button');AB.id='apiBtn';AB.type='button';AB.className='ibtn';AB.title='Semburan api (F)';AB.innerHTML=ik('api')+'<span>Api</span>';AB.setAttribute('aria-label','Semburan api hijau');$('aksi').appendChild(AB);
 AB.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();NG.tekan=true;try{AB.setPointerCapture(e.pointerId)}catch(x){}});['pointerup','pointercancel','lostpointercapture'].forEach(v=>AB.addEventListener(v,()=>{NG.tekan=false}));AB.addEventListener('contextmenu',e=>e.preventDefault());
 {const f=rideBtnR;rideBtnR=function(){f();AB.classList.toggle('show',nagaNaik()&&!!started)}}
-{const st=document.createElement('style');st.textContent=`#apiBtn{position:fixed;color:#fff;cursor:pointer;touch-action:none;display:none!important;background:linear-gradient(135deg,#3f7d0c,#0f9d3a)!important;border-color:#d9f99d!important}#apiBtn.show{display:flex!important}#apiBtn.on{filter:brightness(1.35)}
-body:not(.touch) #apiBtn{right:12px!important;top:464px!important}body.touch #apiBtn{right:100px!important;bottom:112px!important;width:62px!important;height:62px!important}
+{const st=document.createElement('style');st.textContent=`#apiBtn{touch-action:none;display:none!important;background:#15803d}#apiBtn.show{display:flex!important}#apiBtn.on{filter:brightness(1.35)}
 body.touch.naga-udara #hup,body.touch.naga-udara #hdn{display:block}body.touch.naga-udara #jump,body.touch.naga-udara #run{display:none!important}
 body.inbattle #apiBtn,body.inbattle #hup,body.inbattle #hdn{display:none!important}
 @media (max-height:500px){body.touch.naga-udara #hup{bottom:88px}body.touch.naga-udara #hdn{bottom:16px}}
-@media (max-height:430px){body.touch #apiBtn{right:84px!important;bottom:74px!important;width:54px!important;height:54px!important}body.touch.naga-udara #hup,body.touch.naga-udara #hdn{width:56px;height:56px;right:12px}body.touch.naga-udara #hup{bottom:76px}body.touch.naga-udara #hdn{bottom:10px}}`;document.head.appendChild(st)}
+@media (max-height:430px){body.touch.naga-udara #hup,body.touch.naga-udara #hdn{width:56px;height:56px;right:12px}body.touch.naga-udara #hup{bottom:76px}body.touch.naga-udara #hdn{bottom:10px}}`;document.head.appendChild(st)}
 
 /* ---------- izin GM ---------- */
 // permintaan pemilik game: akun GM langsung level maksimal dengan 10 juta koin. Sekali saja per progres (RS.gmb), koin yang dibelanjakan tidak diisi lagi
 const GM_KOIN=1e7;
 function gmBekal(){if(RS.gmb)return;RS.gmb=1;const n=Math.max(0,MAXLV-RS.lv);RS.lv+=n;RS.sp+=n;RS.xp=0;RS.koin=Math.max(RS.koin,GM_KOIN);RS.en=enMax();rsave(true);hudR();
- POPS.push(()=>say('👑 Bekal GM',`Levelmu sekarang <b>${RS.lv}</b> dan koinmu <b>${ribu(RS.koin)}</b>.${n?`<br>Kamu juga mendapat <b>${n} poin kemampuan</b>. Bagikan di 🎒 Tas.`:''}`))}
+ POPS.push(()=>say('👑 Bekal GM',`Levelmu sekarang <b>${RS.lv}</b> dan koinmu <b>${ribu(RS.koin)}</b>.${n?`<br>Kamu juga mendapat <b>${n} poin kemampuan</b>. Bagikan di menu Karakter.`:''}`))}
 function gmSiap(){if(GM.ya)return;GM.ya=true;const baru=RS.pets.gm===undefined;
  if(RS.pets.gm&&!RIDE.on&&!B){RS.pets.lalu=RS.pets.act;RS.pets.act='naga';if(PET_ON)petObj();petShowOnly();petHud()}
- if(baru){RS.pets.gm=0;rsave();POPS.push(()=>toast('🐉 Naga Limbah siap ditunggangi','Buka 🎒 Tas, lalu 🐾 Pet, dan pilih Ajak'))}
+ if(baru){RS.pets.gm=0;rsave();POPS.push(()=>toast('🐉 Naga Limbah siap ditunggangi','Buka menu Pet, lalu Koleksi, dan pilih Ajak'))}
  gmBekal();if(PANEL)renderPanel()}
 window.__gmSiap=gmSiap;if(AKUN.gm())gmSiap();

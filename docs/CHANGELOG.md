@@ -1,5 +1,19 @@
 # Riwayat versi
 
+## v2.21.0 (23 Desember 2026)
+
+Semua menu dan tombol di layar ditata ulang.
+
+- Satu jendela untuk satu urusan: Karakter, Tas, Pet, Misi, Teman, Panduan, dan Pengaturan. Pet tidak lagi berada di dalam Tas. Dulu sepuluh tab bercampur di satu panel.
+- Tombol Menu membuka halaman berisi semua jendela, toko, layar penuh, dan menu awal.
+- Tas berupa petak barang bergambar dengan rincian di samping. Senjata, armor, ramuan, dan kostum dipisah.
+- Toko memakai tampilan yang sama, dengan halaman beli dan jual terpisah.
+- Layar permainan: kartu pemain dan misi aktif di kiri atas, peta kecil dengan nama tempat dan jumlah pemain online di kanan atas, tombol obrolan di bawahnya, dan satu baris tombol menu. Tombol Naik dan Api hanya muncul bila dapat dipakai.
+- Semua saklar (waktu, arah misi, pet, permintaan teman, duel, suara, grafik) dikumpulkan di Pengaturan.
+- Emoji di tombol dan judul menu diganti ikon garis yang seragam.
+- Tombol komputer: I Karakter, B Tas, P Pet, M Misi, Esc Menu atau tutup.
+- Tombol Kamera (kunci kamera) berjajar dengan tombol obrolan, dan saklarnya ada di Pengaturan.
+
 ## v2.20.0 (23 Desember 2026)
 
 Kamera bisa dikunci.

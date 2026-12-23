@@ -17,7 +17,7 @@ function rpgMMf(){const bn=benuaMM();if(!bn){const[a0,b0]=[mx(790),my(338)],[a1,
  Object.values(KN).forEach(n=>dot(n.g.position.x,n.g.position.z,'#d9a521',4,'#10335f'));arahMM()}
 
 /* ---------- interaksi terdekat (monster, peti, papan) ---------- */
-const BOARDO={name:'Papan Misi Harian',verb:'Baca ',btn:'BACA',talk(){openPanel('misi')}};
+const BOARDO={name:'Papan Misi Harian',verb:'Baca ',btn:'BACA',talk(){openPanel('harian')}};
 function rpgNearF(p){if(ACT||DRIVE||FLY||B)return;let best=null,bd_=9;for(const o of BNO){if(o.ada&&!o.ada())continue;const d=Math.hypot(o.x-p.x,o.z-p.z);if(d<o.r&&d<bd_){bd_=d;best=o}}
  MONS.forEach(m=>{if(m.dead)return;const d=Math.hypot(m.g.position.x-p.x,m.g.position.z-p.z),r=m.d.boss?5.5:m.static?2.4:3.2;if(d<r&&d<bd_){bd_=d;best=m}});
  CHESTS.forEach((c,i)=>{if(RS.chests.includes(i))return;const d=Math.hypot(c.x-p.x,c.z-p.z);if(d<2.4&&d<bd_){bd_=d;best={name:'Peti Harta',verb:'Buka ',btn:'BUKA',talk:()=>openChest(i)}}});
@@ -84,7 +84,7 @@ function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t
  if((hudT+=dt)>0.25){hudT=0;hudR()}if((achT+=dt)>3){achT=0;achCheck()}
  if(rsT>0){rsT-=dt;if(rsT<=0)rsave(true)}}
 function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(40,10+3*n);addKoin(k,true);SFX.chest();rsave(true);
- say('🎁 Hadiah Harian',`Selamat datang kembali, ksatria! Hari ke-<b>${n}</b> main berturut-turut 🔥<br>Kamu mendapat <b>${k} koin</b>.<br><small>Misi harian baru sudah siap di 🎒 Tas → 📜 Misi.</small>`,[{t:'Asyik! 🪙',p:1}])}
+ say('🎁 Hadiah Harian',`Selamat datang kembali, ksatria! Hari ke-<b>${n}</b> main berturut-turut 🔥<br>Kamu mendapat <b>${k} koin</b>.<br><small>Misi harian baru sudah siap di menu Misi → Harian.</small>`,[{t:'Asyik! 🪙',p:1}])}
 
 /* ---------- sambungkan ---------- */
 rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;rpgSky=benuaSky;

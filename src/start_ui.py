@@ -33,8 +33,8 @@ CSS = r"""
 #chars small{color:#6b7f9c!important}#chars .av{width:30px!important;height:30px!important}
 .mrow{display:flex;align-items:center;gap:10px}
 .mbar{flex:1;height:8px;border-radius:8px;background:#e5ecf5;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#d9a521);border-radius:8px}
-#mdet summary{cursor:pointer;font:900 14px Nunito,sans-serif;list-style:none;display:flex;align-items:center;gap:10px;min-height:32px}
-#mdet summary::-webkit-details-marker{display:none}#mdet summary:after{content:'▾';margin-left:4px;color:#8aa0bd}#mdet[open] summary:after{content:'▴'}
+#mdet summary,#setdet summary{cursor:pointer;font:900 14px Nunito,sans-serif;list-style:none;display:flex;align-items:center;gap:10px;min-height:32px}
+#setdet summary span{flex:1}#setdet>div{margin-top:10px!important}#mdet summary::-webkit-details-marker,#setdet summary::-webkit-details-marker{display:none}#setdet[open] summary:after{content:'▴'!important}#mdet summary:after,#setdet summary:after{content:'▾';margin-left:4px;color:#8aa0bd}#mdet[open] summary:after{content:'▴'}
 #mdet #mlist{margin:8px 0 0}#mdet #mlist li{background:#f2f6fb}#mdet #mlist small{color:#5b6f8c}#mdet #mlist i{background:#e2e8f0;color:#334155}
 #petrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#5b6f8c;font-weight:900;font-size:13px}#petrow button{font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:20px;border:2px solid #d5deea;background:transparent;color:#10335f;cursor:pointer;min-height:36px}#petrow button.on{background:#10335f;color:#fff;border-color:#10335f}
 #trow{justify-content:flex-start!important;margin:0!important;color:#5b6f8c;font-weight:900;font-size:13px!important}
@@ -47,9 +47,7 @@ CSS = r"""
 #load{margin:0!important}
 @media(min-width:820px){#start .box{grid-template-columns:1fr 1.05fr;align-items:start}.sx.l{position:sticky;top:0}}
 #mdet #mlist b{color:#10335f}
-#hud #rq b,#hud #rpgh b{display:inline;font-size:12.5px;line-height:1.25}
 #go{position:sticky;bottom:2px;z-index:2}
-@media(max-width:600px){#hud{padding:7px 10px;max-width:calc(100vw - 150px)}#hud>b{font-size:14px}#hud .z{font-size:11.5px}#uang{display:none}#mis{font-size:12px;margin-top:6px;padding-top:6px}#mis .bd{font-size:11px}#online{font-size:11.5px}#rpgh{margin-top:5px;padding-top:5px}}
 #akun{display:flex;align-items:center;gap:8px;background:#eef3fa;border-radius:14px;padding:10px 12px}
 #akun div{flex:1;min-width:0}#akun b{display:block;font:900 14px Nunito,sans-serif;overflow-wrap:anywhere}#akun small{display:block;font:700 12px/1.35 Nunito,sans-serif;color:#51647f}#akun small.bad{color:#b45309}
 #akun button,#akun a{flex:none;font:900 13px Nunito,sans-serif;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:12px;border:2px solid #10335f;background:transparent;color:#10335f;cursor:pointer;text-decoration:none}#akun button.on{background:#10335f;color:#fff}
@@ -96,14 +94,14 @@ HTML = r"""<div id="start"><div class="box">
 <button type="button" id="avk"><canvas id="avp" width="2" height="2"></canvas><span><b id="avt">Buat avatar sendiri</b><small id="avs">Atur wajah, mata, alis, rambut, warna, sampai bajunya.</small></span><i id="avo">Buat avatar</i></button>
 <button type="button" id="klgb"><i aria-hidden="true">👨‍👩‍👧</i><span><b>Karakter keluarga</b><small id="klgt">Khusus keluarga, perlu kode.</small></span><em id="klgi">🔒 Buka</em></button>
 <details id="mdet"><summary><span>Misi divisi</span><span class="mbar"><i id="mbar" style="width:0"></i></span><span id="mcount">0/5</span></summary><ul id="mlist"></ul></details>
-<div id="trow">Waktu <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
+<details id="setdet"><summary><span>Pengaturan</span></summary><div id="trow">Waktu <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
 <div id="petrow">Peliharaan 🐱 <button data-p="1">Tampil</button><button data-p="0">Sembunyi</button></div>
 <div id="sndrow"><button type="button" data-s="vm">🎵 Musik</button><button type="button" data-s="ve">🔊 Suara efek</button></div>
 <div id="kamrow">Kamera 🎥 <button type="button" data-k="0">Bebas</button><button type="button" data-k="1">Terkunci</button></div>
-<div id="grrow"></div>
+<div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.20.0 · Kunci Kamera</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.21.0 · Menu Baru yang Rapi</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
