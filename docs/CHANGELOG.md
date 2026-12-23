@@ -1,10 +1,18 @@
 # Riwayat versi
 
-## v2.23.1 (24 Desember 2026)
+## v2.24.1 (24 Desember 2026)
 
 - Memuat ulang halaman tidak lagi mengembalikan pemain ke titik awal. Posisi, arah badan, dan arah kamera terakhir diingat di semua wilayah: kawasan Pilar Mas, Kota Petualang, Dunia Seberang, Pulau Langit, Pangkalan Antariksa, dan Bulan. Berlaku juga saat game memuat versi baru.
 - Kalau halaman dimuat ulang saat berkendara, kendaraannya ikut menunggu di samping pemain. Saat terbang, pemain muncul di tanah terdekat yang tadi dilewati. Saat bertarung atau menjalankan misi robot, pemain kembali ke tempat sebelum pertarungan.
 - Tombol baru di Menu > Pengaturan: Kembali ke titik awal.
+
+## v2.24.0 (24 Desember 2026)
+
+Batas poin keahlian ikut naik bersama level, untuk semua pemain.
+
+- Kekuatan, Stamina, dan Kelincahan tetap maksimal 20 sampai Level 61, lalu naik 1 setiap 3 level: 33 di Level 100 dan 43 di Level 130. Di Level 130 ketiganya bisa penuh, jadi tidak ada poin yang tersisa.
+- Efek Kekuatan dan Stamina per poin tidak berubah. Setelah 20 poin, Kelincahan menambah lari 0,5% per poin (sebelumnya 1%) supaya karakter tetap mudah dikendalikan, dan kesempatan menghindar tetap naik.
+- Tombol +10 muncul kalau poin yang tersimpan banyak.
 
 ## v2.23.0 (24 Desember 2026)
 

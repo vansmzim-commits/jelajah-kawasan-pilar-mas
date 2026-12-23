@@ -7,7 +7,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.23.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.24.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -311,7 +311,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.23.1 · Posisi Terakhir Diingat</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.24.1 · Posisi Terakhir Diingat</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -3239,13 +3239,15 @@ const COSBY=Object.fromEntries(COS.map(c=>[c.id,c]));
 const POT={kecil:{n:'Ramuan Kecil',ic:'🧪',en:40,h:15},besar:{n:'Ramuan Besar',ic:'⚗️',en:100,h:40},super:{n:'Ramuan Super',ic:'🏺',en:250,h:110,lv:20}};
 
 /* ---------- statistik pemain ---------- */
+// batas poin per keahlian mengikuti level: 20 sampai Lv 61, lalu +1 tiap 3 level (Lv 100: 33, Lv 130: 43), jadi semua poin selalu bisa dipakai
+const atMax=(lv=RS.lv)=>Math.max(20,Math.ceil((lv-1)/3));
 const eqOf=s=>RS.eq[s]?EQBY[RS.eq[s]]:null;
 const enMax=()=>Math.round((100+RS.at.tahan*12+(RS.lv-1)*3)*(1+jobP('en')+setBonus()));
 const atkV=()=>{const w=eqOf('w');return Math.round((2+Math.floor(RS.lv/2)+RS.at.kuat*2+(w?w.atk+(RS.up[w.id]||0):0))*(1+jobP('atk')+(RS.job?(jobM().m-1)*0.02:0)))};
 const defV=()=>Math.round((['helm','zirah','perisai','sepatu'].reduce((s,k)=>{const e=eqOf(k);return s+(e?(e.def||0)+(RS.up[e.id]||0):0)},0)+Math.floor(RS.at.tahan/2))*(1+jobP('def')));
 const critV=()=>((eqOf('w')||{}).crit||0)+jobP('crit'),blokV=()=>{const e=eqOf('perisai');return e?e.blk+jobP('blk'):0},hindarV=()=>0.1+RS.at.lincah*0.004+jobP('hindar');
-const spdV=()=>1+Math.min(10,RS.at.lincah)*0.03+Math.max(0,RS.at.lincah-10)*0.01+jobP('lari')+((eqOf('sepatu')||{}).spd||0);
-const magV=()=>1.7+RS.at.lincah*0.18;
+const spdV=()=>1+Math.min(10,RS.at.lincah)*0.03+Math.max(0,Math.min(20,RS.at.lincah)-10)*0.01+Math.max(0,RS.at.lincah-20)*0.005+jobP('lari')+((eqOf('sepatu')||{}).spd||0);
+const magV=()=>1.7+Math.min(20,RS.at.lincah)*0.18; // lari dan jangkauan ditahan setelah 20 poin supaya karakter tetap mudah dikendalikan
 
 /* ---------- prestasi ---------- */
 const ACH=[
@@ -7841,12 +7843,12 @@ function pJual(){return '<p class="s">Barang yang tidak dipakai dibeli setengah 
 
 /* ---------- Karakter ---------- */
 const CERMIN='<canvas id="cermin" width="240" height="320" aria-label="Karaktermu, geser untuk memutar"></canvas>';
-function pProfil(){const at=[['kuat','💪','Kekuatan','Serangan +2 per poin'],['tahan','❤️','Stamina','Energi maksimal +12, pertahanan +½'],['lincah','👟','Kelincahan','Lari +3%, jangkauan ambil bintang']],mx_=RS.lv>=MAXLV,J=RS.job&&JOBBY[RS.job];
+function pProfil(){const at=[['kuat','💪','Kekuatan','Serangan +2 per poin'],['tahan','❤️','Stamina','Energi maksimal +12, pertahanan +½'],['lincah','👟','Kelincahan','Lari lebih cepat, menghindar +0,4%, jangkauan ambil bintang']],mx_=RS.lv>=MAXLV,bt=atMax(),J=RS.job&&JOBBY[RS.job];
  return `<div class="prf">${CERMIN}<div class="prk"><h2>${esc((MP&&MP.nick)||'Ksatria')}</h2><p class="s">${title()}${J?`<br>${J.ic} ${J.n}, mahir ${jobM().m}`:''}</p>
  <div class="bar"><span>Level ${RS.lv}</span><span>${mx_?'Level tertinggi':`${ribu(RS.xp)} / ${ribu(xpNeed(RS.lv))} XP`}</span><div class="rb"><i style="width:${mx_?100:RS.xp/xpNeed(RS.lv)*100}%"></i></div></div>
  <div class="bar"><span>Energi</span><span>${Math.round(RS.en)} / ${enMax()}</span><div class="rb en"><i style="width:${RS.en/enMax()*100}%"></i></div></div>
  <dl class="ang"><div><dt>Serangan</dt><dd>${atkV()}</dd></div><div><dt>Pertahanan</dt><dd>${defV()}</dd></div><div><dt>Kritis</dt><dd>${Math.round(critV()*100)}%</dd></div><div><dt>Kecepatan</dt><dd>${Math.round(spdV()*100)}%</dd></div></dl></div></div>
- <h3>Poin keahlian: ${RS.sp}</h3><p class="s">Dapat 1 poin setiap naik level. Maksimal 20 per keahlian.</p>${at.map(([k,i,n,d])=>`<div class="it"><span class="ic">${i}</span><span class="tx"><b>${n} ${RS.at[k]}/20</b><small>${d}</small><div class="rb"><i style="width:${RS.at[k]*5}%"></i></div></span><button class="rbtn" data-a="att" data-v="${k}" aria-label="Tambah ${n}" ${RS.sp<1||RS.at[k]>=20?'disabled':''}>${RS.at[k]>=20?'Penuh':'+1'}</button></div>`).join('')}
+ <h3>Poin keahlian: ${RS.sp}</h3><p class="s">Dapat 1 poin setiap naik level. Maksimal ${bt} per keahlian${mx_?'':`, naik bertahap sampai ${atMax(MAXLV)} di Level ${MAXLV}`}.</p>${at.map(([k,i,n,d])=>`<div class="it"><span class="ic">${i}</span><span class="tx"><b>${n} ${RS.at[k]}/${bt}</b><small>${d}</small><div class="rb"><i style="width:${RS.at[k]/bt*100}%"></i></div></span><span class="tmb">${RS.sp>=10&&bt-RS.at[k]>=10?`<button class="rbtn g" data-a="att" data-v="${k}:10" aria-label="Tambah 10 ${n}">+10</button>`:''}<button class="rbtn" data-a="att" data-v="${k}" aria-label="Tambah ${n}" ${RS.sp<1||RS.at[k]>=bt?'disabled':''}>${RS.at[k]>=bt?'Penuh':'+1'}</button></span></div>`).join('')}
  <h3>Catatan petualangan</h3><dl class="ang dua"><div><dt>Monster dibersihkan</dt><dd>${ribu(RS.st.mon)}</dd></div><div><dt>Bintang dikumpulkan</dt><dd>${ribu(RS.st.star)}</dd></div><div><dt>Peti dibuka</dt><dd>${RS.chests.length}/${CHESTS.length}</dd></div><div><dt>Prestasi</dt><dd>${RS.ach.length}/${ACH.length}</dd></div><div><dt>Main beruntun</dt><dd>${RS.streak.n} hari</dd></div><div><dt>Tempat dikunjungi</dt><dd>${RS.zones.length}</dd></div></dl>`}
 function pAlat(){const semua=(RS.hd|0)===31;return `<div class="prf">${CERMIN}<div class="prk">${SLOTQ.map(s=>{const e=eqOf(s);return `<div class="it ${e?'':'lock'}"><span class="ic">${e?ikon(e.id,e.ic):ik(TKIC[s])}</span><span class="tx"><b>${e?e.n+(RS.up[e.id]?' +'+RS.up[e.id]:''):SLOT[s]+' kosong'}</b><small>${e?statTxt(e):s==='w'?'Beli di Pandai Besi':'Beli di Zirah Kencana'}</small></span><span class="tmb">${e?hdBtn(s):''}<button class="rbtn g" data-a="ke" data-v="${s==='w'?'tas':'armor'}">Ganti</button></span></div>`}).join('')}</div></div>
  <div class="bwh"><p class="s">Tombol mata menyembunyikan tampilannya saja. Kekuatannya tetap berlaku, dan senjata tetap terlihat saat bertarung.</p><button class="rbtn g" data-a="hd" data-v="semua">${semua?'Tampilkan semua':'Sembunyikan semua'}</button></div>`}
@@ -8002,7 +8004,7 @@ function act(a,v){const e=EQBY[v];if(a==='jual')return jual(v);if(PANEL)PANEL.ju
  else if(a==='drink'){if(!RS.pot[v])return;RS.pot[v]--;addEn(POT[v].en);SFX.magic();floatTxt('+'+POT[v].en+' ⚡','#4ade80')}
  else if(a==='cbuy'){const c=COSBY[v];if(RS.koin<c.h||RS.lv<c.lv)return SFX.fail();RS.koin-=c.h;RS.cos.push(v);RS.cosOn.push(v);RS.st.buy++;SFX.buy();cosRefresh();storyCheck()}
  else if(a==='con'){if(RS.cosOn.includes(v))RS.cosOn=RS.cosOn.filter(x=>x!==v);else RS.cosOn.push(v);SFX.click();cosRefresh()}
- else if(a==='att'){if(RS.sp<1||RS.at[v]>=20)return;RS.sp--;RS.at[v]++;SFX.buy();if(v==='tahan')addEn(12);storyCheck()}
+ else if(a==='att'){const[k,x]=v.split(':'),n=Math.min(+x||1,RS.sp,atMax()-RS.at[k]);if(!(n>0))return;RS.sp-=n;RS.at[k]+=n;SFX.buy();if(k==='tahan')addEn(12*n);storyCheck()}
  else if(a==='waktu'){ST.time=v;if(v==='auto')clock=0;save();menuList();SFX.click()}
  else if(a==='arah'){RS.arahOff=!RS.arahOff;SFX.click()}
  rsave(true);renderPanel()}
