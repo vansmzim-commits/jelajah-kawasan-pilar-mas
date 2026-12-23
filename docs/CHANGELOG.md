@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.25.2 (24 Desember 2026)
+
+- Kaki pemain tidak lagi terbenam di landasan Pelabuhan Luna, lantai Hanggar RAKSA, dan pelat Tambang Es.
+
 ## v2.25.1 (24 Desember 2026)
 
 Perlengkapan Bulan dibuat ulang dengan desain teknologi. Angka kekuatan dan harganya tidak berubah.
