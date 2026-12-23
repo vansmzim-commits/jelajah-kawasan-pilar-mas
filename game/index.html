@@ -7,7 +7,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.5.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.5.2',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -316,7 +316,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.5.1 · Belanja memakai koin</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.5.2 · Belanja memakai koin</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -5040,7 +5040,7 @@ terapGfx();
 function kilauTick(dt){ptkUpdate(dt);pitaUpdate(dt);if(LAMPU){lampuT+=dt;LAMPU.intensity=.55*Math.min(2.6,lampuI)*Math.max(0,1-lampuT/lampuD)}if(PANAS.visible&&(bayT>30))PANAS.visible=false;bayT++;if(!GFX.g&&!GFX.r)R.shadowMap.needsUpdate=bayT%2===0;
  ukurLaju()}
 // kalau terasa berat: kurangi ketajaman dulu, lalu turunkan mode (kecuali pemain memilih modenya sendiri)
-let ukL=0;function ukurLaju(){const n=performance.now(),d=n-ukL;ukL=n;if(!playing||d>600||document.hidden){return}if((ukT+=d)<0)return;ukN++;if(ukT<4000)return;const fps=ukN*1000/ukT;ukT=ukN=0;if(fps>=27)return;
+let ukL=0;function ukurLaju(){const n=performance.now(),d=n-ukL;ukL=n;if(!playing||d>600||document.hidden){return}if((ukT+=d)<0)return;ukN++;if(ukT<4000)return;const fps=ukN*1000/ukT;ukT=ukN=0;if(fps>=27||GFX.p&&GFX.g)return;// pilihan Tinggi milik pemain tidak pernah dikurangi
  const bawah=GFX.r?.65:.75;if(skala>bawah){skala=Math.max(bawah,skala-.15);setSkala();return}
  if(GFX.p||GFX.r)return;if(GFX.g){GFX.g=0;GFX.e=0}else GFX.r=1;skala=1;ukT=-3000;simpanGfx();terapGfx();toast('Grafik diringankan','Supaya lancar di HP ini. Bisa diubah di 🎒 Tas, bagian Pengaturan.')}
 

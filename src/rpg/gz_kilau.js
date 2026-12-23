@@ -187,6 +187,6 @@ terapGfx();
 function kilauTick(dt){ptkUpdate(dt);pitaUpdate(dt);if(LAMPU){lampuT+=dt;LAMPU.intensity=.55*Math.min(2.6,lampuI)*Math.max(0,1-lampuT/lampuD)}if(PANAS.visible&&(bayT>30))PANAS.visible=false;bayT++;if(!GFX.g&&!GFX.r)R.shadowMap.needsUpdate=bayT%2===0;
  ukurLaju()}
 // kalau terasa berat: kurangi ketajaman dulu, lalu turunkan mode (kecuali pemain memilih modenya sendiri)
-let ukL=0;function ukurLaju(){const n=performance.now(),d=n-ukL;ukL=n;if(!playing||d>600||document.hidden){return}if((ukT+=d)<0)return;ukN++;if(ukT<4000)return;const fps=ukN*1000/ukT;ukT=ukN=0;if(fps>=27)return;
+let ukL=0;function ukurLaju(){const n=performance.now(),d=n-ukL;ukL=n;if(!playing||d>600||document.hidden){return}if((ukT+=d)<0)return;ukN++;if(ukT<4000)return;const fps=ukN*1000/ukT;ukT=ukN=0;if(fps>=27||GFX.p&&GFX.g)return;// pilihan Tinggi milik pemain tidak pernah dikurangi
  const bawah=GFX.r?.65:.75;if(skala>bawah){skala=Math.max(bawah,skala-.15);setSkala();return}
  if(GFX.p||GFX.r)return;if(GFX.g){GFX.g=0;GFX.e=0}else GFX.r=1;skala=1;ukT=-3000;simpanGfx();terapGfx();toast('Grafik diringankan','Supaya lancar di HP ini. Bisa diubah di 🎒 Tas, bagian Pengaturan.')}

@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.5.2 (23 Desember 2026)
+
+- Kalau pemain memilih sendiri mode grafik Tinggi, ketajaman gambar tidak lagi diturunkan otomatis.
+
 ## v2.5.1 (23 Desember 2026)
 
 Lebih ringan di HP.
