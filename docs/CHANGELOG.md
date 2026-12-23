@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.11.2 (23 Desember 2026)
+
+- Naga GM tidak lagi hilang saat server akun tidak terjangkau. Setelah server pernah menyetujui akunnya, izinnya diingat di perangkat itu selama akunnya masih masuk.
+
 ## v2.11.1 (23 Desember 2026)
 
 - Lagu pertama Pilar Mas di Mesin Lagu: 🎂 Hari Spesialmu di Pilar Mas, lagu ulang tahun (2:40).

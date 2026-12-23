@@ -57,9 +57,11 @@ async function simpan(akhir){if(!A||!cekSelesai||henti||muatUlang)return false;i
  if(r.galat==='SESI'||r.galat==='TIDAK_ADA'){putus();return false}
  tampil(r.galat==='BESAR'?PESAN.BESAR:'Belum tersimpan online, dicoba lagi otomatis',true);return false}
 // Akun GM (pengelola game). Yang disimpan hanya sidik nama akunnya; cara mengganti ada di src/README.md.
-// Dicek hanya setelah server menerima sesi akun, jadi mengganti nama di penyimpanan browser saja tidak cukup.
+// Pertama kali dicek setelah server menerima sesi akun. Setelah itu izinnya diingat di perangkat (A.gm), supaya naga tidak hilang
+// saat server tidak terjangkau. Progres yang sudah punya pets.gm (v2.8-v2.11) juga pernah disetujui server.
 const GM_SIDIK=['6d4bf52a63eb865880d1fd31248cd5951c563c6cf4092f77606558b48e380307'];
-async function gmCek(){if(gmYa||!A)return;const n=A.nama,s=await turunan('gm',n,n);if(A&&A.nama===n&&GM_SIDIK.includes(s)){gmYa=true;window.__gmSiap&&window.__gmSiap()}}
+async function gmCek(){if(gmYa||!A)return;const n=A.nama,s=await turunan('gm',n,n);if(A&&A.nama===n&&GM_SIDIK.includes(s)){gmYa=true;if(!A.gm){A.gm=1;tulisA()}window.__gmSiap&&window.__gmSiap()}}
+const gmPernah=()=>{if(!A)return false;if(A.gm)return true;try{return JSON.parse(awal['pilarmas-rpg-v1']).pets.gm!==undefined}catch(e){return false}};
 const jam=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
 function putus(){const n=A&&A.nama;A=null;tulisA();status=PESAN.SESI;gambar();if(n&&mulai()&&window.__kabar)window.__kabar('Akun '+n+' terputus','Progres sekarang hanya tersimpan di perangkat ini. Masuk lagi lewat menu awal')}
 // Progres di server lebih baru daripada yang dikenal perangkat ini.
@@ -149,6 +151,7 @@ function pasangUI(){gambar();if(!AKTIF)return;
  for(const n of['keydown','keyup'])D().addEventListener(n,e=>{e.stopPropagation();if(e.key==='Escape'&&!el('akform').hidden)tutup()});
  setInterval(simpan,JEDA);
  addEventListener('visibilitychange',()=>{if(document.hidden)simpan(true)});addEventListener('pagehide',()=>simpan(true));addEventListener('online',()=>simpan());
+ if(gmPernah())gmCek().catch(()=>{});
  cek()}
 return{pasangUI,simpan,buka,gm:()=>gmYa,info:()=>A&&{nama:A.nama,rev:A.rev}}})();
 AKUN.pasangUI();
