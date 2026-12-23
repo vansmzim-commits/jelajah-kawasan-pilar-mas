@@ -75,7 +75,7 @@ function axEfek(T,dt,d){const ac=(n)=>(Math.random()-.5)*2*n;RK.puff+=dt;if(d>52
 
 /* ---------- menjauhkan pemain dari api ---------- */
 function axTribun(p,pesan){p.set(AXB.tribun[0]-3+Math.random()*4,0,AXB.tribun[1]-6+Math.random()*12);p.y=groundAt(p.x,p.z,9);vy=0;yaw=Math.atan2(p.x-PX,p.z-PZ);pl.rotation.y=yaw+Math.PI;if(PET_ON&&!RIDE.on){const o=petObj();o.g.position.set(p.x+1.2,p.y,p.z+1)}if(pesan)toast('🧯 Area dikosongkan','Kamu dipindahkan ke Tribun Penonton yang aman');window.__mpSend&&window.__mpSend(true)}
-function axAman(T,p){if(RK.naik||DRIVE||FLY||NG.air||B||ACT)return;const dk=p.y>90&&Math.hypot(p.x-AXB.menara[0],p.z-AXB.menara[1])<20;if(dk?T>-25&&T<104:T>-9&&T<104&&Math.hypot(p.x-PX,p.z-PZ)<50)axTribun(p,true)}
+function axAman(T,p){if(RK.naik||BLJ.on||DRIVE||FLY||NG.air||B||ACT)return;const dk=p.y>90&&Math.hypot(p.x-AXB.menara[0],p.z-AXB.menara[1])<20;if(dk?T>-25&&T<104:T>-9&&T<104&&Math.hypot(p.x-PX,p.z-PZ)<50)axTribun(p,true)}
 
 /* ---------- lift, naik roket, uji mesin ---------- */
 const AXK_=(()=>{const e=document.createElement('div');e.id='axGelap';document.body.appendChild(e);return e})();

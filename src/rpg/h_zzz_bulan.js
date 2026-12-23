@@ -8,7 +8,7 @@
    Langkah cerita hanya boleh ditambah di AKHIR KISAH.
    ===================================================================== */
 {const d={v:0,s:[],m:0,b:[],w:0,l:[1,1,1,1,1],n:0,z:0};if(!RS.bl||typeof RS.bl!=='object')RS.bl={};for(const k in d)if(RS.bl[k]===undefined||Array.isArray(d[k])&&!Array.isArray(RS.bl[k]))RS.bl[k]=d[k]}
-const blEv=id=>{kisahEv('bln',id);storyCheck()},blKini=id=>{const s=kisahKini();return!!s&&s.t==='bln'&&s.v===id&&RS.lv>=s.lv};
+const blEv=id=>{kisahEv('bln',id);storyCheck()},blKini=id=>{const s=kisahKini();return!!s&&s.t==='bln'&&s.v===id};
 const blXp=f=>Math.round(xpNeed(Math.min(RS.lv,MAXLV-1))*f/10)*10;
 const dpn=(i,o=0,r=28.6)=>{const a=LAYB[i].a;return blB(Math.sin(a)*r+Math.cos(a)*o,Math.cos(a)*r-Math.sin(a)*o)};
 
