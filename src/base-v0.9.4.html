@@ -1234,7 +1234,7 @@ for(let i=0;i<16;i++){const a=i/16*Math.PI*2+0.2,dd=470+(i*73)%180,r=120+(i*37)%
 /* ---------- model GLB Rev3 (dari foto asli): masjid, aula beratap A, gedung putih 2 lantai ---------- */
 // model kotak-kotak lama tetap jadi cadangan bila model gagal dimuat
 function glbSlot(id,name,px,py,yawDeg,fallback,scale=1,extra=null){const S=glbSlot.S||(glbSlot.S={});let fb;const c0=circ.length,o0=obb.length;
- const g=landmark(id,name,px,py,()=>{fb=new THREE.Group();const n0=scene.children.length;fallback();scene.children.slice(n0).forEach(k=>fb.add(k));scene.add(fb)});
+ const g=landmark(id,name,px,py,()=>{fb=new THREE.Group();fb.userData.cadangan=true;const n0=scene.children.length;fallback();scene.children.slice(n0).forEach(k=>fb.add(k));scene.add(fb)});
  S[id]={g,fb,px,py,yaw:-yawDeg*Math.PI/180,scale,extra,c0,c1:circ.length,o0,o1:obb.length};return g}
 // sisi luar Mushola: dinding biru, lis merah, papan nama (model aslinya hanya interior)
 function musExtra(grp){const bl=new THREE.MeshLambertMaterial({color:0x1f5fd1}),rd=mat(0xd2343b);
@@ -1266,7 +1266,7 @@ function musExtra(grp){const bl=new THREE.MeshLambertMaterial({color:0x1f5fd1}),
    const q=[bx+lx*cy+lz*sy,bz-lx*sy+lz*cy,hx,hz,S.yaw];obb.push(q.slice());if(LMm)LMm.ob.push([obb.length-1,q])});
   for(let i=S.c0;i<S.c1;i++)circ[i][2]=-9;for(let i=S.o0;i<S.o1;i++){obb[i][2]=-9;obb[i][3]=-9}
   if(LMm){LMm.cb.forEach(e=>{if(e[0]>=S.c0&&e[0]<S.c1)e[1][2]=-9});LMm.ob.forEach(e=>{if(e[0]>=S.o0&&e[0]<S.o1){e[1][2]=-9;e[1][3]=-9}})}
-  const w=new THREE.Group();w.add(grp);w.scale.setScalar(k);w.rotation.y=S.yaw;w.position.set(x,0,z);S.g.add(w);S.fb.visible=false;if(LMm)lmApply(LMm);if(TL.on&&TL.sel===LMm)tlBox()}
+  const w=new THREE.Group();w.add(grp);w.scale.setScalar(k);w.rotation.y=S.yaw;w.position.set(x,0,z);S.g.add(w);S.fb.visible=false;gabungDiam&&gabungDiam(w);if(LMm)lmApply(LMm);if(TL.on&&TL.sel===LMm)tlBox()}
  const load=([f,pick])=>fetch(f).then(r=>{if(!r.ok)throw new Error(f+' HTTP '+r.status);return r.text()}).then(t=>new THREE.GLTFLoader().parse(t,'',res=>{
    const root=res.scene;root.rotation.x=-Math.PI/2;root.updateMatrixWorld(true);const world=root.getObjectByName('world')||root,parts={};
    [...world.children].forEach(ch=>{const id=pick(ch);if(id)(parts[id]=parts[id]||[]).push(ch)});Object.entries(parts).forEach(([id,l])=>{try{place(id,l)}catch(e){console.warn(id,e)}})},
@@ -1807,9 +1807,10 @@ function applyDay(dt,p){dayF+=(dayTarget()-dayF)*Math.min(1,dt*1.2);const du=Mat
  stars.material.opacity=Math.max(0,1-dayF*1.7);stars.position.set(p.x,0,p.z);moon.material.opacity=Math.max(0,1-dayF*1.5);moon.position.set(p.x-380,420,p.z-520)}
 
 /* ---------- input ---------- */
+var gabungDiam;const ASLI=[];// ASLI: bentuk asli bangunan yang sudah digabung, hanya untuk menghitung halangan kamera
 let camD=10,camL=[],camT=-1e9;const camRC=new THREE.Raycaster(),camO=new THREE.Vector3(),camV=new THREE.Vector3();
-function camHit(p){const now=performance.now();if(now-camT>2500){camT=now;camL=[];scene.traverse(o=>{if(!o.isMesh||!o.visible||o.userData.nc)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||m.transparent)return;
-  let q=o;while(q){if(q===pl||q.userData.nc)return;q=q.parent}if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const sc=o.getWorldScale(camV);const rr=o.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z);if(rr>120)return;o.getWorldPosition(camO);if(Math.hypot(camO.x-p.x,camO.z-p.z)>40+rr)return;camL.push(o)})}
+function camHit(p){const now=performance.now();if(now-camT>2500){camT=now;camL=[];const cek=o=>{if(!o.isMesh||!o.visible||o.userData.nc)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||m.transparent)return;
+  let q=o;while(q){if(q===pl||q.userData.nc)return;q=q.parent}if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const sc=o.getWorldScale(camV);const rr=o.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z);if(rr>120)return;o.getWorldPosition(camO);if(Math.hypot(camO.x-p.x,camO.z-p.z)>40+rr)return;camL.push(o)};scene.traverse(cek);ASLI.forEach(cek)}
  camO.set(p.x,p.y+1.6,p.z);camV.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));camRC.set(camO,camV);camRC.far=FLY?17:10;
  const h=camRC.intersectObjects(camL,false).find(x=>x.distance>0.4);const cmax=FLY?17:10;const want=h?Math.max(1.3,Math.min(cmax,h.distance-0.35)):cmax;camD+=(want-camD)*(want<camD?1:0.08)}
 let onG=true;const keys={};let yaw=-Math.PI/2,pitch=0.38,jx=0,jy=0,run=false,vy=0;

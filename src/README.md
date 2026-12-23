@@ -16,6 +16,7 @@ python3 src/build.py
 - `gz_kilau.js` : mode grafik/efek, mesin partikel, versi baru semua efek jurus, efek senjata (`UNSUR`)
 - `../tata.js` (di luar blok RPG, disisipkan build.py sebelum pohon ditanam): tata letak kawasan. Koordinat = piksel foto udara lewat `TT(u,v)`; `gedung()`, `pendopo()`, `kanopi()`, `pagar()`, `petak()`, `alas()`. Letak landmark lama diubah lewat `DEFAULT_LAYOUT` di build.py
 - `rpg/gz_zzbenua.js`: benua Dunia Seberang (x 10..290, z -432..-152): 4 wilayah, 12 monster, 4 boss, langit/kabut, peta kecil, batu teleport, Peti Kuno. `rpg/h_zdesa.js`: warga Desa Cahaya, papan buronan, lanjutan kisah, hadiah tambahan.
+- `rpg/gz_zzzz_gabung.js`: penggabung bangunan diam (`gabungBenda`) dan penyembunyi benda jauh. Benda yang bergerak, tampil/hilang, atau berganti warna sendiri harus bertanda `userData.dyn`/`nc` atau masuk `DIAMKAN`, kalau tidak akan membeku.
 - `rpg/hd_keluarga.js`: tombol Karakter keluarga dan kuncinya. Yang disimpan hanya sidik kode (`KLG_SIDIK`), jangan pernah menulis kodenya di repo. Ganti kode: hitung `hashlib.pbkdf2_hmac('sha256', kode, b'pilarmas-keluarga-v1', 200000).hex()` dengan kode huruf kecil tanpa spasi dan tanda hubung, lalu ganti `KLG_SIDIK`; semua orang perlu memasukkan kode baru.
 - `hf_npc.js` : badan rinci NPC dan karakter lama (`WRG` = gaya tiap warga)
 - `rpg/hw_duel.js`: duel antar pemain. Hanya memakai presence `u`: tiap pemain mengirim catatan jurusnya sendiri dan kedua HP menghitung hasil yang sama. Mengubah angka kerusakan atau format catatan membuat versi lama dan baru tidak cocok.

@@ -7,7 +7,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.5.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.5.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -316,7 +316,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.5.0 · Belanja memakai koin</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.5.1 · Belanja memakai koin</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -1559,7 +1559,7 @@ for(let i=0;i<16;i++){const a=i/16*Math.PI*2+0.2,dd=470+(i*73)%180,r=120+(i*37)%
 /* ---------- model GLB Rev3 (dari foto asli): masjid, aula beratap A, gedung putih 2 lantai ---------- */
 // model kotak-kotak lama tetap jadi cadangan bila model gagal dimuat
 function glbSlot(id,name,px,py,yawDeg,fallback,scale=1,extra=null){const S=glbSlot.S||(glbSlot.S={});let fb;const c0=circ.length,o0=obb.length;
- const g=landmark(id,name,px,py,()=>{fb=new THREE.Group();const n0=scene.children.length;fallback();scene.children.slice(n0).forEach(k=>fb.add(k));scene.add(fb)});
+ const g=landmark(id,name,px,py,()=>{fb=new THREE.Group();fb.userData.cadangan=true;const n0=scene.children.length;fallback();scene.children.slice(n0).forEach(k=>fb.add(k));scene.add(fb)});
  S[id]={g,fb,px,py,yaw:-yawDeg*Math.PI/180,scale,extra,c0,c1:circ.length,o0,o1:obb.length};return g}
 // sisi luar Mushola: dinding biru, lis merah, papan nama (model aslinya hanya interior)
 function musExtra(grp){const bl=new THREE.MeshLambertMaterial({color:0x1f5fd1}),rd=mat(0xd2343b);
@@ -1591,7 +1591,7 @@ function musExtra(grp){const bl=new THREE.MeshLambertMaterial({color:0x1f5fd1}),
    const q=[bx+lx*cy+lz*sy,bz-lx*sy+lz*cy,hx,hz,S.yaw];obb.push(q.slice());if(LMm)LMm.ob.push([obb.length-1,q])});
   for(let i=S.c0;i<S.c1;i++)circ[i][2]=-9;for(let i=S.o0;i<S.o1;i++){obb[i][2]=-9;obb[i][3]=-9}
   if(LMm){LMm.cb.forEach(e=>{if(e[0]>=S.c0&&e[0]<S.c1)e[1][2]=-9});LMm.ob.forEach(e=>{if(e[0]>=S.o0&&e[0]<S.o1){e[1][2]=-9;e[1][3]=-9}})}
-  const w=new THREE.Group();w.add(grp);w.scale.setScalar(k);w.rotation.y=S.yaw;w.position.set(x,0,z);S.g.add(w);S.fb.visible=false;if(LMm)lmApply(LMm);if(TL.on&&TL.sel===LMm)tlBox()}
+  const w=new THREE.Group();w.add(grp);w.scale.setScalar(k);w.rotation.y=S.yaw;w.position.set(x,0,z);S.g.add(w);S.fb.visible=false;gabungDiam&&gabungDiam(w);if(LMm)lmApply(LMm);if(TL.on&&TL.sel===LMm)tlBox()}
  const load=([f,pick])=>fetch(f).then(r=>{if(!r.ok)throw new Error(f+' HTTP '+r.status);return r.text()}).then(t=>new THREE.GLTFLoader().parse(t,'',res=>{
    const root=res.scene;root.rotation.x=-Math.PI/2;root.updateMatrixWorld(true);const world=root.getObjectByName('world')||root,parts={};
    [...world.children].forEach(ch=>{const id=pick(ch);if(id)(parts[id]=parts[id]||[]).push(ch)});Object.entries(parts).forEach(([id,l])=>{try{place(id,l)}catch(e){console.warn(id,e)}})},
@@ -2340,9 +2340,10 @@ function applyDay(dt,p){dayF+=(dayTarget()-dayF)*Math.min(1,dt*1.2);const du=Mat
  stars.material.opacity=Math.max(0,1-dayF*1.7);stars.position.set(p.x,0,p.z);moon.material.opacity=Math.max(0,1-dayF*1.5);moon.position.set(p.x-380,420,p.z-520)}
 
 /* ---------- input ---------- */
+var gabungDiam;const ASLI=[];// ASLI: bentuk asli bangunan yang sudah digabung, hanya untuk menghitung halangan kamera
 let camD=10,camL=[],camT=-1e9;const camRC=new THREE.Raycaster(),camO=new THREE.Vector3(),camV=new THREE.Vector3();
-function camHit(p){const now=performance.now();if(now-camT>2500){camT=now;camL=[];scene.traverse(o=>{if(!o.isMesh||!o.visible||o.userData.nc)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||m.transparent)return;
-  let q=o;while(q){if(q===pl||q.userData.nc)return;q=q.parent}if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const sc=o.getWorldScale(camV);const rr=o.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z);if(rr>120)return;o.getWorldPosition(camO);if(Math.hypot(camO.x-p.x,camO.z-p.z)>40+rr)return;camL.push(o)})}
+function camHit(p){const now=performance.now();if(now-camT>2500){camT=now;camL=[];const cek=o=>{if(!o.isMesh||!o.visible||o.userData.nc)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||m.transparent)return;
+  let q=o;while(q){if(q===pl||q.userData.nc)return;q=q.parent}if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const sc=o.getWorldScale(camV);const rr=o.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z);if(rr>120)return;o.getWorldPosition(camO);if(Math.hypot(camO.x-p.x,camO.z-p.z)>40+rr)return;camL.push(o)};scene.traverse(cek);ASLI.forEach(cek)}
  camO.set(p.x,p.y+1.6,p.z);camV.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));camRC.set(camO,camV);camRC.far=FLY?17:10;
  const h=camRC.intersectObjects(camL,false).find(x=>x.distance>0.4);const cmax=FLY?17:10;const want=h?Math.max(1.3,Math.min(cmax,h.distance-0.35)):cmax;camD+=(want-camD)*(want<camD?1:0.08)}
 let onG=true;const keys={};let yaw=-Math.PI/2,pitch=0.38,jx=0,jy=0,run=false,vy=0;
@@ -3910,7 +3911,7 @@ function gerakMobil(C,dt,t,pakai){const v=C.v,b=C.body;if(pakai||C.lagi){C.roda.
 MOBIL.forEach(C=>C.gerak=gerakMobil);
 // malam: pantulan cat meredup dan lampu sorot menyala di depan mobil yang dipakai
 let diKdr=false;
-function kendaraanTick(){const p=pl.position,jauh=GFX.g?230:150;[...MOBIL,HELI].forEach(C=>C.g.visible=Math.hypot(C.g.position.x-p.x,C.g.position.z-p.z)<jauh);
+function kendaraanTick(){const p=pl.position,jauh=GFX.r?110:GFX.g?230:150;[...MOBIL,HELI].forEach(C=>C.g.visible=Math.hypot(C.g.position.x-p.x,C.g.position.z-p.z)<jauh);
  // peliharaan ikut naik: tidak terlihat selama berkendara, lalu muncul lagi di samping pemain
  const naik=DRIVE||FLY;if(PET_ON){if(naik)petObj().g.visible=false;else if(diKdr){petShowOnly();petObj().g.position.set(p.x+1.2,p.y,p.z+1.2)}}diKdr=naik;
  const u=.22+.78*dayF;['cat','kaca','krom','rinci','baja'].forEach(k=>KM[k].reflectivity=KM[k].userData.r*u);const n=Math.max(0,1-dayF*1.6);SOROT.visible=DRIVE&&n>.02;if(SOROT.visible){const g=MBL.g.position,s=Math.sin(MBL.h),c=Math.cos(MBL.h),l=MBL.l+5.2;SOROT.material.opacity=.6*n;SOROT.position.set(g.x+s*l,g.y+.09,g.z+c*l);SOROT.rotation.y=MBL.h+Math.PI}}
@@ -4856,7 +4857,7 @@ function jurusUI(lock){BUI.classList.toggle('job',!!RS.job);if(!RS.job)return;co
    Semua partikel digambar dalam satu panggilan gambar (satu Points).
    Pengaturan disimpan per perangkat, bukan di akun: HP bisa berbeda-beda.
    ===================================================================== */
-const GFX=(()=>{const lemah=(navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4;let s={};try{s=JSON.parse(localStorage.getItem('pilarmas-grafik'))||{}}catch(e){}return{g:s.g??(lemah?0:1),e:s.e??(lemah?0:1),ingat:!!s.ingat}})();
+const GFX=(()=>{const mem=navigator.deviceMemory||8,inti=navigator.hardwareConcurrency||8,lemah=mem<=4||inti<=4,sangat=mem<=2||mem<=4&&inti<=4;let s={};try{s=JSON.parse(localStorage.getItem('pilarmas-grafik'))||{}}catch(e){}return{g:s.g??(lemah?0:1),e:s.e??(lemah?0:1),r:s.r??(sangat&&s.g===undefined?1:0),p:!!s.p}})();
 const simpanGfx=()=>{try{localStorage.setItem('pilarmas-grafik',JSON.stringify(GFX))}catch(e){}};
 const FXQ=()=>GFX.e?1:0.4;
 
@@ -5023,20 +5024,25 @@ function pitaUpdate(dt){PITA.forEach(T=>{if(!T.P.length){T.m.visible=false;retur
 
 /* ---------- mode grafik ---------- */
 let bayT=0,ukT=0,ukN=0;
-function terapGfx(){const n=GFX.g;R.setPixelRatio(Math.min(devicePixelRatio||1,n?2:1.25));const z=n?3072:1024;if(sun.shadow.mapSize.x!==z){sun.shadow.mapSize.set(z,z);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}R.shadowMap.autoUpdate=!!n;R.shadowMap.needsUpdate=true;
+// ketajaman gambar; skala diturunkan sendiri kalau HP kewalahan
+let skala=1;const setSkala=()=>R.setPixelRatio(Math.min(devicePixelRatio||1,GFX.r?1:GFX.g?2:1.25)*skala),nyala=(k,v)=>k==='g'?(v===2?!!GFX.r:!GFX.r&&GFX.g===v):GFX[k]===v;
+function terapGfx(){const n=GFX.g;setSkala();sun.castShadow=!GFX.r;const z=n?3072:1024;if(sun.shadow.mapSize.x!==z){sun.shadow.mapSize.set(z,z);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}R.shadowMap.autoUpdate=!!n;R.shadowMap.needsUpdate=true;
  if(GFX.e&&!LAMPU){LAMPU=new THREE.PointLight(0xffffff,0,16,1.6);LAMPU.userData.nc=true;scene.add(LAMPU)}else if(!GFX.e&&LAMPU){scene.remove(LAMPU);LAMPU=null}
- document.querySelectorAll('[data-gfx]').forEach(b=>{const[k,v]=b.dataset.gfx.split('');const on=GFX[k]===+v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+ document.querySelectorAll('[data-gfx]').forEach(b=>{const[k,v]=b.dataset.gfx.split('');const on=nyala(k,+v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 {const an=GFX.g?Math.min(8,R.capabilities.getMaxAnisotropy()):2;scene.traverse(o=>{(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.map&&m.map.anisotropy<an)m.map.anisotropy=an})})}
-const tombolGfx=k=>`<span class="gfx" role="group"><button type="button" data-gfx="${k}1">Tinggi</button><button type="button" data-gfx="${k}0">Normal</button></span>`;
-const barisGrafik=()=>{setTimeout(terapTombol,0);return[['g','🖥️','Grafik','Tinggi: gambar tajam, bayangan halus. Normal: lebih ringan'],['e','✨','Efek visual','Tinggi: efek jurus dan senjata penuh. Normal: lebih sedikit']].map(([k,ic,n,d])=>`<div class="it"><span class="ic">${ic}</span><span class="tx"><b>${n}</b><small>${d}</small></span>${tombolGfx(k)}</div>`).join('')};
-function terapTombol(){document.querySelectorAll('[data-gfx]').forEach(b=>{const on=GFX[b.dataset.gfx[0]]===+b.dataset.gfx[1];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+const tombolGfx=k=>`<span class="gfx" role="group"><button type="button" data-gfx="${k}1">Tinggi</button><button type="button" data-gfx="${k}0">Normal</button>${k==='g'?'<button type="button" data-gfx="g2">Ringan</button>':''}</span>`;
+const barisGrafik=()=>{setTimeout(terapTombol,0);return[['g','🖥️','Grafik','Tinggi: gambar tajam, bayangan halus. Normal: lebih ringan. Ringan: untuk HP yang patah-patah'],['e','✨','Efek visual','Tinggi: efek jurus dan senjata penuh. Normal: lebih sedikit']].map(([k,ic,n,d])=>`<div class="it"><span class="ic">${ic}</span><span class="tx"><b>${n}</b><small>${d}</small></span>${tombolGfx(k)}</div>`).join('')};
+function terapTombol(){document.querySelectorAll('[data-gfx]').forEach(b=>{const on=nyala(b.dataset.gfx[0],+b.dataset.gfx[1]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 {const st=document.createElement('style');st.textContent='.gfx{display:inline-flex;gap:4px;flex:none}.gfx button[data-gfx]{font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:20px;border:2px solid #9fb3cc;background:#fff;color:#10335f;cursor:pointer;min-height:40px;opacity:.75}.gfx button[data-gfx].on{background:#d9a521;color:#10335f;border-color:#d9a521;opacity:1}#grrow .gfx button[data-gfx].on{background:#10335f;color:#fff;border-color:#10335f}#grrow{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;color:#5b6f8c;font-weight:900;font-size:13px}#grrow>span{display:inline-flex;gap:6px;align-items:center}';document.head.appendChild(st);
  const el=$('grrow');if(el)el.innerHTML=`<span>Grafik ${tombolGfx('g')}</span><span>Efek visual ${tombolGfx('e')}</span>`}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gfx]');if(!b)return;GFX[b.dataset.gfx[0]]=+b.dataset.gfx[1];simpanGfx();terapGfx();SFX.click&&SFX.click()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gfx]');if(!b)return;const k=b.dataset.gfx[0],v=+b.dataset.gfx[1];if(k==='g'){GFX.r=v===2?1:0;GFX.g=v===1?1:0;GFX.p=true;skala=1;ukT=ukN=0}else GFX.e=v;simpanGfx();terapGfx();SFX.click&&SFX.click()});
 terapGfx();
-function kilauTick(dt){ptkUpdate(dt);pitaUpdate(dt);if(LAMPU){lampuT+=dt;LAMPU.intensity=.55*Math.min(2.6,lampuI)*Math.max(0,1-lampuT/lampuD)}if(PANAS.visible&&(bayT>30))PANAS.visible=false;bayT++;if(!GFX.g)R.shadowMap.needsUpdate=bayT%2===0;
- // kalau terasa berat di mode Tinggi, beri tahu sekali saja
- if(playing&&!GFX.ingat&&(GFX.g||GFX.e)){ukT+=dt;ukN++;if(ukT>25){const fps=ukN/ukT;ukT=ukN=0;if(fps<22){GFX.ingat=true;simpanGfx();toast('Gambar terasa patah-patah?','Buka 🎒 Tas, bagian Pengaturan, lalu pilih Grafik dan Efek visual Normal.')}}}}
+function kilauTick(dt){ptkUpdate(dt);pitaUpdate(dt);if(LAMPU){lampuT+=dt;LAMPU.intensity=.55*Math.min(2.6,lampuI)*Math.max(0,1-lampuT/lampuD)}if(PANAS.visible&&(bayT>30))PANAS.visible=false;bayT++;if(!GFX.g&&!GFX.r)R.shadowMap.needsUpdate=bayT%2===0;
+ ukurLaju()}
+// kalau terasa berat: kurangi ketajaman dulu, lalu turunkan mode (kecuali pemain memilih modenya sendiri)
+let ukL=0;function ukurLaju(){const n=performance.now(),d=n-ukL;ukL=n;if(!playing||d>600||document.hidden){return}if((ukT+=d)<0)return;ukN++;if(ukT<4000)return;const fps=ukN*1000/ukT;ukT=ukN=0;if(fps>=27)return;
+ const bawah=GFX.r?.65:.75;if(skala>bawah){skala=Math.max(bawah,skala-.15);setSkala();return}
+ if(GFX.p||GFX.r)return;if(GFX.g){GFX.g=0;GFX.e=0}else GFX.r=1;skala=1;ukT=-3000;simpanGfx();terapGfx();toast('Grafik diringankan','Supaya lancar di HP ini. Bisa diubah di 🎒 Tas, bagian Pengaturan.')}
 
 /* =====================================================================
    BOSS SARANG v1.3 — tingkatan boss di lokasi berbeda + mode PARTY
@@ -5375,7 +5381,8 @@ function kumpulLama(){const b=new THREE.Box3();CALON.forEach(o=>{if(o.parent!==s
  scene.remove=function(...a){a.forEach(o=>{o&&o.parent===LAMA?LAMA.remove(o):_rm(o)});return scene}}
 
 /* ---------- detak ---------- */
-let bnT=0,lamaT=3;
+let bnT=0,lamaT=3;// jarak pandang mode Ringan: kabut lebih dekat, yang di baliknya tidak digambar
+let rgF=0;function ringanKabut(){if(GFX.r){const a=scene.fog;if(a.far>190){a.near=70;a.far=190}if(cam.far!==215){cam.far=215;cam.updateProjectionMatrix()}rgF=1}else if(rgF){rgF=0;scene.fog.near=140;scene.fog.far=720;cam.far=CF0;cam.updateProjectionMatrix()}}
 function benuaTick(dt,t,p){const dk=p.z<-70;if(lamaT>0&&started&&(lamaT-=dt)<=0)kumpulLama();LAMA.visible=!(p.z<BZ1-14)||!!DRIVE||!!FLY||!!(B&&B.D);if((bnT-=dt)<=0){bnT=0.4;const wi=wilAt(p.x,p.z);
   BNM.forEach(m=>{m.visible=p.z<-60&&Math.hypot(m.position.x-p.x,m.position.z-p.z)<230});
   for(const k in INS){const q=INS[k];if(q.w===4){q.m.visible=p.z<20;continue}const w=WIL[q.w];q.m.visible=dk&&Math.max(0,Math.abs(w.cx-p.x)-70)+Math.max(0,Math.abs(w.cz-p.z)-70)<120}
@@ -5386,6 +5393,7 @@ function benuaTick(dt,t,p){const dk=p.z<-70;if(lamaT>0&&started&&(lamaT-=dt)<=0)
  PETI2.forEach(P=>{if(P.bk!==undefined&&P.bk<1){P.bk=Math.min(1,P.bk+dt*1.6);P.lid.rotation.x=-1.7*P.bk}});
  if(dk){LAVAM.map.offset.x=Math.sin(t/9000)*0.3;LAVAM.map.offset.y=t/26000%1}
  desaTick(dt)}
+{const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);ringanKabut()}}
 
 /* =====================================================================
    TANTANGAN v2.4 — angka kekuatan musuh, Ketua tempat berburu,
@@ -5442,6 +5450,47 @@ function ajakan(m){const d=m.d,n=d.party-1,h=biayaB(m),on=temanOn(),mau=k=>RS.ko
 // tombol berubah jadi BANTU bila ada pemain lain yang sedang melawan monster itu
 let btT=0;
 function bantuTanda(dt){if((btT-=dt)>0)return;btT=0.3;const p=pl.position;for(const m of MONS){if(m.d.train||m.dead)continue;if(Math.abs(m.g.position.x-p.x)>14||Math.abs(m.g.position.z-p.z)>14)continue;const n=partyPeers(m).length;m.verb=n?`Bantu party (${n}) melawan `:'Lawan ';m.btn=n?'BANTU':'LAWAN'}}
+
+/* =====================================================================
+   PENGGABUNG BANGUNAN v2.5.1 — supaya ringan di HP.
+   Ribuan bentuk kecil penyusun bangunan digabung per bahan, jadi kartu
+   grafis menerima puluhan perintah gambar saja, bukan ribuan. Warna polos
+   (dari mat()) dititipkan ke titik sehingga cukup satu bahan bersama.
+   Yang bergerak, transparan bergambar khusus, atau bertanda nc/dyn tidak disentuh.
+   ===================================================================== */
+const POLOSM=[THREE.FrontSide,THREE.BackSide,THREE.DoubleSide].map(side=>new THREE.MeshLambertMaterial({vertexColors:true,side})),PETAKG=40;
+const DIAMKAN=new Set();// benda yang tampil/hilang atau bergerak sendiri
+function gabungBenda(root,ke,cb){if(!root)return 0;ke=ke||root;ke.updateWorldMatrix(true,false);root.updateWorldMatrix(true,true);const inv=new THREE.Matrix4().copy(ke.matrixWorld).invert(),G=new Map(),mx=new THREE.Matrix4(),v=new THREE.Vector3(),buang=[],cad=[];
+ const telusur=o=>{if(o!==root&&o.userData.cadangan){cad.push(o);return}if(o.userData.nc||o.userData.dyn||DIAMKAN.has(o)||!o.visible&&o!==root)return;if(o.isMesh&&!o.isInstancedMesh&&!o.isSkinnedMesh&&!Array.isArray(o.material)&&!o.children.length&&o.geometry.type!=='OctahedronGeometry'&&o.geometry.attributes.position&&!o.geometry.morphAttributes.position){
+   const m=o.material,polos=m.isMeshLambertMaterial&&m!==bulbMat&&!m.map&&!m.transparent&&!m.polygonOffset&&!m.emissiveMap&&m.emissive.getHex()===0;v.setFromMatrixPosition(o.matrixWorld);
+   const k=(polos?'p'+m.side:m.uuid)+(o.castShadow?1:0)+(o.receiveShadow?1:0)+o.renderOrder+'|'+Math.floor(v.x/PETAKG)+','+Math.floor(v.z/PETAKG);if(!G.has(k))G.set(k,{m:polos?POLOSM[m.side]:m,polos,o,L:[]});G.get(k).L.push(o)}
+  for(const c of o.children)telusur(c)};telusur(root);let n=0;
+ G.forEach(({m,polos,o:o0,L})=>{if(L.length<2)return;let N=0,I=0;const uv=!polos&&L.some(o=>o.geometry.attributes.uv),cl=polos||m.vertexColors;L.forEach(o=>{const g=o.geometry;N+=g.attributes.position.count;I+=g.index?g.index.count:g.attributes.position.count});
+  const P=new Float32Array(N*3),Q=new Float32Array(N*3),U=uv?new Float32Array(N*2):null,C=cl?new Float32Array(N*3):null,X=N>65535?new Uint32Array(I):new Uint16Array(I),nm=new THREE.Matrix3();let a=0,b=0;
+  L.forEach(o=>{const g=o.geometry,p=g.attributes.position,q=g.attributes.normal,u=g.attributes.uv,c=g.attributes.color,vc=o.material.vertexColors&&c,w=o.material.color,K=c&&c.normalized?1/(c.array instanceof Uint8Array?255:c.array instanceof Uint16Array?65535:1):1;mx.multiplyMatrices(inv,o.matrixWorld);nm.getNormalMatrix(mx);const balik=mx.determinant()<0;
+   for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(mx);P[(a+i)*3]=v.x;P[(a+i)*3+1]=v.y;P[(a+i)*3+2]=v.z;if(q){v.fromBufferAttribute(q,i).applyMatrix3(nm).normalize();Q[(a+i)*3]=v.x;Q[(a+i)*3+1]=v.y;Q[(a+i)*3+2]=v.z}else Q[(a+i)*3+1]=1;
+    if(U&&u){U[(a+i)*2]=u.getX(i);U[(a+i)*2+1]=u.getY(i)}if(C){const k=(a+i)*3;const r=polos?w.r:1,e=polos?w.g:1,f=polos?w.b:1;C[k]=r*(vc?c.getX(i)*K:1);C[k+1]=e*(vc?c.getY(i)*K:1);C[k+2]=f*(vc?c.getZ(i)*K:1)}}
+   const n_=g.index?g.index.count:p.count,ix=i=>a+(g.index?g.index.getX(i):i);for(let i=0;i<n_;i+=3){X[b++]=ix(i);X[b++]=ix(balik?i+2:i+1);X[b++]=ix(balik?i+1:i+2)}a+=p.count});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(Q,3));if(U)g.setAttribute('uv',new THREE.BufferAttribute(U,2));if(C)g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setIndex(new THREE.BufferAttribute(X,1));g.computeBoundingSphere();const cc=g.boundingSphere.center.clone();g.translate(-cc.x,-cc.y,-cc.z);
+  const e=new THREE.Mesh(g,m);e.position.copy(cc);e.castShadow=o0.castShadow;e.receiveShadow=o0.receiveShadow;e.renderOrder=o0.renderOrder;e.userData.nc=true;e.userData.gabungan=true;ke.add(e);cb&&cb(e);buang.push(...L);n++});
+ buang.forEach(o=>{o.parent.remove(o);o.matrix.copy(o.matrixWorld);o.matrixAutoUpdate=false;/* tetap di tempatnya untuk tabrakan kamera */o.geometry.dispose();ASLI.push(o)});// bangunan cadangan disembunyikan begitu model aslinya termuat, jadi digabung di dalam kelompoknya sendiri
+ let ct=0;cad.forEach(o=>{if(o.visible)ct+=gabungBenda(o)});return buang.length-n+ct}
+[...FLAGS,...FLAMES,...CRYS,...SMOKE,...(JETR||[]),GRIND,FURN].forEach(o=>o&&DIAMKAN.add(o));
+if(RUMAH&&RUMAH.roof)DIAMKAN.add(RUMAH.roof);if(KEDAI&&KEDAI.roof)DIAMKAN.add(KEDAI.roof);
+{const t0=performance.now();let n=0;LM.forEach(m=>n+=gabungBenda(m.g));window.__gabung=[n,performance.now()-t0]}
+gabungDiam=w=>{gabungBenda(w)};
+
+/* ---------- benda kecil yang jauh tidak digambar ----------
+   Memakai layer, bukan visible, supaya tidak bentrok dengan aturan tampil/hilang milik fitur lain. */
+const JAUH=[],JGRP=[];let jauhI=0,jauhSiap=false;
+const lapis=(o,on)=>o.traverse(m=>on?m.layers.enable(0):m.layers.disable(0));
+function jauhKumpul(){const b=new THREE.Box3(),s=new THREE.Sphere();const masuk=o=>{if(o.isLight||o.isPoints||o.isInstancedMesh||o.userData.nc||o===pl||o===KOTA||o===LAMA)return;b.setFromObject(o);if(b.isEmpty())return;b.getBoundingSphere(s);if(s.radius>7||s.center.y>40){if(!o.isMesh)o.children.forEach(masuk);return}JAUH.push({o,x:s.center.x,z:s.center.z,r:s.radius,on:true})};
+ const orang=new Set([...npcs.map(n=>n.g),...WG.map(w=>w.g),...MONS.map(m=>m.g)]);orang.forEach(o=>o&&o!==pl&&o.position&&JGRP.push({o,on:true,r:2.2}));
+ [...scene.children,...LAMA.children,...KOTA.children].forEach(o=>{if(!orang.has(o)&&!LM.some(m=>m.g===o))masuk(o)});LM.forEach(m=>m.g.children.forEach(o=>o.userData.gabungan||masuk(o)));jauhSiap=true}
+function jauhTick(p){if(!jauhSiap){if(lamaT<=0)jauhKumpul();return}const k=GFX.r?[16,16]:GFX.g?[45,45]:[28,28],cek=(e,x,z)=>{const d=Math.hypot(x-p.x,z-p.z),D=k[1]+e.r*k[0],on=d<(e.on?D+4:D);if(on!==e.on){e.on=on;lapis(e.o,on)}};
+ for(let i=0;i<60&&JAUH.length;i++){const e=JAUH[jauhI++%JAUH.length];cek(e,e.x,e.z)}JGRP.forEach(e=>cek(e,e.o.position.x,e.o.position.z))}
+// sarang, papan zona, dan bangunan lepas lain yang tersusun dari banyak bentuk
+function gabungLepas(){const orang=new Set([pl,KOTA,FX,...npcs.map(q=>q.g),...WG.map(w=>w.g),...MONS.map(m=>m.g),...LM.map(m=>m.g)]);scene.children.slice().forEach(o=>{if(!o.isGroup||orang.has(o)||o.userData.nc||!o.visible&&!LAIRS.some(l=>l.g===o))return;let j=0;o.traverse(m=>{if(m.isMesh)j++});if(j>=20)gabungBenda(o)});}
 
 /* ---------- misi harian ---------- */
 const DQ={star:['⭐','Kumpulkan 15 bintang',15],mon:['👾','Bersihkan 3 monster sampah',3],jajan:['🍦','Jajan 2 kali',2],zone:['🧭','Kunjungi 6 tempat berbeda',6],swim:['🏊','Berenang 40 detik',40],run:['👟','Lari 300 meter',300],
@@ -6574,7 +6623,7 @@ function bangunW(W,semua){const r=RINCI;RINCI=!!GFX.g||semua;try{do{TAHAP[W.i++]
 npcs.forEach(n=>{const W=rinciWarga(n.g,n.name,n.look,n);if(W)WG.push(W)});
 {const f=buildChar;buildChar=function(c){const g=f(c);if(!c.pingo&&c.id!=='bintang-bola'){const W=rinciWarga(g,c.n,c.look,null);if(W){bangunW(W,true);if(!W.gagal)tampilW(W,true)}}return g}}
 if(!CHBY[CHAR].rig)applyChar();
-function npcTick(dt,t,p){let kerja=false;const D=GFX.g?42:24;WG.forEach(W=>{if(W.gagal)return;const g=W.g,d=Math.hypot(g.position.x-p.x,g.position.z-p.z);if(d>D+4){W.on&&tampilW(W,false);return}if(d>D)return;
+function npcTick(dt,t,p){let kerja=false;const D=GFX.r?14:GFX.g?42:24;WG.forEach(W=>{if(W.gagal)return;const g=W.g,d=Math.hypot(g.position.x-p.x,g.position.z-p.z);if(d>D+4){W.on&&tampilW(W,false);return}if(d>D)return;
   if(W.i<TAHAP.length){if(!kerja){kerja=true;bangunW(W)}return}tampilW(W,true);
   // hidup: bernapas, berkedip, dan menoleh ke pemain
   W.b.scale.y=1+Math.sin(t/900+W.kedip)*.004;W.kedip+=dt;W.kl.visible=W.kedip%3.7<.13;if(W.o.rb!=='helm'&&!W.o.egg&&W.o.tp!=='x'){let a=0;if(d<9){a=Math.atan2(p.x-g.position.x,p.z-g.position.z)-g.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));a=Math.max(-.6,Math.min(.6,a))}else a=Math.sin(t/2600+W.kedip*.05)*.35;if(W.n&&W.n.name==='Kak Laras')a=0;W.h.rotation.y+=(a-W.h.rotation.y)*Math.min(1,dt*4);W.h.rotation.x=Math.sin(t/1700)*.03}})}
@@ -6972,16 +7021,8 @@ ACH.push(['pet2','Sahabat Hewan','🐾','Punya 2 peliharaan',()=>RS.pets.own.len
 petShowOnly();petHud();
 
 /* ---------- gabungkan bangunan statis supaya ringan di HP ---------- */
-function mergeKota(){KOTA.updateMatrixWorld(true);const groups=new Map(),kill=[];
- KOTA.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material))return;let q=o;while(q&&q!==KOTA){if(q.userData.dyn)return;q=q.parent}if(o.matrixWorld.determinant()<0)return;
-  const wp=new THREE.Vector3().setFromMatrixPosition(o.matrixWorld),k=o.material.uuid+(o.castShadow?'s':'n')+'|'+Math.floor(wp.x/28)+','+Math.floor(wp.z/28);if(!groups.has(k))groups.set(k,{m:o.material,cs:o.castShadow,list:[]});groups.get(k).list.push(o);kill.push(o)});
- let n=0;groups.forEach(({m,cs,list})=>{if(list.length<2){kill.splice(kill.indexOf(list[0]),1);return}const pos=[],nor=[],uv=[];
-  list.forEach(o=>{let g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);const P=g.attributes.position.array,N=g.attributes.normal?g.attributes.normal.array:null,U=g.attributes.uv?g.attributes.uv.array:null,c=P.length/3;
-   for(let i=0;i<P.length;i++)pos.push(P[i]);for(let i=0;i<c*3;i++)nor.push(N?N[i]:0);for(let i=0;i<c*2;i++)uv.push(U?U[i]:0);g.dispose()});
-  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-  G.computeBoundingSphere();const cc=G.boundingSphere.center.clone();G.translate(-cc.x,-cc.y,-cc.z);const M_=new THREE.Mesh(G,m);M_.position.copy(cc);M_.castShadow=cs;M_.receiveShadow=true;scene.add(M_);if(cc.z<-158)BNM.push(M_);n++});
- kill.forEach(o=>o.parent&&o.parent.remove(o));return n}
-mergeKota();
+function mergeKota(){return gabungBenda(KOTA,scene,m=>{m.receiveShadow=true;if(m.position.z<-158)BNM.push(m)})}
+mergeKota();gabungLepas();
 // bunga di bedeng (instanced)
 {const cols=[0xef4444,0xfacc15,0xec4899,0xffffff,0xa855f7],im=new THREE.InstancedMesh(sphG(0.13,6,4),new THREE.MeshLambertMaterial({color:0xffffff}),FLW.length),o=new THREE.Object3D(),c=new THREE.Color();
  FLW.forEach(([x,y,z,k],i)=>{o.position.set(x,y,z);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.setHex(cols[k%5]))});scene.add(im)}
@@ -7017,7 +7058,7 @@ function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTime
 
 /* ---------- pembaruan per bingkai ---------- */
 const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=false,tiredT=0;const lp=new THREE.Vector3();
-function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);benuaTick(dt,t,p);duelTick();petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);kilauTick(dt);kendaraanTick();if(trainCD>0)trainCD-=dt;
+function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);benuaTick(dt,t,p);duelTick();petTick(dt,t,moving);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);jauhTick(p);kilauTick(dt);kendaraanTick();if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
   popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;RS.bab=0;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Ikuti <b>panah emas di tanah</b> untuk menemui <b>Kapten Raka</b> dan jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
  if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
@@ -7071,7 +7112,7 @@ function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(40,10+3*n);addK
 /* ---------- sambungkan ---------- */
 rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RIDE.on||RS.en>0.5;rpgSpd=()=>RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;rpgSky=benuaSky;
 dailyInit();eqRefresh();cosRefresh();hudR();
-window.__rpg={KISAH,ARAH,kisahCek,kisahKini,langkah:()=>RS.al,tuju:()=>ARAH.t,jalur:()=>ARAH.L,panggil,KSB,xpMon,WG,bangunW,tampilW,GFX,terapGfx,PT,JR,ptk,GC,monMesh,monIsi,petMesh,kulit,MT,jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,MOBIL,mbl:()=>DRIVE&&MBL,carTabrak,near:()=>near,MPav:()=>MP.av,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
+window.__rpg={JAUH,JGRP,ASLI,KISAH,ARAH,kisahCek,kisahKini,langkah:()=>RS.al,tuju:()=>ARAH.t,jalur:()=>ARAH.L,panggil,KSB,xpMon,WG,bangunW,tampilW,GFX,terapGfx,PT,JR,ptk,GC,monMesh,monIsi,petMesh,kulit,MT,jualNilai,LAMA,PETO,RIDE,rideOn,rideOff,CAT,CAR,HELI,MOBIL,mbl:()=>DRIVE&&MBL,carTabrak,near:()=>near,MPav:()=>MP.av,JOBS,EQ,MT,TP,BNO,BUR,pilihJob,atkV,defV,enMax,critV,xpNeed,hit,fAct,camB,V0,cam,scene,R,step:(d,t)=>rpgTickF(d,t,pl.position,false,false),AVA,STU,HUNT,setYaw:v=>{yaw=v},LAIRS,mp:()=>MP,DU,RINGS,pos:()=>pl.position,fb:()=>B,RS,gainXP,addKoin,openPanel,closePanel,battle,MONS,STARS,CHESTS,KN,openChest,bodyPts,EQG,eqRefresh,cosRefresh,rsave,NPCAT,KOTA,BOSS,storyCheck,dailyInit,restInn,talkRaka};
 }
 
 /* =====================================================================
