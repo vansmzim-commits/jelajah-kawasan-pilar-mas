@@ -46,7 +46,7 @@ let BOARD=null;
  torch(g,-3.6,3.6,11.2,0.6);torch(g,3.6,3.6,11.2,0.6);
  colB(g,0,0.8,16,12.6);
  // papan misi harian
- {const b=GRP(-12,15.5,0.25,g);BX(b,0.22,3.4,0.22,M_WOOD(),-1.8,1.7,0);BX(b,0.22,3.4,0.22,M_WOOD(),1.8,1.7,0);BX(b,3.9,2.1,0.16,M_WOOD(2,1),0,2.1,0);
+ {const b=GRP(-11,18.8,0,g);BX(b,0.22,3.4,0.22,M_WOOD(),-1.8,1.7,0);BX(b,0.22,3.4,0.22,M_WOOD(),1.8,1.7,0);BX(b,3.9,2.1,0.16,M_WOOD(2,1),0,2.1,0);
   const nt=cv(512,288,(q)=>{q.fillStyle='#7c4a24';q.fillRect(0,0,512,288);q.fillStyle='#ffd23f';q.font='900 40px Nunito,sans-serif';q.textAlign='center';q.fillText('PAPAN MISI HARIAN',256,48);
    [[30,70,-0.05],[190,80,0.04],[350,66,-0.02],[70,170,0.05],[250,176,-0.04],[390,168,0.03]].forEach(([x,y,r],i)=>{q.save();q.translate(x+50,y+45);q.rotate(r);q.fillStyle=['#fef9c3','#e0f2fe','#fce7f3'][i%3];q.fillRect(-50,-45,100,90);q.fillStyle='#ef4444';q.beginPath();q.arc(0,-38,6,0,7);q.fill();
     q.fillStyle='#475569';for(let k=0;k<4;k++)q.fillRect(-36,-18+k*16,72-(k%2)*20,5);q.restore()})});

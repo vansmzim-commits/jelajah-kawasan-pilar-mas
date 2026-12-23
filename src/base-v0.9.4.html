@@ -220,7 +220,8 @@ const groundMat=new THREE.MeshLambertMaterial({color:0xd2d2d2});
 {const[x0,z0]=W(QX,QY),[x1,z1]=W(QX+MW,QY+MH);const g=add(new THREE.PlaneGeometry(x1-x0,z1-z0),groundMat,(x0+x1)/2,0,(z0+z1)/2,false);g.rotation.x=-Math.PI/2}
 const mapImg=new Image();
 const groundTex=new THREE.TextureLoader().load('peta-pilarmas.jpg',t=>{t.anisotropy=R.capabilities.getMaxAnisotropy();groundMat.map=t;groundMat.needsUpdate=true;ready('tex')},undefined,()=>ready('tex'));
-mapImg.onload=()=>drawBase();mapImg.src='peta-pilarmas.jpg';
+mapImg.src='peta-pilarmas.jpg';
+const petaMini=new Image();petaMini.onload=()=>drawBase();petaMini.src='@@PETA_MINI@@';// potret game dari atas, dibuat dengan src/peta-mini.webp
 const flat=(x0,y0,x1,y1,c,h=0.03)=>{const[a,b]=W(x0,y0),[d,e]=W(x1,y1);const o=add(new THREE.PlaneGeometry(d-a,e-b),mat(c),(a+d)/2,h,(b+e)/2,false);o.rotation.x=-Math.PI/2;return o};
 // jalan sudah tergambar di foto udara
 
@@ -279,7 +280,7 @@ glbSlot('jamur-k8','Payung jamur Kolam 8',765,722,0,()=>{const[u,v]=W(765,722);a
 glbSlot('kodok-k8','Patung kodok Kolam 8',722,670,0,()=>{},1.4);glbSlot('tenda-kt','Tenda Pilar Mas Kolam Tengah',565,594,0,()=>{},1.3);glbSlot('platform-kb','Platform Kolam Bayi',448,632,0,()=>{},1.6);
 
 const umb=new THREE.ConeGeometry(1.6,0.8,10);
-[[602,347,0],[605,402,0],[606,432,1],[602,462,0],[860,457,0],[872,472,1],[892,472,0],[937,457,1],[957,460,0],[845,525,0],[865,525,1],[350,475,0],[350,500,1]].forEach(([a,b,y])=>{const[x,z]=W(...Q(a,b));
+[[621,432,0],[621,445,1],[621,458,0],[621,471,1],[858,456,0],[868,456,1],[924,456,1],[934,456,0],[846,505,0],[855,505,1],[905,505,1],[914,505,0],[350,475,0],[350,500,1]].forEach(([a,b,y])=>{const[x,z]=W(...Q(a,b));
  add(new THREE.CylinderGeometry(0.06,0.06,2.4),mat(0xdddddd),x,1.2,z);add(umb,mat(y?0xf6d36b:0xffffff),x,2.6,z);circ.push([x,z,0.3])});
 
 /* ---------- landmark dari foto ---------- */
@@ -921,7 +922,7 @@ landmark('depot','Depot Hydro & pickup',805,540,()=>{
 
 });
 
-parkir('pickup',316,640,-Math.PI/2);parkir('minibus',...Q(470,268),0);parkir('mpv',...Q(544,270),0);parkir('sport',...Q(447,360),Math.PI/2);
+parkir('pickup',505,693,0);parkir('minibus',...Q(470,268),0);parkir('mpv',...Q(544,270),0);parkir('sport',...Q(447,360),Math.PI/2);
 landmark('banner-parkir','Papan HD Star parkiran',705,300,()=>{
 {const[x,z]=W(705,300);[-6.5,6.5].forEach(a=>add(box,mat(0x3b82f6),x+a,2.5,z).scale.set(0.25,5,0.25));faceBox(13.5,2.2,0.15,0x3b82f6,tex('hd star course','#ffffff','#1d4ed8',1024,180,96,'Belajar Bahasa Inggris di Alam · Fun English'),x,4.2,z);circ.push([x-6.5,z,0.3],[x+6.5,z,0.3])}
 });
@@ -1113,7 +1114,7 @@ landmark('saung-bundar','Saung Bundar',512,830,()=>{
 });
 // buah raksasa
 landmark('buah','Buah raksasa',472,894,()=>{
-[[468,872,0xe9c64a,1.3],[482,896,0xf28c5a,1.05],[466,915,0x3fa79b,1.4]].forEach(([a,b,c,k])=>{const[x,z]=W(a,b);const f=add(new THREE.SphereGeometry(1.3,16,12),mat(c),x,1.4*k,z);f.scale.set(1,k,1);add(new THREE.CylinderGeometry(0.12,0.12,0.6),mat(0x3f6b2a),x,2.8*k,z);circ.push([x,z,1.3])});
+[[459,869,0xe9c64a,1.3],[468,869,0xf28c5a,1.05],[477,869,0x3fa79b,1.4]].forEach(([a,b,c,k])=>{const[x,z]=W(a,b);const f=add(new THREE.SphereGeometry(1.3,16,12),mat(c),x,1.4*k,z);f.scale.set(1,k,1);add(new THREE.CylinderGeometry(0.12,0.12,0.6),mat(0x3f6b2a),x,2.8*k,z);circ.push([x,z,1.3])});
 });
 
 // Saung Bambu 2 & 3 (kelas HD Star di alam, di kebun kelapa utara)
@@ -1121,12 +1122,12 @@ function saungBambu(px,py,lbl){const[x,z]=W(px,py);add(box,mat(0xb5651d),x,0.2,z
  [[-4.5,-3.3],[0,-3.3],[4.5,-3.3],[-4.5,3.3],[0,3.3],[4.5,3.3]].forEach(([a,b])=>post(x+a,z+b,4.6,0xd6b26a,0.17,0.4));
  [-1,1].forEach(s=>{const r=add(box,mat(0x8b6b3d),x,6.9,z+s*2);r.scale.set(11,0.2,6.2);r.rotation.x=s*0.92});
  faceBox(3.2,1.6,0.12,0xffffff,tex('Hello! How are you?','#ffffff','#1e3a8a',512,256,44),x,2.2,z-2.9);
- for(let i=0;i<8;i++)add(box,mat(0x1f2937),x-2.6+(i%4)*1.7,0.9,z-0.6+Math.floor(i/4)*1.6).scale.set(0.6,1,0.6);sign(lbl,'Kelas HD Star',px,py-18,10,0.55)}
+ for(let i=0;i<8;i++)add(box,mat(0x1f2937),x-2.6+(i%4)*1.7,0.9,z-0.6+Math.floor(i/4)*1.6).scale.set(0.6,1,0.6);sign(lbl,'Kelas HD Star',px,py,10.4,0.5)}
 landmark('saung-bambu-2','Saung Bambu 2',585,318,()=>saungBambu(585,318,'Saung Bambu 2'));landmark('saung-bambu-3','Saung Bambu 3',600,362,()=>saungBambu(600,362,'Saung Bambu 3'));
 // Saung Pelangi (gazebo) + Pilarmas Cafetaria (kontainer kuning) + meja piknik merah
 glbSlot('saung-pelangi','Saung Pelangi',612,545,0,()=>gazebo(612,545,8,0x1a1a1a,0x2b2b2b,0x6b5a4a,0.5));landmark('cafetaria','Pilarmas Cafetaria',575,425,()=>bld(575,425,30,14,2.8,0xf2c230,0x555555,'flat'));
 landmark('meja-piknik','Meja piknik merah',598,475,()=>{
-[[575,470],[598,480],[620,472]].forEach(([a,b])=>{const[x,z]=W(a,b);add(box,mat(0xb91c1c),x,0.8,z).scale.set(2.6,0.12,1);[-0.8,0.8].forEach(o=>add(box,mat(0xb91c1c),x,0.45,z+o).scale.set(2.6,0.1,0.35));circ.push([x,z,1.2])});
+[[577.5,482],[612.5,482],[647.5,482]].forEach(([a,b])=>{const[x,z]=W(a,b);add(box,mat(0xb91c1c),x,0.8,z).scale.set(2.6,0.12,1);[-0.8,0.8].forEach(o=>add(box,mat(0xb91c1c),x,0.45,z+o).scale.set(2.6,0.1,0.35));circ.push([x,z,1.2])});
 });
 
 // Aula rumah kayu (atap cokelat di selatan, pita merah)
@@ -1288,10 +1289,10 @@ function sign(txt,sub,px,py,h,k=1){const c=document.createElement('canvas');c.wi
  g.fillStyle='#10335f';g.beginPath();g.roundRect?g.roundRect(4,4,504,142,26):g.rect(4,4,504,142);g.fill();g.strokeStyle='#d9a521';g.lineWidth=6;g.stroke();
  g.fillStyle='#fff';g.font='900 46px Nunito,sans-serif';g.textAlign='center';g.fillText(txt,256,70,490);g.fillStyle='#9fe3ff';g.font='700 32px Nunito,sans-serif';g.fillText(sub,256,116,490);
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),fog:false}));const[x,z]=W(px,py);s.position.set(x,h,z);s.scale.set(17*k,5*k,1);scene.add(s)}
-const ZONES=[["Gerbang Tengah","Parkir dalam ↔ area kolam",620,623,9],["Pilar Mas Ice Cream & Tea","Kedai es krim & teh · Maskot Pingo",580,1005,16],["Rumah Adela","Rumah tinggal · 2 kamar tidur",480,1010,22],["Gerbang Wisata Pilar Mas","Kanopi bendera · Loket kolam renang",608,895,22],["Mushola & Learning Center","Ruang ibadah & belajar",563,880,14],["Masjid Jami Al-Qur'an","Tempat ibadah",670,1010,22],["Kelas HD Star","Cafe Pilarmas · Kelas bahasa Inggris",355,755,22],["Saung Pelangi","Tempat santai di taman",500,775,30],["Kebun Anggur","Kebun & tanaman",384,865,22],["Saung Bambu","Kelas HD Star di alam",280,825,40],["Kandang Burung","Burung & kolam ikan",435,480,28],["Saung Mini Zoo","Patung panda, beruang & buaya",550,495,35],["Saung Laguna","Kelas Global Hospitality",640,508,38],["Saung Bundar","Tempat santai",722,515,30],["Menara Pandang Pilar Mas","Spot foto dari ketinggian",330,603,18],["GOR Badminton","Lapangan olahraga",530,605,30],["Panggung Hiburan","Pentas & acara",418,610,32],["Aula Pilar Mas","Rumah kayu · ruang makan",312,667,38],["Depot Hydro Pilar Mas","Depot air minum · lapangan olahraga",330,570,30],["Kantor Pilar Mas Group","Kantor & Operasional",560,827,30],["Kolam 8","Kolam bundar air mancur",701,635,50],["Raja Coffee Pilar Mas","Kuliner & spot foto",834,710,30],["Kolam Dewasa","Kolam renang utama",917,714,62],["Saung Kolam Dewasa","Tempat istirahat perenang",1033,750,30],["Kolam Tengah","Kolam renang keluarga",704,755,42],["Kolam Bayi","Kolam anak-anak",704,856,32],["Saung Bayi Kembar","Tempat menunggu anak",660,905,18],["Kantin","Pilarmas Cafeteria · makanan & minuman",790,903,30],["Taman & Tempat Praktek","Taman · praktek Global Hospitality",910,825,40],["Gedung Praktek GHS","Global Hospitality Sukabumi",887,905,28],["Kantor GHS","Global Hospitality · gedung & taman",995,890,62],["Parkir Pilar Mas","Semua mobil & helikopter bisa dinaiki",530,635,80],["Kolam Renang Pilar Mas","Edu Wisata",710,725,200]];
-sign('Kolam Renang','Pilar Mas · Edu Wisata',...Q(640,250),10);sign('Global Hospitality','LPK & Pelatihan',...Q(965,520),16);
-sign('Masjid Jami','Al-Qur\'an',...sh('masjid',318,330),17);sign('Cafe Pilarmas','& Kelas HD Star',...sh('cafe-gazebo',449,488),8.5,0.8);sign('GOR Badminton','Pilar Mas',...sh('gor',1058,300),8);
-sign('Kantor Pilar Mas','Group',...sh('kantor',722,1060),12);sign('Depot Hydro','Pilar Mas',...sh('depot',815,495),11,0.7);sign('Raja Coffee','Menara Pandang',...sh('raja',740,575),13,0.6);
+const ZONES=[["Gerbang Tengah","Parkir dalam ↔ area kolam",...Q(590,318),10],["Loket Kolam Renang","Beli tiket masuk di sini",...Q(552,607),8],["Mushola & Learning Center","Ruang ibadah & belajar",...Q(558,595),12],["Gerbang Wisata Pilar Mas","Kanopi bendera · patung panda",...Q(578,600),20],["Pusat Informasi","Peta & tiket",...Q(520,582),13],["Toilet Umum","Pria · Wanita",...Q(480,582),14],["Menara Air","Sumber air bersih kawasan",...Q(447,586),13],["Pilar Mas Ice Cream & Tea","Kedai es krim & teh · Maskot Pingo",...Q(516,728),20],["Rumah Adela","Rumah tinggal · 2 kamar tidur",...Q(450,705),26],["Masjid Jami Al-Qur'an","Tempat ibadah",...Q(621,732),26],["GOR Badminton","Lapangan olahraga",...Q(512,754),22],["Gudang & Bengkel Hydro","Pusat perlengkapan Hydro Pilar Mas",...Q(296,140),34],["Gudang Galon","Isi ulang & antar",...Q(258,190),20],["Bengkel Armada","Servis mobil Hydro Pilar Mas",...Q(334,190),20],["Kubah Kolam Ikan","Jangan memberi roti ke ikan",...Q(402,190),36],["Rumah Pakan Ikan","Pakan ikan & unggas",...Q(402,128),18],["Saung Mini Zoo","Taman burung & satwa",...Q(501,150),30],["Depot Hydro Pilar Mas","Depot air minum",...Q(345,250),28],["Pos Keamanan","Penjaga kawasan 24 jam",...Q(373,254),12],["Kantor Pilar Mas Group","Hydro · Globe.Net · Edu Wisata",...Q(385,304),34],["Menara Pandang Pilar Mas","Spot foto dari ketinggian",...Q(315,298),22],["Aula Pilar Mas","Rumah kayu · ruang makan",...Q(315,362),24],["Panggung Hiburan","Konser & acara · Mesin Lagu",...Q(357,364),24],["Payung Besar","Tempat duduk teduh di depan Cafe",...Q(315,445),20],["Kelas HD Star 1","Belajar Bahasa Inggris di alam",...Q(258,496),20],["Kelas HD Star 2","Belajar Bahasa Inggris di alam",...Q(258,583),22],["Saung Bambu 2","Kelas HD Star di alam",...Q(258,540),18],["Cafe Pilarmas","Kopi · Makanan · Camilan",...Q(315,503),28],["Cafe & Resto","Masakan Sunda",...Q(315,577),26],["Saung Pelangi","Tempat santai di taman",...Q(441,468),16],["Gazebo Taman","Tempat santai di taman",...Q(489,468),16],["Taman Tengah","Taman bunga & jalan setapak",...Q(465,468),95],["Parkir Armada","Garasi mobil Pilar Mas",...Q(508,267),26],["Parkir Pilar Mas","Semua mobil & helikopter bisa dinaiki",...Q(508,330),82],["Saung Laguna","Kelas Global Hospitality",...Q(611,200),30],["Saung Bundar","Tempat santai",...Q(692,210),20],["Ruang Bilas","Bilas dulu sebelum dan sesudah berenang",...Q(733,345),12],["Kamar Ganti","Pria · Wanita",...Q(797,354),14],["Saung Kolam Bayi","Tempat menunggu anak",...Q(611,545),20],["Toko Renang","Ban · Kacamata · Baju renang",...Q(644,601),15],["Pilarmas Cafetaria","Makanan & minuman",...Q(704,601),15],["Kolam 8","Kolam bundar air mancur",...Q(671,330),72],["Kolam Bayi","Kolam anak-anak",...Q(674,551),42],["Kolam Tengah","Kolam renang keluarga",...Q(674,455),52],["Raja Coffee Pilar Mas","Kuliner & spot foto",...Q(804,405),28],["Istana Balon","Lompat-lompat dengan gembira",...Q(756,448),14],["Saung Kolam Dewasa","Tempat istirahat perenang",...Q(1003,428),38],["Saung Bambu 3","Kelas HD Star di alam",...Q(1000,492),18],["Pasar Seni Pilar Mas","Oleh-oleh & jajanan",...Q(1005,558),34],["Kolam Dewasa","Kolam renang utama",...Q(887,409),64],["Taman & Tempat Praktek","Taman · praktek Global Hospitality",...Q(880,512),40],["Cafe & Resto Kolam","Makanan hangat setelah berenang",...Q(880,558),18],["Gedung Praktek GHS","Global Hospitality Sukabumi",...Q(857,600),34],["Kantor GHS","Global Hospitality · LPK & Pelatihan",...Q(948,586),36],["Pilarmas Cafeteria","Kopi & camilan",...Q(763,586),22],["Taman Utara","Kolam ikan & satwa",...Q(465,180),105],["Halaman Selatan","Titik awal · air mancur · arena duel",...Q(565,700),150],["Kolam Renang Pilar Mas","Edu Wisata",...Q(800,440),260],["Kawasan Pilar Mas","Hydro · Globe.Net · Edu Wisata",...Q(410,370),290]];
+// papan nama melayang: tepat di atas bangunannya, ukurannya seragam
+const TT_=(u,v)=>[u+30,v+305];[['Kolam Renang','Pilar Mas · Edu Wisata',671,240,9,.75],['Global Hospitality','LPK & Pelatihan',948,586,11.5,.75],["Masjid Jami","Al-Qur'an",621,732,13.5,.75],['Cafe Pilarmas','& Kelas HD Star',315,445,8.6,.6],['GOR Badminton','Pilar Mas',512,754,5.2,.5],
+ ['Kantor Pilar Mas','Group',385,304,14.5,.75],['Depot Hydro','Pilar Mas',345,250,10.5,.6],['Raja Coffee','Menara Pandang',804,405,12.5,.6]].forEach(([a,b,u,v,h,k])=>sign(a,b,...TT_(u,v),h,k));
 
 /* ---------- tabrakan ---------- */
 const PR=0.45;
@@ -1833,8 +1834,7 @@ let tmr;const toast=(t,s)=>{$('tt').textContent=t;$('ts').textContent=s;$('toast
 const mmc=$('mmc'),mg=mmc.getContext('2d'),k=316/870,mx=px=>6+(px-QX-180)*k,my=py=>6+(py-QY-100)*k;
 const base=document.createElement('canvas');base.width=328;base.height=258;
 function drawBase(){const g=base.getContext('2d');g.fillStyle='#16406f';g.fillRect(0,0,328,258);
- if(mapImg.complete&&mapImg.naturalWidth)g.drawImage(mapImg,mx(QX),my(QY),MW*k,MH*k);
- g.beginPath();POLY.forEach(([a,b],i)=>i?g.lineTo(mx(a),my(b)):g.moveTo(mx(a),my(b)));g.closePath();g.lineWidth=3;g.strokeStyle='#22b8e6';g.stroke()}
+ if(petaMini.complete&&petaMini.naturalWidth)g.drawImage(petaMini,0,0,328,258)}
 drawBase();
 const dot=(x,z,fill,r=6,stroke='#fff')=>{const[a,b]=P2(x,z);mg.fillStyle=fill;mg.strokeStyle=stroke;mg.lineWidth=2;mg.beginPath();mg.arc(mx(a),my(b),r,0,7);mg.fill();mg.stroke()};
 function drawMM(){mg.drawImage(base,0,0);const a=ST.active;

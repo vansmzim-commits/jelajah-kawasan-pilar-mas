@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.19.0 (23 Desember 2026)
+
+Letak bangunan di semua peta dirapikan seperti area awal.
+
+- Kawasan Pilar Mas: gudang, kelas, cafe, toko, gazebo, dan kanopi berdiri lurus dan tidak lagi saling menembus. Pagar utara menjadi lurus. Jalan paving bertepi menyambungkan semua bangunan, taman tengah menjadi petak yang seragam, dan pohon ditanam berjajar dalam bak batu. Payung, meja piknik, dan buah raksasa diatur berbaris.
+- Pangkalan Antariksa: jalan setapak ke Kubah Bulan, sentrifugal, asrama, uji mesin, dan radar, dua taman baru, lampu, dan pohon.
+- Kota Petualang: jalan barat dan timur sama lebar dan bertepi, ada jalan ke sarang Naga Limbah, papan misi tidak lagi menimpa bedeng bunga, dan pohon serta batu di Ladang Liar tidak bertumpuk.
+- Dunia Seberang: bukit berhutan yang menutupi Puncak Salju dan wilayah lain dipindahkan ke luar peta. Gunung api tidak lagi menimpa sarang Raja Naga Bara. Rumah Desa Cahaya punya jendela dan rangka kayu di semua sisi, tiang lampu tidak menembus atap, dan jalannya bertepi.
+- Pulau Langit: pohon tidak lagi menempel pada tenda.
+- Informasi: nama dan keterangan sekitar 60 tempat di kawasan ditulis ulang sesuai letaknya sekarang, papan nama melayang tepat di atas bangunannya, petunjuk peti harta diperbarui, dan peta kecil memakai gambar kawasan yang baru.
+- Peti harta di belakang Balai Ksatria dipindahkan karena sebelumnya terkubur di dalam bangunan.
+
 ## v2.18.0 (23 Desember 2026)
 
 Kamera bebas ke segala arah.
