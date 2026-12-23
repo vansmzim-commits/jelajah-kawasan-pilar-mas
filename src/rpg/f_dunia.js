@@ -1,12 +1,14 @@
 /* ---------- LADANG LIAR: pohon, batu, jamur, tumpukan sampah ---------- */
 let sd=91;const srnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
 const LX0=97,LX1=162,LZ0=-143,LZ1=-97;
+const NESTS=[[108,-104],[140,-110],[118,-128],[150,-136],[103,-138],[160,-121]];
 {const trunkM=LM2(0x6b4423),leafC=[0x2f7d32,0x3f8f3a,0xd97706,0x0f766e,0x65a30d];
  const tree=(x,z,s)=>{const g=GRP(x,z,srnd()*6,KOTA);MK(g,cylG(0.3*s,0.45*s,3*s,8),trunkM,0,1.5*s,0);const c=leafC[(srnd()*leafC.length)|0];
   [[0,3.6,0,1.9],[1.0,3.1,0.4,1.4],[-0.9,3.2,-0.5,1.5],[0.2,4.6,-0.2,1.3]].forEach(([a,b,cc,r])=>MK(g,sphG(r*s,10,8),LM2(c),a*s,b*s,cc*s));circ.push([x,z,0.55*s])};
- for(let i=0;i<14;i++){const x=LX0+srnd()*(LX1-LX0),z=LZ0+srnd()*(LZ1-LZ0);if(Math.abs(x-GX)<4&&z>-100)continue;tree(x,z,0.8+srnd()*0.5)}
- [[KX0+4,-60],[KX0+4,-75],[KX1-4,-70],[KX1-5,-85],[KX0+5,-90],[198,-140],[192,-136]].forEach(([x,z])=>tree(x,z,1.1));
- const rockM=LM2(0x8b8f97);for(let i=0;i<16;i++){const x=LX0+srnd()*(LX1-LX0+20),z=LZ0+srnd()*(LZ1-LZ0),s=0.5+srnd()*1.1;if(Math.hypot(x-AX,z-AZ)<AR+3)continue;
+ // pohon berjajar di tepi ladang supaya tidak saling menumpuk, tempat berburu di tengah tetap lapang
+ [[111,-141],[121,-141],[131,-141],[163,-141],[96.5,-131],[96.5,-120],[96.5,-109],[96.5,-98],[131,-98],[140,-98],[149,-98],[141,-131],[152,-125],[151,-113]].forEach(([x,z],i)=>tree(x,z,0.9+(i%4)*0.12));
+ [[KX0+4,-60],[KX0+4,-72],[KX0+4,-84],[KX1-4,-62],[KX1-4,-90],[198,-142],[190,-142],[198,-96]].forEach(([x,z])=>tree(x,z,1.05));
+ const rockM=LM2(0x8b8f97);for(let i=0;i<16;i++){const x=LX0+srnd()*(LX1-LX0+20),z=LZ0+srnd()*(LZ1-LZ0),s=0.5+srnd()*1.1;if(Math.hypot(x-AX,z-AZ)<AR+3||NESTS.some(n=>Math.hypot(x-n[0],z-n[1])<3.4+s)||circ.some(c=>Math.hypot(x-c[0],z-c[1])<c[2]+s*1.1+1.4)||Math.hypot(x-128,z+118)<11)continue;
   const r=MK(KOTA,new THREE.DodecahedronGeometry(1,0),rockM,x,s*0.5,z,s*1.3,s*0.8,s);r.rotation.set(srnd(),srnd()*3,srnd());circ.push([x,z,s*1.1])}
  // jamur & rumput (instanced)
  const stem=new THREE.InstancedMesh(cylG(0.08,0.11,0.35,8),LM2(0xfef3c7),40),cap=new THREE.InstancedMesh(new THREE.SphereGeometry(0.26,10,6,0,Math.PI*2,0,Math.PI/2),LM2(0xdc2626),40),o=new THREE.Object3D();
@@ -18,7 +20,6 @@ const LX0=97,LX1=162,LZ0=-143,LZ1=-97;
  {const g=GRP(122.5,-95,0,KOTA);BX(g,0.18,2.6,0.18,M_WOOD(),-1.4,1.3,0);BX(g,0.18,2.6,0.18,M_WOOD(),1.4,1.3,0);signBoard(g,'⚠ LADANG LIAR','Monster sampah berkeliaran!',3.4,1.1,0,2.1,0.1,0,'#7f1d1d','#fde68a')}
  {const g=GRP(158.5,-95,0,KOTA);BX(g,0.18,2.6,0.18,M_WOOD(),-1.4,1.3,0);BX(g,0.18,2.6,0.18,M_WOOD(),1.4,1.3,0);signBoard(g,'➜ ARENA KSATRIA','Ladang Liar di kiri',3.4,1.1,0,2.1,0.1,0,'#10335f','#ffd23f')}}
 // tumpukan sampah (sarang monster) — edukasi: sampah menumpuk mengundang masalah
-const NESTS=[[108,-104],[140,-110],[118,-128],[150,-136],[103,-138],[160,-121]];
 NESTS.forEach(([x,z])=>{const g=GRP(x,z,srnd()*6,KOTA);MK(g,new THREE.SphereGeometry(1.6,12,8,0,Math.PI*2,0,Math.PI/2),LM2(0x6b5b3a),0,0,0,1,0.45,1);
  const cs=[0xef4444,0x3b82f6,0xfacc15,0xffffff,0x22c55e,0x9ca3af];for(let i=0;i<9;i++){const a=srnd()*6.28,r=srnd()*1.2,c=cs[i%6];
   if(i%3===0){const b=MK(g,cylG(0.09,0.1,0.42,8),new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:.8}),Math.cos(a)*r,0.55,Math.sin(a)*r);b.rotation.z=1.3}
@@ -37,14 +38,14 @@ const STARS=[];
 
 /* ---------- PETI HARTA ---------- */
 const CHESTS=[
- {at:[...freeSpot(550,470)],clue:'Di dekat patung panda & beruang di Saung Mini Zoo.',where:'Kawasan'},
- {at:[...freeSpot(384,880)],clue:'Di antara tanaman Kebun Anggur, dekat gerbang selatan.',where:'Kawasan'},
- {at:[...freeSpot(318,625)],clue:'Di kaki Menara Pandang, tempat foto dari ketinggian.',where:'Kawasan'},
- {at:[...freeSpot(1030,775)],clue:'Di pojok tenang dekat Saung Kolam Dewasa.',where:'Kawasan'},
+ {at:[...freeSpot(550,470)],clue:'Di taman utara, di rumput sebelah Saung Mini Zoo.',where:'Kawasan'},
+ {at:[...freeSpot(384,880)],clue:'Di belakang Cafe & Resto, dekat pagar jalan raya.',where:'Kawasan'},
+ {at:[...freeSpot(352,640)],clue:'Di antara Menara Pandang dan Aula rumah kayu.',where:'Kawasan'},
+ {at:[...freeSpot(1030,775)],clue:'Di sela Area Saung Kolam Dewasa dan Saung Bambu 3.',where:'Kawasan'},
  {at:[100,-141],clue:'Di sudut paling barat laut Ladang Liar, dekat tembok.',where:'Kota Petualang'},
  {at:[AX-8.5,AZ+3],clue:'Di dalam Arena Ksatria, dekat boneka latihan.',where:'Kota Petualang'},
  {at:[197,-22.5],clue:'Di taman belakang Wisma Bintang, pojok tenggara kota.',where:'Kota Petualang'},
- {at:[GX+11,-90],clue:'Di belakang Balai Ksatria, sisi timur.',where:'Kota Petualang'}];
+ {at:[GX+11,-94.6],clue:'Di belakang Balai Ksatria, sisi timur.',where:'Kota Petualang'}];
 CHESTS.forEach((c,i)=>{const g=GRP(c.at[0],c.at[1],srnd()*6.28,scene);const wd=M_WOOD(1,1);BX(g,1.2,0.65,0.8,wd,0,0.33,0);[-0.45,0,0.45].forEach(x=>BX(g,0.1,0.68,0.84,GOLD,x,0.34,0,0,false));
  const lid=new THREE.Group();lid.position.set(0,0.66,-0.4);g.add(lid);const lm=MK(lid,new THREE.CylinderGeometry(0.4,0.4,1.2,12,1,false,0,Math.PI),wd,0,0,0.4,1,1,1,0,true);lm.rotation.z=Math.PI/2;lm.rotation.y=Math.PI/2;lm.scale.set(1,1,1);
  [-0.45,0.45].forEach(x=>{const b=MK(lid,new THREE.TorusGeometry(0.41,0.05,6,12,Math.PI),GOLD,x,0,0.4,1,1,1,Math.PI/2,false)});MK(g,BOXG,GOLD,0,0.5,0.42,0.2,0.24,0.06,0,false);

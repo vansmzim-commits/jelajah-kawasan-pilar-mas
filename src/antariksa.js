@@ -57,9 +57,13 @@ const ROKET=(()=>{
  return{booster,kapal,utuh,M1,M2,mesin}})();
 
 /* ---------- bangunan ---------- */
+// jalan setapak [x0,z0,x1,z1] dan petak taman di pangkalan, dalam meter dunia
+AXB.setapak=[[-210.2,42.4,-204.6,47.6],[-210.2,3.4,-164,7.4],[-229,39.6,-219.8,44.4],[-272,-5,-219.8,-1],[-251,-18,-247,12],[-272,73,-219.8,77],[-251,60,-247,90],[-302,116.2,-298,184],[-307,180,-302,184],[-402,-57,-398,-8]];
+AXB.taman=[[-270,-17,-253,-7],[-245,-17,-228,-7],[-270,1,-253,11],[-245,1,-228,11],[-270,61,-253,71],[-245,61,-228,71],[-270,79,-253,89],[-245,79,-228,89],[-202,-3,-201,2.4]].slice(0,8);
 function bangunAntariksa(){const A=AXB,Gx=A.G;Gx.userData.nc=true;scene.add(Gx);
- // gunung yang menimpa lahan digeser ke luar searah dari tengah kawasan
- scene.children.forEach(m=>{if(!m.userData.gunung)return;const r=m.geometry.parameters.radius,p=m.position,l=Math.hypot(p.x,p.z);for(let i=0;i<80;i++){const dx=Math.max(A.x0-p.x,0,p.x-A.x1),dz=Math.max(A.z0-p.z,0,p.z-A.z1);if(Math.hypot(dx,dz)>r+12)break;p.x+=p.x/l*10;p.z+=p.z/l*10}});gantiGunung();
+ // gunung yang menimpa salah satu kawasan digeser ke luar searah dari tengah; jari-jari kaki bukit = radius x 1,46
+ const LAHAN=[[A.x0,A.z0,A.x1,A.z1],[-165,-155,235,205],[-10,-455,310,-140]];
+ scene.children.forEach(m=>{if(!m.userData.gunung)return;const q=m.geometry.parameters,p=m.position,l=Math.hypot(p.x,p.z);q.radius=Math.min(q.radius,165);const r=q.radius*1.46+8;for(let i=0;i<120;i++){if(LAHAN.every(b=>Math.hypot(Math.max(b[0]-p.x,0,p.x-b[2]),Math.max(b[1]-p.z,0,p.z-b[3]))>r))break;p.x+=p.x/l*10;p.z+=p.z/l*10}});gantiGunung();
  // selesai: pindahkan hasil gabungan ke kelompok pangkalan. d = jarak tampil (0 = selalu selama pangkalan tampil)
  const jadi=(K,d=0,bayang=true)=>{const g=K.jadi(bayang);g.traverse(m=>{if(m.isMesh&&[tataM.beton,tataM.marka,tataM.bahaya,tataM.sinar].includes(m.material))m.castShadow=false});Gx.add(g);if(d)A.area.push({g,x:K.x,z:K.z,d});return g};
  const kel=(K,g,d)=>{g.position.x+=K.x;g.position.z+=K.z;Gx.add(g);if(d)A.area.push({g,x:K.x,z:K.z,d});return g};
@@ -92,6 +96,14 @@ function bangunAntariksa(){const A=AXB,Gx=A.G;Gx.userData.nc=true;scene.add(Gx);
   [[-196,-157],[-318,-299.5],[-280.5,-234]].forEach(([a,b])=>[101.7,116.3].forEach(z=>{if(z>110&&a===-280.5){K.B(X(-255),.1,Z(z),42,.2,.4,0xc4c7ca);return}K.B(X((a+b)/2),.1,Z(z),b-a,.2,.4,0xc4c7ca)}));[-220.3,-209.7].forEach(x=>K.B(X(x),.1,Z(24),.4,.2,130,0xc4c7ca));[[-300.2,-39,101],[-279.8,-23,101]].forEach(([x,a,b])=>K.B(X(x),.1,Z((a+b)/2),.4,.2,b-a,0xd2d4d5));
   for(let i=0;i<9;i++){const a=i*.7;L(-215.9+(i%2)*1.6,-215.1+(i%2)*1.6,-20+i*11,-14+i*11,.1,0x9a9ca0,'aspal',3)}
   jadi(K,0,false);rumputLuas(Gx)}
+
+ /* == jalan setapak bertepi ke setiap bangunan, taman, dan pohon berjajar (v2.19) == */
+ {const ikut=(g,d=0)=>{Gx.add(g);if(d)A.area.push({g,x:g.position.x,z:g.position.z,d});return g};
+  ikut(jalanan(A.setapak));
+  A.taman.forEach((q,i)=>ikut(petakM(...q,{pohon:i<8?3:0}),230));
+  [[[-226,-14],[-226,24],[-226,58],[-226,92]],[[-204,-14],[-204,-28],[-204,24],[-204,66]],[[-254,144],[-206,145],[-157.6+-3,144]]].forEach(L=>ikut(pohonBak(L),260));
+  const K=susunA(-249,30),l=(x,z)=>lampu(K,x+249,z-30),b=(x,z,r)=>bangkuT(K,x+249,z-30,r);[[-273.5,-3],[-246,-20],[-273.5,75],[-246,93.5],[-222.6,38.6],[-222.6,45.4],[-208.6,41.6],[-208.6,48.4],[-206,2.6],[-190,8.4],[-174,8.4],[-296,130],[-296,150],[-296,170],[-396,-20],[-396,-40]].forEach(q=>l(...q));
+  [[-262,-7.2,0],[-236,-7.2,0],[-262,70.8,0],[-236,70.8,0]].forEach(q=>b(...q));ikut(K.jadi(),230)}
 
  /* == pagar kawat keliling + gerbang == */
  {const K=susunA(A.x0,A.z0),w=A.x1-A.x0,h=A.z1-A.z0,sisi=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.round(L/8);[.4,1.5,2.6].forEach(y=>batang(K,[x0,y,z0],[x1,y,z1],.07,0xaeb6bf,'polos'));for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,z=z0+(z1-z0)*i/n;K.B(x,1.45,z,.16,2.9,.16,0x8b939d)}K.B((x0+x1)/2,.18,(z0+z1)/2,x1===x0?.3:L,.36,x1===x0?L:.3,0xb9bcc0)};

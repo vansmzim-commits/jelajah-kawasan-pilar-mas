@@ -13,10 +13,15 @@ groundPlane(KX0-2,KZ0-2,KX1+2,-92,gmat(T_WILD,22,12,-1),0.02);
 const cob=(x0,z0,x1,z1)=>groundPlane(x0,z0,x1,z1,gmat(T_COBBLE,Math.max(1,(x1-x0)/3.2),Math.max(1,(z1-z0)/3.2),-2),0.04);
 cob(GX-4.3,-36,GX+4.3,-9.5);          // jalan raya dari gerbang
 cob(GX-4,-70,GX+4,-58);               // ke Balai Ksatria
-cob(118,-60,128,-21);cob(153.5,-60,163.5,-21); // jalan barat & timur
-cob(127,-51,154,-45);                 // penghubung alun-alun
-cob(119,-96,126,-60);cob(155,-96,162,-60);     // jalan ke Ladang Liar & Arena
-cob(155,-100,186,-93);
+cob(GX-22.8,-60,GX-12.8,-20);cob(GX+12.8,-60,GX+22.8,-20); // jalan barat & timur, sama jauh dari sumbu gerbang
+cob(GX-13.6,-51,GX+13.6,-45);                 // penghubung alun-alun
+cob(GX-22.8,-97,GX-16.6,-60);cob(GX+16.6,-100,GX+22.8,-60);     // jalan ke Ladang Liar & Arena
+cob(GX+22.8,-100,186,-93.6);cob(GX+22.8,-79,172,-73); // ke Arena & sarang Naga Limbah
+// batu tepi jalan, terputus di persimpangan dan di alun-alun
+const taruhKota=g=>{scene.remove(g);KOTA.add(g);return g};
+{const K=susunT(0,0),a=GX-22.8,b=GX-12.8,c=GX+12.8,d=GX+22.8,e=GX-16.6,f=GX+16.6,T=(x0,z0,x1,z1)=>{const w=Math.abs(x1-x0),l=Math.abs(z1-z0);K.B((x0+x1)/2,.08,(z0+z1)/2,w||.24,.16,l||.24,0xb7ab95)};
+ [[a,-97,a,-20],[a,-20,b,-20],[b,-20,b,-43],[b,-53,b,-60],[e,-60,b,-60],[e,-60,e,-97],[c,-20,d,-20],[c,-20,c,-43],[c,-53,c,-60],[c,-60,f,-60],[f,-60,f,-100],[d,-20,d,-73],[d,-79,d,-93.6],[d,-73,172,-73],[d,-79,172,-79],[d,-93.6,186,-93.6],[f,-100,176,-100],[GX-4.3,-20,GX-4.3,-34.6],[GX+4.3,-20,GX+4.3,-34.6]].forEach(q=>T(...q));taruhKota(K.jadi(false));
+ [[184,-61,197,-52],[184,-48,197,-39],[95.5,-41.5,102.5,-37.5]].forEach(([p,q,r,s],i)=>taruhKota(petakM(p,q,r,s,{pohon:i<2?3:1})))}
 {const pz=new THREE.Mesh(new THREE.CircleGeometry(14,48),gmat(T_COBBLE,9,9,-3));pz.rotation.x=-Math.PI/2;pz.position.set(GX,0.05,-48);pz.receiveShadow=true;KOTA.add(pz);
  const rg=new THREE.Mesh(new THREE.RingGeometry(13.6,14.2,48),new THREE.MeshLambertMaterial({color:0xe0c27a,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));rg.rotation.x=-Math.PI/2;rg.position.set(GX,0.06,-48);KOTA.add(rg)}
 
