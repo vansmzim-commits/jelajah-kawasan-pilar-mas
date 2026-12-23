@@ -24,7 +24,7 @@ const MISB={
  ratu:{n:'Ratu Nox',ic:'👑',lv:128,at:[0,-196],R:46,d:'Tiga tahap pertempuran untuk cahaya dua dunia.'},
  patroli:{n:'Patroli Bulan',ic:'🔁',lv:101,at:[0,-196],R:46,d:'Bisa diulang kapan saja. Musuhnya mengikuti levelmu.'}},MISID=Object.keys(MISB),MISR={simulasi:'garuda',surya:'macan',meteor:'badak',menara:'elang',induk:'gatot'};
 const misiSudah=id=>!!(RS.bl.m>>MISID.indexOf(id)&1),misiBuka=id=>misiSudah(id)||(id==='patroli'?misiSudah('simulasi'):(()=>{const i=KISAH.findIndex(s=>s.v==='m:'+id);return RS.al.i>=i})());
-const rkPunya=id=>{const m=Object.keys(MISR).find(k=>MISR[k]===id);return misiSudah(m)||id==='garuda'&&misiBuka('simulasi')},rkSyarat=id=>MISB[Object.keys(MISR).find(k=>MISR[k]===id)].n;
+const rkPunya=id=>{const m=Object.keys(MISR).find(k=>MISR[k]===id);return RS.gmb>1||misiSudah(m)||id==='garuda'&&misiBuka('simulasi')},rkSyarat=id=>MISB[Object.keys(MISR).find(k=>MISR[k]===id)].n;
 
 /* ---------- dialog: Kapten Sagara dan Profesor Wira ---------- */
 function misiMenu(){const n='Kapten Sagara · Hanggar RAKSA',L=MISID.filter(misiBuka);if(!L.length)return say(n,'Selamat datang di hanggar! Lima robot ini hanya boleh dinaiki pilot resmi. Ikuti misi ceritamu dulu, nanti aku panggil.'+blS(),[{t:'Siap, Kapten!',p:1}]);
