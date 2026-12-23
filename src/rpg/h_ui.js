@@ -105,7 +105,7 @@ function pHarta(){return `<h3>Peta harta</h3><p class="s">Ada ${CHESTS.length} p
 addEventListener('keydown',e=>{const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
  const tuju={KeyI:'profil',KeyB:'tas',KeyP:'pet',KeyM:'misi'}[e.code];
  if(PANEL){if(e.code==='Tab')return;e.stopImmediatePropagation();if(/^(Enter|Space)$/.test(e.code))return;if(e.code==='Escape'||tuju){e.preventDefault();tuju&&!PANEL.shop&&!jendelaKini().hal.some(h=>h[0]===tuju)?openPanel(tuju):closePanel()}return}
- if((tuju||e.code==='Escape')&&started&&playing&&!dlgOpen&&!B&&$('start').classList.contains('hide')){e.preventDefault();e.stopImmediatePropagation();openPanel(tuju||'menu')}},true);
+ if((tuju||e.code==='Escape')&&started&&playing&&!KKP.on&&!dlgOpen&&!B&&$('start').classList.contains('hide')){e.preventDefault();e.stopImmediatePropagation();openPanel(tuju||'menu')}},true);
 
 /* ---------- layar awal v1.1: kartu profil, avatar, progres misi ---------- */
 function startCard(){const hx=n=>'#'+(n||0).toString(16).padStart(6,'0');const c=CHBY[CHAR]||CHARS[0],l=c.look||{},a=c.c||[l.shirt,l.hat||l.hair||l.pants];
