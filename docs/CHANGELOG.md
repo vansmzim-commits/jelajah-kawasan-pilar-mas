@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.15.0 (23 Desember 2026)
+
+Gerakan bertarung, jalan, dan lari dibuat lebih hidup.
+
+- Pemain sekarang bergerak dengan seluruh tubuh: lutut menekuk, pinggul dan dada berputar, siku melipat, kaki melangkah. Dulu hanya bahu yang bergerak.
+- Setiap jurus dari 18 jurus punya gerakan sendiri, pas dengan saat jurusnya kena. Serangan biasa mengikuti jenis senjata dan berganti-ganti.
+- Gerakan mengikuti keadaan: menghunus senjata di awal, kuda-kuda tiap job, bersiap saat giliran musuh, kena pukul ringan atau berat, menangkis, menghindar, minum, berpikir, lelah saat energi hampir habis, menang, dan kalah.
+- Monster menyerang sesuai serangannya: menerjang, berputar, menghentak tanah, melempar, atau menyembur. Lengan dan sayapnya ikut bergerak.
+- Langkah kaki mengikuti kecepatan, jadi telapak tidak lagi meluncur di tanah. Lengan mengayun, badan condong saat berlari dan miring saat berbelok. Berlaku juga untuk pemain lain yang dekat.
+- Kamera tetap diam selama bertarung dan langkah ke arah lawan tetap pendek.
+
 ## v2.14.0 (23 Desember 2026)
 
 Pertarungan dibuat nyaman di mata.

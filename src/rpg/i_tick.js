@@ -36,7 +36,7 @@ function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTime
 
 /* ---------- pembaruan per bingkai ---------- */
 const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=false,tiredT=0;const lp=new THREE.Vector3();
-function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);benuaTick(dt,t,p);duelTick();tmTick();petTick(dt,t,moving);konserTick(dt,t);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);jauhTick(p);kilauTick(dt);kendaraanTick();if(trainCD>0)trainCD-=dt;
+function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);langkahku(dt,p);benuaTick(dt,t,p);duelTick();tmTick();petTick(dt,t,moving);konserTick(dt,t);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);jauhTick(p);kilauTick(dt);kendaraanTick();if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
   popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;RS.bab=0;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Ikuti <b>panah emas di tanah</b> untuk menemui <b>Kapten Raka</b> dan jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
  if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
@@ -65,7 +65,7 @@ function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t
   if(m.d.boss){g.rotation.y+=Math.sin(t/2000)*dt*0.3;return}
   if(m.wait>0){m.wait-=dt;return}const ex=m.tx-g.position.x,ez=m.tz-g.position.z,el=Math.hypot(ex,ez);
   if(el<0.3){m.wait=1+srnd()*3;for(let k=0;k<6;k++){const a=srnd()*6.28,r=srnd()*m.home,x=m.hx+Math.cos(a)*r,z=m.hz+Math.sin(a)*r;if(!hit(x,z)&&!inPool(x,z)){m.tx=x;m.tz=z;break}}return}
-  const s=Math.min(el,(m.g.userData.float?1.6:1.1)*dt),nx=g.position.x+ex/el*s,nz=g.position.z+ez/el*s;if(hit(nx,nz)){m.tx=g.position.x;m.tz=g.position.z;return}g.position.x=nx;g.position.z=nz;
+  const s=Math.min(el,(m.g.userData.float?1.6:1.1)*dt),nx=g.position.x+ex/el*s,nz=g.position.z+ez/el*s;if(hit(nx,nz)){m.tx=g.position.x;m.tz=g.position.z;return}g.position.x=nx;g.position.z=nz;if(dpl<45)jalanMon(m,t);
   let dd=Math.atan2(ex,ez)-g.rotation.y;dd=Math.atan2(Math.sin(dd),Math.cos(dd));g.rotation.y+=dd*Math.min(1,dt*6)});
  // hiasan bergerak (hanya bila dekat)
  const inK=p.x>KX0-60&&p.z<KZ1+60;
