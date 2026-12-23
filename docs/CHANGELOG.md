@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.5.3 (23 Desember 2026)
+
+- Kalau ada pemain lain yang tidak bisa tersambung karena jaringan, game sekarang memberi tahu: "1 pemain online · 2 tak tersambung". Sebelumnya hanya tertulis "1 pemain online", seolah tidak ada orang lain.
+- Kalau jaringan memblokir multiplayer sama sekali, tertulis "jaringan terblokir".
+
 ## v2.5.2 (23 Desember 2026)
 
 - Kalau pemain memilih sendiri mode grafik Tinggi, ketajaman gambar tidak lagi diturunkan otomatis.

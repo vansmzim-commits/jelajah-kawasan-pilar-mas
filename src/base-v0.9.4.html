@@ -2105,12 +2105,22 @@ $('micBtn').addEventListener('click',async e=>{e.stopPropagation();const b=$('mi
 function voiceVol(){MP.aud.forEach((a,uid)=>{const av=MP.av.get(uid);if(!av||!av.init){a.volume=0.6;return}const d=Math.hypot(av.g.position.x-pl.position.x,av.g.position.z-pl.position.z);a.volume=Math.max(0.08,Math.min(1,1-(d-6)/70))})}
 function mpDots(){for(const a of MP.av.values())if(a.init)dot(a.g.position.x,a.g.position.z,'#f472b6',5,'#ffffff')}
 // Di luar claude.ai (mis. GitHub Pages): sinkron P2P WebRTC lewat Trystero (sinyal relay Nostr publik, tanpa akun/server)
+// Sambungan yang gagal: dulu diam saja dan pemain mengira sedang sendirian. Dicatat 3 menit, hilang begitu orangnya tersambung.
+const GAGAL={orang:new Map(),relay:new Map(),kata:false};
+function mpSaring(){const t=Date.now()-18e4;for(const m of[GAGAL.orang,GAGAL.relay])for(const[k,w]of m)if(w<t)m.delete(k)}
+function mpKet(){mpSaring();if(!MP.ch||!MP.p2p)return'';if(GAGAL.orang.size)return` · ${GAGAL.orang.size} tak tersambung`;return GAGAL.relay.size&&!MP.av.size?' · jaringan terblokir':''}
+function mpGagal(e){const c=e&&e.code;if(c==='peer-connect-failed'&&e.peerId)GAGAL.orang.set(e.peerId,Date.now());else if(c==='relay-failed')GAGAL.relay.set(e.message,Date.now());else return;
+ console.warn('Multiplayer:',e.message);setTimeout(mpOnline,181e3);mpOnline();const k=mpKet();if(!k)return;
+ const p=GAGAL.orang.size?'Ada pemain lain, tetapi jaringan internet menahan sambungannya. Coba pindah WiFi atau data seluler.':'Jaringan ini memblokir multiplayer. Coba pindah WiFi atau data seluler.';
+ mpStatus(p);if(!GAGAL.kata&&started){GAGAL.kata=true;toast('Belum bisa bertemu pemain lain',p)}}
+function mpPulih(id){GAGAL.relay.clear();if(id)GAGAL.orang.delete(id);if(!mpKet())mpStatus('Tersambung. Semua pemain otomatis masuk dunia yang sama.');mpOnline()}
 async function p2pRoom(){const T=await import('./trystero.js'),APP='vansmzim-commits/jelajah-kawasan-pilar-mas';
  const mk=name=>{const r=T.joinRoom({appId:APP,identity:'none',maxUsers:30},'room-'+name),st=r.makeUserState('p',{}),peers=new Map(),subs=[];let mine={};
   const snap=()=>[{peer:'me',sameTab:true,kind:'viewer',presence:mine},...[...peers].map(([k,v])=>({peer:k,sameTab:false,kind:'viewer',presence:v}))];
   const fire=()=>{const p=snap();subs.forEach(f=>{try{f({peers:p})}catch(e){console.warn(e)}})};
   st.onChange((v,c)=>{if(!c||c.self)return;if(c.removed||c.online===false||!v||typeof v!=='object')peers.delete(c.userId);else peers.set(c.userId,v);fire()});
   if(r.onUserLeave)r.onUserLeave(c=>{if(c&&peers.delete(c.userId))fire()});
+  if(r.onError)r.onError(mpGagal);if(r.onPeerJoin)r.onPeerJoin(c=>mpPulih(c&&c.peerId));
   const ca=r.makeAction('chat');let mic=null;
   r.onUserJoin(c=>{if(mic&&c)r.addStream(mic,{target:c.userId}).catch(()=>{})});
   return{presence:p=>{mine=Object.assign({},mine,p);return Promise.resolve(st.set(mine))},peers:snap,

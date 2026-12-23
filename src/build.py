@@ -113,7 +113,7 @@ R(" {const d=Math.hypot(p.x-CAT.g.position.x"," if(PET_ON&&CATON){const d=Math.h
 R("const mpStatus=t=>{$('mpst').textContent=t};","const mpStatus=t=>{$('mpst').textContent=t;const sv=$('srv');if(sv)sv.classList.toggle('off',/belum bisa|Gagal|terputus/.test(t))};")
 R("MP.code=cleanCode(localStorage.getItem('pilarmas-room'))","MP.code='' /* v1.1: satu server untuk semua pemain */")
 R("$('rcode').addEventListener('change',","if(0)$('rcode').addEventListener('change',")
-R("el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online · room ${MP.code||'umum'}`:''}","el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online`:'';const sc=$('scount'),sv=$('srv');if(sc)sc.textContent=MP.ch?`👥 ${MP.av.size+1} online`:'–';if(sv)sv.classList.toggle('on',!!MP.ch)}")
+R("el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online · room ${MP.code||'umum'}`:''}","el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online${mpKet()}`:'';const sc=$('scount'),sv=$('srv');if(sc)sc.textContent=MP.ch?`👥 ${MP.av.size+1} online`:'–';if(sv)sv.classList.toggle('on',!!MP.ch)}")
 R("mpStatus('Masuk room “'+(code||'umum')+'”…')","mpStatus('Menyambungkan ke server…')")
 R("mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka link game ini dengan kode room yang sama akan muncul di dunia yang sama'+(MP.p2p?' (butuh beberapa detik untuk saling menemukan).':'.'))","mpStatus('Tersambung. Semua pemain otomatis masuk dunia yang sama'+(MP.p2p?' (teman muncul dalam beberapa detik).':'.'))")
 R("var PET_ON=true;",open(D+'/akun.js').read()+"\nvar PET_ON=true;")
