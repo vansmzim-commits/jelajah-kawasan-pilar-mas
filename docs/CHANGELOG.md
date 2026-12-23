@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.6.0
+
+Server main bareng untuk ratusan pemain.
+
+- Server khusus (`src/main-server`): semua pemain di satu dunia, maksimal 500 online. Tiap HP hanya dikirimi pemain di sekitarnya, ditambah lawan duel dan teman yang melawan musuh yang sama.
+- Jumlah pemain lain yang digambar mengikuti mode grafik: Ringan 14, Normal 22, Tinggi 32. Angka "online" tetap menghitung semua pemain.
+- Suara mikrofon tersambung langsung ke paling banyak 6 pemain terdekat.
+- Kalau sambungan putus, game menyambung lagi sendiri. Kalau server mati atau penuh, game memakai cara lama (HP ke HP, maksimal 30 pemain) dan kembali ke server saat sudah menyala.
+- Alamat server ada di `game/server.json`. Selama `url` kosong, game memakai cara lama.
+
 ## v2.5.2 (23 Desember 2026)
 
 - Kalau pemain memilih sendiri mode grafik Tinggi, ketajaman gambar tidak lagi diturunkan otomatis.

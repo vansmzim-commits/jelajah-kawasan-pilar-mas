@@ -7,7 +7,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.5.2',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.6.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -316,7 +316,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.5.2 · Belanja memakai koin</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.6.0 · Belanja memakai koin</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -2549,7 +2549,7 @@ try{MP.nick=cleanNick(localStorage.getItem('pilarmas-nama'));MP.code='' /* v1.1:
 if(!MP.nick){MP.nick='Pemain '+(10+Math.floor(Math.random()*90));try{localStorage.setItem('pilarmas-nama',MP.nick)}catch(e){}}
 $('nick').value=MP.nick;$('rcode').value=MP.code;
 const mpStatus=t=>{$('mpst').textContent=t;const sv=$('srv');if(sv)sv.classList.toggle('off',/belum bisa|Gagal|terputus/.test(t))};
-function mpOnline(){const el=$('online');el.classList.toggle('on',!!MP.ch);el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online`:'';const sc=$('scount'),sv=$('srv');if(sc)sc.textContent=MP.ch?`👥 ${MP.av.size+1} online`:'–';if(sv)sv.classList.toggle('on',!!MP.ch)}
+function mpOnline(){const el=$('online'),n=MP.ch&&MP.ch.total?MP.ch.total():MP.av.size+1;el.classList.toggle('on',!!MP.ch);el.textContent=MP.ch?`👥 ${n} pemain online`:'';const sc=$('scount'),sv=$('srv');if(sc)sc.textContent=MP.ch?`👥 ${n} online`:'–';if(sv)sv.classList.toggle('on',!!MP.ch)}
 function mpSend(force){if(!MP.ch)return;const now=performance.now();if(!force&&now-MP.last<80)return;
  const p=pl.position,r2=v=>Math.round(v*100)/100;
  const s={n:MP.nick||'Pemain',c:CHAR,p:[r2(p.x),r2(p.y),r2(p.z)],r:r2(pl.rotation.y),a:MYAN,s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0,x:window.__job?window.__job():'',k:DRIVE?MOBIL.indexOf(MBL):0};
@@ -2638,6 +2638,67 @@ $('micBtn').addEventListener('click',async e=>{e.stopPropagation();const b=$('mi
  const tr=MP.mic.getAudioTracks()[0],on=!tr.enabled;MP.mic.getAudioTracks().forEach(t=>t.enabled=on);b.classList.toggle('on',on);b.textContent=on?'🎤 Mic ON':'🔇 Mic OFF'});
 function voiceVol(){MP.aud.forEach((a,uid)=>{const av=MP.av.get(uid);if(!av||!av.init){a.volume=0.6;return}const d=Math.hypot(av.g.position.x-pl.position.x,av.g.position.z-pl.position.z);a.volume=Math.max(0.08,Math.min(1,1-(d-6)/70))})}
 function mpDots(){for(const a of MP.av.values())if(a.init)dot(a.g.position.x,a.g.position.z,'#f472b6',5,'#ffffff')}
+/* ---------- server main bareng (src/main-server) ----------
+   Alamatnya dibaca dari server.json, jadi server bisa dinyalakan, dipindah, atau dimatikan tanpa merilis game.
+   url kosong, server mati, atau penuh: kembali ke cara lama, HP langsung ke HP (p2pRoom). */
+const SRVL=['s','d','w','f','u','k']; // keadaan yang sering berubah; isian lain dianggap penampilan
+function srvSambung(url){return new Promise((ok,no)=>{let ws;try{ws=new WebSocket(url)}catch(e){return no(e)}
+ const t=setTimeout(()=>{ws.onclose=null;ws.close();no(new Error('lama'))},8000);
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.i){clearTimeout(t);ws.onclose=ws.onmessage=null;ok({ws,id:m.i})}};
+ ws.onclose=()=>{clearTimeout(t);no(new Error('ditolak'))}})}
+function srvKanal(url,awal){let ws=null,id=0,mine={},kirimP='',kirimL='',kirimH='',tm=0,akhir=0,total=1,tutup=false,ulang=0,maks=0,mic=null,onS=null;
+ const peers=new Map(),subs=[],chat=[],pcs=new Map();
+ const snap=()=>[{peer:'me',sameTab:true,kind:'viewer',presence:mine},...[...peers].filter(([,v])=>v.p&&v.c).map(([k,v])=>({peer:k,sameTab:false,kind:'viewer',presence:v}))];
+ const fire=()=>{const p=snap();subs.forEach(f=>{try{f({peers:p})}catch(e){console.warn(e)}})};
+ const kirim=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
+ const lihat=()=>window.__lihat?window.__lihat():20;
+ // hanya bagian yang berubah yang dikirim; posisi paling cepat tiap 110 ms, kejadian penting tiap 50 ms
+ const dorong=()=>{tm=0;if(!ws||ws.readyState!==1||!mine.p)return;const o={},L={},H={};let n=0;
+  for(const k in mine)if(!/^[pra]$/.test(k))(SRVL.includes(k)?L:H)[k]=mine[k];
+  const P=[...mine.p,mine.r,mine.a],a=JSON.stringify(P),b=JSON.stringify(L),c=JSON.stringify(H);
+  if(a!==kirimP){kirimP=a;o.p=P;n=1}if(b!==kirimL){kirimL=b;o.L=L;n=1}if(c!==kirimH){kirimH=c;o.H=H;n=1}
+  if(maks!==lihat()){o.m=maks=lihat();n=1}if(n){akhir=performance.now();kirim(o)}};
+ const jadwal=penting=>{const j=Math.max(0,(penting?50:110)-(performance.now()-akhir));if(tm){if(!penting)return;clearTimeout(tm)}tm=setTimeout(dorong,j)};
+ const pasang=s=>{ws=s.ws;id=s.id;kirimP=kirimL=kirimH='';maks=0;ulang=0;ws.onmessage=terima;ws.onclose=putus;dorong()};
+ const terima=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+  if(m.u){total=m.o;for(const[k,P,L,H]of m.u){const v=Object.assign({},peers.get(k));if(P){v.p=P.slice(0,3);v.r=P[3];v.a=P[4]}if(L)Object.assign(v,L);if(H)Object.assign(v,H);peers.set(k,v)}
+   for(const k of m.x||[])peers.delete(k);fire()}
+  if(m.c)chat.forEach(f=>f(m.c));if(m.v)suaraTerima(m.v[0],m.v[1])};
+ const putus=()=>{ws=null;peers.clear();total=1;[...pcs.keys()].forEach(k=>suaraTutup(k));if(tutup)return;fire();mpStatus('Multiplayer terputus, menyambung lagi…');
+  const lagi=()=>{if(tutup)return;srvSambung(url).then(s=>{if(tutup)return s.ws.close();pasang(s);mpStatus('Tersambung. Semua pemain otomatis masuk dunia yang sama.')}).catch(coba)},
+   coba=()=>{setTimeout(lagi,Math.min(15000,1000*2**ulang++)*(.6+Math.random()*.8))};coba()};
+ /* Suara: HP yang mikrofonnya menyala menyambung langsung ke paling banyak 6 pemain terdekat. */
+ const jarak=k=>{const v=peers.get(k);return v&&v.p&&mine.p?Math.hypot(v.p[0]-mine.p[0],v.p[2]-mine.p[2]):1e9};
+ function suaraTutup(k,kabari){const s=pcs.get(k);if(!s)return;pcs.delete(k);s.pc.close();if(kabari)kirim({v:[k,{x:1}]});const a=MP.aud.get(k);if(a){a.remove();MP.aud.delete(k)}}
+ function suaraBuka(k){let s=pcs.get(k);if(s)return s;const pc=new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]});
+  s={pc,buat:false,abai:false};pcs.set(k,s);
+  pc.onnegotiationneeded=async()=>{try{s.buat=true;await pc.setLocalDescription();kirim({v:[k,{d:pc.localDescription.type,s:pc.localDescription.sdp}]})}catch(e){}finally{s.buat=false}};
+  pc.onicecandidate=e=>{if(e.candidate)kirim({v:[k,{k:e.candidate.toJSON()}]})};
+  pc.ontrack=e=>onS&&onS(e.streams[0]||new MediaStream([e.track]),k);
+  pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed')suaraTutup(k,true)};
+  if(mic)mic.getTracks().forEach(t=>pc.addTrack(t,mic));return s}
+ async function suaraTerima(k,m){if(m.x)return suaraTutup(k);if(!pcs.has(k)&&(m.d!=='offer'||pcs.size>=12))return;const s=suaraBuka(k),pc=s.pc;
+  try{if(m.d){const tabrak=m.d==='offer'&&(s.buat||pc.signalingState!=='stable');s.abai=tabrak&&id<k;if(s.abai)return;
+    await pc.setRemoteDescription({type:m.d,sdp:m.s});if(m.d==='offer'){await pc.setLocalDescription();kirim({v:[k,{d:pc.localDescription.type,s:pc.localDescription.sdp}]})}}
+   else if(m.k)try{await pc.addIceCandidate(m.k)}catch(e){if(!s.abai)throw e}}catch(e){console.warn('suara',e)}}
+ const suaraCek=()=>{for(const k of[...pcs.keys()])if(jarak(k)>85)suaraTutup(k,true);
+  if(mic&&ws)[...peers.keys()].map(k=>[jarak(k),k]).filter(q=>q[0]<65).sort((a,b)=>a[0]-b[0]).slice(0,6).forEach(q=>{if(pcs.size<6)suaraBuka(q[1])})};
+ const iv=setInterval(()=>{suaraCek();if(maks!==lihat())jadwal()},2000);
+ pasang(awal);
+ return{total:()=>total,peers:snap,
+  presence:p=>{const l=mine;mine=Object.assign({},mine,p);let penting=!l.p;for(const k of SRVL)if(JSON.stringify(l[k])!==JSON.stringify(mine[k]))penting=true;jadwal(penting);return Promise.resolve()},
+  sendChat:d=>kirim({c:d}),onChat:f=>{chat.push(f);return()=>{const i=chat.indexOf(f);if(i>=0)chat.splice(i,1)}},
+  addMic:m=>{mic=m;pcs.forEach(s=>m.getTracks().forEach(t=>s.pc.addTrack(t,m)));suaraCek()},onStream:f=>{onS=f;return()=>{onS=null}},
+  onPeers:f=>{subs.push(f);setTimeout(fire,0);return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}},
+  leave:()=>{tutup=true;clearInterval(iv);clearTimeout(tm);[...pcs.keys()].forEach(k=>suaraTutup(k));if(ws)ws.close();return Promise.resolve()}}}
+async function mainRoom(){let url='',p2p=null,jaga=0;
+ try{const r=await fetch('server.json?t='+Date.now(),{cache:'no-store'});if(r.ok)url=String((await r.json()).url||'')}catch(e){}
+ if(!/^wss:\/\/|^ws:\/\/localhost[:/]/.test(url))return p2pRoom();
+ // selama memakai cara lama, server dicoba lagi tiap 30-45 detik supaya semua kembali ke satu dunia (tidak saat bertarung atau berduel)
+ const pantau=()=>{clearTimeout(jaga);jaga=setTimeout(async()=>{const u=window.__duel&&window.__duel();if(window.__fp&&window.__fp()||u&&(u.s===1||u.s===2))return pantau();
+  try{(await srvSambung(url)).ws.close();mpJoin()}catch(e){pantau()}},30000+Math.random()*15000)};
+ return{join:async n=>{for(let i=0;i<2;i++)try{return srvKanal(url,await srvSambung(url))}catch(e){}
+  p2p=p2p||await p2pRoom();pantau();return p2p.join(n)}}}
 // Di luar claude.ai (mis. GitHub Pages): sinkron P2P WebRTC lewat Trystero (sinyal relay Nostr publik, tanpa akun/server)
 async function p2pRoom(){const T=await import('./trystero.js'),APP='vansmzim-commits/jelajah-kawasan-pilar-mas';
  const mk=name=>{const r=T.joinRoom({appId:APP,identity:'none',maxUsers:30},'room-'+name),st=r.makeUserState('p',{}),peers=new Map(),subs=[];let mine={};
@@ -2653,7 +2714,7 @@ async function p2pRoom(){const T=await import('./trystero.js'),APP='vansmzim-com
    onPeers:f=>{subs.push(f);setTimeout(fire,0);return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}},leave:()=>Promise.resolve(r.leave())}};
  return{join:async n=>mk(n)}}
 (async()=>{let C=null;for(let i=0;i<40&&!C;i++){if(window.claude&&typeof window.claude.use==='function')C=window.claude;else await new Promise(r=>setTimeout(r,100))}
- if(!C){if(!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)){try{$('micBtn').classList.add('show');MP.room=await p2pRoom();MP.p2p=true;mpJoin();return}catch(e){console.warn('P2P gagal',e)}}
+ if(!C){if(!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)){try{$('micBtn').classList.add('show');MP.room=await mainRoom();MP.p2p=true;mpJoin();return}catch(e){console.warn('P2P gagal',e)}}
   mpStatus('Multiplayer belum bisa tersambung di sini. Main sendiri tetap bisa.');return}
  let room=null;try{room=await C.use('room')}catch(e){}
  if(!room){mpStatus('Multiplayer belum bisa tersambung di akun ini. Main sendiri tetap bisa.');return}
@@ -5043,6 +5104,8 @@ function kilauTick(dt){ptkUpdate(dt);pitaUpdate(dt);if(LAMPU){lampuT+=dt;LAMPU.i
 let ukL=0;function ukurLaju(){const n=performance.now(),d=n-ukL;ukL=n;if(!playing||d>600||document.hidden){return}if((ukT+=d)<0)return;ukN++;if(ukT<4000)return;const fps=ukN*1000/ukT;ukT=ukN=0;if(fps>=27||GFX.p&&GFX.g)return;// pilihan Tinggi milik pemain tidak pernah dikurangi
  const bawah=GFX.r?.65:.75;if(skala>bawah){skala=Math.max(bawah,skala-.15);setSkala();return}
  if(GFX.p||GFX.r)return;if(GFX.g){GFX.g=0;GFX.e=0}else GFX.r=1;skala=1;ukT=-3000;simpanGfx();terapGfx();toast('Grafik diringankan','Supaya lancar di HP ini. Bisa diubah di 🎒 Tas, bagian Pengaturan.')}
+// banyaknya pemain lain yang digambar mengikuti mode grafik (dipakai src/server_main.js)
+window.__lihat=()=>GFX.r?14:GFX.g?32:22;
 
 /* =====================================================================
    BOSS SARANG v1.3 — tingkatan boss di lokasi berbeda + mode PARTY
