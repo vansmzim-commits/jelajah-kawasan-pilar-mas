@@ -99,7 +99,7 @@ function petHud(){const P=petP(),s=petS();PH.style.display=PET_ON?'':'none';PH.i
 {const st=document.createElement('style');st.textContent=`#petHud{order:5;font-size:11px;margin-top:4px;color:#fde68a;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#petHud .lo{color:#fca5a5}#petHud .nm{color:#fff}
 #rideBtn{position:fixed;color:#fff;cursor:pointer;display:none!important;background:linear-gradient(135deg,#7c3aed,#db2777)!important;border-color:#fbcfe8!important}#rideBtn.show{display:flex!important}
 body:not(.touch) #rideBtn{right:12px!important;top:420px!important}body.touch #rideBtn{top:124px;right:408px}
-@media (orientation:portrait){body.touch #rideBtn{top:460px!important;right:12px!important}}
+@media (orientation:portrait){body.touch #rideBtn{top:180px!important;right:68px!important}}
 @media (max-height:430px){#petHud{font-size:10px;margin-top:2px}body.touch #rideBtn{top:56px!important;right:124px!important;width:40px!important;height:40px!important}}
 body.inbattle #rideBtn{display:none!important}`;document.head.appendChild(st)}
 const RB=document.createElement('button');RB.id='rideBtn';RB.type='button';RB.className='card ibtn';RB.innerHTML='<i>🐴</i><span>Naik</span>';document.body.appendChild(RB);

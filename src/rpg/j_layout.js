@@ -40,7 +40,8 @@ body.touch #mm{width:132px!important;height:104px!important}
  #joy{width:112px!important;height:112px!important;bottom:16px!important;left:18px!important}#knob{width:48px!important;height:48px!important;margin:-24px 0 0 -24px!important}
  #run{bottom:16px!important}#talk{bottom:16px!important;width:62px!important;height:62px!important}#jump{bottom:88px!important}
  #dlg{bottom:8px!important;max-height:72vh}#chat{bottom:12px!important;left:150px!important;width:min(300px,calc(100vw - 420px))!important}}
-
+/* jendela komputer pendek: Naik dan Api pindah ke kolom kedua */
+@media (max-height:520px){body:not(.touch) #rideBtn{top:156px!important;right:112px!important}body:not(.touch) #apiBtn{top:200px!important;right:112px!important}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #fsBtn{position:fixed;color:#fff;cursor:pointer}
 body:not(.touch) #fsBtn{display:none!important}

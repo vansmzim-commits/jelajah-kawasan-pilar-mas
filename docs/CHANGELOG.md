@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.8.1 (23 Desember 2026)
+
+- Di HP kecil yang dipegang tegak, tombol Naik pet tidak lagi menutupi tombol lompat.
+- Di jendela komputer yang pendek, tombol Naik dan Api pindah ke kolom kedua supaya tidak keluar layar.
+
 ## v2.8.0 (23 Desember 2026)
 
 Naga Limbah jadi tunggangan terbang khusus GM.
