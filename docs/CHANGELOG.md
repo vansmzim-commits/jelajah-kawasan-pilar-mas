@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.8.1 (23 Desember 2026)
+
+- Masuk akun di level maksimal tidak lagi mengganti progres perangkat diam-diam. Kalau level dan XP sama tetapi isinya berbeda, pemain memilih progres mana yang dipakai.
+- Kalau sesi akun berakhir saat bermain, muncul pemberitahuan bahwa progres hanya tersimpan di perangkat ini.
+
 ## v2.8.0 (23 Desember 2026)
 
 Naga Limbah jadi tunggangan terbang khusus GM.
