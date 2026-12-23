@@ -243,11 +243,11 @@ function fWin(){if(!B||B.over)return;const m=B.m,d=m.d;B.over=true;B.busy=true;b
  B.mins.forEach(o=>{if(!o.dead){o.dead=true;o.a={k:'die',t:0}}});
  const b0=B;setTimeout0(1.7,()=>{if(B!==b0)return;let xp=d.xp,k=d.koin;const ex=[],pn=[...B.pt.values()].filter(o=>!o.npc&&o.d>0).length,sl=d.train?1:susutLv(d);if(d.boss&&!d.tier&&RS.st.boss>0){xp=Math.round(xp*0.5);k=Math.round(k*0.5)}
   if(d.tier){const key='b_'+m.t;if(RS.st[key]>0){xp=Math.round(xp*0.6);k=Math.round(k*0.6)}RS.st[key]=(RS.st[key]||0)+1;if(!d.ket){RS.pot.besar++;ex.push('⚗️ Ramuan Besar')}}
-  if(pn&&!d.train){const b=Math.min(50,pn*25);xp=Math.round(xp*(1+b/100));RS.st.party=(RS.st.party||0)+1;ex.push(`🤝 Bonus party +${b}% XP`)}
+  if(pn&&!d.train){const b=Math.min(50,pn*25);xp=Math.round(xp*(1+b/100));RS.st.party=(RS.st.party||0)+1;ex.push(`🤝 Bonus party +${b}% XP`);tmMenang(ex)}
   if(sl<1){xp=Math.max(1,Math.round(xp*sl));k=Math.round(k*sl);ex.push('📉 Monster terlalu lemah untuk levelmu')}
   if(d.train){if(trainCD>0)xp=1;trainCD=60}
   if(!d.train){RS.st.mon++;daily('mon');if(Math.random()<(d.boss?1:0.15)){RS.pot.kecil++;ex.push('🧪 Ramuan Kecil')}}
-  if(!d.train)menangLagi(m,ex);
+  if(d.train)kisahEv('bunuh',m.t);else menangLagi(m,ex); // boneka tidak memberi hadiah monster, tapi tetap dihitung untuk misi latihan
   if(d.boss&&!d.tier){RS.st.boss++;if(!RS.cos.includes('jubah')){RS.cos.push('jubah');RS.cosOn.push('jubah');cosRefresh();ex.push('🦸 Jubah Pahlawan')}}
   m.dead=true;m.rs=d.ket?150:d.tier?240:d.boss?180:d.train?1.5:45;const ptn=[...B.pt.values()].map(o=>esc(o.n));
   $('bRes').innerHTML=`<h2>${d.boss?'🏆 Kemenangan Besar!':'🎉 Menang!'}</h2><p><b>${m.name}</b> berhasil dibersihkan!${ptn.length?`<br>👥 Bersama: <b>${ptn.join(', ')}</b>`:''}</p><div class="rw"><span>✨ +${xp} XP</span>${k?`<span>🪙 +${k} koin</span>`:''}${ex.map(x=>`<span>${x}</span>`).join('')}</div><div class="tip">💡 ${d.tip}</div><button type="button" id="bOk">Lanjut</button>`;

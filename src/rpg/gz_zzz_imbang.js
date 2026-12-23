@@ -45,7 +45,7 @@ const tempatM=m=>m.t==='raja'?'Arena Ksatria':m.lair?m.lair.nm:m.zone?m.zone.nm:
 const temanOn=()=>typeof MP!=='undefined'&&MP.av?MP.av.size:0;
 let pgT=-1e9;
 function panggil(m){const n=temanOn();if(!MP||!MP.ch||!n)return toast('Belum ada pemain lain','Ajak temanmu membuka game ini, atau pakai Ksatria Bantuan');if(performance.now()-pgT<20000)return toast('Panggilan sudah dikirim 📣','Tunggu temanmu datang ya');pgT=performance.now();
- const d={n:MP.nick||'Pemain',t:`📣 Ayo bantu aku lawan ${m.name} (Lv ${m.d.lv}) di ${tempatM(m)}!`.slice(0,120)};chatAdd(d.n+' (kamu)',d.t);if(MP.ch.sendChat)MP.ch.sendChat(d);else if(MP.ch.emit)MP.ch.emit('chat',d).catch(()=>{});toast('Panggilan terkirim 📣','Kalau temanmu sudah datang, mulai bertarung bersama')}
+ const d={n:MP.nick||'Pemain',t:`📣 Ayo bantu aku lawan ${m.name} (Lv ${m.d.lv}) di ${tempatM(m)}!`.slice(0,120)};chatAdd(d.n+' (kamu)',d.t);if(MP.ch.sendChat)MP.ch.sendChat(d);else if(MP.ch.emit)MP.ch.emit('chat',d).catch(()=>{});tmPanggil(m,true);toast('Panggilan terkirim 📣','Kalau temanmu sudah datang, mulai bertarung bersama')}
 function ajakan(m){const d=m.d,n=d.party-1,h=biayaB(m),on=temanOn(),mau=k=>RS.koin>=h*k,mulai=k=>{if(!mau(k)||B||m.dead)return;RS.koin-=h*k;rsave(true);hudR();battle(m,true,k)};
  const op=[];const jm=mau(n)?n:mau(1)?1:0;if(jm)op.push({t:`🛡️ Ajak ${jm} bantuan ${h?'🪙'+h*jm:'(gratis)'}`,p:1,f:()=>mulai(jm)});
  op.push({t:'📣 Panggil teman',p:!jm,f:()=>panggil(m)},{t:'⚔️ Lawan sendiri',f:()=>battle(m,true)},{t:'Nanti'});

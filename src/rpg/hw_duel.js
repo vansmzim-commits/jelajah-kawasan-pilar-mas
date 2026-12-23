@@ -49,7 +49,7 @@ const RINGS=[[-38,124.5],[-21,124.5],[-4,124.5]];
 const PAPAND={name:'Gelanggang Duel',verb:'Cari lawan di ',btn:'DUEL',talk(){openPanel('duel')}};
 // dipanggil dari rpgNearF hanya bila tidak ada hal lain di dekat pemain
 function duelNear(p){let best=null,bd_=3;if(DU.out&&DU.out.s===1)return null;
- for(const a of MP.av.values()){const s=a.tgt;if(!a.init||!a.g.visible||!s||!duBaca(a).i||duBaca(a).s===2)continue;const d=Math.hypot(a.g.position.x-p.x,a.g.position.z-p.z);if(d<bd_){bd_=d;best=a.dn_||(a.dn_={name:a.nick,verb:'Ajak duel ',btn:'DUEL',talk(){duelMenu(a)}})}}
+ for(const a of MP.av.values()){const s=a.tgt;if(!a.init||!a.g.visible||!s||!duBaca(a).i||duBaca(a).s===2)continue;const d=Math.hypot(a.g.position.x-p.x,a.g.position.z-p.z);if(d<bd_){bd_=d;best=a.dn_||(a.dn_={name:a.nick,verb:'Ajak ',btn:'AJAK',talk(){duelMenu(a)}})}}
  if(!best&&Math.hypot(RINGS[1][0]-p.x,RINGS[1][1]-7.6-p.z)<3)best=PAPAND;return best}
 
 /* ---------- ajakan ---------- */
@@ -65,8 +65,8 @@ body.inbattle #duc,body.tl #duc{display:none!important}#bui.duel #bE em{backgrou
 function kartuD(judul,isi,opsi){DC.innerHTML=`<b>${judul}</b><small>${isi}</small><div class="tm"><i></i></div><div class="bt2"></div>`;const bx=DC.querySelector('.bt2');opsi.forEach(([t,f,y])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(y)b.className='y';b.addEventListener('click',e=>{e.stopPropagation();SFX.click();f()});bx.appendChild(b)});DC.classList.add('on')}
 const kartuTutup=()=>DC.classList.remove('on');
 const kartuSisa=(s)=>{const i=DC.querySelector('.tm i');if(i)i.style.width=Math.max(0,s/DBATAS*100)+'%'};
-function duelMenu(a){const u=duBaca(a),n=esc(a.nick);
- say('⚔️ '+a.nick+' · Lv '+u.l,`Ajak <b>${n}</b> duel persahabatan?<br><small>Kekuatan kalian dibuat <b>sama</b>, jadi level tidak berpengaruh. Yang kalah tidak kehilangan apa-apa.</small>`,[{t:'⚔️ Tantang!',p:1,f:()=>duelAjak(u.i)},{t:'👋 Sapa saja',f:wave},{t:'Nanti'}])}
+function duelMenu(a){const u=duBaca(a),n=esc(a.nick),v=tmBaca(a),tm=v.i&&v.i!==RS.tm.id&&!tmTeman(v.i)?[{t:TM.minta.has(v.i)?'👫 Terima jadi teman':'👫 Jadi teman',f:()=>tmMinta(v.i)}]:[];
+ say((tmTeman(v.i)?'👫 ':'⚔️ ')+a.nick+' · Lv '+u.l,`Ajak <b>${n}</b> duel persahabatan?<br><small>Kekuatan kalian dibuat <b>sama</b>, jadi level tidak berpengaruh. Yang kalah tidak kehilangan apa-apa.</small>`,[{t:'⚔️ Tantang!',p:1,f:()=>duelAjak(u.i)},...tm,{t:'👋 Sapa saja',f:wave},{t:'Nanti'}])}
 function duelAjak(id){const a=duCari(id),u=duBaca(a);if(!a)return toast('Pemain sudah keluar','Coba ajak pemain lain');if(!duBebas())return toast('Belum bisa duel','Turun dari kendaraan atau selesaikan kegiatanmu dulu');if(DU.out&&DU.out.s===1)return;
  if(u.b===2){SFX.fail();return toast(a.nick+' sedang tidak menerima duel','Coba ajak pemain lain')}if(u.b===1&&DU.last!==id){SFX.fail();return toast(a.nick+' sedang sibuk','Coba lagi sebentar lagi')}
  // ring terakhir = yang belum dipakai pasangan lain

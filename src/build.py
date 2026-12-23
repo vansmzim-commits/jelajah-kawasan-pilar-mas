@@ -9,7 +9,7 @@ def R(old,new,cnt=1):
     n=src.count(old)
     assert n==cnt,(n,old[:80])
     src=src.replace(old,new)
-R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0,x:window.__job?window.__job():'',k:DRIVE?MOBIL.indexOf(MBL):0};")
+R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0,x:window.__job?window.__job():'',b:window.__teman?window.__teman():0,k:DRIVE?MOBIL.indexOf(MBL):0,g:window.__ngk?window.__ngk():0};")
 R("  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}","  rpgAv&&rpgAv(a,dt,t,sp);\n  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}")
 R("const $=id=>document.getElementById(id);","const $=id=>document.getElementById(id);\nvar rpgEv,rpgTick,rpgAv,rpgStudio,rpgLepas,rpgNear,rpgMM,rpgCanRun,rpgSpd,rpgPanelOpen,rpgBusy,rpgSky,MMO=[0,0]; // kait sistem RPG (diisi di bawah)")
 R("[440,945,750,1073]]; //","[440,945,750,1073],[790,338,1045,640],[892,628,912,656],[598,-325,1249,327],[908,320,928,345]]; // + Kota Petualang & jembatannya, Dunia Seberang & jalan gerbang utaranya;")
@@ -43,6 +43,7 @@ R("const v=C.G.localToWorld(new THREE.Vector3(0.4,0,-1.35)),g=human({shirt:0x1b1
 R("g.rotation.y=-14*Math.PI/180;scene.add(g);","g.rotation.y=arahG(C.G);scene.add(g);")
 R("const RANI=(()=>","const arahG=G=>{const d=new THREE.Vector3(0,0,1).transformDirection(G.matrixWorld);return Math.atan2(d.x,d.z)};\nconst RANI=(()=>")
 R("if(d<2.4&&d<best){best=d;near=CAT}","if(d<2.4&&!near){best=2.4;near=CAT}")  # peliharaan yang mengikuti pemain tidak merebut tombol dari pedagang atau warga
+R("dot(a.g.position.x,a.g.position.z,'#f472b6',5,'#ffffff')","dot(a.g.position.x,a.g.position.z,a.tm?'#22c55e':'#f472b6',a.tm?6:5,'#ffffff')")  # teman = titik hijau
 # Logo 3D Pilar Mas (v2.3.1): papan digambar kanvas dulu, lalu diganti gambar logo begitu selesai dimuat
 R("const ledTex=cv(1024,96,","""const logoPM=(()=>{const W=900,H=336,siap=[];let tex=null;
  const pasang=([m,w])=>{const g=new THREE.PlaneGeometry(w,w*H/W),mt=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:0.1});m.geometry=g;m.material=mt;const b=new THREE.Mesh(g,mt);b.rotation.y=Math.PI;b.position.z=-0.04;m.add(b)};
@@ -99,6 +100,14 @@ R("v0.9.4 · gerbang tengah, peta baru, helikopter","v1.0.0 · Kota Petualang & 
 R("<p>Keliling kawasan, temui warga tiap divisi, dan selesaikan misinya untuk jadi Duta Pilar Mas.</p>","<p>Keliling kawasan, temui warga tiap divisi, dan selesaikan misinya untuk jadi Duta Pilar Mas.</p>\n<p style=\"color:#ffe08a;font-weight:800\">⚔️ BARU: Kota Petualang! Naik level, kumpulkan bintang, beli senjata & armor, dan bersihkan monster sampah.</p>")
 R("refresh();requestAnimationFrame(loop);\n",rpg+"refresh();requestAnimationFrame(loop);\n")
 assert src.count('jajan, dan naik mobil. Bisa')==1;src=src.replace('jajan, dan naik mobil. Bisa','jajan, naik mobil, lalu jadi ksatria di Kota Petualang: naik level, beli senjata dan zirah, lawan monster sampah lewat kuis, dan buka peti harta. Bisa')
+# v2.8: naga terbang GM (src/rpg/hz_zterbang.js)
+R("swim=!FLY&&inPool(p.x,p.z);","swim=!FLY&&!window.__terbang&&inPool(p.x,p.z);")
+R("if(!hit(p.x+vx,p.z,p.y))p.x+=vx;if(!hit(p.x,p.z+vz,p.y))p.z+=vz;","const hl=window.__terbang||hit;if(!hl(p.x+vx,p.z,p.y))p.x+=vx;if(!hl(p.x,p.z+vz,p.y))p.z+=vz;")
+R("  if(!FLY){const g0=groundAt(","  if(!FLY&&!window.__terbang){const g0=groundAt(")
+R("FLY?17:10","FLY?17:window.__camJ||10",2)
+R("camO.set(p.x,p.y+1.6,p.z);","camO.set(p.x,p.y+1.6+(window.__camY||0),p.z);")
+R("p.y+1.6+Math.sin(pitch)*camD","p.y+1.6+(window.__camY||0)+Math.sin(pitch)*camD")
+R("cam.lookAt(p.x,p.y+1.6,p.z)}","cam.lookAt(p.x,p.y+1.6+(window.__camY||0),p.z)}")
 R("last=t;if(playing)clock+=dt;","last=t;rpgLepas&&rpgLepas();if(rpgStudio&&rpgStudio(dt,t))return;if(playing)clock+=dt;")
 R("a.lb=label(nick,c.n,2.4)","a.lb=label(nick,c.lb||c.n,2.4)")
 sys.path.insert(0,D);import start_ui;src=start_ui.apply(src)
