@@ -17,9 +17,10 @@ R("[440,945,750,1073]]; //","[440,945,750,1073],[790,338,1045,640],[892,628,912,
 # ---------- v2.3: tata letak kawasan (src/tata.js) ----------
 import re
 R("for(let i=0;i<POLY.length;i++){const A=POLY[i],B=POLY[(i+1)%POLY.length];if(i===GATE)continue;wallLine(A,B,2,2,false)}","// pagar keliling: pagar() di src/tata.js")
+R("[780,645],[775,470],[590,465],[500,440],[470,413],[265,417]]","[780,645],[779,466],[596,466],[596,413],[263,413]]")  # v2.19: batas utara dibuat siku supaya saung dan jalan tidak menembus pagar
 R("const LAYOUT_LOCK=true;","""Object.assign(DEFAULT_LAYOUT,{ // v2.3: letak & arah hadap disesuaikan dengan foto udara
- kantor:[-307,-487],"banner-parkir":[-257,253,0],"perosotan-k8":[80,26,90],tangki:[-671,170],panggung:[-198,-96,90],"saung-pelangi":[-124,228],"saung-bambu-2":[-297,520,90],"saung-bambu-3":[430,435,-90],
- cafe:[327.5,406,180],"gedung-2lantai":[42,707,180],"kantor-ghs":[691.6,-307.4,194],"kedai-eskrim":[245,465,90],masjid:[333,684,180],buaya:[-93,-54]});
+ kantor:[-307,-487],"banner-parkir":[-257,253,0],"perosotan-k8":[80,26,90],tangki:[-662,170],panggung:[-198,-96,90],depot:[-457,41],"menara-pandang":[-210,-166],aula:[-205.4,-518,25],"cafe-gazebo":[-104,243],"istana-balon":[255,-5],"saung-pelangi":[-141.3,228],"saung-bambu-2":[-297,527,90],"saung-bambu-3":[430,435,-90],
+ cafe:[327.5,406,180],"gedung-2lantai":[42,707,180],"kantor-ghs":[677.6,-307.4,194],"kedai-eskrim":[245,465,90],masjid:[333,684,180],buaya:[-93,-54]});
 const LAYOUT_LOCK=true;""")
 R("new THREE.PlaneGeometry(x1-x0,z1-z0),groundMat","new THREE.PlaneGeometry(x1-x0,z1-z0,16,12),groundMat")  # dibagi kecil: bidang raksasa kadang hilang satu frame
 R("const dx=x-o[0],dz=z-o[1],c=Math.cos(o[4])","const dx=x-o[0],dz=z-o[1],jg=o[2]+o[3]+1;if(dx>jg||dx<-jg||dz>jg||dz<-jg)continue;const c=Math.cos(o[4])")  # tolak cepat: penghalang jauh
@@ -59,11 +60,8 @@ R("let seed=7;const rnd=","""// tajuk pohon: beberapa gumpal daun; kelapa: sembi
 function tajuk(){const P=[],N=[],v=new THREE.Vector3();[[0,0,0,1.7],[1.1,-.35,.6,1.15],[-1.05,-.3,-.5,1.2],[-.4,-.4,1.1,1.05],[.2,.95,-.2,1.15]].forEach(([a,b,c,r])=>{const g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);N.push(v.x,v.y,v.z);P.push(a+v.x*r,b+v.y*r*.88,c+v.z*r)}});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g}
 function daunKelapa(){const P=[];for(let i=0;i<9;i++){const a=i/9*Math.PI*2,c=Math.cos(a),s=Math.sin(a),q=[[0,.1,.12],[1,.62,.42],[2.1,.35,.4],[3,-.75,.05]],t=([r,y,w],k)=>[c*r-s*w*k,y-Math.abs(k)*w*.45,s*r+c*w*k];for(let j=0;j<3;j++)for(const k of[-1,1]){const A=t(q[j],0),B=t(q[j+1],0),C=t(q[j+1],k),D=t(q[j],k);[[A,B,C],[A,C,D],[A,C,B],[A,D,C]].forEach(f=>f.forEach(v=>P.push(...v)))}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();return g}
 let seed=7;const rnd=""")
-R("plantTrees();\n",open(D+'/tata.js').read()+open(D+'/antariksa_bahan.js').read()+open(D+'/antariksa.js').read()+"tataBangunan();plantTrees();tataTaman();bangunAntariksa();\n")
+R("plantTrees();\n",open(D+'/tata.js').read()+open(D+'/antariksa_bahan.js').read()+open(D+'/antariksa.js').read()+"tataBangunan();tataTaman();bangunAntariksa();\n")
 R("at:sh('kantor',690,1012)","at:Q(428,316)")
-R("...sh('gor',1058,300),8)","...P2(-14,167.5),3.6,0.4)")
-R("sign('Kantor Pilar Mas','Group',...sh('kantor',722,1060),12);","sign('Kantor Pilar Mas','Group',...Q(385,303),13);")
-R("...sh('masjid',318,330),17)","...sh('masjid',318,353),15,0.8)")
 R("W(...Q(528,372)),K=kendaraan(","W(...Q(541,382)),K=kendaraan(")
 R("at:Q(568,520),path:[Q(568,520),Q(568,595)]","at:Q(573,505),path:[Q(573,505),Q(573,556)]")
 R("at:Q(588,525),path:[Q(588,525),Q(588,598)]","at:Q(581,508),path:[Q(581,508),Q(581,558)]")
@@ -72,13 +70,6 @@ R("[Q(400,560),Q(450,560),","[Q(430,546),Q(500,546),")
 R("[Q(728,445),Q(730,540),","[Q(728,435),Q(728,480),")
 R("[Q(450,605),Q(535,605),","[Q(425,557),Q(425,598),")
 R("[Q(300,410),Q(420,412),","[Q(300,397),Q(362,397),")
-for a,b in [('"Pilar Mas Ice Cream & Tea","Kedai es krim & teh · Maskot Pingo",580,1005,16','"Pilar Mas Ice Cream & Tea","Kedai es krim & teh · Maskot Pingo",547,1030,18'),
- ('"Masjid Jami Al-Qur\'an","Tempat ibadah",670,1010,22','"Masjid Jami Al-Qur\'an","Tempat ibadah",651,1032,24'),
- ('"GOR Badminton","Lapangan olahraga",530,605,30','"GOR Badminton","Lapangan olahraga",542,1062,14'),
- ('"Panggung Hiburan","Pentas & acara",418,610,32','"Panggung Hiburan","Pentas & acara",400,670,24'),
- ('"Kantor Pilar Mas Group","Kantor & Operasional",560,827,30','"Kantor Pilar Mas Group","Kantor & Operasional",415,608,38'),
- ('"Kandang Burung","Burung & kolam ikan",435,480,28','"Kubah Kolam Ikan","Kolam ikan koi",432,480,30')]:
-    R(a,b)
 R(" P902,651","")
 R("let near=null;const interact=()=>{if(near&&!dlgOpen&&playing)near.talk()};","let near=null;const interact=()=>{if(near&&!dlgOpen&&playing){rpgEv&&rpgEv('talk',near);near.talk()}};")
 R("const fast=keys.ShiftLeft||keys.ShiftRight||run;","const fast=(keys.ShiftLeft||keys.ShiftRight||run)&&(!rpgCanRun||rpgCanRun());")
@@ -160,6 +151,10 @@ R("p.z+GSR.z)}\n","p.z+GSR.z);KDG+=(k-pitch-KDG)*Math.min(1,dt*GSR.v);if(KDG>1e-
 R("seret mouse putar kamera","seret mouse lihat ke segala arah")
 import re;VER=re.search(r'id="load">v(\d+\.\d+\.\d+)',src).group(1)
 R("<title>Jelajah Kawasan Pilar Mas</title>\n","<title>Jelajah Kawasan Pilar Mas</title>\n<script>\n"+open(D+'/pembaruan.js').read().replace('@VERSI@',VER)+"</script>\n")
+# v2.19: peta kecil = potret game dari atas (px foto u 163,5..1066,5 dan v 83,5..793,8), disimpan di dalam halaman
+import base64
+_pm=D+'/peta-mini.webp'
+R('@@PETA_MINI@@','data:image/webp;base64,'+base64.b64encode(open(_pm,'rb').read()).decode() if os.path.exists(_pm) else '')
 open(D+'/../game/versi.json','w').write(json.dumps({'v':VER})+'\n')
 open(D+'/../game/index.html','w').write(src)
 print('ok',len(src))
