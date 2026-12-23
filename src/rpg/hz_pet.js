@@ -109,7 +109,7 @@ function rideBtnR(){const P=petP();RB.classList.toggle('show',!!(PET_ON&&P.big&&
 
 /* ---------- panel 🐾 Peliharaan ---------- */
 function pPet(){const P=petP(),s=petS(),f=RS.pets.food;
- let h=`<p class="s">🍖 Makanan pet: <b>${f}</b> · 🪙 Koinmu: <b>${RS.koin}</b>. Pet yang kenyang (≥20%) ikut membantu menyerang setiap giliranmu. Makin akrab, makin kuat!</p>
+ let h=`<p class="s">🍖 Makanan pet: <b>${f}</b> · 🪙 Koinmu: <b>${ribu(RS.koin)}</b>. Pet yang kenyang (≥20%) ikut membantu menyerang setiap giliranmu. Makin akrab, makin kuat!</p>
  <div class="it"><span class="ic">🍖</span><span class="tx"><b>Makanan Pet</b><small>Kenyang +35%, akrab naik. 🪙${FOODH} per bungkus.</small></span><span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="rbtn" data-a="petfood" data-v="1" ${RS.koin<FOODH?'disabled':''}>Beli 1</button><button class="rbtn" data-a="petfood" data-v="5" ${RS.koin<FOODH*5?'disabled':''}>Beli 5 · 🪙${FOODH*5}</button></span></div>
  <h3>Pet yang sedang ikut</h3><div class="it on"><span class="ic">${P.ic}</span><span class="tx"><b>${P.n} · ${P.sp}${PET_ON?'':' (disembunyikan)'}</b>
  <small>🍖 Kenyang ${Math.round(s.kn)}%</small><div class="rb"><i style="width:${s.kn}%;${s.kn<20?'background:#ef4444':''}"></i></div>

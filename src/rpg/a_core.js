@@ -21,7 +21,7 @@ const TQ=[];let tqT=0;const rtoast=(t,s)=>{TQ.push([t,s])};
 function tqUpdate(dt){tqT-=dt;if(tqT<=0&&TQ.length){const[t,s]=TQ.shift();toast(t,s);tqT=2.1}}
 
 /* ---------- level ---------- */
-const MAXLV=100;
+const MAXLV=100,ribu=n=>Math.round(n).toLocaleString('id-ID');
 // v2.4: kebutuhan XP = jumlah monster selevel yang harus dikalahkan × XP monster selevel (Lv 1: 6 monster, Lv 20: 28, Lv 50: 75)
 const xpMon=lv=>20+5.2*lv+0.46*lv*lv,xpNeed=lv=>Math.round((5+lv+0.008*Math.min(60,lv)**2)*xpMon(lv)/10)*10; // di atas Lv 60 jumlah monster per level naik lebih landai (Lv 60: 94, Lv 99: 133)
 // akun lama: level, koin, dan barang tidak diubah; isi batang XP disesuaikan supaya persentasenya tetap sama

@@ -7,7 +7,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.12.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.12.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -316,7 +316,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.12.0 · Konser 15 Lagu</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.12.1 · Konser 15 Lagu</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -2752,7 +2752,7 @@ const TQ=[];let tqT=0;const rtoast=(t,s)=>{TQ.push([t,s])};
 function tqUpdate(dt){tqT-=dt;if(tqT<=0&&TQ.length){const[t,s]=TQ.shift();toast(t,s);tqT=2.1}}
 
 /* ---------- level ---------- */
-const MAXLV=100;
+const MAXLV=100,ribu=n=>Math.round(n).toLocaleString('id-ID');
 // v2.4: kebutuhan XP = jumlah monster selevel yang harus dikalahkan × XP monster selevel (Lv 1: 6 monster, Lv 20: 28, Lv 50: 75)
 const xpMon=lv=>20+5.2*lv+0.46*lv*lv,xpNeed=lv=>Math.round((5+lv+0.008*Math.min(60,lv)**2)*xpMon(lv)/10)*10; // di atas Lv 60 jumlah monster per level naik lebih landai (Lv 60: 94, Lv 99: 133)
 // akun lama: level, koin, dan barang tidak diubah; isi batang XP disesuaikan supaya persentasenya tetap sama
@@ -6584,7 +6584,7 @@ body.tl #bagBtn,body.dlg #bagBtn{display:none}
  const hp=$('help');if(hp)hp.textContent=hp.textContent.replace('Esc menu','B tas · Esc menu')}
 KOIN.ada=()=>RS.koin;KOIN.bayar=h=>{if(RS.koin<h){SFX.fail();return false}RS.koin-=h;rsave(true);hudR();return true};// kasir jajanan memakai koin petualang
 let hudT=0;
-function hudR(){const x=RS.lv>=MAXLV?1:RS.xp/xpNeed(RS.lv),e=RS.en/enMax();$('rlv').textContent='Lv '+RS.lv;$('rtt').textContent=title();$('rkn').textContent='🪙 '+RS.koin;$('rxp').style.width=(x*100)+'%';
+function hudR(){const x=RS.lv>=MAXLV?1:RS.xp/xpNeed(RS.lv),e=RS.en/enMax();$('rlv').textContent='Lv '+RS.lv;$('rtt').textContent=title();$('rkn').textContent='🪙 '+ribu(RS.koin);$('rxp').style.width=(x*100)+'%';
  $('ren').style.width=(e*100)+'%';$('rent').textContent='⚡ '+Math.round(RS.en)+'/'+enMax();$('renb').classList.toggle('low',e<0.25);
  kisahHud();$('bagBtn').classList.toggle('new',RS.sp>0);if(typeof startCard==='function')startCard()}
 let PANEL=null,wasPlaying=false;
@@ -6592,7 +6592,7 @@ function openPanel(tab,shop){if(!started)return;if(!PANEL){wasPlaying=playing;pl
 function closePanel(){if(!PANEL)return;PANEL=null;$('rpg').classList.remove('on');if($('start').classList.contains('hide'))playing=true}
 const statTxt=e=>[e.job?JOBBY[e.job].ic+' '+JOBBY[e.job].n:'',e.crit?'Kritis +'+Math.round(e.crit*100)+'%':'',e.atk?'⚔️ Serangan +'+e.atk:'',e.def?'🛡️ Pertahanan +'+e.def:'',e.blk?'Tangkis '+Math.round(e.blk*100)+'%':'',e.spd?'👟 Cepat +'+Math.round(e.spd*100)+'%':''].filter(Boolean).join(' · ');
 function renderPanel(){if(!PANEL)return;const P_=PANEL;
- $('rav').innerHTML='Lv<b>'+RS.lv+'</b>';$('rwho').innerHTML=`<b>${(MP&&MP.nick)||'Ksatria'}</b><small>${title()} · 🪙 ${RS.koin} koin</small><div class="rb"><i style="width:${RS.lv>=MAXLV?100:RS.xp/xpNeed(RS.lv)*100}%"></i></div><small style="color:#cfe3ff;font-weight:700">XP ${RS.xp}/${xpNeed(RS.lv)} · ⚡ ${Math.round(RS.en)}/${enMax()}</small>`;
+ $('rav').innerHTML='Lv<b>'+RS.lv+'</b>';$('rwho').innerHTML=`<b>${(MP&&MP.nick)||'Ksatria'}</b><small>${title()} · 🪙 ${ribu(RS.koin)} koin</small><div class="rb"><i style="width:${RS.lv>=MAXLV?100:RS.xp/xpNeed(RS.lv)*100}%"></i></div><small style="color:#cfe3ff;font-weight:700">XP ${RS.xp}/${xpNeed(RS.lv)} · ⚡ ${Math.round(RS.en)}/${enMax()}</small>`;
  const tabs=P_.tab==='konser'?[['konser','🎤 Konser Pilar Mas']]:P_.tab==='shop'?[['shop',{gatot:'⚔️ Pandai Besi',sekar:'🛡️ Zirah Kencana',laras:'🧪 Menara Ajaib',mira:'🏪 Toko Petualang'}[P_.shop]],['tas','🎒 Tas']]:[['profil','🧒 Profil'],['teman','👫 Teman'],['job','🥷 Job'],['tas','🎒 Tas'],['misi','📜 Misi'],['panduan','📖 Panduan'],['duel','⚔️ Duel'],['pet','🐾 Pet'],['prestasi','🏆 Prestasi'],['harta','🗺️ Peta Harta']];
  const cur=P_.view||P_.tab;$('rtabs').innerHTML=tabs.map(([k,n])=>`<button data-k="${k}" class="${k===cur?'on':''}">${n}</button>`).join('');
  $('rtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{P_.view=b.dataset.k;SFX.click();renderPanel()});{const o=$('rtabs').querySelector('.on');if(o)$('rtabs').scrollLeft=Math.max(0,o.offsetLeft-$('rtabs').offsetLeft-60)}
@@ -6626,13 +6626,13 @@ function pProfil(){const at=[['kuat','💪 Kekuatan','Serangan +2 per poin'],['t
  <p class="s">Kontrol: B buka tas · E bicara/lawan · Shift lari (pakai energi). Progres RPG tersimpan di perangkat ini.</p>`}
 function pTas(){const own=RS.own.map(id=>EQBY[id]).filter(Boolean);
  let h=`<p class="s">🪨 Batu Tempa: <b>${RS.batu}</b> (untuk tempa +6 ke atas, didapat di Dunia Seberang)</p><h3>Ramuan</h3>${Object.entries(POT).map(([k,P])=>`<div class="it"><span class="ic">${P.ic}</span><span class="tx"><b>${P.n} × ${RS.pot[k]}</b><small>Isi energi +${P.en}. Bisa juga diminum saat bertarung.</small></span><button class="rbtn" data-a="drink" data-v="${k}" ${RS.pot[k]&&RS.en<enMax()?'':'disabled'}>Minum</button></div>`).join('')}`;
- h+='<h3>Senjata & armor</h3><p class="s">🪙 Koinmu: <b>'+RS.koin+'</b>. Barang yang tidak dipakai bisa dijual setengah harga, termasuk biaya tempanya.</p>'+(own.length?Object.keys(SLOT).map(s=>own.filter(e=>e.t===s).map(e=>{const on=RS.eq[s]===e.id;return `<div class="it ${on?'on':''}"><span class="ic">${ikon(e.id,e.ic)}</span><span class="tx"><b>${e.n}${RS.up[e.id]?' +'+RS.up[e.id]:''}</b><small>${SLOT[s]} · ${statTxt(e)}</small></span>${on?`<span class="bt">${hdBtn(s)}<button class="rbtn g" data-a="uneq" data-v="${s}">Lepas</button></span>`:`<span class="bt"><button class="rbtn" data-a="eq" data-v="${e.id}" ${e.job&&e.job!==RS.job?'disabled':''}>Pakai</button>${jualBtn(e.id,jualNilai(e))}</span>`}</div>`}).join('')).join(''):'<p class="s">Belum punya perlengkapan. Temui Kapten Raka di Balai Ksatria untuk perlengkapan pertama!</p>');
+ h+='<h3>Senjata & armor</h3><p class="s">🪙 Koinmu: <b>'+ribu(RS.koin)+'</b>. Barang yang tidak dipakai bisa dijual setengah harga, termasuk biaya tempanya.</p>'+(own.length?Object.keys(SLOT).map(s=>own.filter(e=>e.t===s).map(e=>{const on=RS.eq[s]===e.id;return `<div class="it ${on?'on':''}"><span class="ic">${ikon(e.id,e.ic)}</span><span class="tx"><b>${e.n}${RS.up[e.id]?' +'+RS.up[e.id]:''}</b><small>${SLOT[s]} · ${statTxt(e)}</small></span>${on?`<span class="bt">${hdBtn(s)}<button class="rbtn g" data-a="uneq" data-v="${s}">Lepas</button></span>`:`<span class="bt"><button class="rbtn" data-a="eq" data-v="${e.id}" ${e.job&&e.job!==RS.job?'disabled':''}>Pakai</button>${jualBtn(e.id,jualNilai(e))}</span>`}</div>`}).join('')).join(''):'<p class="s">Belum punya perlengkapan. Temui Kapten Raka di Balai Ksatria untuk perlengkapan pertama!</p>');
  const cs=COS.filter(c=>RS.cos.includes(c.id));h+='<h3>Kostum</h3>'+(cs.length?cs.map(c=>{const on=RS.cosOn.includes(c.id);return `<div class="it ${on?'on':''}"><span class="ic">${ikon(c.id,c.ic)}</span><span class="tx"><b>${c.n}</b><small>${c.d}</small></span><span class="bt"><button class="rbtn ${on?'g':''}" data-a="con" data-v="${c.id}">${on?'Lepas':'Pakai'}</button>${on||!c.h?'':jualBtn(c.id,{k:Math.floor(c.h/2),b:0})}</span></div>`}).join(''):'<p class="s">Belum punya kostum. Beli di Menara Ajaib Kak Laras.</p>');return h}
 function pShop(){const k=PANEL.shop;let h='';
- if(k==='laras'){h+=`<p class="s">🪙 Koinmu: <b>${RS.koin}</b></p><h3>Ramuan</h3>`+Object.entries(POT).map(([id,P])=>`<div class="it"><span class="ic">${P.ic}</span><span class="tx"><b>${P.n}</b><small>Isi energi +${P.en} · punya ${RS.pot[id]}</small></span><button class="rbtn" data-a="pot" data-v="${id}" ${RS.koin<P.h||RS.lv<(P.lv||1)?'disabled':''}>${RS.lv<(P.lv||1)?'🔒 Lv '+P.lv:'Beli 🪙'+P.h}</button></div>`).join('');
+ if(k==='laras'){h+=`<p class="s">🪙 Koinmu: <b>${ribu(RS.koin)}</b></p><h3>Ramuan</h3>`+Object.entries(POT).map(([id,P])=>`<div class="it"><span class="ic">${P.ic}</span><span class="tx"><b>${P.n}</b><small>Isi energi +${P.en} · punya ${RS.pot[id]}</small></span><button class="rbtn" data-a="pot" data-v="${id}" ${RS.koin<P.h||RS.lv<(P.lv||1)?'disabled':''}>${RS.lv<(P.lv||1)?'🔒 Lv '+P.lv:'Beli 🪙'+P.h}</button></div>`).join('');
   h+='<h3>Kostum ajaib</h3>'+COS.map(c=>{const own=RS.cos.includes(c.id),lk=RS.lv<c.lv;return `<div class="it ${lk?'lock':''}"><span class="ic">${ikon(c.id,c.ic)}</span><span class="tx"><b>${c.n}</b><small>${c.d}${c.only?' · '+c.only:lk?' · butuh Level '+c.lv:''}</small></span>${own?`<button class="rbtn g" data-a="con" data-v="${c.id}">${RS.cosOn.includes(c.id)?'Lepas':'Pakai'}</button>`:c.only?'<button class="rbtn" disabled>Hadiah</button>':`<button class="rbtn" data-a="cbuy" data-v="${c.id}" ${lk||RS.koin<c.h?'disabled':''}>${lk?'Lv '+c.lv:'Beli 🪙'+c.h}</button>`}</div>`}).join('');return h}
  if(k==='mira')h+='<h3>Ramuan</h3>'+Object.entries(POT).map(([id,P])=>`<div class="it"><span class="ic">${P.ic}</span><span class="tx"><b>${P.n}</b><small>Isi energi +${P.en} · punya ${RS.pot[id]}</small></span><button class="rbtn" data-a="pot" data-v="${id}" ${RS.koin<P.h||RS.lv<(P.lv||1)?'disabled':''}>${RS.lv<(P.lv||1)?'🔒 Lv '+P.lv:'Beli 🪙'+P.h}</button></div>`).join('');
- const types=k==='mira'?['w','helm','zirah','perisai','sepatu']:k==='gatot'?['w']:['helm','zirah','perisai','sepatu'];h+=`<p class="s">🪙 Koinmu: <b>${RS.koin}</b>. 🪨 Batu Tempa: <b>${RS.batu}</b>. Barang baru terbuka saat levelmu naik.${k!=='sekar'&&!RS.job?' <b>Pilih job di tab 🥷 Job untuk membuka senjata khusus.</b>':''}</p>`;
+ const types=k==='mira'?['w','helm','zirah','perisai','sepatu']:k==='gatot'?['w']:['helm','zirah','perisai','sepatu'];h+=`<p class="s">🪙 Koinmu: <b>${ribu(RS.koin)}</b>. 🪨 Batu Tempa: <b>${RS.batu}</b>. Barang baru terbuka saat levelmu naik.${k!=='sekar'&&!RS.job?' <b>Pilih job di tab 🥷 Job untuk membuka senjata khusus.</b>':''}</p>`;
  types.forEach(t=>{if(types.length>1)h+=`<h3>${SLOT[t]}</h3>`;EQ.filter(e=>e.t===t&&(!e.job||e.job===RS.job)&&(k!=='mira'||e.lv>=18)).forEach(e=>{const own=RS.own.includes(e.id),on=RS.eq[t]===e.id,lk=RS.lv<e.lv,n=RS.up[e.id]||0;
   let btn=own?(on?'<button class="rbtn g" disabled>Dipakai ✓</button>':`<button class="rbtn" data-a="eq" data-v="${e.id}">Pakai</button>`):`<button class="rbtn" data-a="buy" data-v="${e.id}" ${lk||RS.koin<e.h?'disabled':''}>${lk?'🔒 Lv '+e.lv:'Beli 🪙'+e.h}</button>`;
   if(own){const bt=batuUp(e,n);btn+=n<maxUp(e)?` <button class="rbtn g" data-a="forge" data-v="${e.id}" ${RS.koin<upCost(e,n)||RS.batu<bt?'disabled':''}>⚒️ +${n+1} · 🪙${upCost(e,n)}${bt?' 🪨'+bt:''}</button>`:` <button class="rbtn g" disabled>+${maxUp(e)} MAX</button>`}
@@ -6653,7 +6653,7 @@ addEventListener('keydown',e=>{const tg=e.target&&e.target.tagName;if(tg==='INPU
 /* ---------- layar awal v1.1: kartu profil, avatar, progres misi ---------- */
 function startCard(){const hx=n=>'#'+(n||0).toString(16).padStart(6,'0');const c=CHBY[CHAR]||CHARS[0],l=c.look||{},a=c.c||[l.shirt,l.hat||l.hair||l.pants];
  const av=$('sav');if(av){av.style.background=hx(a[0]);av.style.borderColor=hx(a[1]);window.__muka&&window.__muka(av)}
- const sp=$('sprof');if(sp)sp.innerHTML=`<span class="lv">Lv ${RS.lv}</span><span>${title()}</span><span>🪙 ${RS.koin}</span><span>🏅 ${RS.ach.length} prestasi</span>`;
+ const sp=$('sprof');if(sp)sp.innerHTML=`<span class="lv">Lv ${RS.lv}</span><span>${title()}</span><span>🪙 ${ribu(RS.koin)}</span><span>🏅 ${RS.ach.length} prestasi</span>`;
  const d=MIS.filter(m=>ST[m.id].s===2).length,mc=$('mcount'),mb=$('mbar');if(mc)mc.textContent=d+'/'+MIS.length;if(mb)mb.style.width=(d/MIS.length*100)+'%'}
 {const f=menuList;menuList=function(){f();startCard()};const g=charList;charList=function(){g();startCard()}}
 startCard();
@@ -8174,7 +8174,7 @@ function rideBtnR(){const P=petP();RB.classList.toggle('show',!!(PET_ON&&P.big&&
 
 /* ---------- panel 🐾 Peliharaan ---------- */
 function pPet(){const P=petP(),s=petS(),f=RS.pets.food;
- let h=`<p class="s">🍖 Makanan pet: <b>${f}</b> · 🪙 Koinmu: <b>${RS.koin}</b>. Pet yang kenyang (≥20%) ikut membantu menyerang setiap giliranmu. Makin akrab, makin kuat!</p>
+ let h=`<p class="s">🍖 Makanan pet: <b>${f}</b> · 🪙 Koinmu: <b>${ribu(RS.koin)}</b>. Pet yang kenyang (≥20%) ikut membantu menyerang setiap giliranmu. Makin akrab, makin kuat!</p>
  <div class="it"><span class="ic">🍖</span><span class="tx"><b>Makanan Pet</b><small>Kenyang +35%, akrab naik. 🪙${FOODH} per bungkus.</small></span><span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="rbtn" data-a="petfood" data-v="1" ${RS.koin<FOODH?'disabled':''}>Beli 1</button><button class="rbtn" data-a="petfood" data-v="5" ${RS.koin<FOODH*5?'disabled':''}>Beli 5 · 🪙${FOODH*5}</button></span></div>
  <h3>Pet yang sedang ikut</h3><div class="it on"><span class="ic">${P.ic}</span><span class="tx"><b>${P.n} · ${P.sp}${PET_ON?'':' (disembunyikan)'}</b>
  <small>🍖 Kenyang ${Math.round(s.kn)}%</small><div class="rb"><i style="width:${s.kn}%;${s.kn<20?'background:#ef4444':''}"></i></div>
@@ -8301,10 +8301,14 @@ body.inbattle #apiBtn,body.inbattle #hup,body.inbattle #hdn{display:none!importa
 @media (max-height:430px){body.touch #apiBtn{right:84px!important;bottom:74px!important;width:54px!important;height:54px!important}body.touch.naga-udara #hup,body.touch.naga-udara #hdn{width:56px;height:56px;right:12px}body.touch.naga-udara #hup{bottom:76px}body.touch.naga-udara #hdn{bottom:10px}}`;document.head.appendChild(st)}
 
 /* ---------- izin GM ---------- */
+// permintaan pemilik game: akun GM langsung level maksimal dengan 10 juta koin. Sekali saja per progres (RS.gmb), koin yang dibelanjakan tidak diisi lagi
+const GM_KOIN=1e7;
+function gmBekal(){if(RS.gmb)return;RS.gmb=1;const n=Math.max(0,MAXLV-RS.lv);RS.lv+=n;RS.sp+=n;RS.xp=0;RS.koin=Math.max(RS.koin,GM_KOIN);RS.en=enMax();rsave(true);hudR();
+ POPS.push(()=>say('👑 Bekal GM',`Levelmu sekarang <b>${RS.lv}</b> dan koinmu <b>${ribu(RS.koin)}</b>.${n?`<br>Kamu juga mendapat <b>${n} poin kemampuan</b>. Bagikan di 🎒 Tas.`:''}`))}
 function gmSiap(){if(GM.ya)return;GM.ya=true;const baru=RS.pets.gm===undefined;
  if(RS.pets.gm&&!RIDE.on&&!B){RS.pets.lalu=RS.pets.act;RS.pets.act='naga';if(PET_ON)petObj();petShowOnly();petHud()}
  if(baru){RS.pets.gm=0;rsave();POPS.push(()=>toast('🐉 Naga Limbah siap ditunggangi','Buka 🎒 Tas, lalu 🐾 Pet, dan pilih Ajak'))}
- if(PANEL)renderPanel()}
+ gmBekal();if(PANEL)renderPanel()}
 window.__gmSiap=gmSiap;if(AKUN.gm())gmSiap();
 
 /* =====================================================================
