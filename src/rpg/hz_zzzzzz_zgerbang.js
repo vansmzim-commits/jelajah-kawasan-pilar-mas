@@ -6,14 +6,13 @@
    ditawari naik robot. Bentuk pilarnya meniru candi bentar.
      GBR[0] Bulan, GBR[1] Medan; sumbu +z gerbang = arah datangnya robot
    ===================================================================== */
-const GBR=[{id:'bulan',x:BLC[0]+95,z:BLC[1]-138,ry:-.69,c:0xb388ff,c2:0xffc23d,n:'GERBANG TITAN',s:'Khusus RAKSA · menuju Medan Titan'},{id:'medan',x:MDC[0]+MDGB[0],z:MDC[1]+MDGB[1],ry:Math.PI,c:0x5bdcff,c2:0xffc23d,n:'GERBANG PULANG',s:'Khusus RAKSA · kembali ke Bulan'}];
+const GBR=[{id:'bulan',x:BLC[0]+GBL[0],z:BLC[1]+GBL[1],ry:GBL[2],c:0xb388ff,c2:0xffc23d,n:'GERBANG TITAN',s:'Khusus RAKSA · menuju Medan Titan'},{id:'medan',x:MDC[0]+MDGB[0],z:MDC[1]+MDGB[1],ry:Math.PI,c:0x5bdcff,c2:0xffc23d,n:'GERBANG PULANG',s:'Khusus RAKSA · kembali ke Bulan'}];
 const GBT=14.4,GBJ=13.2;// tinggi pusat dan jari-jari lubang
 const gbDunia=(G,a,b)=>{const c=Math.cos(G.ry),s=Math.sin(G.ry);return[G.x+a*c+b*s,G.z-a*s+b*c]},gbLokal=(G,x,z)=>{const c=Math.cos(G.ry),s=Math.sin(G.ry),dx=x-G.x,dz=z-G.z;return[dx*c-dz*s,dx*s+dz*c]};
 const GBS={jalan:false,tahan:0,pesan:0,kenal:false};
 
-/* ---------- tempatnya dibersihkan dari batu; pilar menghalangi orang dan robot ---------- */
-{const G=GBR[0],bersih=(x,z,r)=>{const[a,b]=gbLokal(G,x,z);return Math.abs(a)<28+r&&b>-8-r&&b<34+r};
- for(let i=BTB_.length-1;i>=0;i--){const[x,z,s]=BTB_[i],X=BLC[0]+x,Z=BLC[1]+z;if(!bersih(X,Z,s))continue;BTB_.splice(i,1);const k=circ.findIndex(q=>q[0]===X&&q[1]===Z);if(k>=0)circ.splice(k,1)}
+/* ---------- pilar menghalangi orang dan robot ---------- */
+{const G=GBR[0];
  STARS.forEach(q=>{const[a,b]=gbLokal(G,q.x,q.z);if(Math.abs(a)<27&&Math.abs(b)<9){[q.x,q.z]=gbDunia(G,Math.max(-9,Math.min(9,a)),13);q.m.position.x=q.x;q.m.position.z=q.z}});// bintang jangan terjebak di pilar
  [-1,1].forEach(s=>[-2.2,2.2].forEach(b=>{const[x,z]=gbDunia(G,s*20.4,b);circ.push([x,z,4.2])}));[-1,1].forEach(s=>{const[x,z]=gbDunia(G,s*20.6,0);mkPadat.push([x-BLC[0],z-BLC[1],3.6])})}
 
@@ -34,7 +33,7 @@ function gbBangun(G,K){gbPilar(K,-1,G);gbPilar(K,1,G);
  // ambang, landasan, dan papan nama dua sisi
  boxB(K,0,.3,0,33,.6,7.4,0x3a4352,0,.2);[-1,1].forEach(b=>{K.geo('sinar',_kbs,G.c2,0,.62,b*3.2,24,.06,.22);[-1,1].forEach(s=>{for(let k=0;k<5;k++){K.C(s*8.6,.5,b*(8+k*6),.5,.7,1,0x3a4352,10);K.geo('sinar',_ts,k%2?G.c2:G.c,s*8.6,1.15,b*(8+k*6),.42,.42,.42)}});
   papanB(K,G.n,G.s,25,4.6,0,GBT+20.6,b*1.05,b>0?0:Math.PI,'#1d0b3f','#ffffff',G.id==='bulan'?'#d8b4fe':'#9be8ff')});
- boxB(K,0,GBT+20.6,0,26.6,5.6,1.8,0x2b3340,0,.4);[-1,1].forEach(b=>K.geo('polos',pelat(26.9,.5,2.2,.15),0xc99a2e,0,GBT+20.6+b*2.9,0));[-9.4,9.4].forEach(x=>boxB(K,x,GBT+16.4,0,1.4,4.4,1.4,0x46515f,0,.2))}
+ boxB(K,0,GBT+20.6,0,26.6,5.6,1.8,0x2b3340,0,.4);[-1,1].forEach(b=>K.geo('polos',pelat(26.9,.5,2.2,.15),0xc99a2e,0,GBT+20.6+b*2.9,0,1,1,1));[-9.4,9.4].forEach(x=>boxB(K,x,GBT+16.4,0,1.4,4.4,1.4,0x46515f,0,.2))}
 
 /* ---------- permukaan portal: jendela tiga dimensi ke tempat tujuan ---------- */
 const gbBahan=G=>new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{t:EFT,u:{value:0},g:{value:0},b:{value:G.id==='bulan'?0:1},k:{value:new THREE.Vector3(0,0,60)},c:{value:new THREE.Color(G.c)},r:{value:new THREE.Vector3(0,0,-9)}},
@@ -75,8 +74,10 @@ function gbHidup(G,ind,y){const g=new THREE.Group();g.position.set(G.x,y,G.z);g.
  const L=new THREE.Mesh(gget('gbpn',()=>new THREE.PlaneGeometry(13,30,1,1).rotateX(-Math.PI/2)),new THREE.ShaderMaterial(Object.assign({},EFBMk,{side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,uniforms:{t:EFT,u:{value:.4},c:{value:new THREE.Color(G.c2)}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float t,u;uniform vec3 c;void main(){float x=abs(v.x-.5)*2.,y=v.y*30.,f=fract((y+x*4.2)/6.),s=floor((y+x*4.2)/6.);float a=smoothstep(.0,.05,f)*smoothstep(.34,.29,f)*smoothstep(.8,.74,x);a*=(.25+.75*pow(.5+.5*sin(t*4.-s*1.1),3.))*smoothstep(0.,.12,v.y)*smoothstep(1.,.9,v.y)*u;gl_FragColor=vec4(c*a,a*.55);}'})));L.position.set(0,.16,19);g.add(L);G.pn=L;
  const T=tiangC(G.c,3.4,190,.34);T.position.set(0,GBT+23.8,0);g.add(T);G.tg=T;const w=glowS(G.c,58,.3);w.position.set(0,GBT,-1);g.add(w);G.gl=w;
  g.traverse(q=>{q.userData.nc=true;q.castShadow=false})}
-{const f=bulanBangun;bulanBangun=function(){const baru=!BLN.siap;f();if(!baru)return;const G=GBR[0],K=susunA(G.x,G.z,G.ry);gbBangun(G,K);const g=K.jadi(true);BLN.G.add(g);g.traverse(o=>{o.userData.nc=true});BLN.area.push({g,x:G.x,z:G.z,d:430});gbHidup(G,BLN.G,0)}}
-{const f=medanBangun;medanBangun=function(){const baru=!MDN.siap;f();if(!baru)return;const G=GBR[1],K=susunA(G.x,G.z,G.ry);gbBangun(G,K);mdPasang(K,...MDGB,430);[-1,1].forEach(s=>{const[x,z]=gbDunia(G,s*20.6,0);mdPadat(x,z,4.6,34)});gbHidup(G,MDN.G,tgM(G.x,G.z))}}
+// Dibangun dari detak, bukan dari bulanBangun(): saat halaman dimuat ulang di Bulan,
+// psPulihkan() sudah membangun Bulan sebelum berkas ini dibaca.
+function gbPasang(){let G=GBR[0];if(BLN.siap&&!G.g){const K=susunA(G.x,G.z,G.ry);gbBangun(G,K);const g=K.jadi(true);BLN.G.add(g);g.traverse(o=>{o.userData.nc=true});BLN.area.push({g,x:G.x,z:G.z,d:430});gbHidup(G,BLN.G,0)}
+ G=GBR[1];if(MDN.siap&&!G.g){const K=susunA(G.x,G.z,G.ry);gbBangun(G,K);mdPasang(K,...MDGB,430);[-1,1].forEach(s=>{const[x,z]=gbDunia(G,s*20.6,0);mdPadat(x,z,4.6,34)});gbHidup(G,MDN.G,tgM(G.x,G.z))}}
 
 /* ---------- masuk dan pulang ---------- */
 const gbBuka=()=>RKA.on&&!RKA.M&&mdBuka()||MDN.on;
@@ -89,7 +90,7 @@ function gbDialog(){const P=RKID.filter(rkPunya),n='🌀 Gerbang Titan';if(!mdBu
 {const[x,z]=gbDunia(GBR[0],0,6);BNO.push({name:'Gerbang Titan',verb:'Periksa ',btn:'PERIKSA',x,z,r:9,ada:()=>!RKA.on&&!KKP.on,talk:gbDialog})}
 
 /* ---------- detak ---------- */
-function gbTick(dt){const p=pl.position;EFT.value=performance.now()/1000%3600;GBS.tahan=Math.max(0,GBS.tahan-dt);
+function gbTick(dt){const p=pl.position;EFT.value=performance.now()/1000%3600;GBS.tahan=Math.max(0,GBS.tahan-dt);gbPasang();
  GBR.forEach(G=>{if(!G.g||!(G.id==='bulan'?diBln(p)&&!diMdn(p)&&BLN.siap:MDN.on))return;const d=Math.hypot(p.x-G.x,p.z-G.z),U=G.U.uniforms,buka=gbBuka(),dekat=d<560;
   G.m.visible=d<430;G.pn.visible=d<160;G.kc.visible=G.gl.visible=d<430;G.cc.forEach(m=>m.visible=d<300);G.tg.visible=d>46;if(!dekat)return;
   const u=buka?Math.max(0,Math.min(1,(130-d)/70)):0;U.u.value+=((buka?.25+.75*u:0)-U.u.value)*Math.min(1,dt*2.2);U.g.value+=((buka?u:.0)-U.g.value)*Math.min(1,dt*2);U.r.value.z=Math.max(0,U.r.value.z-dt*1.3);

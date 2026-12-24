@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.33.1 (24 Desember 2026)
+
+- Perbaikan: Gerbang Titan tidak muncul kalau halaman dimuat ulang saat berada di Bulan. Penunjuk arahnya ada, tetapi portalnya kosong.
+- Perbaikan: lis emas pada papan nama gerbang tidak tergambar.
+
 ## v2.33.0 (24 Desember 2026)
 
 Robot RAKSA tidak hilang lagi saat pilot turun, dan adegan naik turunnya baru.
