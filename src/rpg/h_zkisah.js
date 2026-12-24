@@ -71,8 +71,10 @@ function buruT(){const L=['gumpal','plastik','kaleng','lumpur'],H=HUNT.find(h=>R
 const buruanT=()=>RS.bur.a?monT(RS.bur.a[0]):null;
 function wargaT(){const L=npcs.filter(n=>n.mission&&ST[n.mission]&&ST[n.mission].s!==2);return ST.active?null:L.sort((a,b)=>jarakP(a.g.position.x,a.g.position.z)-jarakP(b.g.position.x,b.g.position.z))[0]||null}
 function dekatB(){let b=null,bd=1e9;for(const s of STARS){if(!s.m.visible)continue;const d=jarakP(s.x,s.z);if(d<bd){bd=d;b=s}}return b}
-function tujuan(){const s=kisahKini();if(!s||RS.arahOff)return null;let o=s.to?s.to():s.t==='bunuh'||s.t==='boss'?monT(s.v):s.t==='lv'?buruT():null;if(!o&&s.t==='boss')o=MONS.find(m=>m.t===s.v);if(!o)return null;
- const m=o.d&&o.g?o:null,q=o.g&&o.g.position?o.g.position:o,di=dunia(pl.position),ke=dunia(q);if(ke!==di){const[x,z]=di===1?GL1:di===2?PULB:ke===1?GL0:AXLIFT;return{x,z,hx:x,hz:z,m:null}}return{x:q.x,z:q.z,hx:m?m.hx:q.x,hz:m?m.hz:q.z,m}}
+function tujuan(){const s=kisahKini();if(!s||RS.arahOff)return null;let o=s.to?s.to():s.t==='bunuh'||s.t==='boss'?monT(s.v):s.t==='lv'?buruT():null;if(!o&&s.t==='boss')o=MONS.find(m=>m.t===s.v);return tujuKe(o)}
+// titik di dunia lain diganti pintu keluar dunia ini; Bulan dan antariksa hanya lewat Nusantara (izTuju, jalur.js)
+function tujuKe(o){if(!o)return null;
+ const m=o.d&&o.g?o:null,q=o.g&&o.g.position?o.g.position:o,di=dunia(pl.position),ke=dunia(q);if(ke!==di){if(!di&&ke===2)return izTuju(3);const[x,z]=di===1?GL1:di===2?PULB:GL0;return{x,z,hx:x,hz:z,m:null}}return{x:q.x,z:q.z,hx:m?m.hx:q.x,hz:m?m.hz:q.z,m}}
 
 /* ---------- peta jalan: kisi 2 m yang diisi sedikit demi sedikit, lalu jarak dari tujuan ---------- */
 const AR0=-580,AR1=310,AZ0=-440,AZ1=290,SLK=2,NX=(AR1-AR0)/SLK|0,NZ0=(AZ1-AZ0)/SLK|0,PZ0=-1550,NZ1=NZ0+240,NZ=NZ1+228,BZ0_=-1628,BX0_=525,KISI=new Uint8Array(NX*NZ),JRK=new Uint16Array(NX*NZ),ANT=new Int32Array(NX*NZ);// bit 1 bebas, 2 bisa ke kanan, 4 bisa ke bawah; baris NZ0 ke atas = Pulau Langit
@@ -104,9 +106,10 @@ function arahTick(dt,t,p){bantuTick(dt);if(!started)return;if(!ARAH.siap||ARAH.i
   for(let i=0;i<P0.length-1&&n<NP;i++){const[a,b]=P0[i],[c,e]=P0[i+1],l=Math.hypot(c-a,e-b);while(u<=sg+l&&n<NP){const k=(u-sg)/(l||1),x=a+(c-a)*k,z=b+(e-b)*k;JO.position.set(x,0.16+lantai(x,z),z);JO.rotation.set(0,Math.atan2(c-a,e-b),0);JO.scale.setScalar(Math.min(1,(n+1)/2,(NP-n)/4));JO.updateMatrix();JEJ.setMatrixAt(n++,JO.matrix);u+=2.4}sg+=l}
   JEJ.count=n;JEJ.instanceMatrix.needsUpdate=true}}
 const _cd=new THREE.Vector3();
-function kisahHud(){const s=kisahKini(),e=$('rq');if(!s){e.innerHTML='🏆 <b>Semua bab tamat</b>';return}const q=ARAH.t;let a='';
- if(q&&!B){const w=ARAH.L.length>1?ARAH.L[1]:[q.x,q.z],p=pl.position,dx=w[0]-p.x,dz=w[1]-p.z;cam.getWorldDirection(_cd);const r=Math.atan2(-dx*_cd.z+dz*_cd.x,dx*_cd.x+dz*_cd.z),m=ARAH.P.length>3?ARAH.P.length*SLK*0.85:jarakP(q.x,q.z);a=`<i class="ar" style="transform:rotate(${Math.round(r*57.3)}deg)">⬆</i><u>${m<4?'di sini':Math.round(m)+' m'}</u> `}
- else if(s.tab&&!B)a='<i class="ar">👆</i>';
+// panah kecil dan jarak di depan tulisan misi
+function arahHtml(){const q=ARAH.t;if(!q||B)return'';const w=ARAH.L.length>1?ARAH.L[1]:[q.x,q.z],p=pl.position,dx=w[0]-p.x,dz=w[1]-p.z;cam.getWorldDirection(_cd);const r=Math.atan2(-dx*_cd.z+dz*_cd.x,dx*_cd.x+dz*_cd.z),m=ARAH.P.length>3?ARAH.P.length*SLK*0.85:jarakP(q.x,q.z);return`<i class="ar" style="transform:rotate(${Math.round(r*57.3)}deg)">⬆</i><u>${m<4?'di sini':Math.round(m)+' m'}</u> `}
+function kisahHud(){const s=kisahKini(),e=$('rq');if(!s){e.innerHTML='🏆 <b>Semua bab tamat</b>';return}let a=arahHtml();
+ if(!a&&s.tab&&!B)a='<i class="ar">👆</i>';
  e.innerHTML=a+`${s.g>1&&s.t!=='lv'?`<u>${Math.min(s.g,Math.max(0,kemajuan(s)))}/${s.g}</u> `:''}<b>${s.n.replace(/^Kalahkan (\d+ )?/,'⚔️ ').replace(/^Selesaikan \d+ /,'')}</b>`}
 function arahMM(){const q=ARAH.t;if(!q)return;const X=x=>mx(P2(x,0)[0]),Y=z=>my(P2(0,z)[1]);if(ARAH.P.length>2){mg.strokeStyle='#ffd23f';mg.lineWidth=2.5;mg.setLineDash([5,4]);mg.beginPath();ARAH.P.forEach(([x,z],i)=>{if(i%2&&i<ARAH.P.length-1)return;i?mg.lineTo(X(x),Y(z)):mg.moveTo(X(x),Y(z))});mg.stroke();mg.setLineDash([])}
  const c=mg.canvas,r=7+Math.sin(performance.now()/200)*2,x=Math.max(9,Math.min(c.width-9,X(q.x))),y=Math.max(9,Math.min(c.height-9,Y(q.z)));mg.fillStyle='#ffd23f';mg.strokeStyle='#b91c1c';mg.lineWidth=2.5;mg.beginPath();mg.arc(x,y,r,0,7);mg.fill();mg.stroke()}
@@ -123,6 +126,7 @@ function pPanduan(){const H=HUNT.find(h=>RS.lv<=h.b)||HUNT[HUNT.length-1],d=(j,t
  +d('🧭 Bingung mau ke mana?','Ikuti <b>panah emas</b> di tanah. Tulisan emas di pojok kiri atas adalah misimu sekarang. Ketuk tulisan itu untuk penjelasan.')
  +d('⭐ Cara naik level',`1. Kerjakan misi bab, XP-nya paling besar.<br>2. Ambil 🎯 buruan dan 📅 misi harian.<br>3. Berburu di tempat yang cocok. Untuk Level ${RS.lv}: <b>${H.nm}</b> (${H.where}).<br>Monster yang jauh lebih lemah hanya memberi sedikit XP.`)
  +d('🌌 Pulau Langit',`Untuk Level 60 sampai 100. Masuk lewat <b>Gerbang Langit</b> di utara Desa Cahaya. Setelah pernah ke sana, kamu bisa pulang pergi dengan 🔷 Batu Teleport. Bisa juga terbang: naik helikopter setinggi 80 m lebih ke pulau yang terlihat di atas Desa Cahaya. Untuk pulang, terbang ke atas awan di luar pulau, lalu tahan tombol turun.`)
+ +d('🌠 Dunia atas','Bulan, Mars, Saturnus, dan Utopia adalah <b>dunia lain</b>. Satu-satunya jalan ke sana adalah kapal induk <b>Nusantara</b>: temui <b>Sersan Damar</b> di ujung dermaga pantai, lalu buka <b>Gerbang Bintang</b> di geladak. Izinnya bertahap. Lihat syaratmu di Menu, <b>Izin Angkasa</b>.')
  +d('👥 Melawan boss','Boss 👑 dan Ketua terlalu kuat untuk satu orang. Berdiri dekat boss, tekan LAWAN, lalu pilih <b>📣 Panggil teman</b>. Siapa pun yang melawan musuh yang sama jadi party: XP bonus sampai +50%.<br>Tidak ada teman? Pilih <b>🛡️ Ksatria Bantuan</b>.')
  +d('⚔️ Menang bertarung','Isi energi dulu sebelum mulai. Kalahkan anak buah lebih dulu, baru boss. <b>💡 Pintar</b> menembus perisai boss. Ramuan dibatasi 3 kali, atau 5 kali saat melawan boss. Setelah 24 giliran musuh mengamuk.')
  +d('🪙 Mencari koin','Koin terbanyak dari misi bab, buruan, dan Ketua. Simpan koin untuk senjata dulu, baru armor. Barang lama bisa dijual di Tas.')

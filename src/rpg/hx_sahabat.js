@@ -57,16 +57,16 @@ function tmPindah(x,z,arah){const p=pl.position;SFX.magic();burst(p.x,p.y+1.2,p.
  if(PET_ON&&!RIDE.on){const o=petObj();if(o)o.g.position.set(x+1.5,0,z+1)}burst(x,1.2,z,26,0x86efac,5);SFX2.boom();duKirim()}
 function tmDatang(i){const a=TM.on.get(i),f=tmTeman(i);if(!f)return;if(!a||!tmPos(a)){SFX.fail();return toast(f.n+' sedang offline','Kamu bisa datang saat dia online')}
  if(!tmBisa()){SFX.fail();return toast('Belum bisa datang','Turun dari kendaraan atau selesaikan kegiatanmu dulu')}
- const[x,z]=tmPos(a),t=tmTempat(x,z);if(!t){SFX.fail();return toast('Belum bisa datang','Tempat '+a.nick+' terlalu sempit. Coba lagi sebentar')}
- const p=pl.position;TM.back={x:p.x,z:p.z,r:pl.rotation.y,n:tmDi({tgt:{p:[p.x,0,p.z]}})};
- if(PANEL)closePanel();closeDlg();tmPindah(t[0],t[1],Math.atan2(x-t[0],z-t[1]));
+ const[x,z]=tmPos(a),kp=Array.isArray(a.tgt.kd),t=kp?[x,z]:tmTempat(x,z);if(!bolehAngkasa(kp?'kapal':alamDi({x,z}),true))return;if(!t){SFX.fail();return toast('Belum bisa datang','Tempat '+a.nick+' terlalu sempit. Coba lagi sebentar')}
+ const p=pl.position;TM.back={k:KI.on,x:p.x,z:p.z,r:pl.rotation.y,n:tmDi({tgt:{p:[p.x,0,p.z]}})};
+ if(PANEL)closePanel();closeDlg();if(kp){SFX.magic();utKapal();return toast('Kamu sampai di geladak Nusantara 👫',a.nick+' juga ada di kapal ini')}KI.on=window.__diKapal=false;tmPindah(t[0],t[1],Math.atan2(x-t[0],z-t[1]));
  const m=tmLawan(a);if(!m)return toast('Kamu sampai di tempat '+a.nick+' 👫',tmDi(a));
  // monster itu mungkin baru dikalahkan di layar ini, atau sedang berjalan di tempat lain: samakan dengan layar teman
  if(m.dead){m.dead=false;m.g.visible=true;m.g.position.set(m.hx,0,m.hz)}
  if(!m.d.boss&&!m.static){const r=+a.tgt.r||0,u=x+Math.sin(r)*2.9,v=z+Math.cos(r)*2.9;if(!hit(u,v))m.g.position.set(u,0,v)}
  battle(m,true);if(B&&B.m===m){TM.tolong=B;blog(`💚 Kamu datang membantu <b>${esc(a.nick)}</b>!`)}}
 function tmPulang(){const b=TM.back;if(!b)return;if(!tmBisa()){SFX.fail();return toast('Belum bisa kembali','Turun dari kendaraan atau selesaikan kegiatanmu dulu')}
- TM.back=null;if(PANEL)closePanel();tmPindah(b.x,b.z,b.r);toast('Kembali ke tempat semula',b.n)}
+ TM.back=null;if(PANEL)closePanel();if(b.k){SFX.magic();utKapal()}else{KI.on=window.__diKapal=false;tmPindah(b.x,b.z,b.r)};toast('Kembali ke tempat semula',b.n)}
 // dipanggil fWin saat pertarungan bersama dimenangkan
 function tmMenang(ex){if(!TM.tolong||TM.tolong!==B)return;TM.tolong=null;RS.st.tolong=(RS.st.tolong||0)+1;ex.push('💚 Menolong teman')}
 

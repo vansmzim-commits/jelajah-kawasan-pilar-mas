@@ -14,7 +14,7 @@ const KIB={dk:20,/* tinggi geladak */bilah:[[64,76],[-64,76],[64,-78],[-64,-78]]
  kecil:[[29.5,84,1.3],[-29.5,84,-1.3],[30.5,56,1.5],[-30.5,56,-1.5],[-45,-3,-1.57],[31,-66,1.6],[-31,-66,-1.6],[31,-86,1.7],[-31,-86,-1.7],[0,-134,3.14]],
  rudal:[[21,-121,2.6],[-21,-121,-2.6],[21,122,.3],[-21,122,-.3]],
  jet:[[25,70,-2.2],[-25,70,2.2],[24,-55,-.8],[-24,-55,.8],[24,-74,-.8],[-24,-74,.8]],
- menara:[41,-3,7.5,20]/* x, z, setengah lebar, setengah panjang */,heli:[-24,-2],muncul:[26.6,-3]};
+ menara:[41,-3,7.5,20]/* x, z, setengah lebar, setengah panjang */,heli:[-24,-2],muncul:[24.5,-16]};
 const kpDalam=(x,z,m=0)=>{const P=KIB.tepi;let c=false,d=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[e,f]=P[j];if(b>z!==f>z&&x<(e-a)*(z-b)/(f-b)+a)c=!c;const X=e-a,Z=f-b,u=Math.max(0,Math.min(1,((x-a)*X+(z-b)*Z)/(X*X+Z*Z)));d=Math.min(d,Math.hypot(a+X*u-x,b+Z*u-z))}return(c?d:-d)>=m};
 const KIW=[0x7f8d9c,0x55616f,0x2c3540,0xe9b43a,0x63e6ff,0x9aa7b5,0x7c2b28];// abu lambung, abu tua, arang, emas, cahaya, abu muda, cat bawah air
 const KIBH=(()=>{const a=[];return{get m(){return a[0]||(a[0]=kiBahan(0))},get r(){return a[1]||(a[1]=kiBahan(1))},get l(){return a[2]||(a[2]=kiBahan(2,1.6))}}})();// badan kapal, rumah meriam, benda kecil

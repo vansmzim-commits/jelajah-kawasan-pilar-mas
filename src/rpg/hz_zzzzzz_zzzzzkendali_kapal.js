@@ -147,7 +147,7 @@ const kiKamG=()=>{if(!KI.km)return;KI.km=KI.km%4+1;KN_.lx=0;KN_.ly=0},kiKlak=()=
 const kiKapten=()=>!KI.km&&KN_.w===1&&kiJam()-KN_.rt<7?KN_.nama||'Teman':'';
 function kiKemudi(){if(!KI.siap||!KI.on||KI.km||KI.gun>=0||ACT||DRIVE||FLY||B||RKA.on)return;const k=kiKapten();if(k){toast('Kemudi sedang dipegang '+k,'Tunggu sampai kapten itu selesai');return}if(RIDE.on)rideOff();SFX2.thud();
  gelapkan(()=>{if(!KI.on||KI.km||KI.gun>=0||DRIVE||FLY||B||kiKapten())return;const N=KN_;if(!N.w){N.x=KI.x;N.y=KI.y;N.z=KI.z;N.h=KI.h}N.v=N.p=N.vy=0;N.siapa='';N.s=Math.round(kiJam()*10)/10;N.kirim=0;N.lx=N.ly=0;N.hint=12;N.auto=null;N.tb=N.pr=0;kiNol();KI.km=1;document.body.classList.add('kim');mpSend(true)})}
-function kiLepasKemudi(){if(!KI.km)return;KI.km=0;const N=KN_;kiNol();kiPetaTutup();N.auto=null;N.tb=N.pr=0;kiNs=null;document.body.classList.remove('kim');N.v=N.p=0;N.w=2;N.rt=kiJam();kiCatat(0);kiMuat(KIB.muncul[0],KIB.muncul[1],-Math.PI/2);pl.visible=true;mpSend(true)}
+function kiLepasKemudi(){if(!KI.km)return;KI.km=0;const N=KN_;kiNol();kiPetaTutup();N.auto=null;N.tb=N.pr=0;kiNs=null;document.body.classList.remove('kim');N.v=N.p=0;N.w=2;N.rt=kiJam();kiCatat(0);kiMuat(...KIB.muncul,0);pl.visible=true;mpSend(true)}
 {const f=rpgBusyF;rpgBusyF=function(){return f()||!!KI.km}}
 const KIPD={name:'Pusat Kendali',verb:'Masuk ',btn:'KEMUDI',x:1e6,z:0,r:5,ada:()=>KI.on&&!KI.km&&KI.gun<0&&KI.siap,talk:kiKemudi};BNO.push(KIPD);
 {const f=kiTick;kiTick=function(dt,t){f(dt,t);const N=KN_,A=KIV.anj;if(KI.on){const[x,z]=kiDunia(KIB.menara[0]-9.6,KIB.menara[1]);KIPD.x=x;KIPD.z=z}else KIPD.x=1e6;if(!A)return;kiFiturTick(dt);
