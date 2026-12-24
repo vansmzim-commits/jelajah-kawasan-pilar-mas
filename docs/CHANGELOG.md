@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.45.0 (24 Desember 2026)
+
+GATOTKACA sekarang memakai rancangan kesatria garuda orisinal yang sempat dipakai GARUDA di v2.43.0. GARUDA tetap berbentuk v2.40.0.
+
+- Kepala: helm berparuh emas, satu visor menyala, mahkota emas tiga lidah api, dan jambul bulu ke belakang.
+- Sayap: lima bulu utama putih berujung emas, bulu penutup biru, dan empat bulu ekor biru panjang yang mengembang saat terbang.
+- Dada putih biru dengan sayap kecil emas, kerah emas bergerigi, pintu kokpit berlambang sayap, bahu bertumpuk seperti bulu, perisai matahari, keris cahaya, senapan cahaya, dan sarung keris di pinggul.
+- Warna dasar putih, biru, dan emas. Cat, warna cahaya, dan modul Bengkel RAKSA ikut menyesuaikan. Kekuatan dan kendali tidak berubah.
+
 ## v2.44.0 (24 Desember 2026)
 
 GARUDA dikembalikan ke bentuk v2.40.0 atas permintaan pemilik. Bentuk orisinal dari v2.43.0 tidak dipakai lagi. GATOTKACA dan cara berjalan tidak berubah.

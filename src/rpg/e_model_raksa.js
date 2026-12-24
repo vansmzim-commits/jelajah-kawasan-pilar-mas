@@ -6,7 +6,7 @@
      MACAN      harimau, paling lincah, cakar laser
      BADAK      badak, paling kuat, meriam ganda dan cula bor
      ELANG      elang jawa, melayang, bulu rudal
-     GATOTKACA  kesatria pamungkas, sayap praba dan pedang lengkung (bentuknya di e_model_raksa_k.js)
+     GATOTKACA  kesatria pamungkas, sayap bulu garuda dan keris cahaya (bentuknya di e_model_raksa_k.js)
    Satuan model 1 = 2 meter di game (SKRK), tinggi kesatria sekitar 18 m, telapak di y = 0, menghadap +z.
    raksaBuat(id) memberi {g, r}: r berisi sendi yang digerakkan hz_zzzz_raksa.js
    ===================================================================== */
@@ -180,10 +180,10 @@ const RKS={
    lebih(r,M,A){r.mr=grup(r.td,0,1.3,-.35);ker(r.mr,A('mr'),M,R=>{R.ta(cylG(.62,.72,.3,18),GEL,[0,.02,0]);R.ta(pelat(1.3,.5,1.0,.1,.85),P.b,[0,.34,0]);[-1,1].forEach(s=>{sisR(R,'bmr',[[.75,-.3],[.85,.16],[.5,.42],[-.7,.42],[-.85,.0],[-.6,-.3]],.6,P.a,[s*.68,.5,0],{b:.1});R.ta(cylG(.2,.24,1.5,16),GEL,[s*.68,.52,1.4],[Math.PI/2,0,0]);R.ta(cylG(.15,.17,1.4,16),PRK,[s*.68,.52,2.6],[Math.PI/2,0,0]);R.ta(cylG(.25,.25,.5,16),P.b,[s*.68,.52,3.3],[Math.PI/2,0,0]);R.ta(cylG(.27,.27,.08,16),P.c,[s*.68,.52,3.1],[Math.PI/2,0,0]);R.ta(cylG(.15,.15,.06,14),P.gl,[s*.68,.52,3.55],[Math.PI/2,0,0],1,{g:1});R.ta(pelat(.06,.12,1,.03),P.gl,[s*1.0,.55,0],[0,0,0],1,{g:.8});[0,1,2].forEach(i=>R.ta(new THREE.TorusGeometry(.26,.04,6,16),P.c,[s*.68,.52,.98+i*.3]))})})}};return rkHewan('badak',P)}},
  elang:{kd:[0,-.3,1.6],n:'ELANG',ic:'🦅',kls:'Robot hewan · bentang 21 m',d:'Melayang di atas tanah sehingga kebal gelombang kejut. Menembakkan bulu rudal yang mencari sasaran.',w:[0x2563eb,0xe8eef6,0xf2b632,0x7be0ff],hp:820,atk:55,spd:22,h:14,jrk:34,jauh:1,sp:'Hujan Bulu Rudal',ic2:'🚀',
   buat(){return rkElang('elang',{a:0x2458cc,b:0xeef3f9,c:0xf5b92e,d:0xd1342f,gl:0x7be0ff})}},
- gatot:{n:'GATOTKACA',ic:'🌟',kls:'Robot kesatria pamungkas · 20 m',d:'Otot kawat, tulang besi. Kesatria baja yang ramping dan lincah, bersayap praba, dengan pedang lengkung dan perisai.',w:[0xf2f4f7,0xd7263d,0xd4a437,0x3dff9a],hp:1500,atk:88,spd:19,h:20,jrk:10.6,sp:'Hantaman Bintang',ic2:'🌠',sk:2.15,
-  buat(){const P={a:0xf2f4f7,b:0xd7263d,d:0xa3182b,c:0xd4a437,gl:0x3dff9a,rk:[0x3b4049,0x9aa2ad,0x1d2026],
-   kepala(R){kepalaK(R,P)},
-   lengan(r,M,A){r.sj=grup(r.sk[1],0,-1.46,.08);kerG(r.sj,A('sj'),M,pedangK(P));r.sn=grup(r.sk[0],0,-1.44,.14);kerG(r.sn,A('sn'),M,senapanK(P))}};return rkGatot(P)}}};
+ gatot:{n:'GATOTKACA',ic:'🌟',kls:'Robot kesatria pamungkas · 20 m',d:'Otot kawat, tulang besi. Kesatria baja bersayap bulu garuda, dengan keris cahaya dan perisai matahari.',w:[0xf4f6fa,0x1b4a9c,0xf2b632,0x3ff5dd],hp:1500,atk:88,spd:19,h:20,jrk:10.6,sp:'Hantaman Bintang',ic2:'🌠',sk:2.15,
+  buat(){const G=RKGT,P={a:0xf3f5f9,b:0x1b479a,e:0x171d2c,c:0xf2b233,d:0xd1342f,gl:0x5ff4ff,rk:[0xe0a53a,0xf6cf74,0x9a6a22],
+   kepala(R){G.kepalaG(skalaR(R,.84),P)},
+   lengan(r,M,A){r.sj=grup(r.sk[1],0,-1.46,.08);ker(r.sj,A('sj'),M,G.kerisG(P));r.sn=grup(r.sk[0],0,-1.44,.16);ker(r.sn,A('sn'),M,G.senapanG(P));r.ps=grup(r.sk[0],-.44,-.42,-.04);ker(r.ps,A('ps'),M,G.perisaiG(P,-1))}};return G.rkGaruda(P)}}};
 // keris energi berluk: gagang kayu ukir, bilah cahaya
 const kerisR=(c,gl,L)=>R=>R.di([0,0,0],[1.35,0,0],1,q=>{q.ta(cylG(.085,.1,.75,12),0x5b2f16,[0,-.05,0]);for(let i=0;i<4;i++)q.ta(cylG(.115,.115,.05,12),c,[0,-.32+i*.17,0]);q.ta(pelat(.62,.14,.2,.05),c,[0,.38,0]);q.ta(pelat(.3,.22,.24,.06),GEL,[0,.5,0]);
  q.ta(gget('kerisB'+L,()=>{const s=new THREE.Shape(),n=30,k=u=>Math.sin(u*Math.PI*4.5)*.13*(1-u*.4),w=u=>.2*(1-u*u*.8)*(u>.93?(1-u)/.07:1);for(let i=0;i<=n;i++){const u=i/n;s[i?'lineTo':'moveTo'](k(u)+w(u),u*L)}for(let i=n;i>=0;i--){const u=i/n;s.lineTo(k(u)-w(u),u*L)}const g=new THREE.ExtrudeGeometry(s,{depth:.05,bevelEnabled:true,bevelSize:.05,bevelThickness:.04,bevelSegments:1});g.translate(0,.6,-.025);return g}),(x,y,z)=>{const G=hexC(gl),u=Math.abs(z)>.03?.7:0;return[...campur(G,[1,1,1],u),1]})});
