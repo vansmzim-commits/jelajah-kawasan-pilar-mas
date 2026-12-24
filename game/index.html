@@ -12,7 +12,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.55.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.55.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -316,7 +316,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.55.0 · Pantai Pilar Mas</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.55.1 · Pantai Pilar Mas</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -9545,11 +9545,12 @@ const saklar=(on,a,v='',n='')=>`<button type="button" class="skl" role="switch" 
 function pAtur(){return '<h3>Permainan</h3>'+barisAtur('utama','Waktu di dunia','Otomatis bergantian siang dan malam',`<span class="plh">${[['auto','Otomatis'],['siang','Siang'],['malam','Malam']].map(([k,n])=>`<button type="button" data-a="waktu" data-v="${k}" class="${ST.time===k?'on':''}" aria-pressed="${ST.time===k}">${n}</button>`).join('')}</span>`)
  +barisAtur('harta','Penunjuk jalan','Panah emas di tanah dan cahaya di tujuan misi',saklar(!RS.arahOff,'arah','','Penunjuk jalan'))
  +barisAtur('kamera','Kunci kamera','Kamera mengikuti dari belakang, layar tidak perlu digeser',saklar(KUNCI,'kamera','','Kunci kamera'))
+ +barisAtur('kamera','Tombol Kamera di layar','Kalau mati, tombolnya disembunyikan. Kunci kamera tetap bisa diatur di sini',saklar(KAMTBL,'kamtbl','','Tombol Kamera di layar'))
  +barisAtur('pet','Tampilkan pet','Kalau mati, pet tidak ikut berjalan dan bertarung',saklar(PET_ON,'petshow','','Tampilkan pet'))
  +barisAtur('utama','Kembali ke titik awal','Posisi terakhirmu diingat. Pakai ini kalau terjepit atau ingin pulang','<button type="button" class="rbtn" data-a="titikawal">Pulang</button>')
  +'<h3>Bersama pemain lain</h3>'+barisAtur('teman','Terima permintaan teman','Pemain lain boleh mengajakmu berteman',saklar(!RS.tmOff,'tmset','','Terima permintaan teman'))
  +barisAtur('duel','Terima ajakan duel','Pemain lain boleh menantangmu',saklar(!RS.duelOff,'duelset','','Terima ajakan duel'))}
-function pTombol(){const t=document.body.classList.contains('touch'),L=t?[['Lingkaran kiri','Jalan'],['LARI','Lari, memakai energi'],['Panah atas','Lompat'],['BICARA','Bicara, lawan monster, buka peti, naik kendaraan'],['Geser layar','Melihat ke segala arah'],['Kamera','Mengunci atau membebaskan kamera'],['Foto pemain','Buka Karakter'],['Teks misi','Buka Misi']]
+function pTombol(){const t=document.body.classList.contains('touch'),L=t?[['Lingkaran kiri','Jalan'],['LARI','Lari, memakai energi'],['Panah atas','Lompat'],['BICARA','Bicara, lawan monster, buka peti, naik kendaraan'],['Geser layar','Melihat ke segala arah'],...(KAMTBL?[['Kamera','Mengunci atau membebaskan kamera']]:[]),['Foto pemain','Buka Karakter'],['Teks misi','Buka Misi']]
   :[['W A S D','Jalan (atau tombol panah)'],['Shift','Lari, memakai energi'],['Spasi','Lompat'],['E','Bicara, lawan monster, buka peti, naik kendaraan'],['Seret mouse','Melihat ke segala arah'],['I','Karakter'],['B','Tas'],['P','Pet'],['M','Misi'],['R','Naik atau turun dari pet'],['K','Mengunci atau membebaskan kamera'],['Q','Sapa'],['T','Chat'],['Esc','Menu, atau tutup jendela']];
  return '<h3>Tombol</h3><dl class="tbl">'+L.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')+'</dl>'}
 
@@ -9739,7 +9740,7 @@ function jual(v){const e=EQBY[v],c=COSBY[v];if(e?!RS.own.includes(v)||RS.eq[e.t]
  RS.koin+=n.k;RS.batu+=n.b;SFX.buy();toast('Terjual! 🪙 +'+n.k+(n.b?' · 🪨 +'+n.b:''),(e||c).n);rsave(true);renderPanel()}
 const jualBtn=(id,n)=>`<button class="rbtn ${PANEL.jual===id?'yk':'g'}" data-a="jual" data-v="${id}">${PANEL.jual===id?'Yakin jual?':'Jual'} ${hargaK(n.k)}${n.b?hargaB(n.b):''}</button>`;
 function act(a,v){const e=EQBY[v];if(a==='jual')return jual(v);if(PANEL)PANEL.jual=null;if(a==='pilih'){PANEL.pil[PANEL.view||PANEL.tab]=v;SFX.click();return renderPanel()}if(a==='ke')return keHalaman(v);if(a.startsWith('tm'))return tmAct(a,v);if(a.startsWith('ks'))return ksAct(a,v);if(a==='hd')hdAct(v);
- if(a==='duel')return duelAjak(v);if(a==='job')return pilihJob(v);if(a==='bur')return burAmbil(+v);if(a==='kamera'){kameraKunci(!KUNCI,true);SFX.click()}if(a==='titikawal')return keTitikAwal();if(a==='duelset'){RS.duelOff=!RS.duelOff;SFX.click();duKirim()}
+ if(a==='duel')return duelAjak(v);if(a==='job')return pilihJob(v);if(a==='bur')return burAmbil(+v);if(a==='kamera'){kameraKunci(!KUNCI,true);SFX.click()}if(a==='kamtbl'){kameraTombol(!KAMTBL);SFX.click()}if(a==='titikawal')return keTitikAwal();if(a==='duelset'){RS.duelOff=!RS.duelOff;SFX.click();duKirim()}
  if(a==='buy'){if(RS.koin<e.h||RS.lv<e.lv||e.job&&e.job!==RS.job||RS.own.includes(v))return SFX.fail();RS.koin-=e.h;RS.own.push(v);RS.eq[e.t]=v;RS.st.buy++;if(e.lv>=18)kisahEv('beli');SFX.buy();eqRefresh();const p=pl.position;burst(p.x,p.y+1.4,p.z,14,0xffd23f,3);toast('Dibeli & dipakai! '+e.ic,e.n);storyCheck();achCheck()}
  else if(a==='eq'){if(e.job&&e.job!==RS.job)return SFX.fail();RS.eq[e.t]=v;SFX.pakai();eqRefresh();achCheck()}else if(a==='uneq'){RS.eq[v]=null;SFX.click();eqRefresh()}
  else if(a==='forge'){const n=RS.up[v]||0,c=upCost(e,n);const bt=batuUp(e,n);if(n>=maxUp(e)||RS.koin<c||RS.batu<bt)return SFX.fail();RS.koin-=c;RS.batu-=bt;RS.up[v]=n+1;RS.st.forge++;SFX.tempa();toast('Tempa berhasil! ⚒️',e.n+' +'+(n+1)+(e.atk?' (Serangan +'+(e.atk+n+1)+')':' (Pertahanan +'+(e.def+n+1)+')'));achCheck();storyCheck()}
@@ -15158,21 +15159,24 @@ window.__rpg={SRG,SGG,mpPeers,mpSend,sgPanel,sgMulai,sgHenti,sgTerima,srWaktu,AK
 
 /* v2.20: kunci kamera. Terkunci = kamera menunduk tetap, pelan-pelan berputar sendiri ke belakang pemain, dan geseran
    layar diabaikan. Bebas = v2.18 (geser ke segala arah). Pilihan disimpan per perangkat, bukan per akun.
-   kameraKunci(true/false) mengubahnya dari mana saja; tombol dan baris menu ikut berubah. */
+   kameraKunci(true/false) mengubahnya dari mana saja; tombol dan baris menu ikut berubah.
+   v2.55.1: tombol Kamera di layar boleh disembunyikan (Pengaturan > Tombol Kamera): KAMTBL, kameraTombol(true/false). */
 var KUNCI=false;try{KUNCI=localStorage.getItem('pilarmas-kamera')==='kunci'}catch(e){}
+var KAMTBL=true;try{KAMTBL=localStorage.getItem('pilarmas-tombol-kamera')!=='sembunyi'}catch(e){}
 {const st=document.createElement('style');st.textContent=`
-#kamBtn.on{background:#fff;color:#10335f}
+#kamBtn.on{background:#fff;color:#10335f}#sos #kamBtn.umpet{display:none}
 #kamrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#5b6f8c;font-weight:900;font-size:13px}#kamrow button{font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:20px;border:2px solid #d5deea;background:transparent;color:#10335f;cursor:pointer;min-height:36px}#kamrow button.on{background:#10335f;color:#fff;border-color:#10335f}`;document.head.appendChild(st);
 const b=document.createElement('button');b.id='kamBtn';b.type='button';b.className='ibtn';b.innerHTML='<i></i><span>Kamera</span>';$('sos').appendChild(b);// wadahnya diatur di j_layout.js
 const segar=()=>{b.classList.toggle('on',KUNCI);b.setAttribute('aria-pressed',KUNCI);b.setAttribute('aria-label',KUNCI?'Kamera terkunci, tekan untuk membebaskan':'Kamera bebas, tekan untuk mengunci');b.firstChild.innerHTML=ikonMenu(KUNCI?'kunci':'buka');
  document.querySelectorAll('#kamrow button').forEach(q=>{const on=(q.dataset.k==='1')===KUNCI;q.classList.toggle('on',on);q.setAttribute('aria-pressed',on)})};
 window.kameraKunci=(v,diam)=>{KUNCI=!!v;try{localStorage.setItem('pilarmas-kamera',KUNCI?'kunci':'bebas')}catch(e){}segar();
  if(!diam)KUNCI?toast('🔒 Kamera terkunci','Kamera mengikuti dari belakang, tidak perlu digeser'):toast('🔓 Kamera bebas','Geser layar untuk melihat ke segala arah')};
+window.kameraTombol=v=>{KAMTBL=!!v;try{localStorage.setItem('pilarmas-tombol-kamera',KAMTBL?'tampil':'sembunyi')}catch(e){}b.classList.toggle('umpet',!KAMTBL)};b.classList.toggle('umpet',!KAMTBL);
 b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();kameraKunci(!KUNCI);b.blur()});
 document.querySelectorAll('#kamrow button').forEach(q=>q.addEventListener('click',()=>kameraKunci(q.dataset.k==='1',true)));
 addEventListener('keydown',e=>{if(e.code!=='KeyK'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||!playing||dlgOpen||/^(INPUT|TEXTAREA)$/.test((e.target&&e.target.tagName)||''))return;kameraKunci(!KUNCI)});
 // geser layar saat terkunci: diingatkan sekali saja
-let geser=0,ingat=false;window.__kunciGeser=(dx,dy)=>{if(!playing||ingat)return;geser+=Math.hypot(dx,dy);if(geser>120){ingat=true;toast('🔒 Kamera sedang terkunci','Tekan tombol Kamera untuk melihat bebas')}};
+let geser=0,ingat=false;window.__kunciGeser=(dx,dy)=>{if(!playing||ingat)return;geser+=Math.hypot(dx,dy);if(geser>120){ingat=true;toast('🔒 Kamera sedang terkunci',KAMTBL?'Tekan tombol Kamera untuk melihat bebas':'Buka Menu > Pengaturan untuk melihat bebas')}};
 // dipanggil tiap gambar sebelum kamera ditempatkan. Lari ke arah kamera (mundur) tidak memutar kamera.
 window.__kunciTick=(dt,jalan)=>{pitch+=(.38-pitch)*Math.min(1,dt*5);if(!jalan||DRIVE||FLY)return;const d=pl.rotation.y+Math.PI-yaw,c=Math.cos(d);yaw+=Math.sin(d)*Math.max(0,Math.min(1,(c+.5)*2))*.8*dt};
 segar()}

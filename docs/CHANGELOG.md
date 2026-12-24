@@ -1,5 +1,12 @@
 # Riwayat versi
 
+## v2.55.1 (24 Desember 2026)
+
+Tombol Kamera di layar bisa disembunyikan.
+
+- Saklar baru "Tombol Kamera di layar" di Menu > Pengaturan. Pilihannya diingat di perangkat, dan tombolnya bisa ditampilkan lagi kapan saja.
+- Saat tombolnya disembunyikan, kunci kamera tetap bisa diatur lewat Pengaturan atau tombol K di komputer.
+
 ## v2.55.0 (24 Desember 2026)
 
 Pantai Pilar Mas: pantai luas di sebelah barat Pangkalan Antariksa, sebagai tempat pelabuhan militer dan kapal induk nanti.
