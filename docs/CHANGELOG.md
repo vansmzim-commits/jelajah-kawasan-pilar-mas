@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.30.0 (24 Desember 2026)
+
+Kokpit RAKSA dibangun ulang supaya canggih dan hidup.
+
+- Layar lengkung menampilkan keadaan yang sebenarnya: hologram robotmu yang berputar, radar musuh, nama, jarak, dan tenaga sasaran, serta kesiapan setiap senjata.
+- Tangan pilot menggenggam dua tuas yang bergerak mengikuti kendalimu. Lampu, lis cahaya, kompas, kecepatan, dan ketinggian ikut bergerak.
+- Warna kokpit mengikuti robot, menjadi kuning dengan tulisan MENGHINDAR saat ada serangan ke tempatmu berdiri, dan merah dengan kaca retak saat robot rusak berat.
+- Di HP, layar terletak di antara tongkat gerak dan tombol sehingga tidak tertutup. Di komputer, deretan tombol mengecil di dalam kokpit.
+
 ## v2.29.0 (24 Desember 2026)
 
 Pangkalan Antariksa menjadi tempat belajar luar angkasa.
