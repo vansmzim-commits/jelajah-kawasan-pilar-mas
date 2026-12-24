@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.53.0 (24 Desember 2026)
+
+Tiap robot RAKSA sekarang punya senjata, dua skill, kelebihan, dan kekurangan sendiri. Skill kedua memakai tombol baru: J di komputer, tombol ungu di HP.
+
+- GARUDA, penembak serba bisa: Salvo Cahaya (semua laras menembak bersama) dan Sayap Cahaya (lebih cepat, laser tidak panas). Tidak punya serangan area.
+- MACAN, pemburu jarak dekat: Terkaman Kilat (enam terkaman beruntun) dan Auman Raksasa (musuh pusing). Lasernya pendek dan badannya lebih rapuh.
+- NAGA mode robot, benteng: Tebasan Naga (dua sabit menembus semua musuh) dan Sisik Naga (tahan pukul dan memperbaiki badan). Senjata utamanya menjadi Bola Naga yang meledak, tetapi pelurunya pelan.
+- NAGA mode naga: Nafas Naga sekarang membakar tanah, dan Badai Sayap memutar angin api di sekelilingnya. Boros energi.
+- ELANG, penembak runduk: Hujan Bulu Cahaya dan Mata Elang (musuh yang ditandai menerima 40% kerusakan lebih banyak). Paling rapuh.
+- GATOTKACA, petarung berat: Hantaman Bintang (melompat lalu menghantam) dan Perisai Surya (menyerap serangan lalu meledakkannya kembali). Lambat dan lama terisi.
+- Tebasan, laser, dan kerusakan yang diterima juga berbeda tiap robot. Penjelasannya ada di Bengkel RAKSA bagian Skill dan di kartu robot Profesor Wira.
+
 ## v2.52.1 (24 Desember 2026)
 
 - Akun GM mendapat 3.000 Inti Nox, sekali saja, cukup untuk menaikkan tingkat dan membeli semua upgrade kelima robot (totalnya 975). Pemain lain tidak berubah.
