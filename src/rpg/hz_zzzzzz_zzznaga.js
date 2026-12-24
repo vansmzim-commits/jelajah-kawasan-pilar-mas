@@ -101,7 +101,7 @@ function nagaUbah(){const o=RKA.o;if(o.tf||RKA.A&&RKA.A.j!=='tembak')return;RKA.
  if(o.tf)nagaTf(o,Math.min(dt,.05));f(dt,t);if(!RKA.on||RKA.o!==o){return}T.jet=j;keys.Space=sp;if(o.md){RKA.jet=0;if(NGA.fl)onG=false;const A=RKA.A;if(A&&A.j==='khusus'&&A.q){A.qn=A.q;A.q=null}nagaSembur(dt)}}}
 {const f=raksaNaik;raksaNaik=function(...a){nagaLepas();f(...a);if(a[0]==='badak'&&RKA.o)nagaRakit(RKA.o)/* dirakit saat layar masih gelap, jadi perubahan pertama tidak tersendat */}}
 {const f=raksaTurun;raksaTurun=function(...a){if(RKA.on&&RKA.id==='badak'){if(RKA.o.tf)nagaTfUsai(RKA.o);nagaLepas()}return f(...a)}}
-{const f=jetTick;jetTick=function(dt){if(RKA.on&&RKA.o&&RKA.o.md){JTS.forEach(m=>m.visible=false);return}f(dt)}}
+
 
 /* ---------- nafas energi ---------- */
 // semburan: butir api biru dari mulut, tebal di pangkal dan melebar ke sasaran

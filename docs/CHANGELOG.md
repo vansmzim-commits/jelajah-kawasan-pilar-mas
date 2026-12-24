@@ -1,6 +1,6 @@
 # Riwayat versi
 
-## v2.49.0 (24 Desember 2026)
+## v2.50.0 (24 Desember 2026)
 
 Naik robot sekarang dengan sinar penarik, bukan tali.
 
@@ -9,6 +9,16 @@ Naik robot sekarang dengan sinar penarik, bukan tali.
 - Jalur sinar melengkung di depan robot, jadi pilot tidak lagi menembus badan, lutut, atau tangan robot.
 - Robot yang terparkir menyalakan sinar redup dan lingkaran cahaya di tanah sebagai tempat naik.
 - Warna sinar mengikuti robotnya, dan ada suara baru untuk sinar.
+
+## v2.49.0 (24 Desember 2026)
+
+Efek turbo dan jet semua RAKSA dibuat ulang supaya lebih realistis.
+
+- Api keluar dari mulut pendorong yang memang ada di badan robot (ekor ELANG, ransel dan telapak kaki GARUDA, NAGA, GATOTKACA, pinggul MACAN), bukan lagi corong polos di bawah badan.
+- Isi api dihitung sebagai gas padat: inti putih panas, cincin kejut, warna pendorong, lalu ujung jingga yang robek dan bergolak. Terlihat benar dari samping, belakang, maupun bawah.
+- Api mengikuti tenaga: kecil saat melayang, memanjang saat naik dan lari, menyembur paling panjang saat melesat, dengan sentakan saat menyala dan padam perlahan.
+- Api condong ke belakang saat robot bergerak, meninggalkan bara dan asap tipis, menerangi tanah, dan menyapu debu saat rendah.
+- Robot penjaga saat serangan Bulan dan robot pemain lain memakai api yang sama. Mode Ringan kini juga punya api, versi hemat.
 
 ## v2.48.0 (24 Desember 2026)
 

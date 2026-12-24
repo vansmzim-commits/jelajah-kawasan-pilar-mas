@@ -142,7 +142,8 @@ const keras=(o={})=>kulit(Object.assign({sp:0x8a8a8a,sh:70,rim:0.25},o));
 function duaRinci(par,mat,ringan,rinci){const o=new THREE.Mesh(RINCI?rinci():ringan(),mat);o.castShadow=true;o.userData.dk=RINCI;o.userData.rinci=rinci;o.userData.ringan=ringan;par.add(o);return o}
 let RINCI=true;
 function kul(par,kunci,sel,mat,f){const b=k=>()=>gget('K'+k+':'+kunci,()=>{const S=new Pahat(sel*k);f(S);return S.jadi()});return duaRinci(par,mat,b(2),b(1))}
-function ker(par,kunci,mat,f){const b=()=>gget('R:'+kunci,()=>{const R=new Rakit();f(R);return R.jadi()});return duaRinci(par,mat,()=>gget('r:'+kunci,()=>ringkas(b(),0.07)),b)}
+const NSL={};// kunci bagian -> daftar mulut pendorong {m: matriks setempat, c: warna semburan}
+function ker(par,kunci,mat,f){const b=()=>gget('R:'+kunci,()=>{const R=new Rakit();f(R);NSL[kunci]=R.ns||[];return R.jadi()});par.userData.nsk=kunci;/* mulut pendorong di bagian ini, lihat nosel() */return duaRinci(par,mat,()=>gget('r:'+kunci,()=>ringkas(b(),0.07)),b)}
 // sederhanakan bentuk: titik yang berdekatan (dan searah) disatukan
 function ringkas(g,s){const P=g.attributes.position,N=g.attributes.normal,C=g.attributes.color,G=g.attributes.aG,I=g.index,M=new Map(),to=[],a=[];
  for(let i=0;i<P.count;i++){const k=Math.round(P.getX(i)/s)+','+Math.round(P.getY(i)/s)+','+Math.round(P.getZ(i)/s)+','+(C.getX(i)*3|0)+(C.getY(i)*3|0)+(C.getZ(i)*3|0);let j=M.get(k);if(j===undefined){j=a.length;M.set(k,j);a.push([0,0,0,0,0,0,0,0,0,0,0])}to.push(j);const q=a[j];q[0]+=P.getX(i);q[1]+=P.getY(i);q[2]+=P.getZ(i);q[3]+=N.getX(i);q[4]+=N.getY(i);q[5]+=N.getZ(i);q[6]+=C.getX(i);q[7]+=C.getY(i);q[8]+=C.getZ(i);q[9]+=G.getX(i);q[10]++}
