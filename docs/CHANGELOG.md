@@ -1,5 +1,25 @@
 # Riwayat versi
 
+## v2.32.0 (24 Desember 2026)
+
+Gerbang Titan: portal raksasa khusus RAKSA menuju Medan Titan.
+
+- Berdiri di sebelah Hanggar RAKSA, setinggi lebih dari 35 meter, dengan pilar bergaya candi bentar. Di dalam portalnya terlihat Medan Titan dan bayangan alien raksasa.
+- Sambil naik robot, berjalan saja menembus portalnya. Tenaga robot terbawa. Portal terbuka setelah misi Simulasi selesai, dan tertutup selama misi lain berjalan.
+- Manusia ditahan pelindung portal. Tombol Periksa di depannya langsung menawarkan robot untuk dinaiki, lalu kamu muncul di depan portal.
+- Penunjuk arah ungu, tiang cahaya, dan ikon di peta kecil menunjukkan tempatnya selama kamu berjalan dengan robot di Bulan.
+- Gerbang Pulang di Perkemahan Titan mengantar kembali ke Bulan tanpa turun dari robot. Pilihan yang sama ada di tombol Pulang.
+
+## v2.31.0 (24 Desember 2026)
+
+Musik dan efek suara baru untuk Pangkalan Antariksa.
+
+- Musik pangkalan yang bersemangat, siang dan malam, menggantikan musik malam yang membuat mengantuk. Permukaan Bulan memakai musik yang sama.
+- Musik khusus peluncuran, dari hitung mundur sampai roket pulang.
+- Suara baru: sirene, hitung mundur, mesin menyala, gemuruh mesin, pintu lift, dan pembuka papan pengetahuan.
+- Suasana kerja di pangkalan dan ruang komputer di Pusat Kendali. Jangkrik dan burung tidak terdengar lagi di pangkalan dan di Bulan.
+- Langkah kaki di jalan dan beton pangkalan berbunyi keras, bukan seperti di rumput.
+
 ## v2.30.0 (24 Desember 2026)
 
 Kokpit RAKSA dibangun ulang supaya canggih dan hidup.
