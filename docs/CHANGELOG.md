@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.74.0 (24 Desember 2026)
+
+Pelabuhan Nusantara, Gerbang Bintang raksasa, dan video perjalanan kapal induk.
+
+- Pelabuhan baru di utara Pantai Pilar Mas: dermaga beton, derek, gudang, menara pengawas, peti kemas, dan papan waktu. Nusantara bersandar di sana, kecuali saat patroli (dua kali tiap jam, 4 menit), diserang, atau dikemudikan pemain.
+- Naik ke kapal cukup jalan kaki lewat jembatan. Jembatan ditarik sendiri sebelum kapal lepas landas. Sersan Damar berdiri di kaki jembatan.
+- Gerbang Bintang tidak lagi untuk orang. Sekarang bentuknya cincin raksasa di atas laut yang dimasuki kapal induk. Tujuan dipilih di Meja Rute di geladak, lewat Laksamana Bahari, atau tombol ANTARIKSA di Pusat Kendali.
+- Video tiap keberangkatan: lepas landas, terbang ke gerbang, lorong bintang, lalu tiba di planet. Ada video pendek saat pulang dan saat kapal diterbangkan dari pelabuhan. Semuanya bisa dilewati.
+- Kapten yang mendarat dekat pelabuhan akan bersandar otomatis. Menembus gerbang sambil mengemudi membuka daftar rute.
+
 ## v2.73.0 (24 Desember 2026)
 
 Kota Layang, rumah bangsa Alayang di Venus: enam pulau terapung di atas lautan awan.
