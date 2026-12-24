@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.80.0 (25 Desember 2026)
+
+- Semua rumah planet tersambung menjadi satu cerita dua belas bab. Setiap bab dibuka dengan surat dari teman di planet sebelumnya. Kemajuan lama ikut terhitung.
+- Bab 1 yang baru, "Konser yang Hilang", dimulai di Taman Dua Belas Nada di samping Panggung Hiburan.
+- Taman Dua Belas Nada: dua belas gong muncul satu per satu saat nada tiap dunia pulang, dan bisa dipukul. Setelah lengkap, pemain bisa mengadakan Festival Dua Belas Nada.
+- Enam teman seperjalanan (Kobar, Kapas, Ting, Lindu, Sira, Upi) berjalan bersama pemain di semua dunia dan berkomentar di setiap tempat baru.
+- Halaman baru: Menu > Petualangan (Bab dan Teman jalan). Meja Rute menampilkan tujuan bab yang sedang berjalan.
+- Perbaikan: tombol terbang ke Bandar Kraken (Titan) di Meja Rute tidak muncul karena namanya bentrok dengan Medan Titan.
+
 ## v2.79.0 (25 Desember 2026)
 
 Rumah planet terakhir dan bab penutup: Rumah Lama (bangsa Nox, Proxima b). Sekarang semua bangsa punya planet tempat tinggal.
