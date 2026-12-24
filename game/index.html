@@ -7,7 +7,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.31.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.32.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -311,7 +311,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.31.0 · Gerbang Titan</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.32.0 · Gerbang Titan</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -1946,7 +1946,7 @@ function rumputLuas(G){const X0=-800,X1=-157,Z0=-520,Z1=520,nx=62,nz=100,P=[],C=
  const mt=tataM.rumputA;mt.polygonOffset=true;mt.polygonOffsetFactor=-.5;mt.polygonOffsetUnits=-.5;const m=new THREE.Mesh(g,mt);m.receiveShadow=true;G.add(m)}
 // dipanggil terakhir, setelah semua penghalang terpasang, supaya tidak tumbuh di dalam bangunan
 function tumbuhan(A){const r=ACAK(91),d=new THREE.Object3D(),_c=new THREE.Color(),jalan=(x,z)=>A.setapak.some(q=>x>q[0]-.6&&x<q[2]+.6&&z>q[1]-.6&&z<q[3]+.6)||Math.abs(x-A.pabrik[0])<33&&Math.abs(z-A.pabrik[1])<23||Math.abs(x-A.kendali[0])<22&&Math.abs(z-A.kendali[1])<16||Math.abs(x-A.galeri[0])<20&&Math.abs(z-A.galeri[1])<16||Math.abs(x-A.asrama[0])<19&&Math.abs(z-A.asrama[1])<15||Math.abs(x-A.tribun[0])<9&&Math.abs(z-A.tribun[1])<14||x>-322&&z>99&&z<119||x>-223&&x<-207&&z>-45&&z<156||x>-302&&x<-278&&z>-42&&z<104||z>147&&z<159&&x>-260&&x<-157||x>-294&&x<-270&&z>114&&z<148||Math.hypot(x-A.pad[0],z-A.pad[1])<50||Math.hypot(x+215,z-109)<22||x>-406&&x<-330&&z>-12&&z<66||x>-284&&x<-218&&z>-36&&z<-22||x>-242&&x<-166&&z>-55&&z<-40||x>-324&&x<-256&&z>-90&&z<-28||Math.hypot(x+402,z-172)<13||x>-340&&x<-304&&z>172&&z<194||Math.hypot(x-A.sentri[0],z-A.sentri[1])<15||Math.hypot(x-A.kubah[0],z-A.kubah[1])<21,
-  penuh=(x,z,q)=>{for(const o of obb){const a=x-o[0],b=z-o[1];if(Math.abs(a)+Math.abs(b)>120)continue;const c=Math.cos(o[4]||0),s=Math.sin(o[4]||0);if(Math.abs(a*c-b*s)<o[2]+q&&Math.abs(a*s+b*c)<o[3]+q)return true}for(const o of circ)if(Math.hypot(x-o[0],z-o[1])<o[2]+q)return true;return false};
+  penuh=(x,z,q)=>{A.keras=jalan;for(const o of obb){const a=x-o[0],b=z-o[1];if(Math.abs(a)+Math.abs(b)>120)continue;const c=Math.cos(o[4]||0),s=Math.sin(o[4]||0);if(Math.abs(a*c-b*s)<o[2]+q&&Math.abs(a*s+b*c)<o[3]+q)return true}for(const o of circ)if(Math.hypot(x-o[0],z-o[1])<o[2]+q)return true;return false};
  // rumpun: tiga helai bersilang
  {const t=cv(128,96,(g,w,h)=>{const q=ACAK(7);g.clearRect(0,0,w,h);for(let i=0;i<46;i++){const x=10+q()*(w-20),l=34+q()*56,v=q();g.strokeStyle=v<.4?'#5c8a3c':v<.8?'#82ae52':'#a9c66e';g.lineWidth=2+q()*2.4;g.beginPath();g.moveTo(x,h);g.quadraticCurveTo(x+(q()-.5)*8,h-l*.6,x+(q()-.5)*34,h-l);g.stroke()}}),P=[],U=[],N=[],I=[];for(let k=0;k<3;k++){const a=k*1.047,c=Math.cos(a)*.62,s=Math.sin(a)*.62,o=P.length/3;P.push(-c,0,-s,c,0,s,c,.72,s,-c,.72,-s);U.push(0,0,1,0,1,1,0,1);N.push(0,1,0,0,1,0,0,1,0,0,1,0);I.push(o,o+1,o+2,o,o+2,o+3,o,o+2,o+1,o,o+3,o+2)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setIndex(I);const n=2600,m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({map:t,alphaTest:.42}),n);let i=0;for(let k=0;k<16000&&i<n;k++){const x=A.x0+3+r()*(A.x1-A.x0-6),z=A.z0+3+r()*(A.z1-A.z0-6);if(jalan(x,z)||penuh(x,z,.5))continue;d.position.set(x,.02,z);d.rotation.set(0,r()*6.28,0);const s=.4+r()*.55;d.scale.set(s,s*(.7+r()*.6),s);d.updateMatrix();m.setMatrixAt(i,d.matrix);_c.setHSL(.22+r()*.05,.25,.8+r()*.16);m.setColorAt(i++,_c)}m.count=i;m.frustumCulled=false;m.userData.nc=true;A.G.add(m);RUMPUN.push([m,i])}
@@ -3626,7 +3626,7 @@ ACH.push(['job1','Kesatria Sejati','🥷','Pilih job pertamamu',()=>!!RS.job],['
    ===================================================================== */
 if(typeof RS.vm!=='number')RS.vm=RS.snd===false?0:60;
 if(typeof RS.ve!=='number')RS.ve=RS.snd===false?0:80;
-const MUSIK={"menu": {"a": 12.64, "b": 70.24, "v": 0.95}, "siang": {"a": 20.8, "b": 85.42, "v": 0.85}, "malam": {"a": 9.88, "b": 47.7925, "v": 0.75}, "kolam": {"a": 13.62, "b": 62.44, "v": 0.85}, "kota": {"a": 8.64, "b": 70.86, "v": 0.9}, "berburu": {"a": 10.66, "b": 60.6713, "v": 0.95}, "tempur": {"a": 7.84, "b": 65.44, "v": 1}, "boss": {"a": 21.04, "b": 77.28, "v": 1}};
+const MUSIK={"menu": {"a": 12.64, "b": 70.24, "v": 0.95}, "siang": {"a": 20.8, "b": 85.42, "v": 0.85}, "malam": {"a": 9.88, "b": 47.7925, "v": 0.75}, "kolam": {"a": 13.62, "b": 62.44, "v": 0.85}, "kota": {"a": 8.64, "b": 70.86, "v": 0.9}, "berburu": {"a": 10.66, "b": 60.6713, "v": 0.95}, "tempur": {"a": 7.84, "b": 65.44, "v": 1}, "boss": {"a": 21.04, "b": 77.28, "v": 1}, "antariksa": {"a": 1.533, "b": 49.533, "v": 0.9}, "luncur": {"a": 0.48, "b": 44.788, "v": 1}};
 let AC=null,G_=null;
 const EF={},EFB={},efLast={};// potongan mp3, hasil decode, varian terakhir
 const ambil=f=>fetch('audio/'+f).then(r=>{if(!r.ok)throw new Error(f+' HTTP '+r.status);return r});
@@ -3671,8 +3671,8 @@ function musBuf(n){if(MB.has(n)){const b=MB.get(n);MB.delete(n);MB.set(n,b);retu
 function musStop(s){if(!mus)return;const m=mus;mus=null;posisi[m.n]={p:AC.currentTime-m.t0+m.off,w:AC.currentTime};ke(m.g.gain,0,s);m.s.stop(AC.currentTime+s*2+0.1)}
 function putar(n,s=1.6){if(n===mauM)return;mauM=n;musStop(s);if(!n)return;
  musBuf(n).then(b=>{if(mauM!==n||mus)return;const M=MUSIK[n],q=AC.createBufferSource(),g=AC.createGain();q.buffer=b;q.loop=true;q.loopStart=M.a;q.loopEnd=M.b;
-  // musik dunia lanjut dari posisi terakhir; musik tempur selalu dari awal
-  const L=posisi[n];let off=0;if(L&&n!=='tempur'&&n!=='boss'&&AC.currentTime-L.w<180){off=L.p;if(off>=M.b)off=M.a+(off-M.a)%(M.b-M.a)}
+  // musik dunia lanjut dari posisi terakhir; musik tempur dan peluncuran selalu dari awal
+  const L=posisi[n];let off=0;if(L&&n!=='tempur'&&n!=='boss'&&n!=='luncur'&&AC.currentTime-L.w<180){off=L.p;if(off>=M.b)off=M.a+(off-M.a)%(M.b-M.a)}
   g.gain.value=0;q.connect(g);g.connect(G_.duck);q.start(0,off);ke(g.gain,M.v||1,off?s:Math.min(s,0.5));mus={n,s:q,g,off,t0:AC.currentTime}})
  .catch(e=>{console.warn('musik',n,e);if(mauM===n)setTimeout(()=>{if(mauM===n)mauM=''},15000)})}
 const diKota=p=>p.x>KX0-2&&p.x<KX1+2&&p.z>KZ0-2&&p.z<KZ1;
@@ -3696,7 +3696,7 @@ function suaraTick(dt,p,moving,fast){if(!AC||AC.state!=='running')return;
  if(jalan&&swim&&!wasS)bunyi('cebur',{v:0.8});wasS=swim;
  if(jalan&&!swim&&wasG&&!onG&&vy>3)bunyi('lompat',{v:0.5});wasG=onG;
  if(jalan&&moving&&d<3){if(swim){if((renT-=dt)<=0){renT=fast?0.6:0.95;bunyi('renang',{v:0.55,acak:0.08})}}
-  else if(onG){jrkS+=d;if(jrkS>(RIDE.on?2.3:fast?3.9:2.5)){jrkS=0;const[a,b]=P2(p.x,p.z);if(RIDE.on)bunyi('tapak',{v:0.5,r:petP().id==='naga'?0.5:petP().id==='dino'?0.62:1,acak:0.1});else bunyi(p.y>0.05||diKota(p)&&p.z>-92||inStreet(a,b)&&p.z>-150?'langkah-batu':'langkah-rumput',{v:fast?0.42:0.3,acak:0.1})}}}
+  else if(onG){jrkS+=d;if(jrkS>(RIDE.on?2.3:fast?3.9:2.5)){jrkS=0;const[a,b]=P2(p.x,p.z);if(RIDE.on)bunyi('tapak',{v:0.5,r:petP().id==='naga'?0.5:petP().id==='dino'?0.62:1,acak:0.1});else bunyi(p.y>0.05||diBln(p)||diAx(p)&&AXB.keras(p.x,p.z)||diKota(p)&&p.z>-92||inStreet(a,b)&&p.z>-150?'langkah-batu':'langkah-rumput',{v:fast?0.42:0.3,acak:0.1})}}}
  else jrkS=1.6;
  if((sT+=dt)<0.2)return;const e=sT;sT=0;
  // musik: tempur langsung, pindah tempat menunggu 1,5 detik supaya tidak bolak-balik
@@ -3710,7 +3710,7 @@ function suaraTick(dt,p,moving,fast){if(!AC||AC.state!=='running')return;
  suasana('s-mandi',ACT&&ACT.s.kind!=='tidur'?0.8:0)}
 
 /* ---------- pengaturan ---------- */
-const barisSuara=()=>[['vm','🎵','Musik latar','Berganti mengikuti tempat, waktu, dan pertarungan'],['ve','🔊','Efek & suasana','Serangan, koin, langkah, air, kendaraan']].map(([k,ic,n,d])=>`<div class="it"><span class="ic">${RS[k]?ic:'🔇'}</span><span class="tx"><b>${n}: <span data-vt="${k}">${RS[k]?RS[k]+'%':'mati'}</span></b><small>${d}</small><input class="vol" type="range" min="0" max="100" step="5" value="${RS[k]}" data-vol="${k}" aria-label="Volume ${n}"></span></div>`).join('');
+const barisSuara=()=>[['vm','🎵','Musik latar','Berganti mengikuti tempat, waktu, dan pertarungan'],['ve','🔊','Efek & suasana','Serangan, koin, langkah, air, kendaraan, roket']].map(([k,ic,n,d])=>`<div class="it"><span class="ic">${RS[k]?ic:'🔇'}</span><span class="tx"><b>${n}: <span data-vt="${k}">${RS[k]?RS[k]+'%':'mati'}</span></b><small>${d}</small><input class="vol" type="range" min="0" max="100" step="5" value="${RS[k]}" data-vol="${k}" aria-label="Volume ${n}"></span></div>`).join('');
 {const st=document.createElement('style');st.textContent='.vol{display:block;width:100%;height:36px;margin:2px 0 0;accent-color:#d9a521;touch-action:pan-y;cursor:pointer}#sndrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#5b6f8c;font-weight:900;font-size:13px}#sndrow button{font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:20px;border:2px solid #d5deea;background:transparent;color:#10335f;cursor:pointer;min-height:36px}#sndrow button.on{background:#10335f;color:#fff;border-color:#10335f}';document.head.appendChild(st)}
 function tombolSuara(){$('sndrow').querySelectorAll('button').forEach(b=>{const on=RS[b.dataset.s]>0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=(b.dataset.s==='vm'?'🎵 Musik ':'🔊 Suara efek ')+(on?'nyala':'mati')})}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.vol;if(!k)return;RS[k]=+e.target.value;volume();rsave();tombolSuara();const t=document.querySelector(`[data-vt="${k}"]`);if(t)t.textContent=RS[k]?RS[k]+'%':'mati'});
@@ -10831,7 +10831,7 @@ function konserLangit(dt){const k=KS.k;if(k>.004){const r=.86*k;scene.background
 if(!RS.im||typeof RS.im!=='object')RS.im={b:[],t:[],h:'',s:0};if(!Array.isArray(RS.im.b))RS.im.b=[];if(!Array.isArray(RS.im.t))RS.im.t=[];
 const IM={k:'matahari',arah:null,q:null,kg:30,lagi:0},IMT=t=>ILMU.filter(k=>k.t===t),imPunya=id=>RS.im.b.includes(id),imN=()=>ILMU.filter(k=>imPunya(k.id)).length;
 AXB.kartu.forEach(([id,x,z])=>{const k=ILMUBY[id];BNO.push({name:k.n,verb:'Baca ',btn:'BACA',x,z,r:2.6,ada:()=>pl.position.y<4,talk:()=>imBuka(id)})});
-function imBuka(id){IM.k=id;if(IM.arah===id)IM.arah=null;if(!imPunya(id)){RS.im.b.push(id);addKoin(2,true);SFX.coin();const t=ILMUBY[id].t,L=IMT(t);rtoast(`📖 Kartu baru · ${imN()}/${ILMU.length}`,`${ILMUBY[id].n} · +2 koin`);if(!RS.im.t.includes(t)&&L.every(k=>imPunya(k.id))){RS.im.t.push(t);const xp=Math.round(xpNeed(Math.min(RS.lv,99))*.03/5)*5;addKoin(15,true);gainXP(xp,true);SFX.win();rtoast(`${TOPIK[t][0]} Topik ${TOPIK[t][1]} lengkap!`,`+15 koin${RS.lv<MAXLV?` · +${xp} XP`:''}`)}achCheck();rsave(true)}openPanel('ilmu')}
+function imBuka(id){IM.k=id;if(IM.arah===id)IM.arah=null;if(!imPunya(id)){RS.im.b.push(id);addKoin(2,true);const t=ILMUBY[id].t,L=IMT(t);rtoast(`📖 Kartu baru · ${imN()}/${ILMU.length}`,`${ILMUBY[id].n} · +2 koin`);if(!RS.im.t.includes(t)&&L.every(k=>imPunya(k.id))){RS.im.t.push(t);const xp=Math.round(xpNeed(Math.min(RS.lv,99))*.03/5)*5;addKoin(15,true);gainXP(xp,true);SFX.win();rtoast(`${TOPIK[t][0]} Topik ${TOPIK[t][1]} lengkap!`,`+15 koin${RS.lv<MAXLV?` · +${xp} XP`:''}`)}achCheck();rsave(true)}bunyi('data',{v:.7});openPanel('ilmu')}
 
 /* ---------- pembaca suara (memakai suara Indonesia di perangkat, kalau ada) ---------- */
 const imSuara=()=>{try{return speechSynthesis.getVoices().find(v=>/^id|^in/i.test(v.lang))||null}catch(e){return null}};
@@ -10924,11 +10924,12 @@ function kepul(x,y,z,o){const N=GFX.r?70:GFX.e?NAS:130;if(ASAP.L.length>=N){if(!
 function asapTick(dt){const A=ASAP,L=A.L;let n=0;for(let i=L.length;i--;)if((L[i].t+=dt)>=L[i].T)L.splice(i,1);L.forEach(q=>{const k=q.t/q.T,e=Math.exp(-q.d*dt);q.vx*=e;q.vy*=e;q.vz*=e;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;const s=q.s+(q.s1-q.s)*(1-(1-k)*(1-k)),h=q.h*Math.max(0,1-k*4);A.iP.setXYZW(n,q.x,Math.max(q.y,s*.22),q.z,s);A.iC.setXYZW(n++,q.c,q.c*(1-h*.35),q.c*(1-h*.7),q.a*Math.min(1,k*9)*(1-k)*(1.6-k*.6))});
  A.g.instanceCount=n;A.m.visible=n>0;if(n){A.iP.needsUpdate=A.iC.needsUpdate=true}A.m.material.uniforms.uS.value=.35+.65*dayF}
 
-/* ---------- suara: gemuruh dari derau, tanpa berkas tambahan ---------- */
+/* ---------- suara: gemuruh mesin (rekaman s-roket; derau buatan hanya kalau rekaman belum termuat) ---------- */
 let GMR=null;const axBip=(f,d=.12,v=.12)=>{if(!AC||AC.state!=='running'||!RS.ve)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+d);g.gain.linearRampToValueAtTime(0,t+d+.05);o.connect(g);g.connect(G_.ef);o.start(t);o.stop(t+d+.1)};
 function gemuruh(v,r=1){if(!AC||AC.state!=='running')return;if(v<.005){if(GMR){ke(GMR.g.gain,0,.8);GMR.s.stop(AC.currentTime+1.4);GMR=null}return}
+ if(!GMR&&(efBuf('s-roket')||[]).length){const q=EF['s-roket'],s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=EFB['s-roket'][0];s.loop=true;s.loopStart=q.a;s.loopEnd=q.b;f.type='lowpass';f.frequency.value=900;g.gain.value=0;s.connect(f);f.connect(g);g.connect(G_.ef);s.start(0,q.a);GMR={s,f,g,k:1.6}}
  if(!GMR){const b=AC.createBuffer(1,AC.sampleRate*3,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.03*w)/1.03;const k=Math.min(1,i/4000,(d.length-i)/4000);d[i]=(l*3.4+w*.05*(Math.sin(i/1900)>.2?1:.35))*k+0}const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=700;g.gain.value=0;s.connect(f);f.connect(g);g.connect(G_.ef);s.start();GMR={s,f,g}}
- ke(GMR.g.gain,v,.35);ke(GMR.f.frequency,300+900*r,.4)}
+ ke(GMR.g.gain,v*(GMR.k||1),.35);ke(GMR.f.frequency,GMR.k?500+8500*r*r:300+900*r,.4)}
 
 /* ---------- memulai dan menyelesaikan peluncuran ---------- */
 function axMulai(diam){if(!axRoketSiap())return toast('Belum bisa','Roket sedang bersiap untuk jadwal berikutnya');RK.L={t0:axJam()+30,n:Math.random().toString(36).slice(2,6).padEnd(4,'0'),h:true};SFX.magic();if(!diam){RK.kam=false;toast('🚀 Hitung mundur dimulai!','Pergi ke Tribun Penonton, atau tekan 🎥 Ikuti')}window.__mpSend&&window.__mpSend(true)}
@@ -10959,7 +10960,7 @@ function axEfek(T,dt,d){const ac=(n)=>(Math.random()-.5)*2*n;RK.puff+=dt;if(d>52
   if(T>2&&T<AXPIS+2){const y=PY+AXB.roket.b.position.y-46;if(y>10)for(let i=bn(26);i--;)kepul(PX+ac(4),y-Math.random()*20,PZ+ac(4),{vx:ac(5),vy:-10,vz:ac(5),s:10,s1:36,T:8,a:.75,h:.5,p:1})}
   if(T>49&&T<59)for(let i=bn(34);i--;){const a=Math.random()*6.283,v=16+Math.random()*12;kepul(PX+Math.cos(a)*6,3,PZ+Math.sin(a)*6,{vx:Math.cos(a)*v,vy:2,vz:Math.sin(a)*v,s:6,s1:24,T:5,a:.7,p:1})}
   if(T>AXPIS&&T<AXPIS+.6)for(let i=bn(60);i--;)kepul(PX+ac(8),PY+AXB.roket.k.position.y-4,PZ+ac(8),{vx:ac(40),vy:40,vz:ac(40),s:8,s1:44,T:3,a:.8,p:1});
-  const dt_=Math.floor(T);if(dt_!==RK.bd){RK.bd=dt_;if(d<330||RK.naik){if(T<0&&T>-11)axBip(T>-4?1046:784,.12);if(dt_===0)axBip(1568,.5,.14);if(dt_===57||dt_===104){SFX2.thud();if(!RK.naik)rtoast(dt_===57?'🥢 Pendorong tertangkap!':'🛬 Kapal pulang dengan selamat!',dt_===57?'Lengan menara menangkapnya di udara':'Roket ditumpuk lagi dan siap dipakai')}if(dt_===AXPIS&&!RK.naik)rtoast('✂️ Roket berpisah','Pendorong pulang ke menara, kapal terus ke orbit')}}}
+  const dt_=Math.floor(T);if(dt_!==RK.bd){RK.bd=dt_;if(d<330||RK.naik){const jv=RK.naik?1:Math.max(.25,1-d/420);if(dt_===-24)bunyi('sirene',{v:.7*jv,acak:0});if(T<0&&T>-11)bunyi('hitung',{v:.5,r:T>-4?1.335:1,acak:0});if(dt_===-1)bunyi('nyala',{v:jv,acak:0});if(dt_===57||dt_===104){SFX2.thud();if(!RK.naik)rtoast(dt_===57?'🥢 Pendorong tertangkap!':'🛬 Kapal pulang dengan selamat!',dt_===57?'Lengan menara menangkapnya di udara':'Roket ditumpuk lagi dan siap dipakai')}if(dt_===AXPIS&&!RK.naik)rtoast('✂️ Roket berpisah','Pendorong pulang ke menara, kapal terus ke orbit')}}}
  // keras lemahnya mengikuti jarak ke mesin yang menyala
  const ru=RK.uji>0?.35*Math.max(0,1-Math.hypot(pl.position.x-AXB.uji[0],pl.position.z-AXB.uji[1])/140):0;let v=ru,dl=0;if(L){const c=RK.naik||RK.kam?Math.min(1,380/(200+Math.abs(cam.position.y-AXB.roket.b.position.y))):1;const h1=Math.hypot(d,AXB.roket.b.position.y),h2=Math.hypot(d,AXB.roket.k.position.y);v=Math.max(v,apiPdr(T)*Math.min(1,150/(60+h1*.8)),apiKpl(T)*Math.min(RK.naik?.5:1,90/(80+h2)));dl=h1/900;if(RK.or>.5)v=0}
  gemuruh(Math.min(.95,v),Math.max(.1,1-dl))}
@@ -10971,13 +10972,13 @@ function axAman(T,p){if(RK.naik||BLJ.on||DRIVE||FLY||NG.air||B||ACT)return;const
 /* ---------- lift, naik roket, uji mesin ---------- */
 const AXK_=(()=>{const e=document.createElement('div');e.id='axGelap';document.body.appendChild(e);return e})();
 const gelapkan=(f,ms=420)=>{AXK_.style.opacity=1;setTimeout(()=>{f();setTimeout(()=>{AXK_.style.opacity=0},120)},ms)};
-function axLift(naik){if(naik&&RK.L&&RK.T>-26&&RK.T<112)return toast('Lift ditutup sebentar','Tunggu sampai roket kembali');if(RIDE.on)rideOff();SFX.click();gelapkan(()=>{const p=pl.position;if(naik){p.set(AXB.menara[0],AXB.dek,AXB.menara[1]+3.2);yaw=Math.PI;toast('🗼 Dek awak, '+AXB.dek+' meter','Jembatan putih menuju pintu roket')}else{p.set(AXLIFT[0],0,AXLIFT[1]-1);yaw=Math.PI}vy=0;pl.rotation.y=yaw+Math.PI;window.__mpSend&&window.__mpSend(true)})}
+function axLift(naik){if(naik&&RK.L&&RK.T>-26&&RK.T<112)return toast('Lift ditutup sebentar','Tunggu sampai roket kembali');if(RIDE.on)rideOff();bunyi('lift',{v:.7});gelapkan(()=>{const p=pl.position;if(naik){p.set(AXB.menara[0],AXB.dek,AXB.menara[1]+3.2);yaw=Math.PI;toast('🗼 Dek awak, '+AXB.dek+' meter','Jembatan putih menuju pintu roket')}else{p.set(AXLIFT[0],0,AXLIFT[1]-1);yaw=Math.PI}vy=0;pl.rotation.y=yaw+Math.PI;window.__mpSend&&window.__mpSend(true)})}
 function axNaik(){if(RS.ax.i<7)return say('🔒 Pintu roket',`Hanya astronot terlatih yang boleh terbang.<br>Selesaikan dulu: <b>${axKini().n}</b>.`,[{t:'Oke, aku latihan dulu',p:1}]);
  if(RK.L?RK.T>-26:axSisa()<75&&axSisa()>60)return toast('Tunggu sebentar','Roket sedang bersiap');
  say('🚀 PILAR MAS 1',RK.L?'Hitung mundur sudah berjalan. Pasang sabuk pengaman!':'Semua sistem siap, Astronot! Penerbangan ini mengitari Bumi dan melihat Bulan dari dekat, sekitar 2 menit.',[{t:'🚀 Berangkat!',p:1,f:()=>{if(RK.L?RK.T>-26:!axRoketSiap())return toast('Tunggu sebentar','Roket sedang bersiap');if(RIDE.on)rideOff();if(!RK.L)axMulai(true);gelapkan(()=>{if(!RK.L)return;RK.naik={n:RK.L.t0,or:0};RK.kam=false;window.__terbang=()=>true;document.body.classList.add('axc');yaw=0;$('axTeks').textContent=''})}},{t:'Belum'}])}
 function axTurun(ok){if(!RK.naik)return;RK.naik=null;RK.or=0;window.__terbang=null;pl.visible=true;document.body.classList.remove('axc');orbit(false);const p=pl.position;p.set(AXB.menara[0],AXB.dek,AXB.menara[1]+3.2);vy=0;yaw=Math.PI;pl.rotation.y=0;AXK_.style.opacity=0;if(!ok)return;RS.ax.f++;SFX.lvl();burst(p.x,p.y+1.4,p.z,26,0xffd23f,4);if(RS.ax.i===7)axMaju();else{addKoin(15);rsave(true)}achCheck();
  POPS.push(()=>say('🎉 Selamat datang kembali, Astronot!',`Kamu sudah mengitari Bumi dan melihat Bulan dari dekat.<br>Cahaya aneh di sisi gelapnya terlihat jelas. Tahap berikutnya: <b>mendarat di Bulan</b>. 🌙`,[{t:'Aku siap!',p:1},{t:'🌙 Tentang Misi Bulan',f:axBulan}]))}
-function axUji(){if(RK.uji>0)return;RK.uji=7;SFX.click();toast('🔥 Uji mesin!','Mesin menyala 7 detik')}
+function axUji(){if(RK.uji>0)return;RK.uji=7;bunyi('nyala',{v:.6});toast('🔥 Uji mesin!','Mesin menyala 7 detik')}
 const API3=apiBuat();API3.rotation.z=-Math.PI/2;API3.position.set(AXB.uji[0]+2.3,3,AXB.uji[1]);
 function ujiTick(dt){if(RK.uji<=0){API3.visible=false;return}RK.uji-=dt;const k=lk(0,.8,RK.uji)*lk(7,6.2,RK.uji);API3.visible=true;API3.scale.set(1.15,13,1.15);API3.material.uniforms.uK.value=k;API3.material.uniforms.uT.value=performance.now()/1000%100;if(Math.random()<dt*16)kepul(AXB.uji[0]-9,4,AXB.uji[1]+(Math.random()-.5)*4,{vx:-4,vy:9+Math.random()*4,vz:(Math.random()-.5)*7,s:3,s1:12,T:3.4,a:.6,h:.5})}
 
@@ -11080,6 +11081,18 @@ const AXC=document.createElement('canvas');AXC.width=328;AXC.height=258;
    g.fillStyle='#4d7a46';g.fillRect(0,0,328,258);R_(AXB.x0,AXB.x1,AXB.z0,AXB.z1,'#7fb35c');R_(-318,-150,102,116,'#8b8f96');R_(-220,-210,-42,152,'#8b8f96');R_(-299,-281,-39,102,'#c9ccd0');AXB.setapak.forEach(([a,b,c,d])=>R_(a,c,b,d,'#e6d6ae'));AXB.taman.forEach(([a,b,c,d])=>R_(a,c,b,d,'#3f8f3a'));O('pad',48,'#d5d7da');O('pad',7,'#dc2626');O('plaza',20,'#f0e0b8');O('plaza',6,'#38bdf8');B_('hanggar',60,46,'#10335f');B_('pabrik',62,42,'#3b5a86');B_('kendali',40,24,'#10335f');B_('galeri',36,24,'#6d28d9');B_('asrama',34,14,'#0ea5e9');O('kubah',19,'#94a3b8');O('sentri',13,'#cbd5e1');B_('tangki',70,42,'#e5e7eb');B_('tribun',14,24,'#facc15');O('radar',9,'#f8fafc');R_(-376,-328,-102,-18,'#1d4ed8');R_(-371,-359,83,95,'#374151');g.strokeStyle='#d9a521';g.lineWidth=3;g.strokeRect(X(AXB.x0),Y(AXB.z0),X(AXB.x1)-X(AXB.x0),Y(AXB.z1)-Y(AXB.z0))}
   mg.drawImage(AXC,0,0);TP.forEach(T=>{if(T.id==='antariksa')dot(T.x,T.z,RS.tp.includes(T.id)?'#38bdf8':'#94a3b8',5,'#fff')});return true}}
 AXB.uk=RK;
+
+/* =====================================================================
+   SUARA PANGKALAN ANTARIKSA v2.31 — musik dan suasana sendiri (dibuat di ElevenLabs, diolah suara/tambah.py)
+   antariksa = pangkalan dan permukaan Bulan · luncur = hitung mundur sampai roket pulang
+   Jangkrik dan burung tidak terdengar di sini: di pangkalan diganti suara kerja, di Bulan memang tidak ada udara.
+   ===================================================================== */
+{const f=pilihMusik;pilihMusik=p=>{const n=f(p);if(n!=='siang'&&n!=='malam'&&n!=='kolam')return n;const ax=diAx(p);
+ if((ax||RK.naik)&&RK.L&&RK.T>-26&&RK.T<108)return'luncur';return ax||RK.naik||BLJ.on||diBln(p)?'antariksa':n}}
+{const f=suasana,dlm=(p,q,w,d)=>Math.abs(p.x-q[0])<w&&Math.abs(p.z-q[1])<d;
+ suasana=function(n,v,r){const p=pl.position,ax=diAx(p),bl=diBln(p);
+  if(n==='s-siang'){const on=started&&!B?FLY||DRIVE?.3:1:0,rg=ax&&p.y<9&&(dlm(p,AXB.kendali,20,12)||dlm(p,AXB.galeri,18,12));f('s-pangkalan',ax&&!rg?on*.6:0);f('s-kendali',rg?on*.7:bl&&diKubah(p)?on*.35:0)}
+  f(n,(ax||bl)&&(n==='s-siang'||n==='s-malam')?0:v,r)}}
 
 /* =====================================================================
    PERJALANAN KE BULAN v2.22 — lanjutan peluncuran PILAR MAS 1.
@@ -12314,7 +12327,7 @@ const _pn0=new THREE.Vector2(),_pnS=new THREE.Vector2();
   R.setRenderTarget(null);R.autoClear=false;PND.q.material=PND.m3;PND.m3.uniforms.x.value=A.texture;PND.m3.uniforms.y.value=C.texture;f.call(R,PND.s,PND.k)}catch(e){PND.ok=0}finally{R.setRenderTarget(null);R.autoClear=ac}}}
 
 /* =====================================================================
-   GERBANG TITAN v2.31 — portal raksasa khusus RAKSA.
+   GERBANG TITAN v2.32 — portal raksasa khusus RAKSA.
    Satu di samping Hanggar RAKSA (menuju Medan Titan), kembarannya di
    Perkemahan Titan (pulang ke Bulan tanpa turun dari robot).
    Robot cukup berjalan menembusnya. Manusia ditahan pelindungnya dan

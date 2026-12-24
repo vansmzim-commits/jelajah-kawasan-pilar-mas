@@ -1,5 +1,5 @@
 /* =====================================================================
-   GERBANG TITAN v2.31 — portal raksasa khusus RAKSA.
+   GERBANG TITAN v2.32 — portal raksasa khusus RAKSA.
    Satu di samping Hanggar RAKSA (menuju Medan Titan), kembarannya di
    Perkemahan Titan (pulang ke Bulan tanpa turun dari robot).
    Robot cukup berjalan menembusnya. Manusia ditahan pelindungnya dan
