@@ -1,5 +1,19 @@
 # Riwayat versi
 
+## v2.68.0 (24 Desember 2026)
+
+Jelajah Galaksi: Nusantara bebas menjelajah antariksa, dan Stasiun Utopia menjadi rumah semua bangsa yang berdamai.
+
+- Tujuh sistem bintang: Nebula Nirwana (Stasiun Utopia), Tata Surya, Bintang Lazuardi (bangsa Lumora), Bintang Kencana (bangsa Kroma), Bintang Bayu (bangsa Sayapura), Proxima Centauri, dan Noxara (Nox Fajar, terbuka setelah Ekspedisi Bintang selesai).
+- Stasiun Utopia: poros putih-emas setinggi 3 km, dua cincin hunian yang berputar, cincin dermaga dengan enam lengan, kubah Taman Surga, menara cahaya, dan pesawat ulang-alik yang lalu-lalang. Tekan SANDAR untuk masuk dermaga.
+- Di Utopia: isi semua persediaan gratis (lambung, rudal, Sel Bintang, Meriam Inti), Pasar Utopia dengan lima peningkatan kapal, Dewan Perdamaian, dan Peta Galaksi untuk melompat ke sistem lain.
+- Empat bangsa baru yang bisa diajak berdamai: Lumora (makhluk cahaya dari planet lautan), Kroma (makhluk kristal), Sayapura (bangsa bersayap dari kota awan), dan Nox Fajar. Setelah misi utamanya selesai, kapal induk mereka berangkat dan bersandar di Utopia. Kalau semua sudah bergabung, Utopia mengadakan Pesta Perdamaian dan pemain mendapat gelar Duta Utopia.
+- 13 tantangan: melindungi Kota Mutiara, Kapal Perompak, Pangkalan Bajak Hampa, lomba gerbang angin dan cincin Saturnus, badai ion dan badai bintang, kristal es, sisa armada Nox, dan latihan di Utopia. Ada juga sergapan Bajak Hampa dan kristal hanyut saat menjelajah.
+- Musuh baru Bajak Hampa: Pemburu Bajak, Kapal Perompak, dan Pangkalan Bajak di asteroid berongga.
+- Planet bisa dipindai: dekati planet sampai pemindai bekerja sendiri, lalu Dr. Lintang menceritakan faktanya. Planet baru: Swarga, Lumora, Kromaris, Sayapura, dan bulan-bulan es.
+- Navigasi (🧭 atau N) untuk memilih tujuan dan MELUNCUR (⏩ atau M) untuk terbang cepat saat tidak ada musuh. Sel Bintang dipakai untuk tiap lompatan; kalau habis ada panggilan darurat ke Utopia.
+- Masuk lewat Laksamana Bahari (pilihan Jelajah Galaksi) atau tombol ANTARIKSA di Pusat Kendali. Kemajuan Ekspedisi Bintang tidak berubah.
+
 ## v2.67.0 (24 Desember 2026)
 
 Skuadron robot ikut melawan serangan Nox di kapal induk Nusantara.
