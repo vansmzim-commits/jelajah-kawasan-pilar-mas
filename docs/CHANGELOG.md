@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.58.1 (24 Desember 2026)
+
+Info peluncuran roket bisa disembunyikan.
+
+- Tombol ✕ baru di bar hitung mundur roket (yang berisi tombol Ikuti) menyembunyikannya. Pilihannya diingat di perangkat.
+- Saklar "Info peluncuran roket" di Menu > Pengaturan menampilkannya lagi.
+- Bar roket tidak lagi menutupi bar konser: di dekat panggung, yang tampil adalah bar konser.
+
 ## v2.58.0 (24 Desember 2026)
 
 Kapal induk benteng "Nusantara", penjaga bumi di tengah Laut Pilar Mas.
