@@ -131,6 +131,9 @@ R("1.1,0.22,p.z+","1.1,0.22+airY,p.z+")
 R(" for(const b of boxes)if(x>b[0]-PR"," if(x<-500&&z>-400&&x<PNTI.xb)return true;\n for(const b of boxes)if(x>b[0]-PR")
 # v2.6: daratan Pulau Langit (z < -1000) ditentukan src/rpg/gz_zzlangit.js
 R("const hit=(x,z,y=0)=>{const[px,py]=P2(x,z);if(!inPoly(px,py)&&!inStreet(px,py))return true;","const hit=(x,z,y=0)=>{if(z<-1000){if(!langitDarat||!langitDarat(x,z))return true}else{const[px,py]=P2(x,z);if(!inPoly(px,py)&&!inStreet(px,py))return true}")
+# v2.58: kapal induk benteng (src/rpg/hz_zzzzzz_zzzzzkapal.js) bergerak, jadi tabrakannya dihitung sendiri. null = kapal tidak ada di titik itu
+R("const hit=(x,z,y=0)=>{if(z<-1000)","const hit=(x,z,y=0)=>{if(x<-500&&z>-400&&window.__kapal){const k=__kapal(x,z,y);if(k!==null)return k}if(z<-1000)")
+R("y:window.__srg?window.__srg():0};","y:window.__srg?window.__srg():0,ki:window.__kiw?window.__kiw():0};")
 R("var rpgEv,rpgTick,","var langitDarat,rpgEv,rpgTick,")
 R("var PET_ON=true;",open(D+'/akun.js').read()+"\nvar PET_ON=true;")
 R("mx=px=>6+(px-QX-180)*k,my=py=>6+(py-QY-100)*k;","mx=px=>6+(px-QX-180-MMO[0])*k,my=py=>6+(py-QY-100-MMO[1])*k;")  # MMO = geseran peta kecil di Dunia Seberang

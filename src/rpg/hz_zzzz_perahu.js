@@ -43,7 +43,7 @@ const prTulis=(a,bg,fg,w=512,h=96)=>cv(w,h,g=>{g.fillStyle=bg;g.fillRect(0,0,w,h
 
 /* ---------- orang di atas perahu: dipanggang jadi satu mesh ---------- */
 function prOrang(L){const P=[],N=[],C=[],F={p:[],n:[],u:[]},v=new THREE.Vector3(),nm=new THREE.Matrix3(),R=new THREE.Group();let fm=null;
- L.forEach(({look,x=0,y=0,z=0,ry=0,s=.8,tg=-1.2,kk=.45,rompi=0xff6a1a})=>{const g=human(look),[a,b,c,d]=g.userData.limbs;a.rotation.set(-1.35,0,-kk*.6);b.rotation.set(-1.35,0,kk*.6);a.position.set(-.2,1.02,.24);b.position.set(.2,1.02,.24);[c,d].forEach(m=>m.rotation.x=tg);
+ L.forEach(({look,x=0,y=0,z=0,ry=0,s=.8,tg=-1.2,kk=.45,rompi=0xff6a1a,diri})=>{const g=human(look),[a,b,c,d]=g.userData.limbs;if(!diri){a.rotation.set(-1.35,0,-kk*.6);b.rotation.set(-1.35,0,kk*.6);a.position.set(-.2,1.02,.24);b.position.set(.2,1.02,.24)}[c,d].forEach(m=>m.rotation.x=tg);
   if(rompi){const m=new THREE.Mesh(torsoG,mat(rompi));m.scale.set(1.12,.82,1.22);m.position.set(0,1.42,0);g.add(m);[-.13,.13].forEach(q=>{const t=new THREE.Mesh(_pTb,mat(0xf8fafc));t.scale.set(.06,.5,.03);t.position.set(q,1.42,.23);g.add(t)})}
   g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);g.updateMatrixWorld(true);
   g.traverse(m=>{if(!m.isMesh)return;const q=m.geometry.index?m.geometry.toNonIndexed():m.geometry,p=q.attributes.position,n=q.attributes.normal,t=m.material.map;nm.getNormalMatrix(m.matrixWorld);if(t)fm=m.material;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);(t?F.p:P).push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();(t?F.n:N).push(v.x,v.y,v.z);if(t)F.u.push(q.attributes.uv.getX(i),q.attributes.uv.getY(i));else C.push(m.material.color.r,m.material.color.g,m.material.color.b)}})});
