@@ -1,5 +1,12 @@
 # Riwayat versi
 
+## v2.51.1 (24 Desember 2026)
+
+Logo Pilar Mas sekarang menjadi ikon web, menggantikan gambar bola dunia.
+
+- Tab browser menampilkan huruf P dari logo 3D, karena tulisan lengkap tidak terbaca di ukuran sekecil itu.
+- Saat game disimpan ke layar utama HP, ikonnya logo PILAR MAS lengkap dengan matahari dan pohon kelapa.
+
 ## v2.51.0 (24 Desember 2026)
 
 GM bisa mendatangkan serangan alien kapan saja, dan semua pemain melihat hitung mundurnya.

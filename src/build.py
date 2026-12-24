@@ -160,7 +160,14 @@ R("if(!drag||drag.id!==e.pointerId)return;yaw-=","if(!drag||drag.id!==e.pointerI
 R("else if(!(rpgBusy&&rpgBusy())){camHit(p);","else if(!(rpgBusy&&rpgBusy())){if(KUNCI)__kunciTick(dt,l>0.1);camHit(p);")
 R("seret mouse lihat ke segala arah","seret mouse lihat ke segala arah · K kunci kamera")
 import re;VER=re.search(r'id="load">v(\d+\.\d+\.\d+)',src).group(1)
-R("<title>Jelajah Kawasan Pilar Mas</title>\n","<title>Jelajah Kawasan Pilar Mas</title>\n<script>\n"+open(D+'/pembaruan.js').read().replace('@VERSI@',VER)+"</script>\n")
+# v2.51.1: logo Pilar Mas di tab browser dan layar utama HP (gambarnya dari src/ikon/buat_ikon.py). ?v= dinaikkan kalau gambarnya diganti
+IKON='''<link rel="icon" href="favicon.ico?v=1" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="ikon-tab.png?v=1" sizes="96x96">
+<link rel="apple-touch-icon" href="ikon-180.png?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10335f">
+'''
+R("<title>Jelajah Kawasan Pilar Mas</title>\n","<title>Jelajah Kawasan Pilar Mas</title>\n"+IKON+"<script>\n"+open(D+'/pembaruan.js').read().replace('@VERSI@',VER)+"</script>\n")
 # v2.19: peta kecil = potret game dari atas (px foto u 163,5..1066,5 dan v 83,5..793,8), disimpan di dalam halaman
 import base64
 _pm=D+'/peta-mini.webp'
