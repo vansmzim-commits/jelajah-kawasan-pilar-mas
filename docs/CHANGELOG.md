@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.37.0 (24 Desember 2026)
+
+GARUDA dan MACAN dibentuk ulang mengikuti gambar acuan.
+
+- GARUDA: dada gelap berkerah merah, bahu putih yang menyapu naik, jendela emas di seluruh rangka, tangan emas, meriam pinggul panjang, serta sayap hitam ke atas dan bilah biru panjang ke bawah yang merentang saat terbang.
+- MACAN: kepala baji dengan mata celah merah, surai bilah, zirah bahu dan pinggul bersudut, kaca jingga di punggung, poros merah, cakar emas tebal, dan ekor ramping dengan unit penyeimbang.
+- Cat, warna cahaya, modul badan, kekuatan, dan kendali robot tidak berubah.
+
 ## v2.36.0 (24 Desember 2026)
 
 Robot RAKSA bergerak seperti mesin raksasa, dan semua alien Medan Titan dipahat ulang.

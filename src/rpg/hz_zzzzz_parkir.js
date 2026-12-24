@@ -13,7 +13,7 @@ const _p1=new THREE.Vector3(),_p2=new THREE.Vector3(),_p3=new THREE.Vector3(),_p
 
 /* ---------- sikap berlutut ---------- */
 function raksaJongkok(o,k,t){raksaPose(o,{jalan:0,fase:0,lipat:1},t);const r=o.r,m=(q,x)=>{if(q)q.rotation.x+=(x-q.rotation.x)*k};if(o.id==='garuda')r.sj.visible=k<.45;/* keris energi dimatikan dan disimpan */if(k<=0)return;
- if(r.jenis==='manusia'){m(r.ph[1],-1.757);m(r.lt[1],1.757);m(r.ph[0],.2);m(r.lt[0],1.72);m(r.td,.12);m(r.kp,.16);m(r.lb[0],-.42);m(r.sk[0],-.95);m(r.lb[1],.12);m(r.sk[1],-.55)}
+ if(r.jenis==='manusia'){m(r.ph[1],-1.757);m(r.lt[1],1.757);m(r.ph[0],.2);m(r.lt[0],1.72);m(r.td,.12);m(r.kp,.16);m(r.lb[0],-.42);m(r.sk[0],-.95);m(r.lb[1],.12);m(r.sk[1],-.55);if(r.sb)r.sb.forEach((q,i)=>q.rotation.z+=(i?1:-1)*.62*k)/* bilah sayap diangkat supaya tidak menembus tanah */}
  else if(r.jenis==='hewan'){[0,1].forEach(i=>{m(r.ph[i],.42);m(r.lt[i],-.74)});[2,3].forEach(i=>{m(r.ph[i],-.4);m(r.lt[i],.72)});m(r.lh,.3);m(r.kp,-.12)}
  else{r.ph.forEach((p,i)=>{m(p,.75);m(r.lt[i],-.62)});m(r.td,.05);m(r.lh,.12)}
  // badan diturunkan sampai kaki tepat menyentuh tanah; dihitung sekali per robot dari titik model yang asli
@@ -64,7 +64,7 @@ const adRay=new THREE.Raycaster(),adSisi=(o,P)=>{const H=RKS[o.id].h,G=[];scene.
 const ADG={T:null,mata:null,sorot:null};
 function adAlat(){if(ADG.T)return;ADG.T=taliBaru();ADG.mata=[0,1].map(()=>{const s=glowS(0x5ff4ff,1,0);s.userData.nc=true;s.visible=false;scene.add(s);return s});
  const m=ADG.sorot=new THREE.Mesh(new THREE.CylinderGeometry(.12,1,1,28,1,true).translate(0,-.5,0),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{o:{value:0}},vertexShader:'varying float y;varying vec3 n,v;void main(){y=-position.y;vec4 m=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=-normalize(m.xyz);gl_Position=projectionMatrix*m;}',fragmentShader:'uniform float o;varying float y;varying vec3 n,v;void main(){gl_FragColor=vec4(vec3(1.,.92,.76)*o*pow(abs(dot(n,v)),1.6)*(1.-y*.8),1.);}'}));m.userData.nc=true;m.frustumCulled=false;m.visible=false;scene.add(m)}
-function adMata(o,k){const h=o.r.jenis==='manusia',s=o.g.scale.x;ADG.mata.forEach((m,i)=>{m.visible=k>.01;if(!m.visible)return;const e=i?1:-1,[x,y,z]=h?[.17,.52,.62]:o.r.jenis==='elang'?[.44,.22,.5]:o.id==='macan'?[.62,.34,.62]:[.6,.34,.7];o.r.kp.localToWorld(m.position.set(x*e,y,z));m.material.color.setHex(o.K.w[3]);m.material.opacity=Math.min(1,k);m.scale.set(s*(.5+k*.9),s*(.22+k*.3),1)})}
+function adMata(o,k){const h=o.r.jenis==='manusia',s=o.g.scale.x;ADG.mata.forEach((m,i)=>{m.visible=k>.01;if(!m.visible)return;const e=i?1:-1,[x,y,z]=h?[.17,.52,.62]:o.r.jenis==='elang'?[.44,.22,.5]:o.id==='macan'?[.72,.22,.82]:[.6,.34,.7];o.r.kp.localToWorld(m.position.set(x*e,y,z));m.material.color.setHex(o.K.w[3]);m.material.opacity=Math.min(1,k);m.scale.set(s*(.5+k*.9),s*(.22+k*.3),1)})}
 
 /* ---------- adegan ---------- */
 // id: robot; jadi: dijalankan saat layar gelap di akhir; diam: robot dinaiki di tempatnya terparkir
