@@ -7,7 +7,7 @@
 if(!RS.im||typeof RS.im!=='object')RS.im={b:[],t:[],h:'',s:0};if(!Array.isArray(RS.im.b))RS.im.b=[];if(!Array.isArray(RS.im.t))RS.im.t=[];
 const IM={k:'matahari',arah:null,q:null,kg:30,lagi:0},IMT=t=>ILMU.filter(k=>k.t===t),imPunya=id=>RS.im.b.includes(id),imN=()=>ILMU.filter(k=>imPunya(k.id)).length;
 AXB.kartu.forEach(([id,x,z])=>{const k=ILMUBY[id];BNO.push({name:k.n,verb:'Baca ',btn:'BACA',x,z,r:2.6,ada:()=>pl.position.y<4,talk:()=>imBuka(id)})});
-function imBuka(id){IM.k=id;if(IM.arah===id)IM.arah=null;if(!imPunya(id)){RS.im.b.push(id);addKoin(2,true);SFX.coin();const t=ILMUBY[id].t,L=IMT(t);rtoast(`📖 Kartu baru · ${imN()}/${ILMU.length}`,`${ILMUBY[id].n} · +2 koin`);if(!RS.im.t.includes(t)&&L.every(k=>imPunya(k.id))){RS.im.t.push(t);const xp=Math.round(xpNeed(Math.min(RS.lv,99))*.03/5)*5;addKoin(15,true);gainXP(xp,true);SFX.win();rtoast(`${TOPIK[t][0]} Topik ${TOPIK[t][1]} lengkap!`,`+15 koin${RS.lv<MAXLV?` · +${xp} XP`:''}`)}achCheck();rsave(true)}openPanel('ilmu')}
+function imBuka(id){IM.k=id;if(IM.arah===id)IM.arah=null;if(!imPunya(id)){RS.im.b.push(id);addKoin(2,true);const t=ILMUBY[id].t,L=IMT(t);rtoast(`📖 Kartu baru · ${imN()}/${ILMU.length}`,`${ILMUBY[id].n} · +2 koin`);if(!RS.im.t.includes(t)&&L.every(k=>imPunya(k.id))){RS.im.t.push(t);const xp=Math.round(xpNeed(Math.min(RS.lv,99))*.03/5)*5;addKoin(15,true);gainXP(xp,true);SFX.win();rtoast(`${TOPIK[t][0]} Topik ${TOPIK[t][1]} lengkap!`,`+15 koin${RS.lv<MAXLV?` · +${xp} XP`:''}`)}achCheck();rsave(true)}bunyi('data',{v:.7});openPanel('ilmu')}
 
 /* ---------- pembaca suara (memakai suara Indonesia di perangkat, kalau ada) ---------- */
 const imSuara=()=>{try{return speechSynthesis.getVoices().find(v=>/^id|^in/i.test(v.lang))||null}catch(e){return null}};

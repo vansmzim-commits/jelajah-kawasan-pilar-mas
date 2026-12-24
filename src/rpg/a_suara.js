@@ -51,8 +51,8 @@ function musBuf(n){if(MB.has(n)){const b=MB.get(n);MB.delete(n);MB.set(n,b);retu
 function musStop(s){if(!mus)return;const m=mus;mus=null;posisi[m.n]={p:AC.currentTime-m.t0+m.off,w:AC.currentTime};ke(m.g.gain,0,s);m.s.stop(AC.currentTime+s*2+0.1)}
 function putar(n,s=1.6){if(n===mauM)return;mauM=n;musStop(s);if(!n)return;
  musBuf(n).then(b=>{if(mauM!==n||mus)return;const M=MUSIK[n],q=AC.createBufferSource(),g=AC.createGain();q.buffer=b;q.loop=true;q.loopStart=M.a;q.loopEnd=M.b;
-  // musik dunia lanjut dari posisi terakhir; musik tempur selalu dari awal
-  const L=posisi[n];let off=0;if(L&&n!=='tempur'&&n!=='boss'&&AC.currentTime-L.w<180){off=L.p;if(off>=M.b)off=M.a+(off-M.a)%(M.b-M.a)}
+  // musik dunia lanjut dari posisi terakhir; musik tempur dan peluncuran selalu dari awal
+  const L=posisi[n];let off=0;if(L&&n!=='tempur'&&n!=='boss'&&n!=='luncur'&&AC.currentTime-L.w<180){off=L.p;if(off>=M.b)off=M.a+(off-M.a)%(M.b-M.a)}
   g.gain.value=0;q.connect(g);g.connect(G_.duck);q.start(0,off);ke(g.gain,M.v||1,off?s:Math.min(s,0.5));mus={n,s:q,g,off,t0:AC.currentTime}})
  .catch(e=>{console.warn('musik',n,e);if(mauM===n)setTimeout(()=>{if(mauM===n)mauM=''},15000)})}
 const diKota=p=>p.x>KX0-2&&p.x<KX1+2&&p.z>KZ0-2&&p.z<KZ1;
@@ -76,7 +76,7 @@ function suaraTick(dt,p,moving,fast){if(!AC||AC.state!=='running')return;
  if(jalan&&swim&&!wasS)bunyi('cebur',{v:0.8});wasS=swim;
  if(jalan&&!swim&&wasG&&!onG&&vy>3)bunyi('lompat',{v:0.5});wasG=onG;
  if(jalan&&moving&&d<3){if(swim){if((renT-=dt)<=0){renT=fast?0.6:0.95;bunyi('renang',{v:0.55,acak:0.08})}}
-  else if(onG){jrkS+=d;if(jrkS>(RIDE.on?2.3:fast?3.9:2.5)){jrkS=0;const[a,b]=P2(p.x,p.z);if(RIDE.on)bunyi('tapak',{v:0.5,r:petP().id==='naga'?0.5:petP().id==='dino'?0.62:1,acak:0.1});else bunyi(p.y>0.05||diKota(p)&&p.z>-92||inStreet(a,b)&&p.z>-150?'langkah-batu':'langkah-rumput',{v:fast?0.42:0.3,acak:0.1})}}}
+  else if(onG){jrkS+=d;if(jrkS>(RIDE.on?2.3:fast?3.9:2.5)){jrkS=0;const[a,b]=P2(p.x,p.z);if(RIDE.on)bunyi('tapak',{v:0.5,r:petP().id==='naga'?0.5:petP().id==='dino'?0.62:1,acak:0.1});else bunyi(p.y>0.05||diBln(p)||diAx(p)&&AXB.keras(p.x,p.z)||diKota(p)&&p.z>-92||inStreet(a,b)&&p.z>-150?'langkah-batu':'langkah-rumput',{v:fast?0.42:0.3,acak:0.1})}}}
  else jrkS=1.6;
  if((sT+=dt)<0.2)return;const e=sT;sT=0;
  // musik: tempur langsung, pindah tempat menunggu 1,5 detik supaya tidak bolak-balik
@@ -90,7 +90,7 @@ function suaraTick(dt,p,moving,fast){if(!AC||AC.state!=='running')return;
  suasana('s-mandi',ACT&&ACT.s.kind!=='tidur'?0.8:0)}
 
 /* ---------- pengaturan ---------- */
-const barisSuara=()=>[['vm','🎵','Musik latar','Berganti mengikuti tempat, waktu, dan pertarungan'],['ve','🔊','Efek & suasana','Serangan, koin, langkah, air, kendaraan']].map(([k,ic,n,d])=>`<div class="it"><span class="ic">${RS[k]?ic:'🔇'}</span><span class="tx"><b>${n}: <span data-vt="${k}">${RS[k]?RS[k]+'%':'mati'}</span></b><small>${d}</small><input class="vol" type="range" min="0" max="100" step="5" value="${RS[k]}" data-vol="${k}" aria-label="Volume ${n}"></span></div>`).join('');
+const barisSuara=()=>[['vm','🎵','Musik latar','Berganti mengikuti tempat, waktu, dan pertarungan'],['ve','🔊','Efek & suasana','Serangan, koin, langkah, air, kendaraan, roket']].map(([k,ic,n,d])=>`<div class="it"><span class="ic">${RS[k]?ic:'🔇'}</span><span class="tx"><b>${n}: <span data-vt="${k}">${RS[k]?RS[k]+'%':'mati'}</span></b><small>${d}</small><input class="vol" type="range" min="0" max="100" step="5" value="${RS[k]}" data-vol="${k}" aria-label="Volume ${n}"></span></div>`).join('');
 {const st=document.createElement('style');st.textContent='.vol{display:block;width:100%;height:36px;margin:2px 0 0;accent-color:#d9a521;touch-action:pan-y;cursor:pointer}#sndrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#5b6f8c;font-weight:900;font-size:13px}#sndrow button{font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:20px;border:2px solid #d5deea;background:transparent;color:#10335f;cursor:pointer;min-height:36px}#sndrow button.on{background:#10335f;color:#fff;border-color:#10335f}';document.head.appendChild(st)}
 function tombolSuara(){$('sndrow').querySelectorAll('button').forEach(b=>{const on=RS[b.dataset.s]>0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=(b.dataset.s==='vm'?'🎵 Musik ':'🔊 Suara efek ')+(on?'nyala':'mati')})}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.vol;if(!k)return;RS[k]=+e.target.value;volume();rsave();tombolSuara();const t=document.querySelector(`[data-vt="${k}"]`);if(t)t.textContent=RS[k]?RS[k]+'%':'mati'});
