@@ -1,5 +1,18 @@
 # Riwayat versi
 
+## v2.65.0 (24 Desember 2026)
+
+Ekspedisi Bintang: kapal induk Nusantara terbang ke antariksa, menjelajahi planet, lalu melompat ke bintang lain.
+
+- Delapan bab cerita: orbit Bumi, Bulan, Mars dan Phobos, sabuk asteroid, Jupiter dan Europa, cincin Saturnus, lompatan ke Proxima Centauri, dan Benteng Induk Nox di bulan gelap Noxara.
+- Mulai lewat Laksamana Bahari (pilihan Ekspedisi Bintang) atau tombol ANTARIKSA di Pusat Kendali.
+- Kemudikan Nusantara sendiri: tuas atau W/S/A/D untuk belok dan naik-turun, LAJU untuk ngebut, geser layar untuk melihat sekeliling, tombol kamera dekat dan jauh.
+- Persenjataan: 8 meriam plasma yang mengejar sasaran terkunci (tahan TEMBAK), 10 meriam cepat yang menembak sendiri dan menembak jatuh torpedo, 8 rudal pemburu, perisai ion, dan Meriam Inti Bumi yang terisi dari kerusakan yang dibuat.
+- Tantangan: armada Nox (pemburu, pembom bertorpedo, penjelajah dengan sinar berat, menara relai), badai matahari yang harus ditahan perisai, asteroid yang bisa menabrak lambung, kristal energi yang dikumpulkan, gerbang cahaya di cincin Saturnus, wahana riset yang harus dijaga, dan Benteng Induk Nox dengan empat generator perisai.
+- Langit antariksa baru: nebula dan pita galaksi, ribuan bintang, matahari, dan planet dengan awan, atmosfer, Bintik Merah Raksasa Jupiter, cincin Saturnus, serta lorong lompat bintang.
+- Dr. Lintang menceritakan fakta singkat tiap planet. Tiap bab memberi koin dan XP, dan tiap bab baru yang selesai menambah lambung dan kekuatan meriam. Bab terakhir memberi gelar Laksamana Bintang.
+- Misi berjalan di HP masing-masing. Kapal Nusantara di dunia tetap di tempatnya untuk pemain lain.
+
 ## v2.64.0 (24 Desember 2026)
 
 Kapal induk Nusantara bebas ke mana saja.
