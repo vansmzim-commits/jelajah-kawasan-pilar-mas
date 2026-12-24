@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.70.0 (24 Desember 2026)
+
+Kota Utopia: Stasiun Utopia sekarang bisa dimasuki. Di dalamnya ada kota besar tempat delapan belas bangsa hidup bertetangga.
+
+- Jalan masuk: SANDAR di Utopia pada Jelajah Galaksi, lalu pilih "Masuk Kota Utopia". Setelah menyentuh Batu Teleport di dermaga kota, kota bisa didatangi langsung dari Batu Teleport lain.
+- Menara Harmoni setinggi 80 m, kolam dengan enam jembatan, taman, dua jalan lingkar, pencakar langit, mobil terbang, dan langit nebula di balik kubah stasiun.
+- 18 Rumah Bangsa dengan bentuk khas masing-masing, dan duta yang bisa diajak bicara. Cerita dan fakta diberi tanda terpisah.
+- 14 model bangsa baru (e_model_ras.js) yang juga dipakai sebagai warga yang berjalan dan mengobrol di kota.
+- Paspor Utopia: 18 cap dengan hadiah. Dua belas batu nada: injak semuanya.
+- Enam gedung: Pasar Semesta, Balai Dewan Bangsa, Akademi Bintang (kuis), Panggung Harmoni (gamelan), Museum Jejak Bangsa, dan Wisma Rasi.
+- Memuat ulang halaman di dalam kota tidak mengembalikan pemain ke titik awal.
+
 ## v2.69.0 (24 Desember 2026)
 
 Arunala, rumah bangsa elf Laras di cincin Saturnus. Ini rumah pertama dari rangkaian cerita antar planet "Dua Belas Nada".

@@ -62,7 +62,8 @@ function utBicara(q){const b=q.duta,[n,r,sapa,cerita,fakta]=UTW[b.id],P=utPaspor
  const lengkap=utCap()===18&&!gxData().pasporL;say(`${b.ik} ${n} · ${r}`,sapa+blm+tb,lengkap?[{t:'📘 Buka Paspor yang sudah lengkap!',f:utHadiah,p:1}]:pil())}
 function utHadiah(){const D=gxData();if(utCap()<18||D.pasporL)return utBukaPaspor();D.pasporL=1;addKoin(300,true);gainXP(600,true);rsave(true);hudR();SFX.win();const p=pl.position;for(let i=0;i<8;i++)setTimeout(()=>burst(p.x+serak(5),3+Math.random()*4,p.z+serak(5),26,UTN[(i*5)%12][1],5),i*180);
  say('🎉 Sahabat Semua Bangsa',`Kamu sudah berkenalan dengan <b>kedelapan belas bangsa</b> di Utopia!<br>Hadiah: <b>🪙 300</b> dan <b>600 XP</b>.<br><br><b>UTARI:</b> Mulai hari ini, setiap pintu di kota ini terbuka untukmu.`,[{t:'Terima kasih! 💛',p:1}])}
-function utBukaPaspor(){const P=utPaspor(),c=utCap();say('📘 Paspor Utopia',`Berkenalan dengan duta di setiap <b>Rumah Bangsa</b> di tepi kota untuk mendapat cap. Terkumpul <b>${c}/18</b>.<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:9px">${UTB.map(b=>`<div style="text-align:center;border-radius:9px;padding:4px 1px;font-size:9.5px;line-height:1.15;font-weight:800;background:${P[b.id]?'#fff3c9':'#e8edf4'};color:${P[b.id]?'#7a4a08':'#8494aa'}"><span style="font-size:19px;display:block;${P[b.id]?'':'filter:grayscale(1);opacity:.45'}">${b.ik}</span>${b.n.split(' ')[0]}</div>`).join('')}</div>`,[c===18&&!gxData().pasporL?{t:'🎁 Ambil hadiah',f:utHadiah,p:1}:{t:'Oke',p:1}])}
+const utNm=b=>b.n.split(' ').slice(b.id==='robot'?0:-1)[0];
+function utBukaPaspor(){const P=utPaspor(),c=utCap();say('📘 Paspor Utopia',`Berkenalan dengan duta di setiap <b>Rumah Bangsa</b> di tepi kota untuk mendapat cap. Terkumpul <b>${c}/18</b>.<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:9px">${UTB.map(b=>`<div style="text-align:center;border-radius:9px;padding:4px 1px;font-size:9.5px;line-height:1.15;font-weight:800;background:${P[b.id]?'#fff3c9':'#e8edf4'};color:${P[b.id]?'#7a4a08':'#8494aa'}"><span style="font-size:19px;display:block;${P[b.id]?'':'filter:grayscale(1);opacity:.45'}">${b.ik}</span>${utNm(b)}</div>`).join('')}</div>`,[c===18&&!gxData().pasporL?{t:'🎁 Ambil hadiah',f:utHadiah,p:1}:{t:'Oke',p:1}])}
 function utTanda(q){if(q.mk)q.mk.visible=!!q.duta&&!utPaspor()[q.duta.id]}
 
 /* ---------- kegiatan di enam gedung ---------- */
@@ -109,7 +110,7 @@ function utTick(dt,t){const p=pl.position,di=diUt(p)&&started;if(di&&!UT.siap)ut
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);utTick(Math.min(dt,.1),t)}}
 {const f=tujuan;tujuan=function(){return diUt(pl.position)?null:f()}}
 {const f=kisahHud;kisahHud=function(){if(!UT.on)return f();const P=utPaspor(),p=pl.position,e=$('rq');let q=null,dq=1e9;UTB.forEach(b=>{if(P[b.id])return;const d=Math.hypot(UTC[0]+b.x-p.x,UTC[1]+b.z-p.z);if(d<dq){dq=d;q=b}});if(!q){e.innerHTML='📘 <b>Paspor Utopia lengkap</b>';return}
- const dx=UTC[0]+b_(q)[0]-p.x,dz=UTC[1]+b_(q)[1]-p.z;cam.getWorldDirection(_cd);const r=Math.atan2(-dx*_cd.z+dz*_cd.x,dx*_cd.x+dz*_cd.z),m=Math.round(Math.hypot(dx,dz));e.innerHTML=`<i class="ar" style="transform:rotate(${Math.round(r*57.3)}deg)">⬆</i><u>${m<5?'di sini':m+' m'}</u> <u>${18-UTB.filter(b=>!P[b.id]).length}/18</u> <b>Temui duta ${q.n.split(' ')[0]}</b>`}}
+ const dx=UTC[0]+b_(q)[0]-p.x,dz=UTC[1]+b_(q)[1]-p.z;cam.getWorldDirection(_cd);const r=Math.atan2(-dx*_cd.z+dz*_cd.x,dx*_cd.x+dz*_cd.z),m=Math.round(Math.hypot(dx,dz));e.innerHTML=`<i class="ar" style="transform:rotate(${Math.round(r*57.3)}deg)">⬆</i><u>${m<5?'di sini':m+' m'}</u> <u>${18-UTB.filter(b=>!P[b.id]).length}/18</u> <b>Duta ${utNm(q)}</b>`}}
 const b_=b=>utP(b.a,105.2);
 
 /* ---------- masuk dan keluar ---------- */
