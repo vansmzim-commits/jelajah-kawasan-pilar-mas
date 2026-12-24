@@ -1,7 +1,7 @@
 /* =====================================================================
    KOKPIT RAKSA v2.23 — pilot naik dengan tali katrol, masuk lewat pintu
    kokpit, duduk di kursi kendali, lalu robotnya menyala.
-   KKP.f : 'katrol' → 'masuk' → 'nyala' → selesai (KKP.jadi dipanggil)
+   KKP.f : dekat → katrol → masuk → nyala → bangkit → selesai (KKP.jadi dipanggil)
    Sesudah itu pemain bisa berganti pandangan: dari luar atau dari dalam
    kokpit (tombol 👁 atau V). Pilihannya disimpan di perangkat.
    Satuan ruang kokpit: 1 = 1 meter, kursi di titik asal, menghadap +z.
@@ -38,18 +38,14 @@ addEventListener('keydown',v=>{if(KKP.on){if(v.code==='Escape'||v.code==='Space'
 const teksK=(a,b)=>{const e=$('kkT');if(e.children[0].textContent!==a)e.children[0].textContent=a;if(e.children[1].textContent!==b)e.children[1].textContent=b};
 
 /* ---------- adegan naik ---------- */
-// id: robot di bilik hanggar; jadi: dijalankan saat layar gelap di akhir adegan
-function kokpitNaik(id,jadi){if(KKP.on)return;const i=RKID.indexOf(id);if(RIDE.on)rideOff();if(!RKA.pj[id]){const o=RKA.pj[id]=raksaBuat(id),[x,z]=blB(PJX[i],PJZ);o.g.position.set(x,.66,z);BLN.G.add(o.g)}KOK.bangun();gelapkan(()=>{const o=RKA.pj[id];o.g.visible=true;Object.assign(KKP,{on:true,f:'katrol',t:0,o,id,jadi,n:KKP.n+1,usai:false,py:null});o.g.updateMatrixWorld(true);o.r.kk.getWorldPosition(KKP.at);KKP.d=RKS[id].kd||[0,-.6,1.2];document.body.classList.add('kkp');window.__terbang=()=>true;SFX2.charge()})}
-function kokpitUsai(){if(!KKP.on||KKP.usai)return;KKP.usai=true;gelapkan(()=>{const o=KKP.o;o.r.kk.rotation.x=0;KKP.on=false;KKP.f='';TLK.visible=false;KOK.G.visible=false;window.__terbang=null;document.body.classList.remove('kkp','kknyala');pl.position.set(...(()=>{const[x,z]=blB(PJX[RKID.indexOf(KKP.id)],PJZ+10);return[x,0,z]})());pl.visible=true;vy=0;cam.fov=60;cam.updateProjectionMatrix();const f=KKP.jadi;KKP.jadi=null;f&&f()})}
+// kokpitNaik, kokpitUsai, dan adegan di luar kokpit ada di hz_zzzzz_parkir.js
+let kokpitNaik,kokpitUsai;
 function poseKursi(){const A=KKP.at;const{root,AD,bd}=DIRI;if(AD&&AD.m.visible){AD.m.position.y=-.36;root.updateMatrixWorld(true);const kn=new THREE.Vector3(Math.cos(root.rotation.y),0,-Math.sin(root.rotation.y)),mj=new THREE.Vector3(-kn.z,0,kn.x);for(const[k,s]of[['l',1],['r',-1]]){boneRot(tulang(AD,'thigh_'+k),kn,-1.42);boneRot(tulang(AD,'calf_'+k),kn,1.25);/* tangan menggenggam tuas */jangkau(AD,k,_k1.set(A.x+s*.41,KKY+.8,A.z+.4),_k2.set(s*.8,-.5,-.5))}}else{bd.position.y=-.36;const L=bd.userData.limbs||[];if(L[0])L[0].rotation.x=-1.4;if(L[1])L[1].rotation.x=-1.4;[2,3].forEach(i=>{if(L[i])L[i].rotation.x=-1.02})}}
 function poseLepas(){const{AD,bd}=DIRI;if(AD)AD.m.position.y=0;bd.position.y=0;const L=bd.userData.limbs||[];if(L[0])L[0].rotation.x=0;if(L[1])L[1].rotation.x=0;[2,3].forEach(i=>{if(L[i])L[i].rotation.x=0})}
-function kokpitTick(dt,t){if(RKA.on)RKID.forEach(k=>{const o=RKA.pj[k];if(o&&o.g.visible&&o.g.position.distanceTo(cam.position)<30)o.g.visible=false});if(!KKP.on){if(KKP.ps){KKP.ps=false;poseLepas()}return}const o=KKP.o,p=pl.position,K=RKS[KKP.id];KKP.t+=dt;const T=KKP.t;vy=0;if(PET_ON){const q=petObj();q.g.visible=false;if(q.lb)q.lb.visible=false}
- const A=KKP.at,D=KKP.d,ax=A.x+D[0],ay=A.y+D[1],az=A.z+D[2];
- if(KKP.f==='katrol'){pl.visible=true;const u=halus(.5,3.3,T);p.set(ax,Math.max(0,(ay-1.1)*u+.0),az+2.1);pl.rotation.y=Math.PI;o.r.kk.rotation.x=o.r.kkBuka*halus(.1,1.1,T);TLK.visible=true;const h=p.y+1.95,L=Math.max(.2,ay+1.6-h);TLK.position.set(p.x+.26,h,p.z);TLK.userData.a.scale.set(1,L,1);TLK.userData.a.position.y=L/2;TLK.userData.b.position.y=-1.95;TLK.userData.b.rotation.x=Math.PI/2;teksK(K.ic+' '+K.n,'Pintu kokpit terbuka. Pegang talinya, Pilot!');
-  const{AD}=DIRI;if(AD&&AD.m.visible){pl.updateMatrixWorld(true);jangkau(AD,'l',_k1.set(p.x+.28,p.y+1.95,p.z),_k2.set(1,0,0));jangkau(AD,'r',_k1.set(p.x+.24,p.y+1.7,p.z-.1),_k2.set(-1,-.3,0))}else{const L=DIRI.bd.userData.limbs||[];if(L[3])L[3].rotation.x=-2.9;KKP.ps=true}if(T>3.5){KKP.f='masuk';KKP.t=0;SFX2.swish()}}
- else if(KKP.f==='masuk'){const u=halus(0,.9,T);p.set(ax,ay-1.1-.1*u,az+2.1-2.7*u);pl.rotation.y=Math.PI;TLK.visible=T<.5;pl.visible=T<.85;o.r.kk.rotation.x=o.r.kkBuka*(1-halus(.8,1.5,T));if(T>1.45&&!KKP.kl){KKP.kl=1;SFX2.thud()}if(T>1.75){KKP.f='nyala';KKP.t=0;KKP.kl=0;KKP.sr=0}}
- else{// di dalam kokpit
-  LUMI.visible=HLM.visible=false;  KOK.G.visible=KOK.dl.visible=true;KOK.G.position.set(A.x,KKY,A.z);KOK.G.rotation.set(0,0,0);pl.visible=true;p.set(A.x,KKY+.02,A.z-.06);pl.rotation.y=0;KKP.ps=true;poseKursi();const u=T;KOK.tg.visible=u>=2.6;document.body.classList.add('kknyala');kokpitHidup(dt,false);KOK.layar.forEach((m,i)=>{const v=u>.5+i*.35;if(v&&!m.visible&&KKP.sr<4){KKP.sr++;SFX.click()}m.visible=v;m.material.opacity=v?(u<.8+i*.35?.4+.6*(Math.sin(t/24)>0):1):0});const q=halus(1.5,2.2,u);KOK.dd.material.color.setRGB(.1+.9*q,.1+.9*q,.12+.88*q);teksK(u<1.5?'Menyalakan sistem...':u<2.7?'Sistem RAKSA menyala':`${K.n} siap bertempur!`,u<1.5?'Sabuk pengaman terpasang':u<2.7?'Inti Nox stabil · senjata siap':'Kamu yang memegang kendali');if(u>1.55&&!KKP.ny){KKP.ny=1;SFX.magic()}if(u>4.2){KKP.ny=0;kokpitUsai()}}}
+function kokpitTick(dt,t){if(RKA.on)RKID.forEach(k=>{const o=RKA.pj[k];if(o&&o.g.visible&&!PKR.L[k]&&o.g.position.distanceTo(cam.position)<30)o.g.visible=false});if(!KKP.on){if(KKP.ps){KKP.ps=false;poseLepas()}return}const p=pl.position,K=RKS[KKP.id];KKP.t+=dt;if(PET_ON){const q=petObj();q.g.visible=false;if(q.lb)q.lb.visible=false}
+ if(KKP.f!=='nyala')return adeganTick(dt,t);const A=KKP.at,T=KKP.t;vy=0;
+ {// di dalam kokpit
+  LUMI.visible=HLM.visible=false;  KOK.G.visible=KOK.dl.visible=true;KOK.G.position.set(A.x,KKY,A.z);KOK.G.rotation.set(0,0,0);pl.visible=true;p.set(A.x,KKY+.02,A.z-.06);pl.rotation.y=0;KKP.ps=true;poseKursi();const u=T;KOK.tg.visible=u>=2.6;document.body.classList.add('kknyala');kokpitHidup(dt,false);KOK.layar.forEach((m,i)=>{const v=u>.5+i*.35;if(v&&!m.visible&&KKP.sr<4){KKP.sr++;SFX.click()}m.visible=v;m.material.opacity=v?(u<.8+i*.35?.4+.6*(Math.sin(t/24)>0):1):0});const q=halus(1.5,2.2,u);KOK.dd.material.color.setRGB(.1+.9*q,.1+.9*q,.12+.88*q);teksK(u<1.5?'Menyalakan sistem...':u<2.7?'Sistem RAKSA menyala':`${K.n} siap bertempur!`,u<1.5?'Sabuk pengaman terpasang':u<2.7?'Inti Nox stabil · senjata siap':'Kamu yang memegang kendali');if(u>1.55&&!KKP.ny){KKP.ny=1;SFX.magic()}if(u>4.2){KKP.ny=0;KOK.G.visible=false;poseLepas();KKP.ps=false;document.body.classList.remove('kknyala');adF('bangkit')}}}
 
 /* ---------- kamera ---------- */
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);kokpitTick(Math.min(dt,.05),t)}}
@@ -57,8 +53,7 @@ function kokpitTick(dt,t){if(RKA.on)RKID.forEach(k=>{const o=RKA.pj[k];if(o&&o.g
 {const f=rpgNearF;rpgNearF=function(p){if(KKP.on){near=null;return}f(p)}}
 {const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);
  if(KKP.on){const H=RKS[KKP.id].h,A=KKP.at,T=KKP.t;let fv=60;
-  if(KKP.f==='katrol'){const u=halus(.6,3.2,T);cam.position.set(A.x+H*.42-u*H*.12,1.5+(p.y+1.2)*u*.86,Math.max(p.z+H*.95-u*H*.36,p.z+5));_k1.set(A.x,H*.62*(1-u)+(p.y+1.4)*u,A.z);cam.lookAt(_k1)}
-  else if(KKP.f==='masuk'){cam.position.set(A.x+H*.3,1.5+(p.y+1.4)*.86+halus(0,1.7,T)*.6,A.z+H*.6+1);cam.lookAt(A.x,A.y-.4,A.z)}
+  if(KKP.f!=='nyala')fv=adeganKam();
   else{fv=62;/* dari samping depan, memutar naik lewat atas bahu, lalu duduk di mata pilot */
    if(T<2.6){fv=68;const a=.62-T*.12;cam.position.set(A.x+Math.sin(a)*1.5,KKY+1.72,A.z+.2+Math.cos(a)*1.42);cam.lookAt(A.x,KKY+1.0,A.z+.1);pl.visible=true}else{const w=halus(2.6,4,T);cam.position.set(A.x,KKY+1.5-w*.3,A.z-.12+w*.14);cam.lookAt(A.x,KKY+1.02,A.z+2.4);pl.visible=false}}
   if(cam.fov!==fv){cam.fov=fv;cam.updateProjectionMatrix()}return}
