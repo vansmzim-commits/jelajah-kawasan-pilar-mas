@@ -64,7 +64,7 @@ function wiHalangDek(o){const q=o.ob;if(!o.dek||o===WI.on){q[4]=-1;q[0]=1e6;retu
 function wiPulangkan(o){o.dek=[...o.K.dek,0];o.lama=0;o.hp=100;wiUbahUsai(o);if(o.F[0])wiPasang(o,0);wiHalangDek(o)}
 
 /* ---------- naik dan turun ---------- */
-function wiNaik(o){if(ACT||DRIVE||FLY||B||RKA.on||WI.on||KI.gun>=0||NG.air)return;if(RIDE.on)rideOff();if(!o.F[0])return;const p=pl.position;WI.on=o;WI.auto=0;WI.tk={};WI.cd={};WI.sasar=null;wiHalangDek(o);o.dek=null;o.vx=o.vy=o.vz=0;o.tanah=true;o.en=100;o.ps_=0;p.set(o.x,o.y,o.z);pl.rotation.y=o.h;yaw=o.h+Math.PI;pl.visible=false;window.__terbang=WI.kunci;document.body.classList.add('wira');bunyi('isi',{v:.7});SFX2.thud();wiTombol();
+function wiNaik(o){if(ACT||DRIVE||FLY||B||RKA.on||WI.on||KI.gun>=0||KI.km>0||NG.air)return;if(RIDE.on)rideOff();if(!o.F[0])return;const p=pl.position;WI.on=o;WI.auto=0;WI.tk={};WI.cd={};WI.sasar=null;wiHalangDek(o);o.dek=null;o.vx=o.vy=o.vz=0;o.tanah=true;o.en=100;o.ps_=0;p.set(o.x,o.y,o.z);pl.rotation.y=o.h;yaw=o.h+Math.PI;pl.visible=false;window.__terbang=WI.kunci;document.body.classList.add('wira');bunyi('isi',{v:.7});SFX2.thud();wiTombol();
  if(!WI.tahu){WI.tahu=1;toast(o.K.n+' siap!',sentuh()?'Tahan ▲ untuk lepas landas, joystick untuk terbang, UBAH untuk jadi robot':'Spasi naik · C turun · WASD terbang · T berubah · F tembak · E keluar',7000)}else toast(o.K.n,'Sistem menyala. Selamat terbang, Pilot!')}
 WI.kunci=()=>true;
 function wiTurun(paksa){const o=WI.on;if(!o)return;if(!o.tanah&&!paksa){if(WI.auto){if(WI.auto<2){WI.auto=0;toast('Kendali kembali padamu','Terbang bebas lagi')}return}WI.auto=1;toast('🏠 Pulang ke Nusantara',sentuh()?'Unit terbang sendiri dan mendarat. Tekan lagi untuk membatalkan':'Unit terbang sendiri dan mendarat. Tekan E lagi untuk membatalkan');return}
@@ -180,7 +180,7 @@ function wiTick(dt,t){const p=pl.position,ada=kiAda()&&started,dk=ada&&Math.hypo
   if(!GFX.r&&cam.far<1500){WI.far=cam.far;cam.far=1500;cam.updateProjectionMatrix()}}
  else if(WI.far){cam.far=WI.far;WI.far=0;cam.updateProjectionMatrix()}
  if(o||WI.B.length||WIP.count||WIM[0].visible)wiPeluruTick(dt);if(o&&o.ps_>0&&!WI.per)WI.per=wiGel();if(WI.per)wiGelTick(WI.per,o||WI.U[0],o&&o.ps_>0,dt);
- if(started&&playing&&!RS.v259){RS.v259=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🤖 BARU! Robot pesawat Nusantara','Di geladak kapal induk <b>Nusantara</b> sekarang terparkir <b>ORION RAVEN X</b> dan <b>VANGUARD X9</b>. Keduanya bisa berubah dari pesawat menjadi robot raksasa!<br>Temui <b>Sersan Damar</b> di ujung dermaga pantai untuk naik ke kapal, lalu dekati pesawatnya dan tekan <b>NAIK</b>.',[{t:'Siap terbang! 🫡',p:1}]))}}
+ if(started&&playing&&!RS.v260){RS.v260=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🤖 BARU! Robot pesawat Nusantara','Di geladak kapal induk <b>Nusantara</b> sekarang terparkir <b>ORION RAVEN X</b> dan <b>VANGUARD X9</b>. Keduanya bisa berubah dari pesawat menjadi robot raksasa!<br>Temui <b>Sersan Damar</b> di ujung dermaga pantai untuk naik ke kapal, lalu dekati pesawatnya dan tekan <b>NAIK</b>.',[{t:'Siap terbang! 🫡',p:1}]))}}
 {const f=rpgTickF;rpgTickF=function(dt,t,...a){f(dt,t,...a);wiTick(dt,t)}}
 {const f=rpgNearF;rpgNearF=function(p){if(WI.on){near=null;return}f(p)}}
 {const f=psCatat;psCatat=function(){if(WI.on)return;f()}}// letak terakhir tetap yang di geladak

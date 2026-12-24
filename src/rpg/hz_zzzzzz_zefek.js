@@ -112,7 +112,7 @@ const PND={ok:1};function pendarSiap(w,h){PND.w=w;PND.h=h;const T=(a,b)=>new THR
  PND.m3=M('uniform sampler2D y;void main(){vec3 c=texture2D(x,q).rgb*.62+texture2D(y,q).rgb*.75;gl_FragColor=vec4(c,1.);}',{x:{value:null},y:{value:null}},{transparent:true,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcColorFactor});
  PND.q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),PND.m1);PND.q.frustumCulled=false;PND.s.add(PND.q)}
 const _pn0=new THREE.Vector2(),_pnS=new THREE.Vector2();
-{const f=R.render;R.render=function(s,c){f.call(R,s,c);if(s!==scene||c!==cam||!(RKA.on||efekLain.on)||GFX.g!==1||GFX.r||!PND.ok||R.getRenderTarget())return;
+{const f=R.render;R.render=function(s,c){f.call(R,s,c);if(s!==scene||c!==cam||!(RKA.on||efekLain.on||efekLain.pendar)||GFX.g!==1||GFX.r||!PND.ok||R.getRenderTarget())return;
  const ac=R.autoClear;try{R.getDrawingBufferSize(_pnS);if(PND.w!==_pnS.x||PND.h!==_pnS.y)pendarSiap(_pnS.x,_pnS.y);R.copyFramebufferToTexture(_pn0.set(0,0),PND.x);const g=(m,x,px,py,t)=>{PND.q.material=m;m.uniforms.x.value=x;m.uniforms.p.value.set(px,py);R.setRenderTarget(t);f.call(R,PND.s,PND.k)},A=PND.a,B_=PND.b,C=PND.c,D=PND.d;
   g(PND.m1,PND.x,1/PND.w,1/PND.h,A);g(PND.m2,A.texture,1/A.width,0,B_);g(PND.m2,B_.texture,0,1/A.height,A);g(PND.m2,A.texture,1/C.width,0,D);g(PND.m2,D.texture,0,1/C.height,C);g(PND.m2,C.texture,1.8/C.width,0,D);g(PND.m2,D.texture,0,1.8/C.height,C);
   R.setRenderTarget(null);R.autoClear=false;PND.q.material=PND.m3;PND.m3.uniforms.x.value=A.texture;PND.m3.uniforms.y.value=C.texture;f.call(R,PND.s,PND.k)}catch(e){PND.ok=0}finally{R.setRenderTarget(null);R.autoClear=ac}}}
