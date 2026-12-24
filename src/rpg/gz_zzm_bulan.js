@@ -14,7 +14,7 @@ const HGZ=-162,GBL=[108,-150,0];// GBL: x, z dari pusat kota, arah hadap
 const PLB=[-64,138,HGZ+23,-108];// pelataran: x0, x1, z belakang, z depan
 const PKB=[18,-18,38,-38,58].map(x=>[x,-122]);// tempat parkir robot di pelataran
 const JLB=[[0,91,0,132,7],[0,-91,0,-108,16],[-91,0,-124,0,7],[91,0,132,0,7],[-124,0,-133,11,5],[-124,0,-143,-49,5],[132,0,158,-29,5],[132,0,143,42,5],[26,152,100,134,5]];// jalan luar: x0, z0, x1, z1, lebar
-const BLC=[900,-1400],diBln=p=>p.z<-1000&&p.x>400&&!(window.__diKapal&&p===pl.position),BLN={G:new THREE.Group(),siap:false,area:[],gerak:[],robot:[],r:88,pel:[900,-1250],hgr:[900,-1400+HGZ],ty:0};
+const BLC=[900,-1400],diBln=p=>p.z<-1000&&p.x>400&&p.x<3000&&!(window.__diKapal&&p===pl.position),BLN={G:new THREE.Group(),siap:false,area:[],gerak:[],robot:[],r:88,pel:[900,-1250],hgr:[900,-1400+HGZ],ty:0};
 BLN.G.userData.nc=true;BLN.G.visible=false;scene.add(BLN.G);
 const blB=(x,z)=>[BLC[0]+x,BLC[1]+z],blD=(x,z)=>Math.hypot(x-BLC[0],z-BLC[1]);
 const PULB=[900,-1251.5];// titik naik kapal pulang

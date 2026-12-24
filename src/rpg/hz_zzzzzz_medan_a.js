@@ -10,7 +10,7 @@
    ===================================================================== */
 const MDC=[1200,-3000],MDR=560,MDN={on:false,siap:false,G:new THREE.Group(),area:[],gerak:[],E:[],P:[],TG:[],DR:[],GL:[],sas:[],bid:null,kunci:null,cz:1,t:0};
 MDN.G.userData.nc=true;MDN.G.visible=false;scene.add(MDN.G);
-const mdB=(u,w)=>[MDC[0]+u,MDC[1]+w],diMdn=p=>p.z<-2200&&p.x>400&&!(window.__diKapal&&p===pl.position);
+const mdB=(u,w)=>[MDC[0]+u,MDC[1]+w],diMdn=p=>p.z<-2200&&p.x>400&&p.x<3000&&!(window.__diKapal&&p===pl.position);
 
 /* ---------- daerah, pos, sarang, kapsul ---------- */
 // at pusat, lv, c warna tanah, f kabut, l warna cahaya

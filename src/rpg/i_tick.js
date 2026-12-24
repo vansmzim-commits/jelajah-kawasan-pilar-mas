@@ -38,7 +38,7 @@ const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=fa
 function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);langkahku(dt,p);benuaTick(dt,t,p);duelTick();tmTick();petTick(dt,t,moving);konserTick(dt,t);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);jauhTick(p);kilauTick(dt);kendaraanTick();if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
   popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;RS.bab=0;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Ikuti <b>panah emas di tanah</b> untuk menemui <b>Kapten Raka</b> dan jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
- if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B&&!RKA.M&&!BLJ.on&&!RK.naik&&!KI.km){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
+ if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B&&!RKA.M&&!BLJ.on&&!RK.naik&&!KI.km&&!AGM.on){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
  // energi
  const sp=!swim&&fast&&moving&&!DRIVE&&!FLY&&!RIDE.on&&!RKA.on&&!WI.on;if(ACT){addEn(dt*(ACT.clip==='Tidur'?30:10))}else if(sp){addEn(-dt*5*(RS.eq.sepatu==='sepatu-angin'?0.7:1))}else if(swim&&fast&&moving){addEn(-dt*3)}else if(!B)addEn(dt*(moving?2:3.5));
  if(RS.en<=0.5&&sp&&tiredT<=0){tiredT=8;toast('Capek! ⚡','Energi habis, tidak bisa lari. Jajan, minum ramuan, atau istirahat.')}if(tiredT>0)tiredT-=dt;
