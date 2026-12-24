@@ -27,7 +27,7 @@ const _silR=(r,h,n=16)=>cylG(r,r,h,n);
 // sendi bulat, selang, sirip udara, dan nosel pendorong
 const sendiR=(R,x,y,z,r,l)=>{const q=[0,0,Math.PI/2];R.ta(_silR(r,l,20),RF[0],[x,y,z],q,1,LGM);R.ta(_silR(r*.78,l*1.05,20),RF[2],[x,y,z],q,1,LGM);R.ta(_silR(r*.62,l*1.1,20),RF[1],[x,y,z],q,1,LGM);R.ta(_silR(r*.3,l*1.16,6),RF[2],[x,y,z],q,1,LGM)};
 const sirip=(R,x,y,z,w,n,j,rx=0)=>{for(let i=0;i<n;i++)R.ta(pelat(w,.05,.12,.02),GEL2,[x,y+i*j,z],[rx-.5,0,0])};
-const nosel=(R,x,y,z,r,rx=0)=>R.di([x,y,z],[rx,0,0],r,q=>{q.ta(bubut([[.62,.5],[.72,.1],[1,-.55],[.9,-.55],[.6,0],[0,.05]],18),(a,b)=>b<-.4?[.8,.82,.86,-.8]:[.24,.26,.3,-.6]);q.ta(cylG(.58,.58,.04,16),GL_,[0,-.12,0],[0,0,0],1,{g:1})});
+const nosel=(R,x,y,z,r,rx=0)=>R.di([x,y,z],[rx,0,0],r,q=>{(R.ns=R.ns||[]).push({m:q.akar.clone(),c:GL_});q.ta(bubut([[.62,.5],[.72,.1],[1,-.55],[.9,-.55],[.6,0],[0,.05]],18),(a,b)=>b<-.4?[.8,.82,.86,-.8]:[.24,.26,.3,-.6]);q.ta(cylG(.58,.58,.04,16),GL_,[0,-.12,0],[0,0,0],1,{g:1})});
 let GL_=0x5ff0ff;// warna pendar robot yang sedang dirakit
 
 /* ---------- pelat bersudut dari gambar siluet: inti bentuk robot v2.23 ----------
