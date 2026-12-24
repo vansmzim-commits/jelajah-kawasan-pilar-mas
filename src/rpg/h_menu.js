@@ -38,11 +38,12 @@ const saklar=(on,a,v='',n='')=>`<button type="button" class="skl" role="switch" 
 function pAtur(){return '<h3>Permainan</h3>'+barisAtur('utama','Waktu di dunia','Otomatis bergantian siang dan malam',`<span class="plh">${[['auto','Otomatis'],['siang','Siang'],['malam','Malam']].map(([k,n])=>`<button type="button" data-a="waktu" data-v="${k}" class="${ST.time===k?'on':''}" aria-pressed="${ST.time===k}">${n}</button>`).join('')}</span>`)
  +barisAtur('harta','Penunjuk jalan','Panah emas di tanah dan cahaya di tujuan misi',saklar(!RS.arahOff,'arah','','Penunjuk jalan'))
  +barisAtur('kamera','Kunci kamera','Kamera mengikuti dari belakang, layar tidak perlu digeser',saklar(KUNCI,'kamera','','Kunci kamera'))
+ +barisAtur('kamera','Tombol Kamera di layar','Kalau mati, tombolnya disembunyikan. Kunci kamera tetap bisa diatur di sini',saklar(KAMTBL,'kamtbl','','Tombol Kamera di layar'))
  +barisAtur('pet','Tampilkan pet','Kalau mati, pet tidak ikut berjalan dan bertarung',saklar(PET_ON,'petshow','','Tampilkan pet'))
  +barisAtur('utama','Kembali ke titik awal','Posisi terakhirmu diingat. Pakai ini kalau terjepit atau ingin pulang','<button type="button" class="rbtn" data-a="titikawal">Pulang</button>')
  +'<h3>Bersama pemain lain</h3>'+barisAtur('teman','Terima permintaan teman','Pemain lain boleh mengajakmu berteman',saklar(!RS.tmOff,'tmset','','Terima permintaan teman'))
  +barisAtur('duel','Terima ajakan duel','Pemain lain boleh menantangmu',saklar(!RS.duelOff,'duelset','','Terima ajakan duel'))}
-function pTombol(){const t=document.body.classList.contains('touch'),L=t?[['Lingkaran kiri','Jalan'],['LARI','Lari, memakai energi'],['Panah atas','Lompat'],['BICARA','Bicara, lawan monster, buka peti, naik kendaraan'],['Geser layar','Melihat ke segala arah'],['Kamera','Mengunci atau membebaskan kamera'],['Foto pemain','Buka Karakter'],['Teks misi','Buka Misi']]
+function pTombol(){const t=document.body.classList.contains('touch'),L=t?[['Lingkaran kiri','Jalan'],['LARI','Lari, memakai energi'],['Panah atas','Lompat'],['BICARA','Bicara, lawan monster, buka peti, naik kendaraan'],['Geser layar','Melihat ke segala arah'],...(KAMTBL?[['Kamera','Mengunci atau membebaskan kamera']]:[]),['Foto pemain','Buka Karakter'],['Teks misi','Buka Misi']]
   :[['W A S D','Jalan (atau tombol panah)'],['Shift','Lari, memakai energi'],['Spasi','Lompat'],['E','Bicara, lawan monster, buka peti, naik kendaraan'],['Seret mouse','Melihat ke segala arah'],['I','Karakter'],['B','Tas'],['P','Pet'],['M','Misi'],['R','Naik atau turun dari pet'],['K','Mengunci atau membebaskan kamera'],['Q','Sapa'],['T','Chat'],['Esc','Menu, atau tutup jendela']];
  return '<h3>Tombol</h3><dl class="tbl">'+L.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')+'</dl>'}
 
