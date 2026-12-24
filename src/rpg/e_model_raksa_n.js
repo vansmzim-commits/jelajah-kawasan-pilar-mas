@@ -1,5 +1,5 @@
 /* =====================================================================
-   NAGA v2.46 — robot dua wujud, menggantikan BADAK (id simpanan tetap 'badak').
+   NAGA v2.47 — robot dua wujud, menggantikan BADAK (id simpanan tetap 'badak').
    Bentuk mengikuti gambar acuan dari udin:
      rkNagaR  robot kesatria putih: inti naga di dada, sirip bahu biru emas, sayap bilah menggantung, pedang cahaya
      rkNagaN  naga berkaki empat: leher bersisik, tanduk emas, cakar emas, sayap bilah dengan selaput cahaya, ekor bilah

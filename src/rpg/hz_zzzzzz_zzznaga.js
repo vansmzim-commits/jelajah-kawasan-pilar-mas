@@ -1,5 +1,5 @@
 /* =====================================================================
-   NAGA v2.46 — dua wujud, perubahan bentuk, dan terbang dengan sayap.
+   NAGA v2.47 — dua wujud, perubahan bentuk, dan terbang dengan sayap.
      nagaMode(o, md, cepat)  0 robot, 1 naga; tanpa 'cepat' memakai adegan berubah
      poseNaga(o, s, t)       gerak wujud naga: berjalan empat kaki, mengepak, menyerang
      NGA                     keadaan robot yang sedang dinaiki {fl terbang, vs laju naik}
@@ -52,7 +52,7 @@ function poseNaga(o,s,t){const r=o.rN,S=Math.sin,C=Math.cos,g=o.ng||(o.ng={f:0,v
  /* sayap: di darat setengah terlipat saat melangkah; di udara rebah dan mengepak */
  const naik=own?jepit(NGA.vs/9,-1,1):jepit((g.vy||0)/9,-1,1),lunc=halus(9,24,v);g.kf=(g.kf||0)+((3.1+Math.max(0,naik)*2.6-lunc*1.0+Math.min(0,naik)*1.3)-(g.kf||0))*Math.min(1,dt*3);g.fk+=dt*g.kf;const kp=S(g.fk),kp2=S(g.fk-1.05),am=(.52-.3*lunc+.16*Math.max(0,naik))*ud;
  const bk0=s.lipat?.1:jl>.05?.62-.35*lari:.92;g.bk+=(bk0-g.bk)*(dt?Math.min(1,dt*3):1);const bk=g.bk*dr+ud*(1-.16*Math.max(0,-kp2)),bs=jaga>.05?jaga:0;
- r.sy.forEach((w,i)=>{const e=i?1:-1,sp=(.72+.25*lari+S(t*.9)*.03-tarik*.35+hantam*.3)*dr+.12*ud;/* sapuan darat, direbahkan, disapu ke belakang, lalu dikepakkan */w.quaternion.setFromAxisAngle(_nz.set(0,0,1),e*((.1+kp*am)*ud+(S(t*1.1)*.025+tarik*.22)*dr*(1-bs))).multiply(_nq.setFromAxisAngle(_nz.set(0,1,0),e*(.34+.34*lunc-.1*Math.max(0,naik))*ud)).multiply(_nq.setFromAxisAngle(_nz.set(1,0,0),(1.42+.1*kp)*ud)).multiply(_nq.setFromAxisAngle(_nz.set(0,1,0),e*(sp*(1-bs)-1.35*bs)));r.sh[i].rotation.set(0,e*(0-.1*ud*kp2),e*(kp2*am*.62)*ud);sayapN(r,i,Math.max(bk,bs));/* bilah ikut melentur */r.bl[i].forEach((q,n)=>{q.rotation.y=e*(kp2*-.12*ud*(1+n*.25));q.rotation.x=0})});
+ r.sy.forEach((w,i)=>{const e=i?1:-1,sp=(.42+.4*jl+.15*lari+S(t*.9)*.03-tarik*.35+hantam*.3)*dr+.12*ud;/* sapuan darat, direbahkan, disapu ke belakang, lalu dikepakkan */w.quaternion.setFromAxisAngle(_nz.set(0,0,1),e*((.1+kp*am)*ud+(S(t*1.1)*.025+tarik*.22)*dr*(1-bs))).multiply(_nq.setFromAxisAngle(_nz.set(0,1,0),e*(.34+.34*lunc-.1*Math.max(0,naik))*ud)).multiply(_nq.setFromAxisAngle(_nz.set(1,0,0),(1.42+.1*kp)*ud)).multiply(_nq.setFromAxisAngle(_nz.set(0,1,0),e*(sp*(1-bs)-1.35*bs)));r.sh[i].rotation.set(0,e*(0-.1*ud*kp2),e*(kp2*am*.62)*ud);sayapN(r,i,Math.max(bk,bs));/* bilah ikut melentur */r.bl[i].forEach((q,n)=>{q.rotation.y=e*(kp2*-.12*ud*(1+n*.25));q.rotation.x=0})});
  /* langkah: merayap empat ketukan, menjadi derap menyilang saat berlari */
  const Ak=1.15+.85*lari,dut=.64-.14*lari,per=2*Ak*sk/dut;if(dr>.3)g.f=(g.f+v*dt/per)%1;const nx=v>.3?g.vx/v:0,nz=v>.3?g.vz/v:1,OF=[.25+.25*lari,.75+.25*lari,0,.5];
  let nafas=S(t*1.5);const tinggi=3.3+nafas*.035*dr-lari*.12+jl*Math.abs(S(g.f*12.566))*.07-tarik*.32*(khu?0:1)-hantam*.15*dr+ud*(.5-.22*kp*(1-lunc*.6))+(khu?tarik*.25:0);
