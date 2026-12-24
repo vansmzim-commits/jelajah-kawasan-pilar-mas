@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.58.0 (24 Desember 2026)
+
+Kapal induk benteng "Nusantara", penjaga bumi di tengah Laut Pilar Mas.
+
+- Kapal induk raksasa sepanjang hampir 300 meter dengan landasan pesawat, menara komando, dan empat baling-baling raksasa. Kapalnya mengapung di laut, lalu lepas landas dan berpatroli di udara. Letaknya sama untuk semua pemain.
+- Persenjataan: 8 meriam besar tiga laras, 10 meriam cepat, 4 peluncur rudal, dan Meriam Inti Bumi di bawah haluan.
+- Naik lewat Sersan Damar di dermaga, lift di lambung saat berenang, atau mendarat dengan helikopter. Pemain, peliharaan, dan helikopter ikut terbawa saat kapal bergerak.
+- Laksamana Bahari menerima perintah terbang, turun ke laut, dan latihan tempur.
+- Armada Nox menyerang tiap jam di menit ke-30. Semua meriam menembak sendiri, dan pemain bisa memakai delapan meriam besar. Hadiah koin dan XP sekali tiap jam.
+
 ## v2.57.0 (24 Desember 2026)
 
 Jet ski, dan seluruh area pantai dibuat lebih detail dengan efek baru.
