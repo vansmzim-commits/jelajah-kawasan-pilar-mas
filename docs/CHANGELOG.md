@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.31.0 (24 Desember 2026)
+
+Musik dan efek suara baru untuk Pangkalan Antariksa.
+
+- Musik pangkalan yang bersemangat, siang dan malam, menggantikan musik malam yang membuat mengantuk. Permukaan Bulan memakai musik yang sama.
+- Musik khusus peluncuran, dari hitung mundur sampai roket pulang.
+- Suara baru: sirene, hitung mundur, mesin menyala, gemuruh mesin, pintu lift, dan pembuka papan pengetahuan.
+- Suasana kerja di pangkalan dan ruang komputer di Pusat Kendali. Jangkrik dan burung tidak terdengar lagi di pangkalan dan di Bulan.
+- Langkah kaki di jalan dan beton pangkalan berbunyi keras, bukan seperti di rumput.
+
 ## v2.30.0 (24 Desember 2026)
 
 Kokpit RAKSA dibangun ulang supaya canggih dan hidup.
