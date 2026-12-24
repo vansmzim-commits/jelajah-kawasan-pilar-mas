@@ -102,8 +102,7 @@ function arKamera(dt,t){if(PET_ON){const o=petObj();if(o){o.g.visible=false;if(o
  if(AGM.on&&!AGM.rm&&!di&&AGM.on!=='luncur'){arTutup();return}
  if(di&&started&&!B&&AGM.on!=='tala'&&AGM.on!=='konser')arMusik();
  if(di&&AGM.on!=='konser'){const k=RS.rs.a>=7?.22:0;ARN.cahaya+=(k-ARN.cahaya)*Math.min(1,dt*.8)}
- if(AGM.on&&!AGM.rm&&AGM.f!=='usai'&&!dlgOpen&&!PANEL){const h=Math.min(dt,.05);AGM.t+=h;vy=0;({tala:arTala,panah:arPanah,luncur:arLuncur,konser:arKonser})[AGM.on](h,t)}
- if(started&&playing&&RS.rsBaru!==1&&!EB.on){RS.rsBaru=1;rsave();if(RS.intro)POPS.push(()=>say('🪐 BARU! Kota elf di Saturnus','Di celah cincin <b>Saturnus</b> ada kota kristal <b>Arunala</b>, rumah bangsa elf <b>Laras</b>. Satu nada lagunya hilang, dan mereka butuh bantuanmu!<br>Terbuka untuk <b>semua level</b>. Bisa juga didatangi dengan kapal Nusantara lewat <b>Jelajah Galaksi</b>.',[{t:'🌙 Naik Perahu Cincin sekarang',p:1,f:()=>arnTiba()},{t:'Nanti saja'}]))}}}
+ if(AGM.on&&!AGM.rm&&AGM.f!=='usai'&&!dlgOpen&&!PANEL){const h=Math.min(dt,.05);AGM.t+=h;vy=0;({tala:arTala,panah:arPanah,luncur:arLuncur,konser:arKonser})[AGM.on](h,t)}}}
 {const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);if(AGM.on&&!AGM.rm)arKamera(dt,t)}}
 {const f=rpgBusyF;rpgBusyF=function(){return f()||!!AGM.on}}
 {const f=rpgNearF;rpgNearF=function(p){if(AGM.on){near=null;return}f(p)}}
@@ -111,10 +110,9 @@ ACH.push(['nem','Sahabat Laras','🎼','Kembalikan nada nem ke Arunala',()=>RS.r
 
 /* ---------- datang dan pergi ---------- */
 // dipakai dari Jelajah Galaksi, Stasiun Utopia, atau daratan mana pun
-function arnTiba(){if(B||DRIVE||FLY||ACT||AGM.on)return toast('Belum bisa berangkat','Selesaikan dulu yang sedang berjalan');if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();SFX.magic();
+function arnTiba(){if(!bolehAngkasa('arunala'))return;if(B||DRIVE||FLY||ACT||AGM.on)return toast('Belum bisa berangkat','Selesaikan dulu yang sedang berjalan');if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();SFX.magic();
  gelapkan(()=>{if(EB.on){if(EB.gx)gxLepas();ebBersih();EB.on=false;document.body.classList.remove('ebm')}KI.on=window.__diKapal=false;pl.visible=true;arnBangun();const[x,z]=arnB(0,103),p=pl.position;p.set(x,0,z);pl.rotation.y=Math.PI;yaw=0;pitch=.2;vy=0;cam.position.set(x,5,z+9);if(PET_ON){const o=petObj();o&&o.g.position.set(x+1.6,0,z+1)}window.__mpSend&&window.__mpSend(true);toast('🪐 Arunala','Kota bangsa Laras di cincin Saturnus')},500)}
-function arPerahu(){const n='Juru Mudi Pangkur · Perahu Cincin',L=[{t:'🏠 Pulang ke Pilar Mas',f:()=>arBerangkat(()=>tpPergi(TP[0]))}];if(KI.siap&&KI.G)L.push({t:'🛳️ Ke geladak Nusantara',f:()=>arBerangkat(()=>kiMuat(...KIB.muncul,Math.PI/2))});say(n,'"Perahu Cincin berlayar di atas cahaya. Duduk yang manis, sebentar saja sudah sampai. Mau ke mana, Telinga Bulat?"<br><small>Kamu bisa kembali ke sini kapan saja lewat 🔷 Batu Teleport.</small>',[...L,{t:'Masih betah di sini',p:1}])}
+function arPerahu(){const n='Juru Mudi Pangkur · Perahu Cincin',L=[{t:'🛳️ Kembali ke Nusantara',f:()=>arBerangkat(utKapal)}];say(n,'"Perahu Cincin berlayar di atas cahaya. Duduk yang manis, sebentar saja sudah sampai. Nusantara sudah menunggumu, Telinga Bulat."<br><small>Kamu bisa kembali ke sini kapan saja lewat 🌌 Gerbang Bintang di geladak.</small>',[...L,{t:'Masih betah di sini',p:1}])}
 function arBerangkat(f){const b=ARN.perahu;if(!b)return f();b.userData.pakai=1;SFX.magic();let k=0;const T=setInterval(()=>{k+=.04;b.position.y=2.6+k*k*9;b.rotation.x=-k*.2;if(k>1.2){clearInterval(T);gelapkan(()=>{b.userData.pakai=0;b.rotation.x=0;f()},420)}},33)}
 BNO.push({name:'Perahu Cincin',verb:'Naik ',btn:'BERANGKAT',x:ARNC[0]+ARNL.dermaga[0],z:ARNC[1]+ARNL.dermaga[1]-2,r:4,ada:()=>!AGM.on,talk:arPerahu});
-{const f=gxUI;gxUI=function(){f();if(GLX.aksi||GLX.run||GLX.sandar||EB.diam||EB.kalah||GLX.sis!=='surya')return;const s=GLX.pl.find(q=>q.userData.o&&q.userData.o.id==='saturnus');if(!s||s.position.distanceTo(EB.p)>s.userData.o.r*2.6+2500)return;GLX.aksi=arnTiba;const a=$('gxAk');a.textContent='🪐 MENDARAT DI ARUNALA';a.classList.remove('biru')}}
 Object.assign(window.__arn,{AGM,arGame,arnTiba,arTekan,arBidik,ARPN,ARLU,arMaju,KN,RS:()=>RS,arUsai,arPerahu});

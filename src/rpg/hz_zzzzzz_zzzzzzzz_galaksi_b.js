@@ -76,12 +76,12 @@ function gxAcara(){const S=GLX.sis,nox=S==='proxima'||(S==='noxara'&&!gxData().r
  if(r<.62){n=3+Math.floor(Math.random()*3);const sapa=nox?'<em>…NOX… tidak akan… menyerah…</em>':['Serahkan muatanmu, kapal besar!','Ha! Kapal sebesar itu pasti penuh harta!','Jalur ini milik Bajak Hampa!'][Math.floor(Math.random()*3)];
   L=[{t:'radio',s:nox?'nox':'bajak',x:sapa},{t:'musuh',g:[[nox?'pemburu':'bajak',n,{dari:'depan'}]],tugas:nox?'Usir sisa Nox':'Usir Bajak Hampa',hp:0},{t:'radio',s:'arunika',x:'Mereka kabur! Kita dapat sedikit muatan yang mereka tinggalkan.'}]}
  else{const P=[0,1,2].map(i=>EB.p.clone().addScaledVector(f,1800+i*1300).add(_gx2.set(serak(700),serak(350),serak(700))).toArray());L=[{t:'radio',s:'ai',x:'📡 Ada <b>kristal energi</b> yang hanyut di dekat kita.'},{t:'kumpul',L:P,tugas:'Kumpulkan kristal yang hanyut'}]}
- GLX.ch=null;gxJalankan(L,()=>{addKoin(45,true);gainXP(60,true);rsave(true);hudR();ebPesan('ai','🪙 <b>+45 koin</b> dan <b>60 XP</b>.',2.5)})}
+ GLX.ch=null;gxJalankan(L,()=>{addKoin(45,true);gainXP(60,true);rsave(true);hudR();ebPesan('ai','🪙 <b>+45 koin</b> dan <b>60 XP</b>.',2.5)});if(GLX.run)GLX.run.acara=1/* tugas acak di jalan, boleh dilewati */}
 function gxBatal(){ebBersih();GLX.run=null;GLX.ch=null;EB.musik='antariksa';gxSuarSet();ebPesan('ai','Tantangan dibatalkan. Kamu bisa mencobanya lagi kapan saja.',3)}
 
 /* ---------- kalah, ulang, ditarik ---------- */
 function gxKalah(){EB.kalah=true;EB.diam=true;GLX.pandu=null;let n=0;const t=setInterval(()=>{if(!EB.on||++n>9){clearInterval(t);return}const v=ebDunia(serak(60),10+Math.random()*30,serak(140),new THREE.Vector3());ebLedak(v.x,v.y,v.z,18+Math.random()*14)},200);bunyi('kalah',{v:.6});
- setTimeout(()=>{if(!EB.on)return;say('💥 Nusantara rusak berat','Lambung kapal terlalu banyak terkena tembakan.<br><small>Tip: nyalakan PERISAI saat musuh menembak sinar berat, dan isi persediaan di Utopia sebelum tantangan sulit.</small>',[{t:GLX.ch?'🔁 Coba lagi tantangan':'🔁 Perbaiki darurat dan lanjutkan',f:gxUlang,p:1},{t:'🛟 Ditarik ke Utopia',f:gxTarik},{t:'🏠 Pulang ke Bumi',f:ebKeluar}])},2200)}
+ setTimeout(()=>{if(!EB.on)return;say('💥 Nusantara rusak berat','Lambung kapal terlalu banyak terkena tembakan.<br><small>Tip: nyalakan PERISAI saat musuh menembak sinar berat, dan isi persediaan di Utopia sebelum tantangan sulit.</small>',[{t:GLX.ch?'🔁 Coba lagi tantangan':'🔁 Perbaiki darurat dan lanjutkan',f:gxUlang,p:1},{t:'🛟 Ditarik ke Utopia',f:gxTarik},{t:'🛳️ Pulang ke geladak di Bumi',f:ebKeluar}])},2200)}
 function gxUlang(){const c=GLX.ch;ebBersih();GLX.run=null;GLX.ch=null;GLX.pandu=null;EB.lambung=c?EB.lmax:Math.max(EB.lambung,EB.lmax*.5);EB.aman=3;EB.v=150;EB.v0=150;EB.kmS=0;EB.inti=Math.max(EB.inti,.3);EB.musik='antariksa';if(c){if(GLX.chP){EB.p.copy(GLX.chP);EB.Y=GLX.chY||0;EB.P=0}gxTantangan(c,true)}else gxSuarSet()}
 function gxTarik(){ebBersih();GLX.run=null;GLX.ch=null;GLX.pandu=null;EB.lambung=EB.lmax*.35;EB.aman=3;EB.v0=150;EB.v=150;EB.kmS=0;gxSuarSet();
  if(GLX.sis==='utopia'){EB.p.set(0,0,0);EB.Y=EB.P=0;ebPesan('utari','Kapal tarik Utopia membawa Nusantara kembali. <b>Sandar</b> untuk memperbaiki lambung, gratis.',4);return}
@@ -91,10 +91,10 @@ function gxTarikTanya(){say('🛟 Panggilan darurat','Kapal tarik Utopia akan me
 /* ---------- menu, navigasi, peta galaksi ---------- */
 function gxStatus(){const D=gxData(),h=EB.lambung/EB.lmax,S=GXS[GLX.sis],T=(GXT[GLX.sis]||[]),sel=T.filter(c=>D.sel[c.id]).length,pl=GLX.pl.filter(g=>g.userData.o.fk),pd=pl.filter(g=>D.pindai[g.userData.o.id]).length,ras=['bumi',...gxRasSemua].filter(r=>D.ras[r]);
  return`🛡️ Lambung <b>${Math.round(h*100)}%</b> · 🚀 Rudal <b>${D.rudal}/${gxRmax(D)}</b> · ✨ Sel Bintang <b>${D.bb}/${gxBmax(D)}</b><br>🎯 Tantangan di sini: <b>${sel}/${T.length}</b> · 📡 Planet dipindai: <b>${pd}/${pl.length}</b><br>🕊️ Bangsa di Utopia: ${ras.map(r=>GXR[r].ik).join(' ')} <b>(${ras.length}/5)</b>${S.aman?'<br><small>🏛️ Nebula Nirwana aman, tidak ada pertempuran.</small>':''}`}
-function gxMenu(){if(GLX.sandar===2)return gxMenuUtopia();if(GLX.sandar)return;const S=GXS[GLX.sis],o=[{t:'▶️ Lanjutkan',p:1},{t:'🧭 Navigasi',f:gxNavigasi},{t:'🌌 Peta Galaksi',f:()=>gxPeta()}];if(GLX.ch)o.push({t:'🏳️ Batalkan tantangan',f:gxBatal});if(GLX.sis!=='utopia')o.push({t:'🛟 Panggilan darurat ke Utopia',f:gxTarikTanya});o.push({t:'🏠 Pulang ke Bumi',f:ebKeluar});
+function gxMenu(){if(GLX.sandar===2)return gxMenuUtopia();if(GLX.sandar)return;const S=GXS[GLX.sis],o=[{t:'▶️ Lanjutkan',p:1},{t:'🧭 Navigasi',f:gxNavigasi},{t:'🌌 Peta Galaksi',f:()=>gxPeta()}];if(GLX.ch)o.push({t:'🏳️ Batalkan tantangan',f:gxBatal});else if(GLX.run&&GLX.run.acara)o.push({t:'🏳️ Lewati tugas ini',f:gxBatal});if(GLX.sis!=='utopia')o.push({t:'🛟 Panggilan darurat ke Utopia',f:gxTarikTanya});o.push({t:'🛳️ Pulang ke geladak di Bumi',f:ebKeluar});
  say(`🌌 Jelajah Galaksi · ${S.ik} ${S.n}`,gxStatus()+(EB.tugas?`<br>Tugas: <b>${EB.tugas}</b>`:''),o)}
 function gxTujuan(){const D=gxData(),L=[];if(GLX.U)L.push({n:'Stasiun Utopia',ik:'🏛️',p:GLX.U.position,r:3300});
- GLX.pl.forEach(g=>{const o=g.userData.o;if(!o.nm||!o.fk)return;L.push({n:o.nm,ik:D.pindai[o.id]?'✅':'📡',p:g.position,r:o.r*(o.cincin?2.4:1.25)+1500})});
+ GLX.pl.forEach(g=>{const o=g.userData.o;if(!o.nm||!o.fk)return;L.push({n:izNama(o),ik:D.pindai[o.id]?'✅':'📡',p:g.position,r:o.r*(o.cincin?2.4:1.25)+1500})});
  GLX.suar.forEach(({c,g})=>{if(!g.visible)return;L.push({n:c.n,ik:c.ik,p:g.position,r:0})});GLX.ras.forEach(({r,g})=>L.push({n:GXR[r].kapal,ik:GXR[r].ik,p:g.position,r:g.userData.r+900}));return L}
 function gxNavigasi(){if(GLX.sandar)return;const L=gxTujuan().sort((a,b)=>a.p.distanceTo(EB.p)-b.p.distanceTo(EB.p)).slice(0,7);
  say('🧭 Navigasi',`Pilih tujuan. Penanda biru akan muncul di layar.<br><small>Tekan <b>⏩ MELUNCUR</b> untuk terbang cepat ke tujuan saat tidak ada musuh di dekat kapal.</small>`,[...L.map(t=>({t:`${t.ik} ${t.n} · ${gxKm(Math.max(0,t.p.distanceTo(EB.p)-t.r))}`,f:()=>gxArah(t)})),{t:'Batal'}])}
@@ -123,7 +123,7 @@ function gxSandarTick(dt){const s=GLX.sd;s.t+=dt;const sm=u=>u*u*(3-2*u);
  else if(GLX.sandar===3){const u=sm(Math.min(1,s.t/3.5));EB.p.lerpVectors(s.p0,s.p1,u);EB.Y=s.Y0;EB.P=-.12*Math.sin(u*Math.PI);EB.v=0;if(s.t>=3.5)gxLepasSandar()}}
 function gxMenuUtopia(){if(GLX.sandar!==2)return;const D=gxData(),rm=gxRmax(D),bm=gxBmax(D),h=EB.lambung/EB.lmax,perlu=h<.995||D.rudal<rm||D.bb<bm||EB.inti<1,n=['bumi',...gxRasSemua].filter(r=>D.ras[r]).length;
  const sapa=n>=5?'Utopia ramai sekali hari ini! Semua bangsa bersatu, terima kasih kepadamu.':n>1?'Kapal induk sahabat-sahabatmu sudah bersandar di sini.':'Dermaga kapal induk masih sepi. Tolong bangsa-bangsa lain supaya kapal mereka bisa datang.';
- say('🏛️ Stasiun Utopia',`<b>UTARI:</b> ${sapa}<br>${gxStatus()} · 🪙 Koin: <b>${RS.koin}</b>`,[{t:'🏙️ Masuk Kota Utopia',f:utMasuk,p:1},{t:perlu?'⛽ Isi semua persediaan':'✅ Persediaan sudah penuh',f:perlu?gxIsi:gxMenuUtopia},{t:'🛒 Pasar Utopia',f:gxPasar},{t:'🕊️ Dewan Perdamaian',f:gxDewan},{t:'🌌 Peta Galaksi',f:()=>gxPeta()},{t:'🚀 Berangkat',f:gxBerangkat},{t:'🏠 Pulang ke Bumi',f:ebKeluar}])}
+ say('🏛️ Stasiun Utopia',`<b>UTARI:</b> ${sapa}<br>${gxStatus()} · 🪙 Koin: <b>${RS.koin}</b>`,[{t:'🏙️ Masuk Kota Utopia',f:utMasuk,p:1},{t:perlu?'⛽ Isi semua persediaan':'✅ Persediaan sudah penuh',f:perlu?gxIsi:gxMenuUtopia},{t:'🛒 Pasar Utopia',f:gxPasar},{t:'🕊️ Dewan Perdamaian',f:gxDewan},{t:'🌌 Peta Galaksi',f:()=>gxPeta()},{t:'🚀 Berangkat',f:gxBerangkat},{t:'🛳️ Pulang ke geladak di Bumi',f:ebKeluar}])}
 function gxIsi(){const D=gxData();EB.lambung=EB.lmax;D.lam=1;D.rudal=gxRmax(D);D.bb=gxBmax(D);EB.inti=1;EB.energi=1;EB.rcd=0;rsave(true);bunyi('isi',{v:.8});bunyi('koin',{v:.4});
  for(let i=0;i<16;i++){const v=ebDunia(serak(70),20+Math.random()*30,serak(150),new THREE.Vector3());ebFx(v.x,v.y,v.z,{v:[0,30,0],t:1.2,s:18,s1:4,c:0xbffcff,c1:0x3fb0ff,a:1,k:2})}
  say('⛽ Persediaan terisi',`<b>UTARI:</b> Lambung sudah diperbaiki, gudang rudal penuh (<b>${D.rudal}</b>), Sel Bintang penuh (<b>${D.bb}</b>), dan Meriam Inti Bumi terisi. Semuanya gratis untuk sahabat perdamaian.`,[{t:'Terima kasih, UTARI 🙏',f:gxMenuUtopia,p:1}])}
@@ -133,7 +133,7 @@ function gxDewan(){const D=gxData();const isi=['bumi',...gxRasSemua].map(r=>{con
  say('🕊️ Dewan Perdamaian Utopia',`Di Utopia, setiap bangsa yang mau berdamai punya kursi yang sama.<br><br>${isi}${D.damai?'<br><br>🎉 <b>Semua bangsa sudah bersatu di Utopia!</b>':''}`,[{t:'Kembali',f:gxMenuUtopia,p:1}])}
 
 /* ---------- detak ---------- */
-function gxTick(dt){if(!EB.gx){if(!EB.on&&started&&playing&&RS.gxBaru!==1&&KI.siap){RS.gxBaru=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🌌 BARU! Jelajah Galaksi','Nusantara sekarang bisa <b>menjelajah antariksa dengan bebas</b>: tujuh sistem bintang, planet untuk dipindai, banyak tantangan, dan <b>Stasiun Utopia</b>, tempat semua bangsa yang berdamai berkumpul dan semua persediaan tersedia.<br>Naik ke Nusantara, lalu temui <b>Laksamana Bahari</b> atau tekan <b>ANTARIKSA</b> di Pusat Kendali.',[{t:'Ayo jelajahi! 🌌',p:1}]))}return}
+function gxTick(dt){if(!EB.gx){return}
  if(!EB.on){gxLepas();return}const D=gxData(),jalan=playing&&!dlgOpen&&!PANEL,d=jalan?dt:0;GLX.t=(GLX.t||0)+d;
  gxBendaTick(d);if(jalan){gxRunTick(d);
   // persediaan: rudal terpakai, perisai lebih cepat siap, lambung pulih sendiri hanya sampai 60%
@@ -176,7 +176,7 @@ function gxPestaTick(d){const D=gxData();if(!GLX.U||GLX.sandar)return;if(!GLX.ps
 function gxLabelGambar(){if(EB.sinema&&!EB.sinemaHud)return;const g=EBCX,W=innerWidth,H=innerHeight,D=gxData();g.save();g.font='900 11.5px Nunito,sans-serif';g.textAlign='center';
  const tulis=(v,t,c,dy=0)=>{_gx1.copy(v).applyMatrix4(EBK.matrixWorldInverse);if(_gx1.z>-1)return;_gx2.copy(v).project(EBK);const x=(_gx2.x*.5+.5)*W,y=(-_gx2.y*.5+.5)*H+dy;if(x<-40||x>W+40||y<-20||y>H+20)return;g.fillStyle='rgba(8,20,44,.6)';const w=g.measureText(t).width+12;g.fillRect(x-w/2,y-9,w,17);g.fillStyle=c;g.fillText(t,x,y+4)};
  if(GLX.U)tulis(GLX.U.position,'🏛️ UTOPIA · '+gxKm(GLX.U.position.distanceTo(EB.p)),'#ffd88a',-40);
- GLX.pl.forEach(p=>{const o=p.userData.o;if(o.nm&&o.fk)tulis(p.position,(D.pindai[o.id]?'✅ ':'📡 ')+o.nm+' · '+gxKm(Math.max(0,p.position.distanceTo(EB.p)-o.r)),D.pindai[o.id]?'#b8f0c8':'#9fdcff')});
+ GLX.pl.forEach(p=>{const o=p.userData.o;if(o.nm&&o.fk)tulis(p.position,(D.pindai[o.id]?'✅ ':'📡 ')+izNama(o)+' · '+gxKm(Math.max(0,p.position.distanceTo(EB.p)-o.r)),D.pindai[o.id]?'#b8f0c8':'#9fdcff')});
  if(!GLX.run)GLX.suar.forEach(({c,g:s})=>{if(s.visible)tulis(s.position,c.ik+' '+c.n+' · '+gxKm(s.position.distanceTo(EB.p)),c.ras?'#ffd23f':'#8fe4ff',-24)});
  GLX.ras.forEach(({r,g:s})=>tulis(s.position,GXR[r].ik+' '+GXR[r].kapal,'#ffffff',-30));g.restore()}
 const gxUIel=(()=>{const e=document.createElement('div');e.id='gxU';e.innerHTML='<div id="gxSp"></div><button type="button" id="gxAk"></button><p id="gxPd"></p>';const s=document.createElement('style');
@@ -204,8 +204,6 @@ function gxUI(){const D=gxData(),ak=$('gxAk'),pd=$('gxPd');let t='',f=null,biru=
 {const f=ebKalah;ebKalah=function(){if(EB.gx)return gxKalah();return f()}}
 {const f=ebSiapkan;ebSiapkan=function(i){if(EB.gx)gxLepas();return f(i)}}
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);try{gxTick(dt)}catch(e){console.error(e)}}}
-// pintu masuk: Laksamana Bahari dan menu Ekspedisi Bintang (tombol ANTARIKSA)
-{const f=say;say=function(w,x,o){if(Array.isArray(o)){if(w==='Laksamana Bahari · Nusantara'&&o.some(q=>q.t==='🧭 Ambil kemudi'))o=[o[0],{t:'🌌 Jelajah Galaksi',f:()=>gxMulai()},...o.slice(1)];else if(w==='🚀 Ekspedisi Bintang · Laksamana Bahari'&&o.length)o=[...o.slice(0,-1),{t:'🌌 Jelajah Galaksi (bebas)',f:()=>gxMulai()},o[o.length-1]]}return f(w,x,o)}}
 Object.assign(window,{__gx:{GLX,GXS,GXT,GXR,gxData,gxMulai,gxSiapkan,gxLompat,gxTantangan,gxSandar,gxBerangkat,gxIsi,gxPandu,gxArah,gxTujuan,gxMenuUtopia,gxPeta,gxNavigasi,gxLepas,ki:()=>KI,pl:()=>pl,EB,luka:(e,n)=>ebLuka(e,n),GXU,gxKapalO,gxUtopiaO,RS:()=>RS,sektor:id=>{ebSektor(EBSK["gx_"+id]);EB.p.set(0,0,0);EB.Y=EB.P=0;EB.kmS=0}}});
 // titik lanjut Ekspedisi Bintang tidak ditimpa saat Jelajah Galaksi (portal pulang dan keluar memanggilnya)
 {const f=ebSimpanLanjut;ebSimpanLanjut=function(){if(EB.gx)return;return f()}}

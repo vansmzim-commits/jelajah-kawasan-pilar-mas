@@ -1,5 +1,21 @@
 # Riwayat versi
 
+## v2.72.0 (24 Desember 2026)
+
+Izin Angkasa: satu jalan yang rapi ke dunia atas. Bulan, Mars, Saturnus, dan Utopia sekarang hanya bisa dicapai dengan kapal induk Nusantara.
+
+- Lima izin bertahap: Kartu Awak (Lv 20), Lencana Astronot (Lv 40 dan Program Astronot), Izin Jelajah (Lv 60 dan Bab 3 Ekspedisi Bintang), Izin Bulan (Lv 100), lalu Pilot RAKSA (misi Simulasi) untuk Medan Titan.
+- Gerbang Bintang di geladak: satu papan berisi semua tujuan, lengkap dengan syarat yang kurang. Papan yang sama dibuka Laksamana Bahari dan tombol ANTARIKSA di Pusat Kendali.
+- Jendela baru Izin Angkasa di Menu, dengan tombol "Tunjukkan jalan" yang mengarahkan panah emas ke syarat berikutnya.
+- Dunia yang belum pernah dikunjungi didatangi dengan terbang, yang sudah pernah bisa langsung didarati dari Gerbang Bintang.
+- Tombol MENDARAT di dekat planet sekarang besar, berada di tengah bawah, dan tetap muncul saat ada tugas berjalan. Dulu tombol itu hilang selama tugas berjalan. Label planet juga menyebut nama kotanya.
+- Tugas acak di antariksa, seperti kristal hanyut, bisa dilewati lewat ☰ Misi.
+- Batu Teleport hanya menghubungkan tempat di Bumi. Semua jalan pulang dari antariksa tiba di geladak Nusantara.
+- Roket PILAR MAS 1 khusus latihan mengitari Bumi. Perjalanan ke Bulan berangkat dari Nusantara.
+- Datang ke tempat teman di antariksa atau di kapal juga memeriksa izin.
+- Pemain yang sudah pernah mengunjungi suatu dunia tetap boleh kembali ke sana.
+- Enam pengumuman "BARU" tentang kapal dan antariksa diganti satu penjelasan.
+
 ## v2.71.0 (24 Desember 2026)
 
 Gua Pelita, rumah bangsa Abrit di Mars: kota kebun di dalam lorong lava raksasa.

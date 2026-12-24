@@ -141,7 +141,7 @@ function ebSiapkan(i,l){const B=EBBAB[i],R_=ebSimpanan(),n=Math.min(R_.b,8);let 
  ebSektor(EBSK[sk]);if(l){EB.p.fromArray(l.p);EB.Y=l.Y;EB.P=l.P;EB.q.setFromEuler(_ebE.set(EB.P,EB.Y,0,'YXZ'));EB.qv.copy(EB.q);EB.li=l.li-1}$('ebBab').textContent=B.ik+' Bab '+(i+1)+' · '+B.n;EB.on=true;document.body.classList.add('ebm');ebNol();ebLanjut();if(l)ebPesan('ai','⏩ Melanjutkan dari titik aman terakhir.',2.5);else if(!EB.diam)ebPesan('ai',`Sistem siap: <b>8 meriam plasma</b>, <b>10 meriam cepat</b>, <b>8 rudal</b>, <b>perisai ion</b>, dan <b>Meriam Inti Bumi</b>.`,4)}
 function ebMulai(i,lanjut){if(!KI.siap||!KI.G){toast('Kapal Nusantara belum siap','Dekati kapalnya dulu');return}if(B||DRIVE||FLY){toast('Selesaikan dulu yang sedang berjalan','');return}if(KI.km)kiLepasKemudi();if(KI.gun>=0)kiTurun();if(typeof lepasTombol==='function')lepasTombol();SFX.magic();
  gelapkan(()=>{try{ebSiapkan(i,lanjut?ebSimpanan().l:null)}catch(e){console.error(e);EB.on=false;document.body.classList.remove('ebm');toast('Ekspedisi gagal dimuat','Coba lagi sebentar lagi')}},500)}
-function ebKeluar(x){ebSimpanLanjut();gelapkan(()=>{ebBersih();EB.on=false;document.body.classList.remove('ebm');pl.visible=true;if(KI.siap&&KI.G)kiMuat(...KIB.muncul,Math.PI/2);toast(x||'Kembali ke geladak Nusantara 🛳️','Ekspedisi bisa dilanjutkan lewat Laksamana Bahari')},500)}
+function ebKeluar(x){ebSimpanLanjut();gelapkan(()=>{ebBersih();EB.on=false;document.body.classList.remove('ebm');pl.visible=true;if(KI.siap&&KI.G)kiMuat(...KIB.muncul,0);toast(x||'Kembali ke geladak Nusantara 🛳️','Berangkat lagi kapan saja lewat Gerbang Bintang')},500)}
 function ebUlang(){ebBersih();EB.lambung=EB.lmax;EB.p.copy(EB.cpP||EB.p);EB.Y=EB.cpY||0;EB.P=EB.cpPi||0;EB.q.setFromEuler(_ebE.set(EB.P,EB.Y,0,'YXZ'));EB.v=85;EB.kmS=0;EB.aman=3;EB.inti=Math.max(EB.inti,.3);const s=EB.L[EB.cpi];if(s&&s.t==='lompat')EB.cpi++;EB.li=(EB.cpi??0)-1;ebLanjut()}
 function ebKalah(){EB.kalah=true;EB.diam=true;let n=0;const t=setInterval(()=>{if(!EB.on||++n>9){clearInterval(t);return}const v=ebDunia(serak(60),10+Math.random()*30,serak(140),new THREE.Vector3());ebLedak(v.x,v.y,v.z,18+Math.random()*14)},200);bunyi('kalah',{v:.6});
  setTimeout(()=>{if(!EB.on)return;say('💥 Nusantara rusak berat','Lambung kapal terlalu banyak terkena tembakan. Tim teknik Sersan Damar memperbaiki kapal, dan kita bisa mencoba lagi dari titik aman terakhir.<br><small>Tip: nyalakan PERISAI saat musuh menembak dengan sinar berat, dan pakai RUDAL untuk pesawat yang cepat.</small>',[{t:'🔁 Coba lagi',f:ebUlang,p:1},{t:'🏠 Pulang ke geladak',f:()=>ebKeluar()}])},2200)}
@@ -158,7 +158,7 @@ function ebPilihBab(lain){const R_=ebSimpanan(),n=Math.min(R_.b,EBBAB.length-1),
   [...(L_?[{t:`⏩ Lanjutkan Bab ${L_.i+1}: ${EBBAB[L_.i].n}`,f:()=>ebMulai(L_.i,1),p:1}]:[]),{t:semua?'🔁 Main lagi dari Bab 1':`▶️ Mulai Bab ${j+1}: ${EBBAB[j].n}`,f:()=>ebMulai(j),p:!L_},...(R_.b?[{t:'🗺️ Pilih bab lain',f:()=>ebPilihBab(1)}]:[]),{t:'Nanti dulu'}])}
 
 /* ---------- detak, musik, dan pintu masuk ---------- */
-function ebTick(dt){if(!EB.on){if(started&&playing&&RS.v262!==1&&KI.siap){RS.v262=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🚀 BARU! Ekspedisi Bintang','Kapal induk <b>Nusantara</b> sekarang bisa terbang ke <b>antariksa</b>! Jelajahi Bulan, Mars, sabuk asteroid, Jupiter, dan Saturnus, lalu lompat ke bintang <b>Proxima Centauri</b> untuk melawan armada Nox.<br>Naik ke Nusantara, lalu temui <b>Laksamana Bahari</b> atau masuk ke <b>Pusat Kendali</b>.',[{t:'Siap berangkat! 🚀',p:1}]))}return}
+function ebTick(dt){if(!EB.on){return}
  const jalan=playing&&!dlgOpen&&!PANEL,d=jalan?dt:0;
  if(jalan){ebKemudiTick(d);ebSenjataTick(d);ebMusuhTick(d);ebWiraTick(d);ebSinarTick(d);ebPelTick(d);ebLangkahTick(d);ebPortalTick(d);ebRadioTick(d);if(EB.hint>0)EB.hint-=d;
   if(!EB.M.length&&EB.lambung<EB.lmax&&!EB.kalah)EB.lambung=Math.min(EB.lmax,EB.lambung+EB.lmax*.012*d);
@@ -169,8 +169,7 @@ function ebTick(dt){if(!EB.on){if(started&&playing&&RS.v262!==1&&KI.siap){RS.v26
 {const f=rpgBusyF;rpgBusyF=function(){return f()||EB.on}}
 {const f=pilihMusik;pilihMusik=p=>EB.on?(EB.musik||'antariksa'):f(p)}
 {const f=psCatat;psCatat=function(){if(EB.on)return;f()}}
-// pintu masuk: Laksamana Bahari dan Pusat Kendali
-{const f=say;say=function(w,x,o){if(w==='Laksamana Bahari · Nusantara'&&Array.isArray(o)&&o.some(q=>q.t==='🧭 Ambil kemudi'))o=[o[0],{t:'🚀 Ekspedisi Bintang',f:()=>ebPilihBab()},...o.slice(1)];return f(w,x,o)}}
-{const b=document.createElement('button');b.type='button';b.id='kiNe';b.innerHTML='<b>🚀</b><span>ANTARIKSA</span>';const a=$('kiN');if(a){a.appendChild(b);b.addEventListener('click',v=>{v.stopPropagation();b.blur();ebPilihBab()})}
+// pintu masuk: Gerbang Bintang (jalur.js); tombol ANTARIKSA di Pusat Kendali membuka papan yang sama
+{const b=document.createElement('button');b.type='button';b.id='kiNe';b.innerHTML='<b>🌌</b><span>ANTARIKSA</span>';const a=$('kiN');if(a){a.appendChild(b);b.addEventListener('click',v=>{v.stopPropagation();b.blur();izBuka()})}
  const s=document.createElement('style');s.textContent='#kiNe{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:168px;width:76px;height:58px;border:0;border-radius:14px;background:linear-gradient(160deg,#3a1d7a,#12306a);box-shadow:inset 0 0 0 1.5px rgba(180,150,255,.6),0 0 12px rgba(140,110,255,.35);color:#fff;cursor:pointer;font:900 10px Nunito,sans-serif}#kiNe b{display:block;font-size:20px;line-height:1.1}#kiNe:active{background:#5a2db0}';document.head.appendChild(s)}
 Object.assign(window,{__eb:{simpanan:ebSimpanan,ebTick,ebLanjut,EBL,EBA,EBPL,EBFX,EB,EBS,EBK,EBBAB,EBSK,ebMulai,ebSiapkan,ebKeluar,ebPilihBab,ebMusuh,ebSektor,ebLedak,ebUlang}});
