@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.62.0 (24 Desember 2026)
+
+Pusat Kendali kapal Nusantara dibangun ulang jadi lebih canggih dan rinci.
+
+- Ruangan baru: meja kendali melengkung, stasiun awak dengan layar bergerak, kursi kapten, lemari server, lantai mengilap yang memantulkan lampu dan jendela. Lampu ruangan biru saat biasa, kuning saat pilot otomatis, merah saat diserang.
+- Meja hologram: peta laut hidup dengan garis pantai, wilayah patroli, tujuan, dan musuh, dengan kapal Nusantara melayang di atasnya.
+- Dua layar kaca besar (navigasi dan keadaan kapal) serta penunjuk arah, laju, dan tinggi di kaca depan. Musuh ditandai kurung sasaran.
+- Pilot otomatis: pilih tujuan di peta, kapal berlayar sendiri. Ada juga lepas landas dan mendarat otomatis.
+- Tombol baru: Turbo, Serentak (delapan meriam besar menembak bersama), dan Perisai penuh 12 detik.
+- Empat kamera: anjungan, luar kapal, haluan, dan dari atas.
+
 ## v2.60.0 (24 Desember 2026)
 
 Dua robot pesawat tempur untuk kapal induk Nusantara.
