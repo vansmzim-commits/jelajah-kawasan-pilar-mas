@@ -15,17 +15,19 @@ const kiPagar=(v,a,b)=>Math.max(a,Math.min(b,v)),kiArahNama=h=>{const d=((180-h*
 /* ---------- laut, daratan, dan tinggi aman ----------
    Tidak ada pagar: kapal naik sendiri melewati bangunan, bukit, dan menara, dan turun ke air bila seluruh lambungnya di atas laut dalam. */
 const kiDiLaut=(x,z)=>x<-428?x<(Math.abs(z)<1500?ptGaris(z)-2:1e9):x>800||Math.abs(z)>800;
+const PLNH=[];// bangunan tinggi di pelabuhan, diisi modul pelabuhan
 const KNH=[];// [x, z, jari-jari, puncak, lancip 1 bukit / 0 tegak]
 const kiRintang=()=>{if(KNH.length)return KNH;const b=new THREE.Box3();scene.children.forEach(m=>{if(!m.userData.gunung)return;m.updateMatrixWorld(true);b.setFromObject(m);KNH.push([(b.min.x+b.max.x)/2,(b.min.z+b.max.z)/2,(b.max.x-b.min.x)/2,b.max.y,1])});
- [[-520,-418,95,40],[-612,-432,70,28],[-446,-428,105,50],[-520,376,90,38],[-616,390,70,30],[-444,388,105,46]].forEach(q=>KNH.push([...q,1]));KNH.push([-365,103,34,162,0],[-290,-58,48,82,0],[8,-462,50,50,0],[150,-326,8,102,0]);return KNH};
+ [[-520,-418,95,40],[-612,-432,70,28],[-446,-428,105,50],[-520,376,90,38],[-616,390,70,30],[-444,388,105,46]].forEach(q=>KNH.push([...q,1]));PLNH.forEach(q=>KNH.push(q));KNH.push([-365,103,34,162,0],[-290,-58,48,82,0],[8,-462,50,50,0],[150,-326,8,102,0]);return KNH};
 function kiTanah(x,z){let h=kiDiLaut(x,z)?(x<-428&&x>ptGaris(z)-62&&Math.abs(z)<1500?6:-99):30;for(const[a,b,R,H,l]of kiRintang()){const d=Math.hypot(x-a,z-b);if(d<R)h=Math.max(h,l?H*Math.min(1,1.12*(1-d/R)):H)}return h}
 const KNT0=[[0,0],[0,163],[0,-158],[0,82],[0,-80],...KIB.bilah.flatMap(([x,z])=>[[x+Math.sign(x)*26,z],[x,z]])];
 // tinggi terendah yang aman untuk seluruh badan kapal di x z dengan arah h; 0 = boleh menyentuh air
-const kiAman=(x,z,h)=>{const c=Math.cos(h),s=Math.sin(h);let m=-99;for(const[a,b]of KNT0)m=Math.max(m,kiTanah(x+a*c+b*s,z-a*s+b*c));return m<-50?0:m+20};
+const kiDiDok=(x,z,h)=>{const D=PLN.dok;return Math.abs(x-D[0])<14&&Math.abs(z-D[1])<14&&Math.abs(beda(h,D[2]))<.12};// tepat di atas tempat sandar, boleh turun
+const kiAman=(x,z,h)=>{if(kiDiDok(x,z,h))return 0;const c=Math.cos(h),s=Math.sin(h);let m=-99;for(const[a,b]of KNT0)m=Math.max(m,kiTanah(x+a*c+b*s,z-a*s+b*c));return m<-50?0:m+20};
 // ikut melihat ke depan supaya kapal sudah naik sebelum sampai
 const kiLo=(x,z,h,v,p=0)=>{let m=0;for(const t of[0,2,4,6,8])m=Math.max(m,kiAman(x+Math.sin(h+p*t/2)*v*t,z+Math.cos(h+p*t/2)*v*t,h+p*t));return m};
 const kiAirAman=(x,z)=>{for(let i=0;i<16;i++){const a=i*.3927;if(kiTanah(x+Math.sin(a)*172,z+Math.cos(a)*172)>-50||i%2&&kiTanah(x+Math.sin(a)*90,z+Math.cos(a)*90)>-50)return false}return true};
-function kiLautDekat(x,z){if(kiAirAman(x,z))return[x,z];for(let r=40;r<4000;r+=r<800?40:120)for(let i=0;i<32;i++){const a=i*.19635,X=x+Math.sin(a)*r,Z=z+Math.cos(a)*r;if(kiAirAman(X,Z))return[X,Z]}return[-925,-20]}
+function kiLautDekat(x,z){if(kiAirAman(x,z))return[x,z];for(let r=40;r<4000;r+=r<800?40:120)for(let i=0;i<32;i++){const a=i*.19635,X=x+Math.sin(a)*r,Z=z+Math.cos(a)*r;if(kiAirAman(X,Z))return[X,Z]}return[KIX,KIZ]}
 /* letak kapal: dipanggil kiLetak sesudah letak jam dinding (x y z h) dihitung; null = ikut jam dinding */
 window.__kiNav=(dt,x,y,z,h)=>{const N=KN_,t=kiJam(),saya=KI.km>0;if(!N.w&&!saya)return null;if(dt>1&&!saya&&!(N.w===1&&N.tg)){N.w=0;return null}dt=Math.min(dt,.1);const SL=PNTI.SL;
  if(saya){const m=kiOtomatis(kiMasuk(),dt),air=N.y-SL<6,maks=(air?14:KNB.maks)*(N.tb>0?1.75:1);N.m=m;N.tb=Math.max(0,N.tb-dt);N.w=1;N.rt=t;
@@ -37,7 +39,7 @@ window.__kiNav=(dt,x,y,z,h)=>{const N=KN_,t=kiJam(),saya=KI.km>0;if(!N.w&&!saya)
    let u=m.u;const r=N.y-SL;if(r<lo-.05)u=Math.max(u,Math.min(2.4,.5+(lo-r)/14));else if(u<0)u*=Math.min(1,(r-lo)/7+.03);else if(u>0)u*=Math.min(1,(KNB.tinggi-r)/9);if(r<8&&u>0&&lo<30)u=Math.max(.16,u*.45);N.vy=(N.vy||0)+(u*11-(N.vy||0))*Math.min(1,dt*1.5);N.y=kiPagar(N.y+N.vy*dt,SL,SL+KNB.tinggi);if(r<lo-.05&&!m.u)N.paksa=1;else N.paksa=0;
    if((N.kirim-=dt)<=0){N.kirim=.2;kiCatat(1)}}
  else if(N.w===1){N.snap=0;const g=N.tg;if(!g||t-N.rt>7){N.w=2;N.v=N.p=0}else{g.x+=Math.sin(g.h)*g.v*dt;g.z+=Math.cos(g.h)*g.v*dt;g.h+=g.p*dt;const jauh=Math.hypot(g.x-N.x,g.z-N.z)>160,k=jauh?1:Math.min(1,dt*2.4);N.x+=(g.x-N.x)*k;N.z+=(g.z-N.z)*k;N.y+=(g.y-N.y)*k;N.h+=beda(g.h,N.h)*k}}
- else if(N.w===2){const lo=Math.max(KI.raid&&KI.T>-26&&!KI.selesai?60:0,kiAman(N.x,N.z,N.h)),r=N.y-SL;if(r<lo)N.y+=Math.min(lo-r,dt*9);if(t-N.rt>KNB.tahan||KI.cmd[0]>N.rt&&KI.cmd[1]!==2)N.w=3}
+ else if(N.w===2){const lo=Math.max(KI.raid&&KI.T>-26&&!KI.selesai?60:0,kiAman(N.x,N.z,N.h)),r=N.y-SL;if(r<lo)N.y+=Math.min(lo-r,dt*9);if(t-N.rt>KNB.tahan||KI.cmd[0]>N.rt-6&&KI.cmd[0]>(N.s||0)&&KI.cmd[1]!==2)N.w=3}
  if(N.w===3){N.snap=0;const dx=x-N.x,dz=z-N.z,d=Math.hypot(dx,dz),A=d>60?Math.atan2(dx,dz):h,lo=kiLo(N.x,N.z,A,d>60?N.vk||0:0),kr=lo-(N.y-SL);N.vk=(N.vk||0)+((kr>8?0:Math.min(45,3+d*.2))-(N.vk||0))*Math.min(1,dt);const q=Math.min(d,N.vk*dt);if(d>.001){N.x+=dx/d*q;N.z+=dz/d*q}const ty=Math.max(d>45?Math.max(y,SL+36):y,SL+lo),b=beda(A,N.h);N.y+=kiPagar(ty-N.y,-dt*Math.min(9,1+Math.abs(ty-N.y)),dt*(kr>0?22:9));N.h+=kiPagar(b,-dt*.16,dt*.16);if(d<.6&&Math.abs(b)<.01&&Math.abs(ty-N.y)<.4){N.w=0;return null}}
  const r=N.y-SL;return[N.x,N.y+(r<1?.12*Math.sin(t*.5):.35*Math.sin(t*.38)*Math.min(1,r/20)),N.z,N.h]};
 const kiB2=v=>Math.round(v*100)/100;
@@ -94,8 +96,10 @@ function kiLayar(){const L=KIV.layar,c=L.getContext('2d'),k=L.width/1280,N=KN_,t
 /* ---------- pilot otomatis dan tombol khusus ---------- */
 const kiDt=()=>performance.now()/1000,kiKabar=(t,s=3.5)=>{KN_.pesan=[t,kiDt()+s]};// kiKabar: satu baris di atas tombol, tidak menutupi pandangan
 function kiTuju(x,z){const N=KN_;if(!KI.km)return;N.auto={x:kiPagar(x,-KNB.luas,KNB.luas),z:kiPagar(z,-KNB.luas,KNB.luas)};SFX.magic();kiKabar('🧭 Pilot otomatis aktif. Gerakkan tuas untuk mengambil alih')}
-function kiOtoNaik(){const N=KN_;if(!KI.km)return;const r=N.y-PNTI.SL;if(N.auto&&(N.auto.naik||N.auto.darat)){N.auto=null;return}if(r<8){N.auto={x:N.x,z:N.z,naik:1};bunyi('sirene',{v:.45});kiKabar('🛫 Lepas landas otomatis sampai 90 meter')}
- else if(N.serang)kiKabar('Belum bisa mendarat, armada Nox masih menyerang');else{const[x,z]=kiLautDekat(N.x,N.z),d=Math.round(Math.hypot(x-N.x,z-N.z));N.auto={x,z,darat:1};kiKabar(d>30?`🛬 Menuju laut terdekat, ${d} m, lalu turun ke air`:'🛬 Turun ke air')}}
+function kiOtoNaik(){const N=KN_;if(!KI.km)return;const r=N.y-PNTI.SL;if(N.auto&&(N.auto.naik||N.auto.darat)){N.auto=null;return}if(r<8){if(Math.hypot(N.x-PLN.dok[0],N.z-PLN.dok[1])<30)flLepas();N.auto={x:N.x,z:N.z,naik:1};bunyi('sirene',{v:.45});kiKabar('🛫 Lepas landas otomatis sampai 90 meter')}
+ else if(N.serang)kiKabar('Belum bisa mendarat, armada Nox masih menyerang');else if(Math.hypot(N.x-PLN.dok[0],N.z-PLN.dok[1])<620)kiKeDok();else{const[x,z]=kiLautDekat(N.x,N.z),d=Math.round(Math.hypot(x-N.x,z-N.z));N.auto={x,z,darat:1};kiKabar(d>30?`🛬 Menuju laut terdekat, ${d} m, lalu turun ke air`:'🛬 Turun ke air')}}
+// dekat pelabuhan: kemudi dilepas, kapal meluruskan haluan dan bersandar sendiri
+function kiKeDok(){kiLepasKemudi();KN_.w=3;KI.cmd=[Math.ceil(kiJam())+1,0];mpSend(true);bunyi('sirene',{v:.45});toast('⚓ Menuju pelabuhan','Kapal bersandar sendiri. Jembatan terpasang setelah kapal diam')}
 // mengubah masukan pemain menjadi masukan pilot otomatis bila sedang aktif
 function kiOtomatis(m,dt){const N=KN_,q=N.auto;if(!q)return m;if(m.f||m.r||m.u){N.auto=null;kiKabar('Pilot otomatis mati. Kemudi di tanganmu');return m}const r=N.y-PNTI.SL,o={f:0,r:0,u:0};
  if(q.naik){o.u=1;if(r>Math.max(88,N.lo-1)){N.auto=null}return o}if(q.darat&&N.serang){N.auto=null;return o}
