@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.69.0 (24 Desember 2026)
+
+Arunala, rumah bangsa elf Laras di cincin Saturnus. Ini rumah pertama dari rangkaian cerita antar planet "Dua Belas Nada".
+
+- Kota kristal di bulan kecil di celah cincin: Pohon Nada, 12 menara es, rumah kuncup, jembatan, dan langit dengan Saturnus serta cincinnya.
+- 16 warga elf Laras dengan badan baru (telinga panjang, ikat kepala, jubah bermotif cincin) dan satu tamu dari Titan.
+- Cerita "Nada yang Hilang" dengan tujuh langkah, terbuka untuk semua level dan dipandu panah emas.
+- Empat kegiatan: menyetel lima pilar kristal, memanah balok es, meluncur di antara cincin, dan tontonan Malam Orkestra. Tidak ada yang bisa kalah.
+- Musik gamelan pelog dimainkan langsung oleh game. Nada keenam (nem) diam sampai cerita selesai.
+- Jalan masuk: Perahu Cincin dari pengumuman versi baru, tombol MENDARAT DI ARUNALA di dekat Saturnus pada Jelajah Galaksi, atau Batu Teleport setelah pernah datang.
+- Fakta Saturnus dan Voyager selalu diberi label terpisah dari cerita khayalan.
+
 ## v2.68.0 (24 Desember 2026)
 
 Jelajah Galaksi: Nusantara bebas menjelajah antariksa, dan Stasiun Utopia menjadi rumah semua bangsa yang berdamai.

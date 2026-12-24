@@ -63,4 +63,4 @@ function kokpitTick(dt,t){if(RKA.on)RKID.forEach(k=>{const o=RKA.pj[k];if(o&&o.g
 const _kqP=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI);
 
 /* bukit daratan Bumi yang mengintip di balik pegunungan Bulan disembunyikan selama pemain di Bulan */
-{const f=konserTick;let L=null,dl=false;konserTick=function(dt,t){f(dt,t);const b=diBln(pl.position)&&BLN.siap;if(b===dl)return;dl=b;if(b&&!L){const B3=new THREE.Box3(),z=new THREE.Vector3();L=scene.children.filter(o=>{if(!o.isMesh||!o.geometry||!o.visible)return false;B3.setFromObject(o);B3.getSize(z);return B3.min.z>-1000&&B3.max.x>200&&z.x>200&&z.y>60})}if(L)L.forEach(o=>o.visible=!b)}}
+{const f=konserTick;let L=null,dl=false;konserTick=function(dt,t){f(dt,t);const b=diBln(pl.position)&&BLN.siap||diArn(pl.position);if(b===dl)return;dl=b;if(b&&!L){const B3=new THREE.Box3(),z=new THREE.Vector3();L=scene.children.filter(o=>{if(!o.isMesh||!o.geometry||!o.visible)return false;B3.setFromObject(o);B3.getSize(z);return B3.min.z>-1000&&B3.max.x>200&&z.x>200&&z.y>60})}if(L)L.forEach(o=>o.visible=!b)}}

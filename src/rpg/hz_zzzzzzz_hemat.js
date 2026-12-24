@@ -29,7 +29,7 @@ function padatTick(){if(!HEMAT||padatL&&!padatL.length)return;if(!padatL){const 
  const t0=performance.now();while(padatL.length&&performance.now()-t0<4){const g=padatL.pop(),n=padatkan(g);if(n){padatN+=n;g.dispose()}}}
 
 /* ---------- 3. pindah wilayah: lepas isi kartu grafis yang lama ---------- */
-const wilayahH=p=>window.__diKapal?wlH||2:diUt(p)?8:diBln(p)?p.z<-2300?6:5:p.z<-1000?4:p.z<-150&&p.x>-156?3:p.x<-156?2:1;let wlH=0,wlT=0;
+const wilayahH=p=>window.__diKapal?wlH||2:diUt(p)?8:diArn(p)?7:diBln(p)?p.z<-2300?6:5:p.z<-1000?4:p.z<-150&&p.x>-156?3:p.x<-156?2:1;let wlH=0,wlT=0;
 function kosongkan(){const T=new Set(),G=new Set();scene.traverse(o=>{if(o.geometry&&!o.isInstancedMesh)G.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)for(const k in m){const t=m[k];if(t&&t.isTexture&&!t.isCubeTexture&&!t.isRenderTargetTexture)T.add(t)}});G.forEach(g=>g.dispose());T.forEach(t=>t.dispose())}
 function wilayahTick(dt,p){if(!HEMAT||!started)return;wlT-=dt;const w=wilayahH(p);if(w===wlH||wlT>0&&w<4&&wlH<4)return;if(wlH)kosongkan();wlH=w;wlT=25;padatL=null/* wilayah baru mungkin baru saja dibangun */}
 

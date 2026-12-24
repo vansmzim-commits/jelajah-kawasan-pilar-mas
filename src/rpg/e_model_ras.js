@@ -1,5 +1,5 @@
 /* =====================================================================
-   MODEL BANGSA ANTAR PLANET v2.69 — warga dari dua belas dunia dan bangsa galaksi.
+   MODEL BANGSA ANTAR PLANET v2.70 — warga dari dua belas dunia dan bangsa galaksi.
    rasBuat(id,{v}) mengembalikan THREE.Group: kaki di y=0, menghadap +z.
      v              ragam warna 0, 1, 2 (bentuknya sama)
      userData.h     tinggi (m), untuk letak papan nama

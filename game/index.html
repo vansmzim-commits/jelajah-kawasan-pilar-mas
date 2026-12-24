@@ -12,7 +12,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.68.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.70.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -316,7 +316,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.68.0 · Jelajah Galaksi</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.70.0 · Kota Utopia</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -4058,6 +4058,7 @@ const diKolam=()=>!!zone&&/^(Kolam (8|Dewasa|Tengah|Bayi)|Saung (Kolam|Bayi))/.t
 function pilihMusik(p){if(!started)return'menu';if(B&&!B.m.d.train)return B.over?'':B.m.d.boss?'boss':'tempur';if(ksDengar()>.2)return'';
  siangM=siangM?dayF>0.38:dayF>0.55;
  if(LAIRS.some(l=>Math.hypot(l.x-p.x,l.z-p.z)<17)||HUNT.some(h=>Math.hypot(h.x-p.x,h.z-p.z)<13))return'berburu';
+ if(diArn(p))return'';// Arunala memainkan gamelannya sendiri (arnMusik)
  if(diBln(p))return diKubah(p)?'kota':'malam';if(p.z<-1000){const P=pulauDekat(p.x,p.z).i;return P===4?'kota':P===3||P===5||!siangM?'malam':'siang'}if(diKota(p)||diDesa(p))return'kota';if(!siangM)return'malam';return diKolam()?'kolam':'siang'}
 
 /* ---------- suasana (loop pelan mengikuti tempat) ---------- */
@@ -7181,7 +7182,7 @@ function rkNaga(P){const A=rkNagaR(P),g=new THREE.Group();g.add(A.g);return{g,r:
 function nagaRakit(o){if(o.rN)return;const B=rkNagaN(o.P);o.rN=B.r;o.gN=B.g;o.gN.visible=false;o.g.add(B.g);B.g.traverse(m=>{m.userData.nc=true;if(m.isMesh)m.castShadow=!m.userData.tembus});if(o.rupa!==undefined){const n=o.rupa|(o.tmbN||0);o.rupa=undefined;raksaRupa(o,n)}}
 
 /* =====================================================================
-   MODEL BANGSA ANTAR PLANET v2.69 — warga dari dua belas dunia dan bangsa galaksi.
+   MODEL BANGSA ANTAR PLANET v2.70 — warga dari dua belas dunia dan bangsa galaksi.
    rasBuat(id,{v}) mengembalikan THREE.Group: kaki di y=0, menghadap +z.
      v              ragam warna 0, 1, 2 (bentuknya sama)
      userData.h     tinggi (m), untuk letak papan nama
@@ -10534,6 +10535,220 @@ const blRingan=p=>diBln(p)&&!diKubah(p);
  if(PET_ON&&!RIDE.on){const g=petObj().g,h=kawahH(g.position.x-BLC[0],g.position.z-BLC[1]);if(h>0||g.userData.kw){g.position.y=h;g.userData.kw=h>0}}}}
 
 /* =====================================================================
+   ARUNALA v2.69 — rumah bangsa Laras (elf) di celah cincin Saturnus.
+   Wilayah sendiri di x > 3000 (pusat ARNC, jari-jari ARN.R), lantai y = 0.
+   Dibangun saat pertama kali didatangi (arnBangun), seperti Bulan.
+     tengah : Pohon Nada        utara : Balai Gending (panggung orkestra)
+     timur  : Taman Nyai Senar  barat : Gelanggang Panah
+     timur laut : Taman Penala  barat laut : Peluncur Cincin
+     selatan: Dermaga Cincin
+   Orang dan ceritanya: h_zzzz_arunala.js. Permainan dan jalan masuk: hz_zzzzzz_zzzzzzzzz_arunala.js.
+   ===================================================================== */
+const ARNC=[5000,-1400],diArn=p=>p.z<-1000&&p.x>4000&&p.x<6000&&!(window.__diKapal&&p===pl.position),ARN={G:new THREE.Group(),siap:false,area:[],gerak:[],glow:[],R:150,terang:0,cahaya:0};
+ARN.G.userData.nc=true;ARN.G.visible=false;scene.add(ARN.G);
+const arnB=(u,w)=>[ARNC[0]+u,ARNC[1]+w];
+const ARNL={pohon:[0,0],balai:[0,-76],senar:[88,10],panah:[-96,14],tala:[64,-70],luncur:[-72,-78],dermaga:[0,114],tp:[12,86]};
+{const f=langitDarat;langitDarat=(x,z)=>x>4000&&x<6000?Math.hypot(x-ARNC[0],z-ARNC[1])<ARN.R-3:f(x,z)}
+// penghalang tetap didaftarkan sejak awal supaya warga dan Batu Teleport berdiri di tempat yang benar
+const ARNM=[[37,42,0,4.6,44],[-37,44,1,4.8,50],[-60,-32,2,5.4,62],[58,-28,3,5,52],[104,-42,1,4,36],[-116,-36,0,4.2,40],[66,86,2,4.4,42],[-66,88,3,4.6,48],[118,62,0,3.8,34],[-114,70,2,4,38],[34,-120,3,5,58],[-36,-120,1,5.2,66]];// menara: x, z, gaya, jari-jari, tinggi
+const ARNR=[[66,40],[84,46],[-62,18],[-70,46],[-92,52],[28,70],[-28,72],[92,-20],[-92,-14],[40,112],[-42,112],[88,84],[-90,100],[104,34],[-34,-52],[34,-50]];// rumah kuncup
+circ.push([...arnB(0,0),7.2]);ARNM.forEach(([x,z,g,r])=>circ.push([...arnB(x,z),r*1.45]));ARNR.forEach(([x,z])=>circ.push([...arnB(x,z),4.3]));
+const ARNJ=Object.entries(ARNL).filter(([k])=>k!=='pohon'&&k!=='tp').map(([k,[x,z]])=>{const d=Math.hypot(x,z);return[x/d*20,z/d*20,x-x/d*10,z-z/d*10]});// jalan dari Pohon Nada
+const arnJalan=(x,z,q=0)=>ARNJ.some(([a,b,c,d])=>{const X=c-a,Z=d-b,u=Math.max(0,Math.min(1,((x-a)*X+(z-b)*Z)/(X*X+Z*Z)));return Math.hypot(a+X*u-x,b+Z*u-z)<3.4+q});
+const ARNP=[];{const r=ACAK(515);for(let k=0;k<4000&&ARNP.length<74;k++){const a=r()*6.283,d=34+r()*110,x=Math.sin(a)*d,z=Math.cos(a)*d,s=.7+r()*.75;if(arnJalan(x,z,2.4)||Object.values(ARNL).some(([u,w])=>Math.hypot(u-x,w-z)<(u||w<0?21:20))||ARNM.some(q=>Math.hypot(q[0]-x,q[1]-z)<q[3]*1.5+4)||ARNR.some(q=>Math.hypot(q[0]-x,q[1]-z)<7.5)||ARNP.some(q=>Math.hypot(q[0]-x,q[1]-z)<6))continue;ARNP.push([x,z,s,r()*6.28,r()]);circ.push([...arnB(x,z),.55*s])}}
+TP.push({id:'arunala',n:'Arunala, kota elf (Saturnus)',ic:'🪐',at:arnB(...ARNL.tp)});buatTP(TP.slice(-1));
+
+/* ---------- bahan ---------- */
+// langit kecil berwarna cincin untuk pantulan es
+const LANGITE=(()=>{const s=(a,b,c)=>{const k=document.createElement('canvas');k.width=k.height=64;const g=k.getContext('2d'),q=g.createLinearGradient(0,0,0,64);[[0,a],[.42,b],[.5,c],[.56,'#8fa4e6'],[1,'#2a356e']].forEach(([u,v])=>q.addColorStop(u,v));g.fillStyle=q;g.fillRect(0,0,64,64);g.fillStyle='rgba(255,226,180,.75)';g.fillRect(0,12,64,4);g.fillStyle='rgba(255,240,215,.5)';g.fillRect(0,19,64,7);return k},e=new THREE.CubeTexture([s('#0b1238','#4a5cae','#d9d2ff'),s('#0b1238','#4a5cae','#d9d2ff'),s('#1a2358','#7f8fe0','#fff'),s('#2a356e','#4658a8','#8fa4e6'),s('#0b1238','#5a55a8','#ffe0c8'),s('#0b1238','#4a5cae','#cfe6ff')]);e.needsUpdate=true;return e})();
+const ARNT=(()=>{const ul=(w,h,f,a=8)=>{const t=cv(w,h,f);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=a;return t};
+ // dinding menara: es berurat, bingkai emas, jendela lancip yang menyala
+ const dd=em=>ul(512,512,(g,w,h)=>{const r=ACAK(61);g.fillStyle=em?'#000':'#e9eefc';g.fillRect(0,0,w,h);
+  if(!em){for(let i=0;i<220;i++){const x=r()*w,y=r()*h,l=40+r()*160;g.strokeStyle=r()<.5?'rgba(255,255,255,.5)':'rgba(120,140,220,.16)';g.lineWidth=1+r()*5;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+8-r()*16,y+l*.3,x+8-r()*16,y+l*.6,x+14-r()*28,y+l);g.stroke()}}
+  const lk=(x,y,W,H)=>{g.beginPath();g.moveTo(x-W,y+H);g.lineTo(x-W,y+H*.3);g.quadraticCurveTo(x-W,y-H*.25,x,y-H*.62);g.quadraticCurveTo(x+W,y-H*.25,x+W,y+H*.3);g.lineTo(x+W,y+H);g.closePath()};
+  for(let j=0;j<4;j++)for(let i=0;i<4;i++){const x=i*128+64,y=j*128+62,v=r();if(em){if(v<.3)continue;const q=g.createLinearGradient(0,y-34,0,y+44);q.addColorStop(0,v>.82?'#8fe8ff':'#ffd890');q.addColorStop(1,v>.82?'#3a8fd0':'#ff9d4a');g.fillStyle=q;lk(x,y,17,42);g.fill();g.strokeStyle='#000';g.lineWidth=3;g.beginPath();g.moveTo(x,y-30);g.lineTo(x,y+42);g.moveTo(x-17,y+12);g.lineTo(x+17,y+12);g.stroke()}else{g.fillStyle='#d2a95c';lk(x,y,25,51);g.fill();g.fillStyle='#fff2cf';lk(x,y,21,46);g.fill();g.fillStyle='#38508f';lk(x,y,17,42);g.fill()}}
+  // sabuk bersulur di tiap lantai
+  for(let j=0;j<4;j++){const y=j*128+120;g.fillStyle=em?'rgba(120,90,30,.35)':'#c99b48';g.fillRect(0,y-7,w,3);g.fillRect(0,y+4,w,3);g.strokeStyle=em?'rgba(255,205,120,.4)':'#b98a3a';g.lineWidth=2.4;g.beginPath();for(let x=0;x<=w;x+=4)g[x?'lineTo':'moveTo'](x,y+3.4*Math.sin(x/w*Math.PI*32));g.stroke()}});
+ const salju=ul(512,512,(g,w,h)=>{const r=ACAK(29);g.fillStyle='#eef1fb';g.fillRect(0,0,w,h);for(let i=0;i<260;i++){const x=r()*w,y=r()*h,s=12+r()*60,v=r()<.5?'150,165,225':'255,255,255';for(const a of[-w,0,w])for(const b of[-h,0,h]){if(x+a<-s||x+a>w+s||y+b<-s||y+b>h+s)continue;const q=g.createRadialGradient(x+a,y+b,0,x+a,y+b,s);q.addColorStop(0,`rgba(${v},.2)`);q.addColorStop(1,`rgba(${v},0)`);g.fillStyle=q;g.fillRect(x+a-s,y+b-s,s*2,s*2)}}for(let i=0;i<1500;i++){g.fillStyle=r()<.7?'rgba(255,255,255,.85)':'rgba(255,214,240,.8)';const s=.6+r()*1.3;g.fillRect(r()*w,r()*h,s,s)}});
+ // ubin: sisik gelombang
+ const ubin=ul(256,256,(g,w,h)=>{const r=ACAK(83);g.fillStyle='#c3cdf0';g.fillRect(0,0,w,h);for(let j=9;j>=-1;j--)for(let i=-1;i<5;i++){const x=i*64+(j%2?32:0),y=j*32,v=212+(r()*34|0);g.fillStyle=`rgb(${v-6},${v},${Math.min(255,v+14)})`;g.beginPath();g.arc(x,y,31,0,7);g.fill();g.strokeStyle='rgba(120,130,190,.65)';g.lineWidth=2.4;g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.5;g.beginPath();g.arc(x,y,20,.3,2.8);g.stroke()}});
+ const air=ul(256,256,(g,w,h)=>{const r=ACAK(97);g.fillStyle='#2a63c8';g.fillRect(0,0,w,h);for(let i=0;i<120;i++){const y=r()*h,x=r()*w,l=30+r()*80;g.strokeStyle=r()<.6?'rgba(140,230,255,.5)':'rgba(255,255,255,.55)';g.lineWidth=1+r()*3;for(const a of[-w,0,w]){g.beginPath();g.moveTo(x+a,y);g.quadraticCurveTo(x+a+l/2,y+8-r()*16,x+a+l,y);g.stroke()}}});
+ return{dd:dd(0),de:dd(1),salju,ubin,air}})();
+Object.assign(tataM,{
+ arnes:new THREE.MeshPhongMaterial({vertexColors:true,map:ARNT.dd,emissive:0xffffff,emissiveMap:ARNT.de,emissiveIntensity:1,specular:0xbfd0ff,shininess:90,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.16}),
+ arnmut:new THREE.MeshPhongMaterial({vertexColors:true,specular:0xffffff,shininess:110,emissive:0x141c44,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.24}),
+ arnmas:new THREE.MeshPhongMaterial({vertexColors:true,specular:0xffeebb,shininess:80,emissive:0x2a1a06,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.3}),
+ arnkr:new THREE.MeshPhongMaterial({vertexColors:true,specular:0xffffff,shininess:160,emissive:0x1c2a66,transparent:true,opacity:.8,side:THREE.DoubleSide,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.34}),
+ arnsalju:new THREE.MeshPhongMaterial({vertexColors:true,map:ARNT.salju,specular:0x8a96d0,shininess:40}),
+ arnubin:new THREE.MeshPhongMaterial({vertexColors:true,map:ARNT.ubin,specular:0xc8d0ff,shininess:70,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.14,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),
+ arnair:new THREE.MeshPhongMaterial({vertexColors:true,map:ARNT.air,emissive:0x5aa8ff,emissiveMap:ARNT.air,emissiveIntensity:.55,specular:0xffffff,shininess:140,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.3,polygonOffset:true,polygonOffsetFactor:-1.5,polygonOffsetUnits:-1.5})});
+
+/* ---------- alat bentuk ---------- */
+// badan putar halus: profil P=[[jari-jari,tinggi],...], alur (fl, nf), pilin (pl), uv sungguhan
+function arnPutar(K,k,x,y,z,P,o={}){const n=o.n||28,m=o.m||P.length*5,ur=o.ur||2,vs=o.vs||22,c=new THREE.CatmullRomCurve3(P.map(p=>new THREE.Vector3(p[0],p[1],0)),false,'catmullrom',.35),A=[],B=[],C=[],V=new THREE.Vector3(),a=new THREE.Color(o.c??0xc4d2ff),b=new THREE.Color(o.c1??0xffffff),H=P[P.length-1][1]||1,q=new THREE.Color(),a0=o.a0||0,a1=o.a1||Math.PI*2;
+ for(let j=0;j<=m;j++){c.getPoint(j/m,V);const r=Math.max(0,V.x),h=V.y;for(let i=0;i<=n;i++){const w=a0+(a1-a0)*i/n,f=1+(o.fl||0)*Math.cos(w*(o.nf||8)+(o.pl||0)*h/H);A.push([Math.sin(w)*r*f,h,Math.cos(w)*r*f]);B.push([i/n*ur,h/vs])}const u=Math.min(1,Math.max(0,h/H));q.copy(a).lerp(b,u);const e=o.rata?1:.72+.28*Math.min(1,Math.max(0,y+h)/6);C.push([q.r*e,q.g*e,q.b*e])}
+ const N=[],W=n+1,ut=(a0===0&&a1===Math.PI*2);for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const L=A[j*W+(i?i-1:ut?n-1:0)],R_=A[j*W+(i<n?i+1:ut?1:n)],D=A[Math.max(0,j-1)*W+i],U=A[Math.min(m,j+1)*W+i],e=[R_[0]-L[0],R_[1]-L[1],R_[2]-L[2]],f=[U[0]-D[0],U[1]-D[1],U[2]-D[2]];let X=e[1]*f[2]-e[2]*f[1],Y=e[2]*f[0]-e[0]*f[2],Z=e[0]*f[1]-e[1]*f[0],l=Math.hypot(X,Y,Z);if(l<1e-7){X=0;Y=j?1:-1;Z=0;l=1}N.push([X/l,Y/l,Z/l])}
+ const t=K.L[k]||(K.L[k]={p:[],n:[],c:[],t:[]}),pu=(j,i)=>{const s=j*W+i;t.p.push(A[s][0]+x,A[s][1]+y,A[s][2]+z);t.n.push(...N[s]);t.c.push(...C[j]);t.t.push(...B[s])};
+ for(let j=0;j<m;j++)for(let i=0;i<n;i++){pu(j,i);pu(j,i+1);pu(j+1,i+1);pu(j,i);pu(j+1,i+1);pu(j+1,i)}}
+const arnTab=(K,k,c,T,n=14,s=7)=>K.geo(k,tabung(T,n,s),c,0,0,0,1,1,1);
+const ARNO=new THREE.OctahedronGeometry(1,0).toNonIndexed(),arnKr=(K,c,x,y,z,r,h,rx=0,ry=0,rz=0,k='arnkr')=>K.geo(k,ARNO,c,x,y,z,r,h,r,rx,ry,rz);
+const arnGlow=(K,x,y,z,c=0xffc070,s=4)=>{const[X,Z]=K.dunia(x,z);ARN.glow.push([X,y,Z,c,s])};
+const arnCin=(K,k,c,x,y,z,r,t,rx=Math.PI/2,ry=0,rz=0,n=48)=>tor(K,k,c,x,y,z,r,t,rx,ry,rz,n);
+// tiang lampu melengkung seperti pucuk pakis
+const arnLampu=(K,x,z,a=0)=>{const s=Math.sin(a),c=Math.cos(a);arnTab(K,'arnmas',0xd9b46a,[[x,0,z,.13],[x,2.4,z,.09],[x+s*.25,3.9,z+c*.25,.07],[x+s*.95,4.35,z+c*.95,.05],[x+s*1.35,3.85,z+c*1.35,.035]],14,6);arnKr(K,0xffe2a8,x+s*1.35,3.35,z+c*1.35,.24,.46,0,0,0,'sinar');arnGlow(K,x+s*1.35,3.4,z+c*1.35,0xffc070,3.6)};
+
+/* ---------- menara, rumah kuncup, pohon ---------- */
+const ARNW=[[0xa9b8f4,0xffffff],[0xb9aef0,0xfff4fb],[0x9cc4f0,0xf4ffff],[0xc0b4e8,0xfff6e6]];
+function arnMenara(K,x,z,g,r,h){const[c,c1]=ARNW[g],k='arnes';let P;
+ if(g===0)P=[[r*1.5,0],[r*1.12,h*.05],[r*.8,h*.2],[r*.7,h*.42],[r*.86,h*.58],[r*.98,h*.66],[r*.7,h*.72],[r*.36,h*.8],[r*.12,h*.92],[0,h]];
+ else if(g===1)P=[[r*1.45,0],[r*1.05,h*.06],[r*.78,h*.16],[r*.95,h*.3],[r*.66,h*.4],[r*.8,h*.53],[r*.5,h*.62],[r*.6,h*.72],[r*.26,h*.82],[r*.08,h*.94],[0,h]];
+ else if(g===2)P=[[r*1.4,0],[r*.96,h*.08],[r*.7,h*.3],[r*.58,h*.52],[r*.52,h*.62],[r*1.02,h*.7],[r*1.08,h*.735],[r*.6,h*.79],[r*.22,h*.87],[0,h]];
+ else P=[[r*1.35,0],[r*1.1,h*.1],[r*.92,h*.28],[r*.76,h*.46],[r*.6,h*.62],[r*.42,h*.76],[r*.18,h*.9],[0,h]];
+ arnPutar(K,k,x,0,z,P,{c,c1,fl:g===3?.1:.045,nf:g===3?6:8,pl:[2,0,1.2,4.4][g],ur:g===2?2:2,n:32,m:46});
+ // kaki akar, serambi, cincin emas, kristal puncak
+ for(let i=0;i<6;i++){const a=i*1.047+.3,s=Math.sin(a),q=Math.cos(a);arnTab(K,'arnmut',c,[[x+s*r*1.95,-.1,z+q*r*1.95,.12],[x+s*r*1.45,.7,z+q*r*1.45,.34],[x+s*r*1.02,h*.1,z+q*r*1.02,.3],[x+s*r*.8,h*.21,z+q*r*.8,.1]],10,6)}
+ const S=[[.66,1.06],[.72,.82],[.735,1.2],[.46,.9]][g];arnPutar(K,'arnmut',x,h*S[0],z,[[r*S[1]*.72,-1.6],[r*S[1]*1.18,-.35],[r*S[1]*1.3,0],[r*S[1]*1.26,.18],[r*S[1]*.7,.2]],{c:0xe8edff,n:32,m:10,rata:1});arnCin(K,'arnmas',0xe0b868,x,h*S[0]+1.15,z,r*S[1]*1.22,.07);for(let i=0;i<14;i++){const a=i*.4488;K.geo('arnmas',_kbs,0xe0b868,x+Math.sin(a)*r*S[1]*1.22,h*S[0]+.65,z+Math.cos(a)*r*S[1]*1.22,.07,1,.07)}
+ arnCin(K,'arnmas',0xe8c67a,x,h*.88,z,r*.95,.09,1.2,.4);arnCin(K,'arnmas',0xf3dca2,x,h*.88,z,r*1.35,.06,1.75,-.3);arnKr(K,0xbff4ff,x,h+1.1,z,.5,1.5,0,0,0,'sinar');arnGlow(K,x,h+1.1,z,0x9fe6ff,9);
+ // pintu lengkung menghadap pusat kota
+ const a=Math.atan2(-x-K.x+ARNC[0],-z-K.z+ARNC[1]),s=Math.sin(a),q=Math.cos(a),R_=r*1.13,D=(u,y,d)=>[x+s*(R_+d)+q*u,y,z+q*(R_+d)-s*u];K.muka('sinar',[D(-.95,.05,.32),D(.95,.05,.32),D(.95,2.2,.12),D(.55,3.05,.02),D(0,3.6,-.05),D(-.55,3.05,.02),D(-.95,2.2,.12)],0xffc878);arnTab(K,'arnmas',0xe0b868,[[...D(-1.1,0,.36),.15],[...D(-1.1,2.2,.2),.14],[...D(-.6,3.25,.1),.13],[...D(0,3.95,.05),.12],[...D(.6,3.25,.1),.13],[...D(1.1,2.2,.2),.14],[...D(1.1,0,.36),.15]],22,6);arnGlow(K,...D(0,1.9,1.1),0xffb060,5)}
+function arnRumah(K,x,z,i){const c=[0xb4c2f8,0xd2b8ee,0xa8d4f0,0xe6c4dc][i%4],a=Math.atan2(-x-K.x+ARNC[0],-z-K.z+ARNC[1]),s=Math.sin(a),q=Math.cos(a),r=3.5,D=(u,y,d)=>[x+s*d+q*u,y,z+q*d-s*u];
+ arnPutar(K,'arnmut',x,0,z,[[r*.86,0],[r*1.05,1.1],[r*1.02,2.5],[r*.72,4.2],[r*.3,5.7],[r*.06,7.4],[0,8.2]],{c,c1:0xffffff,fl:.05,nf:7,pl:1.4,n:28,m:20});
+ for(let j=0;j<7;j++){const b=j*.8976,S=Math.sin(b),C=Math.cos(b);if(S*s+C*q>.8)continue;arnTab(K,'arnkr',[0xcfe2ff,0xffd6ee][j%2],[[x+S*r*.9,-.1,z+C*r*.9,.5],[x+S*r*1.28,1.6,z+C*r*1.28,.75],[x+S*r*1.1,3.4,z+C*r*1.1,.5],[x+S*r*1.45,5,z+C*r*1.45,.04]],9,6)}
+ K.muka('sinar',[D(-.7,.05,r*1.06),D(.7,.05,r*1.06),D(.7,1.7,r*1.09),D(0,2.7,r*1.04),D(-.7,1.7,r*1.09)],0xffc070);arnTab(K,'arnmas',0xdab26a,[[...D(-.85,0,r*1.08),.11],[...D(-.85,1.75,r*1.11),.1],[...D(0,3,r*1.04),.09],[...D(.85,1.75,r*1.11),.1],[...D(.85,0,r*1.08),.11]],16,6);[-1,1].forEach(e=>{K.geo('sinar',_ts,0xffd79a,...D(e*1.9,2.5,r*.86),.32,.5,.32)});arnGlow(K,...D(0,1.6,r*1.4),0xffb060,4.2);arnKr(K,0xffe9b8,x,8.5,z,.18,.5,0,0,0,'sinar')}
+
+/* ---------- langit: Saturnus, cincin yang membentang di atas kepala, bintang ---------- */
+const ARNK={L:new THREE.Vector3(.62,.55,.56).normalize(),S:new THREE.Vector3(-.34,.36,-.87).normalize().multiplyScalar(2.66)};
+ARNK.N=(()=>{const s=ARNK.S.clone().normalize(),u=new THREE.Vector3(0,1,0).addScaledVector(s,-s.y).normalize().applyAxisAngle(s,.62);return u.addScaledVector(s,.2/2.66).normalize()})();
+const arnCinT=(()=>{const t=cv(2048,2,(g,w,h)=>{const r=ACAK(137),N=(()=>{const L=[];for(let i=0;i<64;i++)L.push(r());return x=>{const a=Math.floor(x),f=x-a,s=f*f*(3-2*f);return L[a&63]+(L[(a+1)&63]-L[a&63])*s}})(),st=(a,b,x)=>{const u=Math.max(0,Math.min(1,(x-a)/(b-a)));return u*u*(3-2*u)};
+  for(let i=0;i<w;i++){const u=i/w,n=.5*N(u*44)+.3*N(u*130+7)+.2*N(u*420+3);let a=.3*st(0,.05,u)*(1-st(.12,.14,u))+(.62+.4*n)*st(.13,.16,u)*(1-st(.33,.338,u))+(.12+.1*n)*st(.335,.34,u)*(1-st(.355,.362,u))+(.55+.4*n)*st(.36,.366,u)*(1-st(.575,.582,u))+(.5+.42*n)*st(.642,.65,u)*(1-st(.8,.83,u))+.25*n*st(.82,.85,u)*(1-st(.93,1,u));const k=.62+.5*n,e=st(.3,.95,u);g.fillStyle=`rgba(${Math.min(255,(246-34*e)*k)|0},${Math.min(255,(218-22*e)*k)|0},${Math.min(255,(176+62*e)*k)|0},${Math.min(1,a)})`;g.fillRect(i,0,1,h)}});t.premultiplyAlpha=false;t.wrapS=THREE.ClampToEdgeWrapping;t.anisotropy=8;return t})();
+const ARNS=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,uniforms:{t:{value:0},w:{value:0},c:{value:arnCinT},S:{value:ARNK.S},N:{value:ARNK.N},L:{value:ARNK.L}},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`precision highp float;varying vec3 v;uniform float t,w;uniform sampler2D c;uniform vec3 S,N,L;float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){vec3 d=normalize(v);vec3 k=mix(vec3(.05,.045,.15),vec3(.012,.018,.07),smoothstep(-.1,.8,d.y));
+vec3 g=floor(d*170.),e=fract(d*170.)-.5;float r=h(g);k+=step(.984,r)*smoothstep(.42,.0,length(e))*(.4+.6*fract(r*917.))*(.8+.2*sin(t*2.+r*900.))*mix(vec3(.75,.85,1.),vec3(1.,.86,.72),fract(r*331.));
+float b=abs(dot(d,normalize(vec3(.7,.5,-.35))));float q=n(d*4.)*.6+n(d*11.)*.4;k+=exp(-b*b*9.)*q*q*mix(vec3(.12,.14,.42),vec3(.46,.18,.42),n(d*3.+4.))*1.1;
+k+=vec3(.2,.16,.34)*exp(-max(d.y,0.)*7.)*.55;
+float tp=1e9,B=dot(d,S),D=B*B-dot(S,S)+1.;if(B>0.){k+=vec3(.95,.72,.42)*.42*exp(-max(0.,-D)*2.6);}
+if(D>0.&&B>0.){tp=B-sqrt(D);vec3 P=d*tp-S;float la=dot(P,N),z=la+.012*n(P*vec3(9.,30.,9.)+t*.01);float s1=.5+.5*sin(z*24.),s2=.5+.5*sin(z*61.+1.);vec3 C=mix(vec3(.96,.82,.56),vec3(.78,.58,.36),smoothstep(.25,.8,s1));C=mix(C,vec3(1.,.93,.76),s2*.28);C=mix(C,vec3(.55,.62,.78),smoothstep(.72,1.,abs(la))*.6);
+float l=dot(P,L),I=smoothstep(-.12,.75,l);float sn=dot(L,N),s=-la/sn;if(s>0.){vec3 Q=P+L*s;float u=(length(Q)-1.15)/2.45;if(u>0.&&u<1.)I*=1.-.62*texture2D(c,vec2(u,.5)).a;}
+float ed=smoothstep(0.,.06,D);vec3 pl=C*(I*1.12+.035)+vec3(.9,.7,.5)*pow(1.-clamp(-dot(P,d),0.,1.),3.)*.25*I;k=mix(k,pl,ed);if(ed<.5)tp=1e9;}
+float dn=dot(d,N),T=dot(S,N)/dn;if(T>0.&&T<tp){vec3 Q=d*T-S;float u=(length(Q)-1.15)/2.45;if(u>0.&&u<1.){vec4 R=texture2D(c,vec2(u,.5));float hb=dot(Q,L),hc=dot(Q,Q)-1.,sh=(hb<0.&&hb*hb-hc>0.)?.1:1.;float nr=smoothstep(1.4,.2,T),rr=length(Q),sp=n(vec3(rr*260.,atan(Q.x,Q.z)*14.,2.))*.6+n(vec3(rr*900.,atan(Q.x,Q.z)*60.,5.))*.4,bt=h(floor(d*420.));R.rgb*=mix(1.,.72+.5*sp,nr);R.rgb+=nr*step(.985,bt)*.5;R.a*=mix(1.,.5+.42*sp,nr);float gl=1.+w*(.45+.35*sin(length(Q)*46.-t*3.));vec3 rc=R.rgb*sh*gl*1.02;rc=mix(rc,rc*vec3(.9,.95,1.2),nr*.55);k=mix(k,rc,clamp(R.a*(.93-.2*nr),0.,1.));}}
+gl_FragColor=vec4(k,1.);}`}));ARNS.renderOrder=-12;ARNS.frustumCulled=false;ARNS.userData.nc=true;ARN.G.add(ARNS);
+
+/* ---------- membangun semuanya (sekali) ---------- */
+function arnBangun(){if(ARN.siap)return;ARN.siap=true;const G=ARN.G,A=Math.PI*2,r=ACAK(6161),AK=(x,z,ry=0)=>susunA(...arnB(x,z),ry),pasang=(K,x,z,d,by=true)=>{const g=K.jadi(by);G.add(g);g.traverse(o=>{o.userData.nc=true});ARN.area.push({g,x:ARNC[0]+x,z:ARNC[1]+z,d});return g},o3=new THREE.Object3D(),cc=new THREE.Color();
+ /* tanah salju es: datar di dalam, punggung kristal di tepi, lalu jatuh ke antariksa */
+ {const na=120,rr=[0,12,24,36,50,64,78,92,106,120,132,141,147,151,155,160,166,172,179,187,197,210,226],P=[],C=[],U=[],I=[],s=Math.sin;rr.forEach((R_,j)=>{for(let i=0;i<=na;i++){const a=i/na*A,x=s(a)*R_,z=Math.cos(a)*R_,w=i%na,k=.55+.45*s(w/na*A*7+1)*s(w/na*A*11+j*.4),y=R_<148?0:R_<174?(R_-147)/26*(4+9*k):R_<190?(13*k+4)-(R_-174)*1.1:-14-(R_-190)*2.6;P.push(ARNC[0]+x,y-.02,ARNC[1]+z);U.push(x/15,z/15);const v=.95+.13*s(x*.06+z*.03)*s(z*.05-x*.02)+.07*s(x*.17)*s(z*.15),e=.5+.5*s(x*.028+1)*s(z*.033+2);C.push(v*(.95+.09*e),v*(.99-.05*e),v*1.03)}if(j)for(let i=0;i<na;i++){const k=(j-1)*(na+1)+i;I.push(k,k+na+1,k+1,k+1,k+na+1,k+na+2)}});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();const m=new THREE.Mesh(g,tataM.arnsalju);m.receiveShadow=true;m.userData.nc=true;G.add(m)}
+ /* kristal raksasa di tepi */
+ {const q=new THREE.CylinderGeometry(.55,1,1,6,1).toNonIndexed(),t=new THREE.ConeGeometry(.55,.5,6).toNonIndexed();q.translate(0,.5,0);t.translate(0,1.25,0);const g=new THREE.BufferGeometry();['position','normal'].forEach(k=>g.setAttribute(k,new THREE.Float32BufferAttribute([...q.attributes[k].array,...t.attributes[k].array],3)));g.computeVertexNormals();
+  const n=170,m=new THREE.InstancedMesh(g,new THREE.MeshPhongMaterial({specular:0xffffff,shininess:140,emissive:0x1a2560,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.3}),n);for(let i=0;i<n;i++){const b=i<120,a=b?i/120*A+r()*.05:r()*A,R_=b?151+r()*22:150+r()*8,s=b?1.4+r()*3.4:.4+r()*1,w=.12+r()*.4;o3.position.set(ARNC[0]+Math.sin(a)*R_,-.4,ARNC[1]+Math.cos(a)*R_);o3.rotation.set(Math.cos(a)*w,r()*6,-Math.sin(a)*w);o3.scale.set(s,s*(2.2+r()*3.4),s);o3.updateMatrix();m.setMatrixAt(i,o3.matrix);m.setColorAt(i,cc.setHSL(.58+r()*.2,.65,.72+r()*.18))}m.frustumCulled=false;m.userData.nc=true;m.castShadow=false;G.add(m)}
+ /* jalan, alun-alun, saluran bercahaya, lampu */
+ {const K=AK(0,0);cincinB(K,'arnubin',0,20.6,0,A,.06,0xffffff,3,60);[[8.2,8.6],[19.9,20.5]].forEach(([a,b])=>cincinB(K,'arnmas',a,b,0,A,.085,0xd9ae5e,3,72));
+  // dua belas pelat nada
+  for(let i=0;i<12;i++){const a=i/12*A;cincinB(K,'arnmut',12.4,17,a-.19,a+.19,.09,new THREE.Color().setHSL(i/12,.55,.74).getHex(),3,4);K.geo('arnmas',_ts,0xf0cf85,Math.sin(a)*14.7,.1,Math.cos(a)*14.7,.5,.05,.5)}
+  cincinB(K,'arnair',25,29.4,0,A,.05,0xffffff,5,96);[[24.4,25],[29.4,30]].forEach(([a,b])=>arnPutar(K,'arnmut',0,0,0,[[a,0],[a,.32],[b,.32],[b,0]],{c:0xdfe6ff,c1:0xdfe6ff,n:90,m:9,rata:1}));
+  ARNJ.forEach(([a,b,c,d],j)=>{const X=c-a,Z=d-b,L=Math.hypot(X,Z),q=Math.atan2(X,Z),s=Math.cos(q),e=-Math.sin(q),V=(u,k,y)=>[a+X*u+s*k,y,b+Z*u+e*k];K.muka('arnubin',[V(0,-2.7,.07),V(1,-2.7,.07),V(1,2.7,.07),V(0,2.7,.07)].reverse(),0xfff8ee,3);[-1,1].forEach(w=>K.geo('arnmas',_kbs,0xd9ae5e,a+X/2+s*w*2.8,.1,b+Z/2+e*w*2.8,.16,.09,L,0,q));
+   // jembatan kecil di atas saluran
+   const n=9;for(let i=0;i<n;i++){const f=3.6+i*.85,w=f/L,t=Math.sin((i+.5)/n*Math.PI);K.geo('arnmut',_kbs,0xeef1ff,a+X*w,.1+t*.05,b+Z*w,5.6,.1+t*.1,.8,0,q)}[-1,1].forEach(w=>arnTab(K,'arnmas',0xe0b868,[0,1,2,3,4].map(i=>[a+X*(3+i*2.1)/L+s*w*2.85,.25+1.25*Math.sin(i/4*Math.PI),b+Z*(3+i*2.1)/L+e*w*2.85,.09]),14,6));
+   for(let i=1;i*15<L-6;i++){const u=(i*15+4)/L,w=i%2?1:-1;arnLampu(K,a+X*u+s*w*3.7,b+Z*u+e*w*3.7,Math.atan2(-s*w,-e*w));circ.push([...arnB(a+X*u+s*w*3.7,b+Z*u+e*w*3.7),.3])}});pasang(K,0,0,420,false)}
+ /* Pohon Nada: tujuh batang berpilin, tajuk kristal */
+ {const K=AK(0,0);for(let i=0;i<7;i++){const b=i/7*A,P=[];for(let j=0;j<=8;j++){const u=j/8,a=b+u*2.5,R_=u<.12?5.6-u*20:3.2-2.1*Math.min(1,u*1.15)+(u>.72?(u-.72)*14:0);P.push([Math.sin(a)*R_,u*25-.3,Math.cos(a)*R_,1.25*(1-u*.62)])}arnTab(K,'arnmut',[0xcdbff2,0xb9c8fa,0xe6d6f4][i%3],P,30,8);const e=P[8],c=b+2.5;[-.5,.1,.62].forEach((v,q)=>{const a=c+v,L=8+((i*3+q)%4)*1.8;arnTab(K,'arnmut',0xd8cdf6,[[e[0]*.9,e[1]-2.4,e[2]*.9,.5],[Math.sin(a)*(5+L*.35),27+q,Math.cos(a)*(5+L*.35),.32],[Math.sin(a)*(5+L*.8),29.6+q*1.6,Math.cos(a)*(5+L*.8),.18],[Math.sin(a)*(5+L*1.05),29+q*2.4,Math.cos(a)*(5+L*1.05),.05]],12,6)})}
+  for(let i=0;i<10;i++){const a=i*.628,s=i%2;arnTab(K,'arnmut',0xb9c4f4,[[Math.sin(a)*3.6,2.2,Math.cos(a)*3.6,.7],[Math.sin(a)*5.4,.8,Math.cos(a)*5.4,.5],[Math.sin(a)*(7+s),-.1,Math.cos(a)*(7+s),.14]],8,6)}K.geo('sinar',_ts,0xbff0ff,0,9,0,1.5,3.4,1.5);arnGlow(K,0,9,0,0x8fdcff,20);arnGlow(K,0,30,0,0xffb8e8,34);
+  // lonceng es yang tergantung
+  for(let i=0;i<16;i++){const a=i*.3927+.2,R_=7+(i%3)*2.6,y=20-(i%4)*2.2;K.geo('arnmas',_kbs,0xe0b868,Math.sin(a)*R_,(y+28)/2,Math.cos(a)*R_,.04,28-y,.04);arnPutar(K,'arnkr',Math.sin(a)*R_,y-1.5,Math.cos(a)*R_,[[.72,0],[.6,.35],[.42,.9],[.2,1.35],[0,1.5]],{c:0xffd9a8,c1:0xffffff,n:10,m:8,rata:1});arnGlow(K,Math.sin(a)*R_,y-1.1,Math.cos(a)*R_,0xffc987,3.4)}pasang(K,0,0,420);
+  const n=GFX.r?620:1300,m=new THREE.InstancedMesh(ARNO,ARN.daun=new THREE.MeshPhongMaterial({flatShading:true,specular:0xffffff,shininess:90,emissive:0x5a4a8a,emissiveIntensity:.75,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.18}),n);for(let i=0;i<n;i++){const a=r()*A,u=Math.pow(r(),.6),y=r()*2-1,R_=17.5*u*Math.sqrt(1-y*y*.8),h=30.5+y*7.6*(1-.35*u)+(1-u)*2.5,s=.34+r()*.62;o3.position.set(ARNC[0]+Math.sin(a)*R_,h,ARNC[1]+Math.cos(a)*R_);o3.rotation.set(r()*3,r()*3,r()*3);o3.scale.set(s*.5,s*1.35,s*.75);o3.updateMatrix();m.setMatrixAt(i,o3.matrix);const v=u*.6+y*.25+r()*.3;m.setColorAt(i,cc.setHSL(v<.25?.12:v<.5?.93:v<.75?.8:.56,.78,.76+r()*.1))}m.frustumCulled=false;m.userData.nc=true;m.castShadow=!GFX.r;G.add(m)}
+ /* menara dan rumah, dibagi enam potong kota supaya yang di belakang tidak digambar */
+ {const S=[...Array(6)].map((_,i)=>{const a=(i+.5)/6*A;return{K:AK(Math.sin(a)*78,Math.cos(a)*78),x:Math.sin(a)*78,z:Math.cos(a)*78}}),pilih=(x,z)=>S[Math.floor(((Math.atan2(x,z)/A)+1)%1*6)%6];ARNM.forEach(([x,z,g,R_,h])=>{const s=pilih(x,z);arnMenara(s.K,x-s.x,z-s.z,g,R_,h)});ARNR.forEach(([x,z],i)=>{const s=pilih(x,z);arnRumah(s.K,x-s.x,z-s.z,i)});
+  // jembatan gantung antarmenara
+  [[0,1,19],[2,11,25],[3,4,17],[6,8,15],[7,9,17],[10,11,30]].forEach(([a,b,y])=>{const p=ARNM[a],q=ARNM[b],X=q[0]-p[0],Z=q[1]-p[1],L=Math.hypot(X,Z),w=Math.atan2(X,Z),s=Math.cos(w),e=-Math.sin(w),k=pilih((p[0]+q[0])/2,(p[1]+q[1])/2),n=16,Y=u=>y+Math.sin(u*Math.PI)*L*.09;for(let i=0;i<n;i++){const u=(i+.5)/n,sl=(Y((i+1)/n)-Y(i/n));k.K.geo('arnmut',_kbs,0xe6eaff,p[0]+X*u-k.x,Y(u),p[1]+Z*u-k.z,2.3,.26,L/n+.12,-Math.atan2(sl,L/n),w)}[-1,1].forEach(v=>{arnTab(k.K,'arnmas',0xe0b868,[0,1,2,3,4,5,6].map(i=>{const u=i/6;return[p[0]+X*u+s*v*1.15-k.x,Y(u)+1.15,p[1]+Z*u+e*v*1.15-k.z,.07]}),22,5);arnTab(k.K,'arnkr',0xcfe0ff,[0,1,2,3,4,5,6].map(i=>{const u=i/6;return[p[0]+X*u+s*v*.7-k.x,Y(u)-.3-Math.pow(Math.abs(u-.5)*2,2)*L*.12,p[1]+Z*u+e*v*.7-k.z,.2]}),22,5)})});S.forEach(s=>pasang(s.K,s.x,s.z,420))}
+ /* pohon kristal kecil */
+ {const K=susunA(0,0);arnTab(K,'arnmut',0xc9bdf0,[[0,-.1,0,.34],[.12,1.3,.1,.2],[-.1,2.7,0,.13],[.05,4.1,.05,.04]],9,6);[[0,1.9,1],[2.1,2.3,1.1],[4.2,2.1,.95],[1,3,.7],[3.2,3.2,.75]].forEach(([a,y,l])=>arnTab(K,'arnmut',0xc9bdf0,[[0,y,0,.1],[Math.sin(a)*l*.6,y+.55,Math.cos(a)*l*.6,.07],[Math.sin(a)*l*1.3,y+1.1,Math.cos(a)*l*1.3,.03]],6,5));const q=ACAK(9);for(let i=0;i<34;i++){const a=q()*A,u=Math.sqrt(q()),y=q();arnKr(K,0xffffff,Math.sin(a)*u*(1.75-y*.8),2.5+y*2.7,Math.cos(a)*u*(1.75-y*.8),.17+q()*.13,.42+q()*.3,q()*2,q()*3,q()*2,'daun')}
+  const g=K.jadi(false);scene.remove(g);const n=ARNP.length;g.children.forEach(c=>{const dn=c.material===tataM.daun,m=new THREE.InstancedMesh(c.geometry,dn?new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,specular:0xffffff,shininess:90,emissive:0x4a3f80,emissiveIntensity:.7,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.18}):c.material,n);ARNP.forEach(([x,z,s,a,w],i)=>{o3.position.set(ARNC[0]+x,0,ARNC[1]+z);o3.rotation.set(0,a,0);o3.scale.set(s,s*(.9+w*.4),s);o3.updateMatrix();m.setMatrixAt(i,o3.matrix);m.setColorAt(i,dn?cc.setHSL([.56,.8,.93,.12][Math.floor(w*4)],.75,.8):cc.setHex(0xffffff))});m.frustumCulled=false;m.userData.nc=true;m.castShadow=!GFX.r;G.add(m)})}
+ arnBalai(AK,pasang);arnTaman(AK,pasang);arnDermaga(AK,pasang);
+ /* balok cincin yang melayang di sekeliling Arunala */
+ {const g=ebArnBatu(),n=GFX.r?150:300,m=new THREE.InstancedMesh(g,new THREE.MeshPhongMaterial({flatShading:true,specular:0xffffff,shininess:70,emissive:0x18204a,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.14}),n);for(let i=0;i<n;i++){const a=r()*A,R_=230+Math.pow(r(),.8)*420,x=Math.sin(a)*R_,z=Math.cos(a)*R_,s=1.5+Math.pow(r(),3)*17;o3.position.set(x,24-(ARNK.N.x*x+ARNK.N.z*z)/ARNK.N.y*.5+(r()-.5)*70,z);o3.rotation.set(r()*6,r()*6,r()*6);o3.scale.set(s*(1+r()*.7),s*(.6+r()*.5),s);o3.updateMatrix();m.setMatrixAt(i,o3.matrix);m.setColorAt(i,cc.setHSL(r()<.5?.62:.09,.35,.74+r()*.18))}m.position.set(ARNC[0],0,ARNC[1]);m.frustumCulled=false;m.userData.nc=true;G.add(m);ARN.gerak.push((dt,t)=>{m.rotation.y=t/260000})}
+ /* semua cahaya kecil dan serbuk bintang: dua gambar saja */
+ {const L=ARN.glow,P=[],C=[],S=[];L.forEach(([x,y,z,c,s])=>{P.push(x,y,z);cc.setHex(c);C.push(cc.r,cc.g,cc.b);S.push(s)});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('s',new THREE.Float32BufferAttribute(S,1));const U={h:{value:600},w:{value:1}},m=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:U,vertexShader:'attribute vec3 color;attribute float s;uniform float h;varying vec3 k;void main(){k=color;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=min(220.,s*h/max(1.,-p.z));k*=smoothstep(420.,120.,-p.z)*.8+.2;}',fragmentShader:'varying vec3 k;uniform float w;void main(){float r=length(gl_PointCoord-.5)*2.;float a=pow(max(0.,1.-r),2.2);gl_FragColor=vec4(k*a*w,a);}'}));m.frustumCulled=false;m.userData.nc=true;m.renderOrder=3;G.add(m);
+  const n=GFX.r?110:260,Q=new Float32Array(n*3);for(let i=0;i<n;i++){Q[i*3]=ARNC[0]+(r()-.5)*150;Q[i*3+1]=r()*26;Q[i*3+2]=ARNC[1]+(r()-.5)*150}const s=new THREE.BufferGeometry();s.setAttribute('position',new THREE.BufferAttribute(Q,3));const d=new THREE.Points(s,new THREE.PointsMaterial({map:glowTex,color:0xcfe0ff,size:.42,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));d.frustumCulled=false;d.userData.nc=true;G.add(d);
+  ARN.gerak.push((dt,t,p)=>{U.h.value=innerHeight*R.getPixelRatio()*.9;U.w.value=.86+.1*Math.sin(t/900)+ARN.cahaya*.5;for(let i=0;i<Q.length;i+=3){Q[i]+=Math.sin(t/1600+i)*dt*.35;Q[i+1]-=dt*(.35+(i%5)*.07);Q[i+2]+=Math.cos(t/1900+i)*dt*.35;if(Q[i+1]<0)Q[i+1]+=26;for(const[k,v]of[[0,p.x],[2,p.z]]){if(Q[i+k]>v+75)Q[i+k]-=150;else if(Q[i+k]<v-75)Q[i+k]+=150}}s.attributes.position.needsUpdate=true;ARNT.air.offset.x=t/9000%1;ARN.daun.emissiveIntensity=.7+.12*Math.sin(t/1300)+ARN.cahaya*.9})}}
+const ebArnBatu=()=>{const g=new THREE.IcosahedronGeometry(1,1),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),w=1+.22*Math.sin(x*4+1)*Math.sin(z*3+y*2)+.1*Math.sin(x*9+y*8);a.setXYZ(i,x*w,y*w,z*w)}g.computeVertexNormals();return g};
+
+/* ---------- Balai Gending: panggung, cangkang gema, gamelan es ---------- */
+const ARNI=[];// alat musik yang ikut menyala saat dimainkan: {m, k}
+function arnBalai(AK,pasang){const[bx,bz]=ARNL.balai,K=AK(bx,bz-4),A=Math.PI*2;// +z menghadap Pohon Nada
+ arnPutar(K,'arnmut',0,0,0,[[17,0],[17,.1],[16.4,.16],[0,.16]],{c:0xe6eaff,n:64,m:9,rata:1});cincinB(K,'arnubin',0,15.6,0,A,.18,0xfdf3ff,3,56);[[15.2,15.7],[9,9.3]].forEach(([a,b])=>cincinB(K,'arnmas',a,b,0,A,.2,0xe0b868,3,64));
+ // cangkang gema bertulang emas
+ arnPutar(K,'arnkr',0,.1,0,[[16.6,0],[16.9,3],[15.6,8],[11.6,12.6],[5.4,15.6],[1,16.4]],{a0:Math.PI*.62,a1:Math.PI*1.38,n:34,m:16,c:0xb8a8f0,c1:0xffe6f4,rata:1});for(let i=0;i<9;i++){const a=Math.PI*(.62+.76*i/8),s=Math.sin(a),c=Math.cos(a);arnTab(K,'arnmas',0xe0b868,[[s*16.7,0,c*16.7,.3],[s*17,3,c*17,.26],[s*15.7,8,c*15.7,.22],[s*11.7,12.7,c*11.7,.17],[s*5.5,15.7,c*5.5,.13],[s*1,16.5,c*1,.1]],20,6);arnKr(K,0xbff0ff,s*17.4,1.1,c*17.4,.35,1.2,0,0,0,'sinar');arnGlow(K,s*17.4,1.3,c*17.4,0x9fdcff,4.5)}
+ for(let k=0;k<7;k++){const a=Math.PI*(.66+.68*k/6);K.bulat(Math.sin(a)*16.8,Math.cos(a)*16.8,2.6)}arnKr(K,0xfff0c8,0,17.8,0,.7,1.7,0,0,0,'sinar');arnGlow(K,0,17.8,0,0xffd890,12);
+ // gong besar
+ const gz=-10.5;[-1,1].forEach(s=>{arnTab(K,'arnmas',0xd9ae5e,[[s*3.4,0,gz,.3],[s*3.7,2.6,gz,.24],[s*3,5.2,gz,.22],[s*1.2,6.6,gz,.18],[0,6.9,gz,.16]],16,7);K.bulat(s*3.4,gz,.5)});K.padat(0,gz,3.3,.7);
+ const gG=new THREE.Group();{const g=new THREE.Mesh(bubut([[0,.34],[.42,.32],[.56,.1],[1.5,.16],[2.1,.06],[2.2,-.22],[2.06,-.2],[0,-.08]],48),new THREE.MeshPhongMaterial({color:0xd8a24a,specular:0xfff0c0,shininess:70,emissive:0x3a2004,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.26}));g.rotation.x=Math.PI/2;gG.add(g);const[X,Z]=K.dunia(0,gz);gG.position.set(X,3.75,Z);gG.userData.nc=g.userData.nc=true;g.castShadow=true;ARN.G.add(gG);ARNI.push({m:g.material,k:0,n:-1})}
+ // bonang: dua deret kendi es; gender: bilah kristal di atas tabung
+ const kendi=[[.36,0],[.46,.18],[.42,.36],[.14,.44],[.12,.54],[0,.56]];[-1,1].forEach(s=>{boxB(K,s*6.4,.62,-5.2,4.6,.3,1.9,0x9c7cc0,s*.35,.1,'arnmut');for(let j=0;j<2;j++)for(let i=0;i<5;i++){const u=-1.75+i*.87,v=-.42+j*.84,c=Math.cos(s*.35),q=Math.sin(s*.35);arnPutar(K,'arnmas',s*6.4+u*c+v*q,.78,-5.2-u*q+v*c,kendi,{c:0xe8bc62,c1:0xfff0c0,n:12,m:10,rata:1})}K.padat(s*6.4,-5.2,2.4,1.1,s*.35);[-1.9,1.9].forEach(u=>K.C(s*6.4+u*Math.cos(s*.35),.4,-5.2-u*Math.sin(s*.35),.12,.16,.5,0xd9ae5e,8,'arnmas'))});
+ // dua belas bilah nada, setengah lingkaran di depan cangkang
+ for(let i=0;i<12;i++){const a=Math.PI*(.68+.64*i/11),s=Math.sin(a)*13.4,c=Math.cos(a)*13.4,h=5.4-i*.22,m=new THREE.Mesh(gget('arnbil',()=>{const q=new THREE.CylinderGeometry(.42,.3,1,6);return q}),new THREE.MeshPhongMaterial({color:new THREE.Color().setHSL(i/12,.5,.78),specular:0xffffff,shininess:140,emissive:new THREE.Color().setHSL(i/12,.8,.5),emissiveIntensity:.16,transparent:true,opacity:.9,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.25})),[X,Z]=K.dunia(s,c);m.scale.set(1,h,1);m.position.set(X,1.3+h/2,Z);m.userData.nc=true;ARN.G.add(m);ARNI.push({m:m.material,k:0,n:i,o:m});K.geo('arnmas',_kbs,0xe0b868,s,1.05,c,1,.16,1,0,a)}
+ // tempat duduk melengkung
+ for(let q=0;q<3;q++)for(const s of[-1,1]){const R_=21+q*3.6;for(let i=0;i<4;i++){const a=s*(.28+i*.17),x=Math.sin(a)*R_,z=Math.cos(a)*R_;boxB(K,x,.42,z,R_*.155,.2,1.1,0xdfe4ff,a,.08,'arnmut');K.C(x,.2,z,.3,.5,.4,0xb7a8e6,8,'arnmut');K.padat(x,z,R_*.077,.5,a)}}
+ pasang(K,bx,bz,420);
+ // berkas panggung yang menyala saat pertunjukan
+ const bk=[...Array(5)].map((_,i)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.35,3.4,34,18,1,true),new THREE.MeshBasicMaterial({color:[0x9fdcff,0xffc0ea,0xffe09a,0xc0b0ff,0x9ffff0][i],transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})),[X,Z]=K.dunia((i-2)*5.4,-3-Math.abs(i-2));m.position.set(X,17,Z);m.userData.nc=true;m.visible=false;ARN.G.add(m);return m});
+ ARN.gerak.push((dt,t)=>{gG.rotation.x=Math.sin(t/300)*.05*ARNI[0].k;ARNI.forEach(q=>{q.k=Math.max(0,q.k-dt*1.5);q.m.emissiveIntensity=(q.n<0?1:.16)+q.k*(q.n<0?2:1.1)});bk.forEach((m,i)=>{m.visible=ARN.cahaya>.02;m.material.opacity=ARN.cahaya*(.09+.05*Math.sin(t/500+i*1.7));m.rotation.set(Math.sin(t/1700+i)*.2,0,Math.sin(t/1400+i*2)*.28)})})}
+
+/* ---------- Taman Nyai Senar, Taman Penala, Gelanggang Panah, Peluncur Cincin ---------- */
+const ARNN=[];// pilar penala: {m, s, x, z, c}
+const ARNW5=[0xff7fa8,0xffc05a,0x7df0a0,0x62d4ff,0xb58cff];
+function arnTaman(AK,pasang){const A=Math.PI*2;
+ /* rumah penyembuh, kolam air hangat, Tugu Piring Emas */
+ {const[x,z]=ARNL.senar,K=AK(x,z,-Math.PI/2);// +z menghadap pusat kota
+  arnPutar(K,'arnmut',0,0,-7,[[6.6,0],[7.4,1.6],[7,4],[4.8,6.8],[2,8.9],[.5,11],[0,12.6]],{c:0xa6d8ee,c1:0xffffff,fl:.05,nf:9,pl:1.8,n:44,m:26});for(let i=0;i<9;i++){const a=i/9*A+.35,s=Math.sin(a),c=Math.cos(a);if(c>.85)continue;arnTab(K,'arnkr',[0xbdeff4,0xe6d2ff][i%2],[[s*6.5,-.1,-7+c*6.5,.9],[s*8.8,2.6,-7+c*8.8,1.25],[s*7.8,5.6,-7+c*7.8,.8],[s*9.6,8,-7+c*9.6,.05]],12,7)}K.bulat(0,-7,7.8);
+  const D=(u,y,d)=>[u,y,-7+d];K.muka('sinar',[D(-1.2,.05,7.35),D(1.2,.05,7.35),D(1.2,2.4,7.5),D(0,3.9,7.25),D(-1.2,2.4,7.5)],0xaef5e0);arnTab(K,'arnmas',0xe0b868,[[...D(-1.45,0,7.4),.17],[...D(-1.4,2.5,7.6),.15],[...D(0,4.3,7.3),.13],[...D(1.4,2.5,7.6),.15],[...D(1.45,0,7.4),.17]],18,6);arnGlow(K,...D(0,2,8.6),0x8ff0d8,8);
+  // kolam
+  arnPutar(K,'arnmut',9.5,0,3.5,[[5.6,0],[5.5,.5],[4.9,.55],[4.7,.1]],{c:0xe0e8ff,n:44,m:9,rata:1});cincinB(susunG(K,9.5,3.5),'arnair',0,4.8,0,A,.3,0xd8fff6,4,40);K.bulat(9.5,3.5,5.3);for(let i=0;i<7;i++){const a=i*.9;arnKr(K,0xc8f4ff,9.5+Math.sin(a)*5.6,.9,3.5+Math.cos(a)*5.6,.45,1.3,Math.cos(a)*.3,0,-Math.sin(a)*.3)}
+  // Tugu Piring Emas
+  arnPutar(K,'arnmut',-9,0,4,[[1.9,0],[1.7,.3],[.9,.6],[.55,1.6],[.95,2.2],[1.05,2.4],[0,2.45]],{c:0xcfd6ff,n:26,m:18,rata:1});K.bulat(-9,4,1.9);arnCin(K,'arnmas',0xe0b868,-9,4.2,4,1.75,.09,0,0,0);pasang(K,x,z,330);
+  const pr=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.35,.07,56),[new THREE.MeshPhongMaterial({color:0xd9a93e,emissive:0x3a2604}),...[0,1].map(()=>new THREE.MeshPhongMaterial({map:arnPiringT,specular:0xfff2c0,shininess:90,emissive:0x5a3c08,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.22}))]),[X,Z]=K.dunia(-9,4);pr.rotation.set(Math.PI/2,0,0);const pg=new THREE.Group();pg.add(pr);pg.position.set(X,4.2,Z);pr.userData.nc=pg.userData.nc=true;ARN.G.add(pg);const uap=[...Array(6)].map(()=>{const s=glowS(0xcfeaff,3,.14);s.userData.nc=true;ARN.G.add(s);return s}),[kx_,kz_]=K.dunia(9.5,3.5);ARN.gerak.push((dt,t)=>{pg.rotation.y=t/2600;uap.forEach((s,i)=>{const u=(t/5200+i/6)%1;s.position.set(kx_+Math.sin(i*2.1)*2.4,.6+u*5,kz_+Math.cos(i*2.6)*2.4);s.scale.setScalar(2+u*4);s.material.opacity=.2*Math.sin(u*Math.PI)})})}
+ /* lima pilar penala */
+ {const[x,z]=ARNL.tala,K=AK(x,z,Math.atan2(-x,-z));cincinB(K,'arnubin',0,11,0,A,.075,0xf1ecff,3,44);[[10.6,11],[3.4,3.7]].forEach(([a,b])=>cincinB(K,'arnmas',a,b,0,A,.1,0xe0b868,3,48));for(let i=0;i<5;i++){const a=Math.PI+(i-2)*.52,px=Math.sin(a)*8,pz=Math.cos(a)*8,h=6.6-Math.abs(i-2)*.5+(4-i)*.35;arnPutar(K,'arnmut',px,0,pz,[[1.35,0],[1.2,.35],[.8,.6],[.9,.9]],{c:0xd4d6ff,n:18,m:10,rata:1});K.bulat(px,pz,1.2);const m=new THREE.Mesh(gget('arnpil',()=>{const g=new THREE.CylinderGeometry(.52,.74,1,6),q=g.attributes.position;for(let j=0;j<q.count;j++)if(q.getY(j)>.4)q.setY(j,q.getY(j)+(q.getX(j)*.12));const f=g.toNonIndexed();f.computeVertexNormals();return f}),new THREE.MeshPhongMaterial({color:ARNW5[i],specular:0xffffff,shininess:150,emissive:ARNW5[i],emissiveIntensity:.25,transparent:true,opacity:.92,envMap:LANGITE,combine:THREE.MixOperation,reflectivity:.25})),[X,Z]=K.dunia(px,pz);m.scale.set(1,h,1);m.position.set(X,.9+h/2,Z);m.castShadow=true;m.userData.nc=true;ARN.G.add(m);const s=glowS(ARNW5[i],7,.3);s.position.set(X,1+h*.6,Z);s.userData.nc=true;ARN.G.add(s);ARNN.push({m,s,x:X,z:Z,k:0,h})}pasang(K,x,z,260);ARN.gerak.push((dt,t)=>ARNN.forEach((q,i)=>{q.k=Math.max(0,q.k-dt*1.8);q.m.material.emissiveIntensity=.24+.06*Math.sin(t/800+i)+q.k*1.1;q.s.material.opacity=.22+q.k*.75;q.s.scale.setScalar(7+q.k*6)}))}
+ /* gelanggang panah: menghadap ke barat, sasarannya melayang di atas jurang */
+ {const[x,z]=ARNL.panah,K=AK(x,z,-Math.PI/2);cincinB(K,'arnubin',0,12,0,A,.075,0xeaf2ff,3,44);cincinB(K,'arnmas',11.6,12,0,A,.1,0xe0b868,3,48);[-1,1].forEach(s=>{arnTab(K,'arnmut',0xcfd4ff,[[s*9.6,0,6,.7],[s*10.4,4.4,6,.52],[s*7.6,8.6,6,.42],[s*2.6,10.4,6,.3],[0,10.8,6,.25]],20,8);arnTab(K,'arnmas',0xe0b868,[[s*9,0,6.4,.13],[s*9.7,4.3,6.4,.11],[s*7.1,8,6.4,.1],[s*2.4,9.7,6.4,.09],[0,10.1,6.4,.08]],20,5);K.bulat(s*9.6,6,1);
+   // rak busur
+   boxB(K,s*6.6,.9,-3,2.6,.16,.5,0xc9a45c,s*.3,.05,'arnmas');[-.8,0,.8].forEach(u=>{arnTab(K,'arnmut',0xe8dcff,[[s*6.6+u,.2,-2.7,.03],[s*6.6+u-.34,.8,-2.7,.06],[s*6.6+u-.2,1.35,-2.7,.07],[s*6.6+u-.34,1.9,-2.7,.06],[s*6.6+u,2.5,-2.7,.03]],14,5);K.geo('sinar',_kbs,0xcfefff,s*6.6+u,1.35,-2.7,.02,2.3,.02)});K.padat(s*6.6,-3,1.4,.4,s*.3)});arnKr(K,0xffe6a8,0,11.8,6,.5,1.3,0,0,0,'sinar');arnGlow(K,0,11.8,6,0xffd080,8);for(let i=-4;i<=4;i++)K.geo('sinar',_kbs,0x9fe6ff,i*1.5,.1,8.6,1.2,.05,.12);pasang(K,x,z,300)}
+ /* peluncur: rel lengkung yang naik keluar dari tepi bulan */
+ {const[x,z]=ARNL.luncur,a=Math.atan2(x,z),K=AK(x,z,a);cincinB(K,'arnubin',0,11,0,A,.075,0xf0f0ff,3,44);cincinB(K,'arnmas',10.6,11,0,A,.1,0xe0b868,3,48);const jl=s=>[[s,.45,-3,.2],[s,.6,10,.2],[s,3.4,24,.2],[s,11,38,.18],[s,24,50,.16],[s,42,58,.1]];[-.95,.95].forEach(s=>arnTab(K,'arnmas',0xe8c67a,jl(s),40,7));for(let i=0;i<9;i++){const y=[.6,.6,1.6,3.4,6.3,10,15,21,28][i],w=[2,7,16,24,31,37,43,48,52][i];if(i>1){arnCin(K,'arnmut',0xd6dcff,0,y,w,3.1,.2,-.12*i*.7,0,0,30);arnGlow(K,0,y+3.1,w,0x9fdcff,5)}}K.padat(0,8,1.6,5);
+  const s=arnSled();const[X,Z]=K.dunia(0,-1);s.position.set(X,.75,Z);s.rotation.y=a;ARN.G.add(s);ARN.sled=s;pasang(K,x,z,360);ARN.gerak.push((dt,t)=>{if(!s.userData.pakai)s.position.y=.8+Math.sin(t/700)*.08})}}
+// lingkaran berpusat lain: cincinB memakai pusat 0,0, jadi titiknya digeser
+const susunG=(K,x,z)=>({muka:(k,P,c,s)=>K.muka(k,P.map(p=>[p[0]+x,p[1],p[2]+z]),c,s)});
+const arnPiringT=cv(512,512,(g,w,h)=>{const q=g.createRadialGradient(256,256,20,256,256,256);q.addColorStop(0,'#ffe9a8');q.addColorStop(.5,'#e8b748');q.addColorStop(1,'#b98524');g.fillStyle=q;g.fillRect(0,0,w,h);g.strokeStyle='rgba(110,70,10,.55)';for(let r=96;r<250;r+=5){g.lineWidth=1+(r%3)*.5;g.beginPath();g.arc(256,256,r,0,7);g.stroke()}g.fillStyle='#8a5e14';g.beginPath();g.arc(256,256,14,0,7);g.fill();g.strokeStyle='#8a5e14';g.lineWidth=4;g.beginPath();for(let i=0;i<=80;i++){const a=i/80*6.283,r=56+14*Math.sin(a*7);g[i?'lineTo':'moveTo'](256+Math.cos(a)*r,256+Math.sin(a)*r)}g.stroke()});
+// papan luncur elf: bilah es berlunas emas
+function arnSled(){const K=susunA(0,0);K.geo('arnmut',_ts,0xe9ecff,0,0,0,.95,.2,2.3);arnTab(K,'arnmas',0xe8c67a,[[0,-.12,-2.6,.05],[0,-.28,-1,.12],[0,-.22,1.2,.12],[0,.25,2.6,.08],[0,.9,2.9,.04]],14,6);[-1,1].forEach(s=>arnTab(K,'arnkr',0xcfe8ff,[[s*.6,.05,-.4,.16],[s*1.6,.3,-1.2,.14],[s*2.4,.9,-2.4,.03]],10,5));K.geo('sinar',_ts,0x8fe8ff,0,.02,-2.35,.22,.16,.4);const g=K.jadi(false);scene.remove(g);g.traverse(o=>o.userData.nc=true);return g}
+
+/* ---------- Dermaga Cincin dan perahu bulan sabit ---------- */
+function arnDermaga(AK,pasang){const[x,z]=ARNL.dermaga,K=AK(x,z),A=Math.PI*2;arnPutar(K,'arnmut',0,0,0,[[15.5,0],[15.4,.09],[14.8,.14],[0,.14]],{c:0xe0e6ff,n:64,m:9,rata:1});cincinB(K,'arnubin',0,14.4,0,A,.16,0xeef0ff,3,56);[[13.8,14.3],[7,7.25]].forEach(([a,b])=>cincinB(K,'arnmas',a,b,0,A,.18,0xe0b868,3,64));cincinB(K,'sinar',12.6,12.8,0,A,.19,0x8fdcff,3,64);
+ for(let i=0;i<8;i++){const a=i/8*A+.39,s=Math.sin(a),c=Math.cos(a);if(c<-.85)continue;arnTab(K,'arnmut',0xcfd6ff,[[s*15.4,0,c*15.4,.4],[s*17.4,3.4,c*17.4,.32],[s*16.4,6.6,c*16.4,.2],[s*14.4,8.2,c*14.4,.06]],14,7);arnKr(K,0xbfefff,s*14.2,7.7,c*14.2,.3,.7,0,0,0,'sinar');arnGlow(K,s*14.2,7.7,c*14.2,0x9fdcff,6);K.bulat(s*15.6,c*15.6,.7)}
+ // gerbang selamat datang
+ [-1,1].forEach(s=>{arnTab(K,'arnmut',0xd9d2f6,[[s*4.6,0,-17,.6],[s*5.4,4,-17,.44],[s*4,7.8,-17,.36],[s*1.3,9.6,-17,.24],[s*.2,11.6,-17,.06]],18,8);arnTab(K,'arnmas',0xe0b868,[[s*4.1,0,-17.3,.11],[s*4.8,4,-17.3,.1],[s*3.5,7.3,-17.3,.09],[0,8.8,-17.3,.08]],16,5);K.bulat(s*4.7,-17,.8)});
+ const pn=papanB(K,'ARUNALA','Kota nada bangsa Laras',5.4,1.35,0,7.2,-17,Math.PI,'#2b2a6a','#ffffff','#ffd890');void pn;const p2=papanB(K,'ARUNALA','Kota nada bangsa Laras',5.4,1.35,0,7.2,-16.95,0,'#2b2a6a','#ffffff','#ffd890');void p2;pasang(K,x,z,330);
+ const P=susunA(0,0);// perahu: +z haluan
+ for(let i=0;i<=12;i++){}arnTab(P,'arnmut',0xe6e9ff,[[0,5.2,-8.6,.12],[0,2.6,-7.2,.8],[0,.9,-4,1.7],[0,.4,0,2.1],[0,.9,4,1.7],[0,2.6,7.2,.8],[0,5.2,8.6,.12]],36,14);arnTab(P,'arnmas',0xe0b868,[[0,5.6,-9,.07],[0,1.7,-7.4,.16],[0,-1,-3.6,.2],[0,-1.8,0,.2],[0,-1,3.6,.2],[0,1.7,7.4,.16],[0,5.6,9,.07]],36,6);[-1,1].forEach(s=>arnTab(P,'arnmas',0xf0d690,[[s*.5,3.1,-6.6,.06],[s*1.7,1.9,-3.4,.1],[s*2.1,1.6,0,.1],[s*1.7,1.9,3.4,.1],[s*.5,3.1,6.6,.06]],26,5));P.geo('arnubin',_kbs,0xf4f0ff,0,1.95,0,3,.2,6.4);
+ [-1,1].forEach(s=>P.muka('arnkr',[[s*.1,2,-1.6],[s*.1,2,2.6],[s*4.8,6.6,1],[s*3.4,10.4,-2.4],[s*.6,12.4,-3]],s>0?0xbfe4ff:0xffd2ee,2));arnTab(P,'arnmas',0xe0b868,[[0,1.6,.4,.16],[0,6,-.2,.13],[0,12.8,-3,.05]],14,6);arnKr(P,0xffe9b0,0,5.9,8.9,.3,.6,0,0,0,'sinar');arnKr(P,0x9fe8ff,0,5.9,-8.9,.3,.6,0,0,0,'sinar');P.geo('sinar',_ts,0x8fe0ff,0,-.4,-5.6,.5,.4,1.2);
+ const b=P.jadi();scene.remove(b);b.traverse(o=>o.userData.nc=true);const[X,Z]=K.dunia(0,2);b.position.set(X,2.6,Z);b.rotation.y=Math.PI/2;ARN.G.add(b);ARN.perahu=b;K.padat(0,2,8.4,2.2);ARN.gerak.push((dt,t)=>{if(!b.userData.pakai){b.position.y=2.6+Math.sin(t/1100)*.22;b.rotation.z=Math.sin(t/1500)*.02}})}
+
+/* ---------- suasana: langit, kabut, cahaya ---------- */
+const _arh=hemi.color.clone(),_arg=hemi.groundColor.clone();let arnOn=false;
+function arnLangit(dt,t,p){const di=diArn(p);ARN.G.visible=di&&ARN.siap;if(!di){if(arnOn){arnOn=false;hemi.color.copy(_arh);hemi.groundColor.copy(_arg);scene.fog.near=140;scene.fog.far=720;cam.far=CF0;cam.updateProjectionMatrix();KUBAH.visible=true}return}
+ if(!ARN.siap)arnBangun();arnOn=true;ARN.G.visible=true;LGROUP.visible=false;KUBAH.visible=false;PRT.visible=false;ARNS.position.copy(cam.position);ARNS.scale.setScalar(800);const U=ARNS.material.uniforms;U.t.value=t/1000%5000;U.w.value=ARN.cahaya;scene.background.setHex(0x0c0f2c);scene.fog.color.setHex(0x232a5e);scene.fog.near=GFX.r?130:190;scene.fog.far=GFX.r?430:980;if(cam.far!==1000){cam.far=1000;cam.updateProjectionMatrix()}
+ hemi.color.setHex(0xc3d0ff);hemi.groundColor.setHex(0x8d86bd);hemi.intensity=.62;sun.intensity=.92;sun.color.setHex(0xffe6c4);if(playing&&!B)sun.position.set(p.x+ARNK.L.x*90,ARNK.L.y*90,p.z+ARNK.L.z*90)}
+{const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);arnLangit(dt,t,p)}}
+window.__arn={ARN,ARNS,ARNK,ARNL,arnB,arnBangun};
+let arnT=0;
+{const f=benuaTick;benuaTick=function(dt,t,p){f(dt,t,p);if(!diArn(p)||!ARN.siap)return;if((arnT-=dt)<=0){arnT=.3;const j=GFX.r?.8:GFX.g?1.4:1;ARN.area.forEach(a=>a.g.visible=Math.hypot(a.x-p.x,a.z-p.z)<a.d*j)}ARN.gerak.forEach(g=>g(dt,t,p))}}
+
+/* ---------- peta kecil dan zona ---------- */
+{const f=benuaMM;benuaMM=function(){const p=pl.position;if(!diArn(p))return f();const[a,b]=P2(p.x,p.z);MMO[0]=a-QX-180-158/k;MMO[1]=b-QY-100-123/k;const X=x=>mx(P2(ARNC[0]+x,0)[0]),Y=z=>my(P2(0,ARNC[1]+z)[1]),S_=X(1)-X(0),O=(x,z,r,c,w,l=2)=>{mg.beginPath();mg.arc(X(x),Y(z),r*S_,0,7);if(c){mg.fillStyle=c;mg.fill()}if(w){mg.strokeStyle=w;mg.lineWidth=l;mg.stroke()}};
+  mg.fillStyle='#10143a';mg.fillRect(0,0,328,258);O(0,0,ARN.R+6,'#b9c4f0','#e9eeff',4);mg.strokeStyle='#f4eeff';mg.lineWidth=Math.max(3,5.4*S_);ARNJ.forEach(([a,b,c,d])=>{mg.beginPath();mg.moveTo(X(a),Y(b));mg.lineTo(X(c),Y(d));mg.stroke()});O(0,0,27,0,'#3f86ea',Math.max(2,4*S_));O(0,0,20,'#eef0ff');O(0,0,9,'#f0a0dc');ARNP.forEach(([x,z])=>O(x,z,1.8,'#a78be0'));ARNM.forEach(([x,z,,r])=>O(x,z,r*1.3,'#6f7fd0','#e8c67a'));ARNR.forEach(([x,z])=>O(x,z,3.6,'#8e9ee4'));[['balai',15,'#c9a6f2'],['senar',11,'#9fe6dc'],['tala',10,'#ffb3d0'],['panah',11,'#a8dcff'],['luncur',10,'#ffd890'],['dermaga',14,'#dfe6ff']].forEach(([k,r,c])=>O(ARNL[k][0],ARNL[k][1],r,c,'#fff'));TP.forEach(T=>{if(T.id==='arunala')dot(T.x,T.z,RS.tp.includes(T.id)?'#38bdf8':'#94a3b8',5,'#fff')});return true}}
+{const z=(n,s,k,r)=>ZONES.push([n,s,...P2(...arnB(...(Array.isArray(k)?k:ARNL[k]))),r/S]);z('Balai Gending','Panggung orkestra bangsa Laras','balai',26);z('Taman Nyai Senar','Rumah penyembuh dan kolam hangat','senar',20);z('Gelanggang Panah','Sasarannya balok cincin','panah',16);z('Taman Penala','Lima pilar yang bisa bernyanyi','tala',15);z('Peluncur Cincin','Meluncur di antara balok es','luncur',15);z('Dermaga Cincin','Perahu bulan sabit berangkat dari sini','dermaga',20);z('Pohon Nada','Jantung kota Arunala','pohon',24);z('Arunala','Kota bangsa Laras di cincin Saturnus','pohon',150)}
+
+/* =====================================================================
    TANTANGAN v2.4 — angka kekuatan musuh, Ketua tempat berburu,
    Ksatria Bantuan, dan ajakan bertarung bersama.
    Angka dihitung dengan simulasi pemain selevel: monster biasa tumbang
@@ -11361,6 +11576,63 @@ axBulan=function(){say('Komandan Bayu · Misi Bulan',RS.lv<LVBULAN?`Di Bulan sud
  say('🚀 PILAR MAS 1 · Mau terbang ke mana?','🌙 <b>Ke Bulan</b>: lepas landas, hindari batu antariksa, lalu daratkan kapalmu sendiri di Luna Raya.<br>🌍 <b>Mengitari Bumi</b>: penerbangan santai sekitar 2 menit.',[{t:'🌙 Ke Bulan',p:1,f:go}].concat(axLulus()?[{t:'🌍 Mengitari Bumi',f}]:[]).concat(RS.bl.v?[{t:'⏩ Langsung ke Luna Raya',f:()=>bulanTiba(true)}]:[]).concat([{t:'Belum'}]))}}
 
 /* =====================================================================
+   WARGA ARUNALA v2.69 — bangsa Laras dan cerita "Nada yang Hilang".
+   Bentuk kota: gz_zzn_arunala.js. Badan elf: he_ras.js.
+   Permainan dan jalan masuk: hz_zzzzzz_zzzzzzzzz_arunala.js.
+   RS.rs = {v: pernah tiba, a: langkah cerita Arunala (0..7), n: daftar nada yang
+            sudah kembali (dipakai semua planet), sk: skor terbaik tiap permainan}
+   Fakta dan cerita selalu diberi label berbeda, karena pemain belajar dari sini.
+   ===================================================================== */
+{const d={v:0,a:0,n:[],sk:{}};if(!RS.rs||typeof RS.rs!=='object')RS.rs={};for(const k in d)if(RS.rs[k]===undefined)RS.rs[k]=d[k]}
+const arE=(u,w)=>P2(...arnB(u,w)),FAKTA='<br><br>🔭 <b>Fakta:</b> ',CERITA='<br><br>📖 <b>Cerita game:</b> ';
+const arN=(key,name,role,u,w,look,talk,path)=>{const n=npc({name,role,at:arE(u,w),look:Object.assign({skin:0xf6ddd2,s:1.12},look),talk,path:path&&path.map(q=>arE(...q))});KN[key]=n;return n};
+// langkah cerita: n teks penunjuk, di tempat tujuan (lokal)
+const ARQ=[{n:'Bicara dengan Sira',di:'sira'},{n:'Temui Empu Wilaras di Balai Gending',di:'wilaras'},{n:'Setel kristal bersama Kinanti',di:'kinanti'},{n:'Panggil Durma di Gelanggang Panah',di:'durma'},{n:'Temui Nyai Senar',di:'senar'},{n:'Kejar nada bersama Gambuh',di:'gambuh'},{n:'Bawa nada ke Empu Wilaras',di:'wilaras'}];
+const arKini=()=>RS.rs.a<ARQ.length?ARQ[RS.rs.a]:null;
+function arMaju(k){if(RS.rs.a!==k)return false;RS.rs.a=k+1;rsave(true);hudR();const q=arKini();if(q)rtoast('🎼 '+q.n,'Ikuti panah emas');ARAH.T=0;return true}
+const arHadiah=(k,x)=>{addKoin(k,true);if(x)gainXP(blXp(x),true);rsave(true);return`🪙 +${k}${x&&RS.lv<MAXLV?` · ⭐ +${blXp(x)} XP`:''}`};
+const pilihU=(o,L)=>L[o.i=((o.i??-1)+1)%L.length];
+
+arN('sira','Sira','Penjaga dan pemanah Laras',-4.5,93,{shirt:0x4f62c4,pants:0x2b2f66,s:1.1},()=>{const n='Sira · Penjaga Arunala';
+ if(RS.rs.a===0)return say(n,`"Berhenti! Siapa di sana? ... Eh, <b>telingamu bulat</b>. Kamu pasti dari Bumi! Aku Sira, penjaga dermaga."<br>"Selamat datang di <b>Arunala</b>, kota bangsa <b>Laras</b>. Kami hidup di celah cincin Saturnus, dan setiap rumah kami bernyanyi."`,[{t:'Kotamu indah sekali! ✨',p:1,f:()=>say(n,'"Dulu lebih indah. Tiga malam lalu, satu nada dari lagu kota <b>hilang</b>. Coba dengar, lagunya bolong, kan? Kata Empu, ada mesin sunyi bernama <b>HAMPA</b> yang menelan suara."<br>"Temui kakekku, <b>Empu Wilaras</b>, di Balai Gending. Jalannya lurus melewati Pohon Nada."',[{t:'Aku akan membantu! 💪',p:1,f:()=>arMaju(0)}])}]);
+ if(RS.rs.a>=7)return say(n,pilihU(KN.sira,['"Lagunya utuh lagi. Tadi malam aku tidur nyenyak untuk pertama kalinya setelah berhari-hari. Terima kasih, Telinga Bulat!"','"Kakek ingin aku jadi pemain gender. Aku ingin jadi penjelajah. Mungkin aku bisa jadi keduanya, seperti kamu."','"HAMPA masih ada di luar sana. Kalau planet lain butuh bantuan, aku dan busurku ikut!"']),[{t:'Teman selamanya 🤝',p:1}]);
+ say(n,`"Jangan khawatir tersesat. Tujuanmu sekarang: <b>${arKini().n}</b>. Ikuti panah emas di tanah."`,[{t:'Siap!',p:1}])});
+
+arN('wilaras','Empu Wilaras','Pemimpin orkestra Balai Gending',0,-56,{shirt:0x5b46b8,pants:0x2f2566,s:1.18},()=>{const n='Empu Wilaras · Balai Gending';
+ if(RS.rs.a===1)return say(n,'"Tamu dari Bumi. Sudah lama sekali sejak yang terakhir."<br>"Orkestra kami punya dua belas bilah kristal. Setiap bilah menyimpan nada satu dunia. Nada kami namanya <b>nem</b>, dan sekarang bilahnya bisu."',[{t:'Kenapa bisa hilang?',p:1,f:()=>say(n,'"HAMPA menyedot suara, lalu yang tersisa hanya sunyi. Tetapi nada tidak bisa mati. Ia pecah dan bersembunyi di antara balok cincin."<br>"Untuk memanggilnya, telingamu harus dilatih dulu. <b>Kinanti</b> di Taman Penala akan mengajarimu."'+FAKTA+'gamelan pelog memang punya tujuh nada, dan nada keenamnya bernama <b>nem</b>.',[{t:'Ke Taman Penala! 🎵',p:1,f:()=>arMaju(1)}])}]);
+ if(RS.rs.a===6)return say(n,'"Kamu membawanya! Aku bisa mendengarnya bergetar di tanganmu."<br>"Malam ini semua bangsa Laras akan bermain bersama. Berdirilah di tengah, dan lepaskan nada itu."',[{t:'🎼 Mulai Malam Orkestra',p:1,f:()=>arGame('konser')},{t:'Sebentar lagi'}]);
+ if(RS.rs.a>=7)return say(n,pilihU(KN.wilaras,['"Dulu semua dunia bermain dalam satu orkestra. Lalu kami bertengkar soal siapa yang boleh memimpin lagu. Bodoh sekali, ya? Lagu tidak butuh pemimpin yang galak. Lagu butuh telinga yang mau mendengar."','"Masih ada sebelas nada lagi di dunia-dunia lain. Kalau semuanya kembali, HAMPA tidak akan punya tempat lagi."']),[{t:'🎼 Dengar orkestra lagi',p:1,f:()=>arGame('konser')},{t:'Terima kasih, Empu'}]);
+ say(n,RS.rs.a?`"Belum waktunya, Nak. Sekarang: <b>${arKini().n}</b>."`:'"Selamat datang. Sudahkah kamu menyapa cucuku, <b>Sira</b>, di gerbang dermaga?"',[{t:'Baik, Empu',p:1}])});
+
+const arMain=(id,n,buka,main,a)=>say(n,buka+(RS.rs.sk[id]?`<br><small>Skor terbaikmu: <b>${RS.rs.sk[id]}</b></small>`:''),[{t:main,p:1,f:()=>arGame(id)},{t:'Nanti saja'}]);
+arN('kinanti','Kinanti','Penala kristal',54,-59,{shirt:0xc86aa4,pants:0x6b2f5a},()=>{const n='Kinanti · Taman Penala';if(RS.rs.a<2)return say(n,'"Ssst, kristalnya sedang tidur. Temui <b>Empu Wilaras</b> dulu, ya. Nanti kamu boleh belajar menyetelnya."',[{t:'Baik!',p:1}]);
+ arMain('tala',n,'"Lima pilar ini bernyanyi satu per satu. <b>Dengar dan lihat urutannya, lalu tirukan.</b> Kalau salah, tidak apa-apa. Telinga juga perlu belajar."'+FAKTA+'gamelan slendro punya <b>lima nada</b>: ji, ro, lu, ma, dan nem.','🎵 Mulai menyetel')});
+arN('durma','Durma','Guru panah Laras',-82,6,{shirt:0x32407f,pants:0x1d2550,s:1.2},()=>{const n='Durma · Gelanggang Panah';if(RS.rs.a<3)return say(n,'"Panah Laras tidak untuk melukai. Ujungnya kristal, dan bunyinya memecah es. Kembalilah setelah telingamu dilatih <b>Kinanti</b>."',[{t:'Baik, Guru',p:1}]);
+ arMain('panah',n,'"Balok es dari cincin membawa pecahan bunyi. <b>Ketuk balok yang menyala</b> untuk memanahnya. Balok emas bernilai tiga. Yang merah jangan, itu lampu dermaga kami!"','🏹 Mulai memanah')});
+arN('senar','Nyai Senar','Penyembuh Arunala',79,6,{shirt:0x3aa79c,pants:0x1f5f5a,s:1.14},()=>{const n='Nyai Senar · Rumah penyembuh',L=[{t:'💧 Berendam (energi penuh, gratis)',f:restInn}];
+ if(RS.rs.a===4)return say(n,'"Kamu ingin tahu kenapa HAMPA menemukan kami? Duduklah. Ini rahasia yang lama kusimpan."<br>"Dulu sebuah <b>kapal kecil dari Bumi</b> lewat di sini. Di sisinya ada piringan emas berisi lagu-lagu Bumi. Kami meminjamnya semalam, menyalinnya, lalu mengembalikannya."',[{t:'Kapal apa itu, Nyai?',p:1,f:()=>say(n,'"Namanya <b>Voyager 1</b>. Di piringannya kami mendengar gamelan, dan kami menangis. Ternyata di Bumi ada yang bernyanyi seperti kami! Kami membalas lagunya terlalu keras, dan HAMPA mendengarnya."'+FAKTA+'Voyager 1 melewati Saturnus pada <b>12 November 1980</b> dan membawa Piringan Emas yang berisi gamelan Jawa, <b>Ketawang Puspawarna</b>.'+CERITA+'elf yang meminjam piringan itu hanya khayalan kita.',[{t:'Jadi bukan salah siapa-siapa',p:1,f:()=>{arMaju(4);say(n,'"Terima kasih, Nak. Menyimpan rahasia sendirian itu berat."<br>"Pecahan nada <b>nem</b> sekarang terbang di antara balok cincin. <b>Gambuh</b> di Peluncur Cincin bisa mengantarmu mengejarnya."',[{t:'Ke Peluncur Cincin! 🛷',p:1}])}}])}]);
+ say(n,pilihU(KN.senar,['"Kolamku hangat dan airnya bersih. Tubuh yang lelah tidak bisa mendengar dengan baik."','"Rindu itu seperti nada panjang. Jangan ditutup telinganya. Dengarkan sampai selesai, nanti ia reda sendiri."']),[...L,{t:'Terima kasih, Nyai',p:1}])});
+arN('gambuh','Gambuh','Pelari cincin',-63,-66,{shirt:0x2f78c8,pants:0x1f3f78,s:1.16},()=>{const n='Gambuh · Peluncur Cincin';if(RS.rs.a<5)return say(n,'"Papanku sudah siap, tetapi cincin sedang ribut. Selesaikan dulu urusanmu di kota, lalu kita meluncur!"',[{t:'Siap!',p:1}]);
+ arMain('luncur',n,`"Pegang yang kuat! <b>Geser kiri, kanan, naik, turun</b>, hindari balok es, dan ambil nada yang menyala. Menabrak hanya membuat kita oleng, kok."`+FAKTA+'cincin Saturnus tersusun dari <b>es air</b> dan sedikit batu, dari sekecil debu sampai sebesar rumah.','🛷 Meluncur!')});
+arN('pangkur','Juru Mudi Pangkur','Perahu Cincin',8,103,{shirt:0x3c56a8,pants:0x222f66,s:1.16},()=>arPerahu());
+arN('jingga','Kapten Jingga','Tamu dari Titan',-9,106,{shirt:0xd8782e,pants:0x5a2a14,hair:0x3a1f1a,skin:0xf0c9a0},()=>say('Kapten Jingga · Laras dari Titan',pilihU(KN.jingga,['"Aku elf juga, tetapi dari <b>Titan</b>, bulan terbesar Saturnus. Di sana langitnya jingga, jadi rambut kami gelap dan baju kami terang."'+FAKTA+'Titan adalah satu-satunya bulan yang punya <b>atmosfer tebal</b>. Di permukaannya ada danau metana cair.','"Dulu orang Titan dan orang cincin saling mengejek. Sekarang aku mengantar buah ke sini tiap minggu. Berdamai itu dimulai dari oleh-oleh."']),[{t:'Salam untuk Titan! 🟠',p:1}]));
+arN('pocung','Eyang Pocung','Pencerita tua',17,15,{shirt:0x7c6bb0,pants:0x3f3566,s:1.06},()=>say('Eyang Pocung · Di bawah Pohon Nada',pilihU(KN.pocung,['"Duduk sini, Eyang ceritakan rumah kita."'+FAKTA+'cincin Saturnus membentang sampai sekitar <b>140 ribu kilometer</b> dari pusat planet, tetapi tebalnya di banyak bagian hanya sekitar <b>sepuluh meter</b>.','"Tahu tidak, kota kita berdiri di celah cincin?"'+FAKTA+'celah bernama <b>Encke</b> dibersihkan oleh bulan kecil bernama <b>Pan</b>, lebarnya sekitar 28 kilometer.'+CERITA+'Arunala adalah bulan kecil khayalan di celah seperti itu.','"Saturnus itu besar, tetapi ringan."'+FAKTA+'kepadatan rata-rata Saturnus <b>lebih kecil daripada air</b>. Ia hampir seluruhnya hidrogen dan helium.','"Satu hari di Saturnus singkat sekali, Eyang baru mau tidur sudah pagi lagi."'+FAKTA+'Saturnus berputar sekali dalam sekitar <b>10,7 jam</b>, dan butuh sekitar <b>29 tahun</b> untuk mengelilingi Matahari.']),[{t:'Lagi, Eyang!',p:1,f:()=>KN.pocung.talk()},{t:'Terima kasih, Eyang'}]));
+arN('asmara','Asmara','Perawat Pohon Nada',-22,14,{shirt:0xa884dc,pants:0x5a3f8f},()=>say('Asmara · Perawat Pohon Nada','"Setiap bayi Laras lahir, satu daun baru tumbuh di pohon ini dan menyimpan nada pertamanya. Jangan dipetik, ya. Dengarkan saja."'+(RS.rs.a>=7?'<br>"Lihat, daun-daunnya bersinar lagi sejak kamu datang!"':'<br>"Sejak satu nada hilang, sebagian daunnya redup. Aku sedih melihatnya."'),[{t:'Pohon yang ajaib 🌸',p:1}]),[[-22,14],[-14,-20],[16,-20],[22,8],[4,24]]);
+arN('mijil','Mijil','Anak yang selalu bertanya',10,38,{shirt:0x59c0e8,pants:0x3a58a0,s:.66},()=>say('Mijil',pilihU(KN.mijil,['"Kak! Di Bumi telinganya memang bulat semua? Apa tidak kedinginan?"','"Kata Ayah, salju di Bumi jatuh dari langit. Di sini saljunya ya tanahnya!"','"Aku lagi menghitung balok cincin. Sudah sampai seribu dua ratus. Eh, tadi berapa ya?"']),[{t:'Hahaha! 😄',p:1}]),[[10,38],[20,30],[8,28],[-6,36]]);
+arN('sinom','Sinom','Calon penari cahaya',-8,33,{shirt:0xf08fc0,pants:0x9a5aa8,s:.64},()=>say('Sinom','"Aku berlatih menari untuk Malam Orkestra. Lihat, putar, lompat, hap! Kakak mau ikut?"',[{t:'Kamu hebat! 💃',p:1}]),[[-8,33],[-20,30],[-24,20],[-10,26]]);
+// warga tanpa peran cerita, supaya kota terasa hidup
+[['Laras Penenun',0x6e8fe0,0x2f3f80,[[30,50],[14,52],[-10,50]],1,'"Jubah ini kutenun dari debu cincin. Garisnya meniru cincin, dan tidak ada dua yang sama."'],['Penjaga Menara',0x4a5cb0,0x232a5c,[[-48,-18],[-40,-26],[-26,-20]],0,'"Dari puncak menara aku bisa melihat badai segi enam di kutub utara Saturnus."'+FAKTA+'badai berbentuk <b>segi enam</b> itu benar-benar ada, dan sisi-sisinya lebih panjang daripada garis tengah Bumi.'],['Pemetik Buah Bening',0x9a7be0,0x4a3a86,[[40,-14],[52,-8],[46,10]],1,'"Buah bening manis dan dingin. Kami hanya memetik yang sudah jatuh sendiri."'],['Pembuat Gong',0xb88a3a,0x5a4320,[[-20,-52],[-28,-42],[-10,-44]],0,'"Gong yang baik tidak dipukul keras. Ia diajak bicara."']].forEach(([n,sh,pa,p,f,t],i)=>{arN('lar'+i,n,'Warga Arunala',p[0][0],p[0][1],{shirt:sh,pants:pa},()=>say(n,t,[{t:'Terima kasih ceritanya',p:1}]),p)});
+
+BNO.push({name:'Tugu Piring Emas',verb:'Lihat ',btn:'LIHAT',x:ARNC[0]+ARNL.senar[0]-4,z:ARNC[1]+ARNL.senar[1]-9,r:4.5,talk:()=>say('📀 Tugu Piring Emas','Salinan <b>Piringan Emas Voyager</b>, dibuat bangsa Laras.'+FAKTA+'dua wahana Voyager berangkat tahun <b>1977</b>. Piringannya berisi salam dalam <b>55 bahasa</b>, termasuk bahasa Indonesia, suara alam, dan musik dari seluruh dunia.',[{t:'Halo dari Bumi! 👋',p:1}])});
+
+/* ---------- penunjuk jalan di Arunala ---------- */
+{const f=tujuan;tujuan=function(){if(!diArn(pl.position))return f();const q=arKini();if(!q||RS.arahOff||AGM.on)return null;const g=KN[q.di].g.position;return{x:g.x,z:g.z,hx:g.x,hz:g.z,m:null}}}
+{const f=rute;rute=function(p,t){if(!diArn(p))return f(p,t);// lurus, lalu memutar Pohon Nada bila garisnya melewati batang
+  const L=[[p.x,p.z]],[cx,cz]=ARNC,X=t.x-p.x,Z=t.z-p.z,u=Math.max(0,Math.min(1,((cx-p.x)*X+(cz-p.z)*Z)/(X*X+Z*Z||1))),qx=p.x+X*u-cx,qz=p.z+Z*u-cz,d=Math.hypot(qx,qz);if(d<11&&u>0&&u<1){const l=Math.hypot(X,Z)||1,s=(qx*-Z+qz*X)<0?-1:1;L.push([cx-Z/l*s*13,cz+X/l*s*13])}L.push([t.x,t.z]);ARAH.P=[];ARAH.L=L}}
+{const f=arahTick;arahTick=function(dt,t,p){if(diArn(p)&&started){ARAH.siap=true;ARAH.ganti=false}f(dt,t,p);if(diArn(p)&&ARAH.t&&ARAH.L.length<2)rute(p,ARAH.t)}}
+{const f=kisahHud;kisahHud=function(){if(!diArn(pl.position))return f();const s=arKini(),e=$('rq'),q=ARAH.t;if(!s){e.innerHTML='🎼 <b>Arunala bernyanyi lagi</b>';return}let a='';if(q&&!B){const p=pl.position,w=ARAH.L.length>1?ARAH.L[1]:[q.x,q.z],dx=w[0]-p.x,dz=w[1]-p.z;cam.getWorldDirection(_cd);const r=Math.atan2(-dx*_cd.z+dz*_cd.x,dx*_cd.x+dz*_cd.z),m=jarakP(q.x,q.z);a=`<i class="ar" style="transform:rotate(${Math.round(r*57.3)}deg)">⬆</i><u>${m<4?'di sini':Math.round(m)+' m'}</u> `}e.innerHTML=a+`<b>🎼 ${s.n}</b>`}}
+
+/* =====================================================================
    v1.7.0 — AVATAR BUATAN SENDIRI: model
    Seluruh tubuh dibentuk dari kode sesuai pilihan pemain, lalu dipasang ke
    rangka & animasi Adela (adela.json). Satuan model: tinggi badan ± 1,25.
@@ -12062,6 +12334,29 @@ $('klgq').addEventListener('click',()=>{delete RS.klg;rsave(true);setChar('kusto
 applyChar();charList();
 
 /* =====================================================================
+   BADAN BANGSA LAIN v2.69 — dipakai warga yang catatannya di WRG berisi ras:'...'.
+   hf_npc.js memanggil RASW[ras] sesudah membuat bagian manusia biasa:
+     kepala(S,o) memahat kulit kepala · wajah(R,o) hiasan kepala · hias(R,o) hiasan badan
+     mata        warna mata          · jubah true: rok panjang bermotif cincin
+   ===================================================================== */
+const arnPm=()=>gget('arnpm',()=>new THREE.OctahedronGeometry(1,0));
+const RASW={laras:{mata:0x3f7fd8,
+ // telinga panjang yang meruncing ke belakang atas, tulang pipi tinggi, dagu ramping
+ kepala(S,o){const k=o.anak?.82:1,X=u=>.24+(u-.24)*k;S.ka([.225,.2,-.01],[X(.44),.3,-.05],.058,.044,o.sk,{m:1,k:.03,so:.008}).ka([X(.44),.3,-.05],[X(.7),.45,-.13],.044,.006,o.sk,{m:1,k:.03,so:.008}).ka([.29,.235,.035],[X(.57),.375,-.055],.02,.006,gelap(o.sk,.8),{m:1,neg:1,k:.015})},
+ wajah(R,o){// ikat kepala perak dengan kristal, anting cincin
+  const T=(a,b)=>gget(`tr${a},${b}`,()=>new THREE.TorusGeometry(a,b,8,32)),e=o.hs||0xe6c77e,k=o.kr||0x8fe8ff;
+  R.ta(tb([[-.262,.33,-.02,.008],[-.2,.36,.15,.009],[-.08,.385,.235,.01],[0,.36,.262,.012],[.08,.385,.235,.01],[.2,.36,.15,.009],[.262,.33,-.02,.008]],22),e);R.ta(arnPm(),k,[0,.372,.278],[0,0,0],[.026,.05,.018],{g:.8});
+  if(o.x.includes('mahkota'))[-2,-1,0,1,2].forEach(i=>{const a=i*.38,s=Math.sin(a),c=Math.cos(a),h=.2-Math.abs(i)*.045;R.ta(coneG(.02,h,6),e,[s*.25,.42+h/2,c*.235+.0],[-.18*c,0,.18*s]);R.ta(sphG(.016,8,6),k,[s*.265,.44+h,c*.215],[0,0,0],1,{g:.8})});
+  [1,-1].forEach(s=>{R.ta(T(1,.16),e,[s*.33,.17,-.02],[0,s*.4,0],[.04,.04,.04]);R.ta(arnPm(),k,[s*.33,.095,-.02],[0,0,0],[.016,.036,.016],{g:.7})})},
+ hias(R,o){// kerah tinggi terbuka, selempang cincin emas, jubah belakang
+  const e=o.hs||0xe6c77e,J=hexC(o.rk||o.sh),L=campur(J,[1,1,1],.55),E=hexC(e);
+  [1,-1].forEach(s=>{R.ta(tb([[s*.05,1.68,.17,.012],[s*.14,1.76,.11,.03],[s*.2,1.87,-.02,.03],[s*.17,1.98,-.13,.012]],14),campurH(o.sh,0xffffff,.45));R.ta(tb([[s*.3,1.72,.02,.04],[s*.41,1.74,-.01,.05],[s*.5,1.7,-.05,.008]],10),e)});
+  const T=(a,b)=>gget(`tr${a},${b}`,()=>new THREE.TorusGeometry(a,b,8,32));[[.31,1.22,.012],[.335,1.12,.016],[.36,1.01,.012]].forEach(([r,y,t])=>R.ta(T(1,.05),e,[0,y,0],[Math.PI/2,0,0],[r*.87,r*.68,.3+t*8]));R.ta(arnPm(),o.kr||0x8fe8ff,[0,1.12,.222],[0,0,0],[.04,.075,.025],{g:.8});
+  if(!o.anak)R.ta(gget('arnjb',()=>{const n=14,m=12,p=[],q=[];for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const u=i/n*2-1,v=j/m,w=.27+.3*v;p.push(u*w,1.72-v*1.58,-.2-.1*v-.12*Math.sin(v*3)*(1-u*u)+.022*Math.sin(u*13+v*2)*v)}for(let s=0;s<2;s++)for(let j=0;j<m;j++)for(let i=0;i<n;i++){const k=j*(n+1)+i+s*(m+1)*(n+1),a=k+1,b=k+n+1,c=b+1;s?q.push(k,b,a,a,b,c):q.push(k,a,b,a,c,b)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([...p,...p.map((x,i)=>i%3===2?x-.006:x)],3));g.setIndex(q);g.computeVertexNormals();return g}),(x,y)=>{const b=.5+.5*Math.sin(y*34+Math.sin(x*9)*.5);return y<.2?E:b>.93?E:campur(J,L,.15+.5*b*(1-y*.35))})},
+ // bawahan panjang bergaris seperti cincin Saturnus
+ rok(S,o){S.ka([0,1.0,0],[0,.16,0],.28,.4,o.rk,{k:.02}).ko(0,-.29,0,.8,.34,.8,.01,gelap(o.rk,.5),{neg:1,k:.02});const A_=hexC(o.rk),B_=campur(A_,[1,1,1],.5),E=hexC(o.hs||0xe6c77e);S.rip=(x,y,z)=>.016*Math.sin(Math.atan2(x,z)*11)*halus(1,.3,y);S.cat=(x,y,z,C)=>{const b=.5+.5*Math.sin(y*30),d=.5+.5*Math.sin(y*83);return y<.1?[...E,0]:y>.62&&y<.645?[...E,0]:[...campur(A_,B_,b*.6+d*.25),0]}}}};
+
+/* =====================================================================
    WARGA v2.2 — badan halus dan rinci untuk semua NPC & karakter lama.
    Poros kaki dan tangan tetap yang lama (userData.limbs), jadi animasi
    jalan, senjata, dan zirah yang menempel tidak perlu diubah.
@@ -12081,6 +12376,13 @@ const WRG={
  'Kapten Raka':{rb:'helm',bj:'kemeja',x:['alis']},'Pelatih Bima':{rb:'helm',bj:'kemeja',x:['kumis','alis']},'Pak Gatot':{rb:'cepak',bj:'kaos',x:['kumis','janggut','alis','kekar','sarung']},'Bu Sekar':{f:1,rb:'sanggul',bj:'kebaya',x:['anting','rok'],rk:0x7c2d12},
  'Kak Laras':{f:1,rb:'panjang',bj:'jubah',x:['anting','rok'],rk:0x4c1d95},'Mbok Inah':{f:1,rb:'sanggul',bj:'kebaya',x:['anting','rok','kacamata'],rk:0x5b3a1e},'Ki Jagat':{rb:'panjangL',bj:'jubah',x:['janggutP','kumis','alis','ikat','rok'],rk:0x3f2412,ik:0x7c2d12},
  'Teh Mira':{f:1,rb:'kuncir',bj:'kebaya',x:['anting','tas']},'Kang Ujang':{rb:'pendek',tp:'caping',bj:'kemeja',x:['sarungS']},
+ // bangsa Laras di Arunala (ras: he_ras.js; hs warna perhiasan, kr kristal)
+ 'Empu Wilaras':{ras:'laras',rb:'panjangL',bj:'polos',x:['mahkota','rok','alis'],rk:0x4b3f9e,h2:0xf1f4ff,kr:0xffd76a},'Sira':{ras:'laras',f:1,rb:'kuncir',bj:'polos',x:[],h2:0xbfe0ff,hs:0xd9e3f5,sp:0x4a3f86,gr:0xe6c77e},
+ 'Nyai Senar':{ras:'laras',f:1,rb:'panjang',bj:'polos',x:['rok'],rk:0x2f8f86,h2:0xe9e6ff,kr:0x8ff5cf},'Juru Mudi Pangkur':{ras:'laras',rb:'panjangL',bj:'polos',x:['alis'],h2:0x8fa6e0,hs:0xd9e3f5,sp:0x2f3a6e},
+ 'Kinanti':{ras:'laras',f:1,rb:'sanggul',bj:'polos',x:['rok'],rk:0xb24f8d,h2:0xd9d2ff,kr:0xff9ad5},'Gambuh':{ras:'laras',rb:'panjangL',bj:'polos',x:['rok'],rk:0x2f5fa8,h2:0xcfe6ff},'Asmara':{ras:'laras',f:1,rb:'panjang',bj:'polos',x:['rok'],rk:0x8a5cc8,h2:0xfff0d8,kr:0xffc0ea},
+ 'Mijil':{ras:'laras',anak:1,rb:'jabrik',bj:'polos',x:[],h2:0xaee6ff,sp:0x4a3f86},'Eyang Pocung':{ras:'laras',rb:'panjangL',bj:'polos',x:['rok','janggutP','kumis','alis'],rk:0x6b5a9e,h2:0xffffff,kr:0xb58cff},'Sinom':{ras:'laras',f:1,anak:1,rb:'kuncir',bj:'polos',x:[],h2:0xf6cfe8,sp:0x86508f},
+ 'Durma':{ras:'laras',rb:'panjangL',bj:'polos',x:[],h2:0x7f93d8,hs:0xd9e3f5,sp:0x2a3364},'Kapten Jingga':{ras:'laras',f:1,rb:'kuncir',bj:'polos',x:[],h2:0x3a1f1a,kr:0xffb04a,sp:0x5a2a14},
+ 'Laras Penenun':{ras:'laras',f:1,rb:'panjang',bj:'polos',x:['rok'],rk:0x6e8fe0,h2:0xdfe6ff},'Penjaga Menara':{ras:'laras',rb:'panjangL',bj:'polos',x:[],h2:0xb9cdf5,sp:0x3a3f7a},'Pemetik Buah Bening':{ras:'laras',f:1,rb:'sanggul',bj:'polos',x:['rok'],rk:0x9a7be0,h2:0xf3dcf0,kr:0xffc0ea},'Pembuat Gong':{ras:'laras',rb:'panjangL',bj:'polos',x:[],h2:0xcdd2ea,sp:0x5a4320},
  'Bulan':{f:1,anak:1,rb:'panjang',bj:'kaos',look:{shirt:0xe8efe9,pants:0xec8fb0,hair:0x33201a,skin:0xf2c9a8},gr:0xdb7199,sp:0xdcc6ee,x:['bintang']},'Adam':{anak:1,rb:'helm',bj:'kaos',egg:1,x:[]},'Alya':{f:1,anak:1,rb:'panjang',bj:'kaos',egg:1,gr:0x1f2b6b,x:[]}};
 const PSN={'Adela dewasa':{f:1,rb:'panjang',bj:'kaos',x:[]},'Penjelajah':{rb:'pendek',tp:'topi',bj:'kemeja',x:['jam','tas']}};
 const kainM=kulit({sh:16,sp:0x1c1c1c,rim:.22}),kerasN=keras({sh:34,sp:0x303030,rim:.2});
@@ -12100,8 +12402,9 @@ function wBadan(S,o){const w=o.sh,k=o.x.includes('kekar')?1.1:1,f=o.f;S.el(0,1.5
    if(bj==='kebaya'){c=[...campur(c,L,halus(.45,.75,Math.sin(x*21+y*4)*Math.sin(y*21))*.8),0];const v=.028+Math.max(0,y-1.55)*.5;if(z>.05)c=[...campur(c,y>1.56?sk:L,1-halus(v,v+.03,Math.abs(x))),0]}
    if(bj==='blazer'&&z>.04){const v=(y-1.35)*.36;c=[...campur(c,[.96,.96,.97],y>1.35?1-halus(v,v+.025,Math.abs(x)):0),0]};if(bj==='jaket'&&z>.05&&Math.abs(x)<.055)c=[.95,.95,.96,0];if(bj==='jubah'&&z>.05)c=[...campur(c,[.93,.72,.2],1-halus(.016,.036,Math.abs(Math.abs(x)-.075))),0];
    if(y<1.035)c=[c[0]*.82,c[1]*.82,c[2]*.82,0]}return c}}
-function wRok(S,o){S.ka([0,1.0,0],[0,.25,0],.285,.35,o.rk,{k:.02}).ko(0,-.25,0,.7,.32,.7,.01,gelap(o.rk,.5),{neg:1,k:.02});const A=hexC(o.rk),B_=campur(A,[1,.85,.5],.55),D=campur(A,[0,0,0],.45);S.rip=(x,y,z)=>.012*Math.sin(Math.atan2(x,z)*14)*halus(1,.3,y);S.cat=(x,y,z,C)=>{const a=Math.atan2(x,z)*7,b=y*17,m=Math.sin(a+b)*Math.sin(a-b);return y<.0?[...B_,0]:y<.06?[...D,0]:m>.6?[...B_,0]:m<-.72?[...D,0]:C}}
+function wRok(S,o){if(RASW[o.ras])return RASW[o.ras].rok(S,o);S.ka([0,1.0,0],[0,.25,0],.285,.35,o.rk,{k:.02}).ko(0,-.25,0,.7,.32,.7,.01,gelap(o.rk,.5),{neg:1,k:.02});const A=hexC(o.rk),B_=campur(A,[1,.85,.5],.55),D=campur(A,[0,0,0],.45);S.rip=(x,y,z)=>.012*Math.sin(Math.atan2(x,z)*14)*halus(1,.3,y);S.cat=(x,y,z,C)=>{const a=Math.atan2(x,z)*7,b=y*17,m=Math.sin(a+b)*Math.sin(a-b);return y<.0?[...B_,0]:y<.06?[...D,0]:m>.6?[...B_,0]:m<-.72?[...D,0]:C}}
 function wHias(R,o){const w=o.sh,bj=o.bj,T=(a,b)=>gget(`tr${a},${b}`,()=>new THREE.TorusGeometry(a,b,8,32)),kn=(x,y,z,r=.014,c=0xf5f5f5)=>R.ta(sphG(1,10,6),c,[x,y,z],[0,0,0],[r,r,r*.55]);
+ if(RASW[o.ras])return RASW[o.ras].hias(R,o);
  if(!o.x.includes('rok')){R.ta(T(1,.13),0x2a1a10,[0,1.0,0],[Math.PI/2,0,0],[f0(o),.19,.25]);R.ta(kotakB(.09,.07,.02,.01),0xd9b04a,[0,1.0,.205]);R.ta(kotakB(.05,.035,.022,.008),0x2a1a10,[0,1.0,.208])}
  const kr=(c,b=.2)=>[1,-1].forEach(s=>R.ta(kotakB(.13,.075,.022,.01),c,[s*.066,1.765,.118],[-.5,s*.45,s*-.5]));
  if(bj==='polo'||bj==='kemeja'){R.ta(T(.115,.028),terang(w,.18),[0,1.8,-.005],[Math.PI/2-.12,0,0],[1,1,1.5]);kr(terang(w,.18));(bj==='polo'?[1.67,1.6]:[1.67,1.55,1.43,1.31,1.19]).forEach(y=>kn(0,y,o.f&&y<1.6?.2:.196))}
@@ -12124,7 +12427,7 @@ const f0=o=>o.f?.268:.262,tb=(T,n=14)=>tabung(T,n,7);
 /* ---------- kepala (poros di leher, y=1.8) ---------- */
 function wKulitKepala(S,o){const a=o.anak;S.el(0,.255,0,.232,.262,.24,o.sk,{k:.08,so:.008}).el(0,.135,.045,a?.165:.158,.135,.16,o.sk,{k:.1,so:.008}).el(.095,.165,.13,a?.08:.07,.065,.07,campurH(o.sk,0xf08a7a,o.f||a?.3:.12),{m:1,k:.07,so:.03}).ka([0,.235,.225],[0,.185,a?.246:.262],.013,a?.019:.025,o.sk,{k:.045,so:.01}).el(.017,.177,.248,.014,.012,.017,o.sk,{m:1,k:.02,so:.01})
   .el(.232,.225,-.015,.03,.065,.045,o.sk,{m:1,k:.03,so:.008}).el(.244,.225,.0,.014,.038,.024,gelap(o.sk,.72),{m:1,neg:1,k:.015}).ka([0,.02,-.02],[0,.12,-.02],.09,.1,o.sk,{k:.05});
- const st=o.x;if(st.includes('janggut')||st.includes('janggutP'))S.cat=(x,y,z,C)=>{const u=halus(.16,.09,y)*halus(-.02,.06,z);return[...campur(C,hexC(o.hr),u*.35),0]}}
+ if(RASW[o.ras])RASW[o.ras].kepala(S,o);const st=o.x;if(st.includes('janggut')||st.includes('janggutP'))S.cat=(x,y,z,C)=>{const u=halus(.16,.09,y)*halus(-.02,.06,z);return[...campur(C,hexC(o.hr),u*.35),0]}}
 const campurH=(a,b,u)=>{const c=campur(hexC(a),hexC(b),u);return(Math.round(c[0]*255)<<16)|(Math.round(c[1]*255)<<8)|Math.round(c[2]*255)};
 function wRambut(S,o){const h=o.hr,rb=o.rb,H={k:.05,so:.01},nx=[-.73,.68],tutup=(r,y0,z0,ty)=>{const a=r[0],b=r[1],c=r[2];S._((x,y,z)=>{const i=x/a,j=(y-.29)/b,l=(z+.018)/c,k0=Math.sqrt(i*i+j*j+l*l),p=i/a,q=j/b,s=l/c,k1=Math.sqrt(p*p+q*q+s*s),e=k1<1e-5?-a:k0*(k0-1)/k1,d=(y-y0)*nx[0]+(z-z0)*nx[1]-Math.abs(x)*(ty||0);return Math.max(e,d)},[0,.29,-.02],Math.max(a,b,c),h,H)};
  const tip=!!o.tp;tutup(tip?[.247,.24,.257]:rb==='cepak'?[.243,.262,.255]:[.262,.29,.275],.4,.195,-.12);
@@ -12136,7 +12439,7 @@ function wRambut(S,o){const h=o.hr,rb=o.rb,H={k:.05,so:.01},nx=[-.73,.68],tutup=
  if(o.f&&!tip)S.ra([[.03,.545,.1,.035],[.13,.46,.205,.04],[.215,.33,.17,.03]],h,{m:1,k:.05,so:.01});
  const C0=hexC(h);S.cat=(x,y,z,C,gx,gy,gz)=>{const q=.86+.2*Math.sin(Math.atan2(x,z+.05)*30+y*9+Math.sin(y*17)*.8),k=1+.5*Math.pow(Math.max(0,Math.sin((y+.02)*8.5)),6);return[Math.min(1,C0[0]*q*k+.02*k),Math.min(1,C0[1]*q*k+.015*k),Math.min(1,C0[2]*q*k+.012*k),0]}}
 const MTX=.088,MTY=.248,MTZ=.203;
-function wWajah(R,o){const r=o.anak?.06:.052,ir=o.x.includes('janggutP')?0x64748b:0x4a2a14;mata(R,MTX,MTY,MTZ,r,ir,{lid:gelap(o.sk,.93),buka:1.05,ry:.3,rx:-.04,ty:o.f||o.anak?1.12:.95,marah:0});
+function wWajah(R,o){const r=o.anak?.06:.052,ir=RASW[o.ras]?RASW[o.ras].mata:o.x.includes('janggutP')?0x64748b:0x4a2a14;mata(R,MTX,MTY,MTZ,r,ir,{lid:gelap(o.sk,.93),buka:1.05,ry:.3,rx:-.04,ty:o.f||o.anak?1.12:.95,marah:0});
  const al=o.x.includes('alis')?.0155:o.f?.0075:.011;[1,-1].forEach(s=>{R.ta(tb([[s*.036,.333,.236,al*.8],[s*.09,.343,.222,al*1.05],[s*.146,.318,.185,al*.4]],10),gelap(o.hr,.8));if(o.f)R.ta(tb([[s*.043,.272,.247,.004],[s*.088,.299,.246,.0075],[s*.137,.272,.215,.005],[s*.152,.284,.2,.002]],10),0x120c0a)});
  R.ta(tb([[-.058,.106,.196,.005],[-.03,.09,.213,.0085],[0,.0855,.217,.0095],[.03,.09,.213,.0085],[.058,.106,.196,.005]],12),o.f?0xc2425a:0x9a4a42);R.ta(tb([[-.032,.08,.208,.004],[0,.072,.212,.009],[.032,.08,.208,.004]],8),o.f?0xe0647a:campurH(o.sk,0xb0584e,.4));
  o.x.forEach(h=>{if(h==='kumis')R.ta(tb([[-.09,.118,.185,.004],[-.045,.137,.224,.015],[0,.142,.236,.013],[.045,.137,.224,.015],[.09,.118,.185,.004]],14),o.hr);
@@ -12145,6 +12448,7 @@ function wWajah(R,o){const r=o.anak?.06:.052,ir=o.x.includes('janggutP')?0x64748
   if(h==='kacamata'){[1,-1].forEach(s=>{R.ta(gget('kcm',()=>new THREE.TorusGeometry(1,.1,6,26)),0x18181b,[s*.092,.246,.262],[0,s*.18,0],[.066,.056,.066]);R.ta(tb([[s*.157,.255,.245,.006],[s*.225,.26,.1,.006],[s*.245,.25,-.02,.006]],8),0x18181b)});R.ta(tb([[-.028,.255,.27,.006],[0,.262,.276,.006],[.028,.255,.27,.006]],6),0x18181b)}
   if(h==='anting')[1,-1].forEach(s=>R.ta(sphG(.018,10,8),0xf5c542,[s*.252,.15,-.005]));
   if(h==='ikat'){R.ta(gget('ikt',()=>new THREE.TorusGeometry(1,.13,8,36)),(x,y,z)=>Math.sin(Math.atan2(y,x)*16)>.4?[.95,.75,.3]:hexC(o.ik),[0,.4,-.02],[Math.PI/2+.12,0,0],[.262,.268,.3]);R.ta(coneG(.08,.18,8),o.ik,[.0,.5,.24],[-.25,0,0],[1,1,.35]);R.ta(bulu(.24,.05),o.ik,[.05,.38,-.29],[Math.PI-.3,0,.3])}});
+ if(RASW[o.ras])RASW[o.ras].wajah(R,o);
  if(o.rb==='kuncir')R.ta(gget('krt',()=>new THREE.TorusGeometry(.055,.02,8,18)),0xf43f5e,[0,.4,-.285]);if(o.rb==='sanggul'){R.ta(tb([[-.17,.45,-.3,.007],[.17,.36,-.32,.007]],4),0xf5c542);R.ta(sphG(.024,10,8),0xef4444,[-.18,.453,-.3])}
  const c=o.tc;if(o.tp==='topi'){R.ta(gget('tpk',()=>new THREE.SphereGeometry(1,28,12,0,Math.PI*2,0,Math.PI*.53)),(x,y,z)=>{const k=Math.abs(Math.sin(Math.atan2(x,z)*3))<.07&&y<.97?.72:1,a=hexC(c);return[a[0]*k,a[1]*k,a[2]*k]},[0,.352,-.012],[-.05,0,0],[.272,.235,.285]);R.ta(gget('tpl',()=>{const q=new THREE.CylinderGeometry(1,1,.09,28,1,false,-1.25,2.5);const p=q.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)-p.getX(i)**2*.28);q.computeVertexNormals();return q}),gelap(c,.8),[0,.385,.1],[.12,0,0],[.25,.2,.33]);R.ta(sphG(.022,10,6),gelap(c,.8),[0,.585,-.02],[0,0,0],[1,.6,1]);R.ta(gget('tpb',()=>new THREE.TorusGeometry(1,.05,6,36)),gelap(c,.7),[0,.35,-.012],[Math.PI/2-.05,0,0],[.272,.285,.3]);R.ta(STARG,0xf5bd2e,[0,.46,.247],[-.45,0,0],[.13,.13,.08])}
  if(o.tp==='peci')R.ta(gget('pci',()=>bubut(tajam([[1,0],[.99,.75],[.94,.82],[.0,.9]]),32)),(x,y)=>y>.08&&y<.16?[.85,.7,.35]:hexC(c),[0,.36,-.015],[-.06,0,0],[.266,.25,.285]);
@@ -12166,9 +12470,9 @@ const kerN=(...a)=>{const r=RINCI;RINCI=true;const m=ker(...a);RINCI=r;return m}
 const tebakF=/^(bu|teh|kak|mbok|nyi) /i;
 function rinciWarga(g,nama,look,n){const L=g.userData.limbs;if(!L||g.userData.pingo||g.userData.wg||L.length<4)return null;const q=WRG[nama]||PSN[nama]||{rb:'pendek',bj:'kaos',x:[],f:tebakF.test(nama||'')?1:0,anak:(look&&look.s||1)<.7?1:0},l=q.look||look||{};
  const warna=(m,d)=>m&&m.material&&m.material.color?m.material.color.getHex():d,dasar=g.children.filter(c=>c.isMesh),t=dasar.find(c=>c.geometry===torsoG),kp=dasar.find(c=>c.geometry===headG),tp=dasar.find(c=>c.geometry===hatG),rm=dasar.find(c=>c.geometry===hairG);
- const o=Object.assign({x:[]},q,{sh:l.shirt??warna(t,0x3b82f6),pa:l.pants??warna(L[0],0x1f2937),sk:l.skin??warna(kp,0xe0b28a),hr:q.h2??l.hair??warna(rm,0x2b1d14)});o.tc=l.hat??warna(tp,0x1d4ed8);if(!q.look&&!l.shirt&&!t)return null;const sl=l.sleeve??(q.bj==='blazer'||q.bj==='jaket'||q.bj==='jubah'||q.bj==='koko'||(q.bj==='kebaya')?o.sh:null);o.sl=sl&&sl!==o.sk?sl:null;if(q.ls)o.gr=o.gr||q.ls;if(!q.tp&&tp&&q.rb!=='helm')o.tp='topi';
+ const o=Object.assign({x:[]},q,{sh:l.shirt??warna(t,0x3b82f6),pa:l.pants??warna(L[0],0x1f2937),sk:l.skin??warna(kp,0xe0b28a),hr:q.h2??l.hair??warna(rm,0x2b1d14)});o.tc=l.hat??warna(tp,0x1d4ed8);if(!q.look&&!l.shirt&&!t)return null;const sl=l.sleeve??(q.bj==='blazer'||q.bj==='jaket'||q.bj==='jubah'||q.bj==='koko'||(q.bj==='kebaya')?o.sh:null);o.sl=sl&&sl!==o.sk?sl:null;if(q.ras&&!o.sl)o.sl=o.sh;if(q.ls)o.gr=o.gr||q.ls;if(!q.tp&&tp&&q.rb!=='helm')o.tp='topi';
  const lama=q.look?dasar:dasar.filter(c=>[torsoG,headG,hatG,hairG,faceG].includes(c.geometry)||q.egg&&c.geometry===box);
- const W={g,n,o,lama,L,key:JSON.stringify([o.sh,o.pa,o.sk,o.hr,o.tc,o.sl,o.gr||0,q.rb,q.tp||0,q.bj,o.x,q.f||0,q.anak||0,q.sp||0,q.rk||0,q.cl||0,q.cs||0]),i:0,on:false,kedip:Math.random()*4,bag:[]};g.userData.wg=W;return W}
+ const W={g,n,o,lama,L,key:JSON.stringify([o.sh,o.pa,o.sk,o.hr,o.tc,o.sl,o.gr||0,q.rb,q.tp||0,q.bj,o.x,q.f||0,q.anak||0,q.sp||0,q.rk||0,q.cl||0,q.cs||0,q.ras||0,q.hs||0,q.kr||0]),i:0,on:false,kedip:Math.random()*4,bag:[]};g.userData.wg=W;return W}
 const TAHAP=[W=>{const b=W.b=grup(W.g,0,0,0);b.visible=false;b.add(new THREE.Object3D());return kul(b,'wb'+W.key,.034,kainM,S=>wBadan(S,W.o))},W=>{const m=kerN(W.b,'wh'+W.key,kerasN,R=>wHias(R,W.o));if(W.o.x.includes('rok'))kul(W.b,'wr'+W.key,.036,kainM,S=>wRok(S,W.o)).position.y=0;return m},
  W=>{W.h=grup(W.b,0,1.8,0);return kul(W.h,'wk'+W.key,.021,kainM,S=>wKulitKepala(S,W.o))},W=>W.o.rb==='helm'?null:kul(W.h,'wm'+W.key,.024,kainM,S=>wRambut(S,W.o)),
  W=>{const m=kerN(W.h,'ww'+W.key,kerasN,R=>wWajah(R,W.o)),o=W.o,r=(o.anak?.06:.052)*1.17;W.kl=kerN(W.h,'wl'+W.key,kainM,R=>[1,-1].forEach(s=>R.ta(sphG(1,16,10),gelap(o.sk,.95),[s*MTX,MTY,MTZ-.002],[0,s*.3,0],[r,r*(o.f||o.anak?1.12:.95),r*.68])));W.kl.visible=false;return m},
@@ -14163,7 +14467,7 @@ function kokpitTick(dt,t){if(RKA.on)RKID.forEach(k=>{const o=RKA.pj[k];if(o&&o.g
 const _kqP=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI);
 
 /* bukit daratan Bumi yang mengintip di balik pegunungan Bulan disembunyikan selama pemain di Bulan */
-{const f=konserTick;let L=null,dl=false;konserTick=function(dt,t){f(dt,t);const b=diBln(pl.position)&&BLN.siap;if(b===dl)return;dl=b;if(b&&!L){const B3=new THREE.Box3(),z=new THREE.Vector3();L=scene.children.filter(o=>{if(!o.isMesh||!o.geometry||!o.visible)return false;B3.setFromObject(o);B3.getSize(z);return B3.min.z>-1000&&B3.max.x>200&&z.x>200&&z.y>60})}if(L)L.forEach(o=>o.visible=!b)}}
+{const f=konserTick;let L=null,dl=false;konserTick=function(dt,t){f(dt,t);const b=diBln(pl.position)&&BLN.siap||diArn(pl.position);if(b===dl)return;dl=b;if(b&&!L){const B3=new THREE.Box3(),z=new THREE.Vector3();L=scene.children.filter(o=>{if(!o.isMesh||!o.geometry||!o.visible)return false;B3.setFromObject(o);B3.getSize(z);return B3.min.z>-1000&&B3.max.x>200&&z.x>200&&z.y>60})}if(L)L.forEach(o=>o.visible=!b)}}
 
 /* =====================================================================
    PANEL KOKPIT RAKSA v2.30 — isi ruang kokpit yang terlihat dari mata pilot.
@@ -14390,7 +14694,7 @@ function adeganKam(){const o=KKP.o,H=RKS[KKP.id].h,P=KKP.pt,T=KKP.t,f=KKP.f,L=(a
    Saat terbang atau berkendara yang dicatat adalah titik di bawahnya, kalau bisa diinjak.
    ===================================================================== */
 const PSK='pilarmas-posisi',psNama=()=>(AKUN.info()||{}).nama||'';let psT=1,psAkhir='';
-const psTetap=()=>!started||AKUN.muat()||B||ACT||TL.on||DU.back||RK.naik||BLJ.on||BLJ.akhir||KKP.on||pdL||RKA.M;
+const psTetap=()=>!started||AKUN.muat()||B||ACT||TL.on||DU.back||RK.naik||BLJ.on||BLJ.akhir||KKP.on||pdL||RKA.M||AGM.on;
 function psCatat(){if(psTetap())return;const p=pl.position,terbang=FLY||NG.air||!!window.__terbang,y=terbang||DRIVE?groundAt(p.x,p.z,p.y+.4):p.y,b=v=>Math.round(v*100)/100;
  // selama dikendarai badan kendaraan tidak menghalangi hit(), jadi titiknya sah bila tanahnya bebas
  if(![p.x,p.y,p.z].every(Number.isFinite)||hit(p.x,p.z,y))return;
@@ -14399,7 +14703,7 @@ function psCatat(){if(psTetap())return;const p=pl.position,terbang=FLY||NG.air||
 function psPulihkan(){let s;try{s=JSON.parse(localStorage.getItem(PSK))}catch(e){}
  if(!s||s.a!==psNama()||![s.x,s.y,s.z,s.r,s.w].every(Number.isFinite))return;
  // wilayah berlevel hanya untuk progres yang memang sudah membukanya
- const di={x:s.x,z:s.z};if(diBln(di)){if(!RS.bl.v&&RS.lv<LVBULAN)return;if(!BLN.siap)bulanBangun()}else if(s.z<-1000&&!RS.langit&&RS.lv<LVL_)return;
+ const di={x:s.x,z:s.z};if(diBln(di)){if(!RS.bl.v&&RS.lv<LVBULAN)return;if(!BLN.siap)bulanBangun()}else if(diArn(di)){if(!RS.rs.v)return;arnBangun()}else if(s.z<-1000&&!RS.langit&&RS.lv<LVL_)return;
  // kendaraan yang sedang dipakai ikut dipindahkan, pemain berdiri di sampingnya
  const C=s.k===99?HELI:s.k?MOBIL[s.k-1]:null;let x=s.x,z=s.z,y=groundAt(x,z,s.y+.4);
  if(C&&y<.3){C.ob[2]=-99;const muat=!carTabrak(C,x,z,s.r);C.ob[2]=C.w;if(muat)C.taruh(x,z,s.r)}
@@ -18483,7 +18787,128 @@ Object.assign(window,{__gx:{GLX,GXS,GXT,GXR,gxData,gxMulai,gxSiapkan,gxLompat,gx
 {const f=ebSimpanLanjut;ebSimpanLanjut=function(){if(EB.gx)return;return f()}}
 
 /* =====================================================================
-   KOTA UTOPIA v2.69 — bagian A: letak, bangunan, langit, dan lalu lintas.
+   PERMAINAN ARUNALA v2.69 — jalan masuk, perahu, gamelan, dan empat kegiatan:
+     tala   : menirukan urutan nada lima pilar      panah : memanah balok es (ketuk layar)
+     luncur : papan luncur di antara cincin         konser: Malam Orkestra (tontonan)
+   Tidak ada yang bisa kalah. Selama kegiatan AGM.on, badan memakai kelas agm.
+   Orang dan ceritanya: h_zzzz_arunala.js.
+   ===================================================================== */
+const AGM={on:'',t:0,s:0,f:0,P:null,d:null};
+
+/* ---------- gamelan: bunyi dibuat sekali, lalu dipakai pada semua nada ---------- */
+const PELOG=[0,120,270,540,670,785,950],SLEND=[0,240,480,720,960],ARB={};
+function arBuf(k){if(ARB[k])return ARB[k];const sr=22050,D=k==='gong'?5.5:2.4,P=k==='gong'?[[1,1,1.1],[1.006,.7,1],[1.52,.35,1.8],[2.02,.3,1.7],[2.74,.14,3]]:[[1,1,2.3],[2.01,.16,3.4],[2.76,.3,5],[5.4,.13,11]],f0=k==='gong'?65.4:261.6,b=AC.createBuffer(1,sr*D|0,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++){const t=i/sr;let v=0;for(const[r,a,q]of P)v+=a*Math.sin(6.28318*f0*r*t)*Math.exp(-q*t);d[i]=v*.4*Math.min(1,t*(k==='gong'?40:400))*Math.min(1,(D-t)*6)}return ARB[k]=b}
+// c: cent dari nada dasar, w: waktu AudioContext, ke_: jalur bunyi (musik atau efek)
+function arNada(k,c,v=.3,w=0,ke_){if(!AC||AC.state!=='running')return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=arBuf(k);s.playbackRate.value=Math.pow(2,c/1200);g.gain.value=v;s.connect(g);g.connect(ke_||G_.ef);s.start(Math.max(AC.currentTime,w))}
+// lagu kota: 32 ketuk. Nada nem (6) diam sampai cerita Arunala selesai
+const ARLG=[2,3,5,3, 1,2,6,5, 3,5,6,5, 3,2,1,2, 6,5,3,5, 6,1,2,3, 5,6,5,3, 2,3,2,1];
+const ARMS={w:0,i:0};
+function arMusik(){if(!AC||AC.state!=='running')return;const n=AC.currentTime,L=.62;if(ARMS.w<n-.5)ARMS.w=n+.2;while(ARMS.w<n+.35){const i=ARMS.i++%32,q=ARLG[i],ada=q!==6||RS.rs.a>=7,J=G_.duck;if(i%16===0)arNada('gong',0,.5,ARMS.w,J);else if(i%8===4)arNada('gong',PELOG[4],.2,ARMS.w,J);if(ada){arNada('bilah',PELOG[q-1],.26,ARMS.w,J);[0,.5].forEach(u=>arNada('bilah',PELOG[(q-1+(u?2:0))%7]+1200,.07,ARMS.w+u*L,J))}ARMS.w+=L}}
+
+/* ---------- layar kegiatan ---------- */
+{const e=document.createElement('div');e.id='arg';e.innerHTML='<div id="arT"><b></b><span></span></div><button type="button" id="arX">Selesai ✕</button><div id="arB">'+[4,3,2,1,0].map(i=>`<button type="button" data-i="${i}" style="--c:#${ARNW5[i].toString(16).padStart(6,'0')}">${['🌕','⭐','💧','🌸','🍃'][i]}</button>`).join('')+'</div>';document.body.appendChild(e);
+ const s=document.createElement('style');s.textContent=`#arg{position:fixed;inset:0;z-index:5;display:none;color:#fff;font-family:Nunito,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}body.agm #arg{display:block}body.agm.kemudi #arg{pointer-events:none}
+#arT{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);background:rgba(20,18,60,.8);border:1px solid rgba(232,198,122,.6);border-radius:14px;padding:5px 16px;text-align:center;white-space:nowrap;pointer-events:none}#arT b{display:block;font-size:15px;color:#ffe2a0}#arT span{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+#arX{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));pointer-events:auto;min-height:44px;padding:0 15px;border-radius:22px;border:2px solid rgba(255,255,255,.4);background:rgba(20,18,60,.8);color:#fff;font:900 13px Nunito,sans-serif;cursor:pointer}
+#arB{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:none;justify-content:center;gap:12px}body.agm.tala #arB{display:flex}#arB button{width:68px;height:68px;border-radius:50%;border:3px solid var(--c);background:rgba(20,18,60,.82);font-size:27px;cursor:pointer;touch-action:manipulation;transition:transform .1s}#arB button.on{background:var(--c);transform:scale(1.14)}#arB.diam button{opacity:.6}
+${['#hud','#mm','#help','#prompt','.ibtn','#chat','#run','#jump','#talk','#axHud','#aksi','#ksBar'].map(q=>'body.agm '+q).join(',')}{display:none!important}body.agm:not(.kemudi) #toast{display:none}body.agm:not(.kemudi) #joy{display:none!important}
+@media (max-height:430px){#arT{padding:3px 12px}#arT b{font-size:13px}#arT span{font-size:12px}#arB button{width:58px;height:58px;font-size:23px}}`;document.head.appendChild(s);
+ $('arX').addEventListener('click',v=>{v.stopPropagation();AGM.on==='konser'?arKonserUsai():arUsai()});
+ e.addEventListener('pointerdown',v=>{if(AGM.on==='panah'&&v.target.id!=='arX')arBidik(v.clientX,v.clientY)});
+ $('arB').addEventListener('pointerdown',v=>{const b=v.target.closest('button');if(b){v.preventDefault();arTekan(+b.dataset.i)}});
+ addEventListener('keydown',v=>{if(AGM.on!=='tala'||v.repeat||dlgOpen)return;const i='12345'.indexOf(v.key);if(v.key&&i>=0)arTekan(4-i)})}
+const arTeks=(a,b)=>{const q=$('arT');if(q.firstChild.textContent!==a)q.firstChild.textContent=a;if(q.lastChild.textContent!==b)q.lastChild.textContent=b};
+const arSudut=k=>{const[x,z]=ARNL[k],d=Math.hypot(x,z);return{x:ARNC[0]+x,z:ARNC[1]+z,ux:-x/d,uz:-z/d}};// u: arah ke pusat kota
+
+function arGame(id){if(AGM.on||B||DRIVE||FLY||ACT)return;if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();
+ gelapkan(()=>{if(AGM.on||!diArn(pl.position))return;const p=pl.position;Object.assign(AGM,{on:id,t:0,s:0,f:0,P:[p.x,p.y,p.z,yaw],d:null});window.__terbang=()=>true;document.body.classList.add('agm');document.body.classList.toggle('kemudi',id==='luncur');document.body.classList.toggle('tala',id==='tala');vy=0;({tala:arTalaMulai,panah:arPanahMulai,luncur:arLuncurMulai,konser:arKonserMulai})[id]()},380)}
+function arTutup(){const P=AGM.P,o=AGM.on;if(PET_ON){const q=petObj();if(q){q.g.visible=true;if(q.lb)q.lb.visible=true;q.g.position.set(P[0]+1.5,0,P[2]+1)}}AGM.on='';window.__terbang=null;document.body.classList.remove('agm','kemudi','tala');vy=0;pl.visible=true;pl.position.set(P[0],0,P[2]);yaw=P[3];if(ARLU.g)ARLU.g.visible=false;ARLU.sem.forEach(c=>{c.visible=true});ARLU.sem=[];if(ARPN.g)ARPN.g.visible=false;ARN.sled&&(ARN.sled.visible=true);if(cam.fov!==60){cam.fov=60;cam.updateProjectionMatrix()}cam.position.set(P[0]+Math.sin(yaw)*9,5,P[2]+Math.cos(yaw)*9);return o}
+// lulus: langkah cerita yang diselesaikan, batas: skor minimal
+const ARL_={tala:{a:2,b:3,k:150,x:.12,n:'Kinanti · Taman Penala',ok:'"Telingamu bulat, tetapi pendengaranmu tajam! Sekarang temui <b>Durma</b> di Gelanggang Panah."',sat:'putaran'},panah:{a:3,b:10,k:150,x:.12,n:'Durma · Gelanggang Panah',ok:'"Bidikan bagus. Pecahan bunyinya terkumpul. <b>Nyai Senar</b> tahu dari mana HAMPA datang, tanyakan padanya."',sat:'poin'},luncur:{a:5,b:6,k:200,x:.16,n:'Gambuh · Peluncur Cincin',ok:'"Itu dia, nada <b>nem</b>! Kamu menangkapnya! Cepat bawa ke <b>Empu Wilaras</b> di Balai Gending!"',sat:'nada'}};
+function arUsai(){if(!AGM.on||AGM.f==='usai')return;AGM.f='usai';const sk=AGM.s;gelapkan(()=>{const id=arTutup(),L=ARL_[id];if(!L)return;const lama=RS.rs.sk[id]||0,rekor=sk>lama;if(rekor)RS.rs.sk[id]=sk;const lulus=sk>=L.b;
+  if(RS.rs.a===L.a&&lulus){arMaju(L.a);SFX.magic();return say(L.n,`Kamu mendapat <b>${sk} ${L.sat}</b>.<br>${L.ok}<br><b>${arHadiah(L.k,L.x)}</b>`,[{t:'Terima kasih! 🌟',p:1}])}
+  if(RS.rs.a===L.a)return say(L.n,`Kamu mendapat <b>${sk} ${L.sat}</b>. Butuh ${L.b} ${L.sat}. Sedikit lagi, coba sekali lagi, ya!`,[{t:'🔁 Coba lagi',p:1,f:()=>arGame(id)},{t:'Istirahat dulu'}]);
+  say(L.n,`Kamu mendapat <b>${sk} ${L.sat}</b>${rekor?'. <b>Rekor baru!</b> 🎉':`. Rekormu: ${RS.rs.sk[id]}.`}<br><b>${lulus?arHadiah(15):''}</b>`,[{t:'🔁 Main lagi',f:()=>arGame(id)},{t:'Sip!',p:1}]);rsave(true)},380)}
+
+/* ---------- Taman Penala ---------- */
+function arTalaMulai(){const q=arSudut('tala');pl.position.set(q.x+q.ux*1.5-q.uz*3.2,0,q.z+q.uz*1.5+q.ux*3.2);pl.rotation.y=Math.atan2(-q.ux,-q.uz);AGM.d={r:0,u:[],i:0,m:'jeda',w:1.2};SFX.click()}
+function arPilar(i,v=.5){const n=ARNN[i];if(n)n.k=1;arNada('bilah',SLEND[i],v);const b=$('arB').querySelector(`[data-i="${i}"]`);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),260);if(n)burst(n.x,n.h+1,n.z,8,ARNW5[i],3)}
+function arTekan(i){const d=AGM.d;if(AGM.on!=='tala'||!d||d.m!=='main'||dlgOpen)return;arPilar(i);if(d.u[d.i]===i){if(++d.i===d.u.length){AGM.s=d.r;d.m='jeda';d.w=1.3;SFX.coin();if(d.r>=6)d.m='tamat'}}else{SFX.fail();d.m='ulang';d.w=1.2}}
+function arTala(dt){const d=AGM.d;if((d.w-=dt)>0)return;$('arB').classList.toggle('diam',d.m!=='main');
+ if(d.m==='jeda'){d.r++;const n=d.r+2;d.u=[];while(d.u.length<n){const i=Math.random()*5|0;if(d.u[d.u.length-1]!==i)d.u.push(i)}d.m='contoh';d.i=0;d.w=.4}
+ else if(d.m==='ulang'){d.m='contoh';d.i=0;d.w=.5}
+ else if(d.m==='contoh'){if(d.i<d.u.length){arPilar(d.u[d.i++]);d.w=Math.max(.42,.72-d.r*.05)}else{d.m='main';d.i=0;$('arB').classList.remove('diam')}}
+ else if(d.m==='tamat')arUsai();
+ arTeks(`Putaran ${d.r}${RS.rs.a===2?' dari 3':''}`,d.m==='main'?`Giliranmu: ${d.i}/${d.u.length}`:d.m==='ulang'?'Hampir! Dengarkan lagi':'Dengar dan lihat urutannya');
+ if(RS.rs.a===2&&AGM.s>=3&&d.m==='contoh')arUsai()}
+
+/* ---------- Gelanggang Panah ---------- */
+const ARPN={g:null,L:[],A:[]},ARPW=[0xbfe8ff,0xffc94a,0xff5a5a];
+function arPanahMulai(){if(!ARPN.g){const G=ARPN.g=new THREE.Group();G.userData.nc=true;scene.add(G);for(let i=0;i<8;i++){const m=new THREE.Mesh(ebArnBatu(),new THREE.MeshPhongMaterial({color:0xffffff,specular:0xffffff,shininess:120,emissive:0x4488cc,emissiveIntensity:.5,flatShading:true}));m.userData.nc=true;const s=glowS(0xffffff,1,.6);s.userData.nc=true;G.add(m,s);ARPN.L.push({m,s})}
+  const ag=new THREE.CylinderGeometry(.035,.035,1.7,6);ag.rotateX(Math.PI/2);for(let i=0;i<5;i++){const m=new THREE.Mesh(ag,new THREE.MeshBasicMaterial({color:0xfff2c0})),s=glowS(0x9fe8ff,1.6,.9);m.add(s);m.visible=false;m.userData.nc=s.userData.nc=true;G.add(m);ARPN.A.push({m,u:1})}}
+ ARPN.g.visible=true;const q=arSudut('panah');ARPN.L.forEach((o,i)=>arSasaran(o,i*.4));ARPN.A.forEach(a=>{a.u=1;a.m.visible=false});pl.position.set(q.x-1.5,0,q.z+2.4);pl.rotation.y=-Math.PI/2;AGM.d={T:40,x:q.x,z:q.z};SFX.click()}
+function arSasaran(o,w){const r=Math.random();o.j=r<.68?0:r<.84?1:2;o.w=w;o.d=24+Math.random()*20;o.y=4.5+Math.random()*9;o.a=Math.random()*6.28;o.v=(.35+Math.random()*.5)*(o.j===1?1.5:1);o.r=o.j===1?1:1.5;o.kena=false;const c=ARPW[o.j];o.m.material.color.setHex(c);o.m.material.emissive.setHex(c);o.s.material.color.setHex(c)}
+const _arv=new THREE.Vector3();
+function arBidik(X,Y){const a=ARPN.A.find(q=>q.u>=1);if(!a||AGM.f==='usai'||dlgOpen)return;let b=null,bd=innerHeight*.13;ARPN.L.forEach(o=>{if(!o.m.visible||o.kena)return;_arv.copy(o.m.position).project(cam);const d=Math.hypot((_arv.x+1)/2*innerWidth-X,(1-_arv.y)/2*innerHeight-Y);if(d<bd){bd=d;b=o}});
+ a.o=b;a.u=0;a.p0=new THREE.Vector3(pl.position.x-.6,1.6,pl.position.z);if(b){b.kena=true;a.p1=b.m.position.clone()}else{_arv.set(X/innerWidth*2-1,1-Y/innerHeight*2,.5).unproject(cam).sub(cam.position).normalize();a.p1=cam.position.clone().addScaledVector(_arv,48)}a.m.visible=true;arNada('bilah',1900,.12)}
+function arPanah(dt,t){const d=AGM.d;d.T-=dt;ARPN.L.forEach(o=>{if((o.w-=dt)>0){o.m.visible=o.s.visible=false;return}o.a+=dt*o.v;if(!o.kena)o.m.position.set(d.x-o.d,o.y+Math.sin(o.a*1.7)*1.3,d.z+Math.sin(o.a)*(9+o.d*.32));o.m.visible=o.s.visible=true;o.m.scale.setScalar(o.r);o.m.rotation.set(t/900+o.a,t/1100,0);o.s.position.copy(o.m.position);o.s.scale.setScalar(o.r*4.4)});
+ ARPN.A.forEach(a=>{if(a.u>=1)return;a.u=Math.min(1,a.u+dt*3.6);if(a.o)a.p1.copy(a.o.m.position);a.m.position.lerpVectors(a.p0,a.p1,a.u);a.m.position.y+=Math.sin(a.u*Math.PI)*1.4;a.m.lookAt(a.p1);if(a.u>=1){a.m.visible=false;const o=a.o;if(o){const q=o.m.position,n=[1,3,-2][o.j];AGM.s=Math.max(0,AGM.s+n);burst(q.x,q.y,q.z,16,ARPW[o.j],7);floatTxt((n>0?'+':'')+n,n>0?'#ffe2a0':'#ff8a8a');n>0?arNada('bilah',SLEND[Math.random()*5|0]+(o.j?1200:0),.5):SFX.fail();arSasaran(o,.4+Math.random()*.7)}}});
+ arTeks(`🏹 ${AGM.s} poin`,`${Math.ceil(Math.max(0,d.T))} detik · es 1, emas 3, merah -2`);if(d.T<=0)arUsai()}
+
+/* ---------- Peluncur Cincin: cincin mengalir ke arah pemain ---------- */
+const ARLU={g:null,L:[],lt:[],sem:[]/* bagian kota yang disembunyikan sementara */},ARLP=260,ARLY=620;
+function arLuncurBangun(){if(ARLU.g)return;const G=ARLU.g=new THREE.Group(),r=ACAK(88),geo=ebArnBatu(),es=new THREE.MeshPhongMaterial({color:0xaeb8e6,specular:0xffffff,shininess:90,emissive:0x141a44,flatShading:true});G.userData.nc=true;G.position.set(ARNC[0],ARLY,ARNC[1]);G.rotation.y=Math.atan2(-ARNK.S.x,-ARNK.S.z)-.42;scene.add(G);
+ const n=HEMAT?110:GFX.r?170:340,o=new THREE.Object3D(),c=new THREE.Color();for(let k=0;k<2;k++){const im=new THREE.InstancedMesh(geo,es,n),q=ACAK(505);for(let i=0;i<n;i++){const s=.4+q()*q()*4.6,x=(q()-.5)*190;o.position.set(x,-13-q()*7-s*.6+Math.abs(x)*.03,-q()*ARLP);o.rotation.set(q()*6,q()*6,q()*6);o.scale.setScalar(s);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.setHSL(.09+q()*.55,.35,.72+q()*.2))}im.frustumCulled=false;im.userData.nc=true;G.add(im);ARLU.lt.push(im)}
+ const pt=new THREE.OctahedronGeometry(.85,0);for(let i=0;i<30;i++){const nd=i%5<2,m=new THREE.Mesh(nd?pt:geo,nd?new THREE.MeshBasicMaterial({color:0xffe08a,fog:false}):es);m.userData.nc=true;if(nd){const s=glowS(0xffc94a,6,.7);s.userData.nc=true;m.add(s)}G.add(m);ARLU.L.push({m,nd})}
+ ARLU.sl=arnSled();G.add(ARLU.sl)}
+function arLuncurTaruh(o,z){const d=AGM.d;o.x=(Math.random()-.5)*22;o.y=(Math.random()-.5)*11;if(!o.nd&&Math.random()<.35){o.x=d.x+(Math.random()-.5)*4;o.y=d.y+(Math.random()-.5)*3}o.z=z;o.r=o.nd?1:1+Math.random()*1.5;o.ok=true;o.m.visible=true;o.m.scale.setScalar(o.r)}
+function arLuncurMulai(){arLuncurBangun();AGM.d={T:45,x:0,y:0,vx:0,vy:0,j:0,ol:0};ARLU.g.visible=true;ARLU.L.forEach((o,i)=>arLuncurTaruh(o,-70-i*9));ARN.sled&&(ARN.sled.visible=false);SFX.magic();toastL('Kejar nadanya!',document.body.classList.contains('touch')?'Joystick untuk bergerak. Ambil cahaya emas, hindari es':'W A S D untuk bergerak. Ambil cahaya emas, hindari es')}
+function arLuncur(dt,t){const d=AGM.d,K=(...c)=>c.some(q=>keys[q]),ix=(K('KeyD','ArrowRight')?1:0)-(K('KeyA','ArrowLeft')?1:0)+jx,iy=(K('KeyW','ArrowUp')?1:0)-(K('KeyS','ArrowDown')?1:0)-jy,h=1-Math.exp(-dt*5);d.T-=dt;d.ol=Math.max(0,d.ol-dt);d.vx+=(Math.max(-1,Math.min(1,ix))*13-d.vx)*h;d.vy+=(Math.max(-1,Math.min(1,iy))*9-d.vy)*h;d.x=Math.max(-11,Math.min(11,d.x+d.vx*dt));d.y=Math.max(-5.5,Math.min(5.5,d.y+d.vy*dt));const v=d.ol>0?22:42+Math.min(14,(45-d.T)*.35);d.j+=v*dt;
+ ARLU.lt.forEach((m,k)=>m.position.z=(d.j%ARLP)-k*ARLP+60);
+ ARLU.L.forEach(o=>{o.z+=v*dt;o.m.position.set(o.x,o.y+(o.nd?Math.sin(t/300+o.x)*.3:0),o.z);o.m.rotation.set(o.nd?0:t/1300+o.x,t/(o.nd?500:1500),0);if(o.z>4)return arLuncurTaruh(o,-250-Math.random()*20);if(o.ok&&Math.abs(o.z)<1.6&&Math.hypot(o.x-d.x,o.y-d.y)<(o.nd?2.5:o.r*.8+.6)){o.ok=false;if(o.nd){o.m.visible=false;AGM.s++;arNada('bilah',SLEND[AGM.s%5]+(AGM.s%10>4?1200:0),.5);floatTxt('🎵 +1','#ffe2a0')}else{d.ol=.9;SFX.hit?SFX.hit():SFX.fail()}}});
+ const s=ARLU.sl,g=ol=>Math.sin(t/45)*ol*.35;s.position.set(d.x,d.y-1,0);s.rotation.set(d.vy*.03,Math.PI,-(-d.vx*.045+g(d.ol)));s.rotation.order='YXZ';ARLU.g.updateMatrixWorld();_arv.set(d.x,d.y-.85,0).applyMatrix4(ARLU.g.matrixWorld);pl.position.copy(_arv);pl.rotation.y=ARLU.g.rotation.y+Math.PI;
+ arTeks(`🎵 ${AGM.s} nada`,`${Math.ceil(Math.max(0,d.T))} detik${d.ol>0?' · Aduh, oleng!':''}`);if(d.T<=0)arUsai()}
+
+/* ---------- Malam Orkestra ---------- */
+const ARKW=['gambuh','kinanti','pocung','wilaras','senar','durma','sira'];// pemain orkestra, urut dari kiri
+const ARKL=[1,.5,2,.5,3,1, 5,.5,3,.5,2,1, 1,.5,3,.5,5,1, 6,2, 5,.5,6,.5,8,1, 6,.5,5,.5,3,1, 2,.5,3,.5,5,1, 6,1,8,1, 6,1,5,.5,3,.5, 1,3];// nada (8 = oktaf), panjang ketuk
+function arKonserMulai(){const[bx,bz]=arnB(...ARNL.balai);AGM.d={i:0,w:2.4,b:bx,z:bz,P:ARKW.map((k,i)=>{const n=KN[k],g=n.g,o=[g.position.x,g.position.z,g.rotation.y],a=Math.PI+(i-(ARKW.length-1)/2)*.3;g.position.set(bx+Math.sin(a)*9.6,.18,bz-4+Math.cos(a)*9.6);g.rotation.y=(a-Math.PI)*.5;if(n.lb)n.lb.visible=false;return[g,o,n]}),akhir:0};pl.position.set(bx+3.5,.18,bz+4);pl.rotation.y=Math.PI;arTeks('🎼 Malam Orkestra','Dua belas bilah, satu lagu')}
+function arKonser(dt,t){const d=AGM.d,T=AGM.t;ARN.cahaya=Math.min(1,T/9);if((d.w-=dt)<=0&&d.i<ARKL.length){const q=ARKL[d.i],l=ARKL[d.i+1],c=q===8?1200:PELOG[q-1];d.i+=2;d.w+=l*.62;arNada('bilah',c,.55);arNada('bilah',c+1200,.18);if(d.i%12===2){arNada('gong',0,.6);ARNI.forEach(m=>{if(m.n<0)m.k=1})}ARNI.forEach(m=>{if(m.n===(q-1)%12||m.n===(q+4)%12)m.k=1});if(q===6||q===8)burst(d.b,7,d.z,22,0xffd890,8);if(d.i>=ARKL.length)d.akhir=T+3.2}
+ d.P.forEach(([g,o,n],i)=>{g.position.y=.18+Math.abs(Math.sin(t/310+i))*.05;const l=n.l;if(l&&l[2]){l[2].rotation.x=-.75+Math.sin(t/155+i*1.3)*.4;l[3].rotation.x=-.75-Math.sin(t/155+i*1.3)*.4}});
+ if(d.akhir&&T>d.akhir)arKonserUsai()}
+function arKonserUsai(){if(AGM.f==='usai')return;AGM.f='usai';const d=AGM.d;gelapkan(()=>{d.P.forEach(([g,o,n])=>{g.position.set(o[0],0,o[1]);g.rotation.y=o[2];if(n.lb)n.lb.visible=true});arTutup();if(RS.rs.a!==6)return;arMaju(6);if(!RS.rs.n.includes('nem'))RS.rs.n.push('nem');SFX.magic();achCheck();
+  say('🎼 Nada nem kembali!',`Seluruh Arunala bernyanyi lagi, dan daun Pohon Nada menyala.<br>Empu Wilaras: "Satu nada pulang, sebelas masih menunggu. Kalau semua dunia bernyanyi lagi, <b>HAMPA</b> akan kalah oleh lagu."<br><b>${arHadiah(600,.4)}</b><br>Kamu sekarang <b>Sahabat Laras</b>.`,[{t:'Untuk semua dunia! 🌌',p:1}])},500)}
+
+/* ---------- kamera dan detak ---------- */
+function arKamera(dt,t){if(PET_ON){const o=petObj();if(o){o.g.visible=false;if(o.lb)o.lb.visible=false}}const d=AGM.d;let px,py,pz,lx,ly,lz;if(AGM.on==='tala'){const q=arSudut('tala');px=q.x+q.ux*13;pz=q.z+q.uz*13;py=5.2;lx=q.x-q.ux*7;lz=q.z-q.uz*7;ly=3.1}
+ else if(AGM.on==='panah'){px=d.x+7;pz=d.z;py=3.6;lx=d.x-30;lz=d.z;ly=8.4}
+ else if(AGM.on==='luncur'){ARN.G.children.forEach(c=>{if(c!==ARNS&&c.visible){c.visible=false;ARLU.sem.push(c)}});const M=ARLU.g.matrixWorld;_arv.set(d.x*.72,d.y*.7+1.6,10.5).applyMatrix4(M);px=_arv.x;py=_arv.y;pz=_arv.z;_arv.set(d.x*.8,d.y*.75+3.6,-20).applyMatrix4(M);lx=_arv.x;ly=_arv.y;lz=_arv.z}
+ else{const u=Math.min(1,AGM.t/30),a=-.7+u*1.4,r=27-13*Math.sin(u*Math.PI);hemi.intensity=.62-.3*ARN.cahaya;sun.intensity=.92-.62*ARN.cahaya;px=d.b+Math.sin(a)*r;pz=d.z+Math.cos(a)*r;py=4.2+9*u*u;lx=d.b;lz=d.z-4;ly=5+u*7}
+ cam.position.set(px,py,pz);cam.lookAt(lx,ly,lz);ARNS.position.copy(cam.position)}
+{const f=konserTick;konserTick=function(dt,t){f(dt,t);const p=pl.position,di=diArn(p);
+ if(di&&!RS.rs.v&&started){RS.rs.v=1;if(!RS.tp.includes('arunala'))RS.tp.push('arunala');rsave(true)}
+ if(AGM.on&&!di&&AGM.on!=='luncur'){arTutup();return}
+ if(di&&started&&!B&&AGM.on!=='tala'&&AGM.on!=='konser')arMusik();
+ if(di&&AGM.on!=='konser'){const k=RS.rs.a>=7?.22:0;ARN.cahaya+=(k-ARN.cahaya)*Math.min(1,dt*.8)}
+ if(AGM.on&&AGM.f!=='usai'&&!dlgOpen&&!PANEL){const h=Math.min(dt,.05);AGM.t+=h;vy=0;({tala:arTala,panah:arPanah,luncur:arLuncur,konser:arKonser})[AGM.on](h,t)}
+ if(started&&playing&&RS.rsBaru!==1&&!EB.on){RS.rsBaru=1;rsave();if(RS.intro)POPS.push(()=>say('🪐 BARU! Kota elf di Saturnus','Di celah cincin <b>Saturnus</b> ada kota kristal <b>Arunala</b>, rumah bangsa elf <b>Laras</b>. Satu nada lagunya hilang, dan mereka butuh bantuanmu!<br>Terbuka untuk <b>semua level</b>. Bisa juga didatangi dengan kapal Nusantara lewat <b>Jelajah Galaksi</b>.',[{t:'🌙 Naik Perahu Cincin sekarang',p:1,f:()=>arnTiba()},{t:'Nanti saja'}]))}}}
+{const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);if(AGM.on)arKamera(dt,t)}}
+{const f=rpgBusyF;rpgBusyF=function(){return f()||!!AGM.on}}
+{const f=rpgNearF;rpgNearF=function(p){if(AGM.on){near=null;return}f(p)}}
+ACH.push(['nem','Sahabat Laras','🎼','Kembalikan nada nem ke Arunala',()=>RS.rs.a>=7]);
+
+/* ---------- datang dan pergi ---------- */
+// dipakai dari Jelajah Galaksi, Stasiun Utopia, atau daratan mana pun
+function arnTiba(){if(B||DRIVE||FLY||ACT||AGM.on)return toast('Belum bisa berangkat','Selesaikan dulu yang sedang berjalan');if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();SFX.magic();
+ gelapkan(()=>{if(EB.on){if(EB.gx)gxLepas();ebBersih();EB.on=false;document.body.classList.remove('ebm')}KI.on=window.__diKapal=false;pl.visible=true;arnBangun();const[x,z]=arnB(0,103),p=pl.position;p.set(x,0,z);pl.rotation.y=Math.PI;yaw=0;pitch=.2;vy=0;cam.position.set(x,5,z+9);if(PET_ON){const o=petObj();o&&o.g.position.set(x+1.6,0,z+1)}window.__mpSend&&window.__mpSend(true);toast('🪐 Arunala','Kota bangsa Laras di cincin Saturnus')},500)}
+function arPerahu(){const n='Juru Mudi Pangkur · Perahu Cincin',L=[{t:'🏠 Pulang ke Pilar Mas',f:()=>arBerangkat(()=>tpPergi(TP[0]))}];if(KI.siap&&KI.G)L.push({t:'🛳️ Ke geladak Nusantara',f:()=>arBerangkat(()=>kiMuat(...KIB.muncul,Math.PI/2))});say(n,'"Perahu Cincin berlayar di atas cahaya. Duduk yang manis, sebentar saja sudah sampai. Mau ke mana, Telinga Bulat?"<br><small>Kamu bisa kembali ke sini kapan saja lewat 🔷 Batu Teleport.</small>',[...L,{t:'Masih betah di sini',p:1}])}
+function arBerangkat(f){const b=ARN.perahu;if(!b)return f();b.userData.pakai=1;SFX.magic();let k=0;const T=setInterval(()=>{k+=.04;b.position.y=2.6+k*k*9;b.rotation.x=-k*.2;if(k>1.2){clearInterval(T);gelapkan(()=>{b.userData.pakai=0;b.rotation.x=0;f()},420)}},33)}
+BNO.push({name:'Perahu Cincin',verb:'Naik ',btn:'BERANGKAT',x:ARNC[0]+ARNL.dermaga[0],z:ARNC[1]+ARNL.dermaga[1]-2,r:4,ada:()=>!AGM.on,talk:arPerahu});
+{const f=gxUI;gxUI=function(){f();if(GLX.aksi||GLX.run||GLX.sandar||EB.diam||EB.kalah||GLX.sis!=='surya')return;const s=GLX.pl.find(q=>q.userData.o&&q.userData.o.id==='saturnus');if(!s||s.position.distanceTo(EB.p)>s.userData.o.r*2.6+2500)return;GLX.aksi=arnTiba;const a=$('gxAk');a.textContent='🪐 MENDARAT DI ARUNALA';a.classList.remove('biru')}}
+Object.assign(window.__arn,{AGM,arGame,arnTiba,arTekan,arBidik,ARPN,ARLU,arMaju,KN,RS:()=>RS,arUsai,arPerahu});
+
+/* =====================================================================
+   KOTA UTOPIA v2.70 — bagian A: letak, bangunan, langit, dan lalu lintas.
    Kota di dalam Stasiun Utopia, wilayah sendiri dengan pusat UTC, dibangun saat pertama kali dimasuki (utBangun).
    Jarak dari pusat (m), semua lingkaran sepusat:
      0-15 Menara Harmoni · 16,5-22,5 kolam dengan enam jembatan · 28 dua belas batu nada · 42-50 jalan dalam
@@ -18561,7 +18986,7 @@ function utBangun(){if(UT.siap)return;UT.siap=true;const t0=performance.now(),G=
  const pasang=(K,x,z,d,by=true)=>{const g=K.jadi(by);G.add(g);g.traverse(o=>{o.userData.nc=true;if(o.material===tataM.kbh){o.renderOrder=3;o.castShadow=false}if(o.material===tataM.sinar)o.castShadow=false});if(GFX.r)g.traverse(o=>o.castShadow=false);UT.area.push({g,x:UTC[0]+x,z:UTC[1]+z,d});return g};
  const jr=[0,1,2,3,4,5].map(i=>i*Math.PI/3);
  /* lantai: gelang batu putih, taman, dan dua jalan lingkar */
- {const K=AK(0,0);cincinB(K,'paving',0,16.4,0,A2,.06,0xf2eee6,2.4,48);[[9.4,9.9,0xffd88a],[14.8,15.2,0x7fe8ff]].forEach(([a,b,c])=>cincinB(K,'sinar',a,b,0,A2,.085,c,2.4,60));cincinB(K,'paving',22.6,42,0,A2,.045,0xe9e4da,2.4,66);cincinB(K,'aspal',42,50,0,A2,.06,0xc8d6ee,5,72);cincinB(K,'paving',50,92,0,A2,.045,0xdcdfe6,2.4,84);cincinB(K,'aspal',92,100,0,A2,.06,0xc8d6ee,5,96);cincinB(K,'paving',100,UTRB+2,0,A2,.045,0xe6e2da,2.4,108);[[42.1,42.35],[49.65,49.9],[92.1,92.4],[99.6,99.9]].forEach(([a,b])=>cincinB(K,'sinar',a,b,0,A2,.082,0x7fe8ff,2,96));[[46,32],[96,64]].forEach(([R_,n])=>{for(let i=0;i<n;i++){const a=i/n*A2;K.geo('sinar',_kbs,0xffffff,Math.sin(a)*R_,.085,Math.cos(a)*R_,.18,.02,3,0,a+Math.PI/2)}});
+ {const K=AK(0,0);cincinB(K,'paving',0,16.4,0,A2,.06,0xf2eee6,2.4,48);[[9.4,9.9,0xffd88a],[14.8,15.2,0x7fe8ff]].forEach(([a,b,c])=>cincinB(K,'sinar',a,b,0,A2,.085,c,2.4,60));cincinB(K,'paving',22.6,42,0,A2,.045,0xe9e4da,2.4,66);cincinB(K,'aspal',42,50,0,A2,.06,0xc8d6ee,5,72);cincinB(K,'paving',50,92,0,A2,.045,0xdcdfe6,2.4,84);cincinB(K,'aspal',92,100,0,A2,.06,0xc8d6ee,5,96);cincinB(K,'paving',100,UTRB+2,0,A2,.045,0xe6e2da,2.4,108);[[42.1,42.35],[49.65,49.9],[92.1,92.4],[99.6,99.9]].forEach(([a,b])=>cincinB(K,'sinar',a,b,0,A2,.082,0x7fe8ff,2,96));[[46,32],[96,64]].forEach(([R_,n])=>{for(let i=0;i<n;i++){const a=(i+.5)/n*A2;if(Math.abs(Math.sin(a*3))*R_<20)continue;K.geo('sinar',_kbs,0xffffff,Math.sin(a)*R_,.085,Math.cos(a)*R_,.18,.02,3,0,a+Math.PI/2)}});
   jr.forEach((a,i)=>{const P=(u,r)=>[Math.sin(a)*r+Math.cos(a)*u,.07,Math.cos(a)*r-Math.sin(a)*u];K.muka('paving',[P(-5,UTRB),P(5,UTRB),P(5,22.6),P(-5,22.6)],0xfffaf0,3.6);[-1,1].forEach(s=>{const u=s*4.8,c=Math.cos(a),q=Math.sin(a),m=80;K.geo('sinar',_kbs,0xffd88a,q*m+c*u,.1,c*m-q*u,.16,.03,116,0,a)});
    /* jembatan di atas kolam */const[x,z]=utP(a,19.6);boxB(K,x,.02,z,6.6,.24,8.6,0xfffaf0,a,.06);[-1,1].forEach(s=>{const[p,q]=[x+Math.cos(a)*s*3.1,z-Math.sin(a)*s*3.1];K.geo('polos',_kbs,0xffffff,p,.62,q,.18,.12,8.2,0,a);K.geo('sinar',_kbs,0x7fe8ff,p,.52,q,.1,.06,8.2,0,a);for(let k=-2;k<=2;k++){const[e,f]=utP(a,k*1.9);K.B(p+e,.32,q+f,.12,.6,.12,0xffffff,a)}})
    for(let h=0;h<2;h++){const e=a+(h?-1:1)*Math.PI/6*1.02,v=.19;cincinB(K,'rumput',33,40,e-v,e+v,.07,0xd2f0c4,2.6);cincinB(K,'rumput',126,133,a+(h?-1:1)*.1+(h?-.36:0),a+(h?-1:1)*.1+(h?0:.36),.07,0xd2f0c4,2.6)}});
@@ -18615,7 +19040,7 @@ function utLangit(dt,t,p){const di=diUt(p);UT.G.visible=di&&UT.siap;if(!di){if(u
 {const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);utLangit(dt,t,p)}}
 
 /* =====================================================================
-   KOTA UTOPIA v2.69 — bagian B: warga, obrolan, kegiatan, pintu masuk, peta kecil, dan detak.
+   KOTA UTOPIA v2.70 — bagian B: warga, obrolan, kegiatan, pintu masuk, peta kecil, dan detak.
      UTW        delapan belas duta bangsa: tokoh, sapaan, cerita (karangan), dan fakta (nyata). Keduanya selalu diberi tanda.
      UTS_ORG    petugas di enam gedung layanan
      UT.org     semua tokoh yang tampak: duta, petugas, pejalan (jalur j), dan yang mengobrol
@@ -18632,8 +19057,8 @@ const UTW={
  krikil:['Cek','Pedagang garam Krikil','Tawar! Ayo tawar! Tidak seru kalau tidak ditawar. Kamu boleh menang sekali, aku menang sekali.','Saudara kembarku, <b>Cok</b>, menjaga Pasar Garam di rumah. Kalau aku bilang lima, dia bilang enam. Jadi harganya selalu lima setengah.','Ceres adalah benda terbesar di <b>Sabuk Asteroid</b>. Bintik terangnya ternyata endapan <b>garam</b> dari air asin di bawah permukaan.'],
  gemuruh:['Lindu','Penabuh genderang Gemuruh','<em>(berbisik sangat pelan)</em> …halo. Maaf, aku harus berbisik. Kalau aku berbicara biasa, jendela kota ini bergetar.','Badan kami besar, maka suara kami harus lembut. Di <b>Balai Guntur</b>, anak Gemuruh belajar berbisik sebelum belajar berjalan.','Jupiter <b>tidak punya permukaan padat</b>. Beratnya lebih dari dua kali berat semua planet lain di Tata Surya digabungkan.'],
  pendar:['Kelip','Penutur cahaya Pendar','<em>(biru, biru, kuning)</em><br><small>Papan penerjemah: "Teman baru! Warna bajumu enak dibaca."</small>','<em>(hijau pelan, lalu ungu)</em><br><small>Papan penerjemah: "Di bawah es selalu gelap, jadi kami belajar berbicara dengan cahaya. Marah itu jingga. Rindu itu ungu."</small>','Ada bukti kuat bahwa di bawah es Europa, bulan Jupiter, terdapat <b>lautan</b>. Wahana <b>Europa Clipper</b> berangkat tahun 2024 untuk menelitinya.'],
- laras:['Sira','Penjaga nada Laras','Selamat datang. Dengarkan sebentar… cincin Saturnus sedang bernyanyi. Kamu juga mendengarnya?','Bangsa Laras merawat menara-menara di <b>Arunala</b>. Setiap menara punya satu nada. Kalau satu saja diam, seluruh kota ikut mencarinya.','Cincin Saturnus terbuat dari potongan <b>es dan batu</b>, dari sebesar butiran sampai sebesar rumah atau lebih.'],
- jingga:['Kapten Jingga','Pelaut Laras Jingga','Ahoi! Kapal ini pernah menyeberangi danau yang tidak ada airnya. Tebak danau apa!','Dulu keluargaku pindah dari Saturnus ke Titan karena suka kabut jingga. Sekarang kami pelaut, tetapi tetap pulang untuk pesta panen nada.','Titan, bulan Saturnus, punya <b>danau dan hujan dari metana cair</b>, bukan air. Wahana Huygens mendarat di sana tahun 2005.'],
+ laras:['Tari','Penjaga nada Laras','Selamat datang. Dengarkan sebentar… cincin Saturnus sedang bernyanyi. Kamu juga mendengarnya?','Bangsa Laras merawat menara-menara di <b>Arunala</b>. Setiap menara punya satu nada. Kalau satu saja diam, seluruh kota ikut mencarinya.','Cincin Saturnus terbuat dari potongan <b>es dan batu</b>, dari sebesar butiran sampai sebesar rumah atau lebih.'],
+ jingga:['Juru Layar Senja','Pelaut Laras Jingga','Ahoi! Kapal ini pernah menyeberangi danau yang tidak ada airnya. Tebak danau apa!','Dulu keluargaku pindah dari Saturnus ke Titan karena suka kabut jingga. Sekarang kami pelaut, tetapi tetap pulang untuk pesta panen nada.','Titan, bulan Saturnus, punya <b>danau dan hujan dari metana cair</b>, bukan air. Wahana Huygens mendarat di sana tahun 2005.'],
  intara:['Rintik','Penjaga dua musim Intara','Sebelah kiriku musim panas, sebelah kananku musim dingin. Kamu pilih yang mana? Aku suka berdiri di tengah.','Di <b>Taman Dua Musim</b>, saudara yang lahir di musim terang dan musim gelap baru bertemu setelah puluhan tahun. Pestanya meriah sekali!','Uranus berputar sambil <b>rebah</b>, miring sekitar 98 derajat. Dekat kutubnya, musim gelap bisa berlangsung sekitar 21 tahun.'],
  tirta:['Balik','Pengelana Tirta','Sampai jumpa! Eh, maksudku, selamat datang. Bangsaku berpamitan waktu datang, supaya waktu pulang tidak perlu sedih.<br><b>"Utopia di datang selamat!"</b> <small>(baca dari belakang)</small>','Di <b>Arus Balik</b>, semua dilakukan dari belakang. Makan penutup dulu, baru nasi. Ibuku bilang: "Dulu tersenyum, bahagia baru."','Triton mengelilingi Neptunus dengan arah <b>berlawanan</b> dari putaran planetnya. Tidak ada bulan besar lain di Tata Surya yang seperti itu.'],
  halimun:['Upi','Penjaga api hangat Halimun','Duduklah! Kursi yang kosong itu memang untuk kamu. Kami selalu menyiapkan satu kursi dan satu minuman hangat untuk tamu.','Di <b>Kampung Hati</b> hanya ada satu nama di buku tamu: <b>New Horizons, 2015</b>. Dia lewat sebentar sekali, tetapi kami masih membicarakannya.','Wahana <b>New Horizons</b> melewati Pluto pada Juli 2015 dan memotret dataran es besar yang <b>berbentuk hati</b>.'],
@@ -18645,15 +19070,17 @@ const UTW={
 const UTRG={lumora:'lumora',kroma:'kroma',sayap:'sayap',fajar:'fajar'};// bangsa yang juga ada di Jelajah Galaksi
 
 /* ---------- membuat tokoh: 14 bangsa dari e_model_ras.js, sisanya manusia, robot, dan elf sederhana ---------- */
-const utElf=(j,v)=>{const g=human({shirt:j?[0xff9a3c,0xc4692e,0xffc46b][v]:[0xdcebff,0x9fc0f0,0xf0e2c0][v],sleeve:j?0xfff0d8:0xf4f8ff,pants:j?0x6a4020:0x8fa8d8,hair:j?0x8a3f1a:[0xeef4ff,0xf2dca0,0xc8d8f0][v],skin:j?0xd8a27a:0xf2dcc8}),E=new THREE.ConeGeometry(.075,.4,8),M=new THREE.MeshLambertMaterial({color:j?0xd8a27a:0xf2dcc8}),K=new THREE.MeshPhongMaterial({color:j?0xffd08a:0xe8f0ff,shininess:120}),J=new THREE.Mesh(new THREE.CylinderGeometry(.27,.5,1.05,14,1,true),new THREE.MeshLambertMaterial({color:j?0xe07a2a:0xb8d0f8,side:THREE.DoubleSide}));J.position.set(0,.74,0);g.add(J);[-1,1].forEach(s=>{const e=new THREE.Mesh(E,M);e.position.set(s*.38,2.12,-.02);e.rotation.z=-s*1.15;g.add(e)});const m=new THREE.Mesh(new THREE.TorusGeometry(.3,.028,6,24),K);m.position.y=2.2;m.rotation.x=Math.PI/2-.12;g.add(m);g.scale.set(1.02,1.2,1.02);return g};
-const UTBJ=[[0x3b82f6,0x1f2937,0x2b1d14],[0xf59e0b,0x334155,0x111827],[0xec4899,0x4c1d95,0x5b3a1e]];
+// manusia dan elf Laras memakai badan warga (hf_npc.js, he_ras.js): nama catatan WRG dan warna baju per ragam
+const UTWG={manusia:[['Teh Nisa',{shirt:0x2f7fd8,pants:0x1f2937,hair:0x1c1410,skin:0xe0b28a}],['Pak Hendra',{shirt:0xf59e0b,pants:0x334155,hair:0x111827,skin:0xc98d62,hat:0x1d4ed8}],['Kak Sinta',{shirt:0x0f766e,pants:0x1e293b,hair:0x1c1410,skin:0xf0c9a0}]],
+ laras:[['Pemetik Buah Bening',{shirt:0xc9b4f0,pants:0x8a76c0,skin:0xf6ddd2,s:1.12}],['Penjaga Menara',{shirt:0x9fc0f0,pants:0x3a4f8f,skin:0xf6ddd2,s:1.14}],['Pembuat Gong',{shirt:0xe0c48a,pants:0x5a4320,skin:0xf6ddd2,s:1.14}]],
+ jingga:[['Kapten Jingga',{shirt:0xd8782e,pants:0x5a2a14,hair:0x3a1f1a,skin:0xf0c9a0,s:1.12}],['Durma',{shirt:0xc4692e,pants:0x4a2a18,skin:0xf0c9a0,s:1.14}],['Laras Penenun',{shirt:0xffb46a,pants:0x8a4a20,skin:0xf0c9a0,s:1.12}]]};
 function utTokoh(id,v=0){let g,u;if(RASM[id]){g=rasBuat(id,{v,tunda:true});return g}
  if(id==='robot'){g=robotBuat(['pelayan','kurir','medis'][v%3]);u=g.userData;u.h=u.h||1.7;const f=u.gerak;u.gerak=(t,j)=>{if(f)f(t,j);g.position.y=.12+Math.sin(t/420+v)*.07}}
- else{g=id==='laras'||id==='jingga'?utElf(id==='jingga',v%3):human({shirt:UTBJ[v%3][0],pants:UTBJ[v%3][1],hair:UTBJ[v%3][2],sleeve:UTBJ[v%3][0]});u=g.userData;u.h=2.45;const l=u.limbs;u.gerak=(t,j=0,c=0)=>{animLimbs(l,Math.sin(t/135)*.62*j);if(c&&j<.1){l[3].rotation.x=-1.5+Math.sin(t/170)*.35;l[2].rotation.x=-.3+Math.sin(t/260)*.2}}}
+ else{const[nm,lk]=UTWG[id][v%3];g=human(lk);const W=rinciWarga(g,nm,lk,null);if(W)WG.push(W);u=g.userData;u.h=2.45;const l=u.limbs;u.gerak=(t,j=0,c=0)=>{animLimbs(l,Math.sin(t/135)*.62*j);if(c&&j<.1){l[3].rotation.x=-1.5+Math.sin(t/170)*.35;l[2].rotation.x=-.3+Math.sin(t/260)*.2}}}
  g.traverse(o=>o.userData.nc=true);return g}
 
 /* ---------- petugas gedung ---------- */
-const UTPT={pasar:['krikil','Uyah','Penjual semua rasa',1],dewan:['manusia','UTARI','Pemandu Utopia',2],akademi:['tambra','Nini Arang','Guru besar',1],panggung:['laras','Nyai Senar','Pemimpin gamelan',2],museum:['halimun','Eyang Salju','Penjaga cerita',2],wisma:['robot','PELITA','Pelayan Wisma Rasi',0]};
+const UTPT={pasar:['krikil','Uyah','Penjual semua rasa',1],dewan:['manusia','UTARI','Pemandu Utopia',2],akademi:['tambra','Nini Arang','Guru besar',1],panggung:['laras','Empu Gending','Pemimpin gamelan',2],museum:['halimun','Eyang Salju','Penjaga cerita',2],wisma:['robot','PELITA','Pelayan Wisma Rasi',0]};
 UT.org=[];UT.wargaSiap=false;
 const utPaspor=()=>{const D=gxData();return D.paspor||(D.paspor={})},utCap=()=>UTB.filter(b=>utPaspor()[b.id]).length;
 function utWarga(){if(UT.wargaSiap)return;UT.wargaSiap=true;
@@ -18691,7 +19118,7 @@ const UTGD={
  pasar(){const m=()=>say('🛒 Pasar Semesta',`<b>Uyah:</b> Semua rasa ada, asal jangan minta yang tidak asin!<br>🪙 Koinmu: <b>${RS.koin}</b>`,[...UTMK.map(it=>({t:`${it.n} · ${hargaJ(it)}`,f:()=>jajan(it,'🛒 Pasar Semesta',', masih hangat dari dapur antarplanet!',m)})),{t:'Lihat-lihat dulu',p:1}]);m()},
  dewan(){const D=gxData();say('🕊️ Balai Dewan Bangsa',`<b>UTARI:</b> Di balai ini ada delapan belas kursi. Semuanya sama tinggi, dan yang paling kecil boleh berbicara lebih dulu.<br><br>Kamu sudah mengenal <b>${utCap()} dari 18</b> bangsa.${D.damai?'<br>🎉 Bangsa Lumora, Kroma, Sayapura, dan Nox Fajar sudah bersatu berkat kamu.':''}`,[{t:'📘 Paspor Utopia',f:utBukaPaspor,p:1},{t:'🗺️ Isi kota ini apa saja?',f:utPanduan},{t:'Terima kasih'}])},
  akademi(){say('📚 Akademi Bintang','<b>Nini Arang:</b> Duduk yang tegak, Nak. Pertanyaannya mudah kalau kamu mau mendengar cerita para duta.',[{t:'Mulai kuis',f:utKuis,p:1},{t:'Nanti dulu'}])},
- panggung(){say('🎶 Panggung Harmoni','<b>Nyai Senar:</b> Dua belas dunia, dua belas nada. Kalau dimainkan bersama, tidak ada yang sumbang.<br><small>🔬 Fakta: gamelan mengenal tangga nada <b>slendro</b> (5 nada) dan <b>pelog</b> (7 nada). Musik gamelan Jawa ikut terbang di Piringan Emas Voyager sejak 1977.</small>',[{t:'🎵 Mainkan Lagu Dua Belas Nada',f:utLagu,p:1},{t:'Dengarkan nanti'}])},
+ panggung(){say('🎶 Panggung Harmoni','<b>Empu Gending:</b> Dua belas dunia, dua belas nada. Kalau dimainkan bersama, tidak ada yang sumbang.<br><small>🔬 Fakta: gamelan mengenal tangga nada <b>slendro</b> (5 nada) dan <b>pelog</b> (7 nada). Musik gamelan Jawa ikut terbang di Piringan Emas Voyager sejak 1977.</small>',[{t:'🎵 Mainkan Lagu Dua Belas Nada',f:utLagu,p:1},{t:'Dengarkan nanti'}])},
  museum(){say('🏛️ Museum Jejak Bangsa','<b>Eyang Salju:</b> Di luar kamu mendengar cerita. Di dalam sini kamu menemukan <b>fakta</b>. Dua-duanya berharga, asal jangan tertukar.',[{t:'Lihat pameran planet 🔭',f:()=>utPlanet(0),p:1},{t:'Lain kali'}])},
  wisma(){say('🛏️ Wisma Rasi','<b>PELITA:</b> Ada kasur biasa, kasur air, kasur pasir, dan sarang. Semua tamu tidur gratis.',[{t:'😴 Istirahat (energi penuh)',f:restInn,p:1},{t:'Belum mengantuk'}])}};
 function utPanduan(){say('🗺️ Kota Utopia','🗼 <b>Menara Harmoni</b> di tengah, dikelilingi <b>dua belas batu nada</b>. Injak semuanya!<br>🏙️ Enam gedung: Pasar, Balai Dewan, Akademi, Panggung, Museum, dan Wisma.<br>🏠 Delapan belas <b>Rumah Bangsa</b> di tepi kota. Temui dutanya untuk mengisi <b>Paspor Utopia</b>.<br>⚓ <b>Dermaga</b> di ujung selatan untuk kembali ke kapal.',[{t:'Ayo jalan-jalan! 🚶',p:1},{t:'📘 Paspor',f:utBukaPaspor}])}
@@ -18713,11 +19140,12 @@ function utOrangTick(dt,t,p){const jh=GFX.r||HEMAT?48:GFX.g?95:74;let bg=null,db
   q.g.position.x=q.x;q.g.position.z=q.z;q.g.rotation.y=q.r_+(q.tari>0?Math.sin(t/240+q.ph)*.5:0);q.g.position.y=q.tari>0?Math.abs(Math.sin(t/190+q.ph))*.28:0;
   const bc=q.bc>0?1:q.ob!==undefined&&Math.floor(t/3200+q.ob)%3===0?.8:0;if(d<jh*.8)u.gerak&&u.gerak(t+q.ph,jln,bc);
   if(q.lb){q.lb.visible=d<26;if(q.mk){q.mk.position.y=q.mkY+Math.sin(t/300)*.12}}
-  if(!q.n&&d<dw){dw=d;utWrg.q=q;utWrg.x=q.x;utWrg.z=q.z}}
+  if(q.n&&d<(q.id==='gemuruh'?4.8:4.4))dw=-1;/* duta dan petugas didahulukan */if(!q.n&&d<dw){dw=d;utWrg.q=q;utWrg.x=q.x;utWrg.z=q.z}}
+ if(dw<0){utWrg.q=null;utWrg.x=1e6}
  if(bg){const q=bg;if(!q.g){q.g=utTokoh(q.id,q.v);q.g.position.set(q.x,0,q.z);UT.G.add(q.g);const h=q.g.userData.h||2.4;if(q.n){q.lb=label(q.n,q.r,2.6);q.lb.position.set(0,h+.55,0);q.lb.userData.nc=true;q.g.add(q.lb);const s=q.g.scale;q.lb.scale.x/=s.x;q.lb.scale.y/=s.y;if(q.duta){q.mk=markSprite();q.mkY=(h+1.5);q.mk.userData.nc=true;q.g.add(q.mk);utTanda(q)}}}
   if(q.g.userData.isi){monIsi(q.g,false,true);q.g.traverse(o=>o.userData.nc=true)}}else if(rc){monIsi(...rc)}}
 let utAt=0;
-function utTick(dt,t){const p=pl.position,di=diUt(p)&&started;if(di&&!UT.siap)utBangun();if(di&&!UT.wargaSiap)utWarga();const on=di&&UT.siap;if(on!==UT.on){UT.on=on;if(!on){utNada.clear();ARAH.T=0;ARAH.ganti=true}else UT.org.forEach(utTanda)}if(!on)return;
+function utTick(dt,t){const p=pl.position,di=diUt(p)&&started;if(di&&!UT.siap)utBangun();if(di&&!UT.wargaSiap)utWarga();const on=di&&UT.siap;if(on!==UT.on){UT.on=on;if(!on){utNada.clear();ARAH.T=0;ARAH.ganti=true}else{UT.org.forEach(utTanda);gxData().kota=1}}if(!on)return;
  for(const f of UT.gerak)f(dt,t);utPadTick(dt,p);utOrangTick(dt,t,p);if((utAt-=dt)<=0){utAt=.3;const k=GFX.r?.72:1;UT.area.forEach(A=>A.g.visible=Math.hypot(A.x-p.x,A.z-p.z)<A.d*k)}}
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);utTick(Math.min(dt,.1),t)}}
 {const f=tujuan;tujuan=function(){return diUt(pl.position)?null:f()}}
@@ -18728,13 +19156,16 @@ const b_=b=>utP(b.a,105.2);
 /* ---------- masuk dan keluar ---------- */
 function utTaruh(x,z,yw){const p=pl.position;p.set(UTC[0]+x,0,UTC[1]+z);vy=0;yaw=yw;pl.rotation.y=yw+Math.PI;pl.visible=true;if(PET_ON){const o=petObj();if(o)o.g.position.set(p.x+1.5,0,p.z+1)}cam.position.set(p.x+Math.sin(yw)*9,5,p.z+Math.cos(yw)*9);window.__mpSend&&window.__mpSend(true)}
 function utMasuk(){if(!EB.on||GLX.sandar!==2||pdL)return;const D=gxData(),baru=!D.kota;SFX.magic();
- gelapkan(()=>{ebBersih();gxLepas();EB.on=false;EB.sinema=null;EB.diam=false;document.body.classList.remove('ebm','gxm');KI.on=window.__diKapal=false;if(KI.gun>=0)KI.gun=-1;D.sis='utopia';D.kota=1;utBangun();utTaruh(0,119,0);if(typeof lepasTombol==='function')lepasTombol();rsave(true);
+ gelapkan(()=>{ebBersih();gxLepas();EB.on=false;EB.sinema=null;EB.diam=false;document.body.classList.remove('ebm','gxm');KI.on=window.__diKapal=false;if(KI.gun>=0)KI.gun=-1;D.sis='utopia';utBangun();utTaruh(0,119,0);if(typeof lepasTombol==='function')lepasTombol();rsave(true);
   if(baru)setTimeout(()=>{if(diUt(pl.position)&&!dlgOpen)say('🏙️ Selamat datang di Kota Utopia',`<b>UTARI:</b> Inilah kota di dalam stasiun. Di sini tinggal <b>delapan belas bangsa</b>, dari Merkurius sampai Proxima, dan semuanya bertetangga.<br><br>Ini <b>Paspor Utopia</b> untukmu. Setiap bangsa punya rumah di tepi kota. Kunjungi dan sapa duta mereka, lalu kumpulkan 18 cap!`,[{t:'Ayo jelajahi! 🚶',p:1},{t:'🗺️ Isi kota ini apa saja?',f:utPanduan}])},900);else toast('🏙️ Kota Utopia','Selamat datang kembali')},600)}
 // kapal selalu ada di Bumi; setelah halaman dimuat ulang di dalam kota bentuknya mungkin belum dibuat
 function utKapal(){while(kiBi<KIBG.length)KIBG[kiBi++]();if(RIDE.on)rideOff();kiMuat(...KIB.muncul,Math.PI/2)}
 function utKeluar(){if(ACT||DRIVE||FLY||B||pdL)return;SFX.magic();gelapkan(()=>{try{utKapal();const D=gxData();D.sis='utopia';D.kenal=1;gxSiapkan();const P=gxDokPose();EB.p.copy(P.p);EB.Y=P.Y;EB.P=0;EB.v=EB.v0=0;GLX.sandar=2;GLX.sd={t:9,p0:P.p.clone(),p1:P.p,Y0:P.Y,P0:0,Y1:P.Y};EB.diam=true;EB.sinema=gxKameraDok;setTimeout(()=>{if(EB.on&&GLX.sandar===2&&!dlgOpen)gxMenuUtopia()},900)}catch(e){console.error(e);gxLepas();EB.on=false;document.body.classList.remove('ebm','gxm');toast('Kapal belum siap','Kamu kembali ke geladak Nusantara')}},700)}
 function utPulang(){if(ACT||DRIVE||FLY||B||pdL)return;SFX.magic();gelapkan(()=>{utKapal();toast('Kembali ke geladak Nusantara 🛳️','Bumi, rumah kita')},600)}
 BNO.push({name:'Dermaga Utopia',verb:'Buka ',btn:'DERMAGA',x:UTC[0],z:UTC[1]+130.5,r:6,ada:()=>UT.on,talk:()=>say('⚓ Dermaga Utopia','Nusantara bersandar di balik tirai cahaya ini. Mau ke mana?',[{t:'🚀 Naik ke kapal Nusantara',f:utKeluar,p:1},{t:'🏠 Pulang ke Bumi',f:utPulang},{t:'Tetap di kota'}])});
+
+TP.push({id:'utopia',n:'Kota Utopia',ic:'🏙️',at:utB(9,126)});buatTP(TP.slice(-1));
+{const f=gxTick;gxTick=function(dt){f(dt);if(EB.on||RS.utBaru||!started||!playing||!RS.intro)return;RS.utBaru=1;rsave();if(RS.lv>1)POPS.push(()=>say('🏙️ BARU! Kota Utopia','Sekarang kamu bisa <b>masuk ke dalam Stasiun Utopia</b>! Di dalamnya ada kota besar tempat <b>delapan belas bangsa</b> hidup bertetangga.<br>Caranya: Naik ke Nusantara, mulai <b>Jelajah Galaksi</b>, tekan <b>SANDAR DI UTOPIA</b>, lalu pilih <b>Masuk Kota Utopia</b>.',[{t:'Siap! 🚀',p:1}]))}}
 
 /* ---------- musik dan suasana ---------- */
 {const f=pilihMusik;pilihMusik=function(p){return started&&!B&&!EB.on&&UT.on?'kota':f(p)}}
@@ -18781,7 +19212,7 @@ function padatTick(){if(!HEMAT||padatL&&!padatL.length)return;if(!padatL){const 
  const t0=performance.now();while(padatL.length&&performance.now()-t0<4){const g=padatL.pop(),n=padatkan(g);if(n){padatN+=n;g.dispose()}}}
 
 /* ---------- 3. pindah wilayah: lepas isi kartu grafis yang lama ---------- */
-const wilayahH=p=>window.__diKapal?wlH||2:diUt(p)?8:diBln(p)?p.z<-2300?6:5:p.z<-1000?4:p.z<-150&&p.x>-156?3:p.x<-156?2:1;let wlH=0,wlT=0;
+const wilayahH=p=>window.__diKapal?wlH||2:diUt(p)?8:diArn(p)?7:diBln(p)?p.z<-2300?6:5:p.z<-1000?4:p.z<-150&&p.x>-156?3:p.x<-156?2:1;let wlH=0,wlT=0;
 function kosongkan(){const T=new Set(),G=new Set();scene.traverse(o=>{if(o.geometry&&!o.isInstancedMesh)G.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)for(const k in m){const t=m[k];if(t&&t.isTexture&&!t.isCubeTexture&&!t.isRenderTargetTexture)T.add(t)}});G.forEach(g=>g.dispose());T.forEach(t=>t.dispose())}
 function wilayahTick(dt,p){if(!HEMAT||!started)return;wlT-=dt;const w=wilayahH(p);if(w===wlH||wlT>0&&w<4&&wlH<4)return;if(wlH)kosongkan();wlH=w;wlT=25;padatL=null/* wilayah baru mungkin baru saja dibangun */}
 
@@ -18836,7 +19267,7 @@ const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=fa
 function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);langkahku(dt,p);benuaTick(dt,t,p);duelTick();tmTick();petTick(dt,t,moving);konserTick(dt,t);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);jauhTick(p);kilauTick(dt);kendaraanTick();if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
   popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;RS.bab=0;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Ikuti <b>panah emas di tanah</b> untuk menemui <b>Kapten Raka</b> dan jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
- if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B&&!RKA.M&&!BLJ.on&&!RK.naik&&!KI.km){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
+ if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B&&!RKA.M&&!BLJ.on&&!RK.naik&&!KI.km&&!AGM.on){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
  // energi
  const sp=!swim&&fast&&moving&&!DRIVE&&!FLY&&!RIDE.on&&!RKA.on&&!WI.on;if(ACT){addEn(dt*(ACT.clip==='Tidur'?30:10))}else if(sp){addEn(-dt*5*(RS.eq.sepatu==='sepatu-angin'?0.7:1))}else if(swim&&fast&&moving){addEn(-dt*3)}else if(!B)addEn(dt*(moving?2:3.5));
  if(RS.en<=0.5&&sp&&tiredT<=0){tiredT=8;toast('Capek! ⚡','Energi habis, tidak bisa lari. Jajan, minum ramuan, atau istirahat.')}if(tiredT>0)tiredT-=dt;
