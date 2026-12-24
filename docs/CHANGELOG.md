@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.36.0 (24 Desember 2026)
+
+Robot RAKSA bergerak seperti mesin raksasa, dan semua alien Medan Titan dipahat ulang.
+
+- Robot: kaki menapak di tanah, badan berancang-ancang sebelum menebas, senjata menghantam cepat lalu tertahan, dan badan terdorong saat basoka atau rudal ditembakkan. Tebasan pedang lebih lambat tetapi lebih sakit.
+- Efek serangan: jejak bilah mengikuti ayunan pedang, bekas tebasan menyala di badan alien, kilat di laras, semburan di belakang basoka, dan tanah retak pada tebasan ketiga.
+- Alien: 5 titan dan 6 Kolosus dibentuk ulang dengan kulit batu, sisik, atau daging, retakan membara, mata yang masuk ke rongga, taring, dan rahang yang bisa terbuka.
+- Gerakan alien: tiap kaki menginjak tanah dan mengikuti lereng, kepala mengikuti pemain, tiap serangan punya ancang-ancang sendiri, ekor dan lengan menyusul gerak badan, badan terdorong saat terkena, meraung saat bangun, dan roboh membentur tanah saat kalah.
+- Batu yang dilempar alien kini batu retak yang membara.
+
 ## v2.35.0 (24 Desember 2026)
 
 Hanggar RAKSA menjadi bengkel berteknologi tinggi, dan semua robot bisa di-upgrade.
