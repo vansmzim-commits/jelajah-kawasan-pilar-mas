@@ -190,7 +190,7 @@ function langkahPose(S,v,belok,dt){const s=S.s||1,rn=halusS(2.4,5.5,v),sp=halusS
  [0,.5].forEach((of,n)=>{const u=(S.f+of)%1,i=n?24:21,dp=St*campurS(.46,.4,rn);let y,z,tk;
   if(u<duty){const k=u/duty,e=halusS(.55,1,k);z=dp-St*k;y=e*campurS(.07,.1,rn);tk=k<.25?campurS(-.32,-.05,rn)*(1-k/.25):e*campurS(.6,.8,rn)}
   else{const k=(u-duty)/(1-duty),e=ease(k);z=dp-St+(St+campurS(.04,.1,rn)*Math.sin(Math.PI*k))*e;y=campurS(.07,.1,rn)*(1-k)*(1-k)+Math.pow(Math.sin(Math.PI*Math.pow(k,.8)),1.2)*campurS(.1,.23+.17*sp,rn);tk=campurS(campurS(.6,.8,rn),campurS(-.32,-.05,rn),halusS(.15,.95,k))+Math.sin(Math.PI*k)*.35*rn}
-  V[i]=campurS(.085,.06,rn);V[i+1]=y;V[i+2]=z;V[27+n]=tk;ka.push(Math.cos(2*Math.PI*(u-duty*.1)))});
+  V[i]=campurS(.085,.06,rn);V[i+1]=y;V[i+2]=z;V[27+n]=tk;/* v2.40: saat berlari tapak cepat mundur lalu lama mengayun maju; ayunan tangan mengikuti letak tapak itu supaya tetap berlawanan */ka.push(campurS(Math.cos(2*Math.PI*(u-duty*.1)),u<duty?Math.cos(Math.PI*u/duty):-Math.cos(Math.PI*(u-duty)/(1-duty)),rn))});
  const c=ka[0],ayun=Math.cos(4*Math.PI*(S.f-duty/2)),A=campurS(.13,.24,rn);
  V[1]=campurS(-.045+.014*ayun,-.085-.045*ayun,rn);V[0]=campurS(-.026,-.012,rn)*Math.sin(2*Math.PI*(S.f+.02))*1;V[2]=campurS(0,.03,rn);
  V[3]=A*c;V[4]=campurS(.02,.06+.1*sp,rn);V[5]=campurS(.045,.03,rn)*Math.sin(2*Math.PI*S.f);
