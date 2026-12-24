@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.44.0 (24 Desember 2026)
+
+GARUDA dikembalikan ke bentuk v2.40.0 atas permintaan pemilik. Bentuk orisinal dari v2.43.0 tidak dipakai lagi. GATOTKACA dan cara berjalan tidak berubah.
+
 ## v2.43.0 (24 Desember 2026)
 
 GARUDA dirancang ulang menjadi robot kesatria orisinal khas Pilar Mas.
