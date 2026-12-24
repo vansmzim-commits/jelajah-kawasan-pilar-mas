@@ -136,7 +136,7 @@ const skalaR=(R,k)=>{const o=Object.create(R);['ta','di'].forEach(n=>o[n]=(...a)
 /* ---------- lima RAKSA ---------- */
 const SKRK=2;// perbesaran: robot kesatria sekitar 18 meter
 const RKS={
- garuda:{n:'GARUDA',ic:'🦅',kls:'Robot kesatria · 18 m',d:'Seimbang dan serba bisa. Keris energi untuk jarak dekat, senapan cahaya untuk jarak jauh.',w:[0xf4f6fa,0x1b4a9c,0xf2b632,0x3ff5dd],hp:1000,atk:62,spd:18,h:18,jrk:9,sp:'Tebasan Sayap',ic2:'🗡️',
+ garuda:{n:'GARUDA',ic:'🦅',kls:'Robot kesatria · 18 m',d:'Seimbang dan serba bisa. Pedang laser untuk jarak dekat, semua laras menembak bersama untuk jarak jauh.',w:[0xf4f6fa,0x1b4a9c,0xf2b632,0x3ff5dd],hp:1000,atk:62,spd:18,h:18,jrk:9,sp:'Tebasan Sayap',ic2:'🗡️',
   buat(){const P={a:0xf3f5f9,b:0x1b479a,e:0x171d2c,c:0xf2b233,d:0xd1342f,gl:0x5ff4ff,rk:[0xe0a53a,0xf6cf74,0x9a6a22],
    kepala(R){kepalaG(skalaR(R,.84),P)},
    lengan(r,M,A){r.sj=grup(r.sk[1],0,-1.46,.08);ker(r.sj,A('sj'),M,kerisG(P));r.sn=grup(r.sk[0],0,-1.44,.16);ker(r.sn,A('sn'),M,senapanG(P));r.ps=grup(r.sk[0],-.44,-.42,-.04);ker(r.ps,A('ps'),M,perisaiG(P,-1))}};return rkGaruda(P)}},
@@ -145,7 +145,7 @@ const RKS={
  // v2.47: BADAK diganti NAGA. Kuncinya tetap 'badak' karena dipakai simpanan pemain; angka mode naga ada di hz_zzzzzz_zzznaga.js
  badak:{n:'NAGA',ic:'🐉',kls:'Robot naga dua wujud · 20 m',d:'Bisa berubah wujud! Mode robot memakai pedang cahaya, mode naga terbang dengan sayap dan menyemburkan nafas energi. Paling tahan pukul.',w:[0xf3f5f9,0x1f49b8,0xf5b428,0x4fd2ff],hp:1450,atk:72,spd:17,h:20,jrk:10,sp:'Tebasan Naga',ic2:'🐲',
   buat(){return rkNaga(NGP)}},
- elang:{kd:[0,-.3,1.6],n:'ELANG',ic:'🦅',kls:'Burung perang mekanis · bentang 21 m',d:'Melayang di atas tanah sehingga kebal gelombang kejut. Menembakkan rudal dari polong sayap yang mencari sasaran.',w:[0xf2f4f6,0x3b414a,0xd9a22c,0xff3d3d],hp:820,atk:55,spd:22,h:14,jrk:34,jauh:1,sp:'Hujan Bulu Rudal',ic2:'🚀',sk:1.8,
+ elang:{kd:[0,-.3,1.6],n:'ELANG',ic:'🦅',kls:'Burung perang mekanis · bentang 21 m',d:'Melayang di atas tanah sehingga kebal gelombang kejut. Menembak runduk dari jauh dan menjatuhkan hujan bulu cahaya.',w:[0xf2f4f6,0x3b414a,0xd9a22c,0xff3d3d],hp:820,atk:55,spd:22,h:14,jrk:34,jauh:1,sp:'Hujan Bulu Rudal',ic2:'🚀',sk:1.8,
   buat(){return rkElangL('elang',{a:0xf2f4f6,b:0xbcc3cc,c:0xd9a22c,d:0xe5282e,gl:0xff3d3d})}},
  gatot:{n:'GATOTKACA',ic:'🌟',kls:'Robot kesatria pamungkas · 20 m',d:'Otot kawat, tulang besi. Kesatria baja bersayap bulu garuda, dengan keris cahaya dan perisai matahari.',w:[0xf4f6fa,0x1b4a9c,0xf2b632,0x3ff5dd],hp:1500,atk:88,spd:19,h:20,jrk:10.6,sp:'Hantaman Bintang',ic2:'🌠',sk:2.15,
   buat(){const G=RKGT,P={a:0xf3f5f9,b:0x1b479a,e:0x171d2c,c:0xf2b233,d:0xd1342f,gl:0x5ff4ff,rk:[0xe0a53a,0xf6cf74,0x9a6a22],
