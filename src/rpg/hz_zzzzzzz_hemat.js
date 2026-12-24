@@ -24,12 +24,12 @@ function padatkan(g){if(PADAT.has(g))return 0;PADAT.add(g);const A=g.attributes;
  return n}
 let padatL=null,padatN=0;
 // dicicil sedikit per bingkai, dimulai saat menu awal masih terbuka
-function padatTick(){if(!HEMAT||padatL&&!padatL.length)return;if(!padatL){const orang=new Set([pl,...npcs.map(n=>n.g),...WG.map(w=>w.g),...MONS.map(m=>m.g),...MOBIL.map(m=>m.g),HELI.g]),S=new Set();
+function padatTick(){if(!HEMAT||padatL&&!padatL.length)return;if(!padatL){const orang=new Set([pl,...npcs.map(n=>n.g),...WG.map(w=>w.g),...MONS.map(m=>m.g),...MOBIL.map(m=>m.g),HELI.g,...UT.org.map(q=>q.g)]),S=new Set();
   const cari=o=>{if(orang.has(o))return;if(o.isMesh&&!o.isSkinnedMesh&&!FLAGS.includes(o)&&!o.geometry.morphAttributes.position)S.add(o.geometry);o.children.forEach(cari)};scene.children.forEach(cari);padatL=[...S]}
  const t0=performance.now();while(padatL.length&&performance.now()-t0<4){const g=padatL.pop(),n=padatkan(g);if(n){padatN+=n;g.dispose()}}}
 
 /* ---------- 3. pindah wilayah: lepas isi kartu grafis yang lama ---------- */
-const wilayahH=p=>window.__diKapal?wlH||2:diArn(p)?7:diBln(p)?p.z<-2300?6:5:p.z<-1000?4:p.z<-150&&p.x>-156?3:p.x<-156?2:1;let wlH=0,wlT=0;
+const wilayahH=p=>window.__diKapal?wlH||2:diUt(p)?8:diArn(p)?7:diBln(p)?p.z<-2300?6:5:p.z<-1000?4:p.z<-150&&p.x>-156?3:p.x<-156?2:1;let wlH=0,wlT=0;
 function kosongkan(){const T=new Set(),G=new Set();scene.traverse(o=>{if(o.geometry&&!o.isInstancedMesh)G.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)for(const k in m){const t=m[k];if(t&&t.isTexture&&!t.isCubeTexture&&!t.isRenderTargetTexture)T.add(t)}});G.forEach(g=>g.dispose());T.forEach(t=>t.dispose())}
 function wilayahTick(dt,p){if(!HEMAT||!started)return;wlT-=dt;const w=wilayahH(p);if(w===wlH||wlT>0&&w<4&&wlH<4)return;if(wlH)kosongkan();wlH=w;wlT=25;padatL=null/* wilayah baru mungkin baru saja dibangun */}
 

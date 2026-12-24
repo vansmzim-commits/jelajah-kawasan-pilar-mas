@@ -29,7 +29,7 @@ const GX_INTRO=[
  {t:'tunggu',T:2.5},{t:'gxlompat',ke:'utopia',bb:1},{t:'tiba',T:7,teks:'Stasiun Utopia'},
  {t:'radio',s:'utari',x:'Selamat datang di <b>Utopia</b>, pengelana dari Bumi! Aku UTARI, pemandu stasiun ini. Di sini semua persediaan tersedia untuk siapa pun yang datang dengan damai.'},
  {t:'radio',s:'utari',x:'Dekati stasiun lalu tekan <b>SANDAR</b>. Kamu bisa mengisi persediaan, membeli peningkatan, dan membuka <b>Peta Galaksi</b>.'},
- {t:'radio',s:'utari',x:'Sayangnya Utopia masih sepi. Bangsa Lumora, Kroma, Sayapura, dan Nox Fajar sedang kesulitan. Kalau kamu menolong mereka, kapal induk mereka akan datang ke sini.'}];
+ {t:'radio',s:'utari',x:'Sayangnya dermaga kapal induk masih sepi. Bangsa Lumora, Kroma, Sayapura, dan Nox Fajar sedang kesulitan. Kalau kamu menolong mereka, kapal induk mereka akan datang ke sini.'}];
 
 /* ---------- langkah tambahan: lompat ke sistem galaksi ---------- */
 EBL.gxlompat={mulai(s){const D=gxData();s.T=s.T||5;s.sek='gx_'+s.ke;if(s.bb)D.bb=Math.max(0,D.bb-s.bb);GLX.pandu=null;EB.titik=null;return EBL.lompat.mulai(s)},tick:(s,dt)=>EBL.lompat.tick(s,dt),
@@ -122,8 +122,8 @@ function gxSandarTick(dt){const s=GLX.sd;s.t+=dt;const sm=u=>u*u*(3-2*u);
  else if(GLX.sandar===2){EB.p.copy(s.p1);EB.Y=s.Y1;EB.P=0;EB.v=0}
  else if(GLX.sandar===3){const u=sm(Math.min(1,s.t/3.5));EB.p.lerpVectors(s.p0,s.p1,u);EB.Y=s.Y0;EB.P=-.12*Math.sin(u*Math.PI);EB.v=0;if(s.t>=3.5)gxLepasSandar()}}
 function gxMenuUtopia(){if(GLX.sandar!==2)return;const D=gxData(),rm=gxRmax(D),bm=gxBmax(D),h=EB.lambung/EB.lmax,perlu=h<.995||D.rudal<rm||D.bb<bm||EB.inti<1,n=['bumi',...gxRasSemua].filter(r=>D.ras[r]).length;
- const sapa=n>=5?'Utopia ramai sekali hari ini! Semua bangsa bersatu, terima kasih kepadamu.':n>1?'Kapal induk sahabat-sahabatmu sudah bersandar di sini.':'Utopia masih sepi. Tolong bangsa-bangsa lain supaya mereka bisa datang.';
- say('🏛️ Stasiun Utopia',`<b>UTARI:</b> ${sapa}<br><br>${gxStatus()}<br>🪙 Koin: <b>${RS.koin}</b>`,[{t:perlu?'⛽ Isi semua persediaan':'✅ Persediaan sudah penuh',f:perlu?gxIsi:gxMenuUtopia,p:perlu?1:0},{t:'🛒 Pasar Utopia',f:gxPasar},{t:'🕊️ Dewan Perdamaian',f:gxDewan},{t:'🌌 Peta Galaksi',f:()=>gxPeta()},{t:'🚀 Berangkat',f:gxBerangkat,p:perlu?0:1},{t:'🏠 Pulang ke Bumi',f:ebKeluar}])}
+ const sapa=n>=5?'Utopia ramai sekali hari ini! Semua bangsa bersatu, terima kasih kepadamu.':n>1?'Kapal induk sahabat-sahabatmu sudah bersandar di sini.':'Dermaga kapal induk masih sepi. Tolong bangsa-bangsa lain supaya kapal mereka bisa datang.';
+ say('🏛️ Stasiun Utopia',`<b>UTARI:</b> ${sapa}<br>${gxStatus()} · 🪙 Koin: <b>${RS.koin}</b>`,[{t:'🏙️ Masuk Kota Utopia',f:utMasuk,p:1},{t:perlu?'⛽ Isi semua persediaan':'✅ Persediaan sudah penuh',f:perlu?gxIsi:gxMenuUtopia},{t:'🛒 Pasar Utopia',f:gxPasar},{t:'🕊️ Dewan Perdamaian',f:gxDewan},{t:'🌌 Peta Galaksi',f:()=>gxPeta()},{t:'🚀 Berangkat',f:gxBerangkat},{t:'🏠 Pulang ke Bumi',f:ebKeluar}])}
 function gxIsi(){const D=gxData();EB.lambung=EB.lmax;D.lam=1;D.rudal=gxRmax(D);D.bb=gxBmax(D);EB.inti=1;EB.energi=1;EB.rcd=0;rsave(true);bunyi('isi',{v:.8});bunyi('koin',{v:.4});
  for(let i=0;i<16;i++){const v=ebDunia(serak(70),20+Math.random()*30,serak(150),new THREE.Vector3());ebFx(v.x,v.y,v.z,{v:[0,30,0],t:1.2,s:18,s1:4,c:0xbffcff,c1:0x3fb0ff,a:1,k:2})}
  say('⛽ Persediaan terisi',`<b>UTARI:</b> Lambung sudah diperbaiki, gudang rudal penuh (<b>${D.rudal}</b>), Sel Bintang penuh (<b>${D.bb}</b>), dan Meriam Inti Bumi terisi. Semuanya gratis untuk sahabat perdamaian.`,[{t:'Terima kasih, UTARI 🙏',f:gxMenuUtopia,p:1}])}
