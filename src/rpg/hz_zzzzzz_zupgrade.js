@@ -43,7 +43,7 @@ const CTS=new Map();function catG(g,id,n){const c=n&15,h=n>>4&15;if(!c&&!h)retur
   N[i*3]=r;N[i*3+1]=s;N[i*3+2]=b}
  o.setAttribute('color',new THREE.BufferAttribute(N,3));L.set(kn,o);if(L.size>4){const k=L.keys().next().value;L.get(k).dispose();L.delete(k)}return o}
 // modul yang tumbuh sesuai upgrade; w meriam bahu, k pelat zirah, e reaktor punggung. Letak per robot: [titik tengah, skala]
-const MDL={garuda:{w:[.72,2.12,-.42,.62],k:[0,.95,.7,1],e:[0,1.28,-1.12,.8]},gatot:{w:[1.42,2.2,-.6,1],k:[0,.75,.74,1],e:[0,1.3,-1.15,1]},macan:{w:[1.0,1.42,-.3,.8],k:[1.0,.05,-.12,.9],e:[0,1.42,-.95,.75]},badak:{w:[1.42,1.55,-.5,1],k:[1.26,.1,.1,1.15],e:[0,1.62,-1.85,.95]},elang:{w:[.72,.95,-.3,.8],k:[.62,.1,.55,.8],e:[0,1.05,-.85,.8]}};
+const MDL={garuda:{w:[.66,2.66,-.4,.62],k:[0,.95,.7,1],e:[0,1.28,-1.12,.8]},gatot:{w:[1.42,2.2,-.6,1],k:[0,.75,.74,1],e:[0,1.3,-1.15,1]},macan:{w:[1.0,1.42,-.3,.8],k:[1.0,.05,-.12,.9],e:[0,1.42,-.95,.75]},badak:{w:[1.42,1.55,-.5,1],k:[1.26,.1,.1,1.15],e:[0,1.62,-1.85,.95]},elang:{w:[.72,.95,-.3,.8],k:[.62,.1,.55,.8],e:[0,1.05,-.85,.8]}};
 function modulR(id,w,k,e){const P=PALR[id],M=MDL[id],hw=RKS[id].h<13||id==='elang';return R=>{
  if(w)[-1,1].forEach(s=>R.di([s*M.w[0],M.w[1],M.w[2]],[0,0,0],M.w[3],q=>{q.ta(cylG(.13,.17,.5,14),0x2a3038,[-s*.1,-.2,0],[0,0,s*.4],1,{g:-.8});q.ta(pelat(.5,.44,1.1,.08),P.b,[0,.18,.05]);q.ta(pelat(.54,.1,.8,.03),P.a,[0,.42,0]);q.ta(pelat(.05,.1,.8,.02),P.gl,[s*.26,.18,.05],[0,0,0],1,{g:.9});
   [-.12,.12].forEach(x=>[.08,.28].forEach(y=>{q.ta(cylG(.085,.085,.08,14),0x151a21,[x,y,.6],[Math.PI/2,0,0]);q.ta(coneG(.06,.12,10),P.d,[x,y,.64],[Math.PI/2,0,0])}));

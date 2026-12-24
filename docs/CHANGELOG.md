@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.38.0 (24 Desember 2026)
+
+GARUDA dipahat ulang lagi supaya jauh lebih dekat ke gambar acuan.
+
+- Berdiri gagah dengan kaki terbuka, kepala lebih kecil di antara bahu, bahu lebar dan tebal menyapu ke samping atas.
+- Dada bertingkat dengan kotak ventilasi menonjol dan kerah merah besar, rok pinggul lebar, betis tebal, manset kaki lebar, dan meriam pinggul panjang yang terlihat jelas.
+- Sayap berupa pelat tebal yang bersambung, permukaan zirah lebih halus dengan bayangan lembut.
+- Saat dipajang atau diparkir, senjatanya disimpan dan tangannya mengepal seperti di gambar.
+
 ## v2.37.0 (24 Desember 2026)
 
 GARUDA dan MACAN dibentuk ulang mengikuti gambar acuan.

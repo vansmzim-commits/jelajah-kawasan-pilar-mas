@@ -156,8 +156,8 @@ const SKRK=2;// perbesaran: robot kesatria sekitar 18 meter
 const RKS={
  garuda:{n:'GARUDA',ic:'🦅',kls:'Robot kesatria · 18 m',d:'Seimbang dan serba bisa. Keris energi untuk jarak dekat, senapan cahaya untuk jarak jauh.',w:[0xf4f6fa,0x1b4a9c,0xf2b632,0x3ff5dd],hp:1000,atk:62,spd:18,h:18,jrk:9,sp:'Tebasan Sayap',ic2:'🗡️',
   buat(){const P={a:0xf3f5f9,b:0x1b479a,e:0x171d2c,c:0xf2b233,d:0xd1342f,gl:0x5ff4ff,rk:[0xe0a53a,0xf6cf74,0x9a6a22],
-   kepala(R){kepalaG(skalaR(R,.94),P)},
-   lengan(r,M,A){r.sj=grup(r.sk[1],0,-1.5,.08);ker(r.sj,A('sj'),M,kerisG(P));r.sn=grup(r.sk[0],0,-1.48,.16);ker(r.sn,A('sn'),M,senapanG(P));r.ps=grup(r.sk[0],-.36,-.5,-.02);ker(r.ps,A('ps'),M,perisaiG(P,-1))}};return rkGaruda(P)}},
+   kepala(R){kepalaG(skalaR(R,.84),P)},
+   lengan(r,M,A){r.sj=grup(r.sk[1],0,-1.46,.08);ker(r.sj,A('sj'),M,kerisG(P));r.sn=grup(r.sk[0],0,-1.44,.16);ker(r.sn,A('sn'),M,senapanG(P));r.ps=grup(r.sk[0],-.44,-.42,-.04);ker(r.ps,A('ps'),M,perisaiG(P,-1))}};return rkGaruda(P)}},
  macan:{kd:[0,-.2,1.6],n:'MACAN',ic:'🐯',kls:'Robot hewan · panjang 20 m',d:'Macan putih, paling lincah. Menerkam dari jauh dan mencakar tiga kali beruntun dengan cakar emas.',w:[0xf1f1ea,0x2a2e37,0xeaa326,0xffb03a],hp:860,atk:58,spd:24,h:10,jrk:10,sp:'Terkaman Kilat',ic2:'🐾',
   buat(){return rkHewan('macan',macanP())}},
  badak:{kd:[0,-.2,1.8],n:'BADAK',ic:'🦏',kls:'Robot hewan · panjang 20 m',d:'Paling tahan pukul. Dua meriam di punggung dan cula bor yang menembus perisai.',w:[0x64748b,0x1e3a5f,0xf97316,0xff8a3a],hp:1450,atk:72,spd:14,h:11,jrk:9.4,sp:'Seruduk Cula Bor',ic2:'💥',
@@ -198,9 +198,9 @@ function raksaBuat(id){const K=RKS[id],o=K.buat();o.id=id;o.K=K;o.g.scale.setSca
 const _pg0={manusia:4.45,hewan:0,elang:4.6};
 function raksaPose(o,s,t){const r=o.r,f=s.fase,j=s.jalan,S=Math.sin,C=Math.cos,A=s.serang,u=A?A.u:0,naik=A?halus(0,.32,u)*(1-halus(.38,.55,u)):0,tb=A?halus(.34,.52,u)*(1-halus(.7,1,u)):0,jt=s.jet||0,nf=S(t*1.6)*.03,kn=s.kena||0,tr=s.jaga||0;
  if(r.jenis==='manusia'){const lr=j*(1-jt);r.pg.position.y=r.pg0+nf*.6-Math.abs(C(f))*0-lr*.1+Math.abs(S(f))*lr*.16-tb*.35-jt*.12;r.pg.rotation.set(jt*.38+lr*.08+tb*.12,0,S(f)*lr*.03);
-  [0,1].forEach(i=>{const q=f+(i?Math.PI:0),k=S(q),a=lr*.62*k;r.ph[i].rotation.set(-a-jt*(i?.1:-.35)-tb*(i?-.35:.55),0,(i?1:-1)*(.09+tr*.1));r.lt[i].rotation.x=lr*(.25+.65*Math.max(0,C(q)))+jt*(i?.7:.45)+tb*(i?.3:.45)});
+  [0,1].forEach(i=>{const q=f+(i?Math.PI:0),k=S(q),a=lr*.62*k;r.ph[i].rotation.set(-a-jt*(i?.1:-.35)-tb*(i?-.35:.55),0,(i?1:-1)*(.09+tr*.1));r.lt[i].rotation.x=lr*(.25+.65*Math.max(0,C(q)))+jt*(i?.7:.45)+tb*(i?.3:.45);if(r.lebar){/* GARUDA berdiri dengan kaki terbuka, telapak tetap rata */const z=(i?1:-1)*(.23-lr*.13+tr*.04);r.ph[i].rotation.z=z;r.ph[i].rotation.y=(i?1:-1)*.2*(1-lr);r.tp[i].rotation.z=-z}});if(r.lebar)r.sn.visible=r.sj.visible=!s.lipat;
   r.td.rotation.set(jt*.1+kn*-.25+tb*.18-naik*.1,-S(f)*lr*.1+(A&&A.j!=='tembak'?naik*.55*(A.sisi||1)-tb*.75*(A.sisi||1):0),0);r.td.position.y=.42+nf;r.kp.rotation.set(-jt*.4-tb*.1,A?tb*.3:S(t*.5)*.12*(1-j),0);
-  const k0=S(f)*lr*.55;r.lb[0].rotation.set(k0-.05+jt*.7,0,-.2);r.sk[0].rotation.set(-.35-lr*.35,0,0);r.lb[1].rotation.set(-k0-.05+jt*.7,0,.2);r.sk[1].rotation.set(-.45-lr*.3,0,0);
+  const k0=S(f)*lr*.55;r.lb[0].rotation.set(k0-.05+jt*.7,0,-.2);r.sk[0].rotation.set(-.35-lr*.35,0,0);r.lb[1].rotation.set(-k0-.05+jt*.7,0,.2);r.sk[1].rotation.set(-.45-lr*.3,0,0);if(r.lebar){r.lb[0].rotation.z=-.36;r.lb[1].rotation.z=.36;r.sk[0].rotation.z=.2;r.sk[1].rotation.z=-.2}
   if(A&&A.j==='tembak'){const e=halus(0,.2,u)*(1-halus(.8,1,u));r.lb[0].rotation.x=-1.5*e+r.lb[0].rotation.x*(1-e);r.sk[0].rotation.x*=1-e;r.sn&&(r.sn.rotation.x=1.5*e);r.td.position.z=-.12*Math.max(0,1-Math.abs(u-.3)*8)}else if(r.sn)r.sn.rotation.x=0;
   if(A&&(A.j==='tebas'||A.j==='khusus')){const e=naik+tb,sd=A.sisi||1;r.lb[1].rotation.x=-2.5*naik-.9*tb-.12;r.lb[1].rotation.z=.12+naik*.5*sd-tb*.7*sd;r.sk[1].rotation.x=-.9*naik-.12*tb-.3*(1-Math.min(1,e));if(A.j==='khusus'){r.lb[0].rotation.x=-2.3*naik-.8*tb;r.lb[0].rotation.z=.3*naik}}
   if(tr){r.lb[0].rotation.x=-1.35*tr;r.lb[0].rotation.z=.45*tr;r.sk[0].rotation.x=-1.1*tr}
