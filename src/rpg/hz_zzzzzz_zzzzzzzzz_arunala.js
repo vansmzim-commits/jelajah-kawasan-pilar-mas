@@ -5,7 +5,7 @@
    Tidak ada yang bisa kalah. Selama kegiatan AGM.on, badan memakai kelas agm.
    Orang dan ceritanya: h_zzzz_arunala.js.
    ===================================================================== */
-const AGM={on:'',t:0,s:0,f:0,P:null,d:null};
+const AGM={on:'',rm:null/* kegiatan rumah planet lain, lihat ..._v_rumah.js */,t:0,s:0,f:0,P:null,d:null};
 
 /* ---------- gamelan: bunyi dibuat sekali, lalu dipakai pada semua nada ---------- */
 const PELOG=[0,120,270,540,670,785,950],SLEND=[0,240,480,720,960],ARB={};
@@ -25,7 +25,7 @@ function arMusik(){if(!AC||AC.state!=='running')return;const n=AC.currentTime,L=
 #arB{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:none;justify-content:center;gap:12px}body.agm.tala #arB{display:flex}#arB button{width:68px;height:68px;border-radius:50%;border:3px solid var(--c);background:rgba(20,18,60,.82);font-size:27px;cursor:pointer;touch-action:manipulation;transition:transform .1s}#arB button.on{background:var(--c);transform:scale(1.14)}#arB.diam button{opacity:.6}
 ${['#hud','#mm','#help','#prompt','.ibtn','#chat','#run','#jump','#talk','#axHud','#aksi','#ksBar'].map(q=>'body.agm '+q).join(',')}{display:none!important}body.agm:not(.kemudi) #toast{display:none}body.agm:not(.kemudi) #joy{display:none!important}
 @media (max-height:430px){#arT{padding:3px 12px}#arT b{font-size:13px}#arT span{font-size:12px}#arB button{width:58px;height:58px;font-size:23px}}`;document.head.appendChild(s);
- $('arX').addEventListener('click',v=>{v.stopPropagation();AGM.on==='konser'?arKonserUsai():arUsai()});
+ $('arX').addEventListener('click',v=>{v.stopPropagation();AGM.rm?AGM.rm.usai():AGM.on==='konser'?arKonserUsai():arUsai()});
  e.addEventListener('pointerdown',v=>{if(AGM.on==='panah'&&v.target.id!=='arX')arBidik(v.clientX,v.clientY)});
  $('arB').addEventListener('pointerdown',v=>{const b=v.target.closest('button');if(b){v.preventDefault();arTekan(+b.dataset.i)}});
  addEventListener('keydown',v=>{if(AGM.on!=='tala'||v.repeat||dlgOpen)return;const i='12345'.indexOf(v.key);if(v.key&&i>=0)arTekan(4-i)})}
@@ -99,12 +99,12 @@ function arKamera(dt,t){if(PET_ON){const o=petObj();if(o){o.g.visible=false;if(o
  cam.position.set(px,py,pz);cam.lookAt(lx,ly,lz);ARNS.position.copy(cam.position)}
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);const p=pl.position,di=diArn(p);
  if(di&&!RS.rs.v&&started){RS.rs.v=1;if(!RS.tp.includes('arunala'))RS.tp.push('arunala');rsave(true)}
- if(AGM.on&&!di&&AGM.on!=='luncur'){arTutup();return}
+ if(AGM.on&&!AGM.rm&&!di&&AGM.on!=='luncur'){arTutup();return}
  if(di&&started&&!B&&AGM.on!=='tala'&&AGM.on!=='konser')arMusik();
  if(di&&AGM.on!=='konser'){const k=RS.rs.a>=7?.22:0;ARN.cahaya+=(k-ARN.cahaya)*Math.min(1,dt*.8)}
- if(AGM.on&&AGM.f!=='usai'&&!dlgOpen&&!PANEL){const h=Math.min(dt,.05);AGM.t+=h;vy=0;({tala:arTala,panah:arPanah,luncur:arLuncur,konser:arKonser})[AGM.on](h,t)}
+ if(AGM.on&&!AGM.rm&&AGM.f!=='usai'&&!dlgOpen&&!PANEL){const h=Math.min(dt,.05);AGM.t+=h;vy=0;({tala:arTala,panah:arPanah,luncur:arLuncur,konser:arKonser})[AGM.on](h,t)}
  if(started&&playing&&RS.rsBaru!==1&&!EB.on){RS.rsBaru=1;rsave();if(RS.intro)POPS.push(()=>say('🪐 BARU! Kota elf di Saturnus','Di celah cincin <b>Saturnus</b> ada kota kristal <b>Arunala</b>, rumah bangsa elf <b>Laras</b>. Satu nada lagunya hilang, dan mereka butuh bantuanmu!<br>Terbuka untuk <b>semua level</b>. Bisa juga didatangi dengan kapal Nusantara lewat <b>Jelajah Galaksi</b>.',[{t:'🌙 Naik Perahu Cincin sekarang',p:1,f:()=>arnTiba()},{t:'Nanti saja'}]))}}}
-{const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);if(AGM.on)arKamera(dt,t)}}
+{const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);if(AGM.on&&!AGM.rm)arKamera(dt,t)}}
 {const f=rpgBusyF;rpgBusyF=function(){return f()||!!AGM.on}}
 {const f=rpgNearF;rpgNearF=function(p){if(AGM.on){near=null;return}f(p)}}
 ACH.push(['nem','Sahabat Laras','🎼','Kembalikan nada nem ke Arunala',()=>RS.rs.a>=7]);
