@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.47.0 (24 Desember 2026)
+
+BADAK berganti menjadi NAGA, robot dua wujud sesuai lembar desain bos. Kepemilikan, tingkat, dan upgrade BADAK terbawa ke NAGA.
+
+- Mode robot: kesatria putih, biru, dan emas dengan perisai naga di dada, sayap bilah di punggung, pedang cahaya, dan meriam.
+- Mode naga: kepala bertanduk emas dengan gigi menyala, leher bersisik, cakar emas, ekor berduri, dan sayap lebar berselaput biru.
+- Tombol Berubah (X) menukar wujud kapan saja dengan adegan: tiap bagian robot meluncur dan mengunci menjadi bagian naga.
+- Mode naga terbang dengan mengepakkan sayap: tahan Naik (Spasi) untuk naik, Turun (Z) untuk turun, lepas untuk melayang. Dalam pertempuran terbang memakai energi; kalau habis naga mendarat dulu.
+- Senjata mode naga: Nafas Energi, Cakar Laser dan sabetan ekor, Roket Sayap, dan jurus Nafas Naga.
+- Bengkel RAKSA bisa menampilkan kedua wujud. Cat dan modul berlaku untuk keduanya, dan pemain lain melihat wujud yang sedang dipakai.
+
 ## v2.46.0 (24 Desember 2026)
 
 ELANG berganti rupa menjadi burung perang mekanis sesuai lembar desain bos.
