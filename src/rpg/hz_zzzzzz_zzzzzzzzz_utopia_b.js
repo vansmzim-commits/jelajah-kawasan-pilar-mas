@@ -30,9 +30,9 @@ const UTRG={lumora:'lumora',kroma:'kroma',sayap:'sayap',fajar:'fajar'};// bangsa
 
 /* ---------- membuat tokoh: 14 bangsa dari e_model_ras.js, sisanya manusia, robot, dan elf sederhana ---------- */
 // manusia dan elf Laras memakai badan warga (hf_npc.js, he_ras.js): nama catatan WRG dan warna baju per ragam
-const UTWG={manusia:[['Teh Nisa',{shirt:0x2f7fd8,pants:0x1f2937,hair:0x1c1410,skin:0xe0b28a}],['Pak Hendra',{shirt:0xf59e0b,pants:0x334155,hair:0x111827,skin:0xc98d62,hat:0x1d4ed8}],['Kak Sinta',{shirt:0x0f766e,pants:0x1e293b,hair:0x1c1410,skin:0xf0c9a0}]],
+const UTWG={manusia:[['Teh Nisa',{shirt:0x2f7fd8,pants:0x1f2937,hair:0x1c1410,skin:0xe0b28a}],['Pak Hendra',{shirt:0xf59e0b,pants:0x334155,hair:0x111827,skin:0xc98d62,hat:0x1d4ed8}],['Kak Sinta',{shirt:0x0f766e,pants:0x1e293b,hair:0x1c1410,skin:0xa8714a}]],
  laras:[['Pemetik Buah Bening',{shirt:0xc9b4f0,pants:0x8a76c0,skin:0xf6ddd2,s:1.12}],['Penjaga Menara',{shirt:0x9fc0f0,pants:0x3a4f8f,skin:0xf6ddd2,s:1.14}],['Pembuat Gong',{shirt:0xe0c48a,pants:0x5a4320,skin:0xf6ddd2,s:1.14}]],
- jingga:[['Kapten Jingga',{shirt:0xd8782e,pants:0x5a2a14,hair:0x3a1f1a,skin:0xf0c9a0,s:1.12}],['Durma',{shirt:0xc4692e,pants:0x4a2a18,skin:0xf0c9a0,s:1.14}],['Laras Penenun',{shirt:0xffb46a,pants:0x8a4a20,skin:0xf0c9a0,s:1.12}]]};
+ jingga:[['Kapten Jingga',{shirt:0xd8782e,pants:0x5a2a14,hair:0x3a1f1a,skin:0xa8714a,s:1.12}],['Durma',{shirt:0xc4692e,pants:0x4a2a18,skin:0xa8714a,s:1.14}],['Laras Penenun',{shirt:0xffb46a,pants:0x8a4a20,skin:0xa8714a,s:1.12}]]};
 function utTokoh(id,v=0){let g,u;if(RASM[id]){g=rasBuat(id,{v,tunda:true});return g}
  if(id==='robot'){g=robotBuat(['pelayan','kurir','medis'][v%3]);u=g.userData;u.h=u.h||1.7;const f=u.gerak;u.gerak=(t,j)=>{if(f)f(t,j);g.position.y=.12+Math.sin(t/420+v)*.07}}
  else{const[nm,lk]=UTWG[id][v%3];g=human(lk);const W=rinciWarga(g,nm,lk,null);if(W)WG.push(W);u=g.userData;u.h=2.45;const l=u.limbs;u.gerak=(t,j=0,c=0)=>{animLimbs(l,Math.sin(t/135)*.62*j);if(c&&j<.1){l[3].rotation.x=-1.5+Math.sin(t/170)*.35;l[2].rotation.x=-.3+Math.sin(t/260)*.2}}}

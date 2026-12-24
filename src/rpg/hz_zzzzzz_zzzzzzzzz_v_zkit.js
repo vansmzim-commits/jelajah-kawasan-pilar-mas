@@ -74,7 +74,7 @@ function rkWarna(o){let S=null;const N=o.w.length;const mainkan=d=>{d.f='lihat';
 
 /* ---------- tontonan penutup ---------- */
 // o.tokoh [[k,u,w,arah]], o.nada, o.L, o.T lama; o.tick(H,T,dt,t), o.kam(H,T,t), o.selesai
-function rkAkhir(o){return{sunyi:1,mulai(H){AGM.d={i:0,w:o.jeda||1.6,P:o.tokoh.map(([k,u,w,a])=>{const q=H.org[k],s=[q.x,q.z,q.ry,q.r_];[q.x,q.z]=rmB(H,u,w);q.hadap=a;q.tari=o.tari!==false;q.b.x=q.x;q.b.z=q.z;return[q,s]})};const[x,z]=rmB(H,...o.pemain);pl.position.set(x,0,z);pl.rotation.y=o.arah||0;arTeks(o.judul,o.sub);o.mulai&&o.mulai(H)},
+function rkAkhir(o){return{sunyi:1,mulai(H){window.__rk={j:'akhir'};AGM.d={i:0,w:o.jeda||1.6,P:o.tokoh.map(([k,u,w,a])=>{const q=H.org[k],s=[q.x,q.z,q.ry,q.r_];[q.x,q.z]=rmB(H,u,w);q.hadap=a;q.tari=o.tari!==false;q.b.x=q.x;q.b.z=q.z;return[q,s]})};const[x,z]=rmB(H,...o.pemain);pl.position.set(x,0,z);pl.rotation.y=o.arah||0;arTeks(o.judul,o.sub);o.mulai&&o.mulai(H)},
   tick(H,dt,t){const d=AGM.d,G=H.lagu;if((d.w-=dt)<=0&&d.i<o.nada.length){const q=o.nada[d.i++];d.w=o.L||.6;if(q>=0){const c=G.dasar+G.skala[q%5]+1200*Math.floor(q/5);arNada('bilah',c,.5);arNada('bilah',c-1200,.3);o.tiap&&o.tiap(H,q,d.i)}if(d.i%8===1)arNada('gong',G.dasar,.5)}o.tick&&o.tick(H,AGM.t,dt,t);if(AGM.t>o.T)rmUsai()},
   kamera(H,dt,t){o.kam(H,AGM.t,t)},tutup(H){AGM.d.P.forEach(([q,s])=>{q.x=q.b.x=s[0];q.z=q.b.z=s[1];q.ry=s[2];q.r_=s[3];delete q.hadap;q.tari=false});o.tutup&&o.tutup(H)},selesai:o.selesai}}
 // nada = false untuk kampung tambahan (Europa, Titan) yang tidak menyimpan nada sendiri

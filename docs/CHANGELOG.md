@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.77.0 (25 Desember 2026)
+
+Dua rumah planet baru: Bandar Kraken (Laras Jingga, Titan) dan Taman Dua Musim (bangsa Intara, Uranus).
+
+- Bandar Kraken: kampung perahu di tepi danau metana Titan. Cerita Kapten Jingga dan Empu Wilaras yang berselisih soal cara bermain musik. Kegiatan: berlayar, terbang memakai sayap kain sampai Saturnus terlihat, mencabut lima Papan Salah, dan menabuh tong.
+- Taman Dua Musim: taman terapung yang separuhnya siang dan separuhnya malam. Cerita Wening dan Wengi, sahabat pena yang belum pernah bertemu. Kegiatan: berlari menunggang Rintik, mencari pasangan kuncup, lima surat tersesat, dan menangkap hujan intan.
+- Titan dan Uranus ditambahkan ke Jelajah Galaksi. Jalan masuknya sama dengan kota planet lain.
+- Kapten Jingga dan para pelaut Titan di Arunala dan Kota Utopia sekarang berkulit gelap, sama seperti di kampungnya.
+
 ## v2.76.0 (25 Desember 2026)
 
 Dua rumah planet baru: Balai Guntur (bangsa Gemuruh, Jupiter) dan Kampung Pendar (bangsa Pendar, Europa).
