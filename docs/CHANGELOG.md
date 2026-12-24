@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.41.0 (24 Desember 2026)
+
+Tangan dan kaki sekarang berayun berlawanan saat berjalan dan berlari: kaki kiri maju bersama tangan kanan, lalu sebaliknya.
+
+- GARUDA dan GATOTKACA yang dikendarai: tangan tidak lagi maju bersama kaki di sisinya. Pinggul ikut kaki yang melangkah, dada dan bahu berputar ke arah sebaliknya.
+- MACAN dan BADAK: berjalan dengan urutan empat ketukan seperti hewan sungguhan (belakang kiri, depan kiri, belakang kanan, depan kanan). Saat berlari mereka berderap, jadi dua kaki depan tidak lagi melangkah barengan.
+- Alien berkaki dua di Medan Titan (Raksasa Batu, ARCA PENJAGA, dan RAJA TITAN): lengan berayun berlawanan dengan kakinya, pinggul dan dada berputar dengan benar.
+- Pemain dan avatar: saat berlari, tangan tetap tepat berlawanan dengan kaki. Saat berjalan, warga, dan pemain lain sudah benar sejak sebelumnya.
+
 ## v2.40.0 (24 Desember 2026)
 
 GARUDA disamakan lagi dengan gambar acuan di tiga bagian yang tersisa.
