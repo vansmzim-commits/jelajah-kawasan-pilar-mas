@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.51.0 (24 Desember 2026)
+
+GM bisa mendatangkan serangan alien kapan saja, dan semua pemain melihat hitung mundurnya.
+
+- Tombol 👑 Atur (khusus akun GM) di layar Bulan, saat naik robot, dan di Menu dengan nama Atur serangan.
+- GM memilih kapan datang (sekarang, 1 menit, 5 menit), jenisnya (lengkap, darat, udara, kapsul, raksasa), dan kekuatannya (ringan, normal, dahsyat). Serangan yang berjalan bisa dihentikan.
+- Serangan GM ikut datang untuk pemain lain yang sedang online di Bulan. Jadwal otomatis tiap jam tetap berjalan.
+- Hitung mundur ke serangan berikutnya selalu tampil di layar Bulan.
+
 ## v2.50.0 (24 Desember 2026)
 
 Naik robot sekarang dengan sinar penarik, bukan tali.
