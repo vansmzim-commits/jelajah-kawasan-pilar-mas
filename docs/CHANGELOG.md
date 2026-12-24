@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.67.0 (24 Desember 2026)
+
+Skuadron robot ikut melawan serangan Nox di kapal induk Nusantara.
+
+- Saat armada Nox mendekat, ORION, VANGUARD, RAJAWALI, dan SATRIA lepas landas sendiri dari geladak, satu per satu.
+- Mereka memilih musuh masing-masing, menyerang sambil lewat sebagai pesawat, lalu berubah jadi robot untuk mengitari musuh, menembak, meluncurkan rudal, menembakkan meriam sinar, dan menebas. SATRIA berubah menjadi Benteng Samudra untuk melawan kapal induk Nox.
+- Mereka tetap mengikuti kapal yang sedang dikemudikan, dan setelah serangan selesai pulang lalu parkir di tempatnya.
+- Mau ikut terbang saat perang? Datangi kotak parkir yang kosong dan tekan PANGGIL. Robotnya mendarat dan menunggu dinaiki.
+- Pesawat Nox datang lebih banyak selama skuadron bertempur. Tembakan robot jaga tidak mengambil skor pemain.
+
 ## v2.66.0 (24 Desember 2026)
 
 Portal pulang dan skuadron robot pesawat di Ekspedisi Bintang.

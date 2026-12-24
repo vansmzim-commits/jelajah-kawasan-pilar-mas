@@ -187,7 +187,7 @@ function kiSerangTick(dt,t){const[T,lat]=kiWaktu();KI.T=T;const on=T>-26&&T<KIDU
  sekali('al',-24,()=>{kiPesan('🚨 Armada Nox mendekat! Kapal lepas landas.',9);if(KI.on||kiDekat(KI.x,KI.y,KI.z)>.2)bunyi('alarm',{v:.7})});sekali('al2',-12,()=>{if(KI.on)bunyi('alarm',{v:.6});if(KI.on&&KI.gun<0)kiPesan('Dekati meriam besar, lalu pakai untuk menembak!',9)});
  if(T>=0&&!KI.induk&&!KI.selesai&&T<KIAKH)KI.induk={x:0,y:0,z:0,hp:1,r:50,besar:1,vx:0,vy:0,vz:0};
  KIW0.forEach((m,i)=>sekali('g'+i,m,()=>{if(KI.selesai)return;kiMuncul(Math.round((4+i*2)*(GFX.r?.7:GFX.g?1.25:1)));kiPesan(['⚔️ Pesawat Nox datang dari barat!','⚔️ Gelombang kedua! Jaga perisai kapal.','⚔️ Gelombang terakhir, semua meriam tembak!'][i])}));
- if(T>8&&!KI.selesai&&KI.E.length<3&&(KI.cad=(KI.cad||0)-dt)<=0){KI.cad=7;kiMuncul(2)}
+ if(T>8&&!KI.selesai&&KI.E.length<(WI.U.some(o=>o.jg)?6:3)&&(KI.cad=(KI.cad||0)-dt)<=0){KI.cad=WI.U.some(o=>o.jg)?5:7;/* skuadron robot terbang: musuhnya lebih banyak */kiMuncul(2)}
  const I=KI.induk;if(!KI.tI&&!KI.selesai&&(T>=KIAKH||I&&I.hp<=0)){KI.tI=T;kiPesan('⚡ Perisai Nox melemah! Meriam Inti Bumi mengisi tenaga…',6);bunyi('hitung',{v:.6})}
  if(T>KIDUR-4)KI.E.forEach(e=>{if(!e.lari){e.lari=1;e.tj=null}});
  kiMusuhTick(dt,t);kiIndukTick(dt,t);kiIntiTick(dt,t);kiMeriamTick(dt,t);kiPeluruTick(dt);kiJatuhTick(dt);kiRusakTick(dt);
