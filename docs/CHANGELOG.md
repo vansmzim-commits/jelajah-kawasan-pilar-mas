@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.60.0 (24 Desember 2026)
+
+Dua robot pesawat tempur untuk kapal induk Nusantara.
+
+- ORION RAVEN X (ORX-01) dan VANGUARD X9 (VX-09) parkir di geladak. Dekati lalu tekan Naik (E di komputer).
+- Keduanya bisa berubah antara pesawat dan robot di udara. Pesawat cepat dan bisa melesat, robot bisa melayang, berjalan, dan memakai pedang cahaya.
+- Senjata: tembakan cepat, meriam, delapan rudal, perisai energi, dan pedang. Bisa dipakai melawan armada Nox saat kapal diserang.
+- Tombol Pulang menerbangkan unit kembali dan mendaratkannya di geladak. Kalau zirah habis, unit pulang sendiri untuk diperbaiki tanpa kehilangan apa pun.
+- Pemain lain melihat unit, wujud, dan perisainya.
+
 ## v2.59.0 (24 Desember 2026)
 
 Kapal induk Nusantara: grafik dan efek dirombak, dan sekarang bisa dikemudikan.
