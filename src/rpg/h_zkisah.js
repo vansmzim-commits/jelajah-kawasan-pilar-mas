@@ -75,7 +75,7 @@ function tujuan(){const s=kisahKini();if(!s||RS.arahOff)return null;let o=s.to?s
  const m=o.d&&o.g?o:null,q=o.g&&o.g.position?o.g.position:o,di=dunia(pl.position),ke=dunia(q);if(ke!==di){const[x,z]=di===1?GL1:di===2?PULB:ke===1?GL0:AXLIFT;return{x,z,hx:x,hz:z,m:null}}return{x:q.x,z:q.z,hx:m?m.hx:q.x,hz:m?m.hz:q.z,m}}
 
 /* ---------- peta jalan: kisi 2 m yang diisi sedikit demi sedikit, lalu jarak dari tujuan ---------- */
-const AR0=-440,AR1=310,AZ0=-440,AZ1=200,SLK=2,NX=(AR1-AR0)/SLK|0,NZ0=(AZ1-AZ0)/SLK|0,PZ0=-1550,NZ1=NZ0+240,NZ=NZ1+228,BZ0_=-1628,BX0_=525,KISI=new Uint8Array(NX*NZ),JRK=new Uint16Array(NX*NZ),ANT=new Int32Array(NX*NZ);// bit 1 bebas, 2 bisa ke kanan, 4 bisa ke bawah; baris NZ0 ke atas = Pulau Langit
+const AR0=-580,AR1=310,AZ0=-440,AZ1=290,SLK=2,NX=(AR1-AR0)/SLK|0,NZ0=(AZ1-AZ0)/SLK|0,PZ0=-1550,NZ1=NZ0+240,NZ=NZ1+228,BZ0_=-1628,BX0_=525,KISI=new Uint8Array(NX*NZ),JRK=new Uint16Array(NX*NZ),ANT=new Int32Array(NX*NZ);// bit 1 bebas, 2 bisa ke kanan, 4 bisa ke bawah; baris NZ0 ke atas = Pulau Langit
 const ARAH={t:null,L:[],P:[],i:0,il:NX*NZ0,ib:1e9,ibn:NX*NZ1,siap:false,k:-1,ganti:true,T:0,Tj:0},buntu=(x,z)=>hit(x,z)||inPool(x,z);
 const kx=c=>(c<NX*NZ1?AR0:BX0_)+(c%NX+0.5)*SLK,kz=c=>{const b=c/NX|0;return b<NZ0?AZ0+(b+0.5)*SLK:b<NZ1?PZ0+(b-NZ0+0.5)*SLK:BZ0_+(b-NZ1+0.5)*SLK},sel=(x,z)=>{const bl=z<-1000&&x>400,a=(x-(bl?BX0_:AR0))/SLK|0,b=bl?(z<BZ0_?-1:NZ1+((z-BZ0_)/SLK|0)):z<-1000?(z<PZ0?-1:NZ0+((z-PZ0)/SLK|0)):(z-AZ0)/SLK|0;return a<0||b<0||a>=NX||b>=NZ||z<-1000&&!bl&&b>=NZ1?-1:b*NX+a};// baris NZ1 ke atas = Bulan (mulai x = BX0_)
 // dunia tempat pemain berada diisi lebih dulu (ARAH.i untuk daratan, ARAH.il untuk Pulau Langit)

@@ -13,7 +13,7 @@ def R(old,new,cnt=1):
 R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0,x:window.__job?window.__job():'',b:window.__teman?window.__teman():0,k:DRIVE?MOBIL.indexOf(MBL):0,g:window.__ngk?window.__ngk():0,m:window.__konser?window.__konser():0,l:window.__roket?window.__roket():0,h:window.__mek?window.__mek():0,rl:window.__mekL?window.__mekL():0,y:window.__srg?window.__srg():0};")
 R("  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}","  rpgAv&&rpgAv(a,dt,t,sp);\n  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}")
 R("const $=id=>document.getElementById(id);","const $=id=>document.getElementById(id);\nvar rpgEv,rpgTick,rpgAv,rpgStudio,rpgLepas,rpgNear,rpgMM,rpgCanRun,rpgSpd,rpgPanelOpen,rpgBusy,rpgSky,MMO=[0,0]; // kait sistem RPG (diisi di bawah)")
-R("[440,945,750,1073]]; //","[440,945,750,1073],[790,338,1045,640],[892,628,912,656],[598,-325,1249,327],[908,320,928,345],[-420.3,405.6,212,1140.5]]; // + Pangkalan Antariksa (x -428..-156, z -118..198), Kota Petualang & jembatannya, Dunia Seberang & jalan gerbang utaranya;")
+R("[440,945,750,1073]]; //","[440,945,750,1073],[790,338,1045,640],[892,628,912,656],[598,-325,1249,327],[908,320,928,345],[-420.3,405.6,212,1140.5],[-959.9,-87.4,-419.4,1354.4]]; // + Pantai (x -660..-428, z -330..290), Pangkalan Antariksa (x -428..-156, z -118..198), Kota Petualang & jembatannya, Dunia Seberang & jalan gerbang utaranya;")
 # ---------- v2.3: tata letak kawasan (src/tata.js) ----------
 import re
 R("for(let i=0;i<POLY.length;i++){const A=POLY[i],B=POLY[(i+1)%POLY.length];if(i===GATE)continue;wallLine(A,B,2,2,false)}","// pagar keliling: pagar() di src/tata.js")
@@ -60,7 +60,7 @@ R("let seed=7;const rnd=","""// tajuk pohon: beberapa gumpal daun; kelapa: sembi
 function tajuk(){const P=[],N=[],v=new THREE.Vector3();[[0,0,0,1.7],[1.1,-.35,.6,1.15],[-1.05,-.3,-.5,1.2],[-.4,-.4,1.1,1.05],[.2,.95,-.2,1.15]].forEach(([a,b,c,r])=>{const g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);N.push(v.x,v.y,v.z);P.push(a+v.x*r,b+v.y*r*.88,c+v.z*r)}});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g}
 function daunKelapa(){const P=[];for(let i=0;i<9;i++){const a=i/9*Math.PI*2,c=Math.cos(a),s=Math.sin(a),q=[[0,.1,.12],[1,.62,.42],[2.1,.35,.4],[3,-.75,.05]],t=([r,y,w],k)=>[c*r-s*w*k,y-Math.abs(k)*w*.45,s*r+c*w*k];for(let j=0;j<3;j++)for(const k of[-1,1]){const A=t(q[j],0),B=t(q[j+1],0),C=t(q[j+1],k),D=t(q[j],k);[[A,B,C],[A,C,D],[A,C,B],[A,D,C]].forEach(f=>f.forEach(v=>P.push(...v)))}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();return g}
 let seed=7;const rnd=""")
-R("plantTrees();\n",open(D+'/tata.js').read()+open(D+'/antariksa_bahan.js').read()+open(D+'/antariksa_ilmu.js').read()+open(D+'/antariksa.js').read()+"tataBangunan();tataTaman();bangunAntariksa();\n")
+R("plantTrees();\n",open(D+'/tata.js').read()+open(D+'/antariksa_bahan.js').read()+open(D+'/antariksa_ilmu.js').read()+open(D+'/antariksa.js').read()+open(D+'/pantai.js').read()+"tataBangunan();tataTaman();bangunAntariksa();bangunPantai();\n")
 R("at:sh('kantor',690,1012)","at:Q(428,316)")
 R("W(...Q(528,372)),K=kendaraan(","W(...Q(541,382)),K=kendaraan(")
 R("at:Q(568,520),path:[Q(568,520),Q(568,595)]","at:Q(573,505),path:[Q(573,505),Q(573,556)]")
@@ -80,7 +80,7 @@ R("$('pverb').textContent=(veh||spt)?'':'Bicara dengan ';$('talk').textContent=v
   "$('pverb').textContent=near.verb!==undefined?near.verb:(veh||spt)?'':'Bicara dengan ';$('talk').textContent=near.btn||(veh?(FLY||DRIVE?'KELUAR':'NAIK'):spt?'PAKAI':'BICARA')}")
 R("function drawMM(){mg.drawImage(base,0,0);","function drawMM(){mg.drawImage(base,0,0);rpgMM&&rpgMM();")
 R("let z=null;for(const q of ZONES)if(Math.hypot(a-q[2],b-q[3])<q[4]){z=q;break}","let z=null;for(const q of ZONES)if(Math.hypot(a-q[2],b-q[3])<q[4]&&(!q[5]||(a>785&&a<1050&&b>330&&b<645))){z=q;break}")
-R("if(z!==zone){zone=z;if(z)toast(z[0],z[1])}}","if(z!==zone){zone=z;if(z){toast(z[0],z[1]);rpgEv&&rpgEv('zone',z[0])}}}")
+R("if(z!==zone){zone=z;if(z)toast(z[0],z[1])}}","if(z!==zone){const sama=z&&zone&&z[0]===zone[0];zone=z;if(z&&!sama){toast(z[0],z[1]);rpgEv&&rpgEv('zone',z[0])}}}")
 R("function complete(id){ST[id].s=2;","function complete(id){rpgEv&&rpgEv('mission',id);ST[id].s=2;")
 R("ST.hydro.got.push(i);save();refresh();","ST.hydro.got.push(i);save();refresh();rpgEv&&rpgEv('item');")
 R("ST.pool.got.push(i);save();refresh();","ST.pool.got.push(i);save();refresh();rpgEv&&rpgEv('item');")
@@ -121,6 +121,11 @@ R("$('rcode').addEventListener('change',","if(0)$('rcode').addEventListener('cha
 R("el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online · room ${MP.code||'umum'}`:''}","el.textContent=MP.ch?`${MP.av.size+1} online`:'';const sc=$('scount'),sv=$('srv');if(sc)sc.textContent=MP.ch?`👥 ${MP.av.size+1} online`:'–';if(sv)sv.classList.toggle('on',!!MP.ch)}")
 R("mpStatus('Masuk room “'+(code||'umum')+'”…')","mpStatus('Menyambungkan ke server…')")
 R("mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka link game ini dengan kode room yang sama akan muncul di dunia yang sama'+(MP.p2p?' (butuh beberapa detik untuk saling menemukan).':'.'))","mpStatus('Tersambung. Semua pemain otomatis masuk dunia yang sama'+(MP.p2p?' (teman muncul dalam beberapa detik).':'.'))")
+# v2.55: laut di Pantai Pilar Mas (src/pantai.js, src/rpg/hz_zzzz_pantai.js): tinggi air ikut ombak, batas renang di garis pelampung
+R("const inPool=","let inPool=")
+R("p.y+=(-0.35+Math.sin(t/420)*0.05-p.y)*Math.min(1,dt*5);","const airY=window.__laut?__laut(p):0;p.y+=(airY-0.35+Math.sin(t/420)*0.05-p.y)*Math.min(1,dt*5);")
+R("1.1,0.22,p.z+","1.1,0.22+airY,p.z+")
+R(" for(const b of boxes)if(x>b[0]-PR"," if(x<-500&&z>-400&&x<ptGaris(z)-PNTI.batas)return true;\n for(const b of boxes)if(x>b[0]-PR")
 # v2.6: daratan Pulau Langit (z < -1000) ditentukan src/rpg/gz_zzlangit.js
 R("const hit=(x,z,y=0)=>{const[px,py]=P2(x,z);if(!inPoly(px,py)&&!inStreet(px,py))return true;","const hit=(x,z,y=0)=>{if(z<-1000){if(!langitDarat||!langitDarat(x,z))return true}else{const[px,py]=P2(x,z);if(!inPoly(px,py)&&!inStreet(px,py))return true}")
 R("var rpgEv,rpgTick,","var langitDarat,rpgEv,rpgTick,")
