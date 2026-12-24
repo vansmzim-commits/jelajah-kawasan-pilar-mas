@@ -2,15 +2,15 @@
    PANTAI PILAR MAS v2.55 — warga, renang di laut, suara ombak, langit, dan peta kecil.
    Bentuk pantainya di src/pantai.js (PNTI, ptGaris, ptH, ptOmbak).
    ===================================================================== */
-const diPt=p=>p.x<PNTI.x1-.3&&p.x>-900&&p.z>PNTI.z0-40&&p.z<PNTI.z1+40;
+const diPt=p=>p.x<PNTI.x1-.3&&p.x>-1300&&p.z>PNTI.z0-40&&p.z<PNTI.z1+40;
 const _ptA=new THREE.Vector3(),ptJam=()=>PNTI.u.t.value;
 
 /* ---------- tanah landai, air, dan batas renang ---------- */
-{const f=groundAt;groundAt=function(x,z,y){const h=f(x,z,y);return h>0||x>PNTI.x1||z<PNTI.z0-60||z>PNTI.z1+60||x<-1000?h:ptH(x,z)}}
-const diLaut=(x,z)=>x<-500&&x>-1000&&z>PNTI.z0&&z<PNTI.z1&&x<ptGaris(z)-PNTI.renang;
+{const f=groundAt;groundAt=function(x,z,y){const h=f(x,z,y);return h>0||x>PNTI.x1||z<PNTI.z0-60||z>PNTI.z1+60||x<-1300?h:ptDerma(x,z)??ptH(x,z)}}
+const diLaut=(x,z)=>x<-500&&x>-1300&&z>PNTI.z0&&z<PNTI.z1&&x<ptGaris(z)-PNTI.renang&&ptDerma(x,z)===null;
 {const f=inPool;inPool=(x,z)=>x<PNTI.x1?diLaut(x,z):f(x,z)}
 window.__laut=p=>diLaut(p.x,p.z)?PNTI.SL-.18+ptOmbak(p.x,p.z,ptJam())*.85:0;// tinggi air dibanding kolam renang
-{const f=heliIn;heliIn=(x,z)=>f(x,z)||x>-760&&x<PNTI.x1+20&&z>PNTI.z0&&z<PNTI.z1}
+{const f=heliIn;heliIn=(x,z)=>f(x,z)||x>PNTI.xb&&x<PNTI.x1+20&&z>PNTI.z0&&z<PNTI.z1}
 // helikopter tidak bisa hinggap di air
 {const f=heliBlocked;heliBlocked=(x,z,y,h)=>f(x,z,y,h)||y<PNTI.SL+3&&diLaut(x,z)}
 
@@ -42,9 +42,11 @@ function ombakSuara(v){if(!AC||AC.state!=='running'||!OMB.g&&v<.01)return;
 /* ---------- detak ---------- */
 const PTC=Array.from({length:14},(_,i)=>({x:-560+Math.sin(i*2.1)*50,z:-240+i*38,r:14+(i%5)*7,y:9+(i*5%7)*2.6,v:(i%2?1:-1)*(.16+(i%4)*.04),f:i*1.7})),_po=new THREE.Object3D();
 let ptV=0,ptAda=true;
-function ptTick(dt,t){const p=pl.position,A=PNTI,u=A.u;u.t.value=t/1000;const jr=Math.hypot(Math.max(0,p.x-A.x1,-900-p.x),Math.max(0,A.z0-p.z,p.z-A.z1));
+function ptTick(dt,t){const p=pl.position,A=PNTI,u=A.u;u.t.value=t/1000;const jr=Math.hypot(Math.max(0,p.x-A.x1,-1300-p.x),Math.max(0,A.z0-p.z,p.z-A.z1));
  if((ptV-=dt)<=0){ptV=.35;ptAda=p.z>-900&&jr<(GFX.r?345:760);A.G.visible=ptAda;if(ptAda){const f=GFX.r?.55:GFX.g?1.3:.9;A.area.forEach(a=>a.g.visible=Math.hypot(a.x-p.x,a.z-p.z)<a.d*f);A.banyak.forEach(([m,n])=>m.count=GFX.r?0:n);A.awan.visible=A.camar.visible=!GFX.r&&jr<260;A.semburat.visible=jr<330;A.pelampung.visible=jr<150;A.laut.visible=true}}
  if(!ptAda||RK.or)return;
+ // langit dan matahari ikut mundur saat pemain jauh di tengah laut, supaya kaki langit tidak pernah tersusul
+ {const m=Math.min(0,p.x+620);A.semburat.position.x=-520+m;A.surya.position.x=-1700+m;A.awan.position.x=-560+m*.8}
  const du=Math.max(0,1-Math.abs(dayF-.5)*2.4);u.siang.value=dayF;u.senja.value=du;
  A.semburat.material.color.setHex(0xffffff).multiplyScalar(.10+.9*dayF).lerp(_kc.setHex(0xff9a56),du*.85);A.semburat.material.opacity=.5+.4*du;
  if(A.awan.visible)A.awan.material=AWANA.material;
@@ -63,9 +65,9 @@ function ptTick(dt,t){const p=pl.position,A=PNTI,u=A.u;u.t.value=t/1000;const jr
 
 /* ---------- peta kecil ---------- */
 const PTP=document.createElement('canvas');PTP.width=328;PTP.height=258;
-{const f=benuaMM;benuaMM=function(){const p=pl.position;if(!diPt(p))return f();const c=P2(-505,Math.max(-215,Math.min(175,p.z)));MMO[0]=c[0]-QX-180-158/k;MMO[1]=Math.round(c[1]-QY-100-123/k);
- const X=x=>mx(P2(x,0)[0]),Y=z=>my(P2(0,z)[1]);if(PTP.k!==MMO[1]){PTP.k=MMO[1];const g=PTP.getContext('2d'),L=(d,w)=>{g.fillStyle=w;g.beginPath();g.moveTo(328,0);for(let y=0;y<=258;y+=6){const z=((y-6)/k+QY+100+MMO[1]-680)*S;g.lineTo(X(ptGaris(z)+d),y)}g.lineTo(328,258);g.fill()},R_=(x0,x1,z0,z1,w)=>{g.fillStyle=w;g.fillRect(X(x0),Y(z0),X(x1)-X(x0),Y(z1)-Y(z0))},O=([x,z],r,w)=>{g.fillStyle=w;g.beginPath();g.arc(X(x),Y(z),r,0,7);g.fill()};
-  g.fillStyle='#1b6fa3';g.fillRect(0,0,328,258);L(-46,'#2f9cc4');L(-14,'#6fd3d6');L(-1.5,'#ffffff');L(1,'#d9bd86');L(12,'#f3e2b6');R_(PNTI.x1,-100,-900,900,'#7fb35c');R_(AXB.x0,-100,PNTI.jz-5,PNTI.jz+5,'#8b8f96');R_(-442,-434,PNTI.z0+12,PNTI.z1-12,'#d8c39a');R_(-455,-433,PNTI.jz-13,PNTI.jz+13,'#e9d6b4');R_(-900,0,-900,PNTI.z0,'#3f7d3a');R_(-900,0,PNTI.z1,900,'#3f7d3a');
+{const f=benuaMM;benuaMM=function(){const p=pl.position;if(!diPt(p))return f();const c=P2(Math.min(-505,Math.max(PNTI.xb+55,p.x+18)),Math.max(-215,Math.min(175,p.z)));MMO[0]=c[0]-QX-180-158/k;MMO[1]=Math.round(c[1]-QY-100-123/k);
+ const X=x=>mx(P2(x,0)[0]),Y=z=>my(P2(0,z)[1]);MMO[0]=Math.round(MMO[0]);if(PTP.k!==MMO[1]||PTP.kx!==MMO[0]){PTP.k=MMO[1];PTP.kx=MMO[0];const g=PTP.getContext('2d'),L=(d,w)=>{g.fillStyle=w;g.beginPath();g.moveTo(328,0);for(let y=0;y<=258;y+=6){const z=((y-6)/k+QY+100+MMO[1]-680)*S;g.lineTo(X(ptGaris(z)+d),y)}g.lineTo(328,258);g.fill()},R_=(x0,x1,z0,z1,w)=>{g.fillStyle=w;g.fillRect(X(x0),Y(z0),X(x1)-X(x0),Y(z1)-Y(z0))},O=([x,z],r,w)=>{g.fillStyle=w;g.beginPath();g.arc(X(x),Y(z),r,0,7);g.fill()};
+  g.fillStyle='#1b6fa3';g.fillRect(0,0,328,258);L(-46,'#2f9cc4');L(-14,'#6fd3d6');L(-1.5,'#ffffff');L(1,'#d9bd86');L(12,'#f3e2b6');R_(PNTI.x1,-100,-900,900,'#7fb35c');R_(AXB.x0,-100,PNTI.jz-5,PNTI.jz+5,'#8b8f96');R_(-442,-434,PNTI.z0+12,PNTI.z1-12,'#d8c39a');R_(-455,-433,PNTI.jz-13,PNTI.jz+13,'#e9d6b4');R_(-900,0,-900,PNTI.z0,'#3f7d3a');R_(-900,0,PNTI.z1,900,'#3f7d3a');{const[a,b,w,u,s]=PNTI.derma;R_(b,a+8,PNTI.jz-w,PNTI.jz+w,'#a8672f');R_(b,b+7,u,s,'#a8672f')}g.strokeStyle='#ff6a3c';g.lineWidth=3;g.setLineDash([7,6]);g.beginPath();g.moveTo(X(PNTI.xb),Y(PNTI.z0));g.lineTo(X(PNTI.xb),Y(PNTI.z1));g.stroke();g.setLineDash([]);
   O(PNTI.warung,7,'#a8672f');O(PNTI.menara,6,'#dc2626');O(PNTI.voli,5,'#1d4ed8');O(AXB.pad,16,'#d5d7da');g.strokeStyle='#d9a521';g.lineWidth=3;g.beginPath();g.moveTo(X(PNTI.x1),Y(PNTI.z0));g.lineTo(X(PNTI.x1),Y(PNTI.jz-6));g.moveTo(X(PNTI.x1),Y(PNTI.jz+6));g.lineTo(X(PNTI.x1),Y(PNTI.z1));g.stroke();
   if(PNTI.tanda){g.fillStyle='#22384f';g.font='800 13px Nunito,Arial,sans-serif';g.textAlign='center';g.fillText('Lahan pelabuhan',X(-490),Y(-180))}}
  mg.drawImage(PTP,0,0);TP.forEach(T=>{if(T.id==='pantai')dot(T.x,T.z,RS.tp.includes(T.id)?'#38bdf8':'#94a3b8',5,'#fff')});return true}}

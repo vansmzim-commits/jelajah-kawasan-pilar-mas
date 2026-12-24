@@ -22,13 +22,13 @@ function petTeman(a,P){if(a.pet){scene.remove(a.pet.o.g);if(a.pet.o.lb){a.pet.o.
 rpgAv=(a,dt,t,sp)=>{const s=a.tgt,H={root:a.g,AD:a.ad,bd:a.body};
  if(a.q!==s.q||a.x!==s.x||!a.alat){a.q=s.q;a.x=s.x;const n=alatBaca(s.q);jobBaca(a,s.x,n);if(!a.alat)a.alat=setAlat();a.isi=n;alatIsi(a.alat,n.eq);kostumIsi(a.alat,id=>!!(n.k>>COS.findIndex(c=>c.id===id)&1));if((a.pet&&a.pet.P)!==n.pet&&(a.pet||n.pet))petTeman(a,n.pet)}
  avaTeman(a,s,!!a.isi.eq.helm,t);if(a.ad&&a.ad.ava)H.AD=a.ad;duelTubuh(a,H,dt);
- const sembunyi=!a.g.visible||s.d===1||s.d===2,air=s.s===1,naik=a.isi.naik&&!sembunyi&&!air;
+ const kp=s.d===1&&MOBIL[s.k|0]&&MOBIL[s.k|0].air?MOBIL[s.k|0]:null,sembunyi=!a.g.visible||s.d===1||s.d===2,air=s.s===1,naik=a.isi.naik&&!sembunyi&&!air;
  if(a.pet){const o=a.pet.o,big=a.pet.P.big;if(o.naga){const k=s.g|0;o.air=naik&&!!(k&1);o.api=naik&&!!(k&2)}o.g.visible=!sembunyi&&!(air&&big)&&!a.dPA;if(o.g.visible){
   if(naik){o.g.position.copy(a.g.position);o.g.rotation.y=a.g.rotation.y;petAnim(o,dt,t,sp>0.6?Math.max(9,Math.min(sp,30)):0,big);poseNaik(H,a.pet.P.ry+(o.body.position.y-(o.body.userData.y0||0)))}else petFollow(o,dt,t,a.g,big);
   o.lb.visible=!naik&&Math.hypot(o.g.position.x-pl.position.x,o.g.position.z-pl.position.z)<9}}
  if(!a.dPA&&!naik&&!sembunyi&&!air)langkahTeman(a,H,sp,dt);else if(a.lk)a.lk.W=0;
  konserAv(a,H,!sembunyi&&!air&&!naik&&sp<.6);
- if(!naik&&a.naik&&!a.ad)a.body.position.y=0;a.naik=naik;if(a.lbY===undefined)a.lbY=a.lb.position.y;a.lb.position.y=a.lbY+(naik?a.pet.P.ry:0);
+ if(kp)dudukPerahu(H,kp);if(!naik&&!kp&&a.naik&&!a.ad)a.body.position.y=0;a.naik=naik||!!kp;if(a.lbY===undefined)a.lbY=a.lb.position.y;a.lb.position.y=a.lbY+(naik?a.pet.P.ry:0);
  const hide=sembunyi||air||/^(Mandi|CuciTangan|Tidur)$/.test(s.a);a.alat.g.visible=!hide;if(hide)a.alat.balInit=false;else H.jauh=Math.hypot(a.g.position.x-pl.position.x,a.g.position.z-pl.position.z)>(GFX.r?11:GFX.g?34:20),alatPasang(a.alat,H,{arah:duAyun(a)},dt,t,sp>0.6,sp>9)};
 {const f=dropAv;dropAv=a=>{f(a);if(a.heli)scene.remove(a.heli);petTeman(a,null);if(a.ad&&a.ad.ava)a.ad.buang();if(a.alat)scene.remove(a.alat.g)}}
 

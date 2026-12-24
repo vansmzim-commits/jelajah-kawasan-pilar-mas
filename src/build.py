@@ -13,7 +13,7 @@ def R(old,new,cnt=1):
 R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0,x:window.__job?window.__job():'',b:window.__teman?window.__teman():0,k:DRIVE?MOBIL.indexOf(MBL):0,g:window.__ngk?window.__ngk():0,m:window.__konser?window.__konser():0,l:window.__roket?window.__roket():0,h:window.__mek?window.__mek():0,rl:window.__mekL?window.__mekL():0,y:window.__srg?window.__srg():0};")
 R("  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}","  rpgAv&&rpgAv(a,dt,t,sp);\n  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}")
 R("const $=id=>document.getElementById(id);","const $=id=>document.getElementById(id);\nvar rpgEv,rpgTick,rpgAv,rpgStudio,rpgLepas,rpgNear,rpgMM,rpgCanRun,rpgSpd,rpgPanelOpen,rpgBusy,rpgSky,MMO=[0,0]; // kait sistem RPG (diisi di bawah)")
-R("[440,945,750,1073]]; //","[440,945,750,1073],[790,338,1045,640],[892,628,912,656],[598,-325,1249,327],[908,320,928,345],[-420.3,405.6,212,1140.5],[-959.9,-87.4,-419.4,1354.4]]; // + Pantai (x -660..-428, z -330..290), Pangkalan Antariksa (x -428..-156, z -118..198), Kota Petualang & jembatannya, Dunia Seberang & jalan gerbang utaranya;")
+R("[440,945,750,1073]]; //","[440,945,750,1073],[790,338,1045,640],[892,628,912,656],[598,-325,1249,327],[908,320,928,345],[-420.3,405.6,212,1140.5],[-2400,-87.4,-419.4,1354.4]]; // + Pantai dan laut (x -1279..-428, z -330..290), Pangkalan Antariksa (x -428..-156, z -118..198), Kota Petualang & jembatannya, Dunia Seberang & jalan gerbang utaranya;")
 # ---------- v2.3: tata letak kawasan (src/tata.js) ----------
 import re
 R("for(let i=0;i<POLY.length;i++){const A=POLY[i],B=POLY[(i+1)%POLY.length];if(i===GATE)continue;wallLine(A,B,2,2,false)}","// pagar keliling: pagar() di src/tata.js")
@@ -93,9 +93,9 @@ R("<p>Keliling kawasan, temui warga tiap divisi, dan selesaikan misinya untuk ja
 R("refresh();requestAnimationFrame(loop);\n",rpg+"refresh();requestAnimationFrame(loop);\n")
 assert src.count('jajan, dan naik mobil. Bisa')==1;src=src.replace('jajan, dan naik mobil. Bisa','jajan, naik mobil, lalu jadi ksatria di Kota Petualang: naik level, beli senjata dan zirah, lawan monster sampah lewat kuis, dan buka peti harta. Bisa')
 # v2.8: naga terbang GM (src/rpg/hz_zterbang.js)
-R("swim=!FLY&&inPool(p.x,p.z);","swim=!FLY&&!window.__terbang&&inPool(p.x,p.z);")
+R("swim=!FLY&&inPool(p.x,p.z);","swim=!FLY&&!DRIVE&&!window.__terbang&&inPool(p.x,p.z);")
 R("if(!hit(p.x+vx,p.z,p.y))p.x+=vx;if(!hit(p.x,p.z+vz,p.y))p.z+=vz;","const hl=window.__terbang||window.__mekJalan||hit;if(!hl(p.x+vx,p.z,p.y))p.x+=vx;if(!hl(p.x,p.z+vz,p.y))p.z+=vz;")
-R("  if(!FLY){const g0=groundAt(","  if(!FLY&&!window.__terbang){const g0=groundAt(")
+R("  if(!FLY){const g0=groundAt(","  if(!FLY&&!window.__terbang&&!(DRIVE&&MBL.air)){const g0=groundAt(")
 R("FLY?17:10","FLY?17:window.__camJ||10",2)
 R("camO.set(p.x,p.y+1.6,p.z);","camO.set(p.x,p.y+1.6+(window.__camY||0),p.z);")
 R("p.y+1.6+Math.sin(pitch)*camD","p.y+1.6+(window.__camY||0)+Math.sin(pitch)*camD")
@@ -122,10 +122,13 @@ R("el.textContent=MP.ch?`👥 ${MP.av.size+1} pemain online · room ${MP.code||'
 R("mpStatus('Masuk room “'+(code||'umum')+'”…')","mpStatus('Menyambungkan ke server…')")
 R("mpStatus('🟢 Terhubung · room '+(MP.code||'umum')+note+'. Teman yang membuka link game ini dengan kode room yang sama akan muncul di dunia yang sama'+(MP.p2p?' (butuh beberapa detik untuk saling menemukan).':'.'))","mpStatus('Tersambung. Semua pemain otomatis masuk dunia yang sama'+(MP.p2p?' (teman muncul dalam beberapa detik).':'.'))")
 # v2.55: laut di Pantai Pilar Mas (src/pantai.js, src/rpg/hz_zzzz_pantai.js): tinggi air ikut ombak, batas renang di garis pelampung
+# v2.56: perahu (MOBIL dengan air:true, src/rpg/hz_zzzz_perahu.js): pemain lain di perahu tetap terlihat, duduk
+R("const drive=s.d===1;g.visible=!drive;","const drive=s.d===1;g.visible=!drive||!!(MOBIL[s.k|0]||CAR).air;")
+R("G.traverse(o=>{if(o.isSprite)o.visible=false;if(o.name==='rd'","G.traverse(o=>{if(o.isSprite)o.visible=false;if(o.name==='peer')o.visible=true;if(o.name==='rd'")
 R("const inPool=","let inPool=")
 R("p.y+=(-0.35+Math.sin(t/420)*0.05-p.y)*Math.min(1,dt*5);","const airY=window.__laut?__laut(p):0;p.y+=(airY-0.35+Math.sin(t/420)*0.05-p.y)*Math.min(1,dt*5);")
 R("1.1,0.22,p.z+","1.1,0.22+airY,p.z+")
-R(" for(const b of boxes)if(x>b[0]-PR"," if(x<-500&&z>-400&&x<ptGaris(z)-PNTI.batas)return true;\n for(const b of boxes)if(x>b[0]-PR")
+R(" for(const b of boxes)if(x>b[0]-PR"," if(x<-500&&z>-400&&x<PNTI.xb)return true;\n for(const b of boxes)if(x>b[0]-PR")
 # v2.6: daratan Pulau Langit (z < -1000) ditentukan src/rpg/gz_zzlangit.js
 R("const hit=(x,z,y=0)=>{const[px,py]=P2(x,z);if(!inPoly(px,py)&&!inStreet(px,py))return true;","const hit=(x,z,y=0)=>{if(z<-1000){if(!langitDarat||!langitDarat(x,z))return true}else{const[px,py]=P2(x,z);if(!inPoly(px,py)&&!inStreet(px,py))return true}")
 R("var rpgEv,rpgTick,","var langitDarat,rpgEv,rpgTick,")
