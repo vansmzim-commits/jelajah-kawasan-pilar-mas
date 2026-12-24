@@ -27,7 +27,7 @@ const pkSimpan=()=>{try{const L={};for(const id in PKR.L){const q=PKR.L[id];L[id
  // sedang dinaiki tanpa misi: catat di belakang pilot, supaya robotnya masih ada kalau halaman dimuat ulang
  if(RKA.on&&!RKA.M&&diBln(pl.position)){const p=pl.position,r=RKA.o.g.rotation.y;L[RKA.id]=[+(p.x-Math.sin(r)*9).toFixed(1),+(p.z-Math.cos(r)*9).toFixed(1),+r.toFixed(2),+(RKA.hp/RKA.mhp).toFixed(2)]}
  localStorage.setItem(PKK,JSON.stringify({a:psNama(),L}))}catch(e){}};
-function pkTaruh(id,x,z,r,hp){const o=pkObj(id),n=Math.hypot(x-995,z+1538);if(n<38){const k=38/(n||1);x=995+(x-995||.1)*k;z=-1538+(z+1538||1)*k}/* mulut Gerbang Titan tetap lapang */
+function pkTaruh(id,x,z,r,hp){const o=pkObj(id),n=Math.hypot(x-GBR[0].x,z-GBR[0].z);if(n<38){const k=38/(n||1),X=GBR[0].x,Z=GBR[0].z;x=X+(x-X||.1)*k;z=Z+Math.abs(z-Z||1)*k}/* mulut Gerbang Titan tetap lapang */
  o.g.position.set(x,groundAt(x,z,.3),z);o.g.rotation.y=r;o.g.visible=true;raksaJongkok(o,1,0);o.g.updateMatrixWorld(true);PKR.L[id]={x,z,r,hp:Math.max(.05,Math.min(1,hp))};
  // kaki robot tidak bisa ditembus
  const C=PKR.c[id]=PKR.c[id]||o.r.lt.map(()=>{const c=[0,0,-9];circ.push(c);return c});o.r.lt.forEach((l,i)=>{l.getWorldPosition(_p1);C[i][0]=_p1.x;C[i][1]=_p1.z;C[i][2]=.5*o.g.scale.x});pkSimpan()}
@@ -48,7 +48,7 @@ addEventListener('pagehide',()=>{if(PKR.muat)pkSimpan()});
 {const f=raksaTurun;raksaTurun=function(x,z,yw){if(!RKA.on)return f(x,z,yw);const id=RKA.id,hp=RKA.hp/RKA.mhp,P=pl.position.clone(),r=RKA.o.g.rotation.y,p=pl.position,bebas=x===undefined;f(x,z,yw);if(!BLN.siap||!diBln(p)||BLJ.on)return;
  if(bebas&&P.z>-2000){pkTaruh(id,P.x,P.z,r,hp);const o=RKA.pj[id],t=PKR.L[id].pt=pkPintu(o);adW(o,t.x,0,t.rz+2.4,_p1);if(!hit(_p1.x,_p1.z)){p.set(_p1.x,groundAt(_p1.x,_p1.z,.4),_p1.z);yaw=r;pl.rotation.y=r+Math.PI}}
  // pulang ke hanggar: robotnya menunggu di pelataran, di samping pilot
- else if(!bebas){const S=[[20,-97],[-14,-97],[38,-94],[-32,-94],[56,-90]].map(q=>blB(...q)).find(q=>!Object.keys(PKR.L).some(k=>Math.hypot(PKR.L[k].x-q[0],PKR.L[k].z-q[1])<12));if(S)pkTaruh(id,...S,S[0]>900?-.4:.4,Math.max(hp,.5))}}}
+ else if(!bebas){const S=PKB.map(q=>blB(...q)).find(q=>!Object.keys(PKR.L).some(k=>Math.hypot(PKR.L[k].x-q[0],PKR.L[k].z-q[1])<12));if(S)pkTaruh(id,...S,0,Math.max(hp,.5))}}}
 // tombol Naik di dekat robot yang terparkir, dan jawaban di bilik kosongnya
 const pkNaik=id=>{const q=PKR.L[id];if(!q)return;const f=()=>{const{x,z,r,hp}=q;raksaNaik(id,x,z,r-Math.PI);RKA.hp=Math.max(1,Math.round(RKA.mhp*Math.max(.3,hp)))};KKP.lewat?gelapkan(f):kokpitNaik(id,f,1)};
 RKID.forEach(id=>{const di=()=>PKR.L[id]&&PKR.L[id].pt;const ti=()=>{const o=RKA.pj[id],t=PKR.L[id].pt;return adW(o,t.x,0,t.rz+.6,_p3)};
