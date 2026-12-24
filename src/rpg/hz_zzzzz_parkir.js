@@ -12,8 +12,8 @@ const PKK='pilarmas-parkir',PKR={L:{},s:{},c:{},t:0,muat:false};
 const _p1=new THREE.Vector3(),_p2=new THREE.Vector3(),_p3=new THREE.Vector3(),_p4=new THREE.Vector3(),_p5=new THREE.Vector3();
 
 /* ---------- sikap berlutut ---------- */
-function raksaJongkok(o,k,t){raksaPose(o,{jalan:0,fase:0,lipat:1},t);const r=o.r,m=(q,x)=>{if(q)q.rotation.x+=(x-q.rotation.x)*k};if(o.id==='garuda')r.sj.visible=k<.45;/* keris energi dimatikan dan disimpan */if(k<=0)return;
- if(r.jenis==='manusia'){m(r.ph[1],-1.757);m(r.lt[1],1.757);m(r.ph[0],.2);m(r.lt[0],1.72);m(r.td,.12);m(r.kp,.16);m(r.lb[0],-.42);m(r.sk[0],-.95);m(r.lb[1],.12);m(r.sk[1],-.55);if(r.sb)r.sb.forEach((q,i)=>q.rotation.z+=(i?1:-1)*.62*k)/* bilah sayap diangkat supaya tidak menembus tanah */}
+function raksaJongkok(o,k,t){raksaPose(o,{jalan:0,fase:0,lipat:1},t);const r=o.r,m=(q,x)=>{if(q)q.rotation.x+=(x-q.rotation.x)*k};/* senjata GARUDA disimpan saat berlutut: diatur raksaPose lewat lipat */if(k<=0)return;
+ if(r.jenis==='manusia'){m(r.ph[1],-1.757);m(r.lt[1],1.757);m(r.ph[0],.2);m(r.lt[0],1.72);m(r.td,.12);m(r.kp,.16);m(r.lb[0],-.42);m(r.sk[0],-.95);m(r.lb[1],.12);m(r.sk[1],-.55);if(r.sb){r.sb.forEach((q,i)=>q.rotation.z+=(i?1:-1)*.62*k);r.mp.forEach((q,i)=>q.rotation.set(.1+k*.75,0,(i?1:-1)*(.36+k*.3)))}/* bilah sayap diangkat supaya tidak menembus tanah */}
  else if(r.jenis==='hewan'){[0,1].forEach(i=>{m(r.ph[i],.42);m(r.lt[i],-.74)});[2,3].forEach(i=>{m(r.ph[i],-.4);m(r.lt[i],.72)});m(r.lh,.3);m(r.kp,-.12)}
  else{r.ph.forEach((p,i)=>{m(p,.75);m(r.lt[i],-.62)});m(r.td,.05);m(r.lh,.12)}
  // badan diturunkan sampai kaki tepat menyentuh tanah; dihitung sekali per robot dari titik model yang asli
