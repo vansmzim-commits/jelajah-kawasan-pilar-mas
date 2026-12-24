@@ -126,3 +126,5 @@ function rkRute(H,p,t){const q=1.4,X=H.x0,Z=H.z0,nx=Math.ceil((H.x1-X)/q),nz=Mat
  if(D[e]<0)return lurus;const P=[[p.x,p.z]];for(let c=e;;c=D[c]){P.push([X+(c%nx+.5)*q,Z+(Math.floor(c/nx)+.5)*q]);if(D[c]===c)break}P.push([t.x,t.z]);const lihat=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.ceil(l/.6);for(let i=1;i<m;i++){const x=a[0]+(b[0]-a[0])*i/m,z=a[1]+(b[1]-a[1])*i/m;if(!A[Math.floor((z-Z)/q)*nx+Math.floor((x-X)/q)])return false}return true},L=[P[0]];let i=0;while(i<P.length-1){let j=Math.min(P.length-1,i+60);while(j>i+1&&!lihat(P[i],P[j]))j--;L.push(P[j]);i=j}return L}
 // bola nada bercahaya dengan cincin
 const rkBola=(c,s=1)=>{const g=new THREE.Group(),m=new THREE.Mesh(vnTs,new THREE.MeshBasicMaterial({color:c,fog:false})),t=new THREE.Mesh(gget('rkcb',()=>new THREE.TorusGeometry(1.1,.09,6,24)),new THREE.MeshBasicMaterial({color:0xffffff,fog:false}));m.scale.setScalar(.6);g.add(m,t,glowS(c,4.6,.75));g.scale.setScalar(s);return g};
+// judul tempat tidak muncul di tengah kegiatan
+{const f=zoneCheck;zoneCheck=function(){if(!AGM.on)f()}}
