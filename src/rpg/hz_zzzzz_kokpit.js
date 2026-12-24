@@ -1,7 +1,7 @@
 /* =====================================================================
-   KOKPIT RAKSA v2.23 — pilot naik dengan tali katrol, masuk lewat pintu
+   KOKPIT RAKSA v2.23 — pilot naik lewat sinar penarik, masuk lewat pintu
    kokpit, duduk di kursi kendali, lalu robotnya menyala.
-   KKP.f : dekat → katrol → masuk → nyala → bangkit → selesai (KKP.jadi dipanggil)
+   KKP.f : dekat → sinar → masuk → nyala → bangkit → selesai (KKP.jadi dipanggil)
    Sesudah itu pemain bisa berganti pandangan: dari luar atau dari dalam
    kokpit (tombol 👁 atau V). Pilihannya disimpan di perangkat.
    Satuan ruang kokpit: 1 = 1 meter, kursi di titik asal, menghadap +z.
@@ -23,8 +23,7 @@ const KOK=(()=>{const G=new THREE.Group(),bk=new THREE.Group(),dl=new THREE.Grou
   const dd=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,2.7,40,1,true),new THREE.MeshBasicMaterial({side:THREE.BackSide,fog:false,map:cv(1024,256,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#060a1c');q.addColorStop(.6,'#141a3a');q.addColorStop(.62,'#59606e');q.addColorStop(1,'#2a2e38');g.fillStyle=q;g.fillRect(0,0,w,h);for(let i=0;i<260;i++){g.fillStyle=`rgba(255,255,255,${Math.random()})`;g.fillRect(Math.random()*w,Math.random()*h*.58,1.6,1.6)}g.fillStyle='#7b8291';g.beginPath();g.moveTo(0,h*.62);for(let x=0;x<=w;x+=32)g.lineTo(x,h*(.6-.09*Math.abs(Math.sin(x*.013)+.4*Math.sin(x*.05))));g.lineTo(w,h*.62);g.fill();g.strokeStyle='rgba(77,255,228,.22)';g.lineWidth=2;for(let x=0;x<w;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=0;y<h;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}})}));dd.position.set(0,1.35,.2);dl.add(dd);KOK.dd=dd;[.02,2.7].forEach((y,i)=>{const c=new THREE.Mesh(new THREE.CircleGeometry(1.75,32).rotateX(i?Math.PI/2:-Math.PI/2),new THREE.MeshBasicMaterial({color:i?0x10141c:0x1b212b,fog:false}));c.position.set(0,y,.2);dl.add(c)});
   G.traverse(m=>{m.userData.nc=true;m.frustumCulled=false;if(m.isMesh){m.castShadow=false;m.receiveShadow=false}})}}})();
 
-/* ---------- tali katrol, tulisan, dan tombol lewati ---------- */
-const TLK=(()=>{const g=new THREE.Group(),a=new THREE.Mesh(cylG(.035,.035,1,6),new THREE.MeshPhongMaterial({color:0xdfe6ee,specular:0xffffff})),b=new THREE.Mesh(new THREE.TorusGeometry(.2,.035,8,18),new THREE.MeshPhongMaterial({color:0xf5b92e,specular:0xffffff}));g.add(a,b);g.userData={a,b};g.traverse(m=>m.userData.nc=true);g.visible=false;scene.add(g);return g})();
+/* ---------- tulisan dan tombol lewati ---------- */
 {const e=document.createElement('div');e.id='kkU';e.innerHTML='<div id="kkT"><b></b><span></span></div><button type="button" id="kkX">Lewati ⏭</button>';document.body.appendChild(e);const s=document.createElement('style');s.textContent=`#kkU{position:fixed;inset:0;z-index:6;display:none;pointer-events:none;color:#fff;font-family:Nunito,sans-serif}body.kkp #kkU{display:block}
 body.kkp #hud,body.kkp #mm,body.kkp #nav,body.kkp #sos,body.kkp #aksi,body.kkp #help,body.kkp #prompt,body.kkp #chat,body.kkp #run,body.kkp #jump,body.kkp #talk,body.kkp #joy,body.kkp #ksBar,body.kkp #petHud,body.kkp #lacak,body.kkp #toast,body.kkp #mkU,body.kkp #axHud{display:none!important}
 #kkT{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);text-align:center;width:max-content;max-width:88vw;padding:8px 20px;border-radius:14px;background:rgba(4,14,32,.74);border:1px solid rgba(77,255,228,.4)}#kkT b{display:block;font-size:18px;font-weight:900;color:#ffd23f}#kkT span{font-size:14px;font-weight:800}
