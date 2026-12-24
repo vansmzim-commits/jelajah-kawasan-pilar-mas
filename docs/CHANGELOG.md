@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.32.1 (24 Desember 2026)
+
+Perbaikan: perlengkapan dan progres terbaru hilang setelah masuk akun.
+
+- Penyebabnya: saat server akun tidak terjangkau, progres hanya ada di perangkat. Keluar lalu masuk lagi, atau masuk di perangkat lain, memasang simpanan lama dari server tanpa menyisakan salinan.
+- Setiap progres yang akan diganti sekarang disalin dulu di perangkat. Salinannya bisa dikembalikan lewat Pulihkan progres lama di menu awal.
+- Progres yang belum sempat tersimpan online ditawarkan lagi saat masuk ke akun yang sama.
+- Pilihan progres menampilkan perlengkapan dan tanggal main, dan menyarankan yang perlengkapannya lebih tinggi kalau levelnya sama.
+- Kalau progres belum tersimpan online lebih dari 3 menit, muncul peringatan saat bermain. Menu awal menampilkan waktu simpan terakhir dan alasan gagalnya.
+- Akun GM menerima satu kali set armor dan senjata tertinggi dengan tempa penuh sebagai pengganti yang hilang.
+
 ## v2.32.0 (24 Desember 2026)
 
 Gerbang Titan: portal raksasa khusus RAKSA menuju Medan Titan.

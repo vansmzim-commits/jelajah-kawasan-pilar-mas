@@ -49,7 +49,7 @@ CSS = r"""
 #mdet #mlist b{color:#10335f}
 #go{position:sticky;bottom:2px;z-index:2}
 #akun{display:flex;align-items:center;gap:8px;background:#eef3fa;border-radius:14px;padding:10px 12px}
-#akun div{flex:1;min-width:0}#akun b{display:block;font:900 14px Nunito,sans-serif;overflow-wrap:anywhere}#akun small{display:block;font:700 12px/1.35 Nunito,sans-serif;color:#51647f}#akun small.bad{color:#b45309}
+#akun button.akcad{border:0;padding:0;min-height:40px;text-decoration:underline;text-align:left}#akinfo p{overflow-wrap:anywhere}#akun div{flex:1;min-width:0}#akun b{display:block;font:900 14px Nunito,sans-serif;overflow-wrap:anywhere}#akun small{display:block;font:700 12px/1.35 Nunito,sans-serif;color:#51647f}#akun small.bad{color:#b45309}
 #akun button,#akun a{flex:none;font:900 13px Nunito,sans-serif;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:12px;border:2px solid #10335f;background:transparent;color:#10335f;cursor:pointer;text-decoration:none}#akun button.on{background:#10335f;color:#fff}
 #akd{position:fixed;inset:0;z-index:200;display:none;background:rgba(6,18,38,.72);padding:12px;overflow:auto;pointer-events:auto;touch-action:auto}#akd.on{display:grid;place-items:center}
 #akd .akc{width:min(420px,100%);background:#fff;color:#10335f;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:Nunito,sans-serif}
@@ -101,7 +101,7 @@ HTML = r"""<div id="start"><div class="box">
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.32.0 · Gerbang Titan</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.32.1 · Progres Aman</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">

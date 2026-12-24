@@ -52,4 +52,5 @@ python3 src/build.py
 - `build.py`: menggabungkan dan memasang kait (hook) ke game dasar.
 - `start_ui.py`: layar awal.
 - `akun.js`: login dan simpan progres online. Kunci localStorage baru yang ikut akun harus ditambahkan ke `KS` di sini **dan** ke `KUNCI` di `akun-server/periksa.js`.
+- Cadangan progres (v2.32.1, `akun.js`): localStorage `pilarmas-cadangan`, per perangkat. `pasang()` selalu menyalin progres yang diganti ke sana (`cadangkan`), jadi jangan mengganti isi `KS` lewat jalan lain. `banding()` menentukan progres mana yang lebih maju; nilai perlengkapannya dari `window.__isiAlat` di `rpg/a_core.js`.
 - `akun-server/*.js`: isi node Code "Periksa" dan "Putuskan" di workflow n8n "GAME · Akun Pilar Mas" (`POST /webhook/game/akun`, tabel `game_akun`). Kalau diubah di sini, salin juga ke n8n lalu publish.

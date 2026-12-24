@@ -111,10 +111,13 @@ body.inbattle #apiBtn,body.inbattle #hup,body.inbattle #hdn{display:none!importa
 @media (max-height:430px){body.touch.naga-udara #hup,body.touch.naga-udara #hdn{width:56px;height:56px;right:12px}body.touch.naga-udara #hup{bottom:76px}body.touch.naga-udara #hdn{bottom:10px}}`;document.head.appendChild(st)}
 
 /* ---------- izin GM ---------- */
-// permintaan pemilik game, sekali saja per progres. RS.gmb: 1 = 10 juta koin, 2 = Level tertinggi dan semua robot RAKSA (rkPunya). Koin yang dibelanjakan tidak diisi lagi
+// permintaan pemilik game, sekali saja per progres. RS.gmb: 1 = 10 juta koin, 2 = Level tertinggi dan semua robot RAKSA (rkPunya), 3 = set armor dan senjata job tertinggi dengan tempa penuh (pengganti yang hilang di v2.31). Koin yang dibelanjakan tidak diisi lagi
 const GM_KOIN=1e7;
-function gmBekal(){const g=RS.gmb||0;if(g>1)return;if(g<1)RS.koin=Math.max(RS.koin,GM_KOIN);RS.gmb=2;const n=Math.max(0,MAXLV-RS.lv);if(n){RS.lv+=n;RS.sp+=n;RS.xp=0}RS.en=enMax();rsave(true);hudR();
- POPS.push(()=>say('👑 Bekal GM',`Levelmu sekarang <b>${RS.lv}</b> dan koinmu <b>${ribu(RS.koin)}</b>.${n?`<br>Kamu juga mendapat <b>${n} poin kemampuan</b>. Bagikan di menu Karakter.`:''}<br>Kelima robot RAKSA sudah terbuka di <b>Hanggar RAKSA</b>, Kota Luna Raya di Bulan.`))}
+// hanya menambah: barang lain di tas dan tingkat tempa yang sudah ada tidak berkurang
+function gmAlat(){const L=[];for(const t of SLOTQ){const e=EQ.filter(x=>x.t===t&&x.lv<=RS.lv&&(!x.job||x.job===RS.job)).sort((a,b)=>b.lv-a.lv||(b.job?1:0)-(a.job?1:0)||(b.atk||b.def||0)-(a.atk||a.def||0))[0];if(!e)continue;
+  if(!RS.own.includes(e.id))RS.own.push(e.id);RS.up[e.id]=Math.max(RS.up[e.id]||0,maxUp(e));RS.eq[t]=e.id;L.push(e.n+' +'+RS.up[e.id])}return L.join(', ')}
+function gmBekal(){const g=RS.gmb||0;if(g>2)return;if(g<1)RS.koin=Math.max(RS.koin,GM_KOIN);RS.gmb=3;const n=Math.max(0,MAXLV-RS.lv);if(n){RS.lv+=n;RS.sp+=n;RS.xp=0}const al=gmAlat();RS.en=enMax();rsave(true);eqRefresh();hudR();window.__mpSend&&window.__mpSend(true);
+ POPS.push(()=>say('👑 Bekal GM',`Levelmu sekarang <b>${RS.lv}</b> dan koinmu <b>${ribu(RS.koin)}</b>.${n?`<br>Kamu juga mendapat <b>${n} poin kemampuan</b>. Bagikan di menu Karakter.`:''}${al?`<br>Perlengkapan yang dipakai: <b>${al}</b>.`:''}<br>Kelima robot RAKSA sudah terbuka di <b>Hanggar RAKSA</b>, Kota Luna Raya di Bulan.`))}
 function gmSiap(){if(GM.ya)return;GM.ya=true;const baru=RS.pets.gm===undefined;
  if(RS.pets.gm&&!RIDE.on&&!B){RS.pets.lalu=RS.pets.act;RS.pets.act='naga';if(PET_ON)petObj();petShowOnly();petHud()}
  if(baru){RS.pets.gm=0;rsave();POPS.push(()=>toast('🐉 Naga Limbah siap ditunggangi','Buka menu Pet, lalu Koleksi, dan pilih Ajak'))}
