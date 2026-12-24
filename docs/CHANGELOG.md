@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.61.0 (24 Desember 2026)
+
+Robot pesawat ketiga di kapal induk: RAJAWALI X3 dengan tiga wujud.
+
+- RAJAWALI X3 (RJX-03): putih bergaris merah, kanopi ungu, mesin jingga. Parkir di belakang VANGUARD X9.
+- Tombol ubah wujud berputar di antara tiga wujud: pesawat tempur, pesawat berkaki dan berlengan, lalu robot. Wujud berkaki bisa melayang dan berjalan sambil tetap berbentuk pesawat.
+- Senapan panjang tergantung di perut pesawat dan pindah ke tangan saat berubah. Lengan kiri membawa perisai runcing.
+- Warna putih semua robot kapal induk tidak lagi kehijauan di bagian yang teduh.
+
 ## v2.60.0 (24 Desember 2026)
 
 Dua robot pesawat tempur untuk kapal induk Nusantara.
