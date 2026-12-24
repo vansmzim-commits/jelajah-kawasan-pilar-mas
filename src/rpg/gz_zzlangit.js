@@ -7,7 +7,7 @@
      Reruntuhan Emas Lv 80–90  Rimba Bintang  Lv 90–100
    Naiknya lewat Gerbang Langit di utara Desa Cahaya.
    ===================================================================== */
-const LGC=[65,-1300],diLgt=p=>p.z<-1000&&p.x<400;
+const LGC=[65,-1300],diLgt=p=>p.z<-1000&&p.x<400&&!(window.__diKapal&&p===pl.position);
 // a,b: rentang level · w: warna · sky: [atas, tengah, cakrawala, kuat matahari, bintang]
 const PUL=[
  {id:'taman',n:'Taman Sakura',ic:'🌸',a:60,b:70,x:-70,z:-1175,r:82,c:0xf9a8d4,mm:'#7cc46a',sub:'Bunga berguguran di atas awan',sky:[0x3c86ea,0x9fd2ff,0xffe3ea,1,0],tn:[0x6fae4e,0x8ac65f,0x557f3c],bt:[0x9a7a5c,0x6d5442,0x5d7f45]},
@@ -294,7 +294,7 @@ let KLT=0;
  if((lgT-=dt)<=0){lgT=.35;const jr=GFX.r?.5:GFX.g?1.15:.85;for(const k in LIN){const q=LIN[k];if(di){const d=Math.hypot(q.P.x-p.x,q.P.z-p.z)-q.P.r,dk=d<14;q.m.visible=d<q.d*(q.d>300?1:jr);if(q.d>100)q.m.castShadow=q.sh&&dk;if(q.j)q.m.geometry=dk&&!GFX.r?q.g:q.j}if(q.d<100)q.m.count=GFX.r?q.n>>2:GFX.g?q.n:q.n*.6|0}
   const dk=p.z<-70&&!di;JAUHP.visible=dk&&(!GFX.r||p.z<-200);GTL.visible=GTL.userData.bm.visible=dk;GTL1.visible=di;
   // naik dengan tunggangan terbang: mendekati pulau yang terlihat dari bawah
-  const dkt=!di&&!pdL&&p.y>80&&Math.hypot(p.x-PLJ[0],p.z-PLJ[2])<45;if(dkt&&RS.lv>=LVL_)naikLangit(30);else if(dkt&&!tolakL)toast('🌌 Pulau Langit','Terbuka mulai Level '+LVL_+'. Levelmu sekarang '+RS.lv);tolakL=dkt}
+  const dkt=!di&&!pdL&&!window.__diKapal&&p.y>80&&Math.hypot(p.x-PLJ[0],p.z-PLJ[2])<45;if(dkt&&RS.lv>=LVL_)naikLangit(30);else if(dkt&&!tolakL)toast('🌌 Pulau Langit','Terbuka mulai Level '+LVL_+'. Levelmu sekarang '+RS.lv);tolakL=dkt}
  if(!di)return;const Z=PUSAR;Z.k.rotation.y=t/2600;Z.o.position.y=7.2+Math.sin(t/1100)*.35;Z.rg.forEach((r,i)=>r.rotation.set(t/(1900+i*500)+i,t/(2500-i*300),i));Z.kc.forEach((q,i)=>{const a=t/2300+i*1.047;q.position.set(Math.cos(a)*5,Math.sin(t/800+i)*.6,Math.sin(a)*5);q.rotation.y=t/500});Z.gl.material.opacity=.4+Math.sin(t/500)*.1;
  KABUTA.forEach(([s,w,i])=>{s.material.opacity=.42+Math.sin(t/600+i*2)*.12;s.material.rotation=t/6000+i})}}
 

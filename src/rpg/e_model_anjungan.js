@@ -85,14 +85,13 @@ const kaGaris=()=>{const R=new Rakit(),K=_kaKot(),k=(x,y,z,a,b,c)=>R.ta(K,0xffff
 /* ---------- hologram ---------- */
 const KAHB=(o={})=>Object.assign({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor},o);
 // peta laut di meja: lingkaran 1,08 m = 430 m di dunia, selalu searah kapal
-const KAMR=430,kaMeja=()=>{const m=new THREE.Mesh(new THREE.CircleGeometry(1.08,GFX.r?28:56).rotateX(-Math.PI/2),new THREE.ShaderMaterial(KAHB({extensions:{derivatives:true},uniforms:{k:{value:new THREE.Vector4(0,0,0,0)},t:KIU.t,b:{value:new THREE.Vector4(KNB.x0,KNB.x1,KNB.z0,KNB.z1)},a:{value:new THREE.Vector4(KNB.a0,KNB.a1,KNB.b0,KNB.b1)},gA:KAU.g,w:{value:new THREE.Vector3()}},
+const KAMR=430,kaMeja=()=>{const m=new THREE.Mesh(new THREE.CircleGeometry(1.08,GFX.r?28:56).rotateX(-Math.PI/2),new THREE.ShaderMaterial(KAHB({extensions:{derivatives:true},uniforms:{k:{value:new THREE.Vector4(0,0,0,0)},t:KIU.t,b:{value:new THREE.Vector4(-428,800,-800,800)},gA:KAU.g,w:{value:new THREE.Vector3()}},
  vertexShader:'varying vec2 q;void main(){q=position.xz/1.08;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`uniform vec4 k,b,a;uniform vec3 gA,w;uniform float t;varying vec2 q;
+ fragmentShader:`uniform vec4 k,b;uniform vec3 gA,w;uniform float t;varying vec2 q;
 float kotak(vec2 p,vec4 r){vec2 c=vec2(r.x+r.y,r.z+r.w)*.5,h=vec2(r.y-r.x,r.w-r.z)*.5,d=abs(p-c)-h;return max(d.x,d.y);}
 void main(){float r=length(q);if(r>1.)discard;vec2 l=q*${KAMR}.;float c=cos(k.z),s=sin(k.z);vec2 p=vec2(k.x+l.x*c+l.y*s,k.y-l.x*s+l.y*c);float f=length(fwidth(p))*.9+.4;
- float gr=max(1.-smoothstep(0.,f,abs(fract(p.x/60.+.5)-.5)*60.),1.-smoothstep(0.,f,abs(fract(p.y/60.+.5)-.5)*60.));float pt=-548.+14.*sin(p.y*.021)+7.*sin(p.y*.05),da=smoothstep(-f,f,p.x-pt);
- vec3 o=mix(vec3(.01,.10,.17),vec3(.20,.17,.08),da)+gA*gr*.16;o+=vec3(1.,.85,.5)*(1.-smoothstep(1.,1.+f*1.6,abs(p.x-pt)));
- float g1=kotak(p,b),g2=kotak(p,a);o+=vec3(1.,.72,.2)*(1.-smoothstep(1.2,1.2+f,abs(g1)))*step(.4,fract((p.x+p.y)/22.));o+=vec3(.15,.9,.5)*((1.-smoothstep(1.2,1.2+f,abs(g2)))*.9+step(g2,0.)*.10);
+ float gr=max(1.-smoothstep(0.,f,abs(fract(p.x/60.+.5)-.5)*60.),1.-smoothstep(0.,f,abs(fract(p.y/60.+.5)-.5)*60.));float pt=-548.+14.*sin(p.y*.021)+7.*sin(p.y*.05),g1=kotak(p,b),g2=max(max(pt-p.x,p.x+427.),abs(p.y)-1500.),g=min(g1,g2),da=1.-smoothstep(-f,f,g);
+ vec3 o=mix(vec3(.01,.10,.17),vec3(.20,.17,.08),da)+gA*gr*.16;o+=vec3(1.,.85,.5)*(1.-smoothstep(1.,1.+f*1.6,abs(g)));
  float u=atan(q.x,q.y),sw=fract((u-t*1.1)/6.28318);o+=gA*pow(sw,7.)*.35;o+=gA*(1.-smoothstep(.004,.02,abs(fract(r*4.)-.5)*.25))*.14;
  if(w.z>.5){float d=length(p-w.xy);o+=vec3(1.,.8,.25)*(1.-smoothstep(2.,2.+f,abs(d-14.-5.*sin(t*5.))))+vec3(1.,.8,.25)*(1.-smoothstep(4.,4.+f,d));vec2 e=w.xy-k.xy,v=p-k.xy;float h=clamp(dot(v,e)/max(dot(e,e),1.),0.,1.);o+=vec3(1.,.8,.25)*(1.-smoothstep(1.5,1.5+f,length(v-e*h)))*step(.5,fract(h*length(e)/18.-t*2.));}
  o+=gA*smoothstep(.95,.99,r)*.9;gl_FragColor=vec4(o,.86);}`})));m.position.set(0,1.27,8.1);m.renderOrder=3;return m};

@@ -132,7 +132,9 @@ R(" for(const b of boxes)if(x>b[0]-PR"," if(x<-500&&z>-400&&x<PNTI.xb)return tru
 # v2.6: daratan Pulau Langit (z < -1000) ditentukan src/rpg/gz_zzlangit.js
 R("const hit=(x,z,y=0)=>{const[px,py]=P2(x,z);if(!inPoly(px,py)&&!inStreet(px,py))return true;","const hit=(x,z,y=0)=>{if(z<-1000){if(!langitDarat||!langitDarat(x,z))return true}else{const[px,py]=P2(x,z);if(!inPoly(px,py)&&!inStreet(px,py))return true}")
 # v2.58: kapal induk benteng (src/rpg/hz_zzzzzz_zzzzzkapal.js) bergerak, jadi tabrakannya dihitung sendiri. null = kapal tidak ada di titik itu
-R("const hit=(x,z,y=0)=>{if(z<-1000)","const hit=(x,z,y=0)=>{if(x<-430&&z>-430&&window.__kapal){const k=__kapal(x,z,y);if(k!==null)return k}if(z<-1000)")
+# v2.64: helikopter yang lepas landas dari kapal boleh lebih tinggi dari 140 m
+R("na=Math.min(140,y+H.vs*dt)","na=Math.min(window.__atapHeli||140,y+H.vs*dt)")
+R("const hit=(x,z,y=0)=>{if(z<-1000)","const hit=(x,z,y=0)=>{if(window.__kapal){const k=__kapal(x,z,y);if(k!==null)return k}if(z<-1000)")
 R("y:window.__srg?window.__srg():0};","y:window.__srg?window.__srg():0,ki:window.__kiw?window.__kiw():0,kn:window.__kin?window.__kin():0,kd:window.__kid?window.__kid():0,wr:window.__wr?window.__wr():0};")
 R("var rpgEv,rpgTick,","var langitDarat,rpgEv,rpgTick,")
 R("var PET_ON=true;",open(D+'/akun.js').read()+"\nvar PET_ON=true;")

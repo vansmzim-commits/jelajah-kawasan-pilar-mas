@@ -43,7 +43,7 @@ function ombakSuara(v){if(!AC||AC.state!=='running'||!OMB.g&&v<.01)return;
 const PTC=Array.from({length:14},(_,i)=>({x:-560+Math.sin(i*2.1)*50,z:-240+i*38,r:14+(i%5)*7,y:9+(i*5%7)*2.6,v:(i%2?1:-1)*(.16+(i%4)*.04),f:i*1.7})),_po=new THREE.Object3D();
 let ptV=0,ptAda=true;
 function ptTick(dt,t){const p=pl.position,A=PNTI,u=A.u;u.t.value=t/1000;const jr=Math.hypot(Math.max(0,p.x-A.x1,-1300-p.x),Math.max(0,A.z0-p.z,p.z-A.z1));
- if((ptV-=dt)<=0){ptV=.35;ptAda=p.z>-900&&jr<(GFX.r?345:760);A.G.visible=ptAda;if(ptAda){const f=GFX.r?.55:GFX.g?1.3:.9;A.area.forEach(a=>a.g.visible=Math.hypot(a.x-p.x,a.z-p.z)<a.d*f);A.banyak.forEach(([m,n])=>m.count=GFX.r?0:n);A.awan.visible=A.camar.visible=!GFX.r&&jr<260;A.semburat.visible=jr<330;A.pelampung.visible=jr<150;A.laut.visible=true}}
+ if((ptV-=dt)<=0){ptV=.35;{const K=window.__diKapal;ptAda=K||p.z>-900&&jr<(GFX.r?345:760);A.G.visible=ptAda&&(!K||jr<(GFX.r?345:1500))}if(ptAda){const f=GFX.r?.55:GFX.g?1.3:.9;A.area.forEach(a=>a.g.visible=Math.hypot(a.x-p.x,a.z-p.z)<a.d*f);A.banyak.forEach(([m,n])=>m.count=GFX.r?0:n);A.awan.visible=A.camar.visible=!GFX.r&&jr<260;A.semburat.visible=jr<330;A.pelampung.visible=jr<150;A.laut.visible=true}}
  if(!ptAda||RK.or)return;
  // langit dan matahari ikut mundur saat pemain jauh di tengah laut, supaya kaki langit tidak pernah tersusul
  {const m=Math.min(0,p.x+620);A.semburat.position.x=-520+m;A.surya.position.x=-1700+m;A.awan.position.x=-560+m*.8}
@@ -61,7 +61,7 @@ function ptTick(dt,t){const p=pl.position,A=PNTI,u=A.u;u.t.value=t/1000;const jr
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);ptTick(dt,t)}}
 // dipanggil paling akhir: laut butuh jarak pandang jauh supaya kaki langitnya terlihat
 // kawasan lama lebih dari 270 m di belakang pangkalan: dari pasir tidak digambar
-{const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);if(!ptAda||RK.or)return;if(diPt(p)&&!FLY&&!RK.naik)LAMA.visible=false;if(GFX.r&&diPt(p)&&!RK.naik){scene.fog.near=130;scene.fog.far=360;const jp=cam.getWorldDirection(_ptA).x>.4?380:900;/* menghadap darat: di balik kabut tidak ada yang perlu digambar */if(cam.far!==jp){cam.far=jp;cam.updateProjectionMatrix()}}PNTI.u.kabut.value.copy(scene.background)}}
+{const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);if(!ptAda||RK.or)return;const K=window.__diKapal;if(diPt(p)&&!FLY&&!RK.naik&&!(K&&p.x>-760))LAMA.visible=false;if(GFX.r&&(K||diPt(p))&&!RK.naik){scene.fog.near=130;scene.fog.far=360;const jp=(K&&p.x>-760)||cam.getWorldDirection(_ptA).x>.4?380:900;/* menghadap darat: di balik kabut tidak ada yang perlu digambar */if(cam.far!==jp){cam.far=jp;cam.updateProjectionMatrix()}}PNTI.u.kabut.value.copy(scene.background)}}
 
 /* ---------- peta kecil ---------- */
 const PTP=document.createElement('canvas');PTP.width=328;PTP.height=258;
