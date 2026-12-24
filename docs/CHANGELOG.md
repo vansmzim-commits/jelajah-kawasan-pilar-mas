@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.33.0 (24 Desember 2026)
+
+Robot RAKSA tidak hilang lagi saat pilot turun, dan adegan naik turunnya baru.
+
+- Setelah turun, robot berlutut di tempatnya dengan pintu kokpit terbuka dan tali menjuntai. Dekati lalu tekan Naik untuk menaikinya lagi, dengan sisa tenaga terakhirnya (paling sedikit 30 persen).
+- Beberapa robot bisa ditinggal di tempat berbeda, dan tetap ada setelah halaman dimuat ulang. Bilik kosongnya di hanggar punya pilihan untuk memanggil robot pulang.
+- Sepulang dari misi atau Medan Titan, robot menunggu di pelataran hanggar.
+- Adegan naik: robot berlutut dengan uap dan debu, lengan derek menurunkan tali, pilot terangkat ke kokpit yang menyala, pintu menutup, lalu robot bangkit.
+- Adegan turun: urutan sebaliknya, pilot turun dengan tali. Keduanya bisa dilewati.
+
 ## v2.32.0 (24 Desember 2026)
 
 Gerbang Titan: portal raksasa khusus RAKSA menuju Medan Titan.
