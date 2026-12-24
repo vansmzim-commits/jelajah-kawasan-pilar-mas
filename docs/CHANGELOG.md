@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.54.0 (24 Desember 2026)
+
+Mode hemat untuk HP ber-RAM 2 GB. Tampilan mode Tinggi tidak berubah.
+
+- HP yang melaporkan RAM 2 GB atau kurang otomatis memakai mode Ringan versi hemat. Pilihan lama di HP itu diganti sekali; sesudahnya pemain tetap boleh memilih sendiri.
+- Pemakaian memori halaman di mode Ringan turun sekitar 40% pada pengukuran di komputer. Gambar papan dan label dibuat hanya saat terlihat, bentuk benda disimpan lebih padat, musik dan efek suara dimuat seperlunya, dan isi kartu grafis wilayah lama dilepas saat pindah wilayah.
+- Kerja prosesor tiap bingkai turun sekitar seperempat di mode Ringan. Benda jauh dan tersembunyi tidak dihitung ulang (berlaku juga di mode Normal).
+- Bila halaman tertutup mendadak saat bermain di HP ber-RAM 4 GB atau kurang, pembukaan berikutnya langsung memakai mode hemat.
+
 ## v2.53.1 (24 Desember 2026)
 
 Karakter tidak lagi berjalan sendiri.

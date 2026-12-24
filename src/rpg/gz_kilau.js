@@ -4,7 +4,7 @@
    Semua partikel digambar dalam satu panggilan gambar (satu Points).
    Pengaturan disimpan per perangkat, bukan di akun: HP bisa berbeda-beda.
    ===================================================================== */
-const GFX=(()=>{const mem=navigator.deviceMemory||8,inti=navigator.hardwareConcurrency||8,lemah=mem<=4||inti<=4,sangat=mem<=2||mem<=4&&inti<=4;let s={};try{s=JSON.parse(localStorage.getItem('pilarmas-grafik'))||{}}catch(e){}return{g:s.g??(lemah?0:1),e:s.e??(lemah?0:1),r:s.r??(sangat&&s.g===undefined?1:0),p:!!s.p}})();
+const GFX=(()=>{const mem=navigator.deviceMemory||8,inti=navigator.hardwareConcurrency||8,lemah=mem<=4||inti<=4,sangat=mem<=2||mem<=4&&inti<=4;let s={};try{s=JSON.parse(localStorage.getItem('pilarmas-grafik'))||{}}catch(e){}if(HEMAT)return{g:0,e:0,r:1,p:!!s.p&&!!s.r&&!PADAM};return{g:s.g??(lemah?0:1),e:s.e??(lemah?0:1),r:s.r??(sangat&&s.g===undefined?1:0),p:!!s.p,h:s.h||0}})();
 const simpanGfx=()=>{try{localStorage.setItem('pilarmas-grafik',JSON.stringify(GFX))}catch(e){}};
 const FXQ=()=>GFX.e?1:0.4;
 
@@ -184,7 +184,7 @@ const barisGrafik=()=>{setTimeout(terapTombol,0);return[['g','🖥️','Grafik',
 function terapTombol(){document.querySelectorAll('[data-gfx]').forEach(b=>{const on=nyala(b.dataset.gfx[0],+b.dataset.gfx[1]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 {const st=document.createElement('style');st.textContent='.gfx{display:inline-flex;gap:4px;flex:none}.gfx button[data-gfx]{font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:20px;border:2px solid #9fb3cc;background:#fff;color:#10335f;cursor:pointer;min-height:40px;opacity:.75}.gfx button[data-gfx].on{background:#d9a521;color:#10335f;border-color:#d9a521;opacity:1}#grrow .gfx button[data-gfx].on{background:#10335f;color:#fff;border-color:#10335f}#grrow{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;color:#5b6f8c;font-weight:900;font-size:13px}#grrow>span{display:inline-flex;gap:6px;align-items:center}';document.head.appendChild(st);
  const el=$('grrow');if(el)el.innerHTML=`<span>Grafik ${tombolGfx('g')}</span><span>Efek visual ${tombolGfx('e')}</span>`}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gfx]');if(!b)return;const k=b.dataset.gfx[0],v=+b.dataset.gfx[1];if(k==='g'){GFX.r=v===2?1:0;GFX.g=v===1?1:0;GFX.p=true;skala=1;ukT=ukN=0}else GFX.e=v;simpanGfx();terapGfx();SFX.click&&SFX.click()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gfx]');if(!b)return;const k=b.dataset.gfx[0],v=+b.dataset.gfx[1];if(k==='g'){GFX.r=v===2?1:0;GFX.g=v===1?1:0;GFX.p=true;GFX.h=1;skala=1;ukT=ukN=0}else GFX.e=v;simpanGfx();terapGfx();SFX.click&&SFX.click()});
 terapGfx();
 function kilauTick(dt){ptkUpdate(dt);pitaUpdate(dt);if(LAMPU){lampuT+=dt;LAMPU.intensity=.55*Math.min(1.5,lampuI)*Math.min(1,lampuT/.1)*Math.max(0,1-lampuT/lampuD)}if(PANAS.visible&&(bayT>30))PANAS.visible=false;bayT++;if(!GFX.g&&!GFX.r)R.shadowMap.needsUpdate=bayT%2===0;
  ukurLaju()}

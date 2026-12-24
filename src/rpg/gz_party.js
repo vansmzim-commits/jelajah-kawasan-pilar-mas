@@ -29,10 +29,10 @@ ACH.push(['ratu','Penakluk Ratu Plastik','🎐','Kalahkan Ratu Plastik',()=>(RS.
  ['party','Kompak Selalu','🤝','Menang melawan boss bersama party',()=>(RS.st.party||0)>=1]);
 
 /* ---------- sarang boss ---------- */
-function lairSign(nm,lv,party){const c=document.createElement('canvas');c.width=512;c.height=200;const x=c.getContext('2d');const gr=x.createLinearGradient(0,0,0,200);gr.addColorStop(0,'#1e1b4b');gr.addColorStop(1,'#0f172a');x.fillStyle=gr;x.fillRect(0,0,512,200);
+function lairSign(nm,lv,party){const t=cv(512,200,x=>{const gr=x.createLinearGradient(0,0,0,200);gr.addColorStop(0,'#1e1b4b');gr.addColorStop(1,'#0f172a');x.fillStyle=gr;x.fillRect(0,0,512,200);
  x.strokeStyle='#e0a92a';x.lineWidth=10;x.strokeRect(5,5,502,190);x.textAlign='center';x.fillStyle='#ffe066';x.font='900 54px Nunito,sans-serif';x.fillText(nm,256,70);
- x.fillStyle='#f0abfc';x.font='900 34px Nunito,sans-serif';x.fillText('BOSS · Level '+lv,256,122);x.fillStyle='#bae6fd';x.font='800 28px Nunito,sans-serif';x.fillText('👥 Disarankan party '+party+'+ pemain',256,170);
- const t=new THREE.CanvasTexture(c);t.anisotropy=4;return new THREE.MeshBasicMaterial({map:t})}
+ x.fillStyle='#f0abfc';x.font='900 34px Nunito,sans-serif';x.fillText('BOSS · Level '+lv,256,122);x.fillStyle='#bae6fd';x.font='800 28px Nunito,sans-serif';x.fillText('👥 Disarankan party '+party+'+ pemain',256,170)});
+ t.anisotropy=4;return new THREE.MeshBasicMaterial({map:t})}
 function openAt(x,z,R){for(let r=0;r<40;r+=2)for(let a=0;a<6.28;a+=0.4){const cx=x+Math.cos(a)*r,cz=z+Math.sin(a)*r;let ok=true;for(let rr=2;rr<=R&&ok;rr+=2)for(let b=0;b<6.28&&ok;b+=0.35){const px=cx+Math.cos(b)*rr,pz=cz+Math.sin(b)*rr;if(hit(px,pz)||inPool(px,pz))ok=false}if(ok&&!hit(cx,cz))return[cx,cz]}return[x,z]}
 const LAIRS=[];
 TIERB.forEach(buatSarang);
