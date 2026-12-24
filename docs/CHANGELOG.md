@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.52.1 (24 Desember 2026)
+
+- Akun GM mendapat 3.000 Inti Nox, sekali saja, cukup untuk menaikkan tingkat dan membeli semua upgrade kelima robot (totalnya 975). Pemain lain tidak berubah.
+
 ## v2.52.0 (24 Desember 2026)
 
 Dua upgrade baru di Bengkel RAKSA, bagian Senjata: meriam tambahan dan drone sayap. Keduanya berbeda untuk tiap robot.
