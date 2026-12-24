@@ -8,6 +8,7 @@
 const EFT={value:0};// waktu bersama untuk semua bahan efek
 const EFBMk={transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor};
 const EFN='float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}';
+const efekLain={on:false};// efek penuh tanpa mengemudi robot: dinyalakan serangan Bulan (hz_zzzzzz_zzserang.js)
 const efSatu=()=>GFX.r?0:GFX.e?1:.55;
 
 /* ---------- lampu sesaat: menerangi tanah dan batu di Medan Titan ---------- */
@@ -23,14 +24,14 @@ function apiFX(v,R,c=0xff7a1a,T=.95){const m=APB[apI++%APB.length];m.t=0;m.T=T;m
 
 /* ---------- cincin kejut di udara dan di tanah ---------- */
 const CKJ=[];for(let i=0;i<8;i++){const m=new THREE.Mesh(DATAR,energi(3,0xffc070));m.visible=false;m.userData.nc=true;m.renderOrder=5;m.t=9;scene.add(m);CKJ.push(m)}let ckI=0;const _efn=new THREE.Vector3(),_efy=new THREE.Vector3(0,1,0),_efv=new THREE.Vector3();
-const efTanah=(x,z)=>MDN.on?tgM(x,z):kdTanah(x,z),efNormal=(x,z,d=4)=>MDN.on?_efn.set(tgM(x-d,z)-tgM(x+d,z),2*d,tgM(x,z-d)-tgM(x,z+d)).normalize():_efn.set(0,1,0);
+const efTanah=(x,z)=>MDN.on?tgM(x,z):x>400&&z<-1000?kawahH(x-BLC[0],z-BLC[1]):kdTanah(x,z),efNormal=(x,z,d=4)=>MDN.on?_efn.set(tgM(x-d,z)-tgM(x+d,z),2*d,tgM(x,z-d)-tgM(x,z+d)).normalize():_efn.set(0,1,0);
 function kejutFX(x,y,z,R,c,T=.55,miring){const m=CKJ[ckI++%CKJ.length],g=efTanah(x,z);if(y===null)y=g+.7;m.position.set(x,y,z);if(miring){m.lookAt(cam.position);m.rotateX(Math.PI/2)}else m.quaternion.setFromUnitVectors(_efy,efNormal(x,z,R*.4));m.scale.setScalar(R);m.t=0;m.T=T;m.material.uniforms.uC.value.setHex(c);m.visible=true}
 
 /* ---------- bekas hangus yang mengikuti lekuk tanah, retakannya membara lalu padam ---------- */
 const HGS=[],HGN=8;if(!GFX.r)for(let i=0;i<14;i++){const P=new Float32Array((HGN+1)**2*3),U=[],I=[];for(let b=0;b<=HGN;b++)for(let a=0;a<=HGN;a++){U.push(a/HGN,b/HGN);if(a<HGN&&b<HGN){const k=b*(HGN+1)+a;I.push(k,k+HGN+1,k+1,k+1,k+HGN+1,k+HGN+2)}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);
  const m=new THREE.Mesh(g,new THREE.ShaderMaterial(Object.assign({},EFBMk,{polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,uniforms:{k:{value:0},s:{value:i*3.7},b:{value:1},c:{value:new THREE.Color(0xff6a1a)}},vertexShader:'varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:EFN+'uniform float k,s,b;uniform vec3 c;varying vec2 q;void main(){float r=length(q),n=n3(vec3(q*4.,s)),m=n3(vec3(q*11.,s+4.));float a=1.-smoothstep(.35,.95,r+(n-.5)*.6);float l=1.-smoothstep(0.,.085,abs(n3(vec3(q*5.5,s+9.))-.5));float g=l*b*(1.-smoothstep(.1,.75,r))+b*b*(1.-smoothstep(0.,.35,r))*.5;float o=a*(.55+.3*m)*k;gl_FragColor=vec4(vec3(.035,.03,.035)*o+c*g*k*1.2,min(1.,o+g*.4*k));}'})));m.visible=false;m.frustumCulled=false;m.userData.nc=true;m.renderOrder=1;m.t=99;scene.add(m);HGS.push(m)}let hgI=0;
-function hangusFX(x,z,R,c=0xff6a1a){if(GFX.r||!MDN.on||!HGS.length)return;const m=HGS[hgI++%HGS.length],A=m.geometry.attributes.position,s=Math.random()*6.283,C=Math.cos(s),S_=Math.sin(s);let k=0;for(let b=0;b<=HGN;b++)for(let a=0;a<=HGN;a++){const u=(a/HGN*2-1)*R,w=(b/HGN*2-1)*R,X=u*C-w*S_,Z=u*S_+w*C;A.setXYZ(k++,X,tgM(x+X,z+Z)+.28,Z)}A.needsUpdate=true;m.position.set(x,0,z);m.t=0;m.material.uniforms.c.value.setHex(c);m.visible=true}
+function hangusFX(x,z,R,c=0xff6a1a){if(GFX.r||!(MDN.on||efekLain.on)||!HGS.length)return;const m=HGS[hgI++%HGS.length],A=m.geometry.attributes.position,s=Math.random()*6.283,C=Math.cos(s),S_=Math.sin(s);let k=0;for(let b=0;b<=HGN;b++)for(let a=0;a<=HGN;a++){const u=(a/HGN*2-1)*R,w=(b/HGN*2-1)*R,X=u*C-w*S_,Z=u*S_+w*C;A.setXYZ(k++,X,efTanah(x+X,z+Z)+.28,Z)}A.needsUpdate=true;m.position.set(x,0,z);m.t=0;m.material.uniforms.c.value.setHex(c);m.visible=true}
 
 /* ---------- pecahan batu: satu panggilan gambar, memantul di tanah ---------- */
 const PCH=[],PCN=90,PCM=new THREE.InstancedMesh(gget('efpch',()=>{const g=new THREE.IcosahedronGeometry(1,0),p=g.attributes.position;for(let i=0;i<p.count;i++){const s=.75+.4*Math.abs(Math.sin(p.getX(i)*7.1+p.getY(i)*3.7+p.getZ(i)*5.3));p.setXYZ(i,p.getX(i)*s,p.getY(i)*s*.8,p.getZ(i)*s)}g.computeVertexNormals();return g}),new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x35323c}),PCN);PCM.count=0;PCM.frustumCulled=false;PCM.userData.nc=true;PCM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);PCM.setColorAt(0,_efc);scene.add(PCM);
@@ -51,8 +52,8 @@ const _efz=MDZ.map(z=>new THREE.Color(z.c).multiplyScalar(.8).getHex()),efWarna=
 function debuKeliling(x,z,R,c){const n=Math.round(14*efSatu()),w=efWarna(x,z);for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.3,X=x+Math.cos(a)*R,Z=z+Math.sin(a)*R;ptk(X,efTanah(X,Z)+R*.12,Z,{sel:'asap',n:1,c:w,v:[Math.cos(a)*R*1.6,R*.16,Math.sin(a)*R*1.6],d:2.2,t:1.35,s:R*.35,s1:R*.85,a:.38,vr:.5})}}
 
 /* ---------- benturan dan percikan lama diganti versi partikel saat memakai robot ---------- */
-{const f=impactFX;impactFX=function(v,c=0xffffff,s=1){if(!RKA.on)return f(v,c,s);const k=Math.min(s,6);ptk(v.x,v.y,v.z,{sel:'bintang',c:0xffffff,c1:c,t:.17,s:k*2.5,s1:k*.7,a:.9,vr:2});ptk(v.x,v.y,v.z,{c:c,t:.26,s:k*1.5,s1:k*2.7,a:.6});percik(v,4+k*3,c,7+k*4.5,{s:.7+k*.24,s1:.16,t:.42});if(s>=2.5)lampuFX(v,c,10+k*6,.85,.3)}}
-{const f=burst;burst=function(x,y,z,n=14,c=0xffe08a,sp=4){if(!RKA.on)return f(x,y,z,n,c,sp);sembur({x,y,z},n*.8,{sel:'lembut',c:0xffffff,c1:c,v:sp*1.7,up:sp*.9,t:1,s:.95,s1:.12,g:11,rad:.6})}}
+{const f=impactFX;impactFX=function(v,c=0xffffff,s=1){if(!RKA.on&&!efekLain.on)return f(v,c,s);const k=Math.min(s,6);ptk(v.x,v.y,v.z,{sel:'bintang',c:0xffffff,c1:c,t:.17,s:k*2.5,s1:k*.7,a:.9,vr:2});ptk(v.x,v.y,v.z,{c:c,t:.26,s:k*1.5,s1:k*2.7,a:.6});percik(v,4+k*3,c,7+k*4.5,{s:.7+k*.24,s1:.16,t:.42});if(s>=2.5)lampuFX(v,c,10+k*6,.85,.3)}}
+{const f=burst;burst=function(x,y,z,n=14,c=0xffe08a,sp=4){if(!RKA.on&&!efekLain.on)return f(x,y,z,n,c,sp);sembur({x,y,z},n*.8,{sel:'lembut',c:0xffffff,c1:c,v:sp*1.7,up:sp*.9,t:1,s:.95,s1:.12,g:11,rad:.6})}}
 {const f=kdLedak;kdLedak=function(v,R,d,c,st){ledakFX(v,Math.min(R,17)*(R<6?1.05:.9),R<6?0xff8a2a:c);f(v,R,d,c,st)}}
 
 /* ---------- laser: kilat laras, titik bakar, dan cahaya di tanah ---------- */
@@ -108,7 +109,7 @@ function efekTick(dt,t){EFT.value=t/1000%3600;lampuTick(dt);pecahTick(dt);jetTic
  if(TGC.visible){TGC.t+=dt;const k=TGC.t/1.7;if(k>=1)TGC.visible=false;else{const H=TGC.H;TGC.scale.set(H*.34*(1-k*.6),H*2.2,H*.34*(1-k*.6));TGC.material.uniforms.uA.value=.9*Math.sin(Math.PI*Math.pow(k,.5));TGC.material.uniforms.uT.value=EFT.value}}
  const h=PRS.material.uniforms.h;h.value=Math.max(0,h.value-dt*3.2);
 }
-{const f=raksaTick;raksaTick=function(dt,t){f(dt,t);if(RKA.on||efekTick.on){efekTick.on=RKA.on;if(!RKA.on){[...APB,...CKJ,...HGS,...JTS,TGC,SSP].forEach(m=>m.visible=false);PCH.length=0;PCM.count=0;BKI.forEach(q=>scene.remove(q.g));BKI.length=0;return}efekTick(dt,t)}}}
+{const f=raksaTick;raksaTick=function(dt,t){f(dt,t);const on=RKA.on||efekLain.on;if(on||efekTick.on){efekTick.on=on;if(!on){[...APB,...CKJ,...HGS,...JTS,TGC,SSP].forEach(m=>m.visible=false);PCH.length=0;PCM.count=0;BKI.forEach(q=>scene.remove(q.g));BKI.length=0;return}efekTick(dt,t)}}}
 
 /* ---------- pendar layar (mode Tinggi): hanya cahaya berwarna yang melebar, tanah terang tidak ikut ---------- */
 const PND={ok:1};function pendarSiap(w,h){PND.w=w;PND.h=h;const T=(a,b)=>new THREE.WebGLRenderTarget(Math.max(2,a|0),Math.max(2,b|0),{depthBuffer:false,stencilBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});[PND.a,PND.b,PND.c,PND.d].forEach(q=>q&&q.dispose());PND.x&&PND.x.dispose();PND.a=T(w/4,h/4);PND.b=T(w/4,h/4);PND.c=T(w/10,h/10);PND.d=T(w/10,h/10);const x=PND.x=new THREE.DataTexture(new Uint8Array(w*h*3),w,h,THREE.RGBFormat);x.unpackAlignment=1;x.minFilter=x.magFilter=THREE.LinearFilter;x.generateMipmaps=false;x.needsUpdate=true;
@@ -118,7 +119,7 @@ const PND={ok:1};function pendarSiap(w,h){PND.w=w;PND.h=h;const T=(a,b)=>new THR
  PND.m3=M('uniform sampler2D y;void main(){vec3 c=texture2D(x,q).rgb*.62+texture2D(y,q).rgb*.75;gl_FragColor=vec4(c,1.);}',{x:{value:null},y:{value:null}},{transparent:true,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcColorFactor});
  PND.q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),PND.m1);PND.q.frustumCulled=false;PND.s.add(PND.q)}
 const _pn0=new THREE.Vector2(),_pnS=new THREE.Vector2();
-{const f=R.render;R.render=function(s,c){f.call(R,s,c);if(s!==scene||c!==cam||!RKA.on||GFX.g!==1||GFX.r||!PND.ok||R.getRenderTarget())return;
+{const f=R.render;R.render=function(s,c){f.call(R,s,c);if(s!==scene||c!==cam||!(RKA.on||efekLain.on)||GFX.g!==1||GFX.r||!PND.ok||R.getRenderTarget())return;
  const ac=R.autoClear;try{R.getDrawingBufferSize(_pnS);if(PND.w!==_pnS.x||PND.h!==_pnS.y)pendarSiap(_pnS.x,_pnS.y);R.copyFramebufferToTexture(_pn0.set(0,0),PND.x);const g=(m,x,px,py,t)=>{PND.q.material=m;m.uniforms.x.value=x;m.uniforms.p.value.set(px,py);R.setRenderTarget(t);f.call(R,PND.s,PND.k)},A=PND.a,B_=PND.b,C=PND.c,D=PND.d;
   g(PND.m1,PND.x,1/PND.w,1/PND.h,A);g(PND.m2,A.texture,1/A.width,0,B_);g(PND.m2,B_.texture,0,1/A.height,A);g(PND.m2,A.texture,1/C.width,0,D);g(PND.m2,D.texture,0,1/C.height,C);g(PND.m2,C.texture,1.8/C.width,0,D);g(PND.m2,D.texture,0,1.8/C.height,C);
   R.setRenderTarget(null);R.autoClear=false;PND.q.material=PND.m3;PND.m3.uniforms.x.value=A.texture;PND.m3.uniforms.y.value=C.texture;f.call(R,PND.s,PND.k)}catch(e){PND.ok=0}finally{R.setRenderTarget(null);R.autoClear=ac}}}
