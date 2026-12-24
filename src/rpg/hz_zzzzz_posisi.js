@@ -7,7 +7,7 @@
    ===================================================================== */
 const PSK='pilarmas-posisi',psNama=()=>(AKUN.info()||{}).nama||'';let psT=1,psAkhir='';
 const psTetap=()=>!started||AKUN.muat()||B||ACT||TL.on||DU.back||RK.naik||BLJ.on||BLJ.akhir||KKP.on||pdL||RKA.M;
-function psCatat(){if(psTetap())return;const p=pl.position,terbang=FLY||NG.air,y=terbang||DRIVE?groundAt(p.x,p.z,p.y+.4):p.y,b=v=>Math.round(v*100)/100;
+function psCatat(){if(psTetap())return;const p=pl.position,terbang=FLY||NG.air||!!window.__terbang,y=terbang||DRIVE?groundAt(p.x,p.z,p.y+.4):p.y,b=v=>Math.round(v*100)/100;
  // selama dikendarai badan kendaraan tidak menghalangi hit(), jadi titiknya sah bila tanahnya bebas
  if(![p.x,p.y,p.z].every(Number.isFinite)||hit(p.x,p.z,y))return;
  const s=JSON.stringify({x:b(p.x),y:b(Math.max(0,y)),z:b(p.z),r:b(pl.rotation.y),w:b(yaw),k:DRIVE?MOBIL.indexOf(MBL)+1:FLY?99:0,a:psNama()});
