@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.78.0 (25 Desember 2026)
+
+Dua rumah planet baru: Arus Balik (bangsa Tirta, Triton di Neptunus) dan Kampung Hati (bangsa Halimun, Pluto). Ceritanya saling menyambung.
+
+- Arus Balik: kota kerang di laut bawah es Triton, tempat semua hal dilakukan terbalik. Cerita Ibu Palung yang merasa bangsanya kehilangan saudara. Kegiatan: membaca Sandi Balik, berenang naik dengan ekor pinjaman, lima Kerang Kenangan, dan memanen mutiara.
+- Kampung Hati: kampung salju dengan satu kursi yang selalu kosong. Cerita Eyang Salju, Upi, dan Mbok Karon yang melambai ke Charon tiap malam. Kegiatan: perang bola salju, lima Lampu Nama, mengingat kedip lampu, dan meluncur dengan kereta salju.
+- Neptunus, Triton, dan Pluto ditambahkan ke Jelajah Galaksi. Jalan masuknya sama dengan kota planet lain.
+
 ## v2.77.0 (25 Desember 2026)
 
 Dua rumah planet baru: Bandar Kraken (Laras Jingga, Titan) dan Taman Dua Musim (bangsa Intara, Uranus).
