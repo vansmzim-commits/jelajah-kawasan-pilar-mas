@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.34.0 (24 Desember 2026)
+
+Tata letak Permukaan Bulan dirapikan.
+
+- Hanggar RAKSA dipindah 32 meter menjauh dari kubah kota, jadi papan nama dan robotnya terlihat utuh.
+- Gerbang Titan sekarang sejajar dan searah dengan hanggar, tidak lagi miring di antara kawah.
+- Pelataran baru menyambung pintu utara kota, hanggar, dan gerbang, dengan tempat parkir robot, lampu, dan panah menuju gerbang.
+- Kawah disebar ulang supaya tidak menutupi bangunan dan jalan. Jalan ke Tambang Es dan Kilang Helium tersambung sampai tujuan, dan Reaktor Cahaya punya jalan.
+- Perbaikan: kaki tidak terbenam lagi di lereng kawah. Orang, robot, dan peliharaan mendaki mengikuti tanah, dan tidak tertahan dinding tak terlihat.
+- Perbaikan: peta kecil menggambar ukuran hanggar dan jalan yang sebenarnya. Pencuri di misi Kejar Pencuri Inti tidak lagi terbang menembus hanggar.
+
 ## v2.33.1 (24 Desember 2026)
 
 - Perbaikan: Gerbang Titan tidak muncul kalau halaman dimuat ulang saat berada di Bulan. Penunjuk arahnya ada, tetapi portalnya kosong.

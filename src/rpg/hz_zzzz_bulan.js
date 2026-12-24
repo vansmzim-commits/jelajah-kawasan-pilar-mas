@@ -76,4 +76,4 @@ function bulanHidup(dt,t,p){const di=diBln(p),mk=window.__mek&&window.__mek(),lu
 {const f=benuaSky;let dl=false;benuaSky=function(dt,t,p){f(dt,t,p);if(BLJ.on){bljKamera(dt,t);dl=true}else if(dl){dl=false;if(!diBln(p)){scene.fog.near=140;scene.fog.far=720}}}}
 
 /* ---------- pijakan di Bulan: landasan Pelabuhan Luna, lantai dan dudukan robot di hanggar, dan pelat Tambang Es ---------- */
-{const f=groundAt;groundAt=function(x,z,y){const h=f(x,z,y);if(h>0||!BLN.siap||z>-1000||x<500||y>5)return h;const u=x-BLC[0],w=z-BLC[1],d=Math.hypot(u,w-156);if(d<24.5)return d<15.2?.35:.27;if(Math.hypot(u+150,w+60)<13.6)return .25;return Math.abs(u)<63&&w<-107&&w>-152?PJX.some(q=>Math.hypot(u-q,w-PJZ)<7.9)?.65:.11:0}}
+{const f=groundAt;groundAt=function(x,z,y){const h=f(x,z,y);if(h>0||!BLN.siap||z>-1000||x<500||y>5)return h;const u=x-BLC[0],w=z-BLC[1],d=Math.hypot(u,w-156);if(d<24.5)return d<15.2?.35:.27;if(Math.hypot(u+150,w+60)<13.6)return .25;return Math.abs(u)<63&&w<HGZ+23&&w>HGZ-22?PJX.some(q=>Math.hypot(u-q,w-PJZ)<7.9)?.65:.11:(u>PLB[0]&&u<PLB[1]&&w>PLB[2]&&w<PLB[3])?.08:kawahH(u,w)}}
