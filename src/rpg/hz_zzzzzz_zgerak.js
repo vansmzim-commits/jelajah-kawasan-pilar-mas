@@ -61,7 +61,7 @@ function rgManusia(o,s,t){const r=o.r,g=o.gk||rgBuat(o),K=o.K,sk=K.sk||SKRK,p=pl
  g.A=A;g.u0=u;rgAtas(o,q,J,u);rgBaur(o,A,dt);
  for(let i=0;i<2;i++)ikT(g.L[i],g.f[i][0],g.f[i][1],g.f[i][2],o.g,g.f[i][3],(i?1:-1)*(.13+.12*bw));
  if(r.sn)r.sn.rotation.x=1.5*bd*(sinar?0:1);
- if(r.sy){const w=pegas(sp,'sy',jepit(.1*jl+.36*au+(RKA.tb.jet?.22:0)+(J?KV(u,[[0,0],[.35,.4],[.48,-.25,'i'],[1,0]]):0)+vy*-.006,-.4,.9),dt,2.2,.32);r.sy.forEach((k,i)=>{const e=i?1:-1;k.rotation.set(ax*.3-jk*.01,e*(.15+w*.55+nf*.02),e*(-.1-w*.75+jk*.025))})}}
+ if(r.sy){const w=pegas(sp,'sy',jepit(.1*jl+.36*au+(RKA.tb.jet?.22:0)+(J?KV(u,[[0,0],[.35,.4],[.48,-.25,'i'],[1,0]]):0)+vy*-.006,-.4,.9),dt,2.2,.32);r.sy.forEach((k,i)=>{const e=i?1:-1;if(r.sb){/* GARUDA: bilah bawah merentang ke samping, bilah atas sedikit membuka */k.rotation.set(ax*.2-jk*.01,e*(.06+w*.2+nf*.02),e*(-w*.25+jk*.015));r.sb[i].rotation.set(.05+Math.max(0,w)*.25,0,e*Math.max(-.12,w*1.15+nf*.02));return}k.rotation.set(ax*.3-jk*.01,e*(.15+w*.55+nf*.02),e*(-.1-w*.75+jk*.025))})}}
 
 // pergantian jurus dibaurkan: badan berangkat dari sikap terakhir, tidak melompat ke sikap awal
 const _rq=new THREE.Quaternion();
