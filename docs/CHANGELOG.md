@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.71.1 (24 Desember 2026)
+
+- Tombol MENDARAT di Mars dan Saturnus tetap muncul saat ada tugas acak di jalan, misalnya mengumpulkan kristal yang hanyut. Tugas itu juga bisa dilewati dari menu ☰.
+
 ## v2.71.0 (24 Desember 2026)
 
 Gua Pelita, rumah bangsa Abrit di Mars: kota kebun di dalam lorong lava raksasa.

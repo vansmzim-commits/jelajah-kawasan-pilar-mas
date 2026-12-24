@@ -12,7 +12,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.71.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.71.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -316,7 +316,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.71.0 · Kota Utopia</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.71.1 · Kota Utopia</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -18652,7 +18652,9 @@ function gxAcara(){const S=GLX.sis,nox=S==='proxima'||(S==='noxara'&&!gxData().r
  if(r<.62){n=3+Math.floor(Math.random()*3);const sapa=nox?'<em>…NOX… tidak akan… menyerah…</em>':['Serahkan muatanmu, kapal besar!','Ha! Kapal sebesar itu pasti penuh harta!','Jalur ini milik Bajak Hampa!'][Math.floor(Math.random()*3)];
   L=[{t:'radio',s:nox?'nox':'bajak',x:sapa},{t:'musuh',g:[[nox?'pemburu':'bajak',n,{dari:'depan'}]],tugas:nox?'Usir sisa Nox':'Usir Bajak Hampa',hp:0},{t:'radio',s:'arunika',x:'Mereka kabur! Kita dapat sedikit muatan yang mereka tinggalkan.'}]}
  else{const P=[0,1,2].map(i=>EB.p.clone().addScaledVector(f,1800+i*1300).add(_gx2.set(serak(700),serak(350),serak(700))).toArray());L=[{t:'radio',s:'ai',x:'📡 Ada <b>kristal energi</b> yang hanyut di dekat kita.'},{t:'kumpul',L:P,tugas:'Kumpulkan kristal yang hanyut'}]}
- GLX.ch=null;gxJalankan(L,()=>{addKoin(45,true);gainXP(60,true);rsave(true);hudR();ebPesan('ai','🪙 <b>+45 koin</b> dan <b>60 XP</b>.',2.5)})}
+ GLX.ch=null;gxJalankan(L,()=>{addKoin(45,true);gainXP(60,true);rsave(true);hudR();ebPesan('ai','🪙 <b>+45 koin</b> dan <b>60 XP</b>.',2.5)});if(GLX.run)GLX.run.acara=1}
+// tugas acak di jalan (kristal hanyut, bajak) tidak menghalangi mendarat di planet, asal tidak ada musuh di dekat kapal
+const gxSibuk=()=>!!GLX.run&&!(GLX.run.acara&&!gxMusuhDekat());
 function gxBatal(){ebBersih();GLX.run=null;GLX.ch=null;EB.musik='antariksa';gxSuarSet();ebPesan('ai','Tantangan dibatalkan. Kamu bisa mencobanya lagi kapan saja.',3)}
 
 /* ---------- kalah, ulang, ditarik ---------- */
@@ -18667,7 +18669,7 @@ function gxTarikTanya(){say('🛟 Panggilan darurat','Kapal tarik Utopia akan me
 /* ---------- menu, navigasi, peta galaksi ---------- */
 function gxStatus(){const D=gxData(),h=EB.lambung/EB.lmax,S=GXS[GLX.sis],T=(GXT[GLX.sis]||[]),sel=T.filter(c=>D.sel[c.id]).length,pl=GLX.pl.filter(g=>g.userData.o.fk),pd=pl.filter(g=>D.pindai[g.userData.o.id]).length,ras=['bumi',...gxRasSemua].filter(r=>D.ras[r]);
  return`🛡️ Lambung <b>${Math.round(h*100)}%</b> · 🚀 Rudal <b>${D.rudal}/${gxRmax(D)}</b> · ✨ Sel Bintang <b>${D.bb}/${gxBmax(D)}</b><br>🎯 Tantangan di sini: <b>${sel}/${T.length}</b> · 📡 Planet dipindai: <b>${pd}/${pl.length}</b><br>🕊️ Bangsa di Utopia: ${ras.map(r=>GXR[r].ik).join(' ')} <b>(${ras.length}/5)</b>${S.aman?'<br><small>🏛️ Nebula Nirwana aman, tidak ada pertempuran.</small>':''}`}
-function gxMenu(){if(GLX.sandar===2)return gxMenuUtopia();if(GLX.sandar)return;const S=GXS[GLX.sis],o=[{t:'▶️ Lanjutkan',p:1},{t:'🧭 Navigasi',f:gxNavigasi},{t:'🌌 Peta Galaksi',f:()=>gxPeta()}];if(GLX.ch)o.push({t:'🏳️ Batalkan tantangan',f:gxBatal});if(GLX.sis!=='utopia')o.push({t:'🛟 Panggilan darurat ke Utopia',f:gxTarikTanya});o.push({t:'🏠 Pulang ke Bumi',f:ebKeluar});
+function gxMenu(){if(GLX.sandar===2)return gxMenuUtopia();if(GLX.sandar)return;const S=GXS[GLX.sis],o=[{t:'▶️ Lanjutkan',p:1},{t:'🧭 Navigasi',f:gxNavigasi},{t:'🌌 Peta Galaksi',f:()=>gxPeta()}];if(GLX.ch)o.push({t:'🏳️ Batalkan tantangan',f:gxBatal});else if(GLX.run&&GLX.run.acara)o.push({t:'🏳️ Lewati tugas ini',f:gxBatal});if(GLX.sis!=='utopia')o.push({t:'🛟 Panggilan darurat ke Utopia',f:gxTarikTanya});o.push({t:'🏠 Pulang ke Bumi',f:ebKeluar});
  say(`🌌 Jelajah Galaksi · ${S.ik} ${S.n}`,gxStatus()+(EB.tugas?`<br>Tugas: <b>${EB.tugas}</b>`:''),o)}
 function gxTujuan(){const D=gxData(),L=[];if(GLX.U)L.push({n:'Stasiun Utopia',ik:'🏛️',p:GLX.U.position,r:3300});
  GLX.pl.forEach(g=>{const o=g.userData.o;if(!o.nm||!o.fk)return;L.push({n:o.nm,ik:D.pindai[o.id]?'✅':'📡',p:g.position,r:o.r*(o.cincin?2.4:1.25)+1500})});
@@ -18904,7 +18906,7 @@ function arnTiba(){if(B||DRIVE||FLY||ACT||AGM.on)return toast('Belum bisa berang
 function arPerahu(){const n='Juru Mudi Pangkur · Perahu Cincin',L=[{t:'🏠 Pulang ke Pilar Mas',f:()=>arBerangkat(()=>tpPergi(TP[0]))}];if(KI.siap&&KI.G)L.push({t:'🛳️ Ke geladak Nusantara',f:()=>arBerangkat(()=>kiMuat(...KIB.muncul,Math.PI/2))});say(n,'"Perahu Cincin berlayar di atas cahaya. Duduk yang manis, sebentar saja sudah sampai. Mau ke mana, Telinga Bulat?"<br><small>Kamu bisa kembali ke sini kapan saja lewat 🔷 Batu Teleport.</small>',[...L,{t:'Masih betah di sini',p:1}])}
 function arBerangkat(f){const b=ARN.perahu;if(!b)return f();b.userData.pakai=1;SFX.magic();let k=0;const T=setInterval(()=>{k+=.04;b.position.y=2.6+k*k*9;b.rotation.x=-k*.2;if(k>1.2){clearInterval(T);gelapkan(()=>{b.userData.pakai=0;b.rotation.x=0;f()},420)}},33)}
 BNO.push({name:'Perahu Cincin',verb:'Naik ',btn:'BERANGKAT',x:ARNC[0]+ARNL.dermaga[0],z:ARNC[1]+ARNL.dermaga[1]-2,r:4,ada:()=>!AGM.on,talk:arPerahu});
-{const f=gxUI;gxUI=function(){f();if(GLX.aksi||GLX.run||GLX.sandar||EB.diam||EB.kalah||GLX.sis!=='surya')return;const s=GLX.pl.find(q=>q.userData.o&&q.userData.o.id==='saturnus');if(!s||s.position.distanceTo(EB.p)>s.userData.o.r*2.6+2500)return;GLX.aksi=arnTiba;const a=$('gxAk');a.textContent='🪐 MENDARAT DI ARUNALA';a.classList.remove('biru')}}
+{const f=gxUI;gxUI=function(){f();if(GLX.aksi||gxSibuk()||GLX.sandar||EB.diam||EB.kalah||GLX.sis!=='surya')return;const s=GLX.pl.find(q=>q.userData.o&&q.userData.o.id==='saturnus');if(!s||s.position.distanceTo(EB.p)>s.userData.o.r*2.6+2500)return;GLX.aksi=arnTiba;const a=$('gxAk');a.textContent='🪐 MENDARAT DI ARUNALA';a.classList.remove('biru')}}
 Object.assign(window.__arn,{AGM,arGame,arnTiba,arTekan,arBidik,ARPN,ARLU,arMaju,KN,RS:()=>RS,arUsai,arPerahu});
 
 /* =====================================================================
@@ -19254,7 +19256,7 @@ function rmTaruh(H,u,w,yw){const p=pl.position,[x,z]=rmB(H,u,w);p.set(x,0,z);vy=
 function rmTiba(id){const H=RMK.L.find(h=>h.id===id);if(!H)return;/* satu pintu untuk syarat masuk luar angkasa: fungsi ini memberi pesannya sendiri lalu mengembalikan false */if(window.bolehAngkasa&&!window.bolehAngkasa(id))return;if(B||DRIVE||FLY||ACT||AGM.on)return toast('Belum bisa berangkat','Selesaikan dulu yang sedang berjalan');if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();SFX.magic();
  gelapkan(()=>{if(EB.on){if(EB.gx)gxLepas();ebBersih();EB.on=false;document.body.classList.remove('ebm','gxm')}KI.on=window.__diKapal=false;rmBangun(H);rmTaruh(H,...H.tiba);toast(H.ic+' '+H.nm,H.sambut)},500)}
 function rmPergi(H,n,x){const L=[{t:'🏠 Pulang ke Pilar Mas',f:()=>tpPergi(TP[0])}];if(KI.siap&&KI.G)L.push({t:'🛳️ Ke geladak Nusantara',f:()=>gelapkan(()=>{kiMuat(...KIB.muncul,Math.PI/2)},420)});if(RS.rs.v)L.push({t:'🪐 Ke Arunala, Saturnus',f:()=>arnTiba()});RMK.L.forEach(h=>{if(h!==H&&rmS(h).v)L.push({t:`${h.ic} Ke ${h.nm}`,f:()=>rmTiba(h.id)})});say(n,x+'<br><small>Kamu bisa kembali kapan saja lewat 🔷 Batu Teleport.</small>',[...L,{t:'Masih betah di sini',p:1}])}
-{const f=gxUI;gxUI=function(){f();if(GLX.aksi||GLX.run||GLX.sandar||EB.diam||EB.kalah||GLX.sis!=='surya')return;for(const H of RMK.L){const s=GLX.pl.find(q=>q.userData.o&&q.userData.o.id===H.planet);if(!s||s.position.distanceTo(EB.p)>s.userData.o.r*2.6+2500)continue;GLX.aksi=()=>rmTiba(H.id);const a=$('gxAk');a.textContent=`${H.ic} MENDARAT DI ${H.nm.toUpperCase()}`;a.classList.remove('biru');return}}}
+{const f=gxUI;gxUI=function(){f();if(GLX.aksi||gxSibuk()||GLX.sandar||EB.diam||EB.kalah||GLX.sis!=='surya')return;for(const H of RMK.L){const s=GLX.pl.find(q=>q.userData.o&&q.userData.o.id===H.planet);if(!s||s.position.distanceTo(EB.p)>s.userData.o.r*2.6+2500)continue;GLX.aksi=()=>rmTiba(H.id);const a=$('gxAk');a.textContent=`${H.ic} MENDARAT DI ${H.nm.toUpperCase()}`;a.classList.remove('biru');return}}}
 // halaman dimuat ulang di dalam rumah: posisi.js berjalan sebelum rumah-rumah dikenal
 function rmPulih(H){try{const s=JSON.parse(localStorage.getItem(PSK));if(!s||s.a!==psNama()||![s.x,s.z,s.w].every(Number.isFinite)||rmDi(s)!==H||!rmS(H).v)return;rmBangun(H);if(hit(s.x,s.z,0))rmTaruh(H,...H.tiba);else rmTaruh(H,s.x-H.c[0],s.z-H.c[1],s.w)}catch(e){console.warn('posisi rumah planet tidak bisa dipasang',e)}}
 window.__rm={RMK,rmDi,rmTiba,rmMain,rmMaju,rmS,rmTutup,rmUsai,AGM,cam,pl,hit};

@@ -76,7 +76,9 @@ function gxAcara(){const S=GLX.sis,nox=S==='proxima'||(S==='noxara'&&!gxData().r
  if(r<.62){n=3+Math.floor(Math.random()*3);const sapa=nox?'<em>…NOX… tidak akan… menyerah…</em>':['Serahkan muatanmu, kapal besar!','Ha! Kapal sebesar itu pasti penuh harta!','Jalur ini milik Bajak Hampa!'][Math.floor(Math.random()*3)];
   L=[{t:'radio',s:nox?'nox':'bajak',x:sapa},{t:'musuh',g:[[nox?'pemburu':'bajak',n,{dari:'depan'}]],tugas:nox?'Usir sisa Nox':'Usir Bajak Hampa',hp:0},{t:'radio',s:'arunika',x:'Mereka kabur! Kita dapat sedikit muatan yang mereka tinggalkan.'}]}
  else{const P=[0,1,2].map(i=>EB.p.clone().addScaledVector(f,1800+i*1300).add(_gx2.set(serak(700),serak(350),serak(700))).toArray());L=[{t:'radio',s:'ai',x:'📡 Ada <b>kristal energi</b> yang hanyut di dekat kita.'},{t:'kumpul',L:P,tugas:'Kumpulkan kristal yang hanyut'}]}
- GLX.ch=null;gxJalankan(L,()=>{addKoin(45,true);gainXP(60,true);rsave(true);hudR();ebPesan('ai','🪙 <b>+45 koin</b> dan <b>60 XP</b>.',2.5)})}
+ GLX.ch=null;gxJalankan(L,()=>{addKoin(45,true);gainXP(60,true);rsave(true);hudR();ebPesan('ai','🪙 <b>+45 koin</b> dan <b>60 XP</b>.',2.5)});if(GLX.run)GLX.run.acara=1}
+// tugas acak di jalan (kristal hanyut, bajak) tidak menghalangi mendarat di planet, asal tidak ada musuh di dekat kapal
+const gxSibuk=()=>!!GLX.run&&!(GLX.run.acara&&!gxMusuhDekat());
 function gxBatal(){ebBersih();GLX.run=null;GLX.ch=null;EB.musik='antariksa';gxSuarSet();ebPesan('ai','Tantangan dibatalkan. Kamu bisa mencobanya lagi kapan saja.',3)}
 
 /* ---------- kalah, ulang, ditarik ---------- */
@@ -91,7 +93,7 @@ function gxTarikTanya(){say('🛟 Panggilan darurat','Kapal tarik Utopia akan me
 /* ---------- menu, navigasi, peta galaksi ---------- */
 function gxStatus(){const D=gxData(),h=EB.lambung/EB.lmax,S=GXS[GLX.sis],T=(GXT[GLX.sis]||[]),sel=T.filter(c=>D.sel[c.id]).length,pl=GLX.pl.filter(g=>g.userData.o.fk),pd=pl.filter(g=>D.pindai[g.userData.o.id]).length,ras=['bumi',...gxRasSemua].filter(r=>D.ras[r]);
  return`🛡️ Lambung <b>${Math.round(h*100)}%</b> · 🚀 Rudal <b>${D.rudal}/${gxRmax(D)}</b> · ✨ Sel Bintang <b>${D.bb}/${gxBmax(D)}</b><br>🎯 Tantangan di sini: <b>${sel}/${T.length}</b> · 📡 Planet dipindai: <b>${pd}/${pl.length}</b><br>🕊️ Bangsa di Utopia: ${ras.map(r=>GXR[r].ik).join(' ')} <b>(${ras.length}/5)</b>${S.aman?'<br><small>🏛️ Nebula Nirwana aman, tidak ada pertempuran.</small>':''}`}
-function gxMenu(){if(GLX.sandar===2)return gxMenuUtopia();if(GLX.sandar)return;const S=GXS[GLX.sis],o=[{t:'▶️ Lanjutkan',p:1},{t:'🧭 Navigasi',f:gxNavigasi},{t:'🌌 Peta Galaksi',f:()=>gxPeta()}];if(GLX.ch)o.push({t:'🏳️ Batalkan tantangan',f:gxBatal});if(GLX.sis!=='utopia')o.push({t:'🛟 Panggilan darurat ke Utopia',f:gxTarikTanya});o.push({t:'🏠 Pulang ke Bumi',f:ebKeluar});
+function gxMenu(){if(GLX.sandar===2)return gxMenuUtopia();if(GLX.sandar)return;const S=GXS[GLX.sis],o=[{t:'▶️ Lanjutkan',p:1},{t:'🧭 Navigasi',f:gxNavigasi},{t:'🌌 Peta Galaksi',f:()=>gxPeta()}];if(GLX.ch)o.push({t:'🏳️ Batalkan tantangan',f:gxBatal});else if(GLX.run&&GLX.run.acara)o.push({t:'🏳️ Lewati tugas ini',f:gxBatal});if(GLX.sis!=='utopia')o.push({t:'🛟 Panggilan darurat ke Utopia',f:gxTarikTanya});o.push({t:'🏠 Pulang ke Bumi',f:ebKeluar});
  say(`🌌 Jelajah Galaksi · ${S.ik} ${S.n}`,gxStatus()+(EB.tugas?`<br>Tugas: <b>${EB.tugas}</b>`:''),o)}
 function gxTujuan(){const D=gxData(),L=[];if(GLX.U)L.push({n:'Stasiun Utopia',ik:'🏛️',p:GLX.U.position,r:3300});
  GLX.pl.forEach(g=>{const o=g.userData.o;if(!o.nm||!o.fk)return;L.push({n:o.nm,ik:D.pindai[o.id]?'✅':'📡',p:g.position,r:o.r*(o.cincin?2.4:1.25)+1500})});
