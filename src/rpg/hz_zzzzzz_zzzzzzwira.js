@@ -125,7 +125,7 @@ const wiSabet=(o,v)=>{const bs=wiF(o).j==='benteng'?1.8:1,m=new THREE.Mesh(gget(
 
 /* ---------- mengemudi ---------- */
 const wiTitikH=[[0,0],[5,0],[-5,0],[0,6],[0,-6]],wiHalang=(o,x,z,y)=>wiTitikH.some(([a,b])=>nagaHalang(x+a,z+b,y+.5))||y<40&&x>-600&&hit(x,z,y+.5)||x<-600&&(nagaHalang(x,z,y+12)||wiF(o).j!=='pesawat'&&nagaHalang(x,z,y+24*wiU_(o)));
-const wiLaut=(x,z)=>x<-440&&z>-900&&x<ptGaris(z)-1,wiLantai=(o,x,z,y)=>{const f=groundAt(x,z,y+.6);if(wiF(o).j==='benteng')return[(wiLaut(x,z)?Math.max(f,PNTI.SL+2):f)+2.5,true];/* tidak pernah menapak */return wiLaut(x,z)&&f<3&&!wiDiDek(x,z,f)?[PNTI.SL+3.5,true]:[f,false]};
+const wiLaut=(x,z)=>x<-440&&z>-900&&x<ptGaris(z)-1||!!window.__diKapal&&kiDiLaut(x,z),wiLantai=(o,x,z,y)=>{const f=groundAt(x,z,y+.6);if(wiF(o).j==='benteng')return[(wiLaut(x,z)?Math.max(f,PNTI.SL+2):f)+2.5,true];/* tidak pernah menapak */return wiLaut(x,z)&&f<3&&!wiDiDek(x,z,f)?[PNTI.SL+3.5,true]:[f,false]};
 function wiKemudi(o,dt,bisa){const p=pl.position,S=wiS(o),rob=wiF(o).j!=='pesawat';o.x=p.x;o.y=p.y;o.z=p.z;/* kapal bisa memutar pemain di geladak */if(o.tanah&&!o.gerak)o.h=pl.rotation.y;
  let f=0,r=0,u=0;if(bisa&&!WI.auto){if(keys.KeyW||keys.ArrowUp)f++;if(keys.KeyS||keys.ArrowDown)f--;if(keys.KeyD||keys.ArrowRight)r++;if(keys.KeyA||keys.ArrowLeft)r--;f-=jy;r+=jx;if(keys.Space||WI.tk.naik)u++;if(keys.KeyC||WI.tk.turun)u--}
  let l=Math.min(1,Math.hypot(f,r));if(l<.12)l=0;const les=(keys.ShiftLeft||keys.ShiftRight||WI.les>0)&&l>0&&o.en>1;WI.les=Math.max(0,(WI.les||0)-dt);o.en=jepit(o.en+(les?-16:11)*dt,0,100);if(les&&!o.les){bunyi('semprot',{v:.8,r:.55});if(!GFX.r)kejutFX(o.x,o.y+WI.tg,o.z,11,o.K.ph,.4,1)}o.les=les;
@@ -138,7 +138,7 @@ function wiKemudi(o,dt,bisa){const p=pl.position,S=wiS(o),rob=wiF(o).j!=='pesawa
  else if(rob&&o.tb>0)o.h+=beda(WI.arah,o.h)*Math.min(1,dt*6);
  const[fl,laut]=wiLantai(o,o.x,o.z,o.y),tg=o.y-fl;if(!WI.sl||WI.sl.t>.42){const k=Math.min(1,dt*(o.tanah?8:S.k));o.vx+=(vx-o.vx)*k;o.vz+=(vz-o.vz)*k;
   let n=u*S.n;/* pesawat yang mulai maju terangkat sendiri supaya roda tidak menyeret */if(!rob&&l&&!WI.auto&&tg<7&&u>=0)n=Math.max(n,9);o.vy+=(n-o.vy)*Math.min(1,dt*3)}
- let nx=o.x+o.vx*dt,nz=o.z+o.vz*dt,ny=o.y+o.vy*dt;const atap=(o.x<-450?270:150);if(ny>atap)ny=Math.max(atap,o.y-30*dt);
+ let nx=o.x+o.vx*dt,nz=o.z+o.vz*dt,ny=o.y+o.vy*dt;const atap=Math.max(o.x<-450?270:150,window.__diKapal?KI.y+150:0);if(ny>atap)ny=Math.max(atap,o.y-30*dt);
  if(!heliIn(nx,nz)){if(heliIn(o.x,o.z)){nx=o.x;nz=o.z;o.vx*=-.3;o.vz*=-.3;if(!(WI.bt>0)){WI.bt=4;toast('Batas wilayah terbang','Berbalik arah, Pilot')}}}WI.bt=(WI.bt||0)-dt;
  if(!WI.auto&&!wiHalang(o,o.x,o.z,o.y)){if(wiHalang(o,nx,nz,o.y)){if(!wiHalang(o,nx,o.z,o.y)){nz=o.z;o.vz=0}else if(!wiHalang(o,o.x,nz,o.y)){nx=o.x;o.vx=0}else{nx=o.x;nz=o.z;o.vx*=-.2;o.vz*=-.2}}if(wiHalang(o,nx,nz,ny)&&!(ny<o.y&&tg<1.5)){ny=o.y;o.vy=0}}
  const[f2,l2]=wiLantai(o,nx,nz,Math.max(ny,o.y)),ad=o.tanah;if(ny<=f2+.02){ny=Math.max(f2,Math.min(ny+20*dt,f2));if(WI.auto&&!wiDiDek(nx,nz,f2)){o.vy=6;o.tanah=false}else if(o.vy<=0){if(!ad&&!l2&&o.vy<-1){dustFX(nx,nz,18);SFX2.thud();if(rob)bunyi('pukul',{v:.8,r:.5})}o.vy=0;o.tanah=!l2;if(o.tanah&&WI.auto){const beres=WI.auto;WI.auto=0;WI.ub=0;if(beres>1){o.hp=70;toast('🔧 Perbaikan selesai','Zirah pulih. Siap terbang lagi!')}else toast('Mendarat di geladak',(sentuh()?'Tekan KELUAR':'Tekan E')+' untuk turun')}}}else if(o.tanah&&(ny>f2+.25||rob&&ny<f2+.25&&u>0)){o.tanah=false;if(u>0){dustFX(nx,nz,22);bunyi('semprot',{v:.9,r:.6})}}else if(o.tanah&&o.vy<=0)ny=f2;

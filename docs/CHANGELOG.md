@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.64.0 (24 Desember 2026)
+
+Kapal induk Nusantara bebas ke mana saja.
+
+- Batas wilayah patroli dan kotak hijau dihapus. Kapal bisa ke laut lepas sampai 20 km, di atas Pilar Mas, Kota Petualang, Pangkalan Antariksa, dan Dunia Seberang.
+- Kapal naik sendiri melewati bangunan, bukit, dan menara roket. Tombol Mendarat mencari laut terdekat lalu turun ke air.
+- Laut baru mengelilingi seluruh daratan. Kabut dimundurkan saat di kapal supaya pemandangan dari atas jelas.
+- Peta tujuan memperlihatkan seluruh daratan dengan nama tempat, dan bisa diperbesar atau diperkecil sampai 40 km.
+- Kecepatan terbang naik dari sekitar 80 menjadi 137 km/jam.
+- Setelah kemudi dilepas, kapal tetap di tempatnya 10 menit (dulu 45 detik). Pemain yang baru masuk melihat kapal di tempat yang sama.
+- Perbaikan: kamera tidak lagi tertutup atap kecil di atas pintu Pusat Kendali.
+
 ## v2.63.0 (24 Desember 2026)
 
 Robot keempat di geladak kapal induk Nusantara: SATRIA S4, putih, biru, dan merah.

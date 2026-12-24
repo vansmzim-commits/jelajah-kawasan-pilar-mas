@@ -6,7 +6,7 @@
    perjalanan ke Bulan (tahap berikutnya) disiapkan untuk Level 100 lewat Bab 15.
    ===================================================================== */
 if(!RS.ax||typeof RS.ax.i!=='number')RS.ax={i:0,p:0,s:[],f:0};if(!Array.isArray(RS.ax.s))RS.ax.s=[];
-const diAx=p=>p.x<AXB.x1+2&&p.x>AXB.x0-2&&p.z>AXB.z0-2&&p.z<AXB.z1+2;
+const diAx=p=>!(window.__diKapal&&p===pl.position)&&p.x<AXB.x1+2&&p.x>AXB.x0-2&&p.z>AXB.z0-2&&p.z<AXB.z1+2;
 const axW=(k,a=0,b=0)=>[AXB[k][0]+a,AXB[k][1]+b];
 AXB.kamera.forEach(m=>ASLI.push(m));// dinding pangkalan ikut menahan kamera
 

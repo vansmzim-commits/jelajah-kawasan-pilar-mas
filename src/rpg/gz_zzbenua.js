@@ -159,7 +159,7 @@ function tpPergi(T){if(B||DRIVE||FLY||ACT)return;const p=pl.position;SFX.magic()
 const CF0=cam.far;let bnF=0;const bnC=new THREE.Color(0x4fb3a5),_bc=new THREE.Color(),PRT=(()=>{const n=170,p=new Float32Array(n*3),g=new THREE.BufferGeometry();for(let i=0;i<n;i++){p[i*3]=br(36,-36);p[i*3+1]=br(16);p[i*3+2]=br(36,-36)}g.setAttribute('position',new THREE.BufferAttribute(p,3));
  const m=new THREE.Points(g,new THREE.PointsMaterial({map:glowTex,color:0xffffff,size:0.35,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));m.frustumCulled=false;m.userData.nc=true;scene.add(m);return m})();
 const CUA=[[0x5eead4,0.3,0.3,0.25],[0xf5d49a,-0.1,2.6,0.3],[0xffffff,-2.6,0.9,0.42],[0xff7a1a,1.6,0.5,0.32]];// warna, naik/turun, angin, ukuran
-function benuaSky(dt,t,p){const w=wilAt(p.x,p.z),tj=w?(diDesa(p)?0.45:0.8):0;bnF+=(tj-bnF)*Math.min(1,dt*1.6);if(bnF<0.004){if(bnF||PRT.visible){bnF=0;scene.fog.near=140;scene.fog.far=720;PRT.visible=false;if(CF0){cam.far=CF0;cam.updateProjectionMatrix()}}return}
+function benuaSky(dt,t,p){const w=window.__diKapal?null:wilAt(p.x,p.z),tj=w?(diDesa(p)?0.45:0.8):0;bnF+=(tj-bnF)*Math.min(1,dt*1.6);if(bnF<0.004){if(bnF||PRT.visible){bnF=0;scene.fog.near=140;scene.fog.far=720;PRT.visible=false;if(CF0){cam.far=CF0;cam.updateProjectionMatrix()}}return}
  if(w)bnC.lerp(_bc.setHex(w.sky),Math.min(1,dt*1.8));_bc.copy(bnC).multiplyScalar(0.16+0.84*dayF);scene.background.lerp(_bc,bnF);scene.fog.color.copy(scene.background);const e=bnF/0.8;scene.fog.near=140-85*e;scene.fog.far=720-450*e;// yang sudah tertutup kabut tidak perlu digambar
  const cf=e>0.5?Math.round(scene.fog.far)+25:CF0;if(Math.abs(cam.far-cf)>4){cam.far=cf;cam.updateProjectionMatrix()}
  const i=w?WIL.indexOf(w):(PRT.userData.i||0),[c,vy_,an,sz]=CUA[i];PRT.userData.i=i;PRT.visible=true;PRT.material.color.setHex(c);PRT.material.size=sz;PRT.material.opacity=bnF;PRT.position.set(p.x,p.y,p.z);const a=PRT.geometry.attributes.position,A=a.array,dx=p.x-(PRT.userData.x??p.x),dz=p.z-(PRT.userData.z??p.z);PRT.userData.x=p.x;PRT.userData.z=p.z;
@@ -184,12 +184,12 @@ function kumpulLama(){const b=new THREE.Box3();CALON.forEach(o=>{if(o.parent!==s
 /* ---------- detak ---------- */
 let bnT=0,lamaT=3;// jarak pandang mode Ringan: kabut lebih dekat, yang di baliknya tidak digambar
 let rgF=0;function ringanKabut(){if(GFX.r){const a=scene.fog;const J=HEMAT?150:190;if(a.far>J){a.near=J*.37;a.far=J}if(cam.far!==J+25){cam.far=J+25;cam.updateProjectionMatrix()}rgF=1}else if(rgF){rgF=0;scene.fog.near=140;scene.fog.far=720;cam.far=CF0;cam.updateProjectionMatrix()}}
-function benuaTick(dt,t,p){const dk=p.z<-70;if(lamaT>0&&started&&(lamaT-=dt)<=0)kumpulLama();LAMA.visible=!(p.z<BZ1-14)||!!DRIVE||!!FLY||!!(B&&B.D);if((bnT-=dt)<=0){bnT=0.4;const wi=wilAt(p.x,p.z);
-  BNM.forEach(m=>{m.visible=p.z<-60&&Math.hypot(m.position.x-p.x,m.position.z-p.z)<(p.z<-1000&&!GFX.r?330:230)});
-  for(const k in INS){const q=INS[k];if(q.w===4){q.m.visible=p.z<20&&p.z>-1000;continue}const w=WIL[q.w];q.m.visible=dk&&Math.max(0,Math.abs(w.cx-p.x)-70)+Math.max(0,Math.abs(w.cz-p.z)-70)<120}
-  TP.forEach(T=>{const d=Math.hypot(T.x-p.x,T.z-p.z);T.lb.visible=d<26;if(started&&playing&&d<4.5)tpTemu(T)});
+function benuaTick(dt,t,p){const dk=p.z<-70;if(lamaT>0&&started&&(lamaT-=dt)<=0)kumpulLama();LAMA.visible=window.__diKapal?Math.hypot(p.x,p.z)<(GFX.r?430:950):!(p.z<BZ1-14)||!!DRIVE||!!FLY||!!(B&&B.D);if((bnT-=dt)<=0){bnT=0.4;const wi=wilAt(p.x,p.z);
+  BNM.forEach(m=>{m.visible=p.z<-60&&!(window.__diKapal&&m.position.z<-1000)&&Math.hypot(m.position.x-p.x,m.position.z-p.z)<(!GFX.r&&(p.z<-1000||window.__diKapal)?330:230)});
+  for(const k in INS){const q=INS[k];if(q.w===4){q.m.visible=p.z<20&&p.z>-1000;continue}const w=WIL[q.w];q.m.visible=dk&&!(window.__diKapal&&w.cz<-1000)&&Math.max(0,Math.abs(w.cx-p.x)-70)+Math.max(0,Math.abs(w.cz-p.z)-70)<120}
+  TP.forEach(T=>{const d=Math.hypot(T.x-p.x,T.z-p.z);T.lb.visible=d<26;if(started&&playing&&d<4.5&&!window.__diKapal)tpTemu(T)});
   LAIRS.forEach(L=>{if(L.jauh)L.g.visible=Math.hypot(L.x-p.x,L.z-p.z)<170});
-  if(B)B.m.g.visible=true;else MONS.forEach(m=>{if(m.bn&&!m.dead)m.g.visible=Math.hypot(m.g.position.x-p.x,m.g.position.z-p.z)<(m.d.boss?160:95)})}
+  if(B)B.m.g.visible=true;else MONS.forEach(m=>{if(m.bn&&!m.dead)m.g.visible=!(window.__diKapal&&m.g.position.z<-1000)&&Math.hypot(m.g.position.x-p.x,m.g.position.z-p.z)<(m.d.boss?160:95)})}
  TP.forEach((T,i)=>{const on=RS.tp.includes(T.id);T.c.rotation.y=t/900+i;T.c.position.y=1.75+Math.sin(t/600+i)*0.12;T.r.rotation.set(Math.PI/2+Math.sin(t/800+i)*0.35,t/700,0);T.gl.material.opacity=on?0.55:0.12});
  PETI2.forEach(P=>{if(P.bk!==undefined&&P.bk<1){P.bk=Math.min(1,P.bk+dt*1.6);P.lid.rotation.x=-1.7*P.bk}});
  if(dk){LAVAM.map.offset.x=Math.sin(t/9000)*0.3;LAVAM.map.offset.y=t/26000%1}
