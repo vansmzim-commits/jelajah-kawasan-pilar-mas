@@ -241,4 +241,4 @@ const meriamN=P=>R=>R.di([0,-.08,.1],null,1,q=>{const Z=[Math.PI/2,0,0],F=P.rk;b
 /* ---------- dua wujud dalam satu robot ----------
    o.r selalu menunjuk sendi wujud yang sedang tampil; o.rR robot, o.rN naga. Naga baru dirakit saat pertama dibutuhkan. */
 function rkNaga(P){const A=rkNagaR(P),g=new THREE.Group();g.add(A.g);return{g,r:A.r,rR:A.r,gR:A.g,rN:null,gN:null,md:0,P}}
-function nagaRakit(o){if(o.rN)return;const B=rkNagaN(o.P);o.rN=B.r;o.gN=B.g;o.gN.visible=false;o.g.add(B.g);B.g.traverse(m=>{m.userData.nc=true;if(m.isMesh)m.castShadow=!m.userData.tembus});if(o.rupa!==undefined){const n=o.rupa;o.rupa=undefined;raksaRupa(o,n)}}
+function nagaRakit(o){if(o.rN)return;const B=rkNagaN(o.P);o.rN=B.r;o.gN=B.g;o.gN.visible=false;o.g.add(B.g);B.g.traverse(m=>{m.userData.nc=true;if(m.isMesh)m.castShadow=!m.userData.tembus});if(o.rupa!==undefined){const n=o.rupa|(o.tmbN||0);o.rupa=undefined;raksaRupa(o,n)}}
