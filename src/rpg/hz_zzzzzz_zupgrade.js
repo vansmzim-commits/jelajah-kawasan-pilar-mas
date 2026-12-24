@@ -28,7 +28,7 @@ const UPK=['senjata','kapasitas','energi'],UPG={};UPK.forEach(g=>UPG[g]=UPL.map(
 const upL=(i,j)=>+((RS.bl.u&&RS.bl.u[i]||'')[j]||0),upJumlah=(i,g)=>UPG[UPK[g]].reduce((a,j)=>a+upL(i,j),0),upHarga=l=>({k:600*l,n:[1,1,2,3,4][l-1]}),upTk=(i,g)=>{const u=upJumlah(i,g)/(UPG[UPK[g]].length*5);return u>=.8?3:u>=.45?2:u>=.15?1:0};
 const CTK=[{n:'Asli'},{n:'Merah Putih',a:0xf4f5f7,b:0xc8202c,c:0xf5b92e,d:0xc8202c},{n:'Malam',a:0x2b2f39,b:0x12141b,c:0x9aa5b3,d:0xb81c26},{n:'Rimba',a:0x66784a,b:0x39442b,c:0xbd9444,d:0xc46a1c},{n:'Batik Emas',a:0x43281a,b:0xc48a28,c:0xf2cf72,d:0x8c2320},{n:'Samudra',a:0xe8f4f8,b:0x0d7f95,c:0x5fe0d2,d:0xff7a4d},{n:'Lembayung',a:0x6a48a0,b:0x33215c,c:0xf0a6d8,d:0xe0569a},{n:'Siaga',a:0xf2b21c,b:0x20242c,c:0xf4f6f8,d:0xd1342f},{n:'Dasar',a:0x9aa39a,b:0xa8582f,c:0x8a939c,d:0x7a828b}],CTN=8;CTK.dasar=8;
 const CHYA=[{n:'Asli'},{n:'Biru',c:0x5fd0ff},{n:'Hijau',c:0x5bff9a},{n:'Ungu',c:0xc58aff},{n:'Merah',c:0xff5a5a},{n:'Emas',c:0xffd23f},{n:'Merah muda',c:0xff7ac8}],HCT=2500,HCH=1500;
-const PALR={garuda:{a:0xf3f5f9,b:0x1b479a,c:0xf2b233,d:0xd1342f,gl:0x5ff4ff},macan:{a:0xeeeee6,b:0x2b303a,c:0xeaa326,d:0xc22433,gl:0xffb03a},badak:{a:0x8496ac,b:0x23405f,c:0xf28a1c,d:0xf28a1c,gl:0xffa04a},elang:{a:0x2458cc,b:0xeef3f9,c:0xf5b92e,d:0xd1342f,gl:0x7be0ff},gatot:{a:0xf2f4f7,b:0xd7263d,c:0xd4a437,d:0xa3182b,gl:0x3dff9a}};
+const PALR={garuda:{a:0xf3f5f9,b:0x1b479a,c:0xf2b233,d:0xd1342f,gl:0x5ff4ff},macan:{a:0xeeeee6,b:0x2b303a,c:0xeaa326,d:0xc22433,gl:0xffb03a},badak:{a:0x8496ac,b:0x23405f,c:0xf28a1c,d:0xf28a1c,gl:0xffa04a},elang:{a:0x2458cc,b:0xeef3f9,c:0xf5b92e,d:0xd1342f,gl:0x7be0ff},gatot:{a:0xf3f5f9,b:0x1b479a,c:0xf2b233,d:0xd1342f,gl:0x5ff4ff}};
 
 /* ---------- rupa: cat, cahaya, modul ---------- */
 const rupaKu=i=>{const c=RS.bl.c[i]|0,h=c>>8&7;return c&255|(h&1?0:upTk(i,0))<<8|(h&2?0:upTk(i,1))<<10|(h&4?0:upTk(i,2))<<12};
@@ -43,7 +43,7 @@ const CTS=new Map();function catG(g,id,n){const c=n&15,h=n>>4&15;if(!c&&!h)retur
   N[i*3]=r;N[i*3+1]=s;N[i*3+2]=b}
  o.setAttribute('color',new THREE.BufferAttribute(N,3));L.set(kn,o);if(L.size>4){const k=L.keys().next().value;L.get(k).dispose();L.delete(k)}return o}
 // modul yang tumbuh sesuai upgrade; w meriam bahu, k pelat zirah, e reaktor punggung. Letak per robot: [titik tengah, skala]
-const MDL={garuda:{w:[.66,2.66,-.4,.62],k:[0,.95,.7,1],e:[0,1.28,-1.12,.8]},gatot:{w:[1.42,2.2,-.6,1],k:[0,.75,.74,1],e:[0,1.3,-1.15,1]},macan:{w:[1.0,1.42,-.3,.8],k:[1.0,.05,-.12,.9],e:[0,1.42,-.95,.75]},badak:{w:[1.42,1.55,-.5,1],k:[1.26,.1,.1,1.15],e:[0,1.62,-1.85,.95]},elang:{w:[.72,.95,-.3,.8],k:[.62,.1,.55,.8],e:[0,1.05,-.85,.8]}};
+const MDL={garuda:{w:[.66,2.66,-.4,.62],k:[0,.95,.7,1],e:[0,1.28,-1.12,.8]},gatot:{w:[.66,2.66,-.4,.62],k:[0,.95,.7,1],e:[0,1.28,-1.12,.8]},macan:{w:[1.0,1.42,-.3,.8],k:[1.0,.05,-.12,.9],e:[0,1.42,-.95,.75]},badak:{w:[1.42,1.55,-.5,1],k:[1.26,.1,.1,1.15],e:[0,1.62,-1.85,.95]},elang:{w:[.72,.95,-.3,.8],k:[.62,.1,.55,.8],e:[0,1.05,-.85,.8]}};
 function modulR(id,w,k,e){const P=PALR[id],M=MDL[id],hw=RKS[id].h<13||id==='elang';return R=>{
  if(w)[-1,1].forEach(s=>R.di([s*M.w[0],M.w[1],M.w[2]],[0,0,0],M.w[3],q=>{q.ta(cylG(.13,.17,.5,14),0x2a3038,[-s*.1,-.2,0],[0,0,s*.4],1,{g:-.8});q.ta(pelat(.5,.44,1.1,.08),P.b,[0,.18,.05]);q.ta(pelat(.54,.1,.8,.03),P.a,[0,.42,0]);q.ta(pelat(.05,.1,.8,.02),P.gl,[s*.26,.18,.05],[0,0,0],1,{g:.9});
   [-.12,.12].forEach(x=>[.08,.28].forEach(y=>{q.ta(cylG(.085,.085,.08,14),0x151a21,[x,y,.6],[Math.PI/2,0,0]);q.ta(coneG(.06,.12,10),P.d,[x,y,.64],[Math.PI/2,0,0])}));
