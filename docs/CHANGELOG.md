@@ -1,11 +1,20 @@
 # Riwayat versi
 
-## v2.50.1 (24 Desember 2026)
+## v2.51.1 (24 Desember 2026)
 
 Logo Pilar Mas sekarang menjadi ikon web, menggantikan gambar bola dunia.
 
 - Tab browser menampilkan huruf P dari logo 3D, karena tulisan lengkap tidak terbaca di ukuran sekecil itu.
 - Saat game disimpan ke layar utama HP, ikonnya logo PILAR MAS lengkap dengan matahari dan pohon kelapa.
+
+## v2.51.0 (24 Desember 2026)
+
+GM bisa mendatangkan serangan alien kapan saja, dan semua pemain melihat hitung mundurnya.
+
+- Tombol 👑 Atur (khusus akun GM) di layar Bulan, saat naik robot, dan di Menu dengan nama Atur serangan.
+- GM memilih kapan datang (sekarang, 1 menit, 5 menit), jenisnya (lengkap, darat, udara, kapsul, raksasa), dan kekuatannya (ringan, normal, dahsyat). Serangan yang berjalan bisa dihentikan.
+- Serangan GM ikut datang untuk pemain lain yang sedang online di Bulan. Jadwal otomatis tiap jam tetap berjalan.
+- Hitung mundur ke serangan berikutnya selalu tampil di layar Bulan.
 
 ## v2.50.0 (24 Desember 2026)
 
