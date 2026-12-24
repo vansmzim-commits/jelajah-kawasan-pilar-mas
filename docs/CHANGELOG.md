@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.66.0 (24 Desember 2026)
+
+Portal pulang dan skuadron robot pesawat di Ekspedisi Bintang.
+
+- Portal Bintang: tombol 🌀 Pulang (atau tombol P, atau menu Misi) membuka portal di depan kapal. Terbang masuk ke portal untuk pulang ke geladak Nusantara. Portal tertutup lagi setelah 46 detik atau jika tombolnya ditekan lagi.
+- Kemajuan bab disimpan saat pulang lewat portal. Laksamana Bahari menawarkan "Lanjutkan Bab" supaya ekspedisi bisa diteruskan dari titik terakhir.
+- Skuadron robot pesawat: saat Nox menyerang, ORION, VANGUARD, RAJAWALI, dan SATRIA lepas landas sendiri dari geladak, menyerang dalam wujud pesawat, berubah menjadi robot di dekat kapal besar atau menara, menembakkan laser dan rudal, lalu mendarat lagi setelah musuh habis.
+- Kawan tampil sebagai titik hijau di radar dengan nama di layar.
+
 ## v2.65.0 (24 Desember 2026)
 
 Ekspedisi Bintang: kapal induk Nusantara terbang ke antariksa, menjelajahi planet, lalu melompat ke bintang lain.
