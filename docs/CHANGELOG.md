@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.56.0 (24 Desember 2026)
+
+Wahana air dan laut yang jauh lebih luas di Pantai Pilar Mas.
+
+- Batas laut dimundurkan dari 86 meter menjadi sekitar 700 meter dari pasir, ditandai garis pelampung oranye dan garis putus-putus di peta kecil.
+- Dermaga kayu baru di ujung jalan pantai, dengan lampu, pagar tali, tangga, dan Mang Dadan yang mengantar pemain ke perahu.
+- Tiga perahu yang bisa dikendarai: Speedboat (paling kencang), Perahu Motor beratap kain (paling santai), dan Banana Boat yang ditarik speedboat dan bisa terguling kalau berbelok tajam sambil ngebut.
+- Perahu naik turun mengikuti ombak, meninggalkan jejak buih, dan pemain duduk di dalamnya. Pemain lain yang naik perahu juga terlihat duduk.
+- Pemain bisa turun di tengah laut, berenang, lalu naik lagi. Perahu yang ditinggal jauh kembali sendiri ke dermaga.
+
 ## v2.55.1 (24 Desember 2026)
 
 Tombol Kamera di layar bisa disembunyikan.

@@ -7,7 +7,7 @@
    Bagian utara (z < PNTI.jz-30) sengaja lapang: disiapkan untuk pelabuhan militer dan kapal induk.
    Warga, renang, suara, dan peta kecil ada di src/rpg/hz_zzzz_pantai.js.
    ===================================================================== */
-const PNTI={x1:-428,z0:-330,z1:290,jz:-19,SL:-.9,renang:13.5,batas:86,G:new THREE.Group(),area:[],banyak:[],u:{t:{value:0},siang:{value:1},senja:{value:0},kabut:{value:new THREE.Color(0xbfe6ff)}},
+const PNTI={x1:-428,z0:-330,z1:290,jz:-19,SL:-.9,renang:13.5,xb:-1250,/* batas laut: 700 m dari pasir */derma:[-537,-604,2.2,-35,5,.45],/* dermaga: pangkal, ujung, setengah lebar, bagian T z..z, tinggi */G:new THREE.Group(),area:[],banyak:[],u:{t:{value:0},siang:{value:1},senja:{value:0},kabut:{value:new THREE.Color(0xbfe6ff)}},
  warung:[-466,52],menara:[-506,96],voli:[-470,142],tanda:[-452,-62]};
 const ptS=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 // teluk: tengahnya melengkung ke darat, kedua ujungnya menjorok ke laut jadi tanjung
@@ -55,6 +55,29 @@ const ptPasirT=()=>{const t=cv(512,512,(g,w,h)=>{const r=ACAK(43);g.fillStyle='#
   // riak angin: garis bergelombang yang menyambung di tepi
   for(let j=0;j<22;j++){const y0=(j+.5)*h/22,a=.10+r()*.12,f=r()*6.28;for(const[d,k]of[[0,`rgba(150,118,70,${a})`],[2.6,`rgba(255,250,230,${a*1.5})`]]){g.strokeStyle=k;g.lineWidth=2.4;g.beginPath();for(let x=0;x<=w;x+=8){const y=y0+d+6*Math.sin(x/w*12.566+f)+3*Math.sin(x/w*31.416+f*2);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}}
   for(let i=0;i<9000;i++){const v=r();g.fillStyle=v<.4?'rgba(150,116,70,.35)':v<.85?'rgba(255,250,232,.5)':'rgba(92,72,48,.4)';g.fillRect(r()*w,r()*h,1.3,1.3)}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
+
+/* ---------- dermaga wahana air (v2.56) ---------- */
+// tinggi lantai dermaga di titik itu, atau null di luar dermaga
+const ptDerma=(x,z)=>{const[a,b,w,u,s,y]=PNTI.derma,dz=Math.abs(z-PNTI.jz);if(x<=b+7&&x>=b&&z>=u&&z<=s)return y;if(dz>w||x<b||x>a+8)return null;return x<=a?y:y+(ptH(a+8,z)-y)*(x-a)/8};
+function ptDermaga(jadi,tulis){const[a,b,w,u,s,y]=PNTI.derma,jz=PNTI.jz,K=susunA(b,jz),X=x=>x-b,kayu=[0xb98a55,0xa97a47,0xc49763,0xb08150],cahaya=[];
+ for(let x=b+7.25,i=0;x<a;x+=.5,i++)K.B(X(x),y-.05,0,.46,.1,w*2,kayu[(i*7+i%3)%4]);// papan melintang di badan dermaga
+ for(let i=0;i<14;i++){const k=(i+.5)/14;K.B(X(a+k*8),ptDerma(a+k*8,jz)-.05,0,.56,.1,w*2,kayu[i%4],0,0,-Math.atan((y-ptH(a+8,jz))/8))}
+ for(let z=u+.25,i=0;z<s;z+=.5,i++)K.B(3.5,y-.05,z-jz,7,.1,.46,kayu[(i*5+i%3)%4]);
+ [-w+.15,w-.15].forEach(q=>K.B(X((a+b+7)/2),y-.24,q,a-b-7,.26,.2,0x7d5834));[.15,6.85].forEach(q=>K.B(q,y-.24,(u+s)/2-jz,.2,.26,s-u,0x7d5834));
+ const tiang=(x,z,t=.9)=>{const d=Math.min(-1.2,ptH(x,z)-.4);K.C(X(x),(d+y+t)/2,z-jz,.15,.17,y+t-d,0x8a6238,10);K.C(X(x),y+t+.05,z-jz,.19,.19,.1,0xf1ede4,10);K.C(X(x),PNTI.SL+.25,z-jz,.185,.185,.9,0x4c5a44,10)};
+ for(let x=a-1;x>b+8;x-=6.2)[-w,w].forEach(q=>tiang(x,jz+q));for(let z=u;z<=s+.1;z+=(s-u)/6){tiang(b+.05,z,.55);if(Math.abs(z-jz)>w+1)tiang(b+7,z)}
+ // tali pagar di badan dermaga: menahan pemain supaya tidak terpeleset dari jembatan
+ const tali=(p,q)=>{const n=6;for(let i=0;i<n;i++){const f=k=>{const v=k/n;return[p[0]+(q[0]-p[0])*v,p[1]+(q[1]-p[1])*v-.22*Math.sin(v*Math.PI),p[2]+(q[2]-p[2])*v]},m=f(i),e=f(i+1),d=[e[0]-m[0],e[1]-m[1],e[2]-m[2]],L=Math.hypot(...d);K.geo('polos',_tb,0xe9dcc0,(m[0]+e[0])/2,(m[1]+e[1])/2,(m[2]+e[2])/2,.06,.06,L,-Math.asin(d[1]/L),Math.atan2(d[0],d[2]))}};
+ for(let x=a-1;x-6.2>b+8;x-=6.2)[-w,w].forEach(q=>tali([X(x),y+.8,q],[X(x-6.2),y+.8,q]));{const d=(s-u)/6;for(let z=u;z<s-.1;z+=d)if(z+d<jz-w-1||z>jz+w+1)tali([7,y+.8,z-jz],[7,y+.8,z+d-jz])}
+ [-w,w].forEach(q=>K.padat(X((a+b+7)/2),q,(a-b-7)/2,.08,0,-9));[[u,jz-w],[jz+w,s]].forEach(([p,q])=>K.padat(7,(p+q)/2-jz,.08,(q-p)/2,0,-9));
+ // perlengkapan: lampu, cincin pelampung, papan nama, tangga renang, tambatan
+ const lp=(x,z)=>{lampu({C:(a,h,...r)=>K.C(a,h+y,...r),B:(a,h,...r)=>K.B(a,h+y,...r),bulat:K.bulat},X(x),z-jz,3.6);cahaya.push([x,z])};lp(b+6.3,u+1);lp(b+6.3,s-1);lp(b+18,jz-w+.35);lp(b+36,jz+w-.35);
+ const cc=new THREE.TorusGeometry(.42,.12,10,26).toNonIndexed();[[7.2,-9],[7.2,9]].forEach(([p,q])=>{K.geo('licin',cc,0xff5a1a,p,y+.75,q,1,1,1,0,Math.PI/2);for(let i=0;i<4;i++){const e=i*1.571+.785;K.geo('licin',_tb,0xffffff,p,y+.75+Math.sin(e)*.42,q+Math.cos(e)*.42,.28,.27,.12,-e)}});
+ for(const z of[u+3.5,-21,s-1.2]){[-.3,.3].forEach(q=>{K.C(-.12,y-.6,z-jz+q,.04,.04,2.6,0xd6dbe1,8);});for(let i=0;i<5;i++)K.B(-.12,y+.3-i*.42,z-jz,.07,.05,.62,0xd6dbe1)}
+ for(const z of[-29,-13,-1])[-1.5,1.5].forEach(q=>{K.C(.55,y+.16,z-jz+q,.1,.13,.32,0x2f353d,10);K.C(.55,y+.33,z-jz+q,.17,.17,.07,0x2f353d,10)});
+ // gapura kecil di pangkal dermaga
+ {const gx=X(a+6.5);[-1,1].forEach(q=>{K.C(gx,2,q*2.75,.14,.18,4.6,0x8a5a33,12);K.bulat(gx,q*2.75,.3);K.bulat(gx,q*1.45,.12);K.C(gx,.35,q*1.45,.1,.12,.9,0xf97316,12,'licin');K.C(gx,.82,q*1.45,.11,.11,.1,0xffffff,12)});K.B(gx,4.25,0,.3,.28,6.4,0x8a5a33);const t=tulis('WAHANA AIR','Speedboat · Perahu Motor · Banana Boat','#0b4f6c',1024,232);K.B(gx,3.35,0,.16,1.3,5.3,0xf1ede4);K.papan(t,5.1,1.16,gx+.1,3.35,0,Math.PI/2);K.papan(t,5.1,1.16,gx-.1,3.35,0,-Math.PI/2)}
+ jadi(K,260);return cahaya}
 
 /* ---------- pohon kelapa: batang melengkung, pelepah berdaun, buah ---------- */
 const ptKelapa=(tg,lk,bn)=>{const K=susunA(0,0,0,false),n=9,P=i=>{const u=i/n;return[lk*u*u,tg*u-.2,0]};
@@ -110,11 +133,11 @@ function bangunPantai(){const A=PNTI,G=A.G,SL=A.SL;G.userData.nc=true;scene.add(
    const sp=new THREE.SphereGeometry(1,20,14).toNonIndexed();[[0xff7a45,-1.5],[0x22b8cf,-2.3]].forEach(([c,o],i)=>K.geo('licin',sp,c,-1.35,1.75,z+s*(o*.5+.4),.09,1.75,.36,0,0,.13+i*.05));K.padat(0,z,1.3,1.3,0,-9)});
   K.B(0,9.1,0,1.1,.5,17.6,0x8a5a33);K.B(0,12.3,0,1.1,.5,17.6,0x8a5a33);const t=tulis('PANTAI PILAR MAS','Selamat datang di teluk Pilar Mas');K.B(0,10.7,0,.5,3,15,0x0b4f6c);[1,-1].forEach(s=>K.papan(t,14.6,2.9,s*.3,10.7,0,s*Math.PI/2));
   K.muka('seng',[[-2.2,12.3,9.6],[0,13.9,9.6],[0,13.9,-9.6],[-2.2,12.3,-9.6]],0xc9a25e,1);K.muka('seng',[[0,13.9,9.6],[2.2,12.3,9.6],[2.2,12.3,-9.6],[0,13.9,-9.6]],0xc9a25e,1);jadi(K,0)}
- const cahaya=[];for(let z=A.z0+30;z<A.z1-20;z+=56){const K=susunA(-438,z);[-22,6].forEach(o=>{if(Math.abs(z+o-A.jz)>16){lampu(K,-3.4,o,4);cahaya.push([-441.4,z+o])}});if(Math.abs(z-A.jz)>18){bangkuT(K,2.4,-8,-Math.PI/2);bangkuT(K,2.4,18,-Math.PI/2);if(Math.abs(z+22-A.jz)>16)PROP.pot(K,2.2,26,3,Math.PI/2)}jadi(K,170)}
+ const cahaya=ptDermaga(jadi,tulis);for(let z=A.z0+30;z<A.z1-20;z+=56){const K=susunA(-438,z);[-22,6].forEach(o=>{if(Math.abs(z+o-A.jz)>16){lampu(K,-3.4,o,4);cahaya.push([-441.4,z+o])}});if(Math.abs(z-A.jz)>18){bangkuT(K,2.4,-8,-Math.PI/2);bangkuT(K,2.4,18,-Math.PI/2);if(Math.abs(z+22-A.jz)>16)PROP.pot(K,2.2,26,3,Math.PI/2)}jadi(K,170)}
  // malam: kepala lampu berpendar dan lingkaran cahaya jatuh di jalan (dua kali gambar untuk semua lampu)
  {const t=cv(64,64,(g,w,h)=>{const q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,240,200,1)');q.addColorStop(.25,'rgba(255,214,140,.5)');q.addColorStop(1,'rgba(255,190,100,0)');g.fillStyle=q;g.fillRect(0,0,w,h)}),bh=(o)=>Object.assign({map:t,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false},o);
   const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(cahaya.flatMap(([x,z])=>[x,4.3,z]),3));const pt=new THREE.Points(pg,new THREE.PointsMaterial(bh({size:3.2})));
-  const o=new THREE.Object3D(),li=new THREE.InstancedMesh(new THREE.PlaneGeometry(13,13).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial(bh({})),cahaya.length);cahaya.forEach(([x,z],i)=>{o.position.set(x+1.5,ptH(x,z)+.13,z);o.updateMatrix();li.setMatrixAt(i,o.matrix)});
+  const o=new THREE.Object3D(),li=new THREE.InstancedMesh(new THREE.PlaneGeometry(13,13).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial(bh({})),cahaya.length);cahaya.forEach(([x,z],i)=>{o.position.set(x+(x<-500?0:1.5),Math.max(ptH(x,z),ptDerma(x,z)??-9)+.13,z);o.updateMatrix();li.setMatrixAt(i,o.matrix)});
   A.lampu=[[pt,.95],[li,.42]];A.lampu.forEach(([m])=>{m.frustumCulled=false;m.visible=false;G.add(m)})}
 
  /* == kelapa == */
@@ -161,10 +184,10 @@ function bangunPantai(){const A=PNTI,G=A.G,SL=A.SL;G.userData.nc=true;scene.add(
   [-1.6,0,1.6].forEach(z=>K.B(0,.78,z,1.1,.07,.34,0xc89a63));[-1.9,1.9].forEach(z=>{K.B(0,1.02,z,5.4,.09,.09,0xd9bd86);[-1,1].forEach(s=>K.B(s*2.65,.65,z,.07,.75,.07,0xd9bd86))});[-1,1].forEach(s=>{K.geo('polos',_tc.pr||(_tc.pr=new THREE.CylinderGeometry(1,1,1,8).rotateX(Math.PI/2).toNonIndexed()),0xf1e6c8,s*2.65,.3,0,.1,.1,6.6)});K.C(0,2.6,.7,.05,.07,3.6,0xc89a63,8);K.geo('polos',_tc.pr,c2,.1,3.1,-.1,.13,.13,4.2,.35)};
  [[-524,164,1.45,0x0ea5e9,0xf97316],[-521,172,1.62,0xdc2626,0xfacc15],[-526,254,1.5,0x16a34a,0xf8fafc]].forEach(([x,z,r,a,b])=>{const K=susunA(x,z,r);perahu(K,a,b);K.padat(0,0,1.2,4,0,-9);const g=jadi(K,220,true,true);g.rotation.z=.05});
  // dua perahu mengapung di luar garis pelampung
- A.apung=[[-668,60,.4,0xfacc15,0x1d4ed8],[-655,188,-1.9,0xf8fafc,0xdc2626]].map(([x,z,r,a,b])=>{const K=susunA(0,0,0,false);perahu(K,a,b);const g=jadi(K);g.position.set(x,SL,z);g.rotation.y=r;return{g,x,z}});
+ A.apung=[[-668,60,.4,0xfacc15,0x1d4ed8],[-655,188,-1.9,0xf8fafc,0xdc2626]].map(([x,z,r,a,b])=>{const K=susunA(0,0,0,false);perahu(K,a,b);const g=jadi(K);g.position.set(x,SL,z);g.rotation.y=r;circ.push([x,z,2.2]);return{g,x,z}});
 
  /* == pelampung batas renang == */
- {const n=Math.floor((A.z1-A.z0-16)/6),g=new THREE.SphereGeometry(.42,12,9),m=new THREE.InstancedMesh(g,new THREE.MeshPhongMaterial({specular:0x777777,shininess:60}),n),c=new THREE.Color();for(let i=0;i<n;i++){c.set(i%2?0xffffff:0xff4a1c);m.setColorAt(i,c)}m.frustumCulled=false;G.add(m);A.pelampung=m;A.pelampungP=Array.from({length:n},(_,i)=>{const z=A.z0+8+i*6;return[ptGaris(z)-A.batas-1.5,z]})}
+ {const P=[];for(let z=A.z0+6;z<A.z1-4;z+=7)P.push([A.xb-2,z]);for(const z of[A.z0+2,A.z1-2])for(let x=A.xb+5;x<ptGaris(z)-12;x+=7)P.push([x,z]);const n=P.length,g=new THREE.SphereGeometry(.62,12,9),m=new THREE.InstancedMesh(g,new THREE.MeshPhongMaterial({specular:0x777777,shininess:60}),n),c=new THREE.Color();for(let i=0;i<n;i++){c.set(i%2?0xffffff:0xff4a1c);m.setColorAt(i,c)}m.frustumCulled=false;G.add(m);A.pelampung=m;A.pelampungP=P}
  /* == camar == */
  {const P=[],C=[],W_=[],f=(a,b,c,w,k)=>{[a,b,c].forEach(v=>{P.push(...v);C.push(...k)});W_.push(...w)};for(const s of[-1,1]){const w=[1,1,1],g=[.62,.66,.72],h=[.16,.17,.2];f([s*.08,0,.16],[s*.08,0,-.14],[s*.62,.03,-.08],[0,0,.6],w);f([s*.08,0,.16],[s*.62,.03,-.08],[s*.6,.03,.2],[0,.6,.6],w);f([s*.6,.03,.2],[s*.62,.03,-.08],[s*1.2,0,-.2],[.6,.6,1.25],g);f([s*1.02,.01,.02],[s*1.0,.01,-.14],[s*1.25,0,-.24],[1,1,1.3],h);f([0,.1,.1],[s*.1,0,.1],[0,0,.5],[0,0,0],w);f([0,.1,.1],[s*.1,0,.1],[0,.02,-.45],[0,0,0],w);f([0,-.09,.05],[s*.1,0,.1],[0,0,.5],[0,0,0],g);f([0,-.09,.05],[s*.1,0,.1],[0,.02,-.45],[0,0,0],g);f([0,.02,-.38],[s*.02,.02,-.4],[s*.16,.03,-.66],[0,0,0],w)}f([-.03,.01,.48],[.03,.01,.48],[0,-.02,.64],[0,0,0],[1,.7,.1]);
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('aS',new THREE.Float32BufferAttribute(W_,1));
