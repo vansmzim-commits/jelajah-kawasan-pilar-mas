@@ -46,6 +46,8 @@ python3 src/build.py
 - `rpg/hz_zzzzzz_medan_a.js` (dunia: pusat `MDC`, daerah `MDZ`, tinggi tanah `tgM`, bahan batu `bahanBatu`), `_b.js` (titan `TTN`, Kolosus `KLS`, serangan), `_c.js` (misi `MDM`, hanya boleh ditambah di akhir; simpanan `RS.md`; peta, masuk, pulang, lanjut setelah muat ulang lewat localStorage `pilarmas-medan`). Model: `rpg/e_monster_titan.js`.
 - `rpg/hz_zzzzzz_zefek.js`: efek tempur RAKSA: `ledakFX()`, cahaya sesaat `lampuFX()`, pecahan, bekas hangus, jet, perisai, bangkai titan, suasana daerah `SSN`, dan pendar `PND` (hanya mode Tinggi). Membungkus fungsi efek di berkas kendali dan medan.
 - `rpg/hz_zzzzzz_zgerbang.js`: Gerbang Titan (`GBR[0]` di Bulan, `GBR[1]` di Perkemahan Titan). `gbTick()` memeriksa robot yang menembus portal, `gbPulang()` pulang tanpa turun dari robot.
+- `rpg/hz_zzzzzz_zhanggar.js`: bangunan hanggar dan robot montirnya (`HGR`). `hanggarBangun()` dipanggil dari detak, `hanggarTick()` menggerakkan semuanya.
+- `rpg/hz_zzzzzz_zupgrade.js`: Bengkel RAKSA (`BKL`, `UPL` daftar upgrade, `CTK` cat). Data di `RS.bl.u/c/k`. `upTerap()` mengubah `WPN` dan `RKS`, `raksaRupa()` memasang cat dan modul.
 - `rpg/hx_sahabat.js`: berteman, minta bantuan, dan datang ke tempat teman. Hanya memakai presence `b`; kode teman dan daftarnya ada di `RS.tm`, jadi ikut akun.
 - `rpg/hb_avatar.js`: model avatar buatan pemain (wajah, rambut, baju) di atas rangka Adela. Urutan `SKEMA` dan daftar pilihannya adalah format simpan: hanya boleh ditambah di akhir.
 - `rpg/hc_studio.js`, `studio.css`: layar pembuat avatar dan pemasangannya di game. Kodenya disimpan di `RS.av` dan dikirim ke pemain lain lewat presence `v`.

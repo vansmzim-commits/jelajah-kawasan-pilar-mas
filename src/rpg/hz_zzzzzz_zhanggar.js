@@ -1,5 +1,5 @@
 /* =====================================================================
-   HANGGAR RAKSA v2.33 — bengkel perawatan robot raksasa.
+   HANGGAR RAKSA v2.35 — bengkel perawatan robot raksasa.
    Bilik perawatan meniru hanggar robot film: menara penyangga di belakang, jembatan bertingkat, lengan
    mekanik yang menjangkau badan robot, kabel tenaga, dan derek di langit-langit. Cahaya pada dinding,
    menara, dan rangka dihitung sekali saat dibangun (hgSinari), jadi tidak ada biaya lampu saat bermain.

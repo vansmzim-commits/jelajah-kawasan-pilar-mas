@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.35.0 (24 Desember 2026)
+
+Hanggar RAKSA menjadi bengkel berteknologi tinggi, dan semua robot bisa di-upgrade.
+
+- Hanggar baru: menara dan titian perawatan di tiap bilik, ruang kendali berkaca, layar besar status armada, papan hologram, derek langit-langit yang membawa mesin, dan lantai bergambar jalur.
+- Robot montir bekerja sendiri: mengelas, mengencangkan baut, memindai, dan mengantar peti. Ada juga lengan mekanik, robot panjat, drone pemindai, dan kereta barang. Enam robot bisa diajak bicara.
+- Bengkel RAKSA: temui OBENG-9, meja hologram, atau bilik robot untuk upgrade. Tiap robot punya 10 jenis upgrade sampai tingkat 5 untuk senjata, kapasitas, dan energi, dibayar dengan koin dan Inti Nox.
+- Tampilan: 8 cat badan dan 7 warna cahaya yang bisa dicoba dulu sebelum dibeli. Meriam bahu, zirah, dan reaktor punggung tumbuh di badan robot mengikuti upgrade.
+- Upgrade tersimpan bersama akun, dan rupa robot ikut dikirim ke pemain lain.
+
 ## v2.34.0 (24 Desember 2026)
 
 Tata letak Permukaan Bulan dirapikan.
