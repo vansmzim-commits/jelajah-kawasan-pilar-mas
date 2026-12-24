@@ -55,6 +55,9 @@ const SLOT={w:'Senjata',helm:'Helm',zirah:'Zirah',perisai:'Perisai',sepatu:'Sepa
 const upCost=(e,n)=>Math.round((25+e.h*(e.lv>=18?0.06:0.25))*(n+1)/5)*5; // biaya tempa +1
 const MAXUP=5,maxUp=e=>e.lv>=18?10:MAXUP,batuUp=(e,n)=>n>=MAXUP?n-MAXUP+1:0; // perlengkapan Lv 18+ bisa sampai +10, tahap +6 ke atas butuh Batu Tempa
 // harga jual: setengah dari harga beli ditambah koin tempa; setengah Batu Tempa juga kembali. Hadiah gratis tetap laku 10 koin
+// nilai dan ringkasan perlengkapan dari sebuah simpanan, dipakai AKUN untuk membandingkan dua progres
+window.__isiAlat=r=>{let v=0;const up=r.up||{},eq=r.eq||{};for(const id of r.own||[]){const e=EQBY[id];if(!e)continue;v+=e.h;for(let i=0;i<(up[id]||0);i++)v+=upCost(e,i)}
+ return{v,t:['w','zirah','helm','perisai','sepatu'].map(k=>EQBY[eq[k]]).filter(Boolean).map(e=>e.n+(up[e.id]?' +'+up[e.id]:'')).join(', ')}};
 const jualNilai=e=>{let k=e.h,b=0;for(let i=0;i<(RS.up[e.id]||0);i++){k+=upCost(e,i);b+=batuUp(e,i)}return{k:Math.max(10,Math.floor(k/2)),b:Math.floor(b/2)}};
 // kostum (hanya hiasan)
 const COS=[
