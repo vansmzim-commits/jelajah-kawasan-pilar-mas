@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.39.0 (24 Desember 2026)
+
+GARUDA disamakan lagi dengan lembar gambar acuan, bagian demi bagian.
+
+- Garis tinta gelap di tepi dan sela setiap pelat, seperti pada gambar.
+- Pinggang ramping, dada bertingkat, dan rok depan pendek yang terpisah dari paha.
+- Pelat lutut runcing di atas V hitam, betis membulat dari dua pelat, dan manset kaki melebar.
+- Perisai lengan besar dan lancip, kepalan utuh dengan empat jari, dan meriam pinggul panjang yang miring keluar.
+- Bilah biru bertingkat dengan ujung terbelah, dan sayap membentang lebih lebar.
+
 ## v2.38.0 (24 Desember 2026)
 
 GARUDA dipahat ulang lagi supaya jauh lebih dekat ke gambar acuan.
