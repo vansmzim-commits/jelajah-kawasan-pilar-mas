@@ -22,7 +22,7 @@ const MDZ=[
  {n:'Sarang Titan',ic:'🕸️',at:[290,-300],lv:126,c:0x4f7260,f:0x0c2a22,l:0x86efac},
  {n:'Kawah Raja',ic:'👑',at:[0,-60],lv:130,c:0x77435a,f:0x2c0c1c,l:0xff5a7a}];
 const MDPOS=[['Pos Fajar',120,335],['Pos Kristal',-235,185],['Pos Bara',235,110],['Pos Prasasti',-185,-195],['Pos Duri',175,-240]].map(([n,u,w],i)=>({n,i,u,w,x:MDC[0]+u,z:MDC[1]+w}));
-const MDMP=[0,455];// perkemahan, tempat robot datang
+const MDMP=[0,455],MDGB=[0,503];// perkemahan tempat robot datang, dan gerbang pulang di belakangnya
 const MDSR=[[215,420],[-50,185],[-450,215],[-330,-60],[515,60],[-440,-190],[-90,-420],[185,-440],[450,-190]].map(([u,w],i)=>({i,u,w,x:MDC[0]+u,z:MDC[1]+w,mati:-1e9}));
 const MDKP=[[45,190],[-500,30],[340,300],[-60,-290],[490,-70]].map(([u,w],i)=>({i,u,w,x:MDC[0]+u,z:MDC[1]+w}));
 const MDKL=[['kura',-140,340],['ular',-400,95],['kala',395,115],['arca',-320,-310],['gurita',320,-325],['raja6',0,-60]].map(([t,u,w],i)=>({t,i,u,w,x:MDC[0]+u,z:MDC[1]+w,R:i===5?125:i===2?95:105,mati:-1e9}));
@@ -32,7 +32,7 @@ const mdZona=(x,z)=>{const u=x-MDC[0],w=z-MDC[1];if(Math.hypot(u,w+60)<172)retur
 const _h2=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)},der2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let f=x-i,g=y-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const a=_h2(i,j),b=_h2(i+1,j),c=_h2(i,j+1),d=_h2(i+1,j+1);return a+(b-a)*f+(c-a)*g+(a-b-c+d)*f*g};
 const MDLV=[u=>205+30*Math.sin(u*.017)+9*Math.sin(u*.051),u=>15+34*Math.sin(u*.015+2)+9*Math.sin(u*.047+1)];// dua sungai lava
 const MDKW=[[-20,250,30],[60,265,22],[-215,400,34],[170,240,26],[-60,395,20],[270,375,30],[-270,300,24],[-10,120,28],[-140,-440,30],[60,-350,26],[-480,120,24]];
-const MDF=[[...MDMP,46],...MDPOS.map(q=>[q.u,q.w,30]),...MDKL.slice(0,5).map(q=>[q.u,q.w,62,.75]),...MDSR.map(q=>[q.u,q.w,18]),...MDKP.map(q=>[q.u,q.w,15])];
+const MDF=[[...MDMP,46],...MDPOS.map(q=>[q.u,q.w,30]),...MDKL.slice(0,5).map(q=>[q.u,q.w,62,.75]),...MDSR.map(q=>[q.u,q.w,18]),...MDKP.map(q=>[q.u,q.w,15]),[...MDGB,32]];
 function tgMentah(u,w){const r=Math.hypot(u,w),z5=Math.hypot(u,w+60);let h=(der2(u/150+9,w/150+4)-.5)*30+(der2(u/52,w/52+7)-.5)*9+(der2(u/18+3,w/18)-.5)*1.8;
  const m=der2(u/88+31,w/88+17)*.72+der2(u/34+5,w/34+61)*.28,dk=halus(190,260,z5);h+=(halus(.6,.655,m)*17+halus(.735,.775,m)*15)*dk;
  for(const[a,b,s]of MDKW){const d=Math.hypot(u-a,w-b)/s;if(d<1.7)h+=d<1?-s*.2*(1-d*d)*1.15+s*.16*halus(.7,1,d):s*.16*(1-halus(1,1.7,d))}
@@ -132,7 +132,7 @@ function medanBangun(){if(MDN.siap)return;MDN.siap=true;const G=MDN.G,N=KSNM+1,r
  {const[x,z]=mdB(...MDMP),K=susunA(x,z);K.C(0,.3,0,17,18.5,1,0x5a6472,48);K.C(0,.82,0,15,15,.1,0x3c4654,48);tor(K,'sinar',0x5bffd0,0,.92,0,15.4,.16);tor(K,'sinar',0x5bffd0,0,.92,0,8,.12);for(let i=0;i<8;i++){const a=i*.785;K.geo('sinar',_kbs,0xffd23f,Math.sin(a)*11.6,.9,Math.cos(a)*11.6,.5,.05,4,0,a)}
   [[-30,-6],[30,-6]].forEach(([a,b],i)=>{boxB(K,a,3.4,b,13,6.8,17,0xdfe5ec,0,1);boxB(K,a,7.2,b,10,1.6,13,0xb4bfcb,0,.5);K.geo('sinar',_kbs,0x67e8f9,a-Math.sign(a)*6.56,3.4,b,.1,.5,13);[-5,0,5].forEach(q=>K.C(a+3*(i?1:-1),9,b+q,.7,.8,2.4,0x8792a0,14));mdPadat(x+a,z+b,9,8)});
   [[-18,-24],[18,-24],[-24,16],[24,16]].forEach(([a,b])=>{K.C(a,8,b,.4,.9,16,0x9aa6b4,10);K.geo('sinar',_ts,0xfff0c0,a,16.4,b,.9,.9,.9);boxB(K,a,1,b,2.6,2,2.6,0x55616e,0,.3);mdPadat(x+a,z+b,1.4,16)});
-  papanB(K,'PERKEMAHAN TITAN','Gerbang Medan Perang RAKSA',24,3.4,0,14.6,22,Math.PI);[-12.6,12.6].forEach(a=>{K.C(a,8,22,.5,.6,16,0x9aa6b4,12);mdPadat(x+a,z+22,.7,16)});for(let i=0;i<7;i++)PROP.peti(K,-9+i*3+(i%2),25+(i%3)*1.6,2,[0x3f6fae,0xb0814e,0x4b8a5a][i%3],0,i);mdPasang(K,...MDMP,420)}
+  [-30,30].forEach(a=>papanB(K,'PERKEMAHAN TITAN','Bengkel dan tempat berkumpul RAKSA',15,2.4,a-Math.sign(a)*6.7,9.6,-6,-Math.sign(a)*Math.PI/2));for(let i=0;i<7;i++)PROP.peti(K,(i%2?1:-1)*(27+(i%3)*2.4),9+i*1.3,2,[0x3f6fae,0xb0814e,0x4b8a5a][i%3],0,i);mdPasang(K,...MDMP,420)}
  /* lima pos: menara, landasan, dan suar yang berganti warna saat direbut */
  MDPOS.forEach(q=>{const K=susunA(q.x,q.z);K.C(0,.3,0,13,14.5,1.2,0x56606e,40);K.C(0,.92,0,11.4,11.4,.1,0x39424f,40);for(let i=0;i<6;i++){const a=i*1.047+.3,X=Math.sin(a)*17,Z=Math.cos(a)*17;boxB(K,X,1.6,Z,8,3.6,1.6,0x7b8796,a,.4);K.geo('sinar',_kbs,0xffd23f,X+Math.sin(a)*.86,2.6,Z+Math.cos(a)*.86,6.6,.22,.06,0,a);mdPadat(q.x+X,q.z+Z,2.6,3)}
   const t=[-21,-11];K.C(t[0],1,t[1],3.6,4.6,2.6,0x6a7585,8);K.C(t[0],12,t[1],1.3,2.6,20,0xc9d2dc,12);[7,13,19].forEach(y=>tor(K,'polos',0x7a8696,t[0],y,t[1],2.7-y*.05,.3));K.C(t[0],23,t[1],3.6,1.6,2.6,0xe5ebf1,16);boxB(K,t[0],25.4,t[1],5.6,2.2,5.6,0x5b6675,.4,.5);K.C(t[0],30,t[1],.1,.3,8,0xdfe5ec,8);mdPadat(q.x+t[0],q.z+t[1],4,26);

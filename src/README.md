@@ -45,10 +45,12 @@ python3 src/build.py
 - `rpg/hz_zzzzzz_kendali.js`: senjata dan kendali semua RAKSA (`WPN` per robot, keadaan `KDL`, pengaturan di localStorage `pilarmas-kendali`). Sasaran dikumpulkan `kdBola()`, luka lewat `kdLuka()`, cahaya laser `laserFX()`.
 - `rpg/hz_zzzzzz_medan_a.js` (dunia: pusat `MDC`, daerah `MDZ`, tinggi tanah `tgM`, bahan batu `bahanBatu`), `_b.js` (titan `TTN`, Kolosus `KLS`, serangan), `_c.js` (misi `MDM`, hanya boleh ditambah di akhir; simpanan `RS.md`; peta, masuk, pulang, lanjut setelah muat ulang lewat localStorage `pilarmas-medan`). Model: `rpg/e_monster_titan.js`.
 - `rpg/hz_zzzzzz_zefek.js`: efek tempur RAKSA: `ledakFX()`, cahaya sesaat `lampuFX()`, pecahan, bekas hangus, jet, perisai, bangkai titan, suasana daerah `SSN`, dan pendar `PND` (hanya mode Tinggi). Membungkus fungsi efek di berkas kendali dan medan.
+- `rpg/hz_zzzzzz_zgerbang.js`: Gerbang Titan (`GBR[0]` di Bulan, `GBR[1]` di Perkemahan Titan). `gbTick()` memeriksa robot yang menembus portal, `gbPulang()` pulang tanpa turun dari robot.
 - `rpg/hx_sahabat.js`: berteman, minta bantuan, dan datang ke tempat teman. Hanya memakai presence `b`; kode teman dan daftarnya ada di `RS.tm`, jadi ikut akun.
 - `rpg/hb_avatar.js`: model avatar buatan pemain (wajah, rambut, baju) di atas rangka Adela. Urutan `SKEMA` dan daftar pilihannya adalah format simpan: hanya boleh ditambah di akhir.
 - `rpg/hc_studio.js`, `studio.css`: layar pembuat avatar dan pemasangannya di game. Kodenya disimpan di `RS.av` dan dikirim ke pemain lain lewat presence `v`.
 - `build.py`: menggabungkan dan memasang kait (hook) ke game dasar.
 - `start_ui.py`: layar awal.
 - `akun.js`: login dan simpan progres online. Kunci localStorage baru yang ikut akun harus ditambahkan ke `KS` di sini **dan** ke `KUNCI` di `akun-server/periksa.js`.
+- Cadangan progres (v2.32.1, `akun.js`): localStorage `pilarmas-cadangan`, per perangkat. `pasang()` selalu menyalin progres yang diganti ke sana (`cadangkan`), jadi jangan mengganti isi `KS` lewat jalan lain. `banding()` menentukan progres mana yang lebih maju; nilai perlengkapannya dari `window.__isiAlat` di `rpg/a_core.js`.
 - `akun-server/*.js`: isi node Code "Periksa" dan "Putuskan" di workflow n8n "GAME · Akun Pilar Mas" (`POST /webhook/game/akun`, tabel `game_akun`). Kalau diubah di sini, salin juga ke n8n lalu publish.
