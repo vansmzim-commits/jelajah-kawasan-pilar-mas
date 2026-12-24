@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.43.0 (24 Desember 2026)
+
+GARUDA dirancang ulang menjadi robot kesatria orisinal khas Pilar Mas.
+
+- Kepala garuda: helm berparuh emas, satu visor menyala, mahkota emas tiga lidah api, dan jambul bulu ke belakang.
+- Sayap bulu garuda: lima bulu utama putih berujung emas yang mengembang ke atas, bulu penutup biru, dan empat bulu ekor biru panjang yang menjuntai.
+- Dada putih dan biru dengan sayap kecil berlis emas, kerah emas bergerigi, dan pintu kokpit berlambang sayap emas.
+- Zirah bahu bertumpuk seperti bulu dengan roset emas, perisai bundar bermotif matahari, dan sarung keris di pinggul.
+- Kekuatan, kendali, cat, dan modul bengkel tidak berubah.
+
 ## v2.42.0 (24 Desember 2026)
 
 GATOTKACA dibentuk ulang menjadi kesatria baja yang ramping dan lincah.
