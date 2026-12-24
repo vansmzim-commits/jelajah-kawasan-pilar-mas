@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.59.0 (24 Desember 2026)
+
+Kapal induk Nusantara: grafik dan efek dirombak, dan sekarang bisa dikemudikan.
+
+- Pusat Kendali: masuk lewat pintu menara (atau minta kemudi ke Laksamana Bahari), lalu kemudikan kapalnya: maju, mundur, belok, naik, dan turun. Ada kemudi kayu, awak, dan tiga layar hidup (peta laut, arah dan tinggi, keadaan kapal). Kamera bisa dipindah ke luar kapal, dan ada klakson.
+- Pemain lain melihat kapal bergerak ke tempat yang sama. Kaptennya satu; yang lain menunggu giliran. Kapal kembali ke jalur patroli 45 detik setelah kemudi dilepas.
+- Kapal hanya boleh turun ke air di kotak hijau di peta, dan naik sendiri saat armada Nox menyerang.
+- Logam kapal memantulkan langit dan laut, dengan sambungan pelat, paku, dan noda. Garis landasan tetap tajam dari dekat, ada jejak ban dan genangan. Bayangan di geladak kini tampil juga saat kapal terbang.
+- Meriam besar, meriam cepat enam laras, peluncur rudal, menara, kendaraan geladak, dan kabel pendaratan dibuat ulang lebih rinci.
+- Kilat meriam menerangi kapal, peluru berekor cahaya, ledakan berlapis dengan serpihan menyala, asap yang bertahan, api saat kapal rusak, dan perisai yang lebih bening.
+- Langit dan awan baru di sekitar kapal. Mode Ringan memakai versi hemat.
+
 ## v2.58.1 (24 Desember 2026)
 
 Info peluncuran roket bisa disembunyikan.
