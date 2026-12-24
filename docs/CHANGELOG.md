@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.71.0 (24 Desember 2026)
+
+Gua Pelita, rumah bangsa Abrit di Mars: kota kebun di dalam lorong lava raksasa.
+
+- Jalan masuk: kapal induk Nusantara, Laksamana Bahari, Jelajah Galaksi, lalu MENDARAT di Mars. Setelah berkunjung, Batu Teleport Gua Pelita terbuka.
+- Telaga di bawah lubang langit, Menara Rambat dengan kebun melingkar, sungai dan jembatan, rumah kubah bertingkat, pasar, dan ribuan pelita.
+- Cerita tujuh langkah "Air yang Berhenti Bernyanyi" bersama Pak Selo, Nyi Rantan, Bu Lumut, dan Kobar. Fakta Mars dan cerita diberi tanda terpisah.
+- Tiga kegiatan: berkebun tomat, menyalakan delapan pelita di Lorong Gelap, dan balap Kereta Pasir menembus badai debu. Penutupnya Malam Sejuta Pelita.
+- Kerangka rumah planet baru (`RMK`) supaya planet berikutnya lebih cepat dibangun.
+- Duta di Kota Utopia memakai nama sendiri, tidak lagi sama dengan tokoh planet.
+
 ## v2.70.0 (24 Desember 2026)
 
 Kota Utopia: Stasiun Utopia sekarang bisa dimasuki. Di dalamnya ada kota besar tempat delapan belas bangsa hidup bertetangga.
