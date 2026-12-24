@@ -37,8 +37,10 @@ function sembur(p,n,o={}){for(let i=banyak(n);i--;){const a=Math.random()*6.283,
 const apiP=(p,n,s=1,o)=>sembur(p,n,Object.assign({sel:'api',c:0xffd070,c1:0xd02a05,v:1.6*s,up:2.6*s,rad:0.35*s,t:0.6,s:0.75*s,s1:0.25*s,a:.75,r:0,vr:0.6},o));
 const asapP=(p,n,s=1,c=0x4b4640,o)=>sembur(p,n,Object.assign({sel:'asap',n:1,c,v:1.1*s,up:1.3*s,rad:0.4*s,t:1.3,s:0.8*s,s1:2.4*s,a:.5,d:1.2,vr:0.5},o));
 const percik=(p,n,c=0xffd27a,v=7,o)=>sembur(p,n,Object.assign({sel:'garis',c:0xffffff,c1:c,v,up:v*0.3,g:13,d:0.8,t:0.45,s:0.42,s1:0.14,rad:0.08},o));
+// lantai partikel: di pantai dan laut permukaannya di bawah 0, jadi cipratan tidak boleh berhenti di ketinggian 0
+const ptLantai=(x,z)=>x<PNTI.x1&&x>PNTI.xb-40&&z>PNTI.z0-80&&z<PNTI.z1+80?Math.max(PNTI.SL,ptH(x,z)):0;
 function ptkUpdate(dt){const N=PT.length;if(!N){PTG.setDrawRange(0,0);return}cam.updateMatrixWorld();_pr.setFromMatrixColumn(cam.matrixWorld,0);_pu.setFromMatrixColumn(cam.matrixWorld,1);
- for(let i=PT.length-1;i>=0;i--){const q=PT[i];q.t+=dt;if(q.t>=q.T){PT[i]=PT[PT.length-1];PT.pop();continue}const h=Math.max(0,1-q.d*dt);q.vx*=h;q.vz*=h;q.vy=q.vy*h-q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;const la=q.g>0?(MDN.on?tgM(q.x,q.z):0)+.05:0;if(q.g>0&&q.y<la){q.y=la;q.vy*=-0.35;q.vx*=0.6;q.vz*=0.6}q.r+=q.vr*dt}
+ for(let i=PT.length-1;i>=0;i--){const q=PT[i];q.t+=dt;if(q.t>=q.T){PT[i]=PT[PT.length-1];PT.pop();continue}const h=Math.max(0,1-q.d*dt);q.vx*=h;q.vz*=h;q.vy=q.vy*h-q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;const la=q.g>0?(MDN.on?tgM(q.x,q.z):ptLantai(q.x,q.z))+.05:0;if(q.g>0&&q.y<la){q.y=la;q.vy*=-0.35;q.vx*=0.6;q.vz*=0.6}q.r+=q.vr*dt}
  const{p,c,s}=PA_;PT.forEach((q,i)=>{const k=q.t/q.T,f=q.lt?Math.sin(Math.PI*k):k<0.12?k/0.12:1-Math.pow((k-0.12)/0.88,1.6);p[i*3]=q.x;p[i*3+1]=q.y;p[i*3+2]=q.z;for(let j=0;j<3;j++)c[i*4+j]=q.a[j]+(q.b[j]-q.a[j])*k;c[i*4+3]=q.o*f;s[i*4]=q.s+(q.s1-q.s)*k;
   s[i*4+1]=q.sel===6?Math.atan2(q.vx*_pu.x+q.vy*_pu.y+q.vz*_pu.z,q.vx*_pr.x+q.vy*_pr.y+q.vz*_pr.z):q.r;s[i*4+2]=q.sel;s[i*4+3]=q.n});
  PTG.setDrawRange(0,PT.length);['position','aC','aS'].forEach(n=>{const a=PTG.attributes[n];a.updateRange.count=PT.length*a.itemSize;a.needsUpdate=true});PTM.uniforms.uH.value=R.domElement.height/(2*Math.tan(cam.fov*Math.PI/360))}

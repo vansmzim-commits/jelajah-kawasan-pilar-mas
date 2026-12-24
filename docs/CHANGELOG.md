@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.57.0 (24 Desember 2026)
+
+Jet ski, dan seluruh area pantai dibuat lebih detail dengan efek baru.
+
+- Jet Ski di dermaga: paling lincah dan paling kencang (sekitar 150 km/jam), miring saat berbelok, melompat di atas ombak, dan menyemburkan ekor air.
+- Laut: buih berenda, cahaya bergoyang di dasar air dangkal, kilau matahari, dan pantulan awan. Pasir: butiran, kerikil, garis bekas ombak, dan pasir basah yang memantulkan langit.
+- Pohon kelapa, dermaga, warung, menara penjaga, payung, kursi, istana pasir, papan selancar, dan batu dibuat ulang dengan tekstur kayu, ijuk, dan kain, ditambah perlengkapan kecil.
+- Efek baru: jejak kaki di pasir, cipratan saat berjalan di air dangkal, ombak pecah, api unggun dan lampu gantung di malam hari, asap jagung bakar, kepiting, layang-layang, dan lumba-lumba.
+- Perbaikan untuk seluruh game: partikel (percikan jurus, api, asap, cipratan) sudah lama tidak tampil karena dua fungsi bernama sama saling menimpa. Sekarang tampil lagi dan tidak menumpuk di memori.
+- Mode Ringan memakai laut dan pasir versi sederhana.
+
 ## v2.56.0 (24 Desember 2026)
 
 Wahana air dan laut yang jauh lebih luas di Pantai Pilar Mas.
