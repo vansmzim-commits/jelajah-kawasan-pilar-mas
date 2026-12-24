@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.40.0 (24 Desember 2026)
+
+GARUDA disamakan lagi dengan gambar acuan di tiga bagian yang tersisa.
+
+- Lengan sayap hitam: ruas-ruasnya kini tersambung engsel berinti emas, tiap ruas punya rel emas di tepi atas dan alur garis panel.
+- Wajah: alis gelap di atas mata, celah pipi, garis rahang, dan dagu bertingkat.
+- Betis: keping emas di sisi lutut, garis V di tulang kering, garis panel samping, dan keping merah kecil di betis.
+
 ## v2.39.0 (24 Desember 2026)
 
 GARUDA disamakan lagi dengan lembar gambar acuan, bagian demi bagian.
