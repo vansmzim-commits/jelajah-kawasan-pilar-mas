@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.55.0 (24 Desember 2026)
+
+Pantai Pilar Mas: pantai luas di sebelah barat Pangkalan Antariksa, sebagai tempat pelabuhan militer dan kapal induk nanti.
+
+- Pasir sepanjang sekitar 620 meter dan selebar sekitar 100 meter, dengan laut lepas sampai kaki langit: ombak, buih, air dangkal yang jernih, dan pasir basah.
+- Pemain bisa berenang sampai garis pelampung. Mobil bisa dibawa ke pasir dan berhenti di air dangkal. Helikopter bisa terbang di atas laut, tetapi tidak bisa hinggap di air.
+- Isi pantai: gerbang, jalan tepi pantai, pohon kelapa, warung Bi Eneng, menara Kang Samudra (penjaga pantai), lapangan voli, payung dan kursi, istana pasir, papan selancar, perahu jukung, mercusuar, dan burung camar. Ada Batu Teleport baru.
+- Senja menampilkan matahari terbenam di laut; malamnya lampu jalan menyala dan mercusuar menyorot.
+- Sisi utara pantai sengaja dibiarkan kosong untuk pelabuhan.
+- Jalan aspal baru menghubungkan pangkalan dengan pantai. Teropong Bintang, beberapa papan ilmu, dan planet Pluto digeser sedikit supaya tidak menghalangi jalan.
+- Pemberitahuan nama tempat tidak muncul berulang saat pemain masih berada di tempat yang sama.
+
 ## v2.54.0 (24 Desember 2026)
 
 Mode hemat untuk HP ber-RAM 2 GB. Tampilan mode Tinggi tidak berubah.
