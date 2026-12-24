@@ -12,7 +12,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.60.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.61.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -316,7 +316,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.60.0 · Robot Pesawat</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.61.0 · Robot Pesawat</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -7066,6 +7066,8 @@ function nagaRakit(o){if(o.rN)return;const B=rkNagaN(o.P);o.rN=B.r;o.gN=B.g;o.gN
      srfS  sayap dari ruas {L: tepi depan, T: tepi belakang, t: tebal}
      lap   tempelan segi empat (u,v), gar garis sepanjang jalur (u,v): selalu mengikuti lengkung permukaannya
    ===================================================================== */
+// bahan robot kapal induk: sama dengan RAKSA, tetapi cahaya dari bawah dibuat netral. Di laut dan di udara tidak ada rumput, jadi pelat putih tidak boleh kehijauan
+const WRM=gmatR(()=>{const m=RKM().clone(),f=RKM().onBeforeCompile,k=RKM().customProgramCacheKey;m.onBeforeCompile=q=>{f(q);q.fragmentShader=q.fragmentShader.replace('#include <lights_fragment_end>','irradiance=mix(irradiance,vec3(dot(irradiance,vec3(.34,.42,.24)))*vec3(1.03,1.06,1.13),.88);\n#include <lights_fragment_end>')};m.customProgramCacheKey=()=>k()+'-wira';return m});
 const _wa1=new THREE.Vector3(),_wb1=new THREE.Vector3(),_wc1=new THREE.Vector3();
 const WSM={// letak tiap sumbu: t = sepanjang badan, a = lebar, b = tinggi
  z:(t,a,b)=>[a,b,t],y:(t,a,b)=>[a,t,b],x:(t,a,b)=>[t,b,a]};
@@ -7112,7 +7114,7 @@ const mesinW=(R,x,y,z0,z1,r,P)=>{const n=4,L=z0-z1;for(let i=0;i<n;i++)R.ta(cylG
 const rodaW=(R,h,P,dua)=>{R.ta(cylG(.1,.12,h*.7,10),P.rk[1],[0,-h*.35,0],[0,0,0],1,LGM);R.ta(cylG(.07,.07,h*.8,10),0xdfe6ee,[0,-h*.55,.02],[0,0,0],1,LGM);pisR(R,[0,-.1,-.4],[0,-h*.6,0],.06);R.ta(pelat(.34,.16,.3,.04),P.rk[0],[0,-h*.55,0],[0,0,0],1,LGM);R.ta(cylG(.05,.05,.62,8),P.rk[1],[0,-h,0],WSX,1,LGM);(dua?[-.24,.24]:[-.17,.17]).forEach(x=>{R.ta(cylG(.27,.27,.17,18),0x15181d,[x,-h,0],WSX);R.ta(cylG(.14,.14,.19,14),P.rk[1],[x,-h,0],WSX,1,LGM)})};
 
 /* ---------- ORION RAVEN X, wujud pesawat ---------- */
-function wrOrionP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[],sb:[],sr:[],kb:[],rd:[]},M=RKM(),{a,a2,b,d,k,k2,gl}=P,A=n=>'wr-orion-'+n;GL_=P.gm;RF=P.rk;
+function wrOrionP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[],sb:[],sr:[],kb:[],rd:[]},M=WRM(),{a,a2,b,d,k,k2,gl}=P,A=n=>'wr-orion-'+n;GL_=P.gm;RF=P.rk;
  const td=r.td=grup(g,0,0,0);
  kerG(td,A('td'),M,R=>{
   // badan: hidung lancip rendah, bahu lebar, ekor mengecil
@@ -7167,7 +7169,7 @@ function wrOrionP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[],sb
 const b2W=P=>P.b2;
 
 /* ---------- VANGUARD X9, wujud pesawat ---------- */
-function wrVanguardP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[],sb:[],sr:[],kb:[],rd:[]},M=RKM(),{a,a2,c,k,k2,gl}=P,A=n=>'wr-vang-'+n,em={g:.95},GM=0xffb43c;GL_=P.gm;RF=P.rk;
+function wrVanguardP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[],sb:[],sr:[],kb:[],rd:[]},M=WRM(),{a,a2,c,k,k2,gl}=P,A=n=>'wr-vang-'+n,em={g:.95},GM=0xffb43c;GL_=P.gm;RF=P.rk;
  const td=r.td=grup(g,0,0,0);
  kerG(td,A('td'),M,R=>{
   // badan bersegi: hidung panjang meruncing, delapan sisi
@@ -7221,7 +7223,7 @@ function wrVanguardP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[]
 
 /* ---------- wujud robot, dipakai kedua unit ----------
    V = 1 untuk VANGUARD: pelat bersegi (sg), tepi emas, tiga bilah sayap. ORION: pelat lengkung, garis merah, satu bilah besar. */
-function wrRobot(P,id){const V=id==='vanguard',g=new THREE.Group(),r={jenis:'manusia',pg0:6.12,ph:[],lt:[],tp:[],lb:[],sk:[],bh:[],sy:[],sb:[]},M=RKM(),{a,a2,b,b2,c,d,k,k2,gl}=P,A=n=>'wr-'+id+'-r-'+n,L=LGM,tr=V?c:d,E={g:-.45};GL_=P.gm;RF=P.rk;const[F,F1,F2]=RF;
+function wrRobot(P,id){const V=id==='vanguard',g=new THREE.Group(),r={jenis:'manusia',pg0:6.12,ph:[],lt:[],tp:[],lb:[],sk:[],bh:[],sy:[],sb:[]},M=WRM(),{a,a2,b,b2,c,d,k,k2,gl}=P,A=n=>'wr-'+id+'-r-'+n,L=LGM,tr=V?c:d,E={g:-.45};GL_=P.gm;RF=P.rk;const[F,F1,F2]=RF;
  const op=V?{lurus:1,pv:1/20}:{},sg=V?10:20,tj=V?.96:.62,rs=V?1:3;
  const tb=(R,n,T,w,o={})=>kulW(R,(V?'V':'O')+n,srfT(T,{ax:'y',...op,...o}),w,rs,o.m||sg,{tj:o.tj||tj});
  const kp=(R,n,T,t,w,p,o={})=>(V?kepN:kepZ)(R,(V?'wv':'wo')+n,T,t,w,p,o),cr=(T,s)=>cerR(T,s);
@@ -7341,6 +7343,165 @@ function wrRobot(P,id){const V=id==='vanguard',g=new THREE.Group(),r={jenis:'man
  RF=[GEL,PRK,GEL2];return{g,r}}
 // sikap berdiri seperti gambar acuan: kaki terbuka, lengan sedikit menjauh
 function wrDiri(o){const r=o.r;[0,1].forEach(i=>{const e=i?1:-1;r.ph[i].rotation.set(-.06,e*.22,e*.24);r.lt[i].rotation.set(.12,0,0);r.tp[i].rotation.set(-.06,0,-e*.24);r.lb[i].rotation.set(.04,0,e*.34);r.sk[i].rotation.set(-.3,0,-e*.22)});r.pg.position.y=r.pg0-.17}
+
+/* =====================================================================
+   RAJAWALI X3 (RJX-03) — robot pesawat tiga wujud: putih, garis merah, kanopi ungu, mesin jingga.
+     wrRajaP  pesawat tempur       wrRajaG  pesawat berkaki dan berlengan       wrRajaR  robot
+   Badan pesawat (rjBadan), kaki (rjKaki), dan lengan (rjLengan) dipakai bersama supaya ketiga wujud tampak satu unit.
+   Alat bentuknya (srfT, srfS, kulW, lap, gar) ada di e_model_wira.js. Satuan pesawat: panjang 15. Satuan robot: tinggi sekitar 10.
+   ===================================================================== */
+WRP.rajawali={a:0xf5f6f9,a2:0xc9ced8,b:0x3b4454,b2:0x2b3240,c:0xe0a63a,d:0xdc1f2a,k:0x23272f,k2:0x474d59,gl:0x37e6a0,gm:0xff9a2e,rk:[0x3a3f49,0x8d94a0,0x1c1f26]};
+const RJK=1.27;// ukuran kaki dan lengan pada wujud berkaki, dibanding satuan pesawat
+// tulisan dari garis: tiap huruf memuat ruas [x0,y0,x1,y1] di kotak 1 x 1
+const RJH={R:[[0,0,0,1],[0,1,.9,1],[.9,1,.9,.5],[.9,.5,0,.5],[.35,.5,.95,0]],J:[[.9,1,.9,0],[.9,0,0,0],[0,0,0,.35]],X:[[0,0,1,1],[0,1,1,0]],'-':[[.1,.5,.9,.5]],'0':[[0,0,0,1],[0,1,.9,1],[.9,1,.9,0],[.9,0,0,0]],'3':[[0,1,.9,1],[.9,1,.9,0],[.9,0,0,0],[.2,.5,.9,.5]]};
+const tulisR=(R,F,t,u,v,lu,lv,w,s)=>[...t].forEach((h,i)=>(RJH[h]||[]).forEach(([a,b,c,d])=>{const U=x=>u+(s>0?1:-1)*lu*(i*1.35+x),V=y=>v+(s>0?-1:1)*lv*y;gar(R,F,[[U(a)+(b-.5)*lu*.25*(s>0?1:-1),V(b)],[U(c)+(d-.5)*lu*.25*(s>0?1:-1),V(d)]],w,0x15181e,{k:2,o:.016})}));
+// lambang RAJAWALI: segi enam merah dengan sayap putih
+const lambR=(R,F,u,v,lu,lv,o=0)=>{const q=(a,b)=>[u+a*lu,v+b*lv];[[1,0xffffff,.02],[.88,0xdc1f2a,.028]].forEach(([k,w,h])=>{lap(R,F,[q(-k,0),q(-.5*k,-k),q(.5*k,-k),q(k,0)],w,{n:4,m:3,o:h+o});lap(R,F,[q(-k,0),q(-.5*k,k),q(.5*k,k),q(k,0)],w,{n:4,m:3,o:h+o})});
+ [-1,1].forEach(s=>{lap(R,F,[q(0,-.62),q(s*.72,.12),q(s*.42,.2),q(0,-.15)],0xffffff,{n:3,m:3,o:.038+o});lap(R,F,[q(0,-.02),q(s*.34,.34),q(s*.16,.4),q(0,.62)],0xffffff,{n:3,m:3,o:.038+o})})};
+
+/* ---------- badan pesawat: dipakai wujud pesawat dan wujud berkaki ---------- */
+function rjBadan(td,r,M,P,kaki){const{a,a2,c,d,k,k2}=P,A=n=>'wr-raja-'+n,vs=(s,q)=>.5-s*(.5-q);
+ kerG(td,A('td'),M,R=>{
+  const F=kulW(R,'jba',srfT([[8.3,.02,-.34,-.38,2],[8.05,.15,-.2,-.5,2.1],[7.2,.36,.03,-.68,2.2],[6.1,.55,.3,-.82,2.3],[4.9,.72,.56,-.9,2.4],[3.6,.86,.76,-.92,2.6],[2.2,1.0,.86,-.86,2.8],[.4,1.1,.88,-.74,2.8],[-1.8,1.05,.8,-.6,2.8],[-3.8,.84,.62,-.46,2.8],[-5.0,.5,.42,-.28,2.8]]),(nx,ny,nz,x,y,z)=>z<3.4&&y<-.45?k2:a,3,30,{tj:.6});
+  sekat(R,F,[[[.12,-.5],[.12,.5]],[[.3,.17],[.3,.42]],[[.3,.83],[.3,.58]],[[.42,.2],[.42,.44]],[[.42,.8],[.42,.56]],[[.3,.2],[.42,.2]],[[.3,.8],[.42,.8]]]);
+  // pelat hitam di depan kaca
+  lap(R,F,[[.2,-.035],[.2,.035],[.36,.17],[.36,-.17]],k,{n:7,m:10,o:.012});[-1,1].forEach(s=>{lap(R,F,[[.34,vs(s,.12)],[.34,vs(s,.175)],[.52,vs(s,.18)],[.52,vs(s,.12)]],k,{n:6,o:.013});
+   // sapuan merah di sisi hidung, pita gelap di bawahnya
+   gar(R,F,[[.235,vs(s,.345)],[.36,vs(s,.31)],[.52,vs(s,.28)],[.66,vs(s,.245)]],.05,d,{w1:.24,k:6,o:.018});lap(R,F,[[.3,vs(s,.345)],[.3,vs(s,.4)],[.6,vs(s,.38)],[.6,vs(s,.285)]],k,{n:7,o:.013});gar(R,F,[[.37,vs(s,.3)],[.45,vs(s,.22)],[.5,vs(s,.18)]],.09,d,{w1:.06});
+   lap(R,F,[[.45,vs(s,.215)],[.45,vs(s,.235)],[.485,vs(s,.235)],[.485,vs(s,.215)]],k,{o:.022});
+   tulisR(R,F,'RJX-03',s>0?.187:.3,vs(s,.3),.0142,.034,.036,s)});
+  // kaca ungu dengan bingkai gelap, garis emas di belakang
+  kulW(R,'jkb',srfT([[6.45,.08,.22,-.1,2.2],[5.8,.34,.5,-.1,2.2],[4.9,.5,.74,.0,2.2],[3.6,.54,.86,.1,2.2],[2.8,.46,.9,.2,2.2]]),k,3,20,{tj:.4});
+  const C=kulW(R,'jkk',srfT([[6.3,.05,.28,.1,2],[5.75,.28,.62,.1,2],[5.0,.41,.98,.1,2],[4.2,.45,1.18,.2,2],[3.5,.43,1.2,.3,2],[3.05,.38,1.13,.4,2]]),(nx,ny,nz,x,y,z)=>{const u=halus(3,6.2,z),q=Math.max(0,ny)**3*.5+u*.35+(nx>.3?.12:0),e=campur([.09,.03,.24],[.52,.3,.95],Math.min(1,q));return(Math.round(e[0]*255)<<16)|(Math.round(e[1]*255)<<8)|Math.round(e[2]*255)},4,24,{tj:.2});
+  gar(R,C,[[.12,.06],[.35,.07],[.62,.07]],.07,0xe6d8ff,{g:.6,w1:.02,o:.012});gar(R,C,[[.985,-.27],[.985,.27]],.09,k,{k:12});gar(R,C,[[.5,-.27],[.5,.27]],.035,k,{k:12});
+  // punuk belakang kaca: hitam, lalu merah menyapu ke bahu, lalu putih
+  const D=kulW(R,'jpk',srfT([[3.15,.4,1.12,.2,2.6],[2.4,.52,1.16,.2,2.8],[1.2,.6,1.14,.2,3],[-.6,.56,1.06,.2,3],[-2.6,.44,.9,.2,3],[-4.4,.24,.66,.2,3]]),a,3,22,{tj:.6});lap(R,D,[[.0,-.25],[.0,.25],[.1,.14],[.1,-.14]],k,{n:3,m:12});gar(R,D,[[.03,-.22],[.03,.22]],.07,c,{k:12,o:.03});
+  [-1,1].forEach(s=>{lap(R,D,[[.04,vs(s,.3)],[.1,vs(s,.12)],[.3,vs(s,.15)],[.2,vs(s,.24)]],d,{n:6,o:.02});lap(R,D,[[.33,vs(s,.12)],[.29,vs(s,.2)],[.52,vs(s,.2)],[.47,vs(s,.15)]],k,{n:4});sekat(R,D,[[[.36,vs(s,.0)],[.36,vs(s,.12)]],[[.62,vs(s,.0)],[.62,vs(s,.25)]]])});gar(R,D,[[.38,.0],[.96,.0]],.025,GPN);
+  // pelat bahu lebar yang menyatu dengan sayap
+  const E=kulW(R,'jbh',srfT([[4.0,.7,.22,-.1,3],[3.1,1.15,.34,-.16,3.4],[1.9,1.9,.44,-.22,3.8],[.4,2.3,.46,-.26,4],[-1.9,2.3,.42,-.26,4],[-3.5,2.0,.34,-.2,4]],{lurus:1}),(nx,ny)=>ny<-.5?k2:a,2,26,{tj:.8});[-1,1].forEach(s=>{sekat(R,E,[[[.4,vs(s,.06)],[.4,vs(s,.22)]],[[.7,vs(s,.18)],[.7,vs(s,.24)]],[[.2,vs(s,.17)],[.6,vs(s,.13)]]]);lap(R,E,[[.1,vs(s,.2)],[.1,vs(s,.27)],[.38,vs(s,.27)],[.38,vs(s,.215)]],k,{n:6,m:3});gar(R,E,[[.04,vs(s,.2)],[.36,vs(s,.2)]],.06,d,{w1:.02})});
+  // celah di antara mesin: rangka gelap dan sirip kecil
+  R.ta(pelat(1.3,.5,3.4,.1),P.rk[2],[0,-.05,-3.9]);R.ta(pelat(.7,.34,1.6,.08),P.rk[0],[0,.12,-5.0],[0,0,0],1,LGM);R.ta(cylG(.2,.24,.7,12),P.rk[1],[0,.1,-5.9],WHP,1,LGM);
+  // perut: rangka dan senapan yang tergantung di tengah
+  R.ta(pelat(1.9,.34,5.0,.1),P.rk[2],[0,-.74,-.6]);if(!kaki){rjSenapan(R,[0,-1.18,-.6],1.0,P);[-1,1].forEach(s=>{// lengan terlipat di bawah badan
+   R.ta(pelat(.46,.5,2.6,.12),a,[s*.62,-1.0,-1.6],[0,0,s*.2]);R.ta(pelat(.4,.42,1.3,.1),P.rk[0],[s*.62,-1.0,.5],[0,0,s*.2],1,LGM);R.ta(pelat(.5,.12,1.2,.04),d,[s*.66,-.76,-1.9],[0,0,s*.2])})}});
+ [-1,1].forEach((s,i)=>{
+  // rumah mesin atas: lubang udara miring di depan, pelat abu di tengah
+  const nc=grup(td,s*1.42,.24,-.4);r.nc.push(nc);kerG(nc,A((kaki?'gc':'nc')+s),M,R=>{
+   const N=kulW(R,'jnc'+s,srfT([[2.3,.14,.44,.2,3.4],[1.6,.44,.64,-.2,3.4],[.4,.7,.94,-.5,3.4],[-1.0,.78,1.0,-.68,3.2],[-2.6,.79,.96,-.78,2.8],[-3.9,.74,.82,-.78,2.4],[-4.3,.7,.76,-.74,2.2]],{s,lurus:1}),a,3,24,{tj:.72});lap(R,N,[[.5,-.2],[.5,.2],[.735,.22],[.735,-.22]],0x727b88,{n:5,m:12,o:.012});[.585,.66].forEach(u=>gar(R,N,[[u,-.205],[u,.205]],.03,k,{k:12,o:.02}));gar(R,N,[[.5,-.12],[.735,-.13]],.025,k,{o:.02});gar(R,N,[[.5,.12],[.735,.13]],.025,k,{o:.02});
+   lap(R,N,[[.1,-.09],[.1,.09],[.3,.12],[.3,-.12]],k,{n:3,m:5,o:.02});R.ta(pelat(.5,.2,.5,.05),0x0d0f14,[0,.7,1.25],[.3,0,0]);
+   lap(R,N,[[.42,-.13],[.5,-.2],[.5,.2],[.42,.13]],k2,{n:2,m:10,o:.018});lap(R,N,[[.52,-.05],[.52,.05],[.7,.07],[.7,-.07]],k,{n:3,m:4});sekat(R,N,[[[.6,-.3],[.6,.3]],[[.74,-.35],[.74,.35]],[[.3,vs(s,.2)],[.95,vs(s,.2)]]]);
+   lap(R,N,[[.68,vs(s,.27)],[.62,vs(s,.33)],[.96,vs(s,.33)],[.96,vs(s,.27)]],d,{n:5});
+   if(!kaki)rjNosel(R,0,.02,-4.25,.72,P);else{R.ta(cylG(.62,.72,.7,18),P.rk[0],[0,.02,-4.4],WHP,1,LGM);R.ta(cylG(.56,.56,.05,18),P.rk[2],[0,.02,-4.78],WHP)}
+   // lubang udara besar di bawah bahu
+   R.di([-s*.36,-.86,2.3],[0,0,0],1,q=>{const I=T=>srfT(T,{s,lurus:1});kulW(q,'jin'+s,I([[.62,.5,.36,-.42,5,.05],[0,.56,.38,-.5,5,.05],[-1.8,.56,.42,-.56,4.6,.1],[-3.6,.44,.4,-.46,4,.2]]),(nx,ny)=>ny<-.6?a2:a,1,20,{buka:1,tj:.86});kulW(q,'jii'+s,I([[.6,.43,.29,-.35,5,.05],[-1.2,.4,.2,-.3,5,.05]]),0x0c0e13,1,20,{dalam:1,tj:.6,g:.7});q.ta(pelat(.8,.62,.05,.02),0x07090c,[s*.05,-.04,-.6]);[-.12,.12].forEach(y=>q.ta(pelat(.82,.03,.5,.01),k2,[s*.05,y-.03,.1]))});
+   if(!kaki)R.ta(pelat(.7,.5,2.2,.14),P.rk[0],[0,-.86,-2.6],[0,0,0],1,LGM)});
+  // sayap: tepi depan hitam, garis merah dari pangkal ke ujung, lambang di tengah
+  const sy=grup(td,s*2.1,.1,-.3);r.sy.push(sy);kerG(sy,A('sy'+s),M,R=>{const F=kulW(R,'jsy'+s,srfS([{L:[-.3,0,1.7],T:[-.3,0,-2.3],t:.15},{L:[.6,0,1.15],T:[.6,0,-2.25],t:.13},{L:[2.4,-.06,.05],T:[2.4,-.06,-1.95],t:.09},{L:[4.2,-.14,-1.05],T:[4.2,-.14,-1.95],t:.04}],{s}),(nx,ny)=>ny<-.3?a2:a,2,8,{vs:VSS,tj:.82});
+   [0,1].forEach(o=>{const v=q=>o?1-q:q;lap(R,F,[[.14,v(.004)],[.14,v(.075)],[.985,v(.075)],[.985,v(.004)]],k,{n:8,m:3});gar(R,F,[[.12,v(.25)],[.5,v(.25)],[.97,v(.26)]],.17,d,{w1:.12,k:6});lap(R,F,[[.93,v(.08)],[.93,v(.48)],[.995,v(.48)],[.995,v(.08)]],d,{n:2});lambR(R,F,.62,v(.25),.075,.115);sekat(R,F,[[[.3,v(.09)],[.3,v(.36)]],[[.12,v(.37)],[.92,v(.36)]],[[.6,v(.37)],[.6,v(.47)]]])});
+   R.ta(pelat(.3,.14,1.0,.04),c,[-s*.02,-.02,1.5],[0,s*.5,0],[.5,.6,.4]);
+   // tiang rudal kecil di bawah sayap
+   if(!kaki){R.ta(pelat(.08,.3,.9,.03),P.rk[1],[s*1.15,-.24,-.6]);R.di([s*1.15,-.52,-.5],null,1,q=>{q.ta(cylG(.15,.15,2.0,14),a,[0,0,-.1],WHP);q.ta(cylG(.1,.15,.3,14),k,[0,0,1.05],WHP);q.ta(cylG(.155,.155,.16,14),d,[0,0,.5],WHP);[0,1].forEach(j=>q.ta(pelat(.62,.03,.36,.01),a2,[0,0,-.9],[0,0,j*Math.PI/2+.785]))})}});
+  // sirip depan kecil di akar sayap
+  const sb=grup(td,s*1.55,.16,2.35);r.sb.push(sb);kerG(sb,A('sb'+s),M,R=>{const F=kulW(R,'jsb'+s,srfS([{L:[-.2,0,.6],T:[-.2,0,-.8],t:.09},{L:[1.0,.12,-.55],T:[1.0,.12,-1.0],t:.03}],{s}),a,2,8,{vs:VSS,tj:.8});[0,1].forEach(o=>lap(R,F,[[.2,o?.99:.01],[.2,o?.9:.1],[.96,o?.9:.1],[.96,o?.99:.01]],k,{m:3}));lap(R,F,[[.8,.12],[.8,.46],[.98,.46],[.98,.12]],d,{n:2})});
+  // sirip tegak miring dengan ujung merah
+  const sr=grup(td,s*1.72,.86,-2.9);r.sr.push(sr);kerG(sr,A('sr'+s),M,R=>{const F=kulW(R,'jsr'+s,srfS([{L:[0,-.1,1.35],T:[0,-.1,-1.35],t:.13},{L:[.42,1.15,-.15],T:[.42,1.15,-1.6],t:.09},{L:[.86,2.45,-1.45],T:[.86,2.4,-2.15],t:.04}],{s}),a,2,8,{vs:VSS,tj:.82});[0,1].forEach(o=>{const v=q=>o?1-q:q;lap(R,F,[[.04,v(.006)],[.04,v(.13)],[.86,v(.13)],[.86,v(.006)]],k,{n:7,m:3});lap(R,F,[[.87,v(.004)],[.87,v(.495)],[.995,v(.495)],[.995,v(.004)]],d,{n:2});sekat(R,F,[[[.3,v(.33)],[.84,v(.33)]],[[.3,v(.15)],[.3,v(.47)]]])});kulW(R,'jsp'+s,srfT([[1.7,.08,.06,-.16,3],[.8,.2,.12,-.2,3],[-1.0,.2,.1,-.2,3],[-1.7,.08,.04,-.14,3]],{lurus:1}),a,1,10,{tj:.9})})})}
+// mulut mesin: gelang gelap perunggu dan api jingga
+const rjNosel=(R,x,y,z,q,P)=>{for(let i=0;i<4;i++)R.ta(cylG(q*(1.0-.055*i),q*(1.04-.055*i),.42,22),i%2?0x544a42:P.rk[2],[x,y,z-.2-i*.42],WHP,1,LGM);for(let i=0;i<10;i++){const e=i*.6283;R.ta(pelat(.07,.07,1.3,.02),0x6b5a4a,[x+Math.sin(e)*q*.93,y+Math.cos(e)*q*.93,z-1.0],[-Math.cos(e)*.06,Math.sin(e)*.06,0],1,LGM)}mesinW(R,x,y,z-1.3,z-1.95,q*.86,P)};
+// senapan panjang; dipakai di perut pesawat dan di tangan robot (mulutnya di +z)
+const rjSenapan=(R,p,q,P,ro)=>R.di(p,ro||null,q,g=>{const{k,k2}=P,L=LGM;g.ta(pelat(.4,.46,1.7,.09),k2,[0,0,-.2]);g.ta(pelat(.44,.2,1.1,.05),0x6d7480,[0,.2,-.1]);g.ta(pelat(.3,.36,.9,.07),k,[0,.02,-1.3]);g.ta(pelat(.24,.3,.7,.05),0x5a616d,[0,.12,-1.8]);g.ta(pelat(.34,.34,1.9,.08),k2,[0,.04,1.4]);g.ta(pelat(.2,.14,1.7,.04),0x6d7480,[0,.25,1.3]);g.ta(cylG(.11,.13,1.3,14),P.rk[2],[0,.04,2.8],WHP,1,L);[2.5,2.8,3.1].forEach(z=>g.ta(cylG(.15,.15,.1,14),0x6d7480,[0,.04,z],WHP,1,L));g.ta(cylG(.17,.15,.3,14),k,[0,.04,3.45],WHP,1,L);g.ta(cylG(.08,.08,.03,12),P.gm,[0,.04,3.61],WHP,1,{g:.9});[-1,1].forEach(s=>{g.ta(pelat(.03,.1,1.0,.01),P.gm,[s*.18,.04,1.5],[0,0,0],1,{g:.5});g.ta(pelat(.05,.22,.6,.02),k,[s*.21,-.02,-.3])});g.ta(pelat(.16,.44,.24,.05),k,[0,-.34,-.35],[.25,0,0]);g.ta(pelat(.2,.4,.34,.05),0x5a616d,[0,-.34,.35],[-.1,0,0])});
+
+/* ---------- wujud pesawat ---------- */
+function wrRajaP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[],sb:[],sr:[],kb:[],rd:[]},M=WRM();GL_=P.gm;RF=P.rk;const td=r.td=grup(g,0,0,0);rjBadan(td,r,M,P,0);
+ [[0,-.86,4.6,1.35,0],[-1.42,-1.0,-1.5,1.2,1],[1.42,-1.0,-1.5,1.2,1]].forEach(([x,y,z,h,q],i)=>{const n=grup(td,x,y,z);r.rd.push(n);ker(n,'wr-raja-rd'+i,M,R=>rodaW(R,h,P,q))});r.tinggi=2.47;RF=[GEL,PRK,GEL2];return{g,r}}
+
+/* ---------- kaki: paha, betis berpanel gelap bertepi merah, kaki runcing ---------- */
+const rjT=(R,n,T,w,o={})=>kulW(R,'J'+n,srfT(T,{ax:'y',lurus:1,pv:1/20,...o}),w,1,o.m||10,{tj:o.tj||.96}),rjK=(R,n,T,t,w,p,o={})=>kepN(R,'wj'+n,T,t,w,p,o);
+function rjKaki(par,r,M,P,x,y,z,sk=1){const{a,a2,c,d,k,k2}=P,A=n=>'wr-raja-r-'+n,L=LGM,[F,F1,F2]=RF;
+ [-1,1].forEach(s=>{const ph=grup(par,s*x,y,z);ph.scale.setScalar(sk);r.ph.push(ph);
+  kerG(ph,A('ph'+s),M,R=>{R.ta(cylG(.2,.18,2.4,14),F2,[0,-1.25,0],[0,0,0],1,L);R.ta(sphG(.32,16,12),F,[0,0,0],[0,0,0],1,L);
+   const U=rjT(R,'pa'+s,[[.2,.26,.3,-.3,3,.02],[-.3,.46,.46,-.44,3.2,.08],[-1.0,.52,.5,-.5,3.2,.08],[-1.7,.42,.44,-.44,3.2,.02],[-2.0,.3,.34,-.34,3,0]],a,{s});sekat(R,U,[[[.4,-.3],[.4,.3]],[[.3,.15],[.9,.13]],[[.3,-.15],[.9,-.13]]]);
+   rjK(R,'pb'+s,cerR([[-.3,.3],[.34,.36],[.5,-.2],[.3,-1.0],[-.12,-.8],[-.36,-.2]],s),.16,a,[s*.04,-.12,.5],{b:.06});R.ta(cylG(.1,.1,.06,14),d,[s*.1,-.1,.6],WHP);R.ta(pelat(.34,.44,.1,.03),k,[0,-1.52,.44]);R.ta(pelat(.2,.26,.12,.03),F1,[0,-1.52,.46],[0,0,0],1,L);
+   rjK(R,'pc',[[-.34,.2],[.32,.2],[.4,-.6],[.1,-1.3],[-.24,-1.2],[-.42,-.4]],.12,a2,[s*.52,-.3,0],{sisi:1,b:.05});sendiR(R,0,-2.44,0,.32,.8);[-1,1].forEach(q=>R.ta(cylG(.2,.2,.08,18),k2,[q*.44,-2.44,0],WSX))});
+  const lt=grup(ph,0,-2.6,0);r.lt.push(lt);
+  kerG(lt,A('lt'+s),M,R=>{R.ta(cylG(.18,.17,2.5,14),F2,[0,-1.25,0],[0,0,0],1,L);
+   const f=(X,Y,Z)=>[X,Y,Z-.5*X*X];
+   // betis lebar bersegi yang mengembang ke bawah, sama dengan rumah mesin
+   const B=rjT(R,'ba'+s,[[.2,.3,.3,-.34,3.2],[-.4,.5,.46,-.6,3.4],[-1.2,.6,.52,-.72,3.6],[-2.0,.66,.58,-.7,3.6],[-2.5,.6,.56,-.6,3.6]],a);sekat(R,B,[[[.62,-.4],[.62,.4]]]);
+   // lutut: pelat tinggi runcing ke bawah
+   rjK(R,'bb',[[-.16,.72],[.16,.72],[.36,.3],[.38,-.7],[.14,-1.3],[-.14,-1.3],[-.38,-.7],[-.36,.3]],.3,a,[0,0,.52],{b:.09,f});R.ta(pelat(.05,.5,.05,.015),k,[s*.2,-.3,.72]);rjK(R,'bb2',[[-.14,-.55],[.14,-.55],[.08,-1.05],[-.08,-1.05]],.1,a2,[0,0,.66],{b:.03,f});
+   [-1,1].forEach(q=>{// panel gelap bertepi merah di kedua sisi depan betis
+    R.di([q*.55,-1.15,.44],[0,q*.86,0],1.12,z=>{rjK(z,'bc'+q,cerR([[-.3,.62],[.3,.86],[.34,-.3],[.02,-.72],[-.2,-.3]],q),.1,d,[0,0,0],{b:.03});rjK(z,'bd'+q,cerR([[-.14,.42],[.26,.6],[.28,-.26],[.02,-.6],[-.1,-.26]],q),.1,0x2a3038,[q*.05,0,.04],{b:.03});rjK(z,'be'+q,cerR([[-.36,.7],[.36,1.0],[.36,.86],[-.32,.56]],q),.16,a,[0,.06,.02],{b:.04})});
+    rjK(R,'bf',[[-.5,-.1],[.1,.3],[.42,-.1],[.36,-1.5],[.1,-2.1],[-.5,-2.0],[-.66,-1.0]],.14,a,[q*.64,-.2,-.04],{sisi:1,b:.05});rjK(R,'bg',[[-.3,-.9],[.1,-.8],[.14,-1.5],[-.28,-1.6]],.06,a2,[q*.72,-.2,-.04],{sisi:1,b:.02})});
+   lap(R,B,[[.76,.44],[.76,.56],[.96,.55],[.96,.45]],k,{o:.02});nosel(R,0,-1.6,-.66,.24,.5);R.ta(pelat(.9,.14,.96,.04),k,[0,-2.52,-.02]);R.ta(sphG(.26,14,10),F,[0,-2.5,0],[0,0,0],1,L);[-1,1].forEach(q=>pisR(R,[q*.24,-2.2,.3],[q*.24,-2.8,.36],.07))});
+  const tp=grup(lt,0,-2.92,0);r.tp.push(tp);
+  kerG(tp,A('tp'+s),M,R=>{const f=(X,Y,Z)=>[X,Y,Z*(1-.62*halus(.5,2.1,X))];R.ta(cylG(.17,.17,.86,14),F,[0,0,0],WSX,1,L);
+   rjK(R,'ta',[[-.2,.02],[.16,.34],[1.3,-.18],[1.56,-.4],[-.24,-.42]],.78,a,[0,0,0],{sisi:1,b:.09,f});rjK(R,'tb',[[1.18,-.12],[1.5,-.2],[2.16,-.5],[2.1,-.56],[.9,-.56],[1.0,-.34]],.94,k2,[0,0,0],{sisi:1,b:.07,f});rjK(R,'tc',[[-.3,-.28],[1.1,-.36],[1.4,-.56],[-.34,-.56]],1.0,k,[0,0,0],{sisi:1,b:.05,f});
+   R.di([0,.13,.72],[.45,0,0],1,q=>{q.ta(pelat(.2,.05,.8,.02),k,[0,.02,0]);q.ta(pelat(.1,.05,.6,.02),F1,[0,.04,0],[0,0,0],1,L)});
+   rjK(R,'td',[[-.2,.0],[-.66,-.1],[-.92,-.54],[-.16,-.55]],.66,k2,[0,0,0],{sisi:1,b:.07});[-1,1].forEach(q=>rjK(R,'te',[[-.34,.3],[.1,.34],[.26,-.1],[.02,-.44],[-.4,-.3]],.12,a,[q*.5,.06,-.06],{sisi:1,b:.05}))})})}
+
+/* ---------- lengan: bahu, lengan atas ramping, lengan bawah kotak, perisai runcing di kiri ---------- */
+function rjLengan(par,r,M,P,x,y,z,sk=1,bahu=1){const{a,a2,c,d,k,k2}=P,A=n=>'wr-raja-r-'+n,L=LGM,[F,F1,F2]=RF;
+ [-1,1].forEach((s,i)=>{const lb=grup(par,s*x,y,z);lb.scale.setScalar(sk);r.lb.push(lb);
+  if(bahu){const bh=grup(par,s*x,y,z);bh.scale.setScalar(sk);r.bh.push(bh);kerG(bh,A('bh'+s),M,R=>R.di([0,.1,0],[0,0,s*.16],1,q=>{// kotak bahu miring: atas putih, muka gelap berbingkai merah
+   const T=kulW(q,'Jbh'+s,srfT([[-.42,.42,.4,-.34,5],[-.2,.62,.56,-.46,5],[.7,.72,.66,-.4,5],[1.5,.6,.7,-.1,5],[1.72,.44,.62,.1,5]],{ax:'x',s,lurus:1,pv:1/20}),a,1,20,{tj:.9});
+   [-1,1].forEach(t=>{rjK(q,'bm'+s,cerR([[.0,.14],[1.3,.4],[1.42,.16],[.9,-.26],[.06,-.3]],s),.1,k,[0,0,t*.7],{b:.03});rjK(q,'bn'+s,cerR([[.16,.02],[1.16,.24],[1.22,.12],[.82,-.17],[.2,-.2]],s),.1,0x4a4238,[0,0,t*.75],{b:.03});gar(q,T,[[.12,t>0?.17:.83],[.5,t>0?.15:.85],[.93,t>0?.14:.86]],.1,d,{w1:.08})});
+   q.ta(pelat(.09,.5,.8,.03),d,[s*1.66,.34,0],[0,0,-s*.2]);sekat(q,T,[[[.4,-.12],[.4,.12]]]);R.ta(cylG(.3,.3,.4,16),F2,[-s*.38,0,0],WSX,1,L)}))}
+  kerG(lb,A('lb'+s),M,R=>{R.ta(sphG(.3,16,12),F,[0,0,0],[0,0,0],1,L);R.ta(cylG(.17,.17,1.2,14),F2,[0,-.6,0],[0,0,0],1,L);rjT(R,'la',[[-.2,.24,.26,-.26,3.4],[-.34,.32,.34,-.34,3.6],[-.86,.3,.32,-.32,3.6],[-1.0,.2,.22,-.22,3.4]],a);R.ta(pelat(.3,.1,.05,.02),k,[0,-.6,.33]);R.ta(pelat(.05,.5,.34,.02),a2,[s*.31,-.62,0]);sendiR(R,0,-1.18,0,.23,.5)});
+  const sk_=grup(lb,0,-1.18,0);r.sk.push(sk_);
+  kerG(sk_,A('sk'+s),M,R=>{R.ta(cylG(.16,.17,1.3,14),F2,[0,-.6,0],[0,0,0],1,L);const T=rjT(R,'lc'+s,[[.1,.2,.2,-.34,3.6],[-.2,.36,.36,-.42,3.8],[-.9,.42,.42,-.42,4],[-1.24,.36,.36,-.36,4]],a);sekat(R,T,[[[.45,-.4],[.45,.4]]]);gar(R,T,[[.72,.02],[.72,.2]],.09,d);gar(R,T,[[.72,.98],[.72,.8]],.09,d);rjK(R,'ld',[[-.36,.36],[.2,.2],[.36,-.4],[.26,-1.1],[-.3,-1.1],[-.44,-.3]],.1,a2,[s*.4,0,0],{sisi:1,b:.04});R.ta(pelat(.66,.08,.7,.03),k,[0,-1.26,0]);
+   badanZ(R,'wfs',[[-1.2,.19,.2,-.2,.35],[-1.32,.27,.3,-.25,.3],[-1.62,.27,.34,-.24,.3],[-1.76,.2,.26,-.17,.35]],k2,[0,0,0],{hl:0,b:.05});[-.2,-.07,.07,.2].forEach(X=>badanZ(R,'wfj',[[-1.4,.055,.36,.1,.3],[-1.52,.062,.42,.1,.3],[-1.64,.06,.4,.05,.3],[-1.78,.05,.27,-.08,.35]],F,[X*.94,0,0],{g:-.7,hl:0,b:.02}));rjK(R,'le',[[-.24,-1.22],[.26,-1.22],[.3,-1.5],[.0,-1.64],[-.26,-1.48]],.12,a,[s*.29,0,0],{sisi:1,b:.04});
+   if(i){// perisai runcing dengan lambang dan ujung merah
+    R.di([.62,-.75,0],[0,0,.08],1,q=>{rjK(q,'pr',[[-.3,1.3],[.12,1.42],[.6,.5],[.66,-.6],[.1,-2.4],[-.5,-.7],[-.56,.5]],.16,a,[0,0,0],{sisi:1,b:.06});rjK(q,'ps',[[-.26,-1.14],[.4,-1.14],[.1,-2.44]],.18,d,[0,0,0],{sisi:1,b:.05});q.ta(pelat(.05,2.2,.06,.02),k,[.1,.1,0]);[[.36,d,.09],[.27,0xffffff,.1],[.2,d,.11]].forEach(([e,w,X])=>q.ta(cylG(e,e,.04,6),w,[X,.5,0],WSX));q.ta(pelat(.3,.4,.3,.05),F2,[-.2,-.1,0],[0,0,0],1,L)})}})});
+ r.sj=grup(r.sk[1],0,-1.46,.08);kerG(r.sj,A('sj'),M,R=>R.di([0,0,0],[1.35,0,0],1,q=>{const w=0xff4fa8;q.ta(cylG(.09,.1,.9,12),F,[0,-.05,0],[0,0,0],1,L);[-.4,-.1,.2].forEach(Y=>q.ta(cylG(.12,.12,.06,12),d,[0,Y,0]));rjK(q,'sj',[[-.12,.34],[.12,.34],[.16,.6],[.08,.78],[-.08,.78],[-.16,.6]],.24,k2,[0,0,0],{b:.05});q.ta(gget('wrsj',()=>lemR('wrsj_',[[-.1,.7],[.1,.7],[.13,2.4],[0,5.4],[-.13,2.4]],.14,.05).clone()),(X,Y,Z)=>[...campur(hexC(w),[1,.95,.97],Math.abs(Z)>.04?.8:.2),1])}));
+ r.sn=grup(r.sk[0],0,-1.44,.16);kerG(r.sn,A('sn'),M,R=>rjSenapan(R,[0,.14,.55],1.14,P))}
+
+/* ---------- wujud berkaki: badan pesawat, kaki mesin turun ke bawah, lengan keluar ---------- */
+function wrRajaG(P){const g=new THREE.Group(),r={jenis:'gerwalk',nc:[],sy:[],sb:[],sr:[],kb:[],rd:[],ph:[],lt:[],tp:[],lb:[],sk:[],bh:[]},M=WRM();GL_=P.gm;RF=P.rk;const td=r.td=grup(g,0,0,0);rjBadan(td,r,M,P,1);
+ rjKaki(td,r,M,P,1.5,-.55,-1.5,RJK);rjLengan(td,r,M,P,1.75,-.75,1.5,RJK*.92,0);r.tinggi=7.2;RF=[GEL,PRK,GEL2];return{g,r}}
+
+/* ---------- wujud robot ---------- */
+function wrRajaR(P){const g=new THREE.Group(),r={jenis:'manusia',pg0:6.12,ph:[],lt:[],tp:[],lb:[],sk:[],bh:[],sy:[],sb:[]},M=WRM(),{a,a2,c,d,k,k2,gl}=P,A=n=>'wr-raja-r-'+n,L=LGM;GL_=P.gm;RF=P.rk;const[F,F1,F2]=RF,kp=rjK,tb=rjT,cr=cerR;
+ const pg=r.pg=grup(g,0,r.pg0,0);
+ kerG(pg,A('pg'),M,R=>{badanZ(R,'wpg',[[.62,.42,.36,-.36],[.1,.6,.44,-.42],[-.4,.34,.3,-.3]],F2,[0,0,0],{g:-.8,hl:0});R.ta(cylG(.2,.2,1.7,16),F,[0,-.1,0],WSX,1,L);
+  // pelat tengah panjang (hidung pesawat) dengan sapuan merah
+  kp(R,'ga',[[-.42,.62],[.42,.62],[.5,.1],[.36,-.9],[.16,-1.3],[-.16,-1.3],[-.36,-.9],[-.5,.1]],.4,a,[0,0,.54],{b:.12});[-1,1].forEach(s=>{kp(R,'gb'+s,cr([[.02,.16],[.4,.5],[.4,.3],[.1,-.04],[.02,-.02]],s),.1,d,[0,0,.74],{b:.03});
+   // pelat pinggul segitiga bertitik merah
+   R.di([s*.72,.5,.34],[-.12,s*.42,s*.1],1,q=>{kp(q,'gc'+s,cr([[-.2,.28],[.38,.3],[.52,-.1],[.26,-.74],[-.14,-.4]],s),.2,a,[0,0,0],{b:.07});q.ta(cylG(.11,.11,.06,14),0xffffff,[s*.12,.0,.1],WHP);q.ta(cylG(.08,.08,.08,14),d,[s*.12,.0,.1],WHP)});
+   R.di([s*.98,.5,-.12],[.04,0,s*.2],1,q=>{kp(q,'gd',[[-.34,.16],[.34,.2],[.42,-.4],[.16,-1.1],[-.22,-1.0],[-.44,-.3]],.18,a,[0,0,0],{sisi:1,b:.07});q.ta(pelat(.06,.1,.4,.02),d,[s*.1,-.1,0])});
+   // ekor panjang bertepi merah di belakang paha
+   R.di([s*.5,.4,-.46],[.24,s*.3,s*.16],1,q=>{kp(q,'ge'+s,cr([[-.2,.1],[.34,.14],[.46,-.9],[.26,-3.4],[-.14,-1.6]],s),.14,a,[0,0,0],{b:.05});kp(q,'gf'+s,cr([[.4,-1.2],[.48,-1.0],[.28,-3.5],[.1,-2.6]],s),.18,d,[0,0,0],{b:.03});kp(q,'gg'+s,cr([[.0,-.4],[.26,-.4],[.3,-1.5],[.08,-1.6]],s),.18,k,[0,0,0],{b:.03})})});
+  R.ta(pelat(.3,.1,.08,.03),k,[0,-.84,.74])});
+ /* == badan == */
+ const td=r.td=grup(pg,0,.62,0);
+ kerG(td,A('td'),M,R=>{tb(R,'wa',[[-.1,.42,.36,-.34,3],[.4,.46,.4,-.38,3],[1.0,.56,.4,-.44,3]],k);[.14,.4,.66].forEach(y=>R.ta(pelat(.84-(.66-y)*.3,.1,.84,.05),F,[0,y,0],[0,0,0],1,L));[-1,1].forEach(s=>{pisR(R,[s*.34,-.1,.28],[s*.5,.9,.3],.08);kp(R,'wb'+s,cr([[.24,.0],[.62,.12],[.72,.66],[.4,.8]],s),.4,a2,[0,0,.1],{b:.08})});
+  tb(R,'da',[[.8,.42,.34,-.44,3],[1.3,.9,.5,-.6,3.2],[1.9,1.16,.56,-.64,3.2],[2.3,1.0,.4,-.56,3],[2.5,.6,.2,-.4,3]],k2);
+  [-1,1].forEach(s=>{const f=(x,y,z)=>[x,y,z-.2*x*x*(z>0?1:.3)-.24*halus(2.0,2.5,y)];
+   // pelat dada atas lebar dengan garis merah
+   kp(R,'db'+s,cr([[.2,2.52],[.86,2.5],[1.36,2.26],[1.42,1.98],[1.06,2.02],[.36,2.06],[.24,2.2]],s),.66,a,[0,0,.56],{b:.12,f});kp(R,'dc'+s,cr([[.52,2.46],[.72,2.44],[.56,2.06],[.4,2.08]],s),.66,d,[0,0,.59],{b:.1,f});kp(R,'dd'+s,cr([[.86,2.32],[1.24,2.18],[1.24,2.11],[.84,2.22]],s),.66,d,[0,0,.585],{b:.1,f});
+   // lubang udara gelap berbingkai emas tipis
+   kp(R,'de'+s,cr([[.36,2.06],[1.38,2.0],[1.32,1.44],[.98,1.24],[.48,1.32]],s),.62,a,[0,0,.5],{b:.08,f});kp(R,'df'+s,cr([[.42,2.0],[1.3,1.93],[1.24,1.47],[.96,1.31],[.52,1.39]],s),.62,0x7a6236,[0,0,.535],{b:.05,f,g:-.4});kp(R,'dg'+s,cr([[.45,1.96],[1.26,1.9],[1.2,1.5],[.95,1.35],[.55,1.42]],s),.62,0x14161b,[0,0,.55],{b:.05,f,g:-.6});[1.78,1.64,1.5].forEach((y,j)=>R.di([s*(.84-j*.02),y,.72],[0,s*.33,-s*.04],1,q=>q.ta(pelat(.62-j*.08,.04,.05,.01),0x5e5138,[0,0,0])));
+   kp(R,'dh'+s,cr([[.7,1.24],[1.1,1.34],[1.0,1.08],[.74,1.04]],s),.4,d,[0,0,.42],{b:.05,f});R.ta(pelat(.24,.09,.1,.02),0xffc93a,[s*.76,1.24,.62],[0,s*.3,s*.1],1,{g:.5});
+   kp(R,'di'+s,cr([[.98,1.3],[1.34,1.5],[1.36,2.0],[1.1,1.9]],s),.7,a,[0,0,.1],{b:.08});R.ta(cylG(.25,.25,.7,16),F2,[s*1.3,2.02,0],WSX,1,L);R.ta(new THREE.TorusGeometry(.28,.05,8,20),F1,[s*1.36,2.02,0],[0,Math.PI/2,0],1,L);
+   // mesin di punggung
+   tb(R,'rn'+s,[[.7,.28,-.5,-.96,3.4,.56],[1.2,.4,-.5,-1.26,3.4,.6],[2.2,.42,-.5,-1.3,3.4,.62],[2.75,.26,-.5,-.94,3.4,.6]],a,{s});R.ta(pelat(.5,.7,.06,.03),k,[s*.6,1.8,-1.3]);R.ta(pelat(.2,.4,.08,.03),0x6c7481,[s*.6,1.85,-1.32]);nosel(R,s*.6,.9,-1.12,.25,.4)});
+  // blok kokpit di tengah dada: hidung putih, panel gelap, meruncing ke perut
+  kp(R,'ha',[[-.34,2.42],[.34,2.42],[.44,2.0],[.36,1.2],[.16,.62],[-.16,.62],[-.36,1.2],[-.44,2.0]],.5,a,[0,0,.78],{b:.13,f:(x,y,z)=>[x,y,z+.16*halus(2.4,1.8,y)-.2*halus(1.4,.6,y)]});kp(R,'hb',[[-.22,2.1],[.22,2.1],[.27,1.9],[.2,1.5],[0,1.36],[-.2,1.5],[-.27,1.9]],.12,k,[0,0,1.14],{b:.03});kp(R,'hc',[[-.13,2.0],[.13,2.0],[.15,1.84],[.0,1.72],[-.15,1.84]],.1,0x5b3fa8,[0,0,1.18],{b:.03,g:.2});[-1,1].forEach(s=>kp(R,'hd'+s,cr([[.38,1.5],[.4,1.24],[.18,.66],[.14,.76],[.3,1.28]],s),.14,d,[0,0,.98],{b:.03}));
+  kp(R,'he',[[-.24,.5],[.24,.5],[.3,1.4],[.18,2.4],[-.18,2.4],[-.3,1.4]],.3,k2,[0,0,-.86],{b:.08});R.ta(cylG(.14,.14,.06,16),d,[0,1.7,-1.03],WHP);R.ta(cylG(.17,.22,.5,14),F,[0,2.6,.02],[0,0,0],1,L);
+  // sirip kecil menjulang di belakang bahu
+  [-1,1].forEach(s=>R.di([s*.86,2.5,-.86],[-.32,0,-s*.42],1,q=>{kp(q,'sr'+s,cr([[-.28,-.5],[.34,-.4],[.36,.5],[.1,2.3],[-.24,.6]],s),.14,a,[0,0,0],{b:.05});kp(q,'ss'+s,cr([[-.1,.1],[.14,.1],[.14,.7],[.02,1.3],[-.08,.7]],s),.18,k,[0,0,0],{b:.03});kp(q,'st'+s,cr([[-.02,1.6],[.18,1.5],[.1,2.34]],s),.17,d,[0,0,0],{b:.03})}))});
+ /* == kepala kecil berhelm: kaca hijau, garis merah, dua antena == */
+ r.kp=grup(td,0,2.74,.08);kerG(r.kp,A('kp'),M,R=>{R.ta(cylG(.16,.2,.34,12),F2,[0,.02,0],[0,0,0],1,L);
+  kulW(R,'Jka',srfT([[.16,.22,.2,-.24,2.4],[.36,.35,.34,-.4,2.3],[.64,.38,.42,-.48,2.2],[.88,.31,.34,-.44,2.2],[1.04,.16,.14,-.3,2],[1.09,.03,.0,-.14,2]],{ax:'y'}),a,3,24,{tj:.4});
+  kp(R,'kb',[[-.22,.4],[.22,.4],[.24,.2],[.12,-.04],[-.12,-.04],[-.24,.2]],.2,a,[0,.12,.32],{b:.06,f:(x,y,z)=>[x,y,z-.6*Math.abs(x)]});kp(R,'kc',[[-.32,.74],[.32,.74],[.35,.56],[.14,.42],[-.14,.42],[-.35,.56]],.2,k,[0,0,.34],{b:.03,f:(x,y,z)=>[x,y,z-.45*x*x-.2*Math.abs(x)]});kp(R,'kd',[[-.27,.7],[.27,.7],[.3,.58],[.1,.47],[-.1,.47],[-.3,.58]],.2,gl,[0,0,.37],{g:.85,b:.03,f:(x,y,z)=>[x,y,z-.45*x*x-.2*Math.abs(x)]});
+  kp(R,'ke',[[-.07,.76],[.07,.76],[.1,1.02],[0,1.16],[-.1,1.02]],.2,d,[0,0,.33],{b:.05,f:(x,y,z)=>[x,y,z-1.1*halus(.8,1.2,y)*.3]});R.ta(pelat(.1,.1,.6,.04),d,[0,1.08,-.08],[-.12,0,0]);R.ta(pelat(.05,.05,.04,.01),0xffd27a,[0,.9,.44],[0,0,0],1,{g:.8});
+  [-1,1].forEach(s=>{R.ta(cylG(.13,.13,.12,14),0xff9a3a,[s*.4,.6,-.06],WSX,1,{g:.3});kp(R,'kf'+s,[[-.26,.24],[.2,.34],[.24,.6],[-.02,.86],[-.4,.98],[-.3,.6]],.1,a,[s*.39,0,.0],{sisi:1,b:.035});R.ta(pelat(.03,.06,.3,.01),d,[s*.45,.4,.08]);R.di([s*.36,.8,-.02],[-.1,0,-s*.3],1,q=>{q.ta(coneG(.05,1.9,8),a,[0,.95,0]);q.ta(cylG(.07,.09,.24,10),k,[0,.02,0])})})});
+ rjLengan(td,r,M,P,1.72,2.04,0);rjKaki(pg,r,M,P,.72,-.1,0);
+ /* == sayap terlipat menggantung di punggung == */
+ [-1,1].forEach(s=>{const sy=grup(td,s*.98,2.1,-1.2);r.sy.push(sy);const sb=grup(sy,s*.1,-.2,-.16);r.sb.push(sb);
+  kerG(sy,A('sy'+s),M,R=>{R.ta(cylG(.22,.22,.6,14),F2,[0,0,0],WSX,1,L);R.di([s*.42,0,-.1],[.2,-s*.5,s*.2],1,q=>{const F_=kulW(q,'jrs'+s,srfS([{L:[.62,.5,0],T:[-.42,.6,0],t:.14},{L:[.76,-.6,0],T:[-.5,-.5,0],t:.15},{L:[.62,-2.8,0],T:[-.34,-2.9,0],t:.1},{L:[.3,-5.1,0],T:[.02,-5.3,0],t:.03}],{s}),a,2,8,{vs:VSS,tj:.8});[0,1].forEach(o=>{const v=e=>o?1-e:e;lap(q,F_,[[.1,v(.4)],[.1,v(.49)],[.97,v(.49)],[.97,v(.4)]],k,{n:7,m:3});gar(q,F_,[[.05,v(.05)],[.5,v(.06)],[.97,v(.1)]],.13,d,{w1:.07,k:6});gar(q,F_,[[.1,v(.25)],[.92,v(.27)]],.06,d);lap(q,F_,[[.9,v(.03)],[.9,v(.48)],[.995,v(.48)],[.995,v(.03)]],d,{n:2});lambR(q,F_,.42,v(.24),.06,.12);sekat(q,F_,[[[.3,v(.05)],[.3,v(.39)]],[[.66,v(.05)],[.66,v(.39)]]])})})});
+  kerG(sb,A('sb'+s),M,R=>R.di([-s*.1,-.3,-.1],[.3,-s*.2,s*.08],1,q=>{kp(q,'sb'+s,cr([[-.24,.4],[.24,.4],[.34,-.8],[.16,-2.6],[-.16,-1.0]],s),.12,a2,[0,0,0],{b:.04});kp(q,'sc'+s,cr([[.22,-1.4],[.3,-1.2],[.16,-2.66],[.08,-2.2]],s),.15,d,[0,0,0],{b:.03})}))});
+ r.bh.forEach((h,i)=>h.updateMatrix=function(){const l=r.lb[i];this.rotation.set(l.rotation.x*.2,l.rotation.y*.2,l.rotation.z*.3);THREE.Object3D.prototype.updateMatrix.call(this)});
+ RF=[GEL,PRK,GEL2];return{g,r}}
 
 /* =====================================================================
    MODEL MONSTER v2.0 — bentuk semua monster & boss (alatnya di e_model.js)
@@ -16413,16 +16574,19 @@ Object.assign(__ki,{KN_,KNB,KNK,KNT,kiKemudi,kiLepasKemudi,kiKamG,kiMasuk,kiLaya
    Bentuknya di e_model_wira.js.
    ===================================================================== */
 const WIF={// sifat tiap jenis wujud: laju, belok, naik, jarak kamera, tinggi titik pandang
- pesawat:{v:66,b:1.75,n:26,k:1.5,cj:44,cy:9},robot:{v:32,b:5,n:19,k:3.2,cj:56,cy:18}};
+ pesawat:{v:66,b:1.75,n:26,k:1.5,cj:44,cy:9},robot:{v:32,b:5,n:19,k:3.2,cj:56,cy:18},
+ gerwalk:{v:46,b:3.4,n:23,k:2.3,cj:52,cy:12}};// pesawat berkaki dan berlengan: di antara keduanya
 const WIK=[
  {id:'orion',n:'ORION RAVEN X',kd:'ORX-01',dek:[0,50],w:0x5cc8ff,ph:0x38b0ff,mr:'Meriam Sinar',pd:'Pedang Laser',F:[{j:'pesawat',s:2,buat:()=>wrOrionP(WRP.orion)},{j:'robot',s:2.68,buat:()=>wrRobot(WRP.orion,'orion')}]},
- {id:'vanguard',n:'VANGUARD X9',kd:'VX-09',dek:[0,8],w:0x7fd4ff,ph:0xffa033,mr:'Meriam Plasma',pd:'Pedang Sinar',F:[{j:'pesawat',s:2,buat:()=>wrVanguardP(WRP.vanguard)},{j:'robot',s:2.35,buat:()=>wrRobot(WRP.vanguard,'vanguard')}]}];
+ {id:'vanguard',n:'VANGUARD X9',kd:'VX-09',dek:[0,8],w:0x7fd4ff,ph:0xffa033,mr:'Meriam Plasma',pd:'Pedang Sinar',F:[{j:'pesawat',s:2,buat:()=>wrVanguardP(WRP.vanguard)},{j:'robot',s:2.35,buat:()=>wrRobot(WRP.vanguard,'vanguard')}]},
+ // u = ukuran dibanding dua unit di atas
+ {id:'rajawali',n:'RAJAWALI X3',kd:'RJX-03',dek:[0,-34],u:.74,h:21,w:0xffc46a,ph:0xff9a2e,mr:'Senapan Panjang',pd:'Pedang Sinar',F:[{j:'pesawat',s:1.6,buat:()=>wrRajaP(WRP.rajawali)},{j:'gerwalk',s:1.6,buat:()=>wrRajaG(WRP.rajawali)},{j:'robot',s:2,buat:()=>wrRajaR(WRP.rajawali)}]}];
 const WI={on:null,U:[],B:[],auto:0,tk:{},cd:{},sasar:null,hud:0,n:0,lama:0},_wv=new THREE.Vector3(),_ww=new THREE.Vector3(),_wd=new THREE.Vector3(),_wo=new THREE.Object3D(),_wc=new THREE.Color();
-const wiF=o=>o.K.F[o.md],wiS=o=>WIF[wiF(o).j],WITF=1.7;
+const wiF=o=>o.K.F[o.md],wiS=o=>WIF[wiF(o).j],WITF=1.7,wiU_=o=>o.K.u||1,wiTg=o=>({pesawat:5,gerwalk:12}[wiF(o).j]||16)*wiU_(o);// tinggi tengah badan
 
 /* ---------- unit: akar g (y 0 = alas), tiap wujud punya poros sendiri supaya bisa menukik dan miring ---------- */
 function wiBuat(K){const g=new THREE.Group();g.userData.nc=true;return{K:Object.assign({h:29,w:[0,0,0,K.w]},K),g,F:[],md:0,ps:{},jl:0,fs:0}}
-function wiWujud(o,md){if(o.F[md])return o.F[md];const f=o.K.F[md],m=f.buat(),pv=new THREE.Group(),y=f.j==='pesawat'?m.r.tinggi*f.s:14;pv.position.y=y;m.g.scale.setScalar(f.s);m.g.position.y=f.j==='pesawat'?0:-14;pv.add(m.g);pv.visible=false;o.g.add(pv);pv.traverse(q=>{q.userData.nc=true;if(q.isMesh)q.castShadow=!GFX.r});if(m.r.sj)m.r.sj.visible=false;
+function wiWujud(o,md){if(o.F[md])return o.F[md];const f=o.K.F[md],m=f.buat(),pv=new THREE.Group(),rb=f.j==='robot',y=rb?14*(o.K.u||1):m.r.tinggi*f.s;pv.position.y=y;m.g.scale.setScalar(f.s);m.g.position.y=rb?-y:0;pv.add(m.g);pv.visible=false;o.g.add(pv);pv.traverse(q=>{q.userData.nc=true;if(q.isMesh)q.castShadow=!GFX.r});if(m.r.sj)m.r.sj.visible=false;
  return o.F[md]={g:pv,m:m.g,r:m.r,j:f.j,y,jo:{g:o.g,r:m.r,K:o.K}}}
 // jetRobot melewati benda yang punya md/tf (wujud NAGA), jadi tiap wujud di sini memakai wakilnya sendiri
 const wiJet=(o,d,...v)=>{if(!o.tf)jetRobot(o.F[o.md].jo,d,...v)};
@@ -16432,14 +16596,17 @@ function wiRinci(o,dekat){const f=o.F[o.md];if(!f||o.tf)return;let n=0;f.g.trave
 
 /* ---------- berubah wujud: tiap bagian meluncur ke bagian yang sesuai pada wujud tujuan ---------- */
 const wiBagian=r=>{const L=[],P=(n,s)=>n&&L.push([n,s]),D=(k,s)=>(r[k]||[]).forEach((n,i)=>P(n,s+i));if(r.jenis==='pesawat'){P(r.td,'badan');D('nc','bahu');D('sy','sayap');D('sb','bilah');D('kb','paha');D('sr','betis');(r.rd||[]).forEach(n=>P(n,'badan'))}
+ else if(r.jenis==='gerwalk'){P(r.td,'badan');D('nc','bahu');D('sy','sayap');D('sb','bilah');D('sr','betis');D('ph','paha');D('lt','betis');D('tp','betis');D('lb','lengan');D('sk','lengan');P(r.sn,'lengan0')}
  else{P(r.td,'badan');P(r.pg,'badan');P(r.kp,'badan');D('bh','bahu');D('lb','bahu');D('sk','bahu');D('sy','sayap');D('sb','bilah');D('ph','paha');D('lt','betis');D('tp','betis');P(r.sn,'bahu0')}return L};
+const wiGerak=(a,b,n)=>[a,b].some(r=>['ph','lt','tp','lb','sk','rd'].some(k=>(r[k]||[]).includes(n))||r.sn===n);
 const wiUrai=m=>{const p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3();m.decompose(p,q,s);return{p,q,s}};
 function wiUbah(o,md,cepat){if(o.tf)wiUbahUsai(o);if(o.md===md)return;const A=wiWujud(o,o.md),B=wiWujud(o,md);if(cepat){wiPasang(o,md);return}
- [A,B].forEach(f=>{if(f.jo.jet_)f.jo.jet_.k=0;f.g.visible=true;f.g.rotation.set(0,0,0)});if(B.r.jenis!=='pesawat')wrPose(o,B,{ud:1},0,1);o.g.updateMatrixWorld(true);const inv=o.g.matrixWorld.clone().invert(),rel=n=>new THREE.Matrix4().multiplyMatrices(inv,n.matrixWorld),G=new THREE.Group(),L=[];G.userData.nc=true;
+ [A,B].forEach(f=>{if(f.jo.jet_)f.jo.jet_.k=0;f.g.visible=true;f.g.rotation.set(0,0,0)});if(B.j==='robot')wrPose(o,B,{ud:1},0,1);else if(B.j==='gerwalk')wrPoseG(o,B,{ud:1},0,1);const mirip=A.j!=='robot'&&B.j!=='robot';// pesawat dan wujud berkaki berbagi badan: badannya diam, hanya kaki dan lengan yang bergerak
+ o.g.updateMatrixWorld(true);const inv=o.g.matrixWorld.clone().invert(),rel=n=>new THREE.Matrix4().multiplyMatrices(inv,n.matrixWorld),G=new THREE.Group(),L=[];G.userData.nc=true;
  const a=wiBagian(A.r),b=wiBagian(B.r),cari=(T,s)=>(T.find(q=>q[1]===s)||T.find(q=>q[1]==='badan'))[0];
- [[a,b,0],[b,a,1]].forEach(([S,T,arah])=>S.forEach(([n,s],i)=>{const tuju=wiUrai(rel(cari(T,s))),tunda={badan:.12,bahu:.26,sayap:.06,bilah:.1,paha:.2,betis:.3}[s.replace(/\d$/,'')];n.children.forEach(m=>{if(!m.isMesh)return;const c=new THREE.Mesh(m.geometry,m.material),p=wiUrai(rel(m)),q={p:tuju.p,q:tuju.q,s:p.s.clone().multiplyScalar(.45)};c.castShadow=m.castShadow;c.userData.nc=true;G.add(c);L.push({c,a:p,b:q,arah,tunda})})}));
+ [[a,b,0],[b,a,1]].forEach(([S,T,arah])=>S.forEach(([n,s],i)=>{const tuju=wiUrai(rel(cari(T,s))),diam=mirip&&!wiGerak(A.r,B.r,n),tunda={badan:.12,bahu:.26,sayap:.06,bilah:.1,paha:.2,betis:.3,lengan:.22}[s.replace(/\d$/,'')];n.children.forEach(m=>{if(!m.isMesh)return;const c=new THREE.Mesh(m.geometry,m.material),p=wiUrai(rel(m)),q={p:tuju.p,q:tuju.q,s:p.s.clone().multiplyScalar(diam?1:.45)};c.castShadow=m.castShadow;c.userData.nc=true;G.add(c);if(diam)q.p=p.p.clone(),q.q=p.q.clone();L.push({c,a:p,b:q,arah,tunda:diam?.1:tunda,diam})})}));
  A.g.visible=B.g.visible=false;o.g.add(G);o.tf={t:0,G,L,ke:md,e:0};wiUbahPose(o)}
-function wiUbahPose(o){const u=o.tf.t/WITF;o.tf.L.forEach(q=>{const v=jepit((u-q.tunda*.75)/.62,0,1),e=v*v*v*(v*(6*v-15)+10),k=q.arah?1-e:e,l=k<.5;q.c.visible=l;if(!l)return;const m=Math.sin(e*Math.PI);q.c.position.lerpVectors(q.a.p,q.b.p,k);q.c.position.x*=1+.24*m;q.c.position.y+=m*1.4;q.c.quaternion.copy(q.a.q).slerp(q.b.q,k);q.c.scale.lerpVectors(q.a.s,q.b.s,k)})}
+function wiUbahPose(o){const u=o.tf.t/WITF;o.tf.L.forEach(q=>{const v=jepit((u-q.tunda*.75)/.62,0,1),e=v*v*v*(v*(6*v-15)+10),k=q.arah?1-e:e,l=k<.5;q.c.visible=l;if(!l)return;const m=q.diam?0:Math.sin(e*Math.PI);q.c.position.lerpVectors(q.a.p,q.b.p,k);q.c.position.x*=1+.24*m;q.c.position.y+=m*1.4;q.c.quaternion.copy(q.a.q).slerp(q.b.q,k);q.c.scale.lerpVectors(q.a.s,q.b.s,k)})}
 function wiUbahUsai(o){const T=o.tf;if(!T)return;o.g.remove(T.G);o.tf=null;wiPasang(o,T.ke)}
 function wiUbahTick(o,dt){const T=o.tf;if(!T)return;T.t+=dt;const p=o.g.position,u=T.t/WITF;if(Math.random()<dt*(GFX.r?14:50)){const a=Math.random()*6.283,r=5+Math.random()*5;ptk(p.x+Math.cos(a)*r,p.y+3+u*22,p.z+Math.sin(a)*r,{c:0xffffff,c1:o.K.ph,v:[Math.cos(a)*9,3+Math.random()*7,Math.sin(a)*9],t:.55,s:1.7,s1:.2})}
  [.34,.55,.82].forEach((m,i)=>{if(u>m&&!(T.e&1<<i)){T.e|=1<<i;if(o.dekat!==false)bunyi('pukul',{v:.4+i*.12,r:1.4-i*.35})}});if(T.t>=WITF)wiUbahUsai(o);else wiUbahPose(o)}
@@ -16456,8 +16623,14 @@ function wrPose(o,F,s,dt,paksa){const r=F.r,g=o.ps,k=(v,n,c=7)=>g[n]=paksa||g[n]
   r.lb[i].rotation.set(x,y,e*z);r.sk[i].rotation.set(q,0,-e*.18*(1-tb*(1-i)));
   r.sy[i].rotation.set(.12*lj+nf*.012,e*(.1*ud),e*(.05+.34*ud+.04*nf+.1*tb+.2*hb));r.sb[i].rotation.set(-.05*ud,0,e*(.16*ud+.02*nf))});
  r.sj.visible=te>=0;if(te>=0)r.sj.scale.set(1,Math.min(1,te*7,(1-te)*6)+.02,1)}
+// wujud berkaki: lutut menekuk ke belakang, badan tetap seperti pesawat
+function wrPoseG(o,F,s,dt,paksa){const r=F.r,g=o.ps,k=(v,n,c=7)=>g[n]=paksa||g[n]===undefined?v:g[n]+(v-g[n])*Math.min(1,dt*c),S=Math.sin,C=Math.cos,ud=k(s.ud||0,'ud',5),dr=1-ud,j=k(s.jalan||0,'j',7)*dr,f=(s.fase||0)*6.283,tb=k(s.tb?1:0,'tb',11),jg=k(s.jaga?1:0,'jg',9),lj=k(s.lari||0,'lj',4)*ud,w=(o.wk=(o.wk||0)+dt),nf=S(w*1.5),te=s.tebas>=0?s.tebas:-1,tk=te>=0?1-halus(.3,.5,te):0,sk=F.m.scale.y;let kaki=0;
+ [0,1].forEach(i=>{const e=i?1:-1,a=f+i*Math.PI,ay=Math.max(0,C(a));let p=.5-S(a)*.5*j-ay*.12*j,l=-.95-ay*.55*j;p=p*dr+(.42+i*.1+.75*lj+nf*.03)*ud;l=l*dr+(-.7-i*.08+.45*lj)*ud;const sb=.17-.08*j;r.ph[i].rotation.set(p,0,e*(sb*dr+.13*ud));r.lt[i].rotation.x=l;r.tp[i].rotation.set(-(p+l)*dr+(.5+.35*lj)*ud,0,-e*sb*dr);kaki=Math.max(kaki,(2.6*C(p)+2.92*C(p+l))*C(sb))});
+ F.g.position.y=F.y*ud+((kaki+.57)*RJK+.55)*sk*dr+(ud*nf*.2);
+ [0,1].forEach(i=>{const e=i?1:-1;let x=-.2+.35*lj-S(f+(1-i)*Math.PI)*.12*j,q=-.75,z=.34;if(!i){x+=(-.45-x)*tb;q+=(-.75-q)*tb}if(i&&jg){x+=(-1-x)*jg;q+=(-.7-q)*jg}if(i&&te>=0){x=-2.2*tk-.6*(1-tk);q=-.6*tk-.1;z=.6}r.lb[i].rotation.set(x,0,e*z);r.sk[i].rotation.set(q,0,-e*.16);if(!i)r.sn.rotation.x=-(x+q)-(s.tu||0)*tb-(s.angguk||0)});
+ r.sj.visible=te>=0;if(te>=0)r.sj.scale.set(1,Math.min(1,te*7,(1-te)*6)+.02,1)}
 function wiPose(o,s,dt){if(o.tf)return;const F=o.F[o.md];if(!F)return;const g=o.ps,k=(v,n,c)=>g[n]=g[n]===undefined?v:g[n]+(v-g[n])*Math.min(1,dt*c);F.g.rotation.set(k(s.angguk||0,'ag',4),0,k(s.miring||0,'mr',4),'YXZ');
- if(F.j!=='pesawat')return wrPose(o,F,s,dt);const r=F.r,b=k(s.ud?0:1,'rd',2.4);r.rd.forEach(n=>{n.visible=b>.04;n.scale.setScalar(Math.max(.05,b))});const w=o.wk=(o.wk||0)+dt;r.sy.forEach((n,i)=>{n.rotation.z=(i?1:-1)*(S_wi(w*2.1)*.012+.03*(s.ud?1:0))});F.g.position.y=F.y+(s.ud?Math.sin(w*1.3)*.25:0)}
+ if(F.j==='gerwalk')return wrPoseG(o,F,s,dt);if(F.j!=='pesawat')return wrPose(o,F,s,dt);const r=F.r,b=k(s.ud?0:1,'rd',2.4);r.rd.forEach(n=>{n.visible=b>.04;n.scale.setScalar(Math.max(.05,b))});const w=o.wk=(o.wk||0)+dt;r.sy.forEach((n,i)=>{n.rotation.z=(i?1:-1)*(S_wi(w*2.1)*.012+.03*(s.ud?1:0))});F.g.position.y=F.y+(s.ud?Math.sin(w*1.3)*.25:0)}
 const S_wi=Math.sin;
 
 /* ---------- letak: geladak atau dunia ---------- */
@@ -16480,7 +16653,7 @@ function wiTurun(paksa){const o=WI.on;if(!o)return;if(!o.tanah&&!paksa){if(WI.au
 const WIP=new THREE.InstancedMesh(SRI.geometry,SRI.material,96);WIP.setColorAt(0,_wc.set(0xffffff));WIP.count=0;WIP.frustumCulled=false;WIP.userData.nc=true;WIP.renderOrder=6;WIP.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(WIP);
 const WIM=[0,1].map(()=>{const s=new THREE.Mesh(tabungC(),cahayaM(0x63d2ff));s.visible=false;s.userData.nc=true;s.frustumCulled=false;s.renderOrder=6;scene.add(s);return s});
 const wiMusuh=()=>{const L=KI.raid?KI.E.filter(e=>!e.mati):[];if(KI.raid&&KI.induk&&!KI.induk.mati&&KI.induk.masuk)L.push(KI.induk);return L};
-const wiUlu=(o,i,v)=>{const F=o.F[o.md],r=F.r;o.g.updateMatrixWorld(true);if(F.j==='pesawat'){v.set((i%2?1:-1)*(o.K.id==='orion'?.17:.5),-.35,7.6);return r.td.localToWorld(v)}v.set(0,.0,4.3);return r.sn.localToWorld(v)};
+const wiUlu=(o,i,v)=>{const F=o.F[o.md],r=F.r;o.g.updateMatrixWorld(true);if(F.j==='pesawat'){if(o.K.id==='rajawali')v.set(0,-1.14,3.2);else v.set((i%2?1:-1)*(o.K.id==='orion'?.17:.5),-.35,7.6);return r.td.localToWorld(v)}v.set(0,.0,4.3);return r.sn.localToWorld(v)};
 const wiArah=(o,dari,v)=>{const e=WI.sasar;if(e)return v.set(e.x,e.y,e.z).addScaledVector(_wd.set(e.vx||0,e.vy||0,e.vz||0),dari.distanceTo(v)/340).sub(dari).normalize();const k=WI.angk;return v.set(Math.sin(WI.arah)*Math.cos(k),Math.sin(k),Math.cos(WI.arah)*Math.cos(k))};
 function wiPeluru(a,o){if(WI.B.length<96)WI.B.push(Object.assign({x:a.x,y:a.y,z:a.z,t:0,u:1.7},o))}
 function wiKena(q,v,e){if(q.lawan){const o=WI.on;if(!o)return;if(o.ps_>0){impactFX(v,0x7fe3ff,5);if(WI.per){WI.per.k=.6}return}o.hp-=q.k;o.kl=5;impactFX(v,0xff5ac0,4);bunyi('pukul',{v:.3,r:1.3});if(o.hp<=0&&WI.auto<2){o.hp=0;WI.auto=2;if(o.tf)wiUbahUsai(o);toast('⚠️ Zirah habis!','Unit pulang ke geladak untuk diperbaiki')}return}
@@ -16510,7 +16683,7 @@ function wiSenjata(o,dt,bisa){const T=WI.tk,C=WI.cd,rob=wiF(o).j!=='pesawat';for
 const wiSabet=(o,v)=>{const m=new THREE.Mesh(gget('wisbt',()=>new THREE.RingGeometry(9,15,40,1,-1.2,2.7)),addM(0xff5a7a,.95));m.position.copy(v).addScaledVector(_ww.set(Math.sin(o.h),0,Math.cos(o.h)),-6);m.rotation.set(-.95,0,0);m.rotation.order='YXZ';m.rotation.y=o.h;m.material.side=THREE.DoubleSide;m.userData.nc=true;fx(m,.32,(q,k)=>{q.scale.setScalar(.75+k*.6);q.material.opacity=(1-k)*.95})};
 
 /* ---------- mengemudi ---------- */
-const wiTitikH=[[0,0],[5,0],[-5,0],[0,6],[0,-6]],wiHalang=(o,x,z,y)=>wiTitikH.some(([a,b])=>nagaHalang(x+a,z+b,y+.5))||y<40&&x>-600&&hit(x,z,y+.5)||x<-600&&(nagaHalang(x,z,y+12)||wiF(o).j!=='pesawat'&&nagaHalang(x,z,y+24));
+const wiTitikH=[[0,0],[5,0],[-5,0],[0,6],[0,-6]],wiHalang=(o,x,z,y)=>wiTitikH.some(([a,b])=>nagaHalang(x+a,z+b,y+.5))||y<40&&x>-600&&hit(x,z,y+.5)||x<-600&&(nagaHalang(x,z,y+12)||wiF(o).j!=='pesawat'&&nagaHalang(x,z,y+24*wiU_(o)));
 const wiLaut=(x,z)=>x<-440&&z>-900&&x<ptGaris(z)-1,wiLantai=(o,x,z,y)=>{const f=groundAt(x,z,y+.6);return wiLaut(x,z)&&f<3&&!wiDiDek(x,z,f)?[PNTI.SL+3.5,true]:[f,false]};
 function wiKemudi(o,dt,bisa){const p=pl.position,S=wiS(o),rob=wiF(o).j!=='pesawat';o.x=p.x;o.y=p.y;o.z=p.z;/* kapal bisa memutar pemain di geladak */if(o.tanah&&!o.gerak)o.h=pl.rotation.y;
  let f=0,r=0,u=0;if(bisa&&!WI.auto){if(keys.KeyW||keys.ArrowUp)f++;if(keys.KeyS||keys.ArrowDown)f--;if(keys.KeyD||keys.ArrowRight)r++;if(keys.KeyA||keys.ArrowLeft)r--;f-=jy;r+=jx;if(keys.Space||WI.tk.naik)u++;if(keys.KeyC||WI.tk.turun)u--}
@@ -16532,7 +16705,7 @@ function wiKemudi(o,dt,bisa){const p=pl.position,S=wiS(o),rob=wiF(o).j!=='pesawa
  // zirah pulih saat tidak terkena tembakan
  o.kl=Math.max(0,(o.kl||0)-dt);if(!o.kl)o.hp=Math.min(100,o.hp+dt*(o.tanah?14:4));
  const sp=Math.hypot(o.vx,o.vz),sd=Math.sin(o.h),cd=Math.cos(o.h),mj=o.vx*sd+o.vz*cd,bh=beda(o.h,o.hl??o.h)/Math.max(dt,.001);o.hl=o.h;o.sp=sp;
- const jl=o.tanah?Math.min(1,sp/14):0;o.fs+=sp*dt/27;if(rob&&o.tanah&&jl>.3){const q=Math.floor(o.fs*2);if(q!==o.lk){o.lk=q;bunyi('pukul',{v:.5,r:.45});dustFX(o.x,o.z,6)}}
+ const jl=o.tanah?Math.min(1,sp/14):0;o.fs+=sp*dt/27/wiU_(o);if(rob&&o.tanah&&jl>.3){const q=Math.floor(o.fs*2);if(q!==o.lk){o.lk=q;bunyi('pukul',{v:.5,r:.45});dustFX(o.x,o.z,6)}}
  const tu=o.tb>0?Math.asin(jepit(wiArah(o,_wv.set(o.x,o.y+WI.tg,o.z).clone(),_ww).y,-.8,.9)):0;
  wiPose(o,rob?{jalan:jl,fase:o.fs,ud:o.tanah?0:1,lari:jepit(mj/45,0,1),angguk:o.tanah?0:jepit(mj*.011,-.25,.75),miring:o.tanah?0:jepit(-(o.vx*cd-o.vz*sd)*.012,-.4,.4),tb:o.tb>0,tu,tebas:WI.sl?WI.sl.t:-1,jaga:o.ps_>0}:{ud:tg>9||sp>25,angguk:jepit(-o.vy*.017,-.5,.42)+(sp<8?0:.02),miring:jepit(-bh*.52,-.95,.95)*Math.min(1,sp/30)},dt);
  WI.arah=yaw+Math.PI;WI.angk=jepit(-(pitch-.28)*.8,-.6,.6);o.g.position.set(nx,ny,nz);o.g.rotation.y=o.h;
@@ -16561,14 +16734,14 @@ addEventListener('lepas-tombol',()=>{WI.tk={}});
 function wiTekan(n){const o=WI.on;if(!o||!playing||dlgOpen||PANEL)return;if(n==='keluar')return wiTurun();if(n==='ubah'){if(o.tf||WI.auto||WI.sl)return;const md=(o.md+1)%o.K.F.length;if(!o.F[md])return;bunyi('semprot',{v:.6,r:.6});SFX2.charge();wiUbah(o,md);setTimeout(wiTombol,30);return}if(WI.auto===1&&n!=='turun'&&n!=='naik'){}WI.tk[n]=1}
 const wiKunci={KeyE:'keluar',KeyT:'ubah',KeyG:'meriam',KeyR:'rudal',KeyB:'perisai',KeyV:'tebas'};
 addEventListener('keydown',e=>{if(!WI.on||!playing||dlgOpen||PANEL||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;const n=wiKunci[e.code];if(n){e.stopImmediatePropagation();e.preventDefault();if(!e.repeat)wiTekan(n)}else if(/^Key[HJQPXZ]$/.test(e.code))e.stopImmediatePropagation()},true);
-function wiTombol(){const o=WI.on;if(!o)return;const md=o.tf?o.tf.ke:o.md,nx=o.K.F[(md+1)%o.K.F.length].j,q=n=>wiB[n],rob=o.K.F[md].j!=='pesawat';q('ubah').querySelector('span').textContent={pesawat:'Pesawat',robot:'Robot'}[nx]||'Ubah';q('tebas').querySelector('em').textContent=rob?'⚔️':'⚡';q('tebas').querySelector('span').textContent=rob?'Pedang':'Lesat';const a=o.tanah?['🚪','Keluar']:WI.auto===1?['✋','Batal']:['🏠','Pulang'];q('keluar').querySelector('em').textContent=a[0];q('keluar').querySelector('span').textContent=a[1]}
+function wiTombol(){const o=WI.on;if(!o)return;const md=o.tf?o.tf.ke:o.md,nx=o.K.F[(md+1)%o.K.F.length].j,q=n=>wiB[n],rob=o.K.F[md].j!=='pesawat';q('ubah').querySelector('span').textContent={pesawat:'Pesawat',robot:'Robot',gerwalk:'Berkaki'}[nx]||'Ubah';q('tebas').querySelector('em').textContent=rob?'⚔️':'⚡';q('tebas').querySelector('span').textContent=rob?'Pedang':'Lesat';const a=o.tanah?['🚪','Keluar']:WI.auto===1?['✋','Batal']:['🏠','Pulang'];q('keluar').querySelector('em').textContent=a[0];q('keluar').querySelector('span').textContent=a[1]}
 const wiB={};document.querySelectorAll('#wiK button').forEach(b=>wiB[b.dataset.k]=b);
 function wiHud(o,dt){if((WI.hud-=dt)<=0){WI.hud=.12;const Q=wiU.querySelectorAll('.wb');wiU.querySelector('b').textContent=o.K.n;wiU.querySelector('u').textContent=Math.round(o.y)+' m';Q[0].querySelector('i').style.width=o.hp+'%';Q[0].classList.toggle('kr',o.hp<35);Q[0].querySelector('span').textContent='Zirah '+Math.round(o.hp)+'%';Q[1].querySelector('i').style.width=o.en+'%';Q[1].querySelector('span').textContent='Tenaga '+Math.round(o.en)+'% · '+Math.round((o.sp||0)*3.6)+' km/jam';wiTombol();[['meriam',6],['rudal',8],['perisai',15],['tebas',1.1]].forEach(([k,m])=>wiB[k].querySelector('i').style.height=(WI.cd[k]||0)/m*100+'%');wiB.perisai.classList.toggle('on',o.ps_>0);wiB.tebas.classList.toggle('on',WI.les>0)}
  const x=$('wiX'),e=WI.sasar;if(e&&!o.tf){_wv.set(e.x,e.y,e.z).project(cam);const l=_wv.z<1&&Math.abs(_wv.x)<1&&Math.abs(_wv.y)<1;x.style.display=l?'block':'none';if(l)x.style.transform=`translate(${(_wv.x*.5+.5)*innerWidth}px,${(.5-_wv.y*.5)*innerHeight}px)`}else x.style.display='none'}
 // perisai energi: gelembung segi enam di sekeliling unit, satu untuk pemain dan pemain lain bergantian
 const wiGel=()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,36,24),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{t:EFT,o:{value:0},c:{value:new THREE.Color(0x4fc4ff)}},vertexShader:'varying vec3 q,n,v;void main(){q=position;vec4 m=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-m.xyz;gl_Position=projectionMatrix*m;}',
  fragmentShader:'uniform float t,o;uniform vec3 c;varying vec3 q,n,v;float hx(vec2 p){p=abs(p);return max(dot(p,vec2(.5,.866)),p.x);}void main(){vec2 p=vec2(atan(q.x,q.z)*4.8,q.y*6.5),s=vec2(1.,1.732),a=mod(p,s)-s*.5,b=mod(p-s*.5,s)-s*.5,g=dot(a,a)<dot(b,b)?a:b;float e=smoothstep(.42,.49,hx(g)),m=abs(dot(normalize(n),normalize(v))),f=pow(1.-m,2.4),w=pow(.5+.5*sin(q.y*7.-t*3.),8.);float l=(e*(.12+.4*w)+f*.7+.04)*o;gl_FragColor=vec4(mix(c,vec3(1.),f*.3)*l,1.);}'}));m.visible=false;m.userData.nc=true;m.renderOrder=5;m.k=0;scene.add(m);return m};
-function wiGelTick(m,o,on,dt){m.k=(m.k||0)*Math.exp(-dt*4);const u=m.material.uniforms.o;u.value+=((on?1:0)-u.value)*Math.min(1,dt*7);m.visible=u.value>.02;if(!m.visible)return;const p=wiF(o).j==='pesawat';m.position.set(o.g.position.x,o.g.position.y+(p?5:15),o.g.position.z);m.rotation.y=o.g.rotation.y;const s=1+.03*m.k;m.scale.set((p?16:14)*s,(p?9:17.5)*s,(p?18:14)*s);u.value=Math.min(1.5,u.value+m.k*.2)}
+function wiGelTick(m,o,on,dt){m.k=(m.k||0)*Math.exp(-dt*4);const u=m.material.uniforms.o;u.value+=((on?1:0)-u.value)*Math.min(1,dt*7);m.visible=u.value>.02;if(!m.visible)return;const p=wiF(o).j==='pesawat',ub=wiU_(o);m.position.set(o.g.position.x,o.g.position.y+(p?5:15)*ub,o.g.position.z);m.rotation.y=o.g.rotation.y;const s=(1+.03*m.k)*ub;m.scale.set((p?16:14)*s,(p?9:17.5)*s,(p?18:14)*s);u.value=Math.min(1.5,u.value+m.k*.2)}
 
 /* ---------- detak ---------- */
 function wiTick(dt,t){const p=pl.position,ada=kiAda()&&started,dk=ada&&Math.hypot(p.x-KI.x,p.z-KI.z);
@@ -16578,13 +16751,13 @@ function wiTick(dt,t){const p=pl.position,ada=kiAda()&&started,dk=ada&&Math.hypo
  for(const o of WI.U){if(!o.F[0])continue;if(o!==WI.on){if(o.dek){[o.x,o.z]=kiDunia(o.dek[0],o.dek[1]);o.y=kiDek();o.h=KI.h+o.dek[2]}else if(playing&&Math.hypot(p.x-o.x,p.z-o.z)>60){if((o.lama+=dt)>45)wiPulangkan(o)}else o.lama=0;
    const d=Math.hypot(p.x-o.x,p.z-o.z);o.g.visible=ada&&(!o.dek||KI.G&&KI.G.visible)&&d<(GFX.r?300:900);if(!o.g.visible){o.bn.x=1e6;continue}o.g.position.set(o.x,o.y,o.z);o.g.rotation.y=o.h;const e=Math.min(1,8/Math.max(8,d));o.bn.x=o.x+(p.x-o.x)*(d>8?e:1);o.bn.z=o.z+(p.z-o.z)*(d>8?e:1);
    if((o.lt=(o.lt||0)-dt)<=0){o.lt=.05;wiRinci(o,!GFX.r&&d<70);wiHalangDek(o)}if(d<260)wiPose(o,{ud:0},dt);wiUbahTick(o,dt)}}
- const o=WI.on;if(o){const S=wiS(o),bisa=playing&&!dlgOpen&&!PANEL;WI.tg=wiF(o).j==='pesawat'?5:16;pl.visible=false;if(PET_ON){const q=petObj();q.g.visible=false;if(q.lb)q.lb.visible=false}near=null;window.__terbang=WI.kunci;o.g.visible=true;
-  WI.cj=(WI.cj||S.cj)+(S.cj-(WI.cj||S.cj))*Math.min(1,dt*2);WI.cy=(WI.cy??S.cy)+(S.cy-(WI.cy??S.cy))*Math.min(1,dt*2);window.__camJ=WI.cj;window.__camY=WI.cy;
+ const o=WI.on;if(o){const S=wiS(o),bisa=playing&&!dlgOpen&&!PANEL;WI.tg=wiTg(o);const uk=.4+.6*wiU_(o);pl.visible=false;if(PET_ON){const q=petObj();q.g.visible=false;if(q.lb)q.lb.visible=false}near=null;window.__terbang=WI.kunci;o.g.visible=true;
+  WI.cj=(WI.cj||S.cj)+(S.cj*uk-(WI.cj||S.cj))*Math.min(1,dt*2);WI.cy=(WI.cy??S.cy)+(S.cy*uk-(WI.cy??S.cy))*Math.min(1,dt*2);window.__camJ=WI.cj;window.__camY=WI.cy;
   if(!playing)WI.tk={};wiKemudi(o,dt,bisa);wiSenjata(o,dt,bisa&&!WI.auto);wiUbahTick(o,dt);wiDiserang(o,dt);wiHud(o,dt);if((o.lt=(o.lt||0)-dt)<=0){o.lt=.04;wiRinci(o,!GFX.r)}
   if(!GFX.r&&cam.far<1500){WI.far=cam.far;cam.far=1500;cam.updateProjectionMatrix()}}
  else if(WI.far){cam.far=WI.far;WI.far=0;cam.updateProjectionMatrix()}
  if(o||WI.B.length||WIP.count||WIM[0].visible)wiPeluruTick(dt);if(o&&o.ps_>0&&!WI.per)WI.per=wiGel();if(WI.per)wiGelTick(WI.per,o||WI.U[0],o&&o.ps_>0,dt);
- if(started&&playing&&!RS.v260){RS.v260=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🤖 BARU! Robot pesawat Nusantara','Di geladak kapal induk <b>Nusantara</b> sekarang terparkir <b>ORION RAVEN X</b> dan <b>VANGUARD X9</b>. Keduanya bisa berubah dari pesawat menjadi robot raksasa!<br>Temui <b>Sersan Damar</b> di ujung dermaga pantai untuk naik ke kapal, lalu dekati pesawatnya dan tekan <b>NAIK</b>.',[{t:'Siap terbang! 🫡',p:1}]))}}
+ if(started&&playing&&RS.v260!==2){RS.v260=2;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🤖 BARU! Robot pesawat Nusantara','Di geladak kapal induk <b>Nusantara</b> sekarang terparkir <b>ORION RAVEN X</b>, <b>VANGUARD X9</b>, dan <b>RAJAWALI X3</b>. Semuanya bisa berubah dari pesawat menjadi robot raksasa, dan RAJAWALI punya wujud ketiga: pesawat berkaki!<br>Temui <b>Sersan Damar</b> di ujung dermaga pantai untuk naik ke kapal, lalu dekati pesawatnya dan tekan <b>NAIK</b>.',[{t:'Siap terbang! 🫡',p:1}]))}}
 {const f=rpgTickF;rpgTickF=function(dt,t,...a){f(dt,t,...a);wiTick(dt,t)}}
 {const f=rpgNearF;rpgNearF=function(p){if(WI.on){near=null;return}f(p)}}
 {const f=psCatat;psCatat=function(){if(WI.on)return;f()}}// letak terakhir tetap yang di geladak
@@ -16594,7 +16767,7 @@ function wiTick(dt,t){const p=pl.position,ada=kiAda()&&started,dk=ada&&Math.hypo
 window.__wr=()=>{const o=WI.on;return o?o.i+1+(o.tf?o.tf.ke:o.md)*16+(o.ps_>0?64:0)+(o.tanah?128:0):0};
 {const f=rpgAv;rpgAv=function(a,dt,t,sp){f(a,dt,t,sp);const w=a.tgt&&a.tgt.wr|0,K=WIK[(w&15)-1],sb=a.wi;if(sb&&(!K||sb.K.id!==K.id)){scene.remove(sb.g);a.wi=null;WI.lain--;[a.body,a.ad&&a.ad.m].forEach(m=>{if(m)m.visible=true})}if(!K)return;const md=Math.min(K.F.length-1,w>>4&3);
  if(!a.wi){if((WI.lain||0)>=(GFX.r?1:4))return;WI.lain=(WI.lain||0)+1;a.wi=wiBuat(K);wiWujud(a.wi,md);wiPasang(a.wi,md);scene.add(a.wi.g)}const o=a.wi,p=a.g.position,d=Math.hypot(p.x-pl.position.x,p.z-pl.position.z);o.g.visible=a.g.visible&&d<(GFX.r?300:900);[a.body,a.ad&&a.ad.m,a.alat&&a.alat.g,a.pet&&a.pet.o.g].forEach(m=>{if(m)m.visible=false});if(!o.g.visible)return;
- const q=o.lp||p.clone(),k=Math.min(1,dt*5),c=v=>jepit(v/Math.max(dt,.001),-140,140);o.v=[p.x-q.x,p.y-q.y,p.z-q.z].map((v,i)=>{const s=(o.v||[0,0,0])[i];return s+(c(v)-s)*k});o.lp=p.clone();o.g.position.copy(p);o.g.rotation.y=a.g.rotation.y;o.dekat=d<200;if(!o.tf&&o.md!==md)wiUbah(o,md);wiUbahTick(o,dt);const V=Math.hypot(o.v[0],o.v[2]),tn=!!(w&128),rob=wiF(o).j!=='pesawat';o.fs+=V*dt/27;
+ const q=o.lp||p.clone(),k=Math.min(1,dt*5),c=v=>jepit(v/Math.max(dt,.001),-140,140);o.v=[p.x-q.x,p.y-q.y,p.z-q.z].map((v,i)=>{const s=(o.v||[0,0,0])[i];return s+(c(v)-s)*k});o.lp=p.clone();o.g.position.copy(p);o.g.rotation.y=a.g.rotation.y;o.dekat=d<200;if(!o.tf&&o.md!==md)wiUbah(o,md);wiUbahTick(o,dt);const V=Math.hypot(o.v[0],o.v[2]),tn=!!(w&128),rob=wiF(o).j!=='pesawat';o.fs+=V*dt/27/wiU_(o);
  const bh=beda(a.g.rotation.y,o.hl??a.g.rotation.y)/Math.max(dt,.001);o.hl=a.g.rotation.y;wiPose(o,{ud:tn?0:1,jalan:tn?Math.min(1,V/14):0,fase:o.fs,lari:Math.min(1,V/45),angguk:tn?0:rob?Math.min(.7,V*.011):jepit(-o.v[1]*.017,-.4,.4),miring:rob?0:jepit(-bh*.5,-.9,.9),jaga:w&64},dt);if((o.lt=(o.lt||0)-dt)<=0){o.lt=.06;wiRinci(o,!GFX.r&&d<70)}if(!tn)wiJet(o,.45+V/90,...o.v,groundAt(p.x,p.z,p.y))}}
 Object.assign(window,{__wi:{WI,WIK,wiNaik,wiTurun,wiUbah,wiTekan,wiPulangkan}});
 

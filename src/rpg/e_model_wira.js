@@ -9,6 +9,8 @@
      srfS  sayap dari ruas {L: tepi depan, T: tepi belakang, t: tebal}
      lap   tempelan segi empat (u,v), gar garis sepanjang jalur (u,v): selalu mengikuti lengkung permukaannya
    ===================================================================== */
+// bahan robot kapal induk: sama dengan RAKSA, tetapi cahaya dari bawah dibuat netral. Di laut dan di udara tidak ada rumput, jadi pelat putih tidak boleh kehijauan
+const WRM=gmatR(()=>{const m=RKM().clone(),f=RKM().onBeforeCompile,k=RKM().customProgramCacheKey;m.onBeforeCompile=q=>{f(q);q.fragmentShader=q.fragmentShader.replace('#include <lights_fragment_end>','irradiance=mix(irradiance,vec3(dot(irradiance,vec3(.34,.42,.24)))*vec3(1.03,1.06,1.13),.88);\n#include <lights_fragment_end>')};m.customProgramCacheKey=()=>k()+'-wira';return m});
 const _wa1=new THREE.Vector3(),_wb1=new THREE.Vector3(),_wc1=new THREE.Vector3();
 const WSM={// letak tiap sumbu: t = sepanjang badan, a = lebar, b = tinggi
  z:(t,a,b)=>[a,b,t],y:(t,a,b)=>[a,t,b],x:(t,a,b)=>[t,b,a]};
@@ -55,7 +57,7 @@ const mesinW=(R,x,y,z0,z1,r,P)=>{const n=4,L=z0-z1;for(let i=0;i<n;i++)R.ta(cylG
 const rodaW=(R,h,P,dua)=>{R.ta(cylG(.1,.12,h*.7,10),P.rk[1],[0,-h*.35,0],[0,0,0],1,LGM);R.ta(cylG(.07,.07,h*.8,10),0xdfe6ee,[0,-h*.55,.02],[0,0,0],1,LGM);pisR(R,[0,-.1,-.4],[0,-h*.6,0],.06);R.ta(pelat(.34,.16,.3,.04),P.rk[0],[0,-h*.55,0],[0,0,0],1,LGM);R.ta(cylG(.05,.05,.62,8),P.rk[1],[0,-h,0],WSX,1,LGM);(dua?[-.24,.24]:[-.17,.17]).forEach(x=>{R.ta(cylG(.27,.27,.17,18),0x15181d,[x,-h,0],WSX);R.ta(cylG(.14,.14,.19,14),P.rk[1],[x,-h,0],WSX,1,LGM)})};
 
 /* ---------- ORION RAVEN X, wujud pesawat ---------- */
-function wrOrionP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[],sb:[],sr:[],kb:[],rd:[]},M=RKM(),{a,a2,b,d,k,k2,gl}=P,A=n=>'wr-orion-'+n;GL_=P.gm;RF=P.rk;
+function wrOrionP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[],sb:[],sr:[],kb:[],rd:[]},M=WRM(),{a,a2,b,d,k,k2,gl}=P,A=n=>'wr-orion-'+n;GL_=P.gm;RF=P.rk;
  const td=r.td=grup(g,0,0,0);
  kerG(td,A('td'),M,R=>{
   // badan: hidung lancip rendah, bahu lebar, ekor mengecil
@@ -110,7 +112,7 @@ function wrOrionP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[],sb
 const b2W=P=>P.b2;
 
 /* ---------- VANGUARD X9, wujud pesawat ---------- */
-function wrVanguardP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[],sb:[],sr:[],kb:[],rd:[]},M=RKM(),{a,a2,c,k,k2,gl}=P,A=n=>'wr-vang-'+n,em={g:.95},GM=0xffb43c;GL_=P.gm;RF=P.rk;
+function wrVanguardP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[],sb:[],sr:[],kb:[],rd:[]},M=WRM(),{a,a2,c,k,k2,gl}=P,A=n=>'wr-vang-'+n,em={g:.95},GM=0xffb43c;GL_=P.gm;RF=P.rk;
  const td=r.td=grup(g,0,0,0);
  kerG(td,A('td'),M,R=>{
   // badan bersegi: hidung panjang meruncing, delapan sisi
@@ -164,7 +166,7 @@ function wrVanguardP(P){const g=new THREE.Group(),r={jenis:'pesawat',nc:[],sy:[]
 
 /* ---------- wujud robot, dipakai kedua unit ----------
    V = 1 untuk VANGUARD: pelat bersegi (sg), tepi emas, tiga bilah sayap. ORION: pelat lengkung, garis merah, satu bilah besar. */
-function wrRobot(P,id){const V=id==='vanguard',g=new THREE.Group(),r={jenis:'manusia',pg0:6.12,ph:[],lt:[],tp:[],lb:[],sk:[],bh:[],sy:[],sb:[]},M=RKM(),{a,a2,b,b2,c,d,k,k2,gl}=P,A=n=>'wr-'+id+'-r-'+n,L=LGM,tr=V?c:d,E={g:-.45};GL_=P.gm;RF=P.rk;const[F,F1,F2]=RF;
+function wrRobot(P,id){const V=id==='vanguard',g=new THREE.Group(),r={jenis:'manusia',pg0:6.12,ph:[],lt:[],tp:[],lb:[],sk:[],bh:[],sy:[],sb:[]},M=WRM(),{a,a2,b,b2,c,d,k,k2,gl}=P,A=n=>'wr-'+id+'-r-'+n,L=LGM,tr=V?c:d,E={g:-.45};GL_=P.gm;RF=P.rk;const[F,F1,F2]=RF;
  const op=V?{lurus:1,pv:1/20}:{},sg=V?10:20,tj=V?.96:.62,rs=V?1:3;
  const tb=(R,n,T,w,o={})=>kulW(R,(V?'V':'O')+n,srfT(T,{ax:'y',...op,...o}),w,rs,o.m||sg,{tj:o.tj||tj});
  const kp=(R,n,T,t,w,p,o={})=>(V?kepN:kepZ)(R,(V?'wv':'wo')+n,T,t,w,p,o),cr=(T,s)=>cerR(T,s);
