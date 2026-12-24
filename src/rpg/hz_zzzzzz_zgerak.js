@@ -107,7 +107,7 @@ const KLU=[0,0,0,0,1,1,1,1,1,1].map(j=>{const m=new THREE.Mesh(gget('rgpl'+j,()=
 function lukaFX(v,R,c,sd=1){const m=KLU[klI++%4];m.position.copy(v);m.quaternion.copy(cam.quaternion);m.rotateZ((sd>0?-.6:.65)+(Math.random()-.5)*.3);m.L=[R*3.4,R*1.1];m.t=0;m.T=.24;m.material.uniforms.c.value.setHex(c);m.material.uniforms.s.value=Math.random()*9;m.visible=true;percik(v,GFX.r?6:26,c,R*7,{s:R*.24,s1:R*.05,t:.55,g:18,d:1.8,rad:R*.2});percik(v,GFX.r?3:12,0xffa040,R*4.5,{s:R*.16,s1:.05,t:.95,g:26,d:.8,rad:R*.2});lampuFX(v,c,R*7,1.2,.3)}
 // a = ujung laras, d = arah
 function kilatLaras(a,d,c,L){for(let i=0;i<2;i++){const m=KLU[4+klJ++%6];m.position.copy(a);m.quaternion.setFromUnitVectors(_rv.set(1,0,0),d);m.rotateX(i*1.57+Math.random());m.L=[L,L*.62];m.t=0;m.T=L>8?.2:.085;m.material.uniforms.c.value.setHex(c);m.material.uniforms.s.value=Math.random()*9;m.visible=true}}
-function kilauTick(dt){KLU.forEach(m=>{if(!m.visible)return;m.t+=dt;const k=m.t/m.T;if(k>=1){m.visible=false;return}m.material.uniforms.k.value=k;const e=m.j?.7+.5*k:.45+.75*(1-(1-k)**3);m.scale.set(m.L[0]*e,m.L[1]*(m.j?1:1),1)})}
+function kilatRkTick(dt){KLU.forEach(m=>{if(!m.visible)return;m.t+=dt;const k=m.t/m.T;if(k>=1){m.visible=false;return}m.material.uniforms.k.value=k;const e=m.j?.7+.5*k:.45+.75*(1-(1-k)**3);m.scale.set(m.L[0]*e,m.L[1]*(m.j?1:1),1)})}
 
 /* ---------- pertarungan: henti sesaat, tolakan, simpanan tombol, tembakan berat berancang ---------- */
 const RGT={hs:0,sim:0};
@@ -124,4 +124,4 @@ const rgGk=()=>RKA.o&&RKA.o.gk;
  if(KDL.rdl>r0+.5){dorong(sp,'pd',-3.4);const n=W.rudal.n;for(let i=0;i<n;i++)setTimeout(()=>{const q=rgGk();if(q&&RKA.on){dorong(q.sp,'jk',1.5);dorong(q.sp,'rc',1.6)}},i*85)}
  if(A&&!kena0&&A.kena&&(A.j==='tebas'&&A.n===2||A.j==='khusus')&&p.y-kdTanah(p.x,p.z)<3){// hantaman ketiga membelah tanah
   const x=p.x+Math.sin(yw)*9,z=p.z+Math.cos(yw)*9,y=kdTanah(x,z);SFX2.thud();kejutFX(x,null,z,13,K.w[3],.45);debuKeliling(x,z,6);pecahFX(_rv.set(x,y+1,z),12,13,.75,efWarna(x,z));for(let i=0;i<4;i++)hangusFX(p.x+Math.sin(yw)*(6+i*4.4),p.z+Math.cos(yw)*(6+i*4.4),3.6-i*.45,K.w[3]);dorong(sp,'jk',4)}}}
-{const f=raksaTick;raksaTick=function(dt,t){f(dt,t);if(RKA.on){jejakTick(dt);kilauTick(dt);rgGk.on=1}else if(rgGk.on){rgGk.on=0;JJK.forEach(q=>{q.P.length=0;q.m.visible=false});KLU.forEach(m=>m.visible=false)}}}
+{const f=raksaTick;raksaTick=function(dt,t){f(dt,t);if(RKA.on){jejakTick(dt);kilatRkTick(dt);rgGk.on=1}else if(rgGk.on){rgGk.on=0;JJK.forEach(q=>{q.P.length=0;q.m.visible=false});KLU.forEach(m=>m.visible=false)}}}

@@ -1,5 +1,5 @@
 /* =====================================================================
-   WAHANA AIR v2.56 — speedboat, perahu motor, dan banana boat di Pantai Pilar Mas.
+   WAHANA AIR v2.57 — speedboat, perahu motor, banana boat, dan jet ski di Pantai Pilar Mas.
    Perahu = anggota MOBIL bertanda air:true (urutan MOBIL dikirim ke pemain lain: hanya tambah di AKHIR).
      bentuk   : prLambung (badan perahu dari penampang), prKulit (permukaan halus dari rumus)
      gerak    : airUpdate menggantikan driveUpdate; perahu mengikuti ptOmbak dan sedikit meluncur saat belok
@@ -52,7 +52,7 @@ function prOrang(L){const P=[],N=[],C=[],F={p:[],n:[],u:[]},v=new THREE.Vector3(
 const prJadi=K=>{const g=K.jadi();scene.remove(g);g.position.set(0,0,0);return g};
 
 /* ---------- tiga perahu ---------- */
-function prSpeed(o={}){const K=susunA(0,0,0,false),a=o.a??0xd81f2a,H=prLambung(K,{L:7.6,W:1.28,T:.78,naik:.36,dasar:.42,lt:.06,h0:.62,c0:0x16324f,c1:0xf6f7f9,c2:a,c3:0xf8fafc,ci:0xe9ecef,cl:0xc9a878,cd:0xf8fafc});
+function prSpeed(o={}){const K=susunP(0,0,0,{bayang:false}),a=o.a??0xd81f2a,H=prLambung(K,{L:7.6,W:1.28,T:.78,naik:.36,dasar:.42,lt:.06,h0:.62,c0:0x16324f,c1:0xf6f7f9,c2:a,c3:0xf8fafc,ci:0xe9ecef,cl:0xc9a878,cd:0xf8fafc});
  // garis di geladak, kaca depan melengkung berbingkai krom
  [-.34,.34].forEach(x=>prKulit(K,'licin',a,(u,v)=>{const q=.66+u*.27,e=x*(1-u*.72)+(v-.5)*.13,l=Math.max(.05,H.lb(q)-.1);return[e,H.bibir(q)+.062+.12*(1-Math.pow(e/l,2))*(1-(q-.62)/.38),H.z(q)]},8,1,[0,1,0]));
  const kc=(u,v)=>{const t=(u-.5)*2.7,r=1.06-.1*v;return[Math.sin(t)*r,.98+v*.5,.62+Math.cos(t)*(.72-.34*v)]};prKulit(K,'kacaA',0x3b5872,kc,16,1,(x,y,z)=>[x,.3,z-.4]);prKulit(K,'kacaA',0x3b5872,kc,16,1,(x,y,z)=>[-x,-.3,.4-z]);for(const v of[0,1])prPipa(K,Array.from({length:13},(_,i)=>kc(i/12,v)),.024,0xe2e6ea);[0,.33,.67,1].forEach(u=>prPipa(K,[kc(u,0),kc(u,1)],.02,0xe2e6ea));
@@ -65,7 +65,7 @@ function prSpeed(o={}){const K=susunA(0,0,0,false),a=o.a??0xd81f2a,H=prLambung(K
  [-1,1].forEach(s=>{const T=Array.from({length:7},(_,i)=>{const q=.66+i*.052;return[s*Math.max(.03,H.lb(q)-.16),H.bibir(q)+.34,H.z(q)]});prPipa(K,T,.024,0xe2e6ea);[0,2,4].forEach(i=>prPipa(K,[T[i],[T[i][0],T[i][1]-.3,T[i][2]]],.018,0xe2e6ea));K.B(s*1.12,.84,-3.2,.06,.07,.3,0xd6dbe1);prMesin(K,s*.42,.62,-3.95,0x1b1f26,a)});
  K.geo('polos',_pT.cin(),0xf59e0b,1.0,.55,-1.3,.26,.26,.26,0,Math.PI/2);
  const t=prTulis(o.n||'PILAR MAS','#d81f2a','#ffffff');if(!o.a)[-1,1].forEach(s=>K.papan(t,1.9,.3,s*1.3,.61,-1.55,s*Math.PI/2));return prKering(prJadi(K),H)}
-function prMotor(){const K=susunA(0,0,0,false),H=prLambung(K,{L:8.4,W:1.42,T:.82,naik:.62,dasar:.4,lt:.08,h0:.8,runcing:2.8,c0:0x8c2f1d,c1:0xf5efe0,c2:0x1273b8,c3:0xb9803f,ci:0xc79a63,cl:0xa9763f,cd:0xc08a4e});
+function prMotor(){const K=susunP(0,0,0,{bayang:false}),H=prLambung(K,{L:8.4,W:1.42,T:.82,naik:.62,dasar:.4,lt:.08,h0:.8,runcing:2.8,c0:0x8c2f1d,c1:0xf5efe0,c2:0x1273b8,c3:0xb9803f,ci:0xc79a63,cl:0xa9763f,cd:0xc08a4e});
  // rusuk dan papan lantai, bangku kayu
  for(let i=0;i<9;i++){const u=.06+i*.085;[-1,1].forEach(s=>K.B(s*(H.lb(u)-.2),.42,H.z(u),.08,.72,.1,0x8a5a30))}for(let i=0;i<6;i++)K.B(-.85+i*.34,.1,-.5,.03,.03,5.4,0x7c5128);
  const bk=(z,w)=>{for(let i=0;i<3;i++)K.B(0,.55,z-.17+i*.17,w,.06,.155,[0xd2a266,0xc49357,0xd9ac72][i]);[-w*.36,w*.36].forEach(x=>K.B(x,.32,z,.1,.42,.36,0x8a5a30))};bk(-2.9,2.3);bk(-1.6,2.3);bk(1.75,2.05);K.B(0,.34,-.08,.6,.44,.46,0x8a5a30);prBantal(K,0,.58,-.08,.62,.16,.5,0x1273b8);
@@ -78,13 +78,33 @@ function prMotor(){const K=susunA(0,0,0,false),H=prLambung(K,{L:8.4,W:1.42,T:.82
  [-1,1].forEach(s=>[-2.95,.5,2.1].forEach(z=>K.geo('polos',_pT.cin(),0x23272d,s*(H.lb(z/8.4+.5)+.07),.4,z,.27,.27,.42,0,Math.PI/2)));K.geo('licin',_pT.cin(),0xff5a1a,-1.2,1.75,-2,.32,.32,.4,0,Math.PI/2);K.geo('licin',_pT.cin(),0xff5a1a,1.2,1.75,-2,.32,.32,.4,0,Math.PI/2);
  prPipa(K,[[0,1.3,3.75],[0,2.6,3.75]],.03,0xf1e6d0,'polos');K.B(.4,2.42,3.75,.76,.24,.02,0xdc2626);K.B(.4,2.18,3.75,.76,.24,.02,0xffffff);prMesin(K,0,.72,-4.35,0xf1f3f5,0x1273b8,1.1);
  const t=prTulis('SINAR PILAR MAS','#1273b8','#ffe08a');[-1,1].forEach(s=>K.papan(t,2.5,.3,s*1.435,.64,-1.2,s*Math.PI/2));return prKering(prJadi(K),H)}
-function prPisang(){const K=susunA(0,0,0,false),tb=(x,y,r,L,c,cu,ln)=>{const f=(u,v)=>{const e=u*2-1,a=v*Math.PI*2,q=r*Math.pow(Math.max(0,1-Math.pow(Math.abs(e),5)),.5);return[x+Math.cos(a)*q,y+ln*Math.pow(Math.abs(e),2.6)+Math.sin(a)*q,e*L/2]};prKulit(K,'licin',c,f,34,16,(X,Y,Z)=>[X-x,Y-y-ln*Math.pow(Math.abs(Z*2/L),2.6),0]);
+function prPisang(){const K=susunP(0,0,0,{bayang:false}),tb=(x,y,r,L,c,cu,ln)=>{const f=(u,v)=>{const e=u*2-1,a=v*Math.PI*2,q=r*Math.pow(Math.max(0,1-Math.pow(Math.abs(e),5)),.5);return[x+Math.cos(a)*q,y+ln*Math.pow(Math.abs(e),2.6)+Math.sin(a)*q,e*L/2]};prKulit(K,'licin',c,f,34,16,(X,Y,Z)=>[X-x,Y-y-ln*Math.pow(Math.abs(Z*2/L),2.6),0]);
    for(const s of[-1,1])prKulit(K,'licin',cu,(u,v)=>{const p=f(s<0?u*.055:1-u*.055,v),e=Math.abs(p[2]*2/L);return[x+(p[0]-x)*1.03,p[1],p[2]+s*.012*e]},5,14,(X,Y,Z)=>[X-x,Y-y-ln,s*.4])};
  tb(0,.42,.46,7,0xffd21f,0x5b3a1c,.62);[-1,1].forEach(s=>tb(s*.68,.12,.25,5.6,0xffc400,0x2563eb,.2));
  // garis jahitan, tali pegangan, dudukan
  for(let i=0;i<5;i++){const z=-2.55+i*1.3,y=.42+.62*Math.pow(Math.abs(z/3.5),2.6);K.geo('licin',_pT.cin(),0xf59e0b,0,y,z,.47,.47,.32);[-1,1].forEach(s=>K.geo('licin',_pT.cin(),0x2563eb,s*.68,.12+.2*Math.pow(Math.abs(z/2.8),2.6),z,.255,.255,.3));if(i<4){const h=z+1.12,b=.86+.62*Math.pow(Math.abs(h/3.5),2.6);prPipa(K,[[-.24,b-.05,h],[-.2,b+.16,h],[.2,b+.16,h],[.24,b-.05,h]],.035,0x1f2937,'polos')}}
  K.geo('krom',_pT.cin(),0xd6dbe1,0,.86,3.38,.1,.1,.2);const t=prTulis('BANANA BOAT','#ffd21f','#1d4ed8');[-1,1].forEach(s=>{const m=K.papan(t,2.2,.3,s*.455,.56,1.35,s*Math.PI/2);m.rotation.order='YXZ';m.rotation.x=-.3});
  const g=prJadi(K);g.add(prOrang([{look:{shirt:0x22c55e,pants:0x1d4ed8,hair:0x1c1410},z:1.35,y:.08,s:.74},{look:{shirt:0xf472b6,pants:0x7c3aed,hair:0x3b2416},z:-1.35,y:.08,s:.74},{look:{shirt:0x38bdf8,pants:0xf97316,hair:0x14100d},z:-2.55,y:.34,s:.7}]));return g}
+
+// jet ski: lambung tajam, bantalan karet, kap depan, jok pelana, setang, dan corong jet
+function prJetski(){const K=susunP(0,0,0,{bayang:false}),L=3.3,z=u=>(u-.5)*L,lb=u=>.6*(u<.5?.9+.1*u*2:Math.pow(Math.max(0,1-Math.pow((u-.5)/.5,2.3)),.72)),gn=u=>.36+.30*Math.pow(u,2.6),ln=u=>-.24+(u>.6?.62*Math.pow((u-.6)/.4,2.1):0),dg=u=>Math.min(gn(u)-.03,ln(u)+.22+.12*u),M=0xe11d48,G_=0x15191f,W=0xf8fafc,A=0xfacc15,ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+ for(const s of[-1,1]){prKulit(K,'licin',W,(u,v)=>[s*lb(u)*.82*v,ln(u)+(dg(u)-ln(u))*v,z(u)],28,4,[s*.4,-1,0]);prKulit(K,'licin',G_,(u,v)=>[s*lb(u)*(.82+.18*v),dg(u)+(gn(u)-dg(u))*v,z(u)],28,3,[s,0,0]);
+  // karet penahan benturan
+  prKulit(K,'polos',0x262b32,(u,v)=>{const a=v*6.283;return[s*(lb(u)+Math.cos(a)*.045),gn(u)+Math.sin(a)*.05,z(u)]},28,8,(x,y,Z)=>{const u=Z/L+.5;return[x-s*lb(u),y-gn(u),0]})}
+ // badan atas: datar di pijakan kaki, naik ke tengah jadi kap di depan
+ const kp=u=>.40*ss(.44,.66,u)*(1-ss(.74,1,u)*.86),at=(u,v)=>{const e=v*2-1,p=Math.abs(e),c=kp(u),b=.10*ss(.50,.62,u);return[lb(u)*e,gn(u)+.03+b*(1-p*p)+c*Math.pow(Math.max(0,1-p*p*1.25),1.35),z(u)]};prKulit(K,'licin',M,(u,v)=>at(.42+u*.58,v),24,22,[0,1,0]);prKulit(K,'polos',0x2b3037,(u,v)=>at(u*.42,v),6,6,[0,1,0]);
+ for(let i=0;i<9;i++)[-1,1].forEach(s=>K.B(s*.40,.42,-1.5+i*.15,.24,.02,.045,0x4b5563));// alur anti selip
+ [-1,1].forEach(s=>{prKulit(K,'licin',W,(u,v)=>{const q=at(.60+u*.34,.5+s*(.16+.07*v+u*.02));return[q[0],q[1]+.008,q[2]]},12,2,[s*.3,1,0]);prKulit(K,'licin',A,(u,v)=>{const q=at(.62+u*.30,.5+s*(.255+.022*v+u*.02));return[q[0],q[1]+.009,q[2]]},12,1,[s*.4,1,0])});
+ prKulit(K,'licin',G_,(u,v)=>{const q=at(.66+u*.10,.40+v*.20);return[q[0],q[1]+.014,q[2]]},4,4,[0,1,.2]);
+ // jok pelana dua tingkat di atas konsol
+ const jk=(z0,z1,y0,y1,w,c,k='licin',b=0)=>prKulit(K,k,c,(u,v)=>{const Z=z0+(z1-z0)*u,e=Math.pow(Math.sin(Math.min(1,Math.max(0,u))*Math.PI),.22),a=v*Math.PI,y=y0+(y1-y0)*u;return[Math.cos(a)*w*(.86+.14*e)*(1+.16*Math.sin(a)*0),b+(y-b)*(Math.pow(Math.sin(a),.42)*(.72+.28*e)),Z]},16,18,(x,y)=>[x,y-b,0]);
+ jk(-1.12,.34,.60,.60,.25,G_,'polos',.36);jk(-1.16,-.36,.80,.76,.235,0x2f3640,'licin',.5);jk(-.44,.30,.70,.80,.215,0x2f3640,'licin',.5);[-1,1].forEach(s=>prPipa(K,[[s*.236,.56,-1.05],[s*.232,.57,-.4],[s*.21,.58,.2]],.016,M,'licin'));K.geo('licin',_ptB,M,0,.70,-1.14,.40,.16,.12);
+ // kolom kemudi, setang, spion, panel, kaca angin
+ prPipa(K,[[0,.72,.52],[0,1.04,.30]],.075,G_,'polos');K.geo('licin',_ptB,G_,0,1.08,.31,.30,.15,.22,.5);K.geo('sinar',_pTb,0x7dd3fc,0,1.13,.225,.15,.012,.09,-.75);[-1,1].forEach(s=>{prPipa(K,[[s*.08,1.07,.29],[s*.28,1.10,.23],[s*.42,1.08,.13]],.02,0xd6dbe1);prPipa(K,[[s*.30,1.098,.22],[s*.44,1.076,.115]],.032,0x111418,'polos');prPipa(K,[[s*.30,1.10,.27],[s*.42,1.09,.20]],.010,0xd6dbe1);prPipa(K,[[s*.26,.86,.66],[s*.42,1.0,.62]],.018,G_,'polos');K.geo('licin',_ptB,M,s*.46,1.02,.62,.17,.10,.12);K.B(s*.46,1.02,.565,.12,.06,.01,0xbfe3f5)});
+ prKulit(K,'kacaA',0x3b5872,(u,v)=>{const a=(u-.5)*1.7;return[Math.sin(a)*.26,.88+v*.26,.86-(1-Math.cos(a))*.3-v*.16]},10,2,[0,.3,1]);prKulit(K,'kacaA',0x3b5872,(u,v)=>{const a=(u-.5)*1.7;return[Math.sin(a)*.255,.88+v*.26,.85-(1-Math.cos(a))*.3-v*.16]},10,2,[0,-.3,-1]);
+ // buritan: corong jet, pegangan, tangga, lampu
+ K.B(0,.12,z(0)+.02,1.04,.5,.05,G_);K.geo('krom',_pT.cin(),0xb8c0c9,0,.0,-1.69,.13,.13,.4);K.geo('polos',_pT.g(),0x111418,0,.0,-1.68,.12,.10,.12,Math.PI/2);prPipa(K,[[-.2,.66,-1.18],[-.2,.80,-1.34],[.2,.80,-1.34],[.2,.66,-1.18]],.022,0xd6dbe1);[-1,1].forEach(s=>K.geo('sinar',_pTb,0xff3b30,s*.4,.30,-1.665,.14,.05,.02));
+ const t=prTulis('PILAR MAS 07','#15191f','#facc15',512,80);[-1,1].forEach(s=>{const m=K.papan(t,1.05,.15,s*.598,.24,-.62,s*Math.PI/2);m.rotation.order='YXZ';m.rotation.x=.02});return prJadi(K)}
 
 /* ---------- daftar perahu ---------- */
 const PRH=[];
@@ -97,6 +117,7 @@ const PRH=[];
  const m=prSpeed({a:0xf59e0b});m.add(prOrang([{look:{shirt:0x0ea5e9,pants:0x1f2937,hair:0x14100d,hat:0xf59e0b},y:-.34,s:.88}]));const g=new THREE.Group();g.userData.nc=true;g.add(m);scene.add(g);
  const T=C.tw={g,body:m,w:1.3,l:3.8,x:0,z:0,h:q,ob:[0,0,1.3,3.8,0]};obb.push(T.ob);{const s=m.clone(true);s.name='peer';s.visible=false;s.position.z=C.tali;const r=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,5.1,6).rotateX(Math.PI/2),new THREE.MeshLambertMaterial({color:0xf8fafc}));r.position.set(0,.86,-6.55);s.add(r);C.g.add(s)}
  const tl=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1,6).rotateX(Math.PI/2),new THREE.MeshLambertMaterial({color:0xf8fafc}));tl.userData.nc=true;tl.frustumCulled=false;scene.add(tl);C.talig=tl;
+ buat({id:'jetski',n:'Jet Ski',ic:'🌊',w:.62,l:1.7,t:1.9,vm:23,vb:42,ac:15,bl:1.75,licin:2.7,nada:1.3,dd:.72,kangkang:true,rebah:2.1,lompat:true},b-2.1,-21).body.add(prJetski());
  PRH.forEach(C=>C.taruh(...C.rumah))}
 
 /* ---------- pose duduk ---------- */
@@ -147,11 +168,15 @@ function airUpdate(dt,t){const C=MBL,g=C.g,T=C.tw||C;let f=0,st=0;if(playing&&!d
  const d=prSudut(bh+Math.PI-yaw);yaw+=d*Math.min(1,dt*(lj>1?1.9:.5));prJejak(T===C?g.position:T.g.position,T.h,T.l,Math.hypot(C.vx,C.vz),dt,t)}
 {const f=driveUpdate;driveUpdate=function(dt,t){MBL.air?airUpdate(dt,t):f(dt,t)}}
 // naik turun mengikuti ombak; haluan terangkat saat ngebut, badan rebah saat belok
-function prTenang(b,g,h,l,v,st,gas,dt,t,sd){const s=Math.sin(h),c=Math.cos(h),w=ptJam(),o=(a,e)=>ptOmbak(g.position.x+s*a+c*e,g.position.z+c*a-s*e,w),m=o(0,0),p=Math.min(1,Math.abs(v)/20),q=Math.min(1,dt*6),lo=p*(.07*Math.sin(t/95+sd)+.05*Math.sin(t/61+sd*2));
- g.position.y=PNTI.SL+m+p*.16+lo+.03*Math.sin(t/900+sd);b.rotation.x+=(-(o(l*.7,0)-o(-l*.7,0))/(l*1.4)-.1*p*(1-p*.45)-Math.max(-.05,Math.min(.07,gas*.007))+p*.02*Math.sin(t/88+sd)+.012*Math.sin(t/1100+sd)-b.rotation.x)*q;b.rotation.z+=((o(0,1)-o(0,-1))*.4+st*p*.26+.022*Math.sin(t/1300+sd)-b.rotation.z)*q}
+function prTenang(b,g,h,l,v,st,gas,dt,t,sd,J){const s=Math.sin(h),c=Math.cos(h),w=ptJam(),o=(a,e)=>ptOmbak(g.position.x+s*a+c*e,g.position.z+c*a-s*e,w),m=o(0,0),p=Math.min(1,Math.abs(v)/20),q=Math.min(1,dt*6),lo=p*(.07*Math.sin(t/95+sd)+.05*Math.sin(t/61+sd*2));
+ g.position.y=PNTI.SL+m+p*.16+lo+.03*Math.sin(t/900+sd);b.rotation.x+=(-(o(l*.7,0)-o(-l*.7,0))/(l*1.4)-.1*p*(1-p*.45)-Math.max(-.05,Math.min(.07,gas*.007))+p*.02*Math.sin(t/88+sd)+.012*Math.sin(t/1100+sd)-b.rotation.x)*q;b.rotation.z+=((o(0,1)-o(0,-1))*.4+st*p*.26*(J&&J.rebah||1)+.022*Math.sin(t/1300+sd)-b.rotation.z)*q}
 function prApung(C,dt,t,pakai){if(C.jt>0){const u=Math.min(1,(2.6-C.jt)/1.1),r=C.jt>1.5?u*Math.PI:Math.PI+Math.min(1,(1.5-C.jt)/1.2)*Math.PI;C.g.position.y=PNTI.SL+ptOmbak(C.g.position.x,C.g.position.z,ptJam());C.body.rotation.z=C.ja*r;if(C.jt-dt<=0)C.body.rotation.z=0}
- else prTenang(C.body,C.g,C.h,C.l,pakai?C.v:0,(pakai?C.st:0)*(C.tw?-.8:1),pakai?C.gas:0,dt,t,C.w*7);
+ else prTenang(C.body,C.g,C.h,C.l,pakai?C.v:0,(pakai?C.st:0)*(C.tw?-.8:1),pakai?C.gas:0,dt,t,C.w*7,C);
+ if(C.lompat)prLompat(C,dt,pakai);
  const T=C.tw;if(T){T.g.position.x=T.x;T.g.position.z=T.z;T.g.rotation.y=T.h;prTenang(T.body,T.g,T.h,T.l,pakai?C.v:0,pakai?C.st:0,pakai?C.gas:0,dt,t,3);const a=_prA.set(T.x-Math.sin(T.h)*4,T.g.position.y+.85,T.z-Math.cos(T.h)*4),b=_prB.set(C.g.position.x+Math.sin(C.h)*3.4,C.g.position.y+.86,C.g.position.z+Math.cos(C.h)*3.4),L=C.talig;L.position.copy(a).add(b).multiplyScalar(.5);L.scale.z=a.distanceTo(b);L.lookAt(b)}}
+// jet ski yang ngebut sesekali terbang dari punggung ombak, lalu mendarat dengan cipratan besar
+function prLompat(C,dt,pakai){C.hy=C.hy||0;const v=pakai?Math.hypot(C.vx,C.vz):0;if(C.hy>0||C.hv>0){C.hv-=9.5*dt;C.hy+=C.hv*dt;if(C.hy<=0){C.hy=0;C.hv=0;const p=C.g.position,s=Math.sin(C.h),c=Math.cos(C.h);[-1,1].forEach(q=>{for(let i=0;i<9;i++)ptk(p.x+c*q*.6,PNTI.SL+.2,p.z-s*q*.6,{sel:'lembut',c:0xffffff,c1:0xcdeff8,v:[c*q*(2+Math.random()*3)+s*v*.5,1.5+Math.random()*3,-s*q*(2+Math.random()*3)+c*v*.5],g:9,t:.8,s:.26,s1:.7,a:.8})})}}
+ else{C.hn=(C.hn??2)-dt;if(v>25&&C.hn<0){C.hn=1.8+Math.random()*2.6;C.hv=3+Math.random()*1.3}}C.g.position.y+=C.hy;if(C.hy>0)C.body.rotation.x-=C.hv*dt*.55}
 const _prA=new THREE.Vector3(),_prB=new THREE.Vector3();
 PRH.forEach(C=>C.gerak=(C,dt,t,pakai)=>{const d=C.g.visible;if(C.tw)C.tw.g.visible=C.talig.visible=d;if(!pakai&&d&&ptAda)prApung(C,dt,t,false)});
 
@@ -159,20 +184,24 @@ PRH.forEach(C=>C.gerak=(C,dt,t,pakai)=>{const d=C.g.visible;if(C.tw)C.tw.g.visib
 const PRJN=44,PRJ=(()=>{const g=new THREE.BufferGeometry(),n=PRJN*3,I=[];g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*4),4));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(n*2),2));for(let i=0;i<PRJN-1;i++)for(const j of[0,1]){const a=i*3+j;I.push(a,a+1,a+3,a+1,a+4,a+3)}g.setIndex(I);
  const t=cv(256,256,(c,w,h)=>{c.clearRect(0,0,w,h);const r=ACAK(37);for(let i=0;i<1500;i++){const u=r(),e=Math.abs(u-.5)*2,k=e>.62?.85:e<.3?.6:.2;if(r()>k)continue;const x=u*w,y=r()*h,s=2+r()*7,a=.25+r()*.6;for(const d of[-h,0,h]){const q=c.createRadialGradient(x,y+d,0,x,y+d,s);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=q;c.fillRect(x-s,y+d-s,s*2,s*2)}}});t.wrapT=THREE.RepeatWrapping;
  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide}));m.userData.nc=true;m.frustumCulled=false;m.visible=false;scene.add(m);return{m,L:[],s:0,t:0}})();
-function prJejak(p,h,l,v,dt,t){const s=Math.sin(h),c=Math.cos(h),L=PRJ.L;const x=p.x-s*l*.9,z=p.z-c*l*.9,a=L[0];if(!a||Math.hypot(a.x-x,a.z-z)>1.5){if(a&&Math.hypot(a.x-x,a.z-z)>30)L.length=0;PRJ.s+=a?Math.hypot(a.x-x,a.z-z):0;L.unshift({x,z,c,s,t:0,v:Math.min(1,v/14),d:PRJ.s});if(L.length>PRJN)L.pop()}
+function prJejak(p,h,l,v,dt,t){const s=Math.sin(h),c=Math.cos(h),L=PRJ.L;const x=p.x-s*l*.9,z=p.z-c*l*.9,a=L[0];if(!a||Math.hypot(a.x-x,a.z-z)>1.5){if(a&&Math.hypot(a.x-x,a.z-z)>30)L.length=0;PRJ.s+=a?Math.hypot(a.x-x,a.z-z):0;L.unshift({x,z,c,s,w:MBL.lompat?.42:.9,t:0,v:Math.min(1,v/14),d:PRJ.s});if(L.length>PRJN)L.pop()}
+ // jet ski: ekor air tinggi dari corong jet, dan tirai air ke luar tikungan
+ if(MBL.lompat&&v>7){PRJ.e=(PRJ.e||0)+dt*(GFX.r?16:GFX.e?80:42);const k=Math.min(1,v/36),n=Math.min(8,PRJ.e|0),R=Math.random;PRJ.e-=n;const y=Math.max(PNTI.SL+.12,p.y+.55);
+  for(let i=0;i<n;i++){const j=v*dt*i/n;ptk(x-s*j+c*(R()-.5)*.2,y,z-c*j-s*(R()-.5)*.2,{sel:i%3?'asap':'lembut',n:1,c:0xffffff,c1:0xe3f5fb,v:[-s*(2+R()*3)+s*v*.45+c*(R()-.5)*1.2,2.6+4.6*k+R()*1.4,-c*(2+R()*3)+c*v*.45-s*(R()-.5)*1.2],g:9.5,t:1.1,s:.3,s1:1.5,a:.62})}
+  if(Math.abs(MBL.st)>.35&&!(MBL.hy>.5)){const q=Math.sign(MBL.st);for(let i=0;i<Math.max(1,n>>1);i++)ptk(p.x-s*(R()*1.4-.4)-c*q*-.6,PNTI.SL+.15,p.z-c*(R()*1.4-.4)+s*q*-.6,{sel:'asap',n:1,c:0xffffff,c1:0xdcf3f9,v:[c*q*(3+R()*5)*k+s*v*.4,1.4+3.4*k*R(),-s*q*(3+R()*5)*k+c*v*.4],g:8,t:.85,s:.28,s1:1.2,a:.6})}}
  // cipratan di kiri kanan haluan dan semburan mesin
- if(v>6&&(PRJ.t-=dt)<0){PRJ.t=GFX.e?.035:.1;const k=Math.min(1,v/28);[-1,1].forEach(q=>ptk(p.x+s*l*.35+c*q*1.15,PNTI.SL+.25,p.z+c*l*.35-s*q*1.15,{sel:'lembut',c:0xffffff,c1:0xd4f1f8,v:[c*q*(1.5+3*k)+s*v*.35,1.2+2.6*k*Math.random(),-s*q*(1.5+3*k)+c*v*.35],g:7,t:.7,s:.22,s1:.55+.4*k,a:.6}));ptk(x,PNTI.SL+.2,z,{sel:'lembut',c:0xffffff,c1:0xe0f6fb,v:[-s*2+(Math.random()-.5)*2,1.5+2.5*k,-c*2+(Math.random()-.5)*2],g:6,t:.8,s:.35,s1:1,a:.5})}}
+ if(v>6&&(PRJ.t-=dt)<0){PRJ.t=GFX.e?.035:.1;const k=Math.min(1,v/28),lx=MBL.lompat?.6:1.15;[-1,1].forEach(q=>ptk(p.x+s*l*.35+c*q*lx,PNTI.SL+.25,p.z+c*l*.35-s*q*lx,{sel:'asap',n:1,c:0xffffff,c1:0xd4f1f8,v:[c*q*(1.5+3*k)+s*v*.35,1.2+2.6*k*Math.random(),-s*q*(1.5+3*k)+c*v*.35],g:7,t:.7,s:.22,s1:.55+.4*k,a:.6}));ptk(x,PNTI.SL+.2,z,{sel:'asap',n:1,c:0xffffff,c1:0xe0f6fb,v:[-s*2+(Math.random()-.5)*2,1.5+2.5*k,-c*2+(Math.random()-.5)*2],g:6,t:.8,s:.35,s1:1,a:.5})}}
 function prJejakTick(dt){const{m,L}=PRJ;if(!L.length){m.visible=false;return}L.forEach(q=>q.t+=dt);while(L.length&&L[L.length-1].t>6)L.pop();m.visible=L.length>1;if(!m.visible)return;const P=m.geometry.attributes.position,C=m.geometry.attributes.color,U=m.geometry.attributes.uv,w=ptJam(),tr=.25+.75*dayF;
- L.forEach((q,i)=>{const b=.9+q.t*1.5*(.4+q.v),a=Math.max(0,1-q.t/6)*q.v*Math.min(1,.35+i*.4)*.85,y=PNTI.SL+ptOmbak(q.x,q.z,w)+.07;for(let j=0;j<3;j++){const k=i*3+j,e=(j-1)*b;P.setXYZ(k,q.x+q.c*e,y+(j===1?.03:0),q.z-q.s*e);C.setXYZW(k,tr,tr,tr,a);U.setXY(k,j/2,q.d/7)}});
+ L.forEach((q,i)=>{const b=(q.w||.9)+q.t*1.5*(.4+q.v),a=Math.max(0,1-q.t/6)*q.v*Math.min(1,.35+i*.4)*.85,y=PNTI.SL+ptOmbak(q.x,q.z,w)+.07;for(let j=0;j<3;j++){const k=i*3+j,e=(j-1)*b;P.setXYZ(k,q.x+q.c*e,y+(j===1?.03:0),q.z-q.s*e);C.setXYZW(k,tr,tr,tr,a);U.setXY(k,j/2,q.d/7)}});
  P.needsUpdate=C.needsUpdate=U.needsUpdate=true;m.geometry.setDrawRange(0,(L.length-1)*12)}
 
 /* ---------- penjaga dermaga ---------- */
 Object.assign(NPCAT,{dadan:[PNTI.x1-30,PNTI.jz-3]});
 const prNaik=id=>{const C=PRH.find(c=>c.id===id);if(DRIVE||FLY||B||ACT)return;gelapkan(()=>{if(DRIVE||FLY||B||ACT)return;C.taruh(...C.rumah);pl.position.set(C.rumah[0],PNTI.SL,C.rumah[1]);yaw=C.rumah[2]+Math.PI;enterCar(C)})};
-kNpc('dadan','Mang Dadan','Penjaga wahana air',{shirt:0x0ea5e9,pants:0xf8fafc,hair:0x1c1410,hat:0xf59e0b},{},()=>say('Mang Dadan · Wahana Air','Selamat datang di dermaga! Mau naik apa? <b>Gratis</b>, semuanya bisa kamu kendarai sendiri.<br>🚤 <b>Speedboat</b> paling kencang · 🛥️ <b>Perahu Motor</b> paling santai · 🍌 <b>Banana Boat</b> ditarik speedboat, awas terguling!<br><small>Di laut sungguhan, selalu pakai jaket pelampung dan ditemani orang dewasa.</small>',[...PRH.map(C=>({t:C.ic+' '+C.n,f:()=>prNaik(C.id)})),{t:'Nanti dulu',p:1}]));
+kNpc('dadan','Mang Dadan','Penjaga wahana air',{shirt:0x0ea5e9,pants:0xf8fafc,hair:0x1c1410,hat:0xf59e0b},{},()=>say('Mang Dadan · Wahana Air','Selamat datang di dermaga! Mau naik apa? <b>Gratis</b>, semuanya bisa kamu kendarai sendiri.<br>🚤 <b>Speedboat</b> paling kencang · 🛥️ <b>Perahu Motor</b> paling santai · 🍌 <b>Banana Boat</b> ditarik speedboat, awas terguling! · 🌊 <b>Jet Ski</b> paling lincah, bisa melompat di atas ombak!<br><small>Di laut sungguhan, selalu pakai jaket pelampung dan ditemani orang dewasa.</small>',[...PRH.map(C=>({t:C.ic+' '+C.n,f:()=>prNaik(C.id)})),{t:'Nanti dulu',p:1}]));
 // kNpc menaruh warga di darat terdekat; pindahkan ke lantai dermaga
 {const g=KN.dadan.g,[x0,z0]=[g.position.x,g.position.z],x=PNTI.derma[1]+5.4,z=PNTI.jz-5,c=circ.find(q=>Math.abs(q[0]-x0)<.01&&Math.abs(q[1]-z0)<.01);g.position.set(x,PNTI.derma[5],z);g.rotation.y=Math.PI/2;if(c){c[0]=x;c[1]=z}}
-ZONES.unshift(['Dermaga Wahana Air','Speedboat, perahu motor, dan banana boat',...P2(PNTI.derma[1]+4,PNTI.jz+3),24/S]);
+ZONES.unshift(['Dermaga Wahana Air','Speedboat, perahu motor, banana boat, jet ski',...P2(PNTI.derma[1]+4,PNTI.jz+3),24/S]);
 for(const x of[-790,-1000,-1180])for(const z of[-215,-15,185])ZONES.push(['Laut Pilar Mas','Pelampung oranye menandai ujungnya',...P2(x,z),175/S]);
 
 /* ---------- memuat ulang halaman di tengah laut: pemain tetap di samping perahunya ---------- */
@@ -180,4 +209,4 @@ for(const x of[-790,-1000,-1180])for(const z of[-215,-15,185])ZONES.push(['Laut 
 
 /* ---------- detak ---------- */
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);prJejakTick(dt);if(DRIVE&&MBL.air)dudukPerahu(DIRI,MBL);
- if(started&&playing&&!RS.v256){RS.v256=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🚤 BARU! Wahana air','Di <b>Pantai Pilar Mas</b> sekarang ada dermaga dengan <b>speedboat</b>, <b>perahu motor</b>, dan <b>banana boat</b>. Semuanya bisa kamu kendarai!<br>Lautnya juga jauh lebih luas: garis pelampungnya dipindah ke tengah laut.',[{t:'Asyik! 🌊',p:1}]))}}}
+ if(started&&playing&&!RS.v257){RS.v256=RS.v257=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🌊 BARU! Jet Ski','<b>Jet Ski</b> sudah siap di dermaga <b>Pantai Pilar Mas</b>, di samping speedboat, perahu motor, dan banana boat. Tekan GAS di laut lepas supaya bisa melompat!<br>Pantainya juga lebih indah: ombak berbuih, api unggun di malam hari, dan kalau beruntung, <b>lumba-lumba</b> 🐬 menemanimu.',[{t:'Asyik! 🌊',p:1}]))}}}
