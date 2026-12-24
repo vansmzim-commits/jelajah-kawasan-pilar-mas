@@ -1,5 +1,16 @@
 # Riwayat versi
 
+## v2.48.0 (24 Desember 2026)
+
+Setiap jam tepat (menit 00) koloni manusia di Bulan diserang bangsa Nox selama lima menit, dari darat dan dari luar angkasa. Sirene berbunyi dua menit sebelumnya.
+
+- Empat gelombang: Serbuan Darat dari tiga sarang Nox, Serbuan Udara dari kapal induk, Hujan Kapsul, lalu Raksasa Nox.
+- Kelima RAKSA (GARUDA, MACAN, NAGA, ELANG, GATOTKACA) menjaga koloni sendiri. Tiap robot memilih sasaran sesuai keahliannya, menghindar, menangkis, mundur ke hanggar saat rusak berat, dan mengeroyok raksasa bersama. NAGA berubah menjadi naga terbang saat bertempur.
+- Pertahanan baru: 12 menara meriam, 4 baterai rudal, drone penjaga, robot BIMA, perisai segi enam di atas kubah, dan Meriam Surya Agung yang menjatuhkan kapal induk di akhir serangan.
+- Musik perang, sirene, suara meriam, dan suara kapal induk. Musik biasa kembali setelah serangan selesai.
+- Pemain bisa menekan "Ikut bertempur" untuk mengambil alih salah satu robot. Hadiah diberikan sekali tiap jam. Kalau perisai habis tidak ada yang hilang.
+- Kapten Sagara menyediakan Latihan Siaga untuk mencoba serangan kapan saja.
+
 ## v2.47.0 (24 Desember 2026)
 
 BADAK berganti menjadi NAGA, robot dua wujud sesuai lembar desain bos. Kepemilikan, tingkat, dan upgrade BADAK terbawa ke NAGA.
