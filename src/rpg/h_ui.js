@@ -105,6 +105,7 @@ function pHarta(){return `<h3>Peta harta</h3><p class="s">Ada ${CHESTS.length} p
 addEventListener('keydown',e=>{const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
  const tuju={KeyI:'profil',KeyB:'tas',KeyP:'pet',KeyM:'misi'}[e.code];
  if(PANEL){if(e.code==='Tab')return;e.stopImmediatePropagation();if(/^(Enter|Space)$/.test(e.code))return;if(e.code==='Escape'||tuju){e.preventDefault();tuju&&!PANEL.shop&&!jendelaKini().hal.some(h=>h[0]===tuju)?openPanel(tuju):closePanel()}return}
+ if(e.code==='KeyB'&&document.body.classList.contains('wira'))return;/* perisai robot pesawat */
  if((tuju||e.code==='Escape')&&started&&playing&&!KKP.on&&!dlgOpen&&!B&&$('start').classList.contains('hide')){e.preventDefault();e.stopImmediatePropagation();openPanel(tuju||'menu')}},true);
 
 /* ---------- layar awal v1.1: kartu profil, avatar, progres misi ---------- */
