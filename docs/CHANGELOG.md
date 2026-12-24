@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.42.0 (24 Desember 2026)
+
+GATOTKACA dibentuk ulang menjadi kesatria baja yang ramping dan lincah.
+
+- Zirah putih berlapis dengan pinggir merah, rangka abu gelap, hiasan emas, dan mata hijau. Cat dan warna cahaya di Bengkel RAKSA ikut menyesuaikan.
+- Kepala bergaya wayang: gelung supit urang di belakang, jamang dan sumping emas, alis merah, kumis emas, dan garuda mungkur.
+- Dada dengan kalung emas bulan sabit dan pintu kokpit berbentuk belah ketupat, bahu berlapis, kelat bahu emas, dan tumpal merah di pinggul.
+- Sayap praba: dua kipas bilah merah bertulang hitam dengan ujung emas, yang mengembang saat terbang.
+- Senjata baru: pedang lengkung di tangan kiri (Pedang Laser), senapan cahaya di tangan kanan, perisai di lengan kanan, dan sarung pedang di pinggul.
+
 ## v2.41.0 (24 Desember 2026)
 
 Tangan dan kaki sekarang berayun berlawanan saat berjalan dan berlari: kaki kiri maju bersama tangan kanan, lalu sebaliknya.

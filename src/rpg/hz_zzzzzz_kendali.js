@@ -16,7 +16,7 @@ const WPN={
  macan:{utama:{n:'Laser Kembar',jn:'laser',jd:.17,k:.22,jr:140,w:.26,ps:4,dua:1},dekat:'Cakar Laser',berat:{n:'Granat Plasma',ic:'granat',jn:'granat',isi:3,ul:3.6,jd:.6,k:1.9,R:15},rudal:{n:4,k:.62,ul:6}},
  badak:{utama:{n:'Gatling Plasma',jn:'gatling',jd:.085,k:.105,jr:130,w:.2,ps:2.1},dekat:'Cula Laser',berat:{n:'Basoka Ganda',ic:'basoka',jn:'roket',isi:4,ul:4.6,jd:.95,k:1.45,R:14,dua:1},rudal:{n:10,k:.42,ul:8.5}},
  elang:{utama:{n:'Laser Runduk',jn:'laser',jd:.7,k:.98,jr:240,w:.55,ps:15,tembus:1},dekat:'Bilah Sayap Laser',berat:{n:'Bom Plasma',ic:'granat',jn:'granat',isi:4,ul:3.4,jd:.5,k:1.7,R:15},rudal:{n:8,k:.46,ul:6.5}},
- gatot:{utama:{n:'Meriam Laser',jn:'laser',jd:.32,k:.4,jr:160,w:.5,ps:7},dekat:'Gada Laser',berat:{n:'Sinar Dada',ic:'sinar',jn:'sinar',isi:1,ul:7,jd:2,k:6.4,R:6},rudal:{n:6,k:.52,ul:7}}};
+ gatot:{utama:{n:'Meriam Laser',jn:'laser',jd:.32,k:.4,jr:160,w:.5,ps:7},dekat:'Pedang Laser',berat:{n:'Sinar Dada',ic:'sinar',jn:'sinar',isi:1,ul:7,jd:2,k:6.4,R:6},rudal:{n:6,k:.52,ul:7}}};
 const KDL={P:[],amu:0,ulT:0,jdB:0,rdl:0,pns:0,lebih:0,bid:null,titik:new THREE.Vector3(),kunci:null,lesat:0,lsV:[0,0],lsC:0,sinar:0,hit:0,set:{s:1,b:1,u:1,k:0}};
 try{Object.assign(KDL.set,JSON.parse(localStorage.getItem('pilarmas-kendali'))||{})}catch(e){}
 const kdSimpan=()=>{try{localStorage.setItem('pilarmas-kendali',JSON.stringify(KDL.set))}catch(e){}};
