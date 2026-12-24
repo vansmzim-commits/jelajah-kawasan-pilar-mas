@@ -12,7 +12,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.71.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.72.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -316,7 +316,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.71.0 · Kota Utopia</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.72.0 · Izin Angkasa</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -5629,7 +5629,7 @@ const KIB={dk:20,/* tinggi geladak */bilah:[[64,76],[-64,76],[64,-78],[-64,-78]]
  kecil:[[29.5,84,1.3],[-29.5,84,-1.3],[30.5,56,1.5],[-30.5,56,-1.5],[-45,-3,-1.57],[31,-66,1.6],[-31,-66,-1.6],[31,-86,1.7],[-31,-86,-1.7],[0,-134,3.14]],
  rudal:[[21,-121,2.6],[-21,-121,-2.6],[21,122,.3],[-21,122,-.3]],
  jet:[[25,70,-2.2],[-25,70,2.2],[24,-55,-.8],[-24,-55,.8],[24,-74,-.8],[-24,-74,.8]],
- menara:[41,-3,7.5,20]/* x, z, setengah lebar, setengah panjang */,heli:[-24,-2],muncul:[26.6,-3]};
+ menara:[41,-3,7.5,20]/* x, z, setengah lebar, setengah panjang */,heli:[-24,-2],muncul:[24.5,-16]};
 const kpDalam=(x,z,m=0)=>{const P=KIB.tepi;let c=false,d=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[e,f]=P[j];if(b>z!==f>z&&x<(e-a)*(z-b)/(f-b)+a)c=!c;const X=e-a,Z=f-b,u=Math.max(0,Math.min(1,((x-a)*X+(z-b)*Z)/(X*X+Z*Z)));d=Math.min(d,Math.hypot(a+X*u-x,b+Z*u-z))}return(c?d:-d)>=m};
 const KIW=[0x7f8d9c,0x55616f,0x2c3540,0xe9b43a,0x63e6ff,0x9aa7b5,0x7c2b28];// abu lambung, abu tua, arang, emas, cahaya, abu muda, cat bawah air
 const KIBH=(()=>{const a=[];return{get m(){return a[0]||(a[0]=kiBahan(0))},get r(){return a[1]||(a[1]=kiBahan(1))},get l(){return a[2]||(a[2]=kiBahan(2,1.6))}}})();// badan kapal, rumah meriam, benda kecil
@@ -9952,8 +9952,8 @@ buatTP(TP);
 function buatTP(D){D.forEach(T=>{const[x,z]=T.at,g=GRP(x,z,0,scene),big=T.id==='desa'?1.5:1;T.x=x;T.z=z;g.scale.setScalar(big);MK(g,cylG(1.3,1.5,0.35,8),M_DSTONE(2,1),0,0.17,0);MK(g,cylG(1.05,1.05,0.06,8),GOLD,0,0.37,0,1,1,1,0,false);T.c=MK(g,KR0,PH2(0x7dd3fc,0x0369a1,130),0,1.75,0,1.3,1.1,1.3);T.c.userData.nc=true;T.r=MK(g,new THREE.TorusGeometry(0.85,0.05,6,28),GOLD,0,1.7,0,1,1,1,0,false);T.gl=glowS(0x7dd3fc,3.4,0.5);T.gl.position.y=1.7;g.add(T.gl);
  const l=label('Batu Teleport',T.n,2.8);l.position.y=3.6;g.add(l);T.lb=l;circ.push([x,z,1.35*big]);BNO.push({name:'Batu Teleport',verb:'Sentuh ',btn:'SENTUH',x,z,r:3.6*big,talk:()=>tpBuka(T)})})}
 function tpTemu(T){if(RS.tp.includes(T.id))return;RS.tp.push(T.id);SFX.magic();burst(T.x,1.8,T.z,22,0x7dd3fc,4);rtoast('🔷 Batu Teleport aktif!',T.n);gainXP(20,true);rsave()}
-function tpBuka(T){tpTemu(T);const l=TP.filter(q=>q!==T&&RS.tp.includes(q.id));say('🔷 Batu Teleport · '+T.n,l.length?'Mau pindah ke mana?':'Batu ini sudah aktif. Sentuh batu lain di Kota Petualang dan Dunia Seberang supaya bisa berpindah di antaranya!',l.map((q,i)=>({t:q.ic+' '+q.n,p:!i,f:()=>tpPergi(q)})).concat([{t:l.length?'Tetap di sini':'Oke',p:!l.length}]))}
-function tpPergi(T){if(B||DRIVE||FLY||ACT)return;const p=pl.position;SFX.magic();burst(p.x,p.y+1.2,p.z,26,0x7dd3fc,5);const a=hadap(T.x,T.z),bl=T.id==='desa'?[0,3.4]:[Math.sin(a)*2.6,Math.cos(a)*2.6];let x=T.x+bl[0],z=T.z+bl[1];if(hit(x,z))[x,z]=openAt(T.x,T.z,0);if(hit(x,z))for(let k=0;k<16;k++){const u=T.x+Math.sin(k*0.4)*3.2,v=T.z+Math.cos(k*0.4)*3.2;if(!hit(u,v)){x=u;z=v;break}}
+function tpBuka(T){tpTemu(T);if(alamTp(T)!=='bumi')return say('🔷 Batu Teleport · '+T.n,'Batu Teleport hanya menghubungkan tempat di dunia yang sama. Untuk pindah dunia, pakai <b>Nusantara</b>.<br><small>Dunia ini sudah tercatat. Lain kali kamu bisa langsung ke sini dari 🌌 Gerbang Bintang.</small>',[{t:'🛳️ Kembali ke Nusantara',f:izPulang},{t:'Tetap di sini',p:1}]);const l=TP.filter(q=>q!==T&&RS.tp.includes(q.id)&&alamTp(q)==='bumi');say('🔷 Batu Teleport · '+T.n,l.length?'Mau pindah ke mana?':'Batu ini sudah aktif. Sentuh batu lain di Kota Petualang dan Dunia Seberang supaya bisa berpindah di antaranya!',l.map((q,i)=>({t:q.ic+' '+q.n,p:!i,f:()=>tpPergi(q)})).concat([{t:l.length?'Tetap di sini':'Oke',p:!l.length}]))}
+function tpPergi(T){if(B||DRIVE||FLY||ACT)return;KI.on=window.__diKapal=false;const p=pl.position;SFX.magic();burst(p.x,p.y+1.2,p.z,26,0x7dd3fc,5);const a=hadap(T.x,T.z),bl=T.id==='desa'?[0,3.4]:[Math.sin(a)*2.6,Math.cos(a)*2.6];let x=T.x+bl[0],z=T.z+bl[1];if(hit(x,z))[x,z]=openAt(T.x,T.z,0);if(hit(x,z))for(let k=0;k<16;k++){const u=T.x+Math.sin(k*0.4)*3.2,v=T.z+Math.cos(k*0.4)*3.2;if(!hit(u,v)){x=u;z=v;break}}
  p.set(x,0,z);vy=0;yaw=Math.atan2(x-T.x,z-T.z);pl.rotation.y=yaw+Math.PI;if(PET_ON&&!RIDE.on){const o=petObj();o.g.position.set(x+1.5,0,z+1)}burst(x,1.2,z,26,0x7dd3fc,5);SFX2.boom();toast(T.ic+' '+T.n,'Berpindah dalam sekejap!');window.__mpSend&&window.__mpSend(true)}
 
 /* ---------- zona ---------- */
@@ -10997,6 +10997,7 @@ const JENDELA=[
  {n:'Pengaturan',ic:'atur',hal:[['atur','Permainan','main',()=>pAtur()],['suara','Suara','suara',()=>'<h3>Suara</h3>'+barisSuara()],['grafik','Grafik','grafik',()=>'<h3>Grafik</h3>'+barisGrafik()]]},
  {n:'Panduan',ic:'panduan',hal:[['panduan','Cara main','panduan',()=>pPanduan()],['tombol','Tombol','tombol',()=>pTombol()]]},
  {n:'Konser Pilar Mas',ic:'konser',hal:[['konser','Lagu','konser',()=>pKonser()]]},
+ {n:'Izin Angkasa',ic:'harta',hal:[['izin','Izin','prestasi',()=>pIzin()],['gerbang','Tujuan','harta',()=>pGerbang()]]},
  {n:'Pengetahuan Antariksa',ic:'panduan',hal:[['ilmubuku','Buku','panduan',()=>pIlmuBuku()],['ilmu','Kartu','harta',()=>pIlmu()],['ilmukuis','Kuis','prestasi',()=>pIlmuKuis()]]}];
 // toko: satu halaman per jenis barang, ditambah halaman menjual
 const TOKO={gatot:['Pandai Besi',['w']],sekar:['Zirah Kencana',['helm','zirah','perisai','sepatu']],laras:['Menara Ajaib',['ramuan','kostum']],mira:['Toko Petualang',['w','helm','zirah','perisai','sepatu','ramuan']]};
@@ -11009,7 +11010,7 @@ const halamanKini=j=>{const c=PANEL.view||PANEL.tab;return j.hal.find(h=>h[0]===
 function tandaMenu(){return{profil:RS.sp>0,pet:PET_ON&&petS().kn<20,teman:TM.minta.size>0}}
 function pMenu(){const T=tandaMenu(),fs=!!(document.fullscreenElement||document.webkitFullscreenElement);
  return '<div class="mnu">'+[['profil','Karakter','karakter'],['tas','Tas','tas'],['pet','Pet','pet'],['misi','Misi','misi'],['harta','Peta harta','harta'],['prestasi','Prestasi','prestasi'],
-  ['teman','Teman','teman'],['duel','Duel','duel'],['ilmubuku','Antariksa','harta'],['panduan','Panduan','panduan'],['atur','Pengaturan','atur'],['!penuh',fs?'Keluar layar penuh':'Layar penuh','penuh'],['!utama','Akun & avatar','utama']]
+  ['teman','Teman','teman'],['duel','Duel','duel'],['izin','Izin Angkasa','harta'],['ilmubuku','Buku Antariksa','panduan'],['panduan','Panduan','panduan'],['atur','Pengaturan','atur'],['!penuh',fs?'Keluar layar penuh':'Layar penuh','penuh'],['!utama','Akun & avatar','utama']]
   .map(([k,n,i])=>`<button type="button" data-a="ke" data-v="${k}" class="${T[k]?'tanda':''}">${ik(i)}<span>${n}</span></button>`).join('')+'</div>'}
 function keHalaman(v){if(v==='!utama'){closePanel();return openMenu()}if(v==='!penuh'){SFX.click();goFull(true);return setTimeout(()=>{if(PANEL)renderPanel()},800)}
  openPanel(v,null,PANEL&&(PANEL.view||PANEL.tab))}
@@ -11215,7 +11216,7 @@ function jual(v){const e=EQBY[v],c=COSBY[v];if(e?!RS.own.includes(v)||RS.eq[e.t]
  PANEL.jual=null;const n=e?jualNilai(e):{k:Math.floor(c.h/2),b:0};if(e){RS.own=RS.own.filter(x=>x!==v);delete RS.up[v]}else RS.cos=RS.cos.filter(x=>x!==v);
  RS.koin+=n.k;RS.batu+=n.b;SFX.buy();toast('Terjual! 🪙 +'+n.k+(n.b?' · 🪨 +'+n.b:''),(e||c).n);rsave(true);renderPanel()}
 const jualBtn=(id,n)=>`<button class="rbtn ${PANEL.jual===id?'yk':'g'}" data-a="jual" data-v="${id}">${PANEL.jual===id?'Yakin jual?':'Jual'} ${hargaK(n.k)}${n.b?hargaB(n.b):''}</button>`;
-function act(a,v){const e=EQBY[v];if(a==='jual')return jual(v);if(PANEL)PANEL.jual=null;if(a==='pilih'){PANEL.pil[PANEL.view||PANEL.tab]=v;SFX.click();return renderPanel()}if(a==='ke')return keHalaman(v);if(a.startsWith('tm'))return tmAct(a,v);if(a.startsWith('ks'))return ksAct(a,v);if(a==='hd')hdAct(v);
+function act(a,v){const e=EQBY[v];if(a==='jual')return jual(v);if(PANEL)PANEL.jual=null;if(a==='pilih'){PANEL.pil[PANEL.view||PANEL.tab]=v;SFX.click();return renderPanel()}if(a==='ke')return keHalaman(v);if(a.startsWith('tm'))return tmAct(a,v);if(a.startsWith('ks'))return ksAct(a,v);if(a.startsWith('iz'))return izAct(a,v);if(a==='hd')hdAct(v);
  if(a==='duel')return duelAjak(v);if(a==='job')return pilihJob(v);if(a==='bur')return burAmbil(+v);if(a==='kamera'){kameraKunci(!KUNCI,true);SFX.click()}if(a==='kamtbl'){kameraTombol(!KAMTBL);SFX.click()}if(a==='axinfo'){axInfo(!AXINFO);SFX.click()}if(a==='titikawal')return keTitikAwal();if(a==='duelset'){RS.duelOff=!RS.duelOff;SFX.click();duKirim()}
  if(a==='buy'){if(RS.koin<e.h||RS.lv<e.lv||e.job&&e.job!==RS.job||RS.own.includes(v))return SFX.fail();RS.koin-=e.h;RS.own.push(v);RS.eq[e.t]=v;RS.st.buy++;if(e.lv>=18)kisahEv('beli');SFX.buy();eqRefresh();const p=pl.position;burst(p.x,p.y+1.4,p.z,14,0xffd23f,3);toast('Dibeli & dipakai! '+e.ic,e.n);storyCheck();achCheck()}
  else if(a==='eq'){if(e.job&&e.job!==RS.job)return SFX.fail();RS.eq[e.t]=v;SFX.pakai();eqRefresh();achCheck()}else if(a==='uneq'){RS.eq[v]=null;SFX.click();eqRefresh()}
@@ -11358,8 +11359,10 @@ function buruT(){const L=['gumpal','plastik','kaleng','lumpur'],H=HUNT.find(h=>R
 const buruanT=()=>RS.bur.a?monT(RS.bur.a[0]):null;
 function wargaT(){const L=npcs.filter(n=>n.mission&&ST[n.mission]&&ST[n.mission].s!==2);return ST.active?null:L.sort((a,b)=>jarakP(a.g.position.x,a.g.position.z)-jarakP(b.g.position.x,b.g.position.z))[0]||null}
 function dekatB(){let b=null,bd=1e9;for(const s of STARS){if(!s.m.visible)continue;const d=jarakP(s.x,s.z);if(d<bd){bd=d;b=s}}return b}
-function tujuan(){const s=kisahKini();if(!s||RS.arahOff)return null;let o=s.to?s.to():s.t==='bunuh'||s.t==='boss'?monT(s.v):s.t==='lv'?buruT():null;if(!o&&s.t==='boss')o=MONS.find(m=>m.t===s.v);if(!o)return null;
- const m=o.d&&o.g?o:null,q=o.g&&o.g.position?o.g.position:o,di=dunia(pl.position),ke=dunia(q);if(ke!==di){const[x,z]=di===1?GL1:di===2?PULB:ke===1?GL0:AXLIFT;return{x,z,hx:x,hz:z,m:null}}return{x:q.x,z:q.z,hx:m?m.hx:q.x,hz:m?m.hz:q.z,m}}
+function tujuan(){const s=kisahKini();if(!s||RS.arahOff)return null;let o=s.to?s.to():s.t==='bunuh'||s.t==='boss'?monT(s.v):s.t==='lv'?buruT():null;if(!o&&s.t==='boss')o=MONS.find(m=>m.t===s.v);return tujuKe(o)}
+// titik di dunia lain diganti pintu keluar dunia ini; Bulan dan antariksa hanya lewat Nusantara (izTuju, jalur.js)
+function tujuKe(o){if(!o)return null;
+ const m=o.d&&o.g?o:null,q=o.g&&o.g.position?o.g.position:o,di=dunia(pl.position),ke=dunia(q);if(ke!==di){if(!di&&ke===2)return izTuju(3);const[x,z]=di===1?GL1:di===2?PULB:GL0;return{x,z,hx:x,hz:z,m:null}}return{x:q.x,z:q.z,hx:m?m.hx:q.x,hz:m?m.hz:q.z,m}}
 
 /* ---------- peta jalan: kisi 2 m yang diisi sedikit demi sedikit, lalu jarak dari tujuan ---------- */
 const AR0=-580,AR1=310,AZ0=-440,AZ1=290,SLK=2,NX=(AR1-AR0)/SLK|0,NZ0=(AZ1-AZ0)/SLK|0,PZ0=-1550,NZ1=NZ0+240,NZ=NZ1+228,BZ0_=-1628,BX0_=525,KISI=new Uint8Array(NX*NZ),JRK=new Uint16Array(NX*NZ),ANT=new Int32Array(NX*NZ);// bit 1 bebas, 2 bisa ke kanan, 4 bisa ke bawah; baris NZ0 ke atas = Pulau Langit
@@ -11391,9 +11394,10 @@ function arahTick(dt,t,p){bantuTick(dt);if(!started)return;if(!ARAH.siap||ARAH.i
   for(let i=0;i<P0.length-1&&n<NP;i++){const[a,b]=P0[i],[c,e]=P0[i+1],l=Math.hypot(c-a,e-b);while(u<=sg+l&&n<NP){const k=(u-sg)/(l||1),x=a+(c-a)*k,z=b+(e-b)*k;JO.position.set(x,0.16+lantai(x,z),z);JO.rotation.set(0,Math.atan2(c-a,e-b),0);JO.scale.setScalar(Math.min(1,(n+1)/2,(NP-n)/4));JO.updateMatrix();JEJ.setMatrixAt(n++,JO.matrix);u+=2.4}sg+=l}
   JEJ.count=n;JEJ.instanceMatrix.needsUpdate=true}}
 const _cd=new THREE.Vector3();
-function kisahHud(){const s=kisahKini(),e=$('rq');if(!s){e.innerHTML='🏆 <b>Semua bab tamat</b>';return}const q=ARAH.t;let a='';
- if(q&&!B){const w=ARAH.L.length>1?ARAH.L[1]:[q.x,q.z],p=pl.position,dx=w[0]-p.x,dz=w[1]-p.z;cam.getWorldDirection(_cd);const r=Math.atan2(-dx*_cd.z+dz*_cd.x,dx*_cd.x+dz*_cd.z),m=ARAH.P.length>3?ARAH.P.length*SLK*0.85:jarakP(q.x,q.z);a=`<i class="ar" style="transform:rotate(${Math.round(r*57.3)}deg)">⬆</i><u>${m<4?'di sini':Math.round(m)+' m'}</u> `}
- else if(s.tab&&!B)a='<i class="ar">👆</i>';
+// panah kecil dan jarak di depan tulisan misi
+function arahHtml(){const q=ARAH.t;if(!q||B)return'';const w=ARAH.L.length>1?ARAH.L[1]:[q.x,q.z],p=pl.position,dx=w[0]-p.x,dz=w[1]-p.z;cam.getWorldDirection(_cd);const r=Math.atan2(-dx*_cd.z+dz*_cd.x,dx*_cd.x+dz*_cd.z),m=ARAH.P.length>3?ARAH.P.length*SLK*0.85:jarakP(q.x,q.z);return`<i class="ar" style="transform:rotate(${Math.round(r*57.3)}deg)">⬆</i><u>${m<4?'di sini':Math.round(m)+' m'}</u> `}
+function kisahHud(){const s=kisahKini(),e=$('rq');if(!s){e.innerHTML='🏆 <b>Semua bab tamat</b>';return}let a=arahHtml();
+ if(!a&&s.tab&&!B)a='<i class="ar">👆</i>';
  e.innerHTML=a+`${s.g>1&&s.t!=='lv'?`<u>${Math.min(s.g,Math.max(0,kemajuan(s)))}/${s.g}</u> `:''}<b>${s.n.replace(/^Kalahkan (\d+ )?/,'⚔️ ').replace(/^Selesaikan \d+ /,'')}</b>`}
 function arahMM(){const q=ARAH.t;if(!q)return;const X=x=>mx(P2(x,0)[0]),Y=z=>my(P2(0,z)[1]);if(ARAH.P.length>2){mg.strokeStyle='#ffd23f';mg.lineWidth=2.5;mg.setLineDash([5,4]);mg.beginPath();ARAH.P.forEach(([x,z],i)=>{if(i%2&&i<ARAH.P.length-1)return;i?mg.lineTo(X(x),Y(z)):mg.moveTo(X(x),Y(z))});mg.stroke();mg.setLineDash([])}
  const c=mg.canvas,r=7+Math.sin(performance.now()/200)*2,x=Math.max(9,Math.min(c.width-9,X(q.x))),y=Math.max(9,Math.min(c.height-9,Y(q.z)));mg.fillStyle='#ffd23f';mg.strokeStyle='#b91c1c';mg.lineWidth=2.5;mg.beginPath();mg.arc(x,y,r,0,7);mg.fill();mg.stroke()}
@@ -11410,6 +11414,7 @@ function pPanduan(){const H=HUNT.find(h=>RS.lv<=h.b)||HUNT[HUNT.length-1],d=(j,t
  +d('🧭 Bingung mau ke mana?','Ikuti <b>panah emas</b> di tanah. Tulisan emas di pojok kiri atas adalah misimu sekarang. Ketuk tulisan itu untuk penjelasan.')
  +d('⭐ Cara naik level',`1. Kerjakan misi bab, XP-nya paling besar.<br>2. Ambil 🎯 buruan dan 📅 misi harian.<br>3. Berburu di tempat yang cocok. Untuk Level ${RS.lv}: <b>${H.nm}</b> (${H.where}).<br>Monster yang jauh lebih lemah hanya memberi sedikit XP.`)
  +d('🌌 Pulau Langit',`Untuk Level 60 sampai 100. Masuk lewat <b>Gerbang Langit</b> di utara Desa Cahaya. Setelah pernah ke sana, kamu bisa pulang pergi dengan 🔷 Batu Teleport. Bisa juga terbang: naik helikopter setinggi 80 m lebih ke pulau yang terlihat di atas Desa Cahaya. Untuk pulang, terbang ke atas awan di luar pulau, lalu tahan tombol turun.`)
+ +d('🌠 Dunia atas','Bulan, Mars, Saturnus, dan Utopia adalah <b>dunia lain</b>. Satu-satunya jalan ke sana adalah kapal induk <b>Nusantara</b>: temui <b>Sersan Damar</b> di ujung dermaga pantai, lalu buka <b>Gerbang Bintang</b> di geladak. Izinnya bertahap. Lihat syaratmu di Menu, <b>Izin Angkasa</b>.')
  +d('👥 Melawan boss','Boss 👑 dan Ketua terlalu kuat untuk satu orang. Berdiri dekat boss, tekan LAWAN, lalu pilih <b>📣 Panggil teman</b>. Siapa pun yang melawan musuh yang sama jadi party: XP bonus sampai +50%.<br>Tidak ada teman? Pilih <b>🛡️ Ksatria Bantuan</b>.')
  +d('⚔️ Menang bertarung','Isi energi dulu sebelum mulai. Kalahkan anak buah lebih dulu, baru boss. <b>💡 Pintar</b> menembus perisai boss. Ramuan dibatasi 3 kali, atau 5 kali saat melawan boss. Setelah 24 giliran musuh mengamuk.')
  +d('🪙 Mencari koin','Koin terbanyak dari misi bab, buruan, dan Ketua. Simpan koin untuk senjata dulu, baru armor. Barang lama bisa dijual di Tas.')
@@ -11557,9 +11562,9 @@ const TURB=[['bengkel',()=>dpn(1),'Bengkel Orbit','Senjata dan armor kuat dijual
 
 /* ---------- Bab 16–20 ---------- */
 const misiT=()=>KN.sagara;
-BAB.push({n:'Mendarat di Luna Raya',ic:'🚀',a:100,z:106,c:'Roket PILAR MAS 1 siap membawamu <b>ke Bulan</b>! Di sana berdiri <b>Luna Raya</b>, kota manusia yang penuh robot AI. Tetapi cahaya ungu mulai mendekat.'},{n:'Robot yang Dibajak',ic:'🤖',a:106,z:112,c:'Robot tambang helium tiba-tiba menyerang manusia. Ada yang <b>membajak</b> pikirannya. Naiki RAKSA dan selamatkan mereka.'},{n:'Rahasia Kawah Kristal',ic:'💎',a:112,z:118,c:'Jejak sinyal pembajak mengarah ke <b>Kawah Kristal</b>. Seseorang kecil bersembunyi di sana, dan ia ketakutan.'},{n:'Sisi Gelap Bulan',ic:'🌑',a:118,z:124,c:'Kaum Nox mencuri <b>Inti Cahaya</b> dari reaktor kota. Kejar mereka sampai ke Sisi Gelap!'},{n:'Cahaya untuk Dua Dunia',ic:'👑',a:124,z:130,c:'<b>Ratu Nox</b> bersiap memadamkan cahaya Bumi. Inilah pertempuran terakhir, dan mungkin juga awal persahabatan.'});
+BAB.push({n:'Mendarat di Luna Raya',ic:'🚀',a:100,z:106,c:'Kapal induk <b>Nusantara</b> siap membawamu <b>ke Bulan</b>! Di sana berdiri <b>Luna Raya</b>, kota manusia yang penuh robot AI. Tetapi cahaya ungu mulai mendekat.'},{n:'Robot yang Dibajak',ic:'🤖',a:106,z:112,c:'Robot tambang helium tiba-tiba menyerang manusia. Ada yang <b>membajak</b> pikirannya. Naiki RAKSA dan selamatkan mereka.'},{n:'Rahasia Kawah Kristal',ic:'💎',a:112,z:118,c:'Jejak sinyal pembajak mengarah ke <b>Kawah Kristal</b>. Seseorang kecil bersembunyi di sana, dan ia ketakutan.'},{n:'Sisi Gelap Bulan',ic:'🌑',a:118,z:124,c:'Kaum Nox mencuri <b>Inti Cahaya</b> dari reaktor kota. Kejar mereka sampai ke Sisi Gelap!'},{n:'Cahaya untuk Dua Dunia',ic:'👑',a:124,z:130,c:'<b>Ratu Nox</b> bersiap memadamkan cahaya Bumi. Inilah pertempuran terakhir, dan mungkin juga awal persahabatan.'});
 {let b=15;const Q=(lv,v,n,d,o)=>KISAH.push(Object.assign({bab:b,lv,t:'bln',v,g:1,n,d},o)),M_=(lv,v,n,d)=>Q(lv,'m:'+v,n,d+' Bicara dengan Kapten Sagara di Hanggar RAKSA.',{to:misiT,k:1500,sup:1}),U=(lv,v,g)=>KISAH.push({bab:b,lv,t:'bunuh',v,g,n:`Kalahkan ${g} ${MT[v].n}`,d:`Musuh ini ada di ${HUNTB.find(H=>H.t.includes(v)).nm}, di luar kubah.`}),X=(lv,v)=>KISAH.push({bab:b,lv,t:'boss',v,g:1,besar:4,n:'Kalahkan '+MT[v].n,d:`👑 Boss di ${LAIRB.find(L=>L.t===v).nm}. Untuk ${MT[v].party} ksatria: panggil teman, atau ajak Ksatria Bantuan.`}),L=lv=>KISAH.push({bab:b,lv:lv-1,t:'lv',g:lv,kecil:1,n:`Capai Level ${lv}`,d:'Berburu di tempat yang cocok, atau ulangi misi RAKSA di Hanggar.'});
- Q(100,'tiba','Terbang ke Bulan','Naik lift menara di Pangkalan Antariksa, masuk ke roket, lalu pilih 🌙 Ke Bulan.',{to:()=>pl.position.y>90?{x:AXB.pad[0],z:AXB.menara[1]+13}:{x:AXLIFT[0],z:AXLIFT[1]},k:2000});Q(100,'kartika','Temui Gubernur Kartika','Masuk lewat pintu kubah, lalu ke Balai Gubernur di tepi alun-alun.',{to:()=>KN.kartika});
+ Q(100,'tiba','Terbang ke Bulan','Lengkapi Izin Bulan, naik ke kapal induk Nusantara lewat Sersan Damar di dermaga pantai, lalu buka Gerbang Bintang.',{to:()=>({x:BLC[0],z:BLC[1]+133}),tab:'izin',k:2000});Q(100,'kartika','Temui Gubernur Kartika','Masuk lewat pintu kubah, lalu ke Balai Gubernur di tepi alun-alun.',{to:()=>KN.kartika});
  Q(100,'tur','Kenali 4 tempat di Luna Raya','Datangi Bengkel Orbit, Klinik Luna, Stasiun Maglev, dan Hanggar RAKSA.',{g:4,to:()=>{const t=TURB.filter(q=>!RS.bl.s.includes(q[0])).map(q=>q[1]()).sort((a,b)=>jarakP(...a)-jarakP(...b))[0];return t&&{x:t[0],z:t[1]}}});
  U(101,'noxi',10);Q(101,'sagara','Temui Kapten Sagara','Ia menunggu di depan Hanggar RAKSA, di utara kubah.',{to:misiT});M_(101,'simulasi','Misi RAKSA: Simulasi Pilot','Belajar mengendalikan robot tempur.');U(103,'kutudebu',10);M_(104,'surya','Misi RAKSA: Pertahankan Ladang Surya','Tiga gelombang alien menyerang sumber listrik kota.');KISAH.push({bab:b,lv:105,t:'beli',g:1,n:'Beli perlengkapan Orbit',d:'Teh Rani di Bengkel Orbit menjual senjata dan armor Level 105.',to:()=>KN.rani});L(106);
  b=16;U(106,'borbajak',12);M_(107,'konvoi','Misi RAKSA: Kawal Konvoi Helium','Antar truk helium sampai ke kota dengan selamat.');L(109);X(109,'kepiting');U(110,'ulatnox',12);M_(111,'meteor','Misi RAKSA: Hujan Meteor','Hancurkan meteor sebelum menimpa Reaktor Cahaya.');L(112);
@@ -11568,12 +11573,8 @@ BAB.push({n:'Mendarat di Luna Raya',ic:'🚀',a:100,z:106,c:'Roket PILAR MAS 1 s
  b=19;U(124,'bayangnox',16);M_(126,'induk','Misi RAKSA: Induk Kepiting','Raksasa ini menjaga jalan ke istana Ratu Nox.');L(128);M_(128,'ratu','Misi RAKSA: Ratu Nox','Pertempuran terakhir untuk cahaya dua dunia.');Q(128,'damai','Bawa kabar ke Gubernur Kartika','Ratu Nox ingin meminta maaf. Temui mereka di depan Balai Gubernur.',{to:()=>KN.kartika,k:10000,sup:5});L(130)}
 ACH.push(['bulan','Jejak di Bulan','🌙','Mendarat di Bulan',()=>!!RS.bl.v],['pilot','Pilot RAKSA','🤖','Selesaikan 3 misi RAKSA',()=>MISID.filter((_,i)=>RS.bl.m>>i&1).length>=3],['damai','Pelindung Dua Dunia','💚','Damaikan manusia dan Kaum Nox',()=>RS.bl.z===2]);
 
-/* ---------- Komandan Bayu dan pintu roket ---------- */
-const blBoleh=()=>RS.lv>=LVBULAN&&(axLulus()||RS.gmb);
-axBulan=function(){say('Komandan Bayu · Misi Bulan',RS.lv<LVBULAN?`Di Bulan sudah berdiri kota <b>Luna Raya</b>, tetapi musuh di sana sangat kuat. Hanya kesatria <b>Level ${LVBULAN}</b> yang kuizinkan berangkat.<br>Levelmu sekarang <b>${RS.lv}</b>. Terus berlatih, ya!`:axLulus()||RS.gmb?'Kapal sudah siap! Naik <b>Lift Menara</b>, jalan ke pintu roket, lalu pilih <b>🌙 Ke Bulan</b>. Perjalanan aslinya 3 hari, tetapi kita persingkat menjadi beberapa menit.':'Kamu sudah cukup kuat. Selesaikan dulu <b>Program Astronot</b>, lalu kita berangkat!',[{t:RS.lv<LVBULAN?'Aku akan siap! 🌙':'Berangkat! 🚀',p:1}])};
-{const f=axNaik;axNaik=function(){if(!blBoleh())return f();if(RK.L?RK.T>-26:axSisa()<75&&axSisa()>60)return toast('Tunggu sebentar','Roket sedang bersiap');
- const go=()=>{if(RK.L?RK.T>-26:!axRoketSiap())return toast('Tunggu sebentar','Roket sedang bersiap');if(RIDE.on)rideOff();if(!RK.L)axMulai(true);gelapkan(()=>{if(!RK.L)return;RK.naik={n:RK.L.t0,or:0,bl:1};RK.kam=false;window.__terbang=()=>true;document.body.classList.add('axc');yaw=0;$('axTeks').textContent=''})};
- say('🚀 PILAR MAS 1 · Mau terbang ke mana?','🌙 <b>Ke Bulan</b>: lepas landas, hindari batu antariksa, lalu daratkan kapalmu sendiri di Luna Raya.<br>🌍 <b>Mengitari Bumi</b>: penerbangan santai sekitar 2 menit.',[{t:'🌙 Ke Bulan',p:1,f:go}].concat(axLulus()?[{t:'🌍 Mengitari Bumi',f}]:[]).concat(RS.bl.v?[{t:'⏩ Langsung ke Luna Raya',f:()=>bulanTiba(true)}]:[]).concat([{t:'Belum'}]))}}
+/* ---------- Komandan Bayu: jalan ke Bulan lewat Nusantara (syaratnya di hz_zzzzzz_zzzzzzzzzz_jalur.js) ---------- */
+axBulan=function(){say('Komandan Bayu · Misi Bulan',(izPunya(3)?'Izin Bulanmu sudah lengkap! ':'Untuk ke Bulan kamu perlu <b>Izin Bulan</b>. ')+'Roket ini hanya untuk latihan mengitari Bumi. Ke Bulan, kita berangkat dari <b>Gerbang Bintang</b> di geladak kapal induk <b>Nusantara</b>. Sersan Damar menjemputmu di ujung dermaga pantai.',[{t:'🗺️ Lihat syaratnya',f:()=>openPanel('izin')},{t:'Siap! 🌙',p:1}])};
 
 /* =====================================================================
    WARGA ARUNALA v2.69 — bangsa Laras dan cerita "Nada yang Hilang".
@@ -12775,16 +12776,16 @@ function tmPindah(x,z,arah){const p=pl.position;SFX.magic();burst(p.x,p.y+1.2,p.
  if(PET_ON&&!RIDE.on){const o=petObj();if(o)o.g.position.set(x+1.5,0,z+1)}burst(x,1.2,z,26,0x86efac,5);SFX2.boom();duKirim()}
 function tmDatang(i){const a=TM.on.get(i),f=tmTeman(i);if(!f)return;if(!a||!tmPos(a)){SFX.fail();return toast(f.n+' sedang offline','Kamu bisa datang saat dia online')}
  if(!tmBisa()){SFX.fail();return toast('Belum bisa datang','Turun dari kendaraan atau selesaikan kegiatanmu dulu')}
- const[x,z]=tmPos(a),t=tmTempat(x,z);if(!t){SFX.fail();return toast('Belum bisa datang','Tempat '+a.nick+' terlalu sempit. Coba lagi sebentar')}
- const p=pl.position;TM.back={x:p.x,z:p.z,r:pl.rotation.y,n:tmDi({tgt:{p:[p.x,0,p.z]}})};
- if(PANEL)closePanel();closeDlg();tmPindah(t[0],t[1],Math.atan2(x-t[0],z-t[1]));
+ const[x,z]=tmPos(a),kp=Array.isArray(a.tgt.kd),t=kp?[x,z]:tmTempat(x,z);if(!bolehAngkasa(kp?'kapal':alamDi({x,z}),true))return;if(!t){SFX.fail();return toast('Belum bisa datang','Tempat '+a.nick+' terlalu sempit. Coba lagi sebentar')}
+ const p=pl.position;TM.back={k:KI.on,x:p.x,z:p.z,r:pl.rotation.y,n:tmDi({tgt:{p:[p.x,0,p.z]}})};
+ if(PANEL)closePanel();closeDlg();if(kp){SFX.magic();utKapal();return toast('Kamu sampai di geladak Nusantara 👫',a.nick+' juga ada di kapal ini')}KI.on=window.__diKapal=false;tmPindah(t[0],t[1],Math.atan2(x-t[0],z-t[1]));
  const m=tmLawan(a);if(!m)return toast('Kamu sampai di tempat '+a.nick+' 👫',tmDi(a));
  // monster itu mungkin baru dikalahkan di layar ini, atau sedang berjalan di tempat lain: samakan dengan layar teman
  if(m.dead){m.dead=false;m.g.visible=true;m.g.position.set(m.hx,0,m.hz)}
  if(!m.d.boss&&!m.static){const r=+a.tgt.r||0,u=x+Math.sin(r)*2.9,v=z+Math.cos(r)*2.9;if(!hit(u,v))m.g.position.set(u,0,v)}
  battle(m,true);if(B&&B.m===m){TM.tolong=B;blog(`💚 Kamu datang membantu <b>${esc(a.nick)}</b>!`)}}
 function tmPulang(){const b=TM.back;if(!b)return;if(!tmBisa()){SFX.fail();return toast('Belum bisa kembali','Turun dari kendaraan atau selesaikan kegiatanmu dulu')}
- TM.back=null;if(PANEL)closePanel();tmPindah(b.x,b.z,b.r);toast('Kembali ke tempat semula',b.n)}
+ TM.back=null;if(PANEL)closePanel();if(b.k){SFX.magic();utKapal()}else{KI.on=window.__diKapal=false;tmPindah(b.x,b.z,b.r)};toast('Kembali ke tempat semula',b.n)}
 // dipanggil fWin saat pertarungan bersama dimenangkan
 function tmMenang(ex){if(!TM.tolong||TM.tolong!==B)return;TM.tolong=null;RS.st.tolong=(RS.st.tolong||0)+1;ex.push('💚 Menolong teman')}
 
@@ -13718,7 +13719,7 @@ function axTick(dt,t){const p=pl.position,T=axWaktu(),jr=axJarak(p);RK.d=Math.hy
  // gravitasi ringan di dalam kubah
  if(!onG&&!FLY&&!DRIVE&&!B&&!NG.air&&!RK.naik&&Math.hypot(p.x-AXB.kubah[0],p.z-AXB.kubah[1])<AXB.kubah[2]-1)vy+=16.4*dt;
  if(RK.kam&&RK.kp&&Math.hypot(p.x-RK.kp.x,p.z-RK.kp.z)>.6){RK.kam=false;axHud()}
- if(started&&playing&&!RS.v216){RS.v216=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🚀 BARU! Pangkalan Antariksa',`Roket <b>PILAR MAS 1</b> setinggi 124 meter berdiri di sebelah barat Pilar Mas! Ikuti jalan depan ke arah barat sampai gerbang roket.<br>Ikuti <b>Program Astronot</b>, tonton peluncuran, lalu terbang mengitari Bumi. Semua level boleh ikut.${RS.lv>=LVBULAN?'<br>🌙 Untukmu yang sudah Level 100, <b>Bab 15</b> juga sudah terbuka.':''}`,[{t:'Ayo ke sana! 🚀',p:1}]))}}
+ if(started&&playing&&!RS.v216){RS.v216=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🚀 BARU! Pangkalan Antariksa',`Roket <b>PILAR MAS 1</b> setinggi 124 meter berdiri di sebelah barat Pilar Mas! Ikuti jalan depan ke arah barat sampai gerbang roket.<br>Ikuti <b>Program Astronot</b>, tonton peluncuran, lalu terbang mengitari Bumi. Semua level boleh ikut.`,[{t:'Ayo ke sana! 🚀',p:1}]))}}
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);axTick(dt,t)}}
 {const f=rpgBusyF;rpgBusyF=function(){return f()||!!RK.naik||!!RK.mini}}
 {const f=rpgNearF;rpgNearF=function(p){if(RK.naik||RK.mini){near=null;return}f(p)}}
@@ -13788,19 +13789,19 @@ function blFase(f){BLJ.f=f;BLJ.s=0;const c=document.body.classList;c.toggle('kem
  if(f==='jelajah'){BLJ.x=BLJ.y=0;blBatu();BLJ.R.L.forEach((q,i)=>blSebar(q,-90-i*13));BLJ.bn=BLJ.kena=0;toastL('Gerakkan kapal',document.body.classList.contains('touch')?'Pakai joystick. Hindari batu, ambil bintang!':'Pakai W A S D. Hindari batu, ambil bintang!')}
  if(f==='darat'){orbit(false);BLJ.R.g.visible=false;if(!BLN.siap)bulanBangun();pl.position.set(BLC[0],0,BLC[1]+130);BLJ.x=24;BLJ.y=112;BLJ.vx=-2;BLJ.vy=-8;BLJ.md=0;BLJ.ot=0;toastL('Daratkan kapalmu!',document.body.classList.contains('touch')?'Tahan 🔥 untuk mengerem, joystick untuk menggeser':'Tahan Spasi untuk mengerem, A D untuk menggeser')}}
 const toastL=(a,b)=>toast(a,b);
-function blMulai(){RK.naik=null;RK.or=0;document.body.classList.remove('axc');document.body.classList.add('blj');BLJ.on=true;pl.visible=false;orbit(true);if(ORB)ORB.k.visible=true;blBatu();BLJ.R.g.visible=false;blFase('bakar')}
+function blMulai(){KI.on=window.__diKapal=false;RK.naik=null;RK.or=0;document.body.classList.remove('axc');document.body.classList.add('blj');BLJ.on=true;pl.visible=false;orbit(true);if(ORB)ORB.k.visible=true;blBatu();BLJ.R.g.visible=false;blFase('bakar')}
 function blSelesai(){BLJ.on=false;BLJ.f='';BLJ.tk=false;document.body.classList.remove('blj','kemudi','darat');window.__terbang=null;pl.visible=true;AXK_.style.opacity=0;if(BLJ.R)BLJ.R.g.visible=false;orbit(false);if(ORB)ORB.g.children[1].visible=true;API4.visible=false;gemuruh(0);if(BLN.kapal)BLN.kapal.position.set(BLC[0],1.2,BLC[1]+156);if(cam.fov!==60){cam.fov=60}cam.far=CF0;cam.updateProjectionMatrix();vy=0}
-function bulanTiba(cepat){if(BLJ.akhir)return;BLJ.akhir=true;const jalan=BLJ.on,h=jalan&&BLJ.md?{b:BLJ.bn,m:BLJ.md}:null;if(RIDE.on)rideOff();gelapkan(()=>{BLJ.akhir=false;blSelesai();if(RK.naik){RK.naik=null;document.body.classList.remove('axc')}if(!BLN.siap)bulanBangun();const p=pl.position;p.set(BLC[0],0,BLC[1]+133);vy=0;yaw=0;pitch=.12;pl.rotation.y=Math.PI;if(PET_ON){const o=petObj();o.g.position.set(p.x+1.6,0,p.z+1)}window.__mpSend&&window.__mpSend(true);toast('🌙 Pelabuhan Luna','Gravitasi di sini hanya seperenam Bumi');
+function bulanTiba(cepat){if(BLJ.akhir)return;BLJ.akhir=true;const jalan=BLJ.on,h=jalan&&BLJ.md?{b:BLJ.bn,m:BLJ.md}:null;if(RIDE.on)rideOff();gelapkan(()=>{BLJ.akhir=false;blSelesai();if(RK.naik){RK.naik=null;document.body.classList.remove('axc')}if(!BLN.siap)bulanBangun();KI.on=window.__diKapal=false;const p=pl.position;p.set(BLC[0],0,BLC[1]+133);vy=0;yaw=0;pitch=.12;pl.rotation.y=Math.PI;if(PET_ON){const o=petObj();o.g.position.set(p.x+1.6,0,p.z+1)}window.__mpSend&&window.__mpSend(true);toast('🌙 Pelabuhan Luna','Gravitasi di sini hanya seperenam Bumi');
   if(h){const k=100+h.b*25+h.m*150;addKoin(k);rtoast('🛬 Pendaratan '+'⭐'.repeat(h.m),`+${k} koin`)}const awal=!RS.bl.v;RS.bl.v=1;if(!RS.tp.includes('luna')){RS.tp.push('luna')}rsave(true);blEv('tiba');achCheck();ziziTempat();BLN.damai();
   if(awal)POPS.push(()=>say('🤖 LUMI · Drone pendampingmu','Bip! Halo, aku <b>LUMI</b>. Aku akan terbang di sampingmu selama di Bulan.<br>Di depan sana <b>Kota Luna Raya</b>. Lompat, lalu tahan tombol lompat untuk menyalakan <b>jetpack</b>!',[{t:'Halo, LUMI! 👋',p:1,f:()=>say('🤖 LUMI','Monster kecil di luar kubah bisa kamu lawan seperti biasa. Untuk alien raksasa, kamu perlu naik robot tempur <b>RAKSA</b> di hanggar utara.<br>Ikuti panah emas ke <b>Gubernur Kartika</b> dulu, ya.',[{t:'Ayo! 🌙',p:1}])}]))},cepat?420:300)}
-function bumiPulang(){say('🚀 Kapal LUNA PERTIWI','Mau pulang ke Pangkalan Antariksa di Bumi? Kamu bisa kembali ke Bulan kapan saja lewat roket atau Batu Teleport.',[{t:'🌍 Pulang ke Bumi',p:1,f:()=>{if(RIDE.on)rideOff();gelapkan(()=>{window.__terbang=()=>true;document.body.classList.add('blj');BLJ.on=true;BLJ.akhir=false;pl.visible=false;blFase('pulang');BLJ.y=0;SFX2.boom()})}},{t:'Belum'}])}
-function bumiTiba(){if(BLJ.akhir)return;BLJ.akhir=true;gelapkan(()=>{BLJ.akhir=false;blSelesai();const p=pl.position,q=openAt(-199,121,2);p.set(q[0],0,q[1]);yaw=Math.PI/2;pl.rotation.y=yaw+Math.PI;if(PET_ON){const o=petObj();o.g.position.set(p.x+1.5,0,p.z+1)}toast('🌍 Pangkalan Antariksa','Selamat datang kembali di Bumi');rsave(true);window.__mpSend&&window.__mpSend(true)})}
+function bumiPulang(){say('🚀 Kapal LUNA PERTIWI','Mau pulang ke geladak <b>Nusantara</b> di Bumi? Kamu bisa kembali ke Bulan kapan saja lewat 🌌 Gerbang Bintang.',[{t:'🛳️ Pulang ke Nusantara',p:1,f:()=>{if(RIDE.on)rideOff();gelapkan(()=>{window.__terbang=()=>true;document.body.classList.add('blj');BLJ.on=true;BLJ.akhir=false;pl.visible=false;blFase('pulang');BLJ.y=0;SFX2.boom()})}},{t:'Belum'}])}
+function bumiTiba(){if(BLJ.akhir)return;BLJ.akhir=true;gelapkan(()=>{BLJ.akhir=false;blSelesai();utKapal();toast('🛳️ Kembali ke Nusantara','Selamat datang kembali di Bumi');rsave(true);window.__mpSend&&window.__mpSend(true)})}
 BNO.push({name:'Kapal LUNA PERTIWI',verb:'Naik ',btn:'PULANG',x:PULB[0],z:PULB[1]+2,r:5,ada:()=>!BLJ.on,talk:bumiPulang});
 
 /* ---------- detak perjalanan ---------- */
 function bljTick(dt,t){const J=BLJ,K=(...c)=>c.some(q=>keys[q]),ix=blWajar((K('KeyD','ArrowRight')?1:0)-(K('KeyA','ArrowLeft')?1:0)+jx),iy=blWajar((K('KeyW','ArrowUp')?1:0)-(K('KeyS','ArrowDown')?1:0)-jy);J.s+=dt;vy=0;
  if(J.f!=='darat'&&J.f!=='pulang')pl.position.set(PX,PY+900,PZ);
- if(J.f==='bakar'){blHud('🌍 Orbit Bumi','Mesin menyala ke arah Bulan');blTeks(J.s<4.5?'Komandan Bayu: "Arah sudah terkunci. Nyalakan mesin menuju Bulan!"':'Kecepatan 39.000 km per jam. Selamat jalan, Bumi!');gemuruh(J.s>1.5&&J.s<8?.35:0);if(J.s>9)blFase('jelajah')}
+ if(J.f==='bakar'){blHud('🌍 Orbit Bumi','Mesin menyala ke arah Bulan');blTeks(J.s<4.5?'Laksamana Bahari: "Arah sudah terkunci. Nyalakan mesin menuju Bulan!"':'Kecepatan 39.000 km per jam. Selamat jalan, Bumi!');gemuruh(J.s>1.5&&J.s<8?.35:0);if(J.s>9)blFase('jelajah')}
  else if(J.f==='jelajah'){const D=38,u=Math.min(1,J.s/D),R=J.R,v=38+u*20;gemuruh(.06);J.vx+=(ix*15-J.vx)*Math.min(1,dt*5);J.vy+=(iy*11-J.vy)*Math.min(1,dt*5);J.x=Math.max(-11,Math.min(11,J.x+J.vx*dt));J.y=Math.max(-6,Math.min(6,J.y+J.vy*dt));if(J.sil>0)J.sil-=dt;
   R.L.forEach(q=>{const m=q.m.position;m.z+=v*dt*(J.sil>1.2?.4:1);q.m.rotation.x+=q.v[0]*dt;q.m.rotation.y+=q.v[1]*dt;if(m.z>16){if(J.s<D-4)blSebar(q,-190-Math.random()*70);else q.m.position.y=999;return}
    if(q.ok&&Math.abs(m.z)<3.2){const d=Math.hypot(m.x-J.x,m.y-J.y);if(d<q.r+(q.bt?.8:1.7)){q.ok=false;if(q.bt){if(!(J.sil>0)){J.kena++;J.sil=1.8;SFX.hurt();bunyi('tangkis',{v:.6})}m.y=999}else{J.bn++;SFX.coin();m.y=999}}}});
@@ -13830,7 +13831,7 @@ const LUMI=(()=>{const g=new THREE.Group();ker(g,'lumi',keras({sh:120,rim:.4}),R
 function bulanHidup(dt,t,p){const di=diBln(p),mk=window.__mek&&window.__mek(),luar=di&&!diKubah(p),biasa=di&&!BLJ.on&&!mk&&!B&&!ACT;LUMI.visible=di&&!BLJ.on&&!mk&&!B;if(LUMI.visible){const a=yaw+1.15,x=p.x+Math.sin(a+Math.PI/2)*1.15,z=p.z+Math.cos(a+Math.PI/2)*1.15,k=Math.hypot(LUMI.position.x-p.x,LUMI.position.z-p.z)>25?1:Math.min(1,dt*3.2);LUMI.position.x+=(x-LUMI.position.x)*k;LUMI.position.z+=(z-LUMI.position.z)*k;LUMI.position.y+=(p.y+1.9+Math.sin(t/420)*.09-LUMI.position.y)*k;const h=Math.atan2(p.x-LUMI.position.x,p.z-LUMI.position.z)*.3+pl.rotation.y*.7;LUMI.rotation.y+=Math.atan2(Math.sin(h-LUMI.rotation.y),Math.cos(h-LUMI.rotation.y))*Math.min(1,dt*3);LUMI.rotation.z=Math.sin(t/700)*.08}
  HLM.visible=luar&&!BLJ.on&&!mk&&pl.visible&&!RIDE.on;if(HLM.visible){const q=window.__kepala;HLM.position.set(p.x,p.y+(q||1.62),p.z);const y=pl.rotation.y;HLM.position.x+=Math.sin(y)*.03;HLM.position.z+=Math.cos(y)*.03}
  if(luar&&biasa&&!onG&&!NG.air&&!FLY&&!DRIVE){vy+=16.4*dt;const tk=(JTP.tk||keys.Space)&&!dlgOpen&&!PANEL;if(tk&&JTP.b>0&&vy<5.4&&p.y>.6){JTP.b=Math.max(0,JTP.b-dt/2.4);vy=Math.min(5.4,vy+15*dt);JTP.n=(JTP.n||0)-dt;if(JTP.n<=0){JTP.n=.03;const y=pl.rotation.y;[-.13,.13].forEach(s=>ptk(p.x-Math.sin(y)*.26+Math.cos(y)*s,p.y+.85,p.z-Math.cos(y)*.26-Math.sin(y)*s,{c:0xffffff,c1:0x38bdf8,v:[0,-4,0],t:.32,s:.26,s1:.05}))}}}else if(onG)JTP.b=1}
-{const f=konserTick;konserTick=function(dt,t){f(dt,t);if(RK.naik&&RK.naik.bl&&RK.T>=26.4)blMulai();if(BLJ.on)bljTick(Math.min(dt,.05),t);const p=pl.position;bulanHidup(dt,t,p);
+{const f=konserTick;konserTick=function(dt,t){f(dt,t);if(BLJ.on)bljTick(Math.min(dt,.05),t);const p=pl.position;bulanHidup(dt,t,p);
  if(!BLJ.on&&BLN.siap&&diBln(p)&&(BLJ.ct=(BLJ.ct||0)-dt)<=0){BLJ.ct=.5;if(!BLN.dm0){BLN.dm0=1;BLN.damai()}ziziTempat();const s=kisahKini();if(started&&playing&&s&&s.t==='bln'){if(s.v==='tiba')blEv('tiba');else if(s.v==='tur'){for(const[k,at,n,d]of TURB){const q=at();if(!RS.bl.s.includes(k)&&Math.hypot(q[0]-p.x,q[1]-p.z)<9){RS.bl.s.push(k);SFX.coin();rtoast('📍 '+n,d);blEv('tur');break}}}else if(s.v.startsWith('m:')&&misiSudah(s.v.slice(2)))blEv(s.v)}
   if(RS.tp.includes('luna')&&!RS.bl.v){RS.bl.v=1;rsave()}}}}
 {const f=rpgBusyF;rpgBusyF=function(){return f()||BLJ.on}}
@@ -17104,14 +17105,14 @@ function kiHud(dt){if(KI.pesT>0&&(KI.pesT-=dt)<=0){KI.pesan='';KI.hud=0}if((KI.h
 /* ---------- awak kapal, naik, dan turun ---------- */
 const kiPerintah=j=>{KI.cmd=[Math.round(kiJam()),j];mpSend(true)};
 const kiMuat=(lx,lz,arah)=>{const[x,z]=kiDunia(lx,lz);pl.position.set(x,kiDek(),z);pl.rotation.y=KI.h+arah;yaw=KI.h+arah+Math.PI;vy=0;KI.on=window.__diKapal=true;cam.position.set(x+Math.sin(yaw)*9,kiDek()+5,z+Math.cos(yaw)*9);if(PET_ON){const o=petObj();if(o)o.g.position.set(x+1.5,kiDek(),z+1)}};
-function kiNaik(){if(ACT||DRIVE||FLY||B)return;if(RIDE.on)rideOff();SFX.magic();gelapkan(()=>{if(DRIVE||FLY||B)return;kiMuat(...KIB.muncul,Math.PI/2);toast('Selamat datang di Nusantara 🛳️','Benteng penjaga bumi. Temui Laksamana Bahari di depan menara.')})}
+function kiNaik(){if(ACT||DRIVE||FLY||B||!bolehAngkasa('kapal'))return;if(RIDE.on)rideOff();SFX.magic();gelapkan(()=>{if(DRIVE||FLY||B)return;kiMuat(...KIB.muncul,0);toast('Selamat datang di Nusantara 🛳️','Gerbang Bintang ada di depanmu, Laksamana Bahari di sebelah kiri')})}
 function kiPulang(){if(ACT||DRIVE||FLY||B)return;if(RIDE.on)rideOff();gelapkan(()=>{if(DRIVE||FLY||B)return;KI.on=window.__diKapal=false;const x=PNTI.derma[1]+4,z=PNTI.jz+5;pl.position.set(x,PNTI.derma[5],z);pl.rotation.y=Math.PI/2;yaw=-Math.PI/2;vy=0;cam.position.set(x-9,6,z)})}
 const kiLihatIlmu=()=>say('Laksamana Bahari · Nusantara','Panjang kapal ini hampir <b>300 meter</b>, kira-kira sepanjang tiga lapangan bola.<br>Empat <b>baling-baling raksasa</b> mendorong udara ke bawah supaya kapal terangkat, seperti helikopter.<br>Senjatanya: <b>8 meriam besar</b> bertiga laras, <b>10 meriam cepat</b>, <b>4 peluncur rudal</b>, dan <b>Meriam Inti Bumi</b> di bawah haluan.<br><small>Di dunia nyata belum ada kapal induk yang bisa terbang. Yang mengapung ada, dan panjangnya memang sekitar 300 meter.</small>',[{t:'Keren! 🤩',p:1},{t:'Kembali',f:kiBahari}]);
-function kiBahari(){const naik=kiMau()===1,t=kiWaktu()[0],sib=KI.raid;say('Laksamana Bahari · Nusantara',sib?'Kita sedang diserang! Cepat ke <b>meriam besar</b> mana saja dan bantu menembak!':`Selamat datang di <b>Nusantara</b>, benteng penjaga bumi. Armada Nox datang tiap jam di menit ke-30, <b>${kiMnt(3600-(kiJam()-1800)%3600)}</b> lagi.<br>Apa perintahmu?`,sib?[{t:'Siap! 🫡',p:1},{t:'Pulang ke dermaga',f:kiPulang}]:[{t:'🧭 Ambil kemudi',f:()=>kiKemudi()},{t:naik?'⬇️ Daratkan ke laut':'⬆️ Terbangkan kapal',f:()=>{kiPerintah(naik?0:1);bunyi('sirene',{v:.5});toast(naik?'Kapal turun ke laut':'Kapal lepas landas! 🛳️',naik?'Sekitar 40 detik sampai menyentuh air':'Baling-baling berputar penuh. Lihat ke laut!')}},{t:'🎯 Latihan tempur',f:()=>{if(KI.raid)return;kiPerintah(2);toast('Latihan tempur dimulai!','Pergi ke salah satu meriam besar')}},{t:'Tentang kapal ini',f:kiLihatIlmu},{t:'Pulang ke dermaga',f:kiPulang},{t:'Nanti dulu',p:1}])}
+function kiBahari(){const naik=kiMau()===1,t=kiWaktu()[0],sib=KI.raid;say('Laksamana Bahari · Nusantara',sib?'Kita sedang diserang! Cepat ke <b>meriam besar</b> mana saja dan bantu menembak!':`Selamat datang di <b>Nusantara</b>, benteng penjaga bumi. Armada Nox datang tiap jam di menit ke-30, <b>${kiMnt(3600-(kiJam()-1800)%3600)}</b> lagi.<br>Apa perintahmu?`,sib?[{t:'Siap! 🫡',p:1},{t:'Pulang ke dermaga',f:kiPulang}]:[{t:'🌌 Buka Gerbang Bintang',f:()=>izBuka()},{t:'🧭 Ambil kemudi',f:()=>kiKemudi()},{t:naik?'⬇️ Daratkan ke laut':'⬆️ Terbangkan kapal',f:()=>{kiPerintah(naik?0:1);bunyi('sirene',{v:.5});toast(naik?'Kapal turun ke laut':'Kapal lepas landas! 🛳️',naik?'Sekitar 40 detik sampai menyentuh air':'Baling-baling berputar penuh. Lihat ke laut!')}},{t:'🎯 Latihan tempur',f:()=>{if(KI.raid)return;kiPerintah(2);toast('Latihan tempur dimulai!','Pergi ke salah satu meriam besar')}},{t:'Tentang kapal ini',f:kiLihatIlmu},{t:'Pulang ke dermaga',f:kiPulang},{t:'Nanti dulu',p:1}])}
 Object.assign(NPCAT,{bahari:[PNTI.x1-22,PNTI.jz-3],arunika:[PNTI.x1-24,PNTI.jz-3],damar:[PNTI.x1-26,PNTI.jz-3]});
 kNpc('bahari','Laksamana Bahari','Komandan Nusantara',{shirt:0xf8fafc,pants:0xf8fafc,hair:0x14100d,hat:0x10335f},{},kiBahari);
 kNpc('arunika','Letnan Arunika','Kepala meriam',{shirt:0x334155,pants:0x1f2937,hair:0x1c1410,hat:0xf59e0b},{},()=>say('Letnan Arunika · Kepala meriam','Berdiri di dekat <b>meriam besar</b>, lalu tekan <b>PAKAI</b>. '+(sentuh()?'Geser layar untuk membidik dan tahan <b>TEMBAK</b>.':'Seret mouse untuk membidik dan tekan <b>Spasi</b>.')+'<br>Kalau lingkarannya merah, sasaran sudah terkunci. Tembak juga <b>kapal induk Nox</b> supaya Meriam Inti Bumi bisa menembak lebih cepat!',[{t:'Mengerti! 🎯',p:1}]));
-kNpc('damar','Sersan Damar','Penjemput ke Nusantara',{shirt:0x334155,pants:0x1f2937,hair:0x1c1410,hat:0x10335f},{},()=>say('Sersan Damar · Penjemput','Lihat ke laut! Itu <b>Nusantara</b>, kapal induk benteng penjaga bumi. Kapalnya bisa mengapung dan terbang.<br>Mau kuantar naik? Kamu juga bisa mendarat di geladaknya dengan <b>helikopter</b>.',[{t:'🛳️ Naik ke Nusantara',f:kiNaik},{t:'Nanti dulu',p:1}]));
+kNpc('damar','Sersan Damar','Penjemput ke Nusantara',{shirt:0x334155,pants:0x1f2937,hair:0x1c1410,hat:0x10335f},{},()=>izBoleh('kapal')?say('Sersan Damar · Penjemput','Kartu Awakmu sah, Kesatria! <b>Nusantara</b> siap menerimamu.<br>Di geladaknya berdiri <b>Gerbang Bintang</b>, satu-satunya jalan ke dunia atas.',[{t:'🛳️ Naik ke Nusantara',f:kiNaik,p:1},{t:'🗺️ Lihat Izin Angkasa',f:()=>openPanel('izin')},{t:'Nanti dulu'}]):bolehAngkasa('kapal'));
 const KIN=[['bahari',29.5,-9,-Math.PI/2],['arunika',-29,-3-10,Math.PI/2]].map(([k,x,z,r])=>({n:KN[k],x,z,r,talk:KN[k].talk}));
 {const buang=n=>{const g=n.g.position,c=circ.find(q=>Math.abs(q[0]-g.x)<.01&&Math.abs(q[1]-g.z)<.01);if(c){c[0]=1e6;c[1]=1e6}return c};KIN.forEach(q=>{buang(q.n);q.n.g.visible=false});
  const g=KN.damar.g,c=buang(KN.damar),x=PNTI.derma[1]+5.2,z=PNTI.jz+7;g.position.set(x,PNTI.derma[5],z);g.rotation.y=Math.PI/2;if(c){c[0]=x;c[1]=z}}
@@ -17153,15 +17154,14 @@ kiBawa(()=>kiLetak(dt));const p=pl.position,ada=kiAda();
   if(b.visible&&naik&&r>7&&r<52&&KI.a<kiMau()){const n=GFX.r?1:banyak(3);for(let i=0;i<n;i++){const z=-140+Math.random()*250,s=Math.random()<.5?-1:1,v=kiTitik(s*kpLebar(z,0)*Math.random(),-7,z,_kv1);ptk(v.x,v.y,v.z,{sel:'lembut',c:0xffffff,c1:0xbfe6f2,v:[serak(1),-4,serak(1)],g:14,t:1.5,s:.7,s1:1.3,a:.65})}}
   if(b.visible&&KI.sp>.6&&r<46&&Math.random()<dt*(GFX.r?10:44)){const[x,z]=KIB.bilah[Math.random()*4|0],a=Math.random()*6.283,q=kiDunia(x+Math.sin(a)*24,z+Math.cos(a)*24);ptk(q[0],PNTI.SL+.6,q[1],{sel:'asap',n:1,c:0xf4fbff,c1:0xcfe8f2,v:[Math.sin(a+KI.h)*17,3.4,Math.cos(a+KI.h)*17],d:.7,t:1.9,s:3,s1:11,a:.3,vr:.3})}}
  kiSerangTick(dt,t);if(!KI.raid){if((KI.dm=(KI.dm||0)-dt)<=0){KI.dm=GFX.r?.12:.03;kiMeriamTick(GFX.r?.12:Math.max(dt,.03),t)}if(KI.B.length||KIV.pel.count)kiPeluruTick(dt)}kiPecahTick(dt);
- kiGunTick(dt);kiHud(dt);
- if(started&&playing&&RS.v258!==4){RS.v258=4;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🛳️ BARU! Nusantara bebas ke mana saja','Di tengah <b>Laut Pilar Mas</b> sekarang ada <b>benteng penjaga bumi</b>: kapal induk raksasa yang bisa mengapung dan terbang!<br>Temui <b>Sersan Damar</b> di ujung dermaga pantai untuk naik. Masuk ke <b>Pusat Kendali</b> lewat pintu menara untuk <b>mengemudikan kapalnya sendiri</b>. Sekarang kapalnya <b>bebas ke mana saja</b>: ke laut lepas, di atas kota, sampai Dunia Seberang!',[{t:'Ayo jaga bumi! 🫡',p:1}]))}}
+ kiGunTick(dt);kiHud(dt);}
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);kiTick(dt,t);kiLangitTick(dt,t)}}
 {const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);if(KI.gun>=0)kiKamera();if(KIV.awan&&KIV.awan.visible)PNTI.awan.visible=AWANA.visible=false;if(KI.siap&&(KI.on||KI.gun>=0)&&playing&&!RK.or){sun.position.y+=kiDek();sun.target.position.y=kiDek()}{const F=scene.fog,K=window.__diKapal&&!RK.or&&!B;/* dari ketinggian kabut dimundurkan supaya daratan di bawah tetap jelas */if(K){KI.kbt=1;if(GFX.r){F.near=190;F.far=450;const j=p.x>-760?470:900;if(cam.far!==j){cam.far=j;cam.updateProjectionMatrix()}}else{F.near=240;F.far=1300}}else if(KI.kbt){KI.kbt=0;F.near=140;F.far=720}}if(!GFX.r&&ptAda&&(KI.on||KI.gun>=0)&&!RK.or){const j=1500;if(cam.far<j){KI.far=cam.far;cam.far=j;cam.updateProjectionMatrix()}}else if(KI.far){cam.far=KI.far;KI.far=0;cam.updateProjectionMatrix()}}}
 {const f=suasana;suasana=function(n,v,r){if(n==='s-mesin'&&KI.siap&&kiAda()&&!B){const k=Math.max(0,1-Math.hypot(pl.position.x-KI.x,pl.position.y-KI.y,pl.position.z-KI.z)/(KI.on?1e4:330))*(.10+.32*Math.max(0,KI.sp-.1));if(k>v)return f(n,k,.42+KI.sp*.16)}f(n,v,r)}}
 {const f=pilihMusik;pilihMusik=p=>{const n=f(p);return n&&!/^(menu|tempur|boss|luncur)$/.test(n)&&KI.raid&&KI.T>-14&&!KI.selesai&&(KI.on||KI.gun>=0)?'serangan':n}}
 
 /* ---------- letak terakhir di geladak setelah halaman dimuat ulang ---------- */
-const KIS='pilarmas-kapal';{const f=psCatat;psCatat=function(){if((KI.on||KI.gun>=0)&&started&&!AKUN.muat()){const[a,b]=kiLok(pl.position.x,pl.position.z);try{localStorage.setItem(KIS,JSON.stringify({x:Math.round(a*10)/10,z:Math.round(b*10)/10,w:Math.round((yaw-KI.h)*100)/100,a:psNama()}))}catch(e){}return}if(KI.ps===undefined||KI.ps){KI.ps=0;try{localStorage.removeItem(KIS)}catch(e){}}f()}}
+const KIS='pilarmas-kapal';{const f=psCatat;psCatat=function(){if(BLJ.on||BLJ.akhir)return;if((KI.on||KI.gun>=0)&&started&&!AKUN.muat()){const[a,b]=kiLok(pl.position.x,pl.position.z);try{localStorage.setItem(KIS,JSON.stringify({x:Math.round(a*10)/10,z:Math.round(b*10)/10,w:Math.round((yaw-KI.h)*100)/100,a:psNama()}))}catch(e){}return}if(KI.ps===undefined||KI.ps){KI.ps=0;try{localStorage.removeItem(KIS)}catch(e){}}f()}}
 function kiPulih(){let s;try{s=JSON.parse(localStorage.getItem(KIS))}catch(e){}if(!s||s.a!==psNama()||![s.x,s.z,s.w].every(Number.isFinite))return;kiLetak(0);let{x,z}=s;const[a,b]=kiDunia(x,z);if(kiPadat(a,b,kiDek(),true)!==false)[x,z]=KIB.muncul;kiMuat(x,z,s.w-Math.PI);KI.ps=1}
 
 /* ---------- nama tempat dan peta kecil ---------- */
@@ -17320,7 +17320,7 @@ const kiKamG=()=>{if(!KI.km)return;KI.km=KI.km%4+1;KN_.lx=0;KN_.ly=0},kiKlak=()=
 const kiKapten=()=>!KI.km&&KN_.w===1&&kiJam()-KN_.rt<7?KN_.nama||'Teman':'';
 function kiKemudi(){if(!KI.siap||!KI.on||KI.km||KI.gun>=0||ACT||DRIVE||FLY||B||RKA.on)return;const k=kiKapten();if(k){toast('Kemudi sedang dipegang '+k,'Tunggu sampai kapten itu selesai');return}if(RIDE.on)rideOff();SFX2.thud();
  gelapkan(()=>{if(!KI.on||KI.km||KI.gun>=0||DRIVE||FLY||B||kiKapten())return;const N=KN_;if(!N.w){N.x=KI.x;N.y=KI.y;N.z=KI.z;N.h=KI.h}N.v=N.p=N.vy=0;N.siapa='';N.s=Math.round(kiJam()*10)/10;N.kirim=0;N.lx=N.ly=0;N.hint=12;N.auto=null;N.tb=N.pr=0;kiNol();KI.km=1;document.body.classList.add('kim');mpSend(true)})}
-function kiLepasKemudi(){if(!KI.km)return;KI.km=0;const N=KN_;kiNol();kiPetaTutup();N.auto=null;N.tb=N.pr=0;kiNs=null;document.body.classList.remove('kim');N.v=N.p=0;N.w=2;N.rt=kiJam();kiCatat(0);kiMuat(KIB.muncul[0],KIB.muncul[1],-Math.PI/2);pl.visible=true;mpSend(true)}
+function kiLepasKemudi(){if(!KI.km)return;KI.km=0;const N=KN_;kiNol();kiPetaTutup();N.auto=null;N.tb=N.pr=0;kiNs=null;document.body.classList.remove('kim');N.v=N.p=0;N.w=2;N.rt=kiJam();kiCatat(0);kiMuat(...KIB.muncul,0);pl.visible=true;mpSend(true)}
 {const f=rpgBusyF;rpgBusyF=function(){return f()||!!KI.km}}
 const KIPD={name:'Pusat Kendali',verb:'Masuk ',btn:'KEMUDI',x:1e6,z:0,r:5,ada:()=>KI.on&&!KI.km&&KI.gun<0&&KI.siap,talk:kiKemudi};BNO.push(KIPD);
 {const f=kiTick;kiTick=function(dt,t){f(dt,t);const N=KN_,A=KIV.anj;if(KI.on){const[x,z]=kiDunia(KIB.menara[0]-9.6,KIB.menara[1]);KIPD.x=x;KIPD.z=z}else KIPD.x=1e6;if(!A)return;kiFiturTick(dt);
@@ -17562,7 +17562,7 @@ function wiTick(dt,t){const p=pl.position,ada=kiAda()&&started,dk=ada&&Math.hypo
   if(!GFX.r&&cam.far<1500){WI.far=cam.far;cam.far=1500;cam.updateProjectionMatrix()}}
  else if(WI.far){cam.far=WI.far;WI.far=0;cam.updateProjectionMatrix()}
  if(o||WI.B.length||WIP.count||WIM.some(m=>m.visible))wiPeluruTick(dt);if(o&&o.ps_>0&&!WI.per)WI.per=wiGel();if(WI.per)wiGelTick(WI.per,o||WI.U[0],o&&o.ps_>0,dt);
- if(started&&playing&&RS.v260!==3){RS.v260=3;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🤖 BARU! Robot pesawat Nusantara','Di geladak kapal induk <b>Nusantara</b> sekarang terparkir <b>ORION RAVEN X</b>, <b>VANGUARD X9</b>, <b>RAJAWALI X3</b>, dan yang terbaru <b>SATRIA S4</b> dengan bazoka lipat. SATRIA berangkat sebagai pesawat inti, berubah menjadi robot, lalu masuk ke unit pendukung raksasa <b>Benteng Samudra</b>!<br>Temui <b>Sersan Damar</b> di ujung dermaga pantai untuk naik ke kapal, lalu dekati pesawatnya dan tekan <b>NAIK</b>.',[{t:'Siap terbang! 🫡',p:1}]))}}
+ if(started&&playing&&RS.v260!==3&&izBoleh('kapal')){RS.v260=3;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🤖 BARU! Robot pesawat Nusantara','Di geladak kapal induk <b>Nusantara</b> sekarang terparkir <b>ORION RAVEN X</b>, <b>VANGUARD X9</b>, <b>RAJAWALI X3</b>, dan yang terbaru <b>SATRIA S4</b> dengan bazoka lipat. SATRIA berangkat sebagai pesawat inti, berubah menjadi robot, lalu masuk ke unit pendukung raksasa <b>Benteng Samudra</b>!<br>Temui <b>Sersan Damar</b> di ujung dermaga pantai untuk naik ke kapal, lalu dekati pesawatnya dan tekan <b>NAIK</b>.',[{t:'Siap terbang! 🫡',p:1}]))}}
 {const f=rpgTickF;rpgTickF=function(dt,t,...a){f(dt,t,...a);wiTick(dt,t)}}
 {const f=rpgNearF;rpgNearF=function(p){if(WI.on){near=null;return}f(p)}}
 {const f=psCatat;psCatat=function(){if(WI.on)return;f()}}// letak terakhir tetap yang di geladak
@@ -18239,7 +18239,7 @@ function ebSiapkan(i,l){const B=EBBAB[i],R_=ebSimpanan(),n=Math.min(R_.b,8);let 
  ebSektor(EBSK[sk]);if(l){EB.p.fromArray(l.p);EB.Y=l.Y;EB.P=l.P;EB.q.setFromEuler(_ebE.set(EB.P,EB.Y,0,'YXZ'));EB.qv.copy(EB.q);EB.li=l.li-1}$('ebBab').textContent=B.ik+' Bab '+(i+1)+' · '+B.n;EB.on=true;document.body.classList.add('ebm');ebNol();ebLanjut();if(l)ebPesan('ai','⏩ Melanjutkan dari titik aman terakhir.',2.5);else if(!EB.diam)ebPesan('ai',`Sistem siap: <b>8 meriam plasma</b>, <b>10 meriam cepat</b>, <b>8 rudal</b>, <b>perisai ion</b>, dan <b>Meriam Inti Bumi</b>.`,4)}
 function ebMulai(i,lanjut){if(!KI.siap||!KI.G){toast('Kapal Nusantara belum siap','Dekati kapalnya dulu');return}if(B||DRIVE||FLY){toast('Selesaikan dulu yang sedang berjalan','');return}if(KI.km)kiLepasKemudi();if(KI.gun>=0)kiTurun();if(typeof lepasTombol==='function')lepasTombol();SFX.magic();
  gelapkan(()=>{try{ebSiapkan(i,lanjut?ebSimpanan().l:null)}catch(e){console.error(e);EB.on=false;document.body.classList.remove('ebm');toast('Ekspedisi gagal dimuat','Coba lagi sebentar lagi')}},500)}
-function ebKeluar(x){ebSimpanLanjut();gelapkan(()=>{ebBersih();EB.on=false;document.body.classList.remove('ebm');pl.visible=true;if(KI.siap&&KI.G)kiMuat(...KIB.muncul,Math.PI/2);toast(x||'Kembali ke geladak Nusantara 🛳️','Ekspedisi bisa dilanjutkan lewat Laksamana Bahari')},500)}
+function ebKeluar(x){ebSimpanLanjut();gelapkan(()=>{ebBersih();EB.on=false;document.body.classList.remove('ebm');pl.visible=true;if(KI.siap&&KI.G)kiMuat(...KIB.muncul,0);toast(x||'Kembali ke geladak Nusantara 🛳️','Berangkat lagi kapan saja lewat Gerbang Bintang')},500)}
 function ebUlang(){ebBersih();EB.lambung=EB.lmax;EB.p.copy(EB.cpP||EB.p);EB.Y=EB.cpY||0;EB.P=EB.cpPi||0;EB.q.setFromEuler(_ebE.set(EB.P,EB.Y,0,'YXZ'));EB.v=85;EB.kmS=0;EB.aman=3;EB.inti=Math.max(EB.inti,.3);const s=EB.L[EB.cpi];if(s&&s.t==='lompat')EB.cpi++;EB.li=(EB.cpi??0)-1;ebLanjut()}
 function ebKalah(){EB.kalah=true;EB.diam=true;let n=0;const t=setInterval(()=>{if(!EB.on||++n>9){clearInterval(t);return}const v=ebDunia(serak(60),10+Math.random()*30,serak(140),new THREE.Vector3());ebLedak(v.x,v.y,v.z,18+Math.random()*14)},200);bunyi('kalah',{v:.6});
  setTimeout(()=>{if(!EB.on)return;say('💥 Nusantara rusak berat','Lambung kapal terlalu banyak terkena tembakan. Tim teknik Sersan Damar memperbaiki kapal, dan kita bisa mencoba lagi dari titik aman terakhir.<br><small>Tip: nyalakan PERISAI saat musuh menembak dengan sinar berat, dan pakai RUDAL untuk pesawat yang cepat.</small>',[{t:'🔁 Coba lagi',f:ebUlang,p:1},{t:'🏠 Pulang ke geladak',f:()=>ebKeluar()}])},2200)}
@@ -18256,7 +18256,7 @@ function ebPilihBab(lain){const R_=ebSimpanan(),n=Math.min(R_.b,EBBAB.length-1),
   [...(L_?[{t:`⏩ Lanjutkan Bab ${L_.i+1}: ${EBBAB[L_.i].n}`,f:()=>ebMulai(L_.i,1),p:1}]:[]),{t:semua?'🔁 Main lagi dari Bab 1':`▶️ Mulai Bab ${j+1}: ${EBBAB[j].n}`,f:()=>ebMulai(j),p:!L_},...(R_.b?[{t:'🗺️ Pilih bab lain',f:()=>ebPilihBab(1)}]:[]),{t:'Nanti dulu'}])}
 
 /* ---------- detak, musik, dan pintu masuk ---------- */
-function ebTick(dt){if(!EB.on){if(started&&playing&&RS.v262!==1&&KI.siap){RS.v262=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🚀 BARU! Ekspedisi Bintang','Kapal induk <b>Nusantara</b> sekarang bisa terbang ke <b>antariksa</b>! Jelajahi Bulan, Mars, sabuk asteroid, Jupiter, dan Saturnus, lalu lompat ke bintang <b>Proxima Centauri</b> untuk melawan armada Nox.<br>Naik ke Nusantara, lalu temui <b>Laksamana Bahari</b> atau masuk ke <b>Pusat Kendali</b>.',[{t:'Siap berangkat! 🚀',p:1}]))}return}
+function ebTick(dt){if(!EB.on){return}
  const jalan=playing&&!dlgOpen&&!PANEL,d=jalan?dt:0;
  if(jalan){ebKemudiTick(d);ebSenjataTick(d);ebMusuhTick(d);ebWiraTick(d);ebSinarTick(d);ebPelTick(d);ebLangkahTick(d);ebPortalTick(d);ebRadioTick(d);if(EB.hint>0)EB.hint-=d;
   if(!EB.M.length&&EB.lambung<EB.lmax&&!EB.kalah)EB.lambung=Math.min(EB.lmax,EB.lambung+EB.lmax*.012*d);
@@ -18267,9 +18267,8 @@ function ebTick(dt){if(!EB.on){if(started&&playing&&RS.v262!==1&&KI.siap){RS.v26
 {const f=rpgBusyF;rpgBusyF=function(){return f()||EB.on}}
 {const f=pilihMusik;pilihMusik=p=>EB.on?(EB.musik||'antariksa'):f(p)}
 {const f=psCatat;psCatat=function(){if(EB.on)return;f()}}
-// pintu masuk: Laksamana Bahari dan Pusat Kendali
-{const f=say;say=function(w,x,o){if(w==='Laksamana Bahari · Nusantara'&&Array.isArray(o)&&o.some(q=>q.t==='🧭 Ambil kemudi'))o=[o[0],{t:'🚀 Ekspedisi Bintang',f:()=>ebPilihBab()},...o.slice(1)];return f(w,x,o)}}
-{const b=document.createElement('button');b.type='button';b.id='kiNe';b.innerHTML='<b>🚀</b><span>ANTARIKSA</span>';const a=$('kiN');if(a){a.appendChild(b);b.addEventListener('click',v=>{v.stopPropagation();b.blur();ebPilihBab()})}
+// pintu masuk: Gerbang Bintang (jalur.js); tombol ANTARIKSA di Pusat Kendali membuka papan yang sama
+{const b=document.createElement('button');b.type='button';b.id='kiNe';b.innerHTML='<b>🌌</b><span>ANTARIKSA</span>';const a=$('kiN');if(a){a.appendChild(b);b.addEventListener('click',v=>{v.stopPropagation();b.blur();izBuka()})}
  const s=document.createElement('style');s.textContent='#kiNe{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:168px;width:76px;height:58px;border:0;border-radius:14px;background:linear-gradient(160deg,#3a1d7a,#12306a);box-shadow:inset 0 0 0 1.5px rgba(180,150,255,.6),0 0 12px rgba(140,110,255,.35);color:#fff;cursor:pointer;font:900 10px Nunito,sans-serif}#kiNe b{display:block;font-size:20px;line-height:1.1}#kiNe:active{background:#5a2db0}';document.head.appendChild(s)}
 Object.assign(window,{__eb:{simpanan:ebSimpanan,ebTick,ebLanjut,EBL,EBA,EBPL,EBFX,EB,EBS,EBK,EBBAB,EBSK,ebMulai,ebSiapkan,ebKeluar,ebPilihBab,ebMusuh,ebSektor,ebLedak,ebUlang}});
 
@@ -18652,12 +18651,12 @@ function gxAcara(){const S=GLX.sis,nox=S==='proxima'||(S==='noxara'&&!gxData().r
  if(r<.62){n=3+Math.floor(Math.random()*3);const sapa=nox?'<em>…NOX… tidak akan… menyerah…</em>':['Serahkan muatanmu, kapal besar!','Ha! Kapal sebesar itu pasti penuh harta!','Jalur ini milik Bajak Hampa!'][Math.floor(Math.random()*3)];
   L=[{t:'radio',s:nox?'nox':'bajak',x:sapa},{t:'musuh',g:[[nox?'pemburu':'bajak',n,{dari:'depan'}]],tugas:nox?'Usir sisa Nox':'Usir Bajak Hampa',hp:0},{t:'radio',s:'arunika',x:'Mereka kabur! Kita dapat sedikit muatan yang mereka tinggalkan.'}]}
  else{const P=[0,1,2].map(i=>EB.p.clone().addScaledVector(f,1800+i*1300).add(_gx2.set(serak(700),serak(350),serak(700))).toArray());L=[{t:'radio',s:'ai',x:'📡 Ada <b>kristal energi</b> yang hanyut di dekat kita.'},{t:'kumpul',L:P,tugas:'Kumpulkan kristal yang hanyut'}]}
- GLX.ch=null;gxJalankan(L,()=>{addKoin(45,true);gainXP(60,true);rsave(true);hudR();ebPesan('ai','🪙 <b>+45 koin</b> dan <b>60 XP</b>.',2.5)})}
+ GLX.ch=null;gxJalankan(L,()=>{addKoin(45,true);gainXP(60,true);rsave(true);hudR();ebPesan('ai','🪙 <b>+45 koin</b> dan <b>60 XP</b>.',2.5)});if(GLX.run)GLX.run.acara=1/* tugas acak di jalan, boleh dilewati */}
 function gxBatal(){ebBersih();GLX.run=null;GLX.ch=null;EB.musik='antariksa';gxSuarSet();ebPesan('ai','Tantangan dibatalkan. Kamu bisa mencobanya lagi kapan saja.',3)}
 
 /* ---------- kalah, ulang, ditarik ---------- */
 function gxKalah(){EB.kalah=true;EB.diam=true;GLX.pandu=null;let n=0;const t=setInterval(()=>{if(!EB.on||++n>9){clearInterval(t);return}const v=ebDunia(serak(60),10+Math.random()*30,serak(140),new THREE.Vector3());ebLedak(v.x,v.y,v.z,18+Math.random()*14)},200);bunyi('kalah',{v:.6});
- setTimeout(()=>{if(!EB.on)return;say('💥 Nusantara rusak berat','Lambung kapal terlalu banyak terkena tembakan.<br><small>Tip: nyalakan PERISAI saat musuh menembak sinar berat, dan isi persediaan di Utopia sebelum tantangan sulit.</small>',[{t:GLX.ch?'🔁 Coba lagi tantangan':'🔁 Perbaiki darurat dan lanjutkan',f:gxUlang,p:1},{t:'🛟 Ditarik ke Utopia',f:gxTarik},{t:'🏠 Pulang ke Bumi',f:ebKeluar}])},2200)}
+ setTimeout(()=>{if(!EB.on)return;say('💥 Nusantara rusak berat','Lambung kapal terlalu banyak terkena tembakan.<br><small>Tip: nyalakan PERISAI saat musuh menembak sinar berat, dan isi persediaan di Utopia sebelum tantangan sulit.</small>',[{t:GLX.ch?'🔁 Coba lagi tantangan':'🔁 Perbaiki darurat dan lanjutkan',f:gxUlang,p:1},{t:'🛟 Ditarik ke Utopia',f:gxTarik},{t:'🛳️ Pulang ke geladak di Bumi',f:ebKeluar}])},2200)}
 function gxUlang(){const c=GLX.ch;ebBersih();GLX.run=null;GLX.ch=null;GLX.pandu=null;EB.lambung=c?EB.lmax:Math.max(EB.lambung,EB.lmax*.5);EB.aman=3;EB.v=150;EB.v0=150;EB.kmS=0;EB.inti=Math.max(EB.inti,.3);EB.musik='antariksa';if(c){if(GLX.chP){EB.p.copy(GLX.chP);EB.Y=GLX.chY||0;EB.P=0}gxTantangan(c,true)}else gxSuarSet()}
 function gxTarik(){ebBersih();GLX.run=null;GLX.ch=null;GLX.pandu=null;EB.lambung=EB.lmax*.35;EB.aman=3;EB.v0=150;EB.v=150;EB.kmS=0;gxSuarSet();
  if(GLX.sis==='utopia'){EB.p.set(0,0,0);EB.Y=EB.P=0;ebPesan('utari','Kapal tarik Utopia membawa Nusantara kembali. <b>Sandar</b> untuk memperbaiki lambung, gratis.',4);return}
@@ -18667,10 +18666,10 @@ function gxTarikTanya(){say('🛟 Panggilan darurat','Kapal tarik Utopia akan me
 /* ---------- menu, navigasi, peta galaksi ---------- */
 function gxStatus(){const D=gxData(),h=EB.lambung/EB.lmax,S=GXS[GLX.sis],T=(GXT[GLX.sis]||[]),sel=T.filter(c=>D.sel[c.id]).length,pl=GLX.pl.filter(g=>g.userData.o.fk),pd=pl.filter(g=>D.pindai[g.userData.o.id]).length,ras=['bumi',...gxRasSemua].filter(r=>D.ras[r]);
  return`🛡️ Lambung <b>${Math.round(h*100)}%</b> · 🚀 Rudal <b>${D.rudal}/${gxRmax(D)}</b> · ✨ Sel Bintang <b>${D.bb}/${gxBmax(D)}</b><br>🎯 Tantangan di sini: <b>${sel}/${T.length}</b> · 📡 Planet dipindai: <b>${pd}/${pl.length}</b><br>🕊️ Bangsa di Utopia: ${ras.map(r=>GXR[r].ik).join(' ')} <b>(${ras.length}/5)</b>${S.aman?'<br><small>🏛️ Nebula Nirwana aman, tidak ada pertempuran.</small>':''}`}
-function gxMenu(){if(GLX.sandar===2)return gxMenuUtopia();if(GLX.sandar)return;const S=GXS[GLX.sis],o=[{t:'▶️ Lanjutkan',p:1},{t:'🧭 Navigasi',f:gxNavigasi},{t:'🌌 Peta Galaksi',f:()=>gxPeta()}];if(GLX.ch)o.push({t:'🏳️ Batalkan tantangan',f:gxBatal});if(GLX.sis!=='utopia')o.push({t:'🛟 Panggilan darurat ke Utopia',f:gxTarikTanya});o.push({t:'🏠 Pulang ke Bumi',f:ebKeluar});
+function gxMenu(){if(GLX.sandar===2)return gxMenuUtopia();if(GLX.sandar)return;const S=GXS[GLX.sis],o=[{t:'▶️ Lanjutkan',p:1},{t:'🧭 Navigasi',f:gxNavigasi},{t:'🌌 Peta Galaksi',f:()=>gxPeta()}];if(GLX.ch)o.push({t:'🏳️ Batalkan tantangan',f:gxBatal});else if(GLX.run&&GLX.run.acara)o.push({t:'🏳️ Lewati tugas ini',f:gxBatal});if(GLX.sis!=='utopia')o.push({t:'🛟 Panggilan darurat ke Utopia',f:gxTarikTanya});o.push({t:'🛳️ Pulang ke geladak di Bumi',f:ebKeluar});
  say(`🌌 Jelajah Galaksi · ${S.ik} ${S.n}`,gxStatus()+(EB.tugas?`<br>Tugas: <b>${EB.tugas}</b>`:''),o)}
 function gxTujuan(){const D=gxData(),L=[];if(GLX.U)L.push({n:'Stasiun Utopia',ik:'🏛️',p:GLX.U.position,r:3300});
- GLX.pl.forEach(g=>{const o=g.userData.o;if(!o.nm||!o.fk)return;L.push({n:o.nm,ik:D.pindai[o.id]?'✅':'📡',p:g.position,r:o.r*(o.cincin?2.4:1.25)+1500})});
+ GLX.pl.forEach(g=>{const o=g.userData.o;if(!o.nm||!o.fk)return;L.push({n:izNama(o),ik:D.pindai[o.id]?'✅':'📡',p:g.position,r:o.r*(o.cincin?2.4:1.25)+1500})});
  GLX.suar.forEach(({c,g})=>{if(!g.visible)return;L.push({n:c.n,ik:c.ik,p:g.position,r:0})});GLX.ras.forEach(({r,g})=>L.push({n:GXR[r].kapal,ik:GXR[r].ik,p:g.position,r:g.userData.r+900}));return L}
 function gxNavigasi(){if(GLX.sandar)return;const L=gxTujuan().sort((a,b)=>a.p.distanceTo(EB.p)-b.p.distanceTo(EB.p)).slice(0,7);
  say('🧭 Navigasi',`Pilih tujuan. Penanda biru akan muncul di layar.<br><small>Tekan <b>⏩ MELUNCUR</b> untuk terbang cepat ke tujuan saat tidak ada musuh di dekat kapal.</small>`,[...L.map(t=>({t:`${t.ik} ${t.n} · ${gxKm(Math.max(0,t.p.distanceTo(EB.p)-t.r))}`,f:()=>gxArah(t)})),{t:'Batal'}])}
@@ -18699,7 +18698,7 @@ function gxSandarTick(dt){const s=GLX.sd;s.t+=dt;const sm=u=>u*u*(3-2*u);
  else if(GLX.sandar===3){const u=sm(Math.min(1,s.t/3.5));EB.p.lerpVectors(s.p0,s.p1,u);EB.Y=s.Y0;EB.P=-.12*Math.sin(u*Math.PI);EB.v=0;if(s.t>=3.5)gxLepasSandar()}}
 function gxMenuUtopia(){if(GLX.sandar!==2)return;const D=gxData(),rm=gxRmax(D),bm=gxBmax(D),h=EB.lambung/EB.lmax,perlu=h<.995||D.rudal<rm||D.bb<bm||EB.inti<1,n=['bumi',...gxRasSemua].filter(r=>D.ras[r]).length;
  const sapa=n>=5?'Utopia ramai sekali hari ini! Semua bangsa bersatu, terima kasih kepadamu.':n>1?'Kapal induk sahabat-sahabatmu sudah bersandar di sini.':'Dermaga kapal induk masih sepi. Tolong bangsa-bangsa lain supaya kapal mereka bisa datang.';
- say('🏛️ Stasiun Utopia',`<b>UTARI:</b> ${sapa}<br>${gxStatus()} · 🪙 Koin: <b>${RS.koin}</b>`,[{t:'🏙️ Masuk Kota Utopia',f:utMasuk,p:1},{t:perlu?'⛽ Isi semua persediaan':'✅ Persediaan sudah penuh',f:perlu?gxIsi:gxMenuUtopia},{t:'🛒 Pasar Utopia',f:gxPasar},{t:'🕊️ Dewan Perdamaian',f:gxDewan},{t:'🌌 Peta Galaksi',f:()=>gxPeta()},{t:'🚀 Berangkat',f:gxBerangkat},{t:'🏠 Pulang ke Bumi',f:ebKeluar}])}
+ say('🏛️ Stasiun Utopia',`<b>UTARI:</b> ${sapa}<br>${gxStatus()} · 🪙 Koin: <b>${RS.koin}</b>`,[{t:'🏙️ Masuk Kota Utopia',f:utMasuk,p:1},{t:perlu?'⛽ Isi semua persediaan':'✅ Persediaan sudah penuh',f:perlu?gxIsi:gxMenuUtopia},{t:'🛒 Pasar Utopia',f:gxPasar},{t:'🕊️ Dewan Perdamaian',f:gxDewan},{t:'🌌 Peta Galaksi',f:()=>gxPeta()},{t:'🚀 Berangkat',f:gxBerangkat},{t:'🛳️ Pulang ke geladak di Bumi',f:ebKeluar}])}
 function gxIsi(){const D=gxData();EB.lambung=EB.lmax;D.lam=1;D.rudal=gxRmax(D);D.bb=gxBmax(D);EB.inti=1;EB.energi=1;EB.rcd=0;rsave(true);bunyi('isi',{v:.8});bunyi('koin',{v:.4});
  for(let i=0;i<16;i++){const v=ebDunia(serak(70),20+Math.random()*30,serak(150),new THREE.Vector3());ebFx(v.x,v.y,v.z,{v:[0,30,0],t:1.2,s:18,s1:4,c:0xbffcff,c1:0x3fb0ff,a:1,k:2})}
  say('⛽ Persediaan terisi',`<b>UTARI:</b> Lambung sudah diperbaiki, gudang rudal penuh (<b>${D.rudal}</b>), Sel Bintang penuh (<b>${D.bb}</b>), dan Meriam Inti Bumi terisi. Semuanya gratis untuk sahabat perdamaian.`,[{t:'Terima kasih, UTARI 🙏',f:gxMenuUtopia,p:1}])}
@@ -18709,7 +18708,7 @@ function gxDewan(){const D=gxData();const isi=['bumi',...gxRasSemua].map(r=>{con
  say('🕊️ Dewan Perdamaian Utopia',`Di Utopia, setiap bangsa yang mau berdamai punya kursi yang sama.<br><br>${isi}${D.damai?'<br><br>🎉 <b>Semua bangsa sudah bersatu di Utopia!</b>':''}`,[{t:'Kembali',f:gxMenuUtopia,p:1}])}
 
 /* ---------- detak ---------- */
-function gxTick(dt){if(!EB.gx){if(!EB.on&&started&&playing&&RS.gxBaru!==1&&KI.siap){RS.gxBaru=1;rsave();if(RS.intro&&RS.lv>1)POPS.push(()=>say('🌌 BARU! Jelajah Galaksi','Nusantara sekarang bisa <b>menjelajah antariksa dengan bebas</b>: tujuh sistem bintang, planet untuk dipindai, banyak tantangan, dan <b>Stasiun Utopia</b>, tempat semua bangsa yang berdamai berkumpul dan semua persediaan tersedia.<br>Naik ke Nusantara, lalu temui <b>Laksamana Bahari</b> atau tekan <b>ANTARIKSA</b> di Pusat Kendali.',[{t:'Ayo jelajahi! 🌌',p:1}]))}return}
+function gxTick(dt){if(!EB.gx){return}
  if(!EB.on){gxLepas();return}const D=gxData(),jalan=playing&&!dlgOpen&&!PANEL,d=jalan?dt:0;GLX.t=(GLX.t||0)+d;
  gxBendaTick(d);if(jalan){gxRunTick(d);
   // persediaan: rudal terpakai, perisai lebih cepat siap, lambung pulih sendiri hanya sampai 60%
@@ -18752,7 +18751,7 @@ function gxPestaTick(d){const D=gxData();if(!GLX.U||GLX.sandar)return;if(!GLX.ps
 function gxLabelGambar(){if(EB.sinema&&!EB.sinemaHud)return;const g=EBCX,W=innerWidth,H=innerHeight,D=gxData();g.save();g.font='900 11.5px Nunito,sans-serif';g.textAlign='center';
  const tulis=(v,t,c,dy=0)=>{_gx1.copy(v).applyMatrix4(EBK.matrixWorldInverse);if(_gx1.z>-1)return;_gx2.copy(v).project(EBK);const x=(_gx2.x*.5+.5)*W,y=(-_gx2.y*.5+.5)*H+dy;if(x<-40||x>W+40||y<-20||y>H+20)return;g.fillStyle='rgba(8,20,44,.6)';const w=g.measureText(t).width+12;g.fillRect(x-w/2,y-9,w,17);g.fillStyle=c;g.fillText(t,x,y+4)};
  if(GLX.U)tulis(GLX.U.position,'🏛️ UTOPIA · '+gxKm(GLX.U.position.distanceTo(EB.p)),'#ffd88a',-40);
- GLX.pl.forEach(p=>{const o=p.userData.o;if(o.nm&&o.fk)tulis(p.position,(D.pindai[o.id]?'✅ ':'📡 ')+o.nm+' · '+gxKm(Math.max(0,p.position.distanceTo(EB.p)-o.r)),D.pindai[o.id]?'#b8f0c8':'#9fdcff')});
+ GLX.pl.forEach(p=>{const o=p.userData.o;if(o.nm&&o.fk)tulis(p.position,(D.pindai[o.id]?'✅ ':'📡 ')+izNama(o)+' · '+gxKm(Math.max(0,p.position.distanceTo(EB.p)-o.r)),D.pindai[o.id]?'#b8f0c8':'#9fdcff')});
  if(!GLX.run)GLX.suar.forEach(({c,g:s})=>{if(s.visible)tulis(s.position,c.ik+' '+c.n+' · '+gxKm(s.position.distanceTo(EB.p)),c.ras?'#ffd23f':'#8fe4ff',-24)});
  GLX.ras.forEach(({r,g:s})=>tulis(s.position,GXR[r].ik+' '+GXR[r].kapal,'#ffffff',-30));g.restore()}
 const gxUIel=(()=>{const e=document.createElement('div');e.id='gxU';e.innerHTML='<div id="gxSp"></div><button type="button" id="gxAk"></button><p id="gxPd"></p>';const s=document.createElement('style');
@@ -18780,8 +18779,6 @@ function gxUI(){const D=gxData(),ak=$('gxAk'),pd=$('gxPd');let t='',f=null,biru=
 {const f=ebKalah;ebKalah=function(){if(EB.gx)return gxKalah();return f()}}
 {const f=ebSiapkan;ebSiapkan=function(i){if(EB.gx)gxLepas();return f(i)}}
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);try{gxTick(dt)}catch(e){console.error(e)}}}
-// pintu masuk: Laksamana Bahari dan menu Ekspedisi Bintang (tombol ANTARIKSA)
-{const f=say;say=function(w,x,o){if(Array.isArray(o)){if(w==='Laksamana Bahari · Nusantara'&&o.some(q=>q.t==='🧭 Ambil kemudi'))o=[o[0],{t:'🌌 Jelajah Galaksi',f:()=>gxMulai()},...o.slice(1)];else if(w==='🚀 Ekspedisi Bintang · Laksamana Bahari'&&o.length)o=[...o.slice(0,-1),{t:'🌌 Jelajah Galaksi (bebas)',f:()=>gxMulai()},o[o.length-1]]}return f(w,x,o)}}
 Object.assign(window,{__gx:{GLX,GXS,GXT,GXR,gxData,gxMulai,gxSiapkan,gxLompat,gxTantangan,gxSandar,gxBerangkat,gxIsi,gxPandu,gxArah,gxTujuan,gxMenuUtopia,gxPeta,gxNavigasi,gxLepas,ki:()=>KI,pl:()=>pl,EB,luka:(e,n)=>ebLuka(e,n),GXU,gxKapalO,gxUtopiaO,RS:()=>RS,sektor:id=>{ebSektor(EBSK["gx_"+id]);EB.p.set(0,0,0);EB.Y=EB.P=0;EB.kmS=0}}});
 // titik lanjut Ekspedisi Bintang tidak ditimpa saat Jelajah Galaksi (portal pulang dan keluar memanggilnya)
 {const f=ebSimpanLanjut;ebSimpanLanjut=function(){if(EB.gx)return;return f()}}
@@ -18890,8 +18887,7 @@ function arKamera(dt,t){if(PET_ON){const o=petObj();if(o){o.g.visible=false;if(o
  if(AGM.on&&!AGM.rm&&!di&&AGM.on!=='luncur'){arTutup();return}
  if(di&&started&&!B&&AGM.on!=='tala'&&AGM.on!=='konser')arMusik();
  if(di&&AGM.on!=='konser'){const k=RS.rs.a>=7?.22:0;ARN.cahaya+=(k-ARN.cahaya)*Math.min(1,dt*.8)}
- if(AGM.on&&!AGM.rm&&AGM.f!=='usai'&&!dlgOpen&&!PANEL){const h=Math.min(dt,.05);AGM.t+=h;vy=0;({tala:arTala,panah:arPanah,luncur:arLuncur,konser:arKonser})[AGM.on](h,t)}
- if(started&&playing&&RS.rsBaru!==1&&!EB.on){RS.rsBaru=1;rsave();if(RS.intro)POPS.push(()=>say('🪐 BARU! Kota elf di Saturnus','Di celah cincin <b>Saturnus</b> ada kota kristal <b>Arunala</b>, rumah bangsa elf <b>Laras</b>. Satu nada lagunya hilang, dan mereka butuh bantuanmu!<br>Terbuka untuk <b>semua level</b>. Bisa juga didatangi dengan kapal Nusantara lewat <b>Jelajah Galaksi</b>.',[{t:'🌙 Naik Perahu Cincin sekarang',p:1,f:()=>arnTiba()},{t:'Nanti saja'}]))}}}
+ if(AGM.on&&!AGM.rm&&AGM.f!=='usai'&&!dlgOpen&&!PANEL){const h=Math.min(dt,.05);AGM.t+=h;vy=0;({tala:arTala,panah:arPanah,luncur:arLuncur,konser:arKonser})[AGM.on](h,t)}}}
 {const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);if(AGM.on&&!AGM.rm)arKamera(dt,t)}}
 {const f=rpgBusyF;rpgBusyF=function(){return f()||!!AGM.on}}
 {const f=rpgNearF;rpgNearF=function(p){if(AGM.on){near=null;return}f(p)}}
@@ -18899,12 +18895,11 @@ ACH.push(['nem','Sahabat Laras','🎼','Kembalikan nada nem ke Arunala',()=>RS.r
 
 /* ---------- datang dan pergi ---------- */
 // dipakai dari Jelajah Galaksi, Stasiun Utopia, atau daratan mana pun
-function arnTiba(){if(B||DRIVE||FLY||ACT||AGM.on)return toast('Belum bisa berangkat','Selesaikan dulu yang sedang berjalan');if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();SFX.magic();
+function arnTiba(){if(!bolehAngkasa('arunala'))return;if(B||DRIVE||FLY||ACT||AGM.on)return toast('Belum bisa berangkat','Selesaikan dulu yang sedang berjalan');if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();SFX.magic();
  gelapkan(()=>{if(EB.on){if(EB.gx)gxLepas();ebBersih();EB.on=false;document.body.classList.remove('ebm')}KI.on=window.__diKapal=false;pl.visible=true;arnBangun();const[x,z]=arnB(0,103),p=pl.position;p.set(x,0,z);pl.rotation.y=Math.PI;yaw=0;pitch=.2;vy=0;cam.position.set(x,5,z+9);if(PET_ON){const o=petObj();o&&o.g.position.set(x+1.6,0,z+1)}window.__mpSend&&window.__mpSend(true);toast('🪐 Arunala','Kota bangsa Laras di cincin Saturnus')},500)}
-function arPerahu(){const n='Juru Mudi Pangkur · Perahu Cincin',L=[{t:'🏠 Pulang ke Pilar Mas',f:()=>arBerangkat(()=>tpPergi(TP[0]))}];if(KI.siap&&KI.G)L.push({t:'🛳️ Ke geladak Nusantara',f:()=>arBerangkat(()=>kiMuat(...KIB.muncul,Math.PI/2))});say(n,'"Perahu Cincin berlayar di atas cahaya. Duduk yang manis, sebentar saja sudah sampai. Mau ke mana, Telinga Bulat?"<br><small>Kamu bisa kembali ke sini kapan saja lewat 🔷 Batu Teleport.</small>',[...L,{t:'Masih betah di sini',p:1}])}
+function arPerahu(){const n='Juru Mudi Pangkur · Perahu Cincin',L=[{t:'🛳️ Kembali ke Nusantara',f:()=>arBerangkat(utKapal)}];say(n,'"Perahu Cincin berlayar di atas cahaya. Duduk yang manis, sebentar saja sudah sampai. Nusantara sudah menunggumu, Telinga Bulat."<br><small>Kamu bisa kembali ke sini kapan saja lewat 🌌 Gerbang Bintang di geladak.</small>',[...L,{t:'Masih betah di sini',p:1}])}
 function arBerangkat(f){const b=ARN.perahu;if(!b)return f();b.userData.pakai=1;SFX.magic();let k=0;const T=setInterval(()=>{k+=.04;b.position.y=2.6+k*k*9;b.rotation.x=-k*.2;if(k>1.2){clearInterval(T);gelapkan(()=>{b.userData.pakai=0;b.rotation.x=0;f()},420)}},33)}
 BNO.push({name:'Perahu Cincin',verb:'Naik ',btn:'BERANGKAT',x:ARNC[0]+ARNL.dermaga[0],z:ARNC[1]+ARNL.dermaga[1]-2,r:4,ada:()=>!AGM.on,talk:arPerahu});
-{const f=gxUI;gxUI=function(){f();if(GLX.aksi||GLX.run||GLX.sandar||EB.diam||EB.kalah||GLX.sis!=='surya')return;const s=GLX.pl.find(q=>q.userData.o&&q.userData.o.id==='saturnus');if(!s||s.position.distanceTo(EB.p)>s.userData.o.r*2.6+2500)return;GLX.aksi=arnTiba;const a=$('gxAk');a.textContent='🪐 MENDARAT DI ARUNALA';a.classList.remove('biru')}}
 Object.assign(window.__arn,{AGM,arGame,arnTiba,arTekan,arBidik,ARPN,ARLU,arMaju,KN,RS:()=>RS,arUsai,arPerahu});
 
 /* =====================================================================
@@ -19164,13 +19159,12 @@ function utMasuk(){if(!EB.on||GLX.sandar!==2||pdL)return;const D=gxData(),baru=!
  gelapkan(()=>{ebBersih();gxLepas();EB.on=false;EB.sinema=null;EB.diam=false;document.body.classList.remove('ebm','gxm');KI.on=window.__diKapal=false;if(KI.gun>=0)KI.gun=-1;D.sis='utopia';utBangun();utTaruh(0,119,0);if(typeof lepasTombol==='function')lepasTombol();rsave(true);
   if(baru)setTimeout(()=>{if(diUt(pl.position)&&!dlgOpen)say('🏙️ Selamat datang di Kota Utopia',`<b>UTARI:</b> Inilah kota di dalam stasiun. Di sini tinggal <b>delapan belas bangsa</b>, dari Merkurius sampai Proxima, dan semuanya bertetangga.<br><br>Ini <b>Paspor Utopia</b> untukmu. Setiap bangsa punya rumah di tepi kota. Kunjungi dan sapa duta mereka, lalu kumpulkan 18 cap!`,[{t:'Ayo jelajahi! 🚶',p:1},{t:'🗺️ Isi kota ini apa saja?',f:utPanduan}])},900);else toast('🏙️ Kota Utopia','Selamat datang kembali')},600)}
 // kapal selalu ada di Bumi; setelah halaman dimuat ulang di dalam kota bentuknya mungkin belum dibuat
-function utKapal(){while(kiBi<KIBG.length)KIBG[kiBi++]();if(RIDE.on)rideOff();kiMuat(...KIB.muncul,Math.PI/2)}
+function utKapal(){while(kiBi<KIBG.length)KIBG[kiBi++]();if(RIDE.on)rideOff();kiMuat(...KIB.muncul,0)}
 function utKeluar(){if(ACT||DRIVE||FLY||B||pdL)return;SFX.magic();gelapkan(()=>{try{utKapal();const D=gxData();D.sis='utopia';D.kenal=1;gxSiapkan();const P=gxDokPose();EB.p.copy(P.p);EB.Y=P.Y;EB.P=0;EB.v=EB.v0=0;GLX.sandar=2;GLX.sd={t:9,p0:P.p.clone(),p1:P.p,Y0:P.Y,P0:0,Y1:P.Y};EB.diam=true;EB.sinema=gxKameraDok;setTimeout(()=>{if(EB.on&&GLX.sandar===2&&!dlgOpen)gxMenuUtopia()},900)}catch(e){console.error(e);gxLepas();EB.on=false;document.body.classList.remove('ebm','gxm');toast('Kapal belum siap','Kamu kembali ke geladak Nusantara')}},700)}
 function utPulang(){if(ACT||DRIVE||FLY||B||pdL)return;SFX.magic();gelapkan(()=>{utKapal();toast('Kembali ke geladak Nusantara 🛳️','Bumi, rumah kita')},600)}
-BNO.push({name:'Dermaga Utopia',verb:'Buka ',btn:'DERMAGA',x:UTC[0],z:UTC[1]+130.5,r:6,ada:()=>UT.on,talk:()=>say('⚓ Dermaga Utopia','Nusantara bersandar di balik tirai cahaya ini. Mau ke mana?',[{t:'🚀 Naik ke kapal Nusantara',f:utKeluar,p:1},{t:'🏠 Pulang ke Bumi',f:utPulang},{t:'Tetap di kota'}])});
+BNO.push({name:'Dermaga Utopia',verb:'Buka ',btn:'DERMAGA',x:UTC[0],z:UTC[1]+130.5,r:6,ada:()=>UT.on,talk:()=>say('⚓ Dermaga Utopia','Nusantara bersandar di balik tirai cahaya ini. Mau ke mana?',[{t:'🚀 Terbang lagi dengan Nusantara',f:utKeluar,p:1},{t:'🛳️ Pulang ke geladak di Bumi',f:utPulang},{t:'Tetap di kota'}])});
 
 TP.push({id:'utopia',n:'Kota Utopia',ic:'🏙️',at:utB(9,126)});buatTP(TP.slice(-1));
-{const f=gxTick;gxTick=function(dt){f(dt);if(EB.on||RS.utBaru||!started||!playing||!RS.intro)return;RS.utBaru=1;rsave();if(RS.lv>1)POPS.push(()=>say('🏙️ BARU! Kota Utopia','Sekarang kamu bisa <b>masuk ke dalam Stasiun Utopia</b>! Di dalamnya ada kota besar tempat <b>delapan belas bangsa</b> hidup bertetangga.<br>Caranya: Naik ke Nusantara, mulai <b>Jelajah Galaksi</b>, tekan <b>SANDAR DI UTOPIA</b>, lalu pilih <b>Masuk Kota Utopia</b>.',[{t:'Siap! 🚀',p:1}]))}}
 
 /* ---------- musik dan suasana ---------- */
 {const f=pilihMusik;pilihMusik=function(p){return started&&!B&&!EB.on&&UT.on?'kota':f(p)}}
@@ -19251,10 +19245,9 @@ let rmT=0,rmOn=null;const _rmh=hemi.color.clone(),_rmg=hemi.groundColor.clone();
 
 /* ---------- datang dan pergi ---------- */
 function rmTaruh(H,u,w,yw){const p=pl.position,[x,z]=rmB(H,u,w);p.set(x,0,z);vy=0;yaw=yw;pitch=.2;pl.rotation.y=yw+Math.PI;pl.visible=true;cam.position.set(x+Math.sin(yw)*9,5,z+Math.cos(yw)*9);if(PET_ON){const o=petObj();if(o)o.g.position.set(x+1.5,0,z+1)}window.__mpSend&&window.__mpSend(true)}
-function rmTiba(id){const H=RMK.L.find(h=>h.id===id);if(!H)return;/* satu pintu untuk syarat masuk luar angkasa: fungsi ini memberi pesannya sendiri lalu mengembalikan false */if(window.bolehAngkasa&&!window.bolehAngkasa(id))return;if(B||DRIVE||FLY||ACT||AGM.on)return toast('Belum bisa berangkat','Selesaikan dulu yang sedang berjalan');if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();SFX.magic();
+function rmTiba(id){const H=RMK.L.find(h=>h.id===id);if(!H)return;if(!bolehAngkasa(id))return;if(B||DRIVE||FLY||ACT||AGM.on)return toast('Belum bisa berangkat','Selesaikan dulu yang sedang berjalan');if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();SFX.magic();
  gelapkan(()=>{if(EB.on){if(EB.gx)gxLepas();ebBersih();EB.on=false;document.body.classList.remove('ebm','gxm')}KI.on=window.__diKapal=false;rmBangun(H);rmTaruh(H,...H.tiba);toast(H.ic+' '+H.nm,H.sambut)},500)}
-function rmPergi(H,n,x){const L=[{t:'🏠 Pulang ke Pilar Mas',f:()=>tpPergi(TP[0])}];if(KI.siap&&KI.G)L.push({t:'🛳️ Ke geladak Nusantara',f:()=>gelapkan(()=>{kiMuat(...KIB.muncul,Math.PI/2)},420)});if(RS.rs.v)L.push({t:'🪐 Ke Arunala, Saturnus',f:()=>arnTiba()});RMK.L.forEach(h=>{if(h!==H&&rmS(h).v)L.push({t:`${h.ic} Ke ${h.nm}`,f:()=>rmTiba(h.id)})});say(n,x+'<br><small>Kamu bisa kembali kapan saja lewat 🔷 Batu Teleport.</small>',[...L,{t:'Masih betah di sini',p:1}])}
-{const f=gxUI;gxUI=function(){f();if(GLX.aksi||GLX.run||GLX.sandar||EB.diam||EB.kalah||GLX.sis!=='surya')return;for(const H of RMK.L){const s=GLX.pl.find(q=>q.userData.o&&q.userData.o.id===H.planet);if(!s||s.position.distanceTo(EB.p)>s.userData.o.r*2.6+2500)continue;GLX.aksi=()=>rmTiba(H.id);const a=$('gxAk');a.textContent=`${H.ic} MENDARAT DI ${H.nm.toUpperCase()}`;a.classList.remove('biru');return}}}
+function rmPergi(H,n,x){say(n,x+'<br><small>Kamu bisa kembali kapan saja lewat 🌌 Gerbang Bintang di geladak Nusantara.</small>',[{t:'🛳️ Kembali ke Nusantara',f:()=>gelapkan(utKapal,420)},{t:'Masih betah di sini',p:1}])}
 // halaman dimuat ulang di dalam rumah: posisi.js berjalan sebelum rumah-rumah dikenal
 function rmPulih(H){try{const s=JSON.parse(localStorage.getItem(PSK));if(!s||s.a!==psNama()||![s.x,s.z,s.w].every(Number.isFinite)||rmDi(s)!==H||!rmS(H).v)return;rmBangun(H);if(hit(s.x,s.z,0))rmTaruh(H,...H.tiba);else rmTaruh(H,s.x-H.c[0],s.z-H.c[1],s.w)}catch(e){console.warn('posisi rumah planet tidak bisa dipasang',e)}}
 window.__rm={RMK,rmDi,rmTiba,rmMain,rmMaju,rmS,rmTutup,rmUsai,AGM,cam,pl,hit};
@@ -19413,11 +19406,135 @@ const MARS=rmDaftar({id:'mars',nm:'Gua Pelita',ket:'kota kebun Abrit (Mars)',ic:
  zona:[['Telaga Setetes','Jantung Gua Pelita, di bawah lubang langit',0,0,17],['Gerbang Gua Pelita','Pintu menuju padang pasir Mars',-104,mrZ(-104),15],['Lorong Gelap','Delapan pelita besar menunggu dinyalakan',92,mrZ(92),28],['Kebun Bu Lumut','Tomat, selada, dan labu Mars',...MRG[4],13],['Pasar Gua','Sup tomat pelita selalu hangat',-22,mrZ(-22)+14,8],['Gua Pelita','Kota kebun bangsa Abrit',0,0,135]],
  peta(H,X,Y,S){mg.fillStyle='#3a170e';mg.fillRect(0,0,328,258);mg.beginPath();for(let u=-122;u<=122;u+=4)mg[u>-122?'lineTo':'moveTo'](X(u),Y(mrZ(u)-mrW(u)));for(let u=122;u>=-122;u-=4)mg.lineTo(X(u),Y(mrZ(u)+mrW(u)));mg.closePath();mg.fillStyle='#d99a70';mg.fill();mg.strokeStyle='#ffd0a0';mg.lineWidth=3;mg.stroke();mg.strokeStyle='#3fb8c8';mg.lineWidth=Math.max(2,3*S);mg.beginPath();for(let u=-112;u<=114;u+=4)mg[u>-112?'lineTo':'moveTo'](X(u),Y(MRA(u)));mg.stroke();const O=(u,w,r,c)=>{mg.beginPath();mg.arc(X(u),Y(w),r*S,0,7);mg.fillStyle=c;mg.fill()};O(0,0,10.5,'#3fb8c8');O(0,0,4,'#5aa844');MRG.forEach(([u,w])=>O(u,w,4.6,'#5aa844'));MRR.forEach(([u,s,k])=>{if(!k)O(u,mrZ(u)+s*(mrW(u)-3.4),3.4,'#a85c3c')});H.pel&&H.pel.forEach((q,i)=>O(MRP[i][0],MRP[i][1],2.4,q.on?'#ffd060':'#4a2a20'))}});
 MRP.forEach(([u,w],i)=>{const[x,z]=rmB(MARS,u,w);BNO.push({name:'Pelita Besar',verb:'Nyalakan ',btn:'NYALAKAN',x,z,r:3.8,ada:()=>RMK.kini===MARS&&!AGM.on&&rmS(MARS).a===4&&MARS.pel&&!MARS.pel[i].on,talk:()=>{const q=MARS.pel[i];q.on=true;burst(x,3.6,z,24,0xffb050,6);arNada('bilah',SLEND[i%5]+(i>4?1200:0),.6);const n=MARS.pel.filter(o=>o.on).length;ARAH.T=0;hudR();if(n<8)return floatTxt(`🔥 ${n}/8`,'#ffd890');setTimeout(()=>{const b=MARS.biji;burst(b.x,2.4,b.z,46,0xa060ff,10);SFX.magic();rmMaju(MARS,4);say('💥 Biji Sunyi pecah!',`Cahaya delapan pelita memecahkan Biji Sunyi. Dari ujung lorong terdengar... <em>gemericik!</em> Sungai mengalir dan bernyanyi lagi.<br>Kobar: "KITA BERHASIL! Eh, suara apa itu? <b>Badai debu!</b> Ayo ke <b>Pak Selo</b> di gerbang!"<br><b>${arHadiah(150,.12)}</b>`,[{t:'Ayo! 🏃',p:1}])},900)}})});
-{const[x,z]=rmB(MARS,...mrU(-108,-4));BNO.push({name:'Kereta Pasir',verb:'Naik ',btn:'BERANGKAT',x,z,r:4,ada:()=>RMK.kini===MARS&&!AGM.on,talk:()=>rmPergi(MARS,'🛞 Kereta Pasir','Kereta ini mengantar tamu ke landasan di luar gua. Mau ke mana?')})}
+{const[x,z]=rmB(MARS,...mrU(-108,-4));BNO.push({name:'Kereta Pasir',verb:'Naik ',btn:'BERANGKAT',x,z,r:4,ada:()=>RMK.kini===MARS&&!AGM.on,talk:()=>rmPergi(MARS,'🛞 Kereta Pasir','Kereta ini mengantar tamu ke landasan di luar gua, tempat <b>Nusantara</b> menunggu.')})}
 ACH.push(['mars','Sahabat Abrit','🏮','Kembalikan nyanyian sungai Gua Pelita di Mars',()=>rmS(MARS).a>=7]);
-{const f=konserTick;konserTick=function(dt,t){f(dt,t);if(started&&playing&&RS.rmBaru!==1&&!EB.on){RS.rmBaru=1;rsave();if(RS.intro)POPS.push(()=>say('🏮 BARU! Gua Pelita di Mars','Di dalam lorong lava <b>Mars</b> ada kota berisi ribuan lampu, rumah bangsa <b>Abrit</b> si manusia kadal tukang kebun. Sungai mereka berhenti bernyanyi!<br>Berkebun, terangi <b>Lorong Gelap</b>, lalu balapan menembus <b>badai debu</b>.<br><small>Jalannya: naik kapal induk <b>Nusantara</b>, temui <b>Laksamana Bahari</b>, pilih 🌌 Jelajah Galaksi, lalu mendarat di Mars.</small>',[{t:'Siap! 🚀',p:1}]))}}}
 rmPulih(MARS);
 Object.assign(window.__rm,{MARS,MRO,MRK,MRP,mrMT,MRX,BNO,RS:()=>RS,rr:R});
+
+/* =====================================================================
+   IZIN ANGKASA v2.72 — satu jalan ke dunia atas: Bumi > kapal induk Nusantara > Gerbang Bintang > dunia lain.
+     IZT  izin bertahap. Izin berikutnya hanya dihitung kalau izin sebelumnya sudah dimiliki.
+     IZD  tujuan di Gerbang Bintang. iz = nomor izin, pernah() = sudah pernah ke sana (tetap boleh kembali).
+          Rumah planet dari rmDaftar() ikut masuk sendiri dengan Izin Jelajah.
+     bolehAngkasa(id) memeriksa izin dan menjelaskan syaratnya kalau kurang; izBoleh(id) hanya memeriksa.
+          id: kapal ekspedisi galaksi arunala utopia luna, atau id rumah planet.
+     izTuju(i), izPandu(i) penunjuk jalan ke syarat yang kurang, atau ke Gerbang Bintang kalau sudah lengkap.
+   Izin dihitung dari progres, tidak disimpan. RS.iz = jumlah izin yang sudah diumumkan, RS.v272 = penjelasan sudah tampil.
+   ===================================================================== */
+const izGm=()=>!!(RS.gmb||AKUN.gm()),izBab=()=>(RS.eb||{}).b||0;
+const izLv=v=>({n:'Level '+v,ok:()=>RS.lv>=v,p:()=>'sekarang '+RS.lv,k:'lv'});
+const IZT=[
+ {n:'Kartu Awak',ic:'🛳️',b:'Naik ke kapal induk Nusantara',c:'Kartu tanda awak kapal Nusantara.',s:[izLv(20)]},
+ {n:'Lencana Astronot',ic:'👨‍🚀',b:'Ekspedisi Bintang',c:'Tanda lulus latihan di Pangkalan Antariksa.',s:[izLv(40),{n:'Lulus Program Astronot',ok:()=>axLulus(),p:()=>`latihan ${Math.min(RS.ax.i,AXS.length)} dari ${AXS.length}`,k:'astro'}]},
+ {n:'Izin Jelajah',ic:'🧭',b:'Jelajah Galaksi, Utopia, Arunala, dan kota di planet lain',c:'Tanda kamu sanggup memimpin penerbangan.',s:[izLv(60),{n:'Tamatkan Bab 3 Ekspedisi Bintang',ok:()=>izBab()>=3,p:()=>`bab ${Math.min(3,izBab())} dari 3`,k:'eb'}]},
+ {n:'Izin Bulan',ic:'🌙',b:'Kota Luna Raya di Bulan',c:'Untuk kesatria terkuat, karena musuh di Bulan berat.',s:[izLv(LVBULAN)]},
+ {n:'Pilot RAKSA',ic:'🤖',b:'Gerbang Titan di Bulan',c:'Hanya robot RAKSA yang bisa menembus Gerbang Titan.',s:[{n:'Misi RAKSA: Simulasi Pilot',ok:()=>misiSudah('simulasi'),p:()=>'temui Kapten Sagara di Luna Raya',k:'sim'}]}];
+const izPunya=i=>izGm()||IZT.slice(0,i+1).every(T=>T.s.every(q=>q.ok())),izJumlah=()=>{let n=0;while(n<IZT.length&&izPunya(n))n++;return n};
+const IZD=[
+ {id:'ekspedisi',n:'Ekspedisi Bintang',ic:'🚀',d:'Cerita berbab melawan armada Nox',iz:1,pernah:()=>izBab()>0||!!(RS.eb||{}).l},
+ {id:'galaksi',n:'Jelajah Galaksi',ic:'🌌',d:'Terbang bebas antar bintang',iz:2,pernah:()=>!!(RS.gx||{}).kenal},
+ {id:'utopia',n:'Kota Utopia',ic:'🏙️',d:'Kota semua bangsa di stasiun antariksa',iz:2,pernah:()=>!!(RS.gx||{}).kota},
+ {id:'arunala',n:'Arunala',ic:'🪐',d:'Kota elf Laras di cincin Saturnus',iz:2,planet:'saturnus',pernah:()=>!!RS.rs.v},
+ {id:'luna',n:'Kota Luna Raya',ic:'🌙',d:'Kota manusia dan robot di Bulan',iz:3,planet:'bulan',pernah:()=>!!RS.bl.v},
+ {id:'titan',n:'Medan Titan',ic:'🌀',d:'Masuk dengan RAKSA lewat Gerbang Titan di Bulan',iz:4,pernah:()=>mdBuka()}];
+// daftar lengkap; rumah planet ditaruh sebelum Bulan
+const izTujuan=()=>[...IZD.slice(0,4),...RMK.L.map(H=>({id:H.id,n:H.nm,ic:H.ic,d:H.ket[0].toUpperCase()+H.ket.slice(1),iz:2,planet:H.planet,pernah:()=>!!rmS(H).v})),...IZD.slice(4)];
+function izBoleh(id){if(id==='bumi'||izGm())return true;const L=izTujuan();if(id==='kapal')return izPunya(0)||L.some(q=>q.pernah());const q=L.find(o=>o.id===id);return !q||izPunya(q.iz)||q.pernah()}
+/* ---------- dunia tempat sebuah titik berada; batu teleport hanya bekerja di dunia yang sama ---------- */
+const alamDi=p=>{if(diMdn(p))return'titan';if(diBln(p))return'luna';if(diArn(p))return'arunala';if(diUt(p))return'utopia';const H=rmDi(p);return H?H.id:'bumi'};
+const alamTp=T=>alamDi({x:T.x,z:T.z});
+function izPulang(){if(ACT||DRIVE||FLY||B)return;SFX.magic();gelapkan(()=>{utKapal();toast('Kembali ke geladak Nusantara 🛳️','Bumi, rumah kita')},500)}
+
+/* ---------- penjelasan kalau izin kurang ---------- */
+const izBaris=q=>`<span class="izs ${q.ok()?'ok':''}">${q.ok()?'✓':'•'} ${q.n}${q.ok()?'':` <i>${q.p()}</i>`}</span>`;
+const izKurang=i=>IZT.findIndex((T,j)=>j<=i&&!T.s.every(q=>q.ok()));
+function bolehAngkasa(id,teman){if(id==='titan'&&teman){SFX.fail();toast('Medan Titan khusus robot RAKSA','Masuklah lewat Gerbang Titan di Bulan');return false}if(izBoleh(id))return true;
+ const q=izTujuan().find(o=>o.id===id),i=q?q.iz:0,T=IZT[i],k=izKurang(i),K=IZT[k];SFX.fail();if(PANEL)closePanel();
+ say(id==='kapal'?'Sersan Damar · Penjemput':'🔒 Butuh '+T.n,(id==='kapal'?'Tunggu dulu, Kesatria. <b>Nusantara</b> hanya untuk pemegang <b>Kartu Awak</b>. Dari kapal inilah kita berangkat ke dunia atas, jadi awaknya harus siap.':`${teman?'Temanmu sedang di':'Untuk pergi ke'} <b>${q.n}</b>${teman?'. Untuk ke sana':''} kamu perlu <b>${T.ic} ${T.n}</b>.${k<i?` Dapatkan dulu <b>${K.ic} ${K.n}</b>.`:''}`)+`<div class="izb">${K.s.map(izBaris).join('')}</div>`,
+  [{t:'🧭 Tunjukkan jalan',p:1,f:()=>izPandu(i,true)},{t:'🗺️ Lihat semua izin',f:()=>openPanel('izin')},{t:'Nanti dulu'}]);return false}
+
+/* ---------- penunjuk jalan ---------- */
+const IZ={t:null,cek:0,usir:0};// t = {i: nomor izin, izin: berhenti begitu izinnya didapat}
+const IZG=[25.2,23];// letak Gerbang Bintang di geladak
+function izLangkah(i){const j=izGm()?-1:izKurang(i),T=IZT[j],q=T&&T.s.find(s=>!s.ok()),naik=KI.on?null:'Temui Sersan Damar';/* pendek, supaya muat di pojok layar HP */
+ if(!q)return{n:naik||'Buka Gerbang Bintang',kapal:1};
+ if(q.k==='lv')return{n:`${T.n}: ${q.n}`,lv:1};if(q.k==='astro')return{n:axKini().n,o:axKini().to()};
+ return{n:naik||(q.k==='eb'?`Ekspedisi Bab ${izBab()+1}`:'Terbang ke Luna Raya'),kapal:1}}
+function izTuju(i){const L=izLangkah(i);if(L.lv)return tujuKe(buruT());if(!L.kapal)return tujuKe(L.o);
+ if(KI.on){const[x,z]=kiDunia(IZG[0],IZG[1]-4);return{x,z,hx:1e6,hz:1e6,m:null}}
+ const g=KN.damar.g.position;return{x:g.x,z:g.z,hx:-572,hz:PNTI.jz,m:null}}// ujung dermaga di luar kisi peta jalan, jadi jalurnya dihitung sampai badan dermaga
+function izPandu(i,izin){IZ.t={i,izin:!!izin&&!izPunya(i)};RS.arahOff=false;rsave();ARAH.T=0;ARAH.ganti=true;if(PANEL)closePanel();closeDlg();const L=izLangkah(i);toast('🧭 '+L.n,L.lv?'Misi cerita memberi XP paling besar':L.kapal&&!KI.on?'Ia menjemputmu di ujung dermaga pantai':'Ikuti panah emas');hudR()}
+const izDiBumi=()=>!EB.on&&alamDi(pl.position)==='bumi',izKini=()=>{if(!izDiBumi())return null;if(IZ.t)return IZ.t.i;const s=kisahKini();return s&&s.t==='bln'&&s.v==='tiba'?3:null};
+{const f=tujuan;tujuan=function(){if(!IZ.t||RS.arahOff||!izDiBumi()||RKA.on||izLangkah(IZ.t.i).lv)return f();return izTuju(IZ.t.i)}}
+{const f=kisahHud;kisahHud=function(){const i=izKini();if(i===null)return f();$('rq').innerHTML=arahHtml()+`<b>${izLangkah(i).n}</b>`}}
+const izDermaga=(p,t)=>t.hx===-572&&p.x<-566&&Math.abs(p.z-PNTI.jz)<30;
+{const f=rute;rute=function(p,t){if(KI.on||izDermaga(p,t)){ARAH.P=[];ARAH.L=[[p.x,p.z],[t.x,t.z]];return}f(p,t)}}
+// di geladak, panah dan cahaya tujuan ikut setinggi geladak
+{const f=arahTick;arahTick=function(dt,t,p){f(dt,t,p);const y=KI.on?kiDek():p.x<PNTI.derma[0]&&p.x>-615&&!swim?PNTI.derma[5]:0;JEJ.position.y=y;if(y)CHY.position.y=y}}
+
+/* ---------- berangkat ---------- */
+function izBuka(){if(IZ.t&&!IZ.t.izin)IZ.t=null;openPanel('gerbang')}
+// terbang ke kota yang belum pernah didatangi: Jelajah Galaksi dengan penanda yang sudah terpasang
+function izTerbang(q){const D=gxData(),baru=!D.kenal;if(!baru)D.sis=q.id==='utopia'?'utopia':'surya';gxMulai();let n=0;const T=setInterval(()=>{if(++n>60)return clearInterval(T);if(!EB.on||!EB.gx||!GLX.pl.length)return;clearInterval(T);
+  if(baru)return toast('Penerbangan pertama','Ikuti perkenalannya sampai Utopia, lalu pilih tujuan di Peta Galaksi');
+  const g=q.planet&&GLX.pl.find(o=>o.userData.o&&o.userData.o.id===q.planet),o=g&&g.userData.o,t=g?{n:q.n,ik:q.ic,p:g.position,r:o.r*(o.cincin?2.4:1.25)+1500}:gxTujuan()[0];if(t)gxArah(t)},250)}
+function izBerangkat(id,cepat){const q=izTujuan().find(o=>o.id===id);if(!q||!bolehAngkasa(id))return;closePanel();if(!KI.on&&!KI.km)return toast('Berangkat dari Gerbang Bintang','Naik dulu ke geladak Nusantara');if(B||DRIVE||FLY||ACT||KI.gun>=0||WI.on)return toast('Belum bisa berangkat','Selesaikan dulu yang sedang berjalan');
+ if(id==='ekspedisi')return ebPilihBab();if(KI.km)kiLepasKemudi();if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();
+ if(id==='galaksi')return gxMulai();if(id==='luna')return cepat?(SFX.magic(),bulanTiba(true)):gelapkan(()=>{BLJ.akhir=false;window.__terbang=()=>true;blMulai()},500);
+ if(!cepat)return izTerbang(q);if(id==='arunala')return arnTiba();if(id==='utopia')return gelapkan(()=>tpPergi(TP.find(T=>T.id==='utopia')),500);rmTiba(id)}
+function izAct(a,v){SFX.click();if(a==='izarah')return izPandu(+v,true);if(a==='izgerbang')return izPandu(+v);if(a==='izpergi')return izBerangkat(v,false);if(a==='izdarat')return izBerangkat(v,true);if(a==='izpulang'){closePanel();izPulang()}}
+
+/* ---------- mendarat dari Jelajah Galaksi: tombol sendiri, tetap tampil walau ada tugas berjalan ---------- */
+const izKota=id=>izTujuan().find(q=>q.planet===id),izNama=o=>{const q=GLX.sis==='surya'&&izKota(o.id);return q?`${o.nm}: ${q.n}`:o.nm};
+const izMd=document.createElement('button');izMd.type='button';izMd.id='izMd';izMd.hidden=true;($('gxU')||document.body).appendChild(izMd);let izMdQ=null,izMdS='';
+function izTurun(q){if(!q||!bolehAngkasa(q.id))return;if(gxMusuhDekat())return toast('Belum bisa mendarat','Kalahkan dulu musuh di dekat kapal');
+ const go=()=>q.id==='luna'?gelapkan(()=>{gxLepas();ebBersih();EB.on=false;document.body.classList.remove('ebm','gxm');bulanTiba(true)},400):q.id==='arunala'?arnTiba():rmTiba(q.id);
+ if(!GLX.run||GLX.run.acara)return go();say(`${q.ic} Mendarat di ${q.n}?`,'Tugas yang sedang berjalan akan dihentikan. Kamu bisa mengulanginya nanti.',[{t:'🛬 Mendarat',p:1,f:go},{t:'Lanjutkan tugas'}])}
+izMd.addEventListener('click',v=>{v.stopPropagation();izMd.blur();izTurun(izMdQ)});
+{const f=gxUI;gxUI=function(){f();let q=null;if(GLX.sis==='surya'&&!GLX.sandar&&!EB.diam&&!EB.kalah)for(const g of GLX.pl){const o=g.userData.o,k=o&&izKota(o.id);if(k&&g.position.distanceTo(EB.p)<o.r*2.6+2500&&(!q||g.position.distanceTo(EB.p)<q.j))q={k,j:g.position.distanceTo(EB.p),nm:o.nm}}
+ const s=q?`${izBoleh(q.k.id)?'🛬':'🔒'} MENDARAT DI ${q.k.n.toUpperCase()}`:'';izMdQ=q&&q.k;if(s===izMdS)return;izMdS=s;izMd.hidden=!s;izMd.textContent=s;document.body.classList.toggle('izm',!!s);if(s){bunyi('nyala',{v:.4});ebPesan('ai',`Kita sampai di <b>${q.nm}</b>. Tekan <b>MENDARAT</b> di bawah layar untuk masuk ke <b>${q.k.n}</b>.`,5,1)}}}
+
+/* ---------- halaman Izin dan Tujuan ---------- */
+const izTbl=(a,v,t,g)=>`<button type="button" class="rbtn ${g||''}" data-a="${a}" data-v="${v}">${t}</button>`;
+function pIzin(){const n=izJumlah(),bumi=izDiBumi();return`<p class="s">Bulan dan planet lain adalah dunia yang berbeda. Jalannya hanya lewat kapal induk <b>Nusantara</b>. Dapatkan izinnya satu per satu.</p><ol class="izt">`+IZT.map((T,i)=>{const ok=i<n,kini=i===n;return`<li class="${ok?'ok':kini?'kini':''}"><span class="izn">${ok?'✓':T.ic}</span><div class="tx"><b>${T.n}</b><small>${ok?'Terbuka':'Membuka'}: ${T.b}</small>${ok?'':`<div class="izb">${T.s.map(izBaris).join('')}</div>`}</div>${kini&&bumi?izTbl('izarah',i,'Tunjukkan jalan'):''}</li>`}).join('')+'</ol>'}
+function pGerbang(){const naik=KI.on||KI.km>0,bumi=izDiBumi();
+ const atas=naik?'<p class="s">Pilih tujuanmu. Dunia yang sudah pernah kamu kunjungi bisa langsung didarati.</p>':bumi?`<div class="it on"><span class="ic">🛳️</span><span class="tx"><b>Berangkat dari geladak Nusantara</b><small>Naik lewat Sersan Damar di ujung dermaga pantai, lalu buka Gerbang Bintang.</small></span>${izTbl('izgerbang',0,'Tunjukkan jalan')}</div>`:`<div class="it on"><span class="ic">🛳️</span><span class="tx"><b>Kamu sedang di dunia lain</b><small>Kembali dulu ke Nusantara untuk memilih tujuan berikutnya.</small></span></div>`;
+ return atas+'<div class="izd">'+izTujuan().map(q=>{const ok=izBoleh(q.id),pr=q.pernah(),T=IZT[q.iz];let k;
+  if(!ok)k=`<em>🔒 Butuh ${T.n}</em>`;else if(q.id==='titan')k='<em>Terbuka di Bulan</em>';else if(!naik)k=`<em>${pr?'✓ Pernah ke sini':'Terbuka'}</em>`;else if(q.id==='ekspedisi'||q.id==='galaksi')k=izTbl('izpergi',q.id,'Berangkat');else k=pr?izTbl('izdarat',q.id,'Mendarat')+(q.id==='luna'?izTbl('izpergi',q.id,'Terbang','g'):''):izTbl('izpergi',q.id,'Terbang ke sana');
+  return`<div class="${ok?'':'lock'}"><span class="ic">${q.ic}</span><b>${q.n}</b><small>${q.d}</small><div class="izk">${k}</div></div>`}).join('')+'</div>'}
+{const s=document.createElement('style');s.textContent=`body #ebU #izMd,body #izMd{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);min-height:54px;padding:0 24px;border:0;border-radius:27px;background:#d9a521;color:#0c2347;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 26px rgba(255,200,90,.7);font:900 16px Nunito,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;pointer-events:auto}body #ebU #izMd[hidden]{display:none}body.izm #ebU #gxAk,body.izm #ebU #gxPd{bottom:126px}body.izm #ebU #gxAk:not(:empty)+#gxPd{bottom:176px}
+.izb{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px}.izs{font-weight:800;font-size:13px;color:#ffe08a}.izs i{font-style:normal;font-weight:700;color:#c2d6f0}.izs.ok{color:#86efac}
+.izt{list-style:none;margin:0;padding:0}.izt li{position:relative;display:flex;gap:12px;align-items:center;padding:8px 12px 8px 0;min-height:58px}.izt li:not(:last-child):before{content:'';position:absolute;left:20px;top:50%;height:100%;width:4px;background:#26405f}.izt li.ok:not(:last-child):before{background:#d9a521}
+.izn{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:#26405f;color:#fff}.izt .ok .izn{background:#d9a521;color:#0c2347;font-weight:900}.izt .kini .izn{background:#143059;box-shadow:0 0 0 3px #d9a521}
+.izt .tx{flex:1;min-width:0}.izt b{display:block;font-size:15px}.izt small{display:block;color:#c2d6f0;font-size:12.5px;line-height:1.35}.izt li:not(.ok):not(.kini) .tx{opacity:.72}
+.izd{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:8px}.izd>div{display:flex;flex-direction:column;background:#143059;border-radius:12px;padding:11px 12px}.izd .ic{font-size:27px;line-height:1.1}.izd b{font-size:14.5px;margin-top:4px}.izd small{color:#c2d6f0;font-size:12.5px;line-height:1.35;margin-bottom:9px}.izd .lock .ic,.izd .lock b,.izd .lock small{opacity:.6}
+.izk{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}.izk .rbtn{flex:1 1 auto;padding:0 10px}.izk em{font-style:normal;font-weight:800;font-size:12.5px;color:#9fe3ff;padding:6px 0}.izd .lock em{color:#ffe08a}`;document.head.appendChild(s)}
+
+/* ---------- Gerbang Bintang di geladak: cincin di antara dua candi bentar kecil ---------- */
+const IZU={t:{value:0},a:{value:0}};let izCincin=null;
+KIHL.push([IZG[0]-4.9,IZG[1],1,0,7],[IZG[0]+4.9,IZG[1],1,0,7]);
+KIBG.splice(KIBG.length-1,0,()=>{const G=new THREE.Group();G.position.set(IZG[0],KIB.dk,IZG[1]);G.rotation.y=Math.PI;KI.G.add(G);const M=keras({sh:110}),pas=(f,y=0)=>{const m=new THREE.Mesh(rakitT(f),M);m.position.y=y;G.add(m);return m};
+ pas(R=>{R.ta(kotakB(12.4,.3,3.6,.1),0x3a4352,[0,.15,0]);[-1,1].forEach(b=>R.ta(kotakB(10.6,.07,.14,.02),0x5fe0ff,[0,.31,b*1.5],[0,0,0],1,{g:1}));
+  [-1,1].forEach(s=>{let y=.3;[[1.9,1.9,2.2],[1.55,1.7,1.9],[1.2,1.5,1.6],[.8,1.2,1.2]].forEach(([w,h,d],i)=>{const x=s*(3.95+w/2);R.ta(kotakB(w,h,d,.08),i%2?0x566274:0x46515f,[x,y+h/2,0]);R.ta(kotakB(w+.22,.17,d+.24,.04),0xd9a93a,[x,y+h-.08,0]);[-1,1].forEach(b=>R.ta(kotakB(.13,h-.6,.06,.02),0x5fe0ff,[x,y+h/2-.05,b*(d/2+.02)],[0,0,0],1,{g:1}));y+=h});R.ta(new THREE.OctahedronGeometry(.42,0),0xffd76a,[s*4.35,y+.5,0],[0,0,0],[.8,1.5,.8],{g:1})});
+  for(let i=0;i<20;i++){const a=(i+.5)/20*6.2832;R.ta(kotakB(1.24,.62,i%2?.95:.75,.08),i%2?0x3c4655:0x6d7a8c,[Math.cos(a)*3.95,4.45+Math.sin(a)*3.95,0],[0,0,a+Math.PI/2])}});
+ izCincin=pas(R=>{for(let i=0;i<9;i++){const a=i/9*6.2832;R.ta(kotakB(1.5,.2,1.15,.05),i%3?0xd9a93a:0x5fe0ff,[Math.cos(a)*3.62,Math.sin(a)*3.62,0],[0,0,a+Math.PI/2],1,i%3?undefined:{g:1})}},4.45);
+ const d=new THREE.Mesh(new THREE.CircleGeometry(3.6,48),new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:IZU,vertexShader:'varying vec2 q;void main(){q=position.xy/3.6;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 q;uniform float t,a;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){float r=length(q),w=r*3.2-t*.35;vec2 p=mat2(cos(w),-sin(w),sin(w),cos(w))*q;float c=n(p*3.2+t*.1)*.6+n(p*8.)*.4;vec3 o=mix(vec3(.02,.03,.12),vec3(.2,.16,.62),c*c*1.3);o=mix(o,vec3(.2,.75,1.),smoothstep(.5,.95,c)*.7);
+ vec2 g=p*13.;o+=vec3(1.,.95,.85)*step(.9,h(floor(g)))*smoothstep(.34,.05,length(fract(g)-.5))*(.6+.4*sin(t*3.+h(floor(g))*40.));o+=vec3(1.,.85,.55)*exp(-r*5.)*.8+vec3(.35,.85,1.)*smoothstep(.78,1.,r)*.8;gl_FragColor=vec4(o*mix(.3,1.,a),1.);}`}));d.position.y=4.45;G.add(d);
+ const L=label('Gerbang Bintang','Jalan ke dunia atas',4.6);L.position.y=9.9;G.add(L);const T=tiangC(0x5fe0ff,1.1,60,.2);T.position.y=9;G.add(T);const w=glowS(0x5fc8ff,15,.28);w.position.set(0,4.45,-.4);G.add(w);G.traverse(o=>{o.userData.nc=true})});
+{const o={name:'Gerbang Bintang',verb:'Buka ',btn:'BUKA',x:1e6,z:0,r:5,ada:()=>KI.on&&KI.gun<0&&KI.siap,talk:izBuka};BNO.push(o);KI.bn.push([o,...IZG])}
+
+/* ---------- pengumuman izin baru, dan penjaga geladak ---------- */
+function izUmum(){const n=izJumlah();
+ if(!RS.v272){RS.v272=1;RS.iz=n;rsave();if(RS.lv>=20||izBoleh('kapal')){const T=IZT[n];POPS.push(()=>say('🌌 BARU! Izin Angkasa','Sekarang jalan ke dunia atas cuma satu dan rapi: naik ke kapal induk <b>Nusantara</b> lewat <b>Sersan Damar</b> di ujung dermaga pantai, lalu buka <b>Gerbang Bintang</b> di geladak.<br>'+(T?`Izinnya ada lima, didapat satu per satu. Izinmu berikutnya: <b>${T.ic} ${T.n}</b>.`:'Kelima izinmu sudah lengkap!')+'<br><small>Dunia yang sudah pernah kamu kunjungi tetap terbuka.</small>',[{t:'🗺️ Lihat izinku',p:1,f:()=>openPanel('izin')},{t:'Mengerti'}]))}return}
+ if(n<=(RS.iz||0))return;RS.iz=n;rsave(true);const T=IZT[n-1],N=IZT[n];POPS.push(()=>{SFX.win();say(`${T.ic} ${T.n} didapat!`,`${T.c}<br>Sekarang terbuka: <b>${T.b}</b>.${N?`<br><small>Izin berikutnya: ${N.ic} ${N.n}.</small>`:''}`,[{t:n<5?'🧭 Tunjukkan jalan':'Siap! 🤖',p:1,f:n<5?()=>izPandu(n-1):null},{t:'🗺️ Lihat semua izin',f:()=>openPanel('izin')},{t:'Nanti saja'}])})}
+{const f=konserTick;konserTick=function(dt,t){f(dt,t);if(izCincin&&KI.G.visible){IZU.t.value=t/1000%1000;IZU.a.value=izBoleh('ekspedisi')?1:0;izCincin.rotation.z+=dt*.5}
+ if(!started||!playing||AKUN.muat()||(IZ.cek-=dt)>0)return;IZ.cek=.5;if(EB.on||BLJ.on||B)return;
+ if(IZ.t&&(IZ.t.izin&&izPunya(IZ.t.i)||!izDiBumi())){IZ.t=null;ARAH.T=0;hudR()}
+ if(RS.intro)izUmum();
+ if(KI.on&&!dlgOpen&&!izBoleh('kapal')&&performance.now()>IZ.usir){IZ.usir=performance.now()+2500;kiPulang();bolehAngkasa('kapal')}}}
+Object.assign(window,{bolehAngkasa,__iz:{IZ,IZT,IZG,izBoleh,izPunya,izJumlah,izTuju,izLangkah,izPandu,izBerangkat,izBuka,izTujuan,alamDi,ARAH,KISI,bebasDekat,JRK,KI,KIB,kiMuat,kiNaik,kiDunia,kiPulang,utKapal,tpBuka,TP,TM,tmDatang,EB,GLX,BLJ,KN,pl,cam,R,scene,RKA,openPanel,closePanel,closeDlg,RS:()=>RS,dlg:()=>dlgOpen,near:()=>near,POPS:()=>POPS,bumiTiba,arPerahu,rmPergi,RMK,PNTI,tujuan:()=>tujuan(),izTurun,gxAcara,gxTantangan,GXT,langkahBulan:KISAH.findIndex(s=>s.v==='tiba'),kiKemudi}});
 
 /* =====================================================================
    HEMAT v2.54 — supaya game tetap jalan di HP ber-RAM 2 GB.
