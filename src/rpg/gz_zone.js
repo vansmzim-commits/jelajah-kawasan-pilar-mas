@@ -19,10 +19,10 @@ const HUNT=[
 
 /* ---------- model monster baru ---------- */
 /* ---------- papan & monster tiap tempat ---------- */
-function huntBoard(H){const c=document.createElement('canvas');c.width=384;c.height=176;const x=c.getContext('2d');x.fillStyle='#7c4a1e';x.fillRect(0,0,384,176);x.fillStyle='#a16207';for(let i=0;i<4;i++)x.fillRect(0,i*44+40,384,4);
+function huntBoard(H){const t=cv(384,176,x=>{x.fillStyle='#7c4a1e';x.fillRect(0,0,384,176);x.fillStyle='#a16207';for(let i=0;i<4;i++)x.fillRect(0,i*44+40,384,4);
  x.strokeStyle='#3f2410';x.lineWidth=8;x.strokeRect(4,4,376,168);x.textAlign='center';x.fillStyle='#fff7ed';x.font='900 40px Nunito,sans-serif';x.fillText(H.nm,192,62);
- x.fillStyle='#fde68a';x.font='900 46px Nunito,sans-serif';x.fillText('⚔ Lv '+H.a+'–'+H.b,192,122);x.fillStyle='#fed7aa';x.font='800 22px Nunito,sans-serif';x.fillText('Tempat Berburu Monster',192,158);
- const t=new THREE.CanvasTexture(c);t.anisotropy=4;return new THREE.MeshBasicMaterial({map:t})}
+ x.fillStyle='#fde68a';x.font='900 46px Nunito,sans-serif';x.fillText('⚔ Lv '+H.a+'–'+H.b,192,122);x.fillStyle='#fed7aa';x.font='800 22px Nunito,sans-serif';x.fillText('Tempat Berburu Monster',192,158)});
+ t.anisotropy=4;return new THREE.MeshBasicMaterial({map:t})}
 HUNT.forEach(buatTempat);
 function buatTempat(H){let x=H.x,z=H.z;if(!H.old){[x,z]=openAt(H.x,H.z,7);H.x=x;H.z=z}
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const wd=LM2(0x6b4423);

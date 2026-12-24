@@ -151,7 +151,7 @@ const ILMU=[
 const ILMUBY=Object.fromEntries(ILMU.map(k=>[k.id,k]));
 /* ---------- satu tekstur untuk semua papan: 8 x 7 petak, dilukis sedikit demi sedikit saat pemain datang ---------- */
 const ILT={i:0,W:8,H:7,w:256,h:146};
-{const c=document.createElement('canvas');c.width=2048;c.height=1024;const g=c.getContext('2d');g.fillStyle='#0b2447';g.fillRect(0,0,2048,1024);ILT.g=g;ILT.t=new THREE.CanvasTexture(c);ILT.t.anisotropy=4;ILT.m=new THREE.MeshBasicMaterial({map:ILT.t})}
+{const c=document.createElement('canvas');const k=HEMAT?.5:1;c.width=2048*k;c.height=1024*k;const g=c.getContext('2d');g.scale(k,k);g.fillStyle='#0b2447';g.fillRect(0,0,2048,1024);ILT.g=g;ILT.t=new THREE.CanvasTexture(c);ILT.t.anisotropy=4;ILT.m=new THREE.MeshBasicMaterial({map:ILT.t})}
 function ilmuLukis(n){// n petak sekali jalan; true kalau sudah selesai
  for(;n-->0&&ILT.i<ILMU.length;ILT.i++){const k=ILMU[ILT.i],g=ILT.g,x=ILT.i%8*256,y=(ILT.i/8|0)*146;g.save();g.beginPath();g.rect(x,y,256,146);g.clip();g.translate(x,y);g.scale(256/IWL,146/IHL);g.save();k.g(g);g.restore();g.fillStyle='rgba(6,20,48,.9)';g.fillRect(0,IHL-74,IWL,74);g.fillStyle='#d9a521';g.fillRect(0,IHL-78,IWL,6);let px=46;g.font=`900 ${px}px Nunito,Arial,sans-serif`;while(g.measureText(k.n).width>610&&px>24)g.font=`900 ${--px}px Nunito,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(k.n,IWL/2,IHL-35);g.restore();if(ILT.i===ILMU.length-1)ILT.t.needsUpdate=true}
  return ILT.i>=ILMU.length}

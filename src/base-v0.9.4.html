@@ -180,7 +180,11 @@ const STREET=[[210,922,942,947],[588,915,628,1010],[234,537,266,922],[440,945,75
 const inPoly=(px,py)=>{let c=false;for(let i=0,j=POLY.length-1;i<POLY.length;j=i++){const[a,b]=POLY[i],[d,e]=POLY[j];if((b>py)!==(e>py)&&px<(d-a)*(py-b)/(e-b)+a)c=!c}return c};
 const inStreet=(px,py)=>STREET.some(r=>px>r[0]&&px<r[2]&&py>r[1]&&py<r[3]);
 
-const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});
+// HP ber-RAM kecil (sekitar 2 GB) memakai mode hemat memori sejak halaman dimuat: gambar tempelan separuh ukuran dan baru dilukis
+// saat dipakai, suara lebih ringkas, tanpa penghalus tepi. Mode ini juga menyala bila halaman terakhir mati mendadak saat bermain.
+const PADAM=(()=>{try{const v=localStorage.getItem('pilarmas-hidup');localStorage.removeItem('pilarmas-hidup');return v==='1'&&matchMedia('(pointer:coarse)').matches&&(navigator.deviceMemory||4)<=4}catch(e){return false}})();
+const HEMAT=(()=>{let s={};try{s=JSON.parse(localStorage.getItem('pilarmas-grafik'))||{}}catch(e){}return PADAM||!!s.r||(navigator.deviceMemory||8)<=2&&!(s.p&&s.h)})();// h: mode dipilih pemain sejak v2.54; pilihan lama di HP 2 GB diganti sekali
+const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:!HEMAT});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xbfe6ff);scene.fog=new THREE.Fog(0xbfe6ff,140,720);
 const cam=new THREE.PerspectiveCamera(60,1,0.1,1600);
@@ -315,7 +319,12 @@ glbSlot('masjid','Masjid Jami Al-Qur\'an',318,353,0,()=>{
 const GT=(()=>{const A=POLY[GATE],B=POLY[GATE+1],[GX,GZ]=W((A[0]+B[0])/2,(A[1]+B[1])/2),[a,b]=W(...A),[d,e]=W(...B);
  let nx=e-b,nz=-(d-a);const l=Math.hypot(nx,nz);nx/=l;nz/=l;const th=Math.atan2(-nz,nx),c=Math.cos(th),s=Math.sin(th);
  const lw=(x,z)=>[GX+x*c+z*s,GZ-x*s+z*c];return{GX,GZ,th,lw,px:(x,z)=>P2(...lw(x,z)).map(Math.round)}})();
-const cv=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)};
+const lukis=(w,h,fn,k=1)=>{const c=document.createElement('canvas');c.width=w*k;c.height=h*k;const g=c.getContext('2d');if(k!==1)g.scale(k,k);fn(g,w,h);return c};
+// mode hemat: kanvas dilukis saat pertama dikirim ke kartu grafis, lalu dilepas lagi dari memori
+function cvMalas(w,h,fn){let c=null,salin=false;const k=w*h>32768?.5:1,t=new THREE.Texture();
+ Object.defineProperty(t,'image',{configurable:true,get(){return salin?null:c||(c=lukis(w,h,fn,k))},set(v){if(v)c=v}});
+ t.onUpdate=()=>{c=null};t.clone=()=>{const n=cvMalas(w,h,fn);salin=true;try{THREE.Texture.prototype.copy.call(n,t)}finally{salin=false}return n};t.needsUpdate=true;return t}
+const cv=(w,h,fn)=>HEMAT?cvMalas(w,h,fn):new THREE.CanvasTexture(lukis(w,h,fn));
 const stoneP=(g,w,h)=>{g.fillStyle='#9d9585';g.fillRect(0,0,w,h);let q=11;const r=()=>(q=(q*16807)%2147483647)/2147483647;
  for(let y=0;y<h;y+=14)for(let x=-(y/14%2)*20;x<w;x+=34+r()*22){const L=176+r()*52|0;g.fillStyle=`rgb(${L},${L-5},${L-18})`;g.fillRect(x+1,y+1,30+r()*22,12)}};
 const stoneMat=(rx=1,ry=1)=>{const t=cv(256,128,stoneP);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return new THREE.MeshLambertMaterial({map:t})};
@@ -1285,10 +1294,10 @@ const plantTrees=()=>TREES.split(' ').forEach(t=>{const palm=t[0]==='K',[px,py]=
  circ.push([x,z,0.5])});
 
 /* ---------- papan nama zona ---------- */
-function sign(txt,sub,px,py,h,k=1){const c=document.createElement('canvas');c.width=512;c.height=150;const g=c.getContext('2d');
+function sign(txt,sub,px,py,h,k=1){const c=cv(512,150,g=>{
  g.fillStyle='#10335f';g.beginPath();g.roundRect?g.roundRect(4,4,504,142,26):g.rect(4,4,504,142);g.fill();g.strokeStyle='#d9a521';g.lineWidth=6;g.stroke();
- g.fillStyle='#fff';g.font='900 46px Nunito,sans-serif';g.textAlign='center';g.fillText(txt,256,70,490);g.fillStyle='#9fe3ff';g.font='700 32px Nunito,sans-serif';g.fillText(sub,256,116,490);
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),fog:false}));const[x,z]=W(px,py);s.position.set(x,h,z);s.scale.set(17*k,5*k,1);scene.add(s)}
+ g.fillStyle='#fff';g.font='900 46px Nunito,sans-serif';g.textAlign='center';g.fillText(txt,256,70,490);g.fillStyle='#9fe3ff';g.font='700 32px Nunito,sans-serif';g.fillText(sub,256,116,490)});
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:c,fog:false}));const[x,z]=W(px,py);s.position.set(x,h,z);s.scale.set(17*k,5*k,1);scene.add(s)}
 const ZONES=[["Gerbang Tengah","Parkir dalam ↔ area kolam",...Q(590,318),10],["Loket Kolam Renang","Beli tiket masuk di sini",...Q(552,607),8],["Mushola & Learning Center","Ruang ibadah & belajar",...Q(558,595),12],["Gerbang Wisata Pilar Mas","Kanopi bendera · patung panda",...Q(578,600),20],["Pusat Informasi","Peta & tiket",...Q(520,582),13],["Toilet Umum","Pria · Wanita",...Q(480,582),14],["Menara Air","Sumber air bersih kawasan",...Q(447,586),13],["Pilar Mas Ice Cream & Tea","Kedai es krim & teh · Maskot Pingo",...Q(516,728),20],["Rumah Adela","Rumah tinggal · 2 kamar tidur",...Q(450,705),26],["Masjid Jami Al-Qur'an","Tempat ibadah",...Q(621,732),26],["GOR Badminton","Lapangan olahraga",...Q(512,754),22],["Gudang & Bengkel Hydro","Pusat perlengkapan Hydro Pilar Mas",...Q(296,140),34],["Gudang Galon","Isi ulang & antar",...Q(258,190),20],["Bengkel Armada","Servis mobil Hydro Pilar Mas",...Q(334,190),20],["Kubah Kolam Ikan","Jangan memberi roti ke ikan",...Q(402,190),36],["Rumah Pakan Ikan","Pakan ikan & unggas",...Q(402,128),18],["Saung Mini Zoo","Taman burung & satwa",...Q(501,150),30],["Depot Hydro Pilar Mas","Depot air minum",...Q(345,250),28],["Pos Keamanan","Penjaga kawasan 24 jam",...Q(373,254),12],["Kantor Pilar Mas Group","Hydro · Globe.Net · Edu Wisata",...Q(385,304),34],["Menara Pandang Pilar Mas","Spot foto dari ketinggian",...Q(315,298),22],["Aula Pilar Mas","Rumah kayu · ruang makan",...Q(315,362),24],["Panggung Hiburan","Konser & acara · Mesin Lagu",...Q(357,364),24],["Payung Besar","Tempat duduk teduh di depan Cafe",...Q(315,445),20],["Kelas HD Star 1","Belajar Bahasa Inggris di alam",...Q(258,496),20],["Kelas HD Star 2","Belajar Bahasa Inggris di alam",...Q(258,583),22],["Saung Bambu 2","Kelas HD Star di alam",...Q(258,540),18],["Cafe Pilarmas","Kopi · Makanan · Camilan",...Q(315,503),28],["Cafe & Resto","Masakan Sunda",...Q(315,577),26],["Saung Pelangi","Tempat santai di taman",...Q(441,468),16],["Gazebo Taman","Tempat santai di taman",...Q(489,468),16],["Taman Tengah","Taman bunga & jalan setapak",...Q(465,468),95],["Parkir Armada","Garasi mobil Pilar Mas",...Q(508,267),26],["Parkir Pilar Mas","Semua mobil & helikopter bisa dinaiki",...Q(508,330),82],["Saung Laguna","Kelas Global Hospitality",...Q(611,200),30],["Saung Bundar","Tempat santai",...Q(692,210),20],["Ruang Bilas","Bilas dulu sebelum dan sesudah berenang",...Q(733,345),12],["Kamar Ganti","Pria · Wanita",...Q(797,354),14],["Saung Kolam Bayi","Tempat menunggu anak",...Q(611,545),20],["Toko Renang","Ban · Kacamata · Baju renang",...Q(644,601),15],["Pilarmas Cafetaria","Makanan & minuman",...Q(704,601),15],["Kolam 8","Kolam bundar air mancur",...Q(671,330),72],["Kolam Bayi","Kolam anak-anak",...Q(674,551),42],["Kolam Tengah","Kolam renang keluarga",...Q(674,455),52],["Raja Coffee Pilar Mas","Kuliner & spot foto",...Q(804,405),28],["Istana Balon","Lompat-lompat dengan gembira",...Q(756,448),14],["Saung Kolam Dewasa","Tempat istirahat perenang",...Q(1003,428),38],["Saung Bambu 3","Kelas HD Star di alam",...Q(1000,492),18],["Pasar Seni Pilar Mas","Oleh-oleh & jajanan",...Q(1005,558),34],["Kolam Dewasa","Kolam renang utama",...Q(887,409),64],["Taman & Tempat Praktek","Taman · praktek Global Hospitality",...Q(880,512),40],["Cafe & Resto Kolam","Makanan hangat setelah berenang",...Q(880,558),18],["Gedung Praktek GHS","Global Hospitality Sukabumi",...Q(857,600),34],["Kantor GHS","Global Hospitality · LPK & Pelatihan",...Q(948,586),36],["Pilarmas Cafeteria","Kopi & camilan",...Q(763,586),22],["Taman Utara","Kolam ikan & satwa",...Q(465,180),105],["Halaman Selatan","Titik awal · air mancur · arena duel",...Q(565,700),150],["Kolam Renang Pilar Mas","Edu Wisata",...Q(800,440),260],["Kawasan Pilar Mas","Hydro · Globe.Net · Edu Wisata",...Q(410,370),290]];
 // papan nama melayang: tepat di atas bangunannya, ukurannya seragam
 const TT_=(u,v)=>[u+30,v+305];[['Kolam Renang','Pilar Mas · Edu Wisata',671,240,9,.75],['Global Hospitality','LPK & Pelatihan',948,586,11.5,.75],["Masjid Jami","Al-Qur'an",621,732,13.5,.75],['Cafe Pilarmas','& Kelas HD Star',315,445,8.6,.6],['GOR Badminton','Pilar Mas',512,754,5.2,.5],
@@ -1320,9 +1329,9 @@ function human(o){const g=new THREE.Group(),P=(geo,c,x,y,z)=>{const m=new THREE.
  if(o.s)g.scale.setScalar(o.s);return g}
 const animLimbs=(l,sw)=>{l[0].rotation.x=sw;l[1].rotation.x=-sw;l[2].rotation.x=-sw;l[3].rotation.x=sw};
 const rrect=(g,x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
-function label(t,sub,w=2.8){const c=document.createElement('canvas');c.width=384;c.height=sub?112:68;const g=c.getContext('2d');g.fillStyle='rgba(16,51,95,.9)';rrect(g,2,2,380,c.height-4,22);g.fill();
- g.fillStyle='#fff';g.font='900 34px Nunito,sans-serif';g.textAlign='center';g.fillText(t,192,sub?46:46,368);if(sub){g.fillStyle='#9fe3ff';g.font='700 24px Nunito,sans-serif';g.fillText(sub,192,90,368)}
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.scale.set(w,w*c.height/384,1);return s}
+function label(t,sub,w=2.8){const H=sub?112:68,c=cv(384,H,g=>{g.fillStyle='rgba(16,51,95,.9)';rrect(g,2,2,380,H-4,22);g.fill();
+ g.fillStyle='#fff';g.font='900 34px Nunito,sans-serif';g.textAlign='center';g.fillText(t,192,sub?46:46,368);if(sub){g.fillStyle='#9fe3ff';g.font='700 24px Nunito,sans-serif';g.fillText(sub,192,90,368)}});
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:c}));s.scale.set(w,w*H/384,1);return s}
 const markT={};
 function markTex(ch,bg){const k=ch+bg;if(markT[k])return markT[k];const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
  g.fillStyle=bg;g.beginPath();g.arc(64,64,56,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=8;g.stroke();g.fillStyle=bg==='#d9a521'?'#10335f':'#fff';
@@ -1416,11 +1425,13 @@ function actUpdate(dt,t){if(!ACT)return;const A=ACT,s=A.s,p=pl.position;A.t+=dt;
 
 // Adela — karakter utama (model 3D + rig + animasi dari Adela.glb)
 let AD=null;const RIGS={};
-function loadAdela(){loadRig('adela.json',1.55);loadRig('adela-dewasa.json',1.78)}
+// mode hemat: model Adela dewasa (3 MB) baru diunduh kalau memang ada yang memakainya
+const rigMuat={};function rigPerlu(f){if(rigMuat[f]||!f)return;rigMuat[f]=1;loadRig(f,f==='adela.json'?1.55:1.78)}
+function loadAdela(){rigPerlu('adela.json');if(!HEMAT)rigPerlu('adela-dewasa.json');rigPerlu((CHBY[CHAR]||{}).rig)}
 function loadRig(f,scale){const src=window.__EMB&&window.__EMB[f];
  (src?Promise.resolve(src):fetch(f).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}))
  .then(t=>new THREE.GLTFLoader().parse(t,'',res=>{const m=res.scene;m.scale.setScalar(scale);m.visible=false;
-  m.traverse(o=>{if(!o.isMesh)return;const s=o.material,c=s.color.clone().convertLinearToSRGB();if(s.map)s.map.encoding=THREE.LinearEncoding;
+  m.traverse(o=>{if(!o.isMesh)return;const s=o.material,c=s.color.clone().convertLinearToSRGB();if(s.map)s.map.encoding=THREE.LinearEncoding;if(HEMAT&&s.map&&s.map.image&&s.map.image.width>=512){const b=s.map.image;s.map.image=lukis(b.width,b.height,g=>g.drawImage(b,0,0),.5);b.close&&b.close()}
    o.material=new THREE.MeshLambertMaterial({map:s.map||null,color:s.map?0xffffff:c,skinning:!!o.isSkinnedMesh});o.castShadow=true;o.frustumCulled=false;o.userData.nc=true});
   m.userData.nc=true;pl.add(m);const mx=new THREE.AnimationMixer(m),A={};
   res.animations.forEach(c=>{A[c.name.replace('Adela_','')]=mx.clipAction(c)});if(A.Jump){A.Jump.setLoop(THREE.LoopOnce);A.Jump.clampWhenFinished=true}
@@ -1572,7 +1583,7 @@ function buildChar(c){if(c.pingo){const P=mkPingo(1.05),d=()=>new THREE.Object3D
  return c.build?c.build():c.kid?kidEgg(c.kid):human(c.look)}
 let CHAR='adela';try{const s=localStorage.getItem('pilarmas-karakter');if(s&&CHBY[s])CHAR=s}catch(e){}
 function applyChar(){const c=CHBY[CHAR];pl.remove(bd);bd=buildChar(c);pl.add(bd);[legL,legR,armL,armR]=bd.userData.limbs;
- Object.values(RIGS).forEach(R=>R.m.visible=false);AD=(c.rig&&RIGS[c.rig])||null;if(AD){AD.m.visible=true;AD.mx.stopAllAction();AD.cur=null;adAct('Idle')}bd.visible=!AD}
+ if(c.rig&&rigMuat['adela.json'])rigPerlu(c.rig);Object.values(RIGS).forEach(R=>R.m.visible=false);AD=(c.rig&&RIGS[c.rig])||null;if(AD){AD.m.visible=true;AD.mx.stopAllAction();AD.cur=null;adAct('Idle')}bd.visible=!AD}
 function charList(){const el=$('chars');if(!el)return;const hx=n=>'#'+n.toString(16).padStart(6,'0');
  el.innerHTML=CHARS.map(c=>{const l=c.look||{},a=c.c||[l.shirt,l.hat||l.hair||l.pants];
   return`<button type="button" data-id="${c.id}" class="${c.id===CHAR?'on':''}" aria-pressed="${c.id===CHAR}"><i class="av" style="background:${hx(a[0])};border-color:${hx(a[1])}"></i>${c.n}<small>${c.r}</small></button>`}).join('')}
@@ -2026,7 +2037,7 @@ function wave(){if(!playing||ACT||DRIVE||FLY)return;waveN++;window.__petT=1.8;mp
 $('waveBtn').addEventListener('pointerdown',e=>e.stopPropagation());$('waveBtn').addEventListener('click',e=>{e.stopPropagation();wave()});
 function dropAv(a){scene.remove(a.g);if(a.car)scene.remove(a.car.g);a.lb.material.map.dispose();a.lb.material.dispose()}
 function clearAv(){MP.av.forEach(dropAv);MP.av.clear();mpOnline()}
-function avAdela(a){const R=RIGS[a.rig];if(a.ad||!R||!THREE.SkeletonUtils)return;let m;try{m=THREE.SkeletonUtils.clone(R.m)}catch(e){a.noAd=true;return}
+function avAdela(a){rigPerlu(a.rig);const R=RIGS[a.rig];if(a.ad||!R||!THREE.SkeletonUtils)return;let m;try{m=THREE.SkeletonUtils.clone(R.m)}catch(e){a.noAd=true;return}
  m.visible=true;m.position.y=0;m.traverse(o=>{if(o.isMesh)o.frustumCulled=false});a.g.add(m);a.body.visible=false;
  const mx=new THREE.AnimationMixer(m),A={};R.clips.forEach(c=>{A[c.name.replace('Adela_','')]=mx.clipAction(c)});if(A.Jump){A.Jump.setLoop(THREE.LoopOnce);A.Jump.clampWhenFinished=true}
  a.ad={m,mx,A,cur:null}}

@@ -16,10 +16,10 @@ let efMuat=null;
 function muatEfek(){return efMuat||(efMuat=ambil('efek.json').then(r=>r.json()).then(j=>{Object.assign(EF,j)}).catch(e=>{efMuat=null;console.warn('efek suara',e)}))}
 const bita=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
 function efBuf(n){if(!EFB[n]&&EF[n]&&AC){const l=EFB[n]=[];EF[n].d.forEach(s=>decode(bita(s)).then(b=>l.push(b)).catch(()=>{}))}return EFB[n]}
-function siapkanSuara(){if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return;try{AC=new K()}catch(e){return}
+function siapkanSuara(){if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return;try{AC=HEMAT?new K({sampleRate:22050}):new K()}catch(e){try{AC=new K()}catch(e){return}}
   const g=v=>{const q=AC.createGain();q.gain.value=v;return q},lim=AC.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=8;lim.attack.value=0.004;lim.release.value=0.2;lim.connect(AC.destination);
   G_={mus:g(0),duck:g(1),ef:g(0),sua:g(0)};G_.duck.connect(G_.mus);G_.mus.connect(lim);G_.ef.connect(lim);G_.sua.connect(lim);volume(0);
-  muatEfek().then(()=>Object.keys(EF).forEach(efBuf))}
+  muatEfek().then(()=>{if(!HEMAT)Object.keys(EF).forEach(efBuf)})}
  if(AC.state!=='running'&&!document.hidden)AC.resume().catch(()=>{})}
 ['pointerdown','pointerup','touchend','keydown'].forEach(ev=>addEventListener(ev,siapkanSuara,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend().catch(()=>{}):AC.resume().catch(()=>{})});
@@ -27,7 +27,7 @@ const ke=(par,v,s)=>{const t=AC.currentTime;par.cancelScheduledValues(t);par.set
 function volume(s=0.15){RS.snd=RS.ve>0;if(!AC)return;ke(G_.mus.gain,kurva(RS.vm)*0.9,s);ke(G_.ef.gain,kurva(RS.ve),s);ke(G_.sua.gain,kurva(RS.ve)*0.55,s)}
 
 /* ---------- efek pendek ---------- */
-function bunyi(n,{v=1,r=1,acak=0.04,t=0}={}){if(!AC||AC.state!=='running'||!RS.ve)return null;const l=efBuf(n);if(!l||!l.length)return null;
+function bunyi(n,{v=1,r=1,acak=0.04,t=0}={}){if(!AC||AC.state!=='running'||!RS.ve)return null;const l=efBuf(n);if(!l)return null;if(!l.length){if(HEMAT&&!l.tunggu){l.tunggu=1;setTimeout(()=>bunyi(n,{v,r,acak,t}),90)}return null}
  const L=efLast[n]||(efLast[n]={i:-1,t:-1}),now=AC.currentTime;if(now+t-L.t<0.045)return null;L.t=now+t;
  let i=(Math.random()*l.length)|0;if(l.length>1&&i===L.i)i=(i+1)%l.length;L.i=i;
  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=l[i];s.playbackRate.value=r*(1+(Math.random()*2-1)*acak);g.gain.value=v;s.connect(g);g.connect(G_.ef);s.start(now+t);return{s,g}}
@@ -47,7 +47,7 @@ const MB=new Map();// hasil decode, dibatasi supaya hemat memori HP
 const posisi={};let mus=null,mauM='',tahanM=0,siangM=true;
 function musBuf(n){if(MB.has(n)){const b=MB.get(n);MB.delete(n);MB.set(n,b);return b}
  const p=ambil('musik-'+n+'.mp3').then(r=>r.arrayBuffer()).then(decode);MB.set(n,p);p.catch(()=>MB.delete(n));
- for(const k of MB.keys()){if(MB.size<=2)break;if(k!==n)MB.delete(k)}return p}
+ for(const k of MB.keys()){if(MB.size<=(HEMAT?1:2))break;if(k!==n)MB.delete(k)}return p}
 function musStop(s){if(!mus)return;const m=mus;mus=null;posisi[m.n]={p:AC.currentTime-m.t0+m.off,w:AC.currentTime};ke(m.g.gain,0,s);m.s.stop(AC.currentTime+s*2+0.1)}
 function putar(n,s=1.6){if(n===mauM)return;mauM=n;musStop(s);if(!n)return;
  musBuf(n).then(b=>{if(mauM!==n||mus)return;const M=MUSIK[n],q=AC.createBufferSource(),g=AC.createGain();q.buffer=b;q.loop=true;q.loopStart=M.a;q.loopEnd=M.b;

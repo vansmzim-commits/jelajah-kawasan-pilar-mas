@@ -58,6 +58,7 @@ python3 src/build.py
 - `rpg/hz_zzzzzz_zupgrade.js`: Bengkel RAKSA (`BKL`, `UPL` daftar upgrade, `CTK` cat). Data di `RS.bl.u/c/k`. `upTerap()` mengubah `WPN` dan `RKS`, `raksaRupa()` memasang cat dan modul.
 - `rpg/hz_zzzzzz_zzzzdrone.js`: meriam tambahan (`MRM`, `mrPasang`, `mrTick`) dan drone sayap (`DRT`, `drLepas`, `drTick`, `drPulang`). Tingkatnya di `RS.bl.x[i]` (teks 2 angka). `drBagian(o)` menentukan bagian badan yang bisa lepas.
 - `rpg/hz_zzzzzz_zzzzskill.js`: skill khas tiap robot (`SKD`: peran, kelebihan, kekurangan, jurus R dan skill J), jurus yang berjalan (`SKL`, `skRun`), dan bentuk cahayanya (`SKM`, `SKG`, `fxPasang`).
+- `rpg/hz_zzzzzzz_hemat.js`: mode hemat untuk HP RAM 2 GB (`HEMAT` dan `PADAM` ditetapkan di berkas dasar sebelum renderer). Tekstur kanvas baru wajib lewat `cv()` supaya digambar saat terlihat saja; jangan membaca `texture.image` tanpa perlu karena itu memicu penggambaran. `wilayahH()` menentukan wilayah; tambahkan wilayah baru di sana.
 - `rpg/hx_sahabat.js`: berteman, minta bantuan, dan datang ke tempat teman. Hanya memakai presence `b`; kode teman dan daftarnya ada di `RS.tm`, jadi ikut akun.
 - `rpg/hb_avatar.js`: model avatar buatan pemain (wajah, rambut, baju) di atas rangka Adela. Urutan `SKEMA` dan daftar pilihannya adalah format simpan: hanya boleh ditambah di akhir.
 - `rpg/hc_studio.js`, `studio.css`: layar pembuat avatar dan pemasangannya di game. Kodenya disimpan di `RS.av` dan dikirim ke pemain lain lewat presence `v`.

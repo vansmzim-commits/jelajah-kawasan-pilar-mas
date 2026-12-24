@@ -183,7 +183,7 @@ function kumpulLama(){const b=new THREE.Box3();CALON.forEach(o=>{if(o.parent!==s
 
 /* ---------- detak ---------- */
 let bnT=0,lamaT=3;// jarak pandang mode Ringan: kabut lebih dekat, yang di baliknya tidak digambar
-let rgF=0;function ringanKabut(){if(GFX.r){const a=scene.fog;if(a.far>190){a.near=70;a.far=190}if(cam.far!==215){cam.far=215;cam.updateProjectionMatrix()}rgF=1}else if(rgF){rgF=0;scene.fog.near=140;scene.fog.far=720;cam.far=CF0;cam.updateProjectionMatrix()}}
+let rgF=0;function ringanKabut(){if(GFX.r){const a=scene.fog;const J=HEMAT?150:190;if(a.far>J){a.near=J*.37;a.far=J}if(cam.far!==J+25){cam.far=J+25;cam.updateProjectionMatrix()}rgF=1}else if(rgF){rgF=0;scene.fog.near=140;scene.fog.far=720;cam.far=CF0;cam.updateProjectionMatrix()}}
 function benuaTick(dt,t,p){const dk=p.z<-70;if(lamaT>0&&started&&(lamaT-=dt)<=0)kumpulLama();LAMA.visible=!(p.z<BZ1-14)||!!DRIVE||!!FLY||!!(B&&B.D);if((bnT-=dt)<=0){bnT=0.4;const wi=wilAt(p.x,p.z);
   BNM.forEach(m=>{m.visible=p.z<-60&&Math.hypot(m.position.x-p.x,m.position.z-p.z)<(p.z<-1000&&!GFX.r?330:230)});
   for(const k in INS){const q=INS[k];if(q.w===4){q.m.visible=p.z<20&&p.z>-1000;continue}const w=WIL[q.w];q.m.visible=dk&&Math.max(0,Math.abs(w.cx-p.x)-70)+Math.max(0,Math.abs(w.cz-p.z)-70)<120}

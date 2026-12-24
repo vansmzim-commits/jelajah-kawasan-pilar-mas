@@ -66,7 +66,7 @@ function hudR(){const x=RS.lv>=MAXLV?1:RS.xp/xpNeed(RS.lv),e=RS.en/enMax();teks(
  $('ren').style.width=(e*100)+'%';teks('rent',Math.round(RS.en)+'/'+enMax());$('renb').classList.toggle('low',e<0.25);
  kisahHud();$('mis').hidden=!ST.active;const T=tandaMenu();$('hfoto').classList.toggle('tanda',!!T.profil);$('petBtn').classList.toggle('tanda',!!T.pet);
  if(playing&&bantuT<100&&++bantuT===100)$('help').classList.add('padam');// petunjuk tombol cukup tampil di awal; lengkapnya di Panduan
- if(typeof startCard==='function')startCard()}
+ if(typeof startCard==='function'&&!$('start').classList.contains('hide'))startCard()}
 let PANEL=null,wasPlaying=false;
 // dari = halaman sebelumnya, untuk tombol Kembali
 function openPanel(tab,shop,dari){if(!started)return;if(!PANEL){wasPlaying=playing;playing=false}PANEL={tab,shop,dari};closeDlg();$('rpg').classList.add('on');renderPanel();SFX.click()}

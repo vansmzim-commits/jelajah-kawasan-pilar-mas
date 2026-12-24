@@ -30,11 +30,11 @@ gabungDiam=w=>{gabungBenda(w)};
 /* ---------- benda kecil yang jauh tidak digambar ----------
    Memakai layer, bukan visible, supaya tidak bentrok dengan aturan tampil/hilang milik fitur lain. */
 const JAUH=[],JGRP=[];let jauhI=0,jauhSiap=false;
-const lapis=(o,on)=>o.traverse(m=>on?m.layers.enable(0):m.layers.disable(0));
+let lapis=(o,on)=>o.traverse(m=>on?m.layers.enable(0):m.layers.disable(0));
 function jauhKumpul(){const b=new THREE.Box3(),s=new THREE.Sphere();const masuk=o=>{if(o.isLight||o.isPoints||o.isInstancedMesh||o.userData.nc||o===pl||o===KOTA||o===LAMA)return;b.setFromObject(o);if(b.isEmpty())return;b.getBoundingSphere(s);if(s.radius>7||s.center.y>40){if(!o.isMesh)o.children.forEach(masuk);return}JAUH.push({o,x:s.center.x,z:s.center.z,r:s.radius,on:true})};
  const orang=new Set([...npcs.map(n=>n.g),...WG.map(w=>w.g),...MONS.map(m=>m.g)]);orang.forEach(o=>o&&o!==pl&&o.position&&JGRP.push({o,on:true,r:2.2}));
  [...scene.children,...LAMA.children,...KOTA.children].forEach(o=>{if(!orang.has(o)&&!LM.some(m=>m.g===o))masuk(o)});LM.forEach(m=>m.g.children.forEach(o=>o.userData.gabungan||masuk(o)));jauhSiap=true}
-function jauhTick(p){if(!jauhSiap){if(lamaT<=0)jauhKumpul();return}const k=GFX.r?[16,16]:GFX.g?[45,45]:[28,28],cek=(e,x,z)=>{const d=Math.hypot(x-p.x,z-p.z),D=k[1]+e.r*k[0],on=d<(e.on?D+4:D);if(on!==e.on){e.on=on;lapis(e.o,on)}};
+function jauhTick(p){if(!jauhSiap){if(lamaT<=0)jauhKumpul();return}const k=GFX.r?HEMAT?[12,13]:[16,16]:GFX.g?[45,45]:[28,28],cek=(e,x,z)=>{const d=Math.hypot(x-p.x,z-p.z),D=k[1]+e.r*k[0],on=d<(e.on?D+4:D);if(on!==e.on){e.on=on;lapis(e.o,on)}};
  for(let i=0;i<60&&JAUH.length;i++){const e=JAUH[jauhI++%JAUH.length];cek(e,e.x,e.z)}JGRP.forEach(e=>cek(e,e.o.position.x,e.o.position.z))}
 // sarang, papan zona, dan bangunan lepas lain yang tersusun dari banyak bentuk
 function gabungLepas(){const orang=new Set([pl,KOTA,FX,...npcs.map(q=>q.g),...WG.map(w=>w.g),...MONS.map(m=>m.g),...LM.map(m=>m.g)]);scene.children.slice().forEach(o=>{if(!o.isGroup||orang.has(o)||o.userData.nc||!o.visible&&!LAIRS.some(l=>l.g===o))return;let j=0;o.traverse(m=>{if(m.isMesh)j++});if(j>=20)gabungBenda(o)});}

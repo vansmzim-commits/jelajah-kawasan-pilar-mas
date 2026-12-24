@@ -14,7 +14,7 @@ const LANGIT=(()=>{const sisi=k=>{const c=document.createElement('canvas');c.wid
 const pantul=(o,r)=>{const m=new THREE.MeshPhongMaterial(Object.assign({vertexColors:true,envMap:LANGIT,combine:THREE.MixOperation,reflectivity:r},o));m.userData.r=r;return m};
 
 /* ---------- satu gambar untuk semua stiker & plat nomor ---------- */
-const STK={},STKC=(()=>{const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');let y=0;
+const STK={},STKC=(()=>{const c=document.createElement('canvas');const k=HEMAT?.5:1;c.width=c.height=1024*k;const g=c.getContext('2d');g.scale(k,k);let y=0;
  const baris=(id,w,h,f)=>{STK[id]=[0,1-(y+h)/1024,w/1024,1-y/1024];g.save();g.translate(0,y);g.beginPath();g.rect(0,0,w,h);g.clip();f(w,h);g.restore();y+=h+6};
  const tx=(s,x,y2,f,w,al='center',mx)=>{g.font=f;g.fillStyle=w;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y2,mx)};
  const plat=(s)=>(w,h)=>{g.fillStyle='#f8fafc';rrect(g,2,2,w-4,h-4,8);g.fill();g.lineWidth=4;g.strokeStyle='#111827';rrect(g,6,6,w-12,h-12,6);g.stroke();tx(s,w/2,h*.55,'900 38px Arial,sans-serif','#111827','center',w-28)};
