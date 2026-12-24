@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.63.0 (24 Desember 2026)
+
+Robot keempat di geladak kapal induk Nusantara: SATRIA S4, putih, biru, dan merah.
+
+- Tiga wujud: pesawat inti kecil, robot, dan Benteng Samudra (unit pendukung raksasa dengan robot di tengahnya). Tombol UBAH atau T memutar ketiganya.
+- Robot membawa bazoka lipat di bahu kanan, senapan sinar, dua pedang sinar, dan perisai panjang. Saat menembak biasa ia memakai senapan dan bazokanya terlipat di punggung. Tombol Meriam menembakkan bazoka.
+- Benteng Samudra selalu melayang, menembakkan meriam panjang yang lebih kuat, 16 rudal sekaligus, dan pedang raksasa dari lengan bawahnya.
+- Perbaikan: tombol B (perisai) di komputer tidak lagi membuka Tas saat mengemudikan robot pesawat.
+
 ## v2.62.0 (24 Desember 2026)
 
 Pusat Kendali kapal Nusantara dibangun ulang jadi lebih canggih dan rinci.
