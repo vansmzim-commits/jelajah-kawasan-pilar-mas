@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.50.0 (24 Desember 2026)
+
+Naik robot sekarang dengan sinar penarik, bukan tali.
+
+- Kelima RAKSA memancarkan sinar dari pintu kokpit ke tanah. Pilot terangkat pelan, melayang sambil berputar, lalu tersedot masuk ke kokpit.
+- Turun juga memakai sinar: pilot diturunkan perlahan sampai menginjak tanah.
+- Jalur sinar melengkung di depan robot, jadi pilot tidak lagi menembus badan, lutut, atau tangan robot.
+- Robot yang terparkir menyalakan sinar redup dan lingkaran cahaya di tanah sebagai tempat naik.
+- Warna sinar mengikuti robotnya, dan ada suara baru untuk sinar.
+
 ## v2.49.0 (24 Desember 2026)
 
 Efek turbo dan jet semua RAKSA dibuat ulang supaya lebih realistis.
