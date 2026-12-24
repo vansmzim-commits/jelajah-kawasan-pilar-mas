@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.76.0 (25 Desember 2026)
+
+Dua rumah planet baru: Balai Guntur (bangsa Gemuruh, Jupiter) dan Kampung Pendar (bangsa Pendar, Europa).
+
+- Balai Guntur: lima pelataran kayu yang digantung balon di atas awan Jupiter, dengan Bedug Guntur dan Bintik Merah Raksasa. Cerita bersama Lindu, Ageng Bedug, dan Pak Guruh. Kegiatan: menunggang paus awan, menolong anak paus di pusaran, mencari lima Kain Bisu, dan menabuh bedug.
+- Kampung Pendar: kampung bercahaya di laut bawah es Europa. Penghuninya bicara dengan warna. Cerita bersama Kelip, Eyang Lentera, dan Redup. Kegiatan: bahasa cahaya, berenang mengikuti ikan pita, menyalakan lima Karang Lampu, dan gelembung warna.
+- Europa ditambahkan ke Jelajah Galaksi. Jalan masuk kedua tempat sama dengan kota planet lain.
+
 ## v2.75.0 (24 Desember 2026)
 
 Dua rumah planet baru: Karavan Senja (bangsa Tambra, Merkurius) dan Pasar Garam (bangsa Krikil, Ceres).
