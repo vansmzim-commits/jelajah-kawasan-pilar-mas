@@ -23,19 +23,19 @@ const IZD=[
  {id:'utopia',n:'Kota Utopia',ic:'🏙️',d:'Kota semua bangsa di stasiun antariksa',iz:2,pernah:()=>!!(RS.gx||{}).kota},
  {id:'arunala',n:'Arunala',ic:'🪐',d:'Kota elf Laras di cincin Saturnus',iz:2,planet:'saturnus',pernah:()=>!!RS.rs.v},
  {id:'luna',n:'Kota Luna Raya',ic:'🌙',d:'Kota manusia dan robot di Bulan',iz:3,planet:'bulan',pernah:()=>!!RS.bl.v},
- {id:'titan',n:'Medan Titan',ic:'🌀',d:'Masuk dengan RAKSA lewat Gerbang Titan di Bulan',iz:4,pernah:()=>mdBuka()}];
+ {id:'medan',n:'Medan Titan',ic:'🌀',d:'Masuk dengan RAKSA lewat Gerbang Titan di Bulan',iz:4,pernah:()=>mdBuka()}];
 // daftar lengkap; rumah planet ditaruh sebelum Bulan
 const izTujuan=()=>[...IZD.slice(0,4),...RMK.L.map(H=>({id:H.id,n:H.nm,ic:H.ic,d:H.ket[0].toUpperCase()+H.ket.slice(1),iz:2,planet:H.planet,pernah:()=>!!rmS(H).v})),...IZD.slice(4)];
 function izBoleh(id){if(id==='bumi'||izGm())return true;const L=izTujuan();if(id==='kapal')return izPunya(0)||L.some(q=>q.pernah());const q=L.find(o=>o.id===id);return !q||izPunya(q.iz)||q.pernah()}
 /* ---------- dunia tempat sebuah titik berada; batu teleport hanya bekerja di dunia yang sama ---------- */
-const alamDi=p=>{if(diMdn(p))return'titan';if(diBln(p))return'luna';if(diArn(p))return'arunala';if(diUt(p))return'utopia';const H=rmDi(p);return H?H.id:'bumi'};
+const alamDi=p=>{if(diMdn(p))return'medan';if(diBln(p))return'luna';if(diArn(p))return'arunala';if(diUt(p))return'utopia';const H=rmDi(p);return H?H.id:'bumi'};
 const alamTp=T=>alamDi({x:T.x,z:T.z});
 function izPulang(){if(ACT||DRIVE||FLY||B)return;SFX.magic();gelapkan(()=>{utKapal();toast('Kembali ke geladak Nusantara 🛳️','Bumi, rumah kita')},500)}
 
 /* ---------- penjelasan kalau izin kurang ---------- */
 const izBaris=q=>`<span class="izs ${q.ok()?'ok':''}">${q.ok()?'✓':'•'} ${q.n}${q.ok()?'':` <i>${q.p()}</i>`}</span>`;
 const izKurang=i=>IZT.findIndex((T,j)=>j<=i&&!T.s.every(q=>q.ok()));
-function bolehAngkasa(id,teman){if(id==='titan'&&teman){SFX.fail();toast('Medan Titan khusus robot RAKSA','Masuklah lewat Gerbang Titan di Bulan');return false}if(izBoleh(id))return true;
+function bolehAngkasa(id,teman){if(id==='medan'&&teman){SFX.fail();toast('Medan Titan khusus robot RAKSA','Masuklah lewat Gerbang Titan di Bulan');return false}if(izBoleh(id))return true;
  const q=izTujuan().find(o=>o.id===id),i=q?q.iz:0,T=IZT[i],k=izKurang(i),K=IZT[k];SFX.fail();if(PANEL)closePanel();
  say(id==='kapal'?'Sersan Damar · Penjaga jembatan':'🔒 Butuh '+T.n,(id==='kapal'?'Tunggu dulu, Kesatria. <b>Nusantara</b> hanya untuk pemegang <b>Kartu Awak</b>. Dari kapal inilah kita berangkat ke dunia atas, jadi awaknya harus siap.':`${teman?'Temanmu sedang di':'Untuk pergi ke'} <b>${q.n}</b>${teman?'. Untuk ke sana':''} kamu perlu <b>${T.ic} ${T.n}</b>.${k<i?` Dapatkan dulu <b>${K.ic} ${K.n}</b>.`:''}`)+`<div class="izb">${K.s.map(izBaris).join('')}</div>`,
   [{t:'🧭 Tunjukkan jalan',p:1,f:()=>izPandu(i,true)},{t:'🗺️ Lihat semua izin',f:()=>openPanel('izin')},{t:'Nanti dulu'}]);return false}
@@ -88,7 +88,7 @@ function pIzin(){const n=izJumlah(),bumi=izDiBumi();return`<p class="s">Bulan da
 function pGerbang(){const naik=KI.on||KI.km>0,bumi=izDiBumi();
  const atas=naik?'<p class="s">Pilih tujuanmu. <b>Nusantara</b> lepas landas lalu terbang masuk ke <b>Gerbang Bintang</b>. Dunia yang sudah pernah kamu kunjungi bisa langsung didarati.</p>':bumi?`<div class="it on"><span class="ic">🛳️</span><span class="tx"><b>Berangkat dari geladak Nusantara</b><small>Naik lewat jembatan di Pelabuhan Nusantara, lalu pilih rute di Meja Rute.</small></span>${izTbl('izgerbang',0,'Tunjukkan jalan')}</div>`:`<div class="it on"><span class="ic">🛳️</span><span class="tx"><b>Kamu sedang di dunia lain</b><small>Kembali dulu ke Nusantara untuk memilih tujuan berikutnya.</small></span></div>`;
  return atas+'<div class="izd">'+izTujuan().map(q=>{const ok=izBoleh(q.id),pr=q.pernah(),T=IZT[q.iz];let k;
-  if(!ok)k=`<em>🔒 Butuh ${T.n}</em>`;else if(q.id==='titan')k='<em>Terbuka di Bulan</em>';else if(!naik)k=`<em>${pr?'✓ Pernah ke sini':'Terbuka'}</em>`;else if(q.id==='ekspedisi'||q.id==='galaksi')k=izTbl('izpergi',q.id,'Berangkat');else k=pr?izTbl('izdarat',q.id,'Mendarat')+(q.id==='luna'?izTbl('izpergi',q.id,'Terbang','g'):''):izTbl('izpergi',q.id,'Terbang ke sana');
+  if(!ok)k=`<em>🔒 Butuh ${T.n}</em>`;else if(q.id==='medan')k='<em>Terbuka di Bulan</em>';else if(!naik)k=`<em>${pr?'✓ Pernah ke sini':'Terbuka'}</em>`;else if(q.id==='ekspedisi'||q.id==='galaksi')k=izTbl('izpergi',q.id,'Berangkat');else k=pr?izTbl('izdarat',q.id,'Mendarat')+(q.id==='luna'?izTbl('izpergi',q.id,'Terbang','g'):''):izTbl('izpergi',q.id,'Terbang ke sana');
   return`<div class="${ok?'':'lock'}"><span class="ic">${q.ic}</span><b>${q.n}</b><small>${q.d}</small><div class="izk">${k}</div></div>`}).join('')+'</div>'}
 {const s=document.createElement('style');s.textContent=`body #ebU #izMd,body #izMd{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);min-height:54px;padding:0 24px;border:0;border-radius:27px;background:#d9a521;color:#0c2347;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 26px rgba(255,200,90,.7);font:900 16px Nunito,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;pointer-events:auto}body #ebU #izMd[hidden]{display:none}body.izm #ebU #gxAk,body.izm #ebU #gxPd{bottom:126px}body.izm #ebU #gxAk:not(:empty)+#gxPd{bottom:176px}
 .izb{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px}.izs{font-weight:800;font-size:13px;color:#ffe08a}.izs i{font-style:normal;font-weight:700;color:#c2d6f0}.izs.ok{color:#86efac}
