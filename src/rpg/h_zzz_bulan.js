@@ -13,7 +13,7 @@ const blXp=f=>Math.round(xpNeed(Math.min(RS.lv,MAXLV-1))*f/10)*10;
 const dpn=(i,o=0,r=28.6)=>{const a=LAYB[i].a;return blB(Math.sin(a)*r+Math.cos(a)*o,Math.cos(a)*r-Math.sin(a)*o)};
 
 /* ---------- warga ---------- */
-Object.assign(NPCAT,{kartika:dpn(0),rani:dpn(1),intan:dpn(2),wira:dpn(3),ujang:dpn(4),darma:dpn(5),melati:dpn(6),asep:dpn(7),sagara:blB(6.4,-103.5),dika:blB(-9,131)});
+Object.assign(NPCAT,{kartika:dpn(0),rani:dpn(1),intan:dpn(2),wira:dpn(3),ujang:dpn(4),darma:dpn(5),melati:dpn(6),asep:dpn(7),sagara:blB(9.6,HGZ+27),dika:blB(-9,131)});
 const blS=()=>{const s=kisahKini();return s&&s.bab>=15?`<br><br>📜 Misimu sekarang: <b>${s.n}</b>`:''};
 kNpc('kartika','Gubernur Kartika','Pemimpin Kota Luna Raya',{shirt:0x1d4ed8,pants:0x0f172a,hair:0x1c1410,sleeve:0x1d4ed8},{scarf:0xfacc15},()=>{const n='Gubernur Kartika · Luna Raya';
  if(blKini('kartika')){blEv('kartika');return say(n,`Selamat datang, <b>${title()}</b>! Lima ribu orang tinggal di kota ini. Robot AI membantu kami memasak, membersihkan, dan merawat kebun.<br>Tetapi tiga malam lalu <b>cahaya ungu</b> muncul di sisi gelap. Sejak itu robot tambang mulai menyerang kami. 😟`,[{t:'Siapa pelakunya?',p:1,f:()=>say(n,'Mereka menyebut diri <b>Kaum Nox</b>. Mereka kuat, dan senjata biasa hampir tidak terasa bagi yang besar. Untunglah <b>Profesor Wira</b> membuat <b>RAKSA</b>, robot tempur raksasa. Kenali dulu kota ini, lalu bersiaplah.',[{t:'Siap, Bu Gubernur! 🫡',p:1}])}])}
@@ -41,7 +41,7 @@ function ziziTempat(){if(!BLN.siap)return;const st=RS.bl.z,ada=st>0||kisahKini()
 BLN.damai=()=>{BLS.material.uniforms.u.value=RS.bl.z===2?.0:1;BLN.hijau=RS.bl.z===2;ziziTempat();if(BLN.hijau&&!BLN.ratu&&BLN.siap){const g=monMesh('ratunox'),h=g.userData.h||5;g.scale.setScalar(3.1/h);g.traverse(o=>o.userData.nc=true);const p=dpn(0,5.4,28);g.position.set(p[0],0,p[1]);g.rotation.y=LAYB[0].a+Math.PI;BLN.G.add(g);BLN.ratu=g;const l=label('Ratu Nox','Sahabat Luna Raya',4);l.position.y=h+1;l.scale.multiplyScalar(h/3.1);g.add(l);BNO.push({name:'Ratu Nox',verb:'Bicara dengan ',btn:'BICARA',x:p[0],z:p[1],r:2.8,talk:()=>say('👑 Ratu Nox','"Aku sedang belajar menanam pohon. Ternyata menumbuhkan itu lebih sulit daripada merusak, dan jauh lebih indah."',[{t:'Semangat, Ratu! 🌱',p:1}])})}};
 
 /* ---------- empat tempat yang dikenalkan ---------- */
-const TURB=[['bengkel',()=>dpn(1),'Bengkel Orbit','Senjata dan armor kuat dijual di sini'],['klinik',()=>dpn(2),'Klinik Luna','Istirahat gratis kapan saja'],['stasiun',()=>dpn(7),'Stasiun Maglev','Kereta cepat gratis ke seluruh kota'],['hanggar',()=>blB(0,-104),'Hanggar RAKSA','Lima robot tempur menunggumu']];
+const TURB=[['bengkel',()=>dpn(1),'Bengkel Orbit','Senjata dan armor kuat dijual di sini'],['klinik',()=>dpn(2),'Klinik Luna','Istirahat gratis kapan saja'],['stasiun',()=>dpn(7),'Stasiun Maglev','Kereta cepat gratis ke seluruh kota'],['hanggar',()=>blB(0,HGZ+30),'Hanggar RAKSA','Lima robot tempur menunggumu']];
 
 /* ---------- Bab 16–20 ---------- */
 const misiT=()=>KN.sagara;
