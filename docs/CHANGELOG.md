@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.52.0 (24 Desember 2026)
+
+Dua upgrade baru di Bengkel RAKSA, bagian Senjata: meriam tambahan dan drone sayap. Keduanya berbeda untuk tiap robot.
+
+- Meriam terpasang di bahu atau punggung, membidik dan menembak sendiri. Bentuknya bertambah besar pada tingkat 3 dan 5. GARUDA memakai Meriam Rel (satu sasaran, jauh), MACAN Gatling Punggung (rentetan jarak dekat), NAGA Mortir Naga (ledakan luas, lambat), ELANG Meriam Petir (menyambar beberapa musuh), GATOTKACA Meriam Surya (sangat kuat, isi ulang lama).
+- Tombol Drone (H): sayap lepas dari badan, menjadi empat drone, mengejar monster, lalu kembali terpasang. Tekan lagi untuk memanggilnya pulang.
+- Cara menyerang drone: GARUDA mengepung dengan laser, MACAN menerjang dan menebas, NAGA menyembur api, ELANG menembak runduk dari jauh, GATOTKACA berkumpul lalu menembak satu sinar gabungan.
+- MACAN mendapat empat sirip sebagai drone, ELANG memakai ujung sayap dan dua sirip supaya tetap bisa terbang, dan NAGA melepas bilah sayap di kedua wujudnya.
+- Upgrade lama tidak berubah. Tingkat baru disimpan terpisah di akun.
+
 ## v2.51.1 (24 Desember 2026)
 
 Logo Pilar Mas sekarang menjadi ikon web, menggantikan gambar bola dunia.
