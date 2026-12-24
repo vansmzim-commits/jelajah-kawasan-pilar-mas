@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.73.0 (24 Desember 2026)
+
+Kota Layang, rumah bangsa Alayang di Venus: enam pulau terapung di atas lautan awan.
+
+- Planet Venus sekarang ada di Jelajah Galaksi. Jalan masuknya sama dengan kota planet lain: Izin Jelajah, lalu Gerbang Bintang di Nusantara atau MENDARAT di Venus.
+- Alun-alun dengan Menara Seruling dan Ibu Balon, Taman Awan, Kampung Kelopak, Menara Petir, Tebing Janji, dan Dermaga Balon, dihubungkan jembatan tali.
+- Cerita tujuh langkah "Angin yang Kehilangan Lagu" bersama Kapas, Puan Semilir, Ki Kilat, dan Nini Kelopak. Kota terasa naik setiap kali satu Tali Sunyi dilepas.
+- Tiga kegiatan: menangkap petir dengan jaring, terbang mengejar Layangan Badai, dan melepaskan lima Tali Sunyi. Penutupnya Lompat Janji.
+- Fakta Venus dan cerita diberi tanda terpisah.
+
 ## v2.72.0 (24 Desember 2026)
 
 Izin Angkasa: satu jalan yang rapi ke dunia atas. Bulan, Mars, Saturnus, dan Utopia sekarang hanya bisa dicapai dengan kapal induk Nusantara.
