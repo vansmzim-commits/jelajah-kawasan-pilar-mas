@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.79.0 (25 Desember 2026)
+
+Rumah planet terakhir dan bab penutup: Rumah Lama (bangsa Nox, Proxima b). Sekarang semua bangsa punya planet tempat tinggal.
+
+- Rumah Lama: kota sunyi yang tertutup rongsokan. Cerita asal mula HAMPA, Zizi yang pulang, Bibi Rongsok, dan Nada, anak yang tetap bersenandung. Kegiatan: memilah sampah, lima Gema Senandung, bersenandung dengan jeda, dan mengejar suara yang hilang.
+- Lagu terakhir Dua Belas Nada menunggu nada dari sembilan planet lain. Utusan sebelas bangsa datang, HAMPA berubah menjadi Penjaga Jeda, dan kota tumbuh menjadi Taman Baru.
+- Proxima b bisa didarati dari sektor Proxima Centauri di Jelajah Galaksi, dan muncul di papan Gerbang Bintang.
+- Judul tempat tidak lagi muncul di tengah kegiatan.
+
 ## v2.78.0 (25 Desember 2026)
 
 Dua rumah planet baru: Arus Balik (bangsa Tirta, Triton di Neptunus) dan Kampung Hati (bangsa Halimun, Pluto). Ceritanya saling menyambung.
