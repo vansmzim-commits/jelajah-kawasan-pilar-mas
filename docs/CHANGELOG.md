@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.75.0 (24 Desember 2026)
+
+Dua rumah planet baru: Karavan Senja (bangsa Tambra, Merkurius) dan Pasar Garam (bangsa Krikil, Ceres).
+
+- Merkurius dan Ceres sekarang ada di Jelajah Galaksi. Jalan masuknya sama dengan kota planet lain.
+- Karavan Senja: enam mesin berkaki yang berjalan di garis senja. Cerita "Matahari Terbit" bersama Ting, Mpu Baja, dan Nini Arang. Kegiatan: tambang es, tempa berirama, dan kereta luncur di depan matahari terbit.
+- Pasar Garam: pasar di dasar kawah Occator dengan Timbangan Besar. Cerita "Nada yang Terjual" bersama Cek, Cok, Bos Kerakal, dan Uyah. Kegiatan: petak umpet, gerobak garam, sandi cahaya, dan rantai tukar-menukar.
+- Penunjuk jalan di kedua kota memutari bangunan dan benda besar.
+- Fakta dan cerita diberi tanda terpisah.
+
 ## v2.74.0 (24 Desember 2026)
 
 Pelabuhan Nusantara, Gerbang Bintang raksasa, dan video perjalanan kapal induk.
