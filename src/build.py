@@ -10,7 +10,7 @@ def R(old,new,cnt=1):
     n=src.count(old)
     assert n==cnt,(n,old[:80])
     src=src.replace(old,new)
-R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0,x:window.__job?window.__job():'',b:window.__teman?window.__teman():0,k:DRIVE?MOBIL.indexOf(MBL):0,g:window.__ngk?window.__ngk():0,m:window.__konser?window.__konser():0,l:window.__roket?window.__roket():0,h:window.__mek?window.__mek():0,rl:window.__mekL?window.__mekL():0};")
+R("s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN};","s:swim?1:0,d:DRIVE?1:FLY?2:0,w:waveN,f:window.__fp?window.__fp():0,q:window.__alat?window.__alat():'',v:window.__ava?window.__ava():'',u:window.__duel?window.__duel():0,x:window.__job?window.__job():'',b:window.__teman?window.__teman():0,k:DRIVE?MOBIL.indexOf(MBL):0,g:window.__ngk?window.__ngk():0,m:window.__konser?window.__konser():0,l:window.__roket?window.__roket():0,h:window.__mek?window.__mek():0,rl:window.__mekL?window.__mekL():0,y:window.__srg?window.__srg():0};")
 R("  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}","  rpgAv&&rpgAv(a,dt,t,sp);\n  a.lb.visible=Math.hypot(g.position.x-pl.position.x,g.position.z-pl.position.z)<90}}")
 R("const $=id=>document.getElementById(id);","const $=id=>document.getElementById(id);\nvar rpgEv,rpgTick,rpgAv,rpgStudio,rpgLepas,rpgNear,rpgMM,rpgCanRun,rpgSpd,rpgPanelOpen,rpgBusy,rpgSky,MMO=[0,0]; // kait sistem RPG (diisi di bawah)")
 R("[440,945,750,1073]]; //","[440,945,750,1073],[790,338,1045,640],[892,628,912,656],[598,-325,1249,327],[908,320,928,345],[-420.3,405.6,212,1140.5]]; // + Pangkalan Antariksa (x -428..-156, z -118..198), Kota Petualang & jembatannya, Dunia Seberang & jalan gerbang utaranya;")
@@ -160,7 +160,14 @@ R("if(!drag||drag.id!==e.pointerId)return;yaw-=","if(!drag||drag.id!==e.pointerI
 R("else if(!(rpgBusy&&rpgBusy())){camHit(p);","else if(!(rpgBusy&&rpgBusy())){if(KUNCI)__kunciTick(dt,l>0.1);camHit(p);")
 R("seret mouse lihat ke segala arah","seret mouse lihat ke segala arah · K kunci kamera")
 import re;VER=re.search(r'id="load">v(\d+\.\d+\.\d+)',src).group(1)
-R("<title>Jelajah Kawasan Pilar Mas</title>\n","<title>Jelajah Kawasan Pilar Mas</title>\n<script>\n"+open(D+'/pembaruan.js').read().replace('@VERSI@',VER)+"</script>\n")
+# v2.51.1: logo Pilar Mas di tab browser dan layar utama HP (gambarnya dari src/ikon/buat_ikon.py). ?v= dinaikkan kalau gambarnya diganti
+IKON='''<link rel="icon" href="favicon.ico?v=1" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="ikon-tab.png?v=1" sizes="96x96">
+<link rel="apple-touch-icon" href="ikon-180.png?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10335f">
+'''
+R("<title>Jelajah Kawasan Pilar Mas</title>\n","<title>Jelajah Kawasan Pilar Mas</title>\n"+IKON+"<script>\n"+open(D+'/pembaruan.js').read().replace('@VERSI@',VER)+"</script>\n")
 # v2.19: peta kecil = potret game dari atas (px foto u 163,5..1066,5 dan v 83,5..793,8), disimpan di dalam halaman
 import base64
 _pm=D+'/peta-mini.webp'
