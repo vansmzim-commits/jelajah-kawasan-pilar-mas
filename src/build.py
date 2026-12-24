@@ -149,6 +149,15 @@ R("cp.set(p.x+Math.sin(yaw)*Math.cos(pitch)*camD,p.y+1.6+(window.__camY||0)+Math
 R("cam.position.lerp(cp,Math.min(1,dt*GSR.v));","cam.position.lerp(cp,Math.min(1,dt*(GSR.v+Math.max(0,k-1.1)*60)));")
 R("p.z+GSR.z)}\n","p.z+GSR.z);KDG+=(k-pitch-KDG)*Math.min(1,dt*GSR.v);if(KDG>1e-4)cam.rotateX(Math.min(KDG,Math.max(0,1.48-Math.atan2(p.y+1.6+(window.__camY||0)+GSR.y-cam.position.y,Math.hypot(p.x+GSR.x-cam.position.x,p.z+GSR.z-cam.position.z)))))}else KDG=0;\n")
 R("seret mouse putar kamera","seret mouse lihat ke segala arah")
+# tombol gerak dilepas setiap kali browser tidak akan mengirim tanda lepasnya (pindah jendela atau tab, screenshot, menu klik kanan,
+# mengetik), supaya karakter tidak berjalan sendiri. Kalau masih ditahan, pengulangan tombol dari keyboard menyambungnya lagi.
+# Tombol lain yang ditahan cukup mendengar 'lepas-tombol'. keyup ditangkap lebih dulu (capture) karena kotak isian menghentikannya.
+R("addEventListener('keyup',e=>keys[e.code]=false);","""addEventListener('keyup',e=>{keys[e.code]=false;if(/^Meta/.test(e.code))lepasTombol()},true);
+function lepasTombol(){for(const k in keys)keys[k]=false;HKEY.up=HKEY.dn=false;drag=null;joyLepas();dispatchEvent(new Event('lepas-tombol'))}
+addEventListener('blur',lepasTombol);document.addEventListener('visibilitychange',()=>{if(document.hidden)lepasTombol()});
+addEventListener('contextmenu',e=>{if(!e.defaultPrevented&&e.pointerType!=='touch'&&!document.body.classList.contains('touch'))lepasTombol()});
+addEventListener('focusin',e=>{if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))lepasTombol()});""")
+R("const jend=e=>{if(e.pointerId===jid){jid=null;jx=jy=0;knob.style.transform=''}};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);","function joyLepas(){jid=null;jx=jy=0;knob.style.transform=''}\nconst jend=e=>{if(e.pointerId===jid)joyLepas()};['pointerup','pointercancel','lostpointercapture'].forEach(v=>joy.addEventListener(v,jend));")
 # v2.21: tombol Menu membuka jendela menu (h_menu.js), menu awal dibuka dari sana; tulisan tombol mic tidak menimpa ikonnya
 R("$('menuBtn').addEventListener('click',openMenu);","")
 R("b.textContent='🎤 Mic ON';","b.lastChild.textContent='Nyala';")

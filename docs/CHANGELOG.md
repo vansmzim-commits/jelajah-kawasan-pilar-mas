@@ -1,5 +1,12 @@
 # Riwayat versi
 
+## v2.53.1 (24 Desember 2026)
+
+Karakter tidak lagi berjalan sendiri.
+
+- Tombol gerak dilepas saat jendela game kehilangan fokus (mengambil screenshot, pindah tab atau aplikasi), saat menu klik kanan terbuka, dan saat mengetik di chat. Sebelumnya game tidak pernah tahu tombolnya sudah dilepas. Berlaku juga untuk robot, naga, mobil, helikopter, dan joystick di HP.
+- Panel "Serangan alien" di Bulan tidak lagi menutupi pelacak misi; letaknya sekarang tepat di bawahnya.
+
 ## v2.53.0 (24 Desember 2026)
 
 Tiap robot RAKSA sekarang punya senjata, dua skill, kelebihan, dan kekurangan sendiri. Skill kedua memakai tombol baru: J di komputer, tombol ungu di HP.

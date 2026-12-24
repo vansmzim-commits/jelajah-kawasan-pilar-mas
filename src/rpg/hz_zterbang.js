@@ -102,7 +102,7 @@ window.__ngk=()=>nagaNaik()?(NG.air?1:0)+(NG.api>0?2:0):0;
 
 /* ---------- tombol ---------- */
 const AB=document.createElement('button');AB.id='apiBtn';AB.type='button';AB.className='ibtn';AB.title='Semburan api (F)';AB.innerHTML=ik('api')+'<span>Api</span>';AB.setAttribute('aria-label','Semburan api hijau');$('aksi').appendChild(AB);
-AB.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();NG.tekan=true;try{AB.setPointerCapture(e.pointerId)}catch(x){}});['pointerup','pointercancel','lostpointercapture'].forEach(v=>AB.addEventListener(v,()=>{NG.tekan=false}));AB.addEventListener('contextmenu',e=>e.preventDefault());
+AB.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();NG.tekan=true;try{AB.setPointerCapture(e.pointerId)}catch(x){}});['pointerup','pointercancel','lostpointercapture'].forEach(v=>AB.addEventListener(v,()=>{NG.tekan=false}));addEventListener('lepas-tombol',()=>{NG.tekan=false});AB.addEventListener('contextmenu',e=>e.preventDefault());
 {const f=rideBtnR;rideBtnR=function(){f();AB.classList.toggle('show',nagaNaik()&&!!started)}}
 {const st=document.createElement('style');st.textContent=`#apiBtn{touch-action:none;display:none!important;background:#15803d}#apiBtn.show{display:flex!important}#apiBtn.on{filter:brightness(1.35)}
 body.touch.naga-udara #hup,body.touch.naga-udara #hdn{display:block}body.touch.naga-udara #jump,body.touch.naga-udara #run{display:none!important}
