@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.46.0 (24 Desember 2026)
+
+ELANG berganti rupa menjadi burung perang mekanis sesuai lembar desain bos.
+
+- Warna: zirah putih dan kelabu muda, rangka kelabu gelap dan hitam, hiasan emas, lampu sensor merah, pendorong biru.
+- Kepala elang putih dengan paruh emas berkait, alis tebal, mata merah menyala, dan bulu runcing tersapu ke belakang.
+- Sayap lebar berlapis bulu pisau putih berujung emas, bahu berzirah dengan lampu merah, polong rudal enam tabung oranye di atas tiap sayap, dan meriam rel ganda di bawahnya.
+- Ekor kipas berujung emas, sendi pinggul berlensa biru, paha putih berbulu, betis gelap bercincin emas, dan cakar tempur emas.
+- Saat parkir sayap dilipat ke belakang di sisi badan seperti mode siaga. Cat, warna cahaya serangan, dan modul Bengkel RAKSA ikut menyesuaikan. Kekuatan dan kendali tidak berubah.
+
 ## v2.45.0 (24 Desember 2026)
 
 GATOTKACA sekarang memakai rancangan kesatria garuda orisinal yang sempat dipakai GARUDA di v2.43.0. GARUDA tetap berbentuk v2.40.0.
