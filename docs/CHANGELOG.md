@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.84.0 (25 Desember 2026)
+
+- Awal permainan lebih mudah. Pemain baru mulai di Kota Petualang, sekitar 13 m dari Kapten Raka (sebelumnya 272 m). Hanya ada satu jendela pembuka yang pendek, dan percakapan Kapten Raka diringkas.
+- Hadiah harian pemain baru muncul setelah kemenangan pertama, dengan sapaan yang sesuai.
+- Enam kegiatan baru di misi utama: pilah sampah, tanam pohon, tolong hewan, lomba lari, ingat urutan kristal, dan antar paket. Semuanya punya cerita dan ucapan penutup.
+- 31 langkah "Capai Level" diganti kegiatan itu. XP-nya mengantar pemain ke level yang dituju, jadi tidak perlu berburu berulang-ulang. Progres pemain lama tetap di langkah yang sama.
+- Kalau level belum cukup untuk boss atau perlengkapan, panah menunjuk tempat berlatih yang cocok.
+- Tombol di HP mendatar menjadi 44 sampai 60 px dengan tulisan paling kecil 11 px, dan tombol jawaban percakapan 44 px.
+
 ## v2.83.0 (25 Desember 2026)
 
 - Musuh di serangan rutin Bulan dan kapal induk sekarang beragam. Delapan jenis baru, masing-masing dengan bentuk, warna cahaya, dan cara menyerang sendiri:
