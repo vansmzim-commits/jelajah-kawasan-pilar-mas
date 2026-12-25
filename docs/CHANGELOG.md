@@ -9,6 +9,11 @@
 - Jalan kaki antar tujuan misi Bab 1 sampai 6 menjadi sekitar sepertiga lebih pendek. Urutan misi dan progres pemain tidak berubah.
 - Papan "Makin ke dalam, makin kuat" di Titik Awal dan di Kota Petualang menunjukkan urutan tempat dan levelnya. Peta kecil ikut diperbarui.
 
+## v2.87.1 (25 Desember 2026)
+
+- Cincin emas dari jurus Pusaran VANGUARD tidak lagi tertinggal di langit setelah serangan selesai.
+- Bola api, cincin ledakan, dan bekas hangus juga tidak lagi membeku kalau robot kapal induk menembak saat tidak ada serangan.
+
 ## v2.87.0 (25 Desember 2026)
 
 - Kapal induk Nusantara punya gudang pesawat di dalam lambungnya. Badan robot SATRIA sekarang disimpan di sana, bukan lagi berdiri di geladak.
