@@ -4,7 +4,7 @@
    Semua partikel digambar dalam satu panggilan gambar (satu Points).
    Pengaturan disimpan per perangkat, bukan di akun: HP bisa berbeda-beda.
    ===================================================================== */
-const GFX=(()=>{const mem=navigator.deviceMemory||8,inti=navigator.hardwareConcurrency||8,lemah=mem<=4||inti<=4,sangat=mem<=2||mem<=4&&inti<=4;let s={};try{s=JSON.parse(localStorage.getItem('pilarmas-grafik'))||{}}catch(e){}if(HEMAT)return{g:0,e:0,r:1,p:!!s.p&&!!s.r&&!PADAM};return{g:s.g??(lemah?0:1),e:s.e??(lemah?0:1),r:s.r??(sangat&&s.g===undefined?1:0),p:!!s.p,h:s.h||0}})();
+const GFX=(()=>{const mem=navigator.deviceMemory||8,inti=navigator.hardwareConcurrency||8,lemah=mem<=4||inti<=4,sangat=mem<=2||mem<=4&&inti<=4;let s={};try{s=JSON.parse(localStorage.getItem('pilarmas-grafik'))||{}}catch(e){}if(HEMAT)return{g:0,e:0,r:1,p:!!s.p&&!!s.r&&!PADAM};return{g:s.g??(lemah?0:1),e:s.e??(lemah?0:1),r:s.r??(sangat&&s.g===undefined?1:0),p:!!s.p,h:s.h||0,u:s.u&&s.p&&s.g?1:0}})();// u: Ultra (hz_..._xz_arga_ultra.js), hanya bila dipilih pemain
 const simpanGfx=()=>{try{localStorage.setItem('pilarmas-grafik',JSON.stringify(GFX))}catch(e){}};
 const FXQ=()=>GFX.e?1:0.4;
 
@@ -176,17 +176,17 @@ function pitaUpdate(dt){PITA.forEach(T=>{if(!T.P.length){T.m.visible=false;retur
 /* ---------- mode grafik ---------- */
 let bayT=0,ukT=0,ukN=0;
 // ketajaman gambar; skala diturunkan sendiri kalau HP kewalahan
-let skala=1;const setSkala=()=>R.setPixelRatio(Math.min(devicePixelRatio||1,GFX.r?1:GFX.g?2:1.25)*skala),nyala=(k,v)=>k==='g'?(v===2?!!GFX.r:!GFX.r&&GFX.g===v):GFX[k]===v;
+let skala=1;const setSkala=()=>R.setPixelRatio(Math.min(devicePixelRatio||1,GFX.r?1:GFX.g?2:1.25)*skala),nyala=(k,v)=>k==='g'?(v===2?!!GFX.r:v===3?!GFX.r&&!!GFX.g&&!!GFX.u:!GFX.r&&GFX.g===v&&!(v&&GFX.u)):GFX[k]===v;
 function terapGfx(){const n=GFX.g;setSkala();sun.castShadow=!GFX.r;const z=n?3072:1024;if(sun.shadow.mapSize.x!==z){sun.shadow.mapSize.set(z,z);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}R.shadowMap.autoUpdate=!!n;R.shadowMap.needsUpdate=true;
  if(GFX.e&&!LAMPU){LAMPU=new THREE.PointLight(0xffffff,0,16,1.6);LAMPU.userData.nc=true;scene.add(LAMPU)}else if(!GFX.e&&LAMPU){scene.remove(LAMPU);LAMPU=null}
  document.querySelectorAll('[data-gfx]').forEach(b=>{const[k,v]=b.dataset.gfx.split('');const on=nyala(k,+v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 {const an=GFX.g?Math.min(8,R.capabilities.getMaxAnisotropy()):2;scene.traverse(o=>{(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.map&&m.map.anisotropy<an)m.map.anisotropy=an})})}
-const tombolGfx=k=>`<span class="gfx" role="group"><button type="button" data-gfx="${k}1">Tinggi</button><button type="button" data-gfx="${k}0">Normal</button>${k==='g'?'<button type="button" data-gfx="g2">Ringan</button>':''}</span>`;
-const barisGrafik=()=>{setTimeout(terapTombol,0);return[['g','🖥️','Grafik','Tinggi: gambar tajam, bayangan halus. Normal: lebih ringan. Ringan: untuk HP yang patah-patah'],['e','✨','Efek visual','Tinggi: efek jurus dan senjata penuh. Normal: lebih sedikit']].map(([k,ic,n,d])=>`<div class="it"><span class="ic">${ic}</span><span class="tx"><b>${n}</b><small>${d}</small></span>${tombolGfx(k)}</div>`).join('')};
+const tombolGfx=k=>`<span class="gfx" role="group">${k==='g'&&R.capabilities.isWebGL2?'<button type="button" data-gfx="g3">Ultra</button>':''}<button type="button" data-gfx="${k}1">Tinggi</button><button type="button" data-gfx="${k}0">Normal</button>${k==='g'?'<button type="button" data-gfx="g2">Ringan</button>':''}</span>`;
+const barisGrafik=()=>{setTimeout(terapTombol,0);return[['g','🖥️','Grafik','Ultra: paling indah dan paling berat, untuk HP atau komputer yang kuat. Khusus planet Arga, di tempat lain sama dengan Tinggi. Tinggi: gambar tajam, bayangan halus. Normal: lebih ringan. Ringan: untuk HP yang patah-patah'],['e','✨','Efek visual','Tinggi: efek jurus dan senjata penuh. Normal: lebih sedikit']].map(([k,ic,n,d])=>`<div class="it"><span class="ic">${ic}</span><span class="tx"><b>${n}</b><small>${d}</small></span>${tombolGfx(k)}</div>`).join('')};
 function terapTombol(){document.querySelectorAll('[data-gfx]').forEach(b=>{const on=nyala(b.dataset.gfx[0],+b.dataset.gfx[1]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 {const st=document.createElement('style');st.textContent='.gfx{display:inline-flex;gap:4px;flex:none}.gfx button[data-gfx]{font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:20px;border:2px solid #9fb3cc;background:#fff;color:#10335f;cursor:pointer;min-height:40px;opacity:.75}.gfx button[data-gfx].on{background:#d9a521;color:#10335f;border-color:#d9a521;opacity:1}#grrow .gfx button[data-gfx].on{background:#10335f;color:#fff;border-color:#10335f}#grrow{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;color:#5b6f8c;font-weight:900;font-size:13px}#grrow>span{display:inline-flex;gap:6px;align-items:center}';document.head.appendChild(st);
  const el=$('grrow');if(el)el.innerHTML=`<span>Grafik ${tombolGfx('g')}</span><span>Efek visual ${tombolGfx('e')}</span>`}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gfx]');if(!b)return;const k=b.dataset.gfx[0],v=+b.dataset.gfx[1];if(k==='g'){GFX.r=v===2?1:0;GFX.g=v===1?1:0;GFX.p=true;GFX.h=1;skala=1;ukT=ukN=0}else GFX.e=v;simpanGfx();terapGfx();SFX.click&&SFX.click()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gfx]');if(!b)return;const k=b.dataset.gfx[0],v=+b.dataset.gfx[1];if(k==='g'){GFX.r=v===2?1:0;GFX.g=v===1||v===3?1:0;GFX.u=v===3?1:0;GFX.p=true;GFX.h=1;skala=1;ukT=ukN=0}else GFX.e=v;simpanGfx();terapGfx();SFX.click&&SFX.click()});
 terapGfx();
 function kilauTick(dt){ptkUpdate(dt);pitaUpdate(dt);if(LAMPU){lampuT+=dt;LAMPU.intensity=.55*Math.min(1.5,lampuI)*Math.min(1,lampuT/.1)*Math.max(0,1-lampuT/lampuD)}if(PANAS.visible&&(bayT>30))PANAS.visible=false;bayT++;if(!GFX.g&&!GFX.r)R.shadowMap.needsUpdate=bayT%2===0;
  ukurLaju()}

@@ -1,5 +1,21 @@
 # Riwayat versi
 
+## v2.93.0 (25 Desember 2026)
+
+- Bangsa baru **Arga**, penunggang naga yang tinggal di **Teluk Seribu Menara**, laguna berisi menara batu kapur. Panduan rancangannya di `docs/ras/arga.md`. Ilhamnya genre film petualangan suku alam penunggang naga, tetapi semua nama, rupa, dan ceritanya orisinal.
+- Satu bangsa, dua suku: **Suku Pawana** terbang menunggang **Sembrani** (naga langit berbulu, ilham burung rangkong), **Suku Ranu** menyelam menunggang **Bahari** (naga laut bersirip, ilham pari manta). Badan kedua suku sama, tinggi ramping sekitar 2,9 m, berkulit hijau zamrud dan berekor naga. Yang membedakan hanya corak di kulit: Corak Angin dan Corak Riak.
+- Bangsa Arga punya **planet sendiri**, seperti bangsa lain: planet laut **Arga** di tata bintang baru **Bintang Sembrani** (Peta Galaksi), ditemani Bulan Sarang. Datang lewat **🌌 Meja Rute** di Nusantara (butuh 🧭 Izin Jelajah), pulang diantar naga Si Mega.
+- **Pulau Awang**: pulau batu melayang di langit teluk. Tiga pulau raksasa berisi **Desa Awang** Suku Pawana, satu di antaranya tepat di atas Kampung Ranu di pantai bawah, dengan tangga tali dan keranjang angkut. Ada akar gantung, pohon, dan air terjun yang memudar menjadi kabut. Desa Awang di dua pulau bisa dinaiki lewat tangga tali dari pantai, dijelajahi, dan warganya bisa disapa.
+- Wajah warga Arga lebih ramah: kelopak mata atas dan bawah, alis utuh melengkung, bibir dengan sudut sedikit naik; bahu dan tulang selangka menyatu. Kepala Sembrani kini satu bentuk dengan moncong, lubang hidung terukir, sendi sayap membulat, dan sayapnya terlipat rapi di sisi punggung.
+- Rupa bangsa Arga dipertajam: kulit **hijau zamrud**, **ekor naga bersisik**, wajah dan badan lebih halus, sanggul anyaman, warga laki-laki berselempang manik. **Sembrani** kini berleher panjang, berkaki empat, bersayap lebih besar, dan berduri bulu. **Si Rukun** kini anak naga berkaki empat dengan mahkota kecil, sirip pipi, sayap berbulu, dan ekor bersirip. **Bahari** berkepala naga bermoncong, bergigi, bersirip punggung, dan badannya melengkung.
+- Rumah rotan dan rumah panggung beratap ijuk berlapis dengan rumbai. Desa diisi jemuran kain, tungku batu, keranjang, dan kayu bakar. Teluk diringankan untuk HP.
+- Cerita **Senandung Pasang Angin** dalam 9 langkah dengan Layang, Ratu Kemuning, Paman Garang, Selam, Ki Sangga Riak, dan Mbah Gending, termasuk Balap Gerbang Angin menunggang Sembrani, Selancar Bahari, memadamkan Kabut Jelaga, dan Lagu Penetas. Di akhir cerita, Telur Senandung menetas menjadi **Si Rukun**.
+- Sepuluh pulau dengan jembatan tali, rumah rotan Pawana, rumah panggung Ranu, air terjun, sarang naga di tebing, naga yang terbang dan berenang di laguna, fakta tentang rangkong, pari manta, bom ikan, kabut asap, dan batu apung. Prestasi baru Sahabat Teluk Seribu Menara.
+
+- Setelah cerita Arga tamat, terbuka **delapan misi sampingan** yang bisa diulang: Rawat Si Rukun, Balap Gerbang Angin Mingguan, Lomba Selam Taman Lamun, Tanam Lembah Jelaga, Tanam Karang Gua Biru, Buku Naga, Antar Pelana, dan Si Siput Terbang. Lembah Jelaga dan Gua Biru benar-benar berubah hijau dan berwarna seiring pemain menanam.
+- **Si Rukun** menjadi peliharaan pemain. Ia tumbuh kalau diberi makan dan diajari siulan, membantu bertarung, dan setelah dewasa bisa dinaiki. Di Teluk Seribu Menara ia bisa terbang dan berenang.
+- Halaman Petualangan punya bagian **Kisah tambahan** untuk Arga, lengkap dengan daftar misi dan halaman Buku Naga. **Layang** bisa diajak jalan setelah cerita tamat. Tiga prestasi baru.
+
 ## v2.92.1 (25 Desember 2026)
 
 - Masuk ke Karang Gema lebih mudah: di dekat Pelampung Segara muncul tombol **🤿 Selam**, baik saat masih di perahu maupun saat berenang. Dari perahu, pemain otomatis turun dan perahunya menunggu di pelampung.

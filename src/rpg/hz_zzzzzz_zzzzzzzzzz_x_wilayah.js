@@ -4,7 +4,7 @@
    Wilayah adalah rumah planet biasa (rmDaftar) yang letaknya di belakang semua rumah:
      pusat [3500, -12900 - 1000*i], batas x 3250..3750, z pusat ± 250 (di sela rumah planet yang berjarak 1000 m). Lantai yang diinjak di y = 0.
    wlDaftar({...}) mendaftarkan satu wilayah. Isian (u, w = koordinat setempat dari pusat):
-     slot (0..11, menentukan letak; jangan diubah setelah rilis), id, asal ('mars' dst., atau 'arunala'), nm, ket, ic, sambut, tamat, planet
+     slot (0..11, menentukan letak; jangan diubah setelah rilis), id, asal ('mars' dst., atau 'arunala'; tanpa asal = wilayah di planetnya sendiri, setel H.bumi=false agar muncul di Meja Rute), nm, ket, ic, sambut, tamat, planet
      bentuk 'tanah' (satu daratan, batas(a) = jari-jari tepi pada sudut a) atau 'pulau' (pulau:[[u,w,r]], jembatan:[[a,b]])
      tanah {m, c(u,w,e) warna [r,g,b], y(u,w,e) tinggi di luar tepi, nu}   e = jarak ke tepi (negatif = di dalam)
      distrik [{k, nm, ket, u, w, r, bangun(K,H,o,X)}]  X = alat: X.halang(u,w,r) X.acak() X.lampu(...)
@@ -120,6 +120,9 @@ function wlMasukTanya(H){const s=rmS(H),n=H.langkah.length,a=Math.min(s.a,n);say
 // pintu di kota asal: dicari tempat kosong di dekat Batu Teleport kota itu, setelah kotanya dibangun (rumah memasang penghalangnya sendiri)
 function wlTempat(dr,c,u0,w0,ok){for(let k=0;k<160;k++){const d=6+k*.07,a=k*2.39996,u=u0+Math.sin(a)*d,w=w0+Math.cos(a)*d,[x,z]=c(u,w);if(!dr(u,w)||[[0,0],[2.4,0],[-2.4,0],[0,2.4],[0,-2.4]].some(([e,f])=>!dr(u+e,w+f)))continue;if(circ.some(q=>Math.hypot(q[0]-x,q[1]-z)<q[2]+3.4))continue;if(BNO.some(q=>Math.hypot(q.x-x,q.z-z)<5))continue;if(ok&&!ok(u,w))continue;return[u,w]}return null}
 function wlPintuAsal(W){const o=W.o;
+ // wilayah Bumi yang dimasuki dari Pilar Mas (Teluk Seribu Menara): pintunya dipasang berkas wilayah itu sendiri, pulang ke titik pintuAsal
+ // wilayah tanpa kota asal ada di planetnya sendiri: datang lewat Meja Rute, pulang lewat landasan kapal
+ if(!o.asal)return;
  if(o.asal==='arunala'){const t=wlTempat((u,w)=>Math.hypot(u,w)<ARN.R-8&&!arnJalan(u,w,1),arnB,...(o.pintuAsal||[ARNL.tp[0]+12,ARNL.tp[1]-4]));if(!t)return console.warn('pintu wilayah tidak dapat tempat',o.id);const[x,z]=arnB(...t),a=Math.atan2(-t[0],-t[1]);W._pa={x:x+Math.sin(a)*2.6,z:z+Math.cos(a)*2.6,yw:Math.atan2(t[0],t[1]),nm:'Arunala',ic:'🪐'};wlGapura(W,{c:ARNC,G:ARN.G},t,o.warna||0xffd070,o.nm,o.ic);BNO.push({name:o.nm,verb:'Jelajahi ',btn:'BERANGKAT',x,z,r:4.2,ada:()=>diArn(pl.position)&&!AGM.on,talk:()=>wlMasukTanya(W)});return}
  const A=RMK.L.find(h=>h.id===o.asal);if(!A)return console.warn('kota asal wilayah tidak ada',o.id);W.asalH=A;
  W.pasangPintu=()=>{if(W._pa)return;const t=wlTempat(A.darat,(u,w)=>rmB(A,u,w),...(o.pintuAsal||A.tp));if(!t)return console.warn('pintu wilayah tidak dapat tempat',o.id);const[x,z]=rmB(A,...t),a=Math.atan2(-t[0],-t[1]);W._pa={H:A,x:x+Math.sin(a)*2.6,z:z+Math.cos(a)*2.6,yw:Math.atan2(t[0],t[1]),nm:A.nm,ic:A.ic};wlGapura(W,A,t,o.warna||0xffd070,o.nm,o.ic);BNO.push({name:o.nm,verb:'Jelajahi ',btn:'BERANGKAT',x,z,r:4.2,ada:()=>RMK.kini===A&&!AGM.on,talk:()=>wlMasukTanya(W)})};

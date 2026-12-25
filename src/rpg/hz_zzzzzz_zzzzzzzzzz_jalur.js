@@ -63,7 +63,7 @@ const izDermaga=(p,t)=>t.hx===IZHX&&p.x<IZHX+1&&Math.abs(p.z-PLN.j.z)<4;
 /* ---------- berangkat ---------- */
 function izBuka(){if(IZ.t&&!IZ.t.izin)IZ.t=null;openPanel('gerbang')}
 // terbang ke kota yang belum pernah didatangi: Jelajah Galaksi dengan penanda yang sudah terpasang
-function izTerbang(q){const D=gxData(),baru=!D.kenal;if(!baru)D.sis=q.id==='utopia'||q.id==='proxima'?q.id:'surya';gxMulai();let n=0;const T=setInterval(()=>{if(++n>60)return clearInterval(T);if(!EB.on||!EB.gx||!GLX.pl.length)return;clearInterval(T);
+function izTerbang(q){const D=gxData(),baru=!D.kenal;if(!baru)D.sis=q.id==='utopia'||q.id==='proxima'?q.id:q.id==='arga'?'naga':'surya';gxMulai();let n=0;const T=setInterval(()=>{if(++n>60)return clearInterval(T);if(!EB.on||!EB.gx||!GLX.pl.length)return;clearInterval(T);
   if(baru)return toast('Penerbangan pertama','Ikuti perkenalannya sampai Utopia, lalu pilih tujuan di Peta Galaksi');
   const g=q.planet&&GLX.pl.find(o=>o.userData.o&&o.userData.o.id===q.planet),o=g&&g.userData.o,t=g?{n:q.n,ik:q.ic,p:g.position,r:o.r*(o.cincin?2.4:1.25)+1500}:gxTujuan()[0];if(t)gxArah(t)},250)}
 function izBerangkat(id,cepat){const q=izTujuan().find(o=>o.id===id);if(!q||!bolehAngkasa(id))return;closePanel();if(!KI.on&&!KI.km)return toast('Berangkat dari kapal induk','Naik dulu ke geladak Nusantara');if(B||DRIVE||FLY||ACT||KI.gun>=0||WI.on)return toast('Belum bisa berangkat','Selesaikan dulu yang sedang berjalan');
@@ -73,7 +73,7 @@ function izBerangkat(id,cepat){const q=izTujuan().find(o=>o.id===id);if(!q||!bol
 function izAct(a,v){SFX.click();if(a==='izarah')return izPandu(+v,true);if(a==='izgerbang')return izPandu(+v);if(a==='izpergi')return izBerangkat(v,false);if(a==='izdarat')return izBerangkat(v,true);if(a==='izpulang'){closePanel();izPulang()}}
 
 /* ---------- mendarat dari Jelajah Galaksi: tombol sendiri, tetap tampil walau ada tugas berjalan ---------- */
-const izSis=()=>GLX.sis==='surya'||GLX.sis==='proxima',izKota=id=>izTujuan().find(q=>q.planet===id),izNama=o=>{const q=izSis()&&izKota(o.id);return q?`${o.nm}: ${q.n}`:o.nm};
+const izSis=()=>GLX.sis==='surya'||GLX.sis==='proxima'||GLX.sis==='naga',izKota=id=>izTujuan().find(q=>q.planet===id),izNama=o=>{const q=izSis()&&izKota(o.id);return q?`${o.nm}: ${q.n}`:o.nm};
 const izMd=document.createElement('button');izMd.type='button';izMd.id='izMd';izMd.hidden=true;($('gxU')||document.body).appendChild(izMd);let izMdQ=null,izMdS='';
 function izTurun(q){if(!q||!bolehAngkasa(q.id))return;if(gxMusuhDekat())return toast('Belum bisa mendarat','Kalahkan dulu musuh di dekat kapal');
  const go=()=>q.id==='luna'?gelapkan(()=>{gxLepas();ebBersih();EB.on=false;document.body.classList.remove('ebm','gxm');bulanTiba(true)},400):q.id==='arunala'?arnTiba():rmTiba(q.id);
