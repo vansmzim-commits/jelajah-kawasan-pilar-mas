@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.92.1 (25 Desember 2026)
+
+- Masuk ke Karang Gema lebih mudah: di dekat Pelampung Segara muncul tombol **🤿 Selam**, baik saat masih di perahu maupun saat berenang. Dari perahu, pemain otomatis turun dan perahunya menunggu di pelampung.
+- Jangkauan tombol Menyelam di pelampung diperlebar dari 7 menjadi 10 meter.
+
 ## v2.92.0 (25 Desember 2026)
 
 Setiap bangsa Dua Belas Nada sekarang punya **wilayah luas** di luar kotanya, kira-kira seluas Kawasan Pilar Mas, dengan misi panjang 11 langkah.
