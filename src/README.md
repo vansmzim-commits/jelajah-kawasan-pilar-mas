@@ -99,6 +99,7 @@ python3 src/build.py
 - `rpg/hc_studio.js`, `studio.css`: layar pembuat avatar dan pemasangannya di game. Kodenya disimpan di `RS.av` dan dikirim ke pemain lain lewat presence `v`.
 - `build.py`: menggabungkan dan memasang kait (hook) ke game dasar.
 - `start_ui.py`: layar awal.
+- `aplikasi.js` (v2.90.0): pasang game sebagai aplikasi. Tombol apa pun dengan atribut `data-pasang` memanggilnya; `__app.app` benar kalau dibuka dari ikon. `sw.js`: salinan luring, disalin build.py ke `game/`; jaringan selalu didahulukan, `versi.json` tidak pernah disalin. Kalau alamat pustaka CDN atau berkas model berganti, perbarui `BEKAL`. `id`, `start_url`, dan `scope` di `game/manifest.webmanifest` jangan diganti, karena aplikasi yang sudah terpasang dikenali dari sana.
 - `akun.js`: login dan simpan progres online. Kunci localStorage baru yang ikut akun harus ditambahkan ke `KS` di sini **dan** ke `KUNCI` di `akun-server/periksa.js`.
 - Cadangan progres (v2.32.1, `akun.js`): localStorage `pilarmas-cadangan`, per perangkat. `pasang()` selalu menyalin progres yang diganti ke sana (`cadangkan`), jadi jangan mengganti isi `KS` lewat jalan lain. `banding()` menentukan progres mana yang lebih maju; nilai perlengkapannya dari `window.__isiAlat` di `rpg/a_core.js`.
 - `akun-server/*.js`: isi node Code "Periksa" dan "Putuskan" di workflow n8n "GAME · Akun Pilar Mas" (`POST /webhook/game/akun`, tabel `game_akun`). Kalau diubah di sini, salin juga ke n8n lalu publish.

@@ -73,6 +73,16 @@ CSS = r"""
 #klgx{width:44px;height:44px;border:0;background:#eef3fa;border-radius:12px;color:#10335f;font-size:16px;cursor:pointer}
 #klgf,#klgd{display:grid;gap:10px}#klgf label{display:grid;gap:4px;font:800 13px Nunito,sans-serif}#klgk{width:100%;box-sizing:border-box;min-height:46px;font:800 16px Nunito,sans-serif;padding:8px 12px;border:2px solid #c3cfdf;border-radius:12px;background:#f5f8fc;color:#10335f;user-select:text;-webkit-user-select:text}#klgk:focus{outline:none;border-color:#d9a521;background:#fff}
 #klgq{justify-self:start;border:0;background:none;color:#10335f;font:800 13px Nunito,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
+#pasang{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(100deg,rgba(217,165,33,.3),rgba(217,165,33,.12));border:2px solid #d9a521;border-radius:16px;padding:8px 12px;color:#fff;cursor:pointer;font-family:Nunito,sans-serif}#pasang[hidden],#appinfo[hidden]{display:none}
+#pasang img{flex:none;border-radius:11px}#pasang span{flex:1;min-width:0}#pasang b{display:block;font:900 16px/1.25 Nunito,sans-serif}#pasang small{display:block;font:700 12.5px/1.35 Nunito,sans-serif;color:#e8f1ff}
+#pasang em{flex:none;font:900 14px Nunito,sans-serif;background:#d9a521;color:#10335f;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px}
+#appinfo{margin:0!important;padding:10px 12px;border-radius:14px;background:#fff6dc;color:#10335f!important;font:700 13.5px/1.4 Nunito,sans-serif!important}
+#appd{position:fixed;inset:0;z-index:210;display:none;background:rgba(6,18,38,.72);padding:12px;overflow:auto;pointer-events:auto;touch-action:auto}#appd.on{display:grid;place-items:center}
+.appc{width:min(520px,100%);box-sizing:border-box;background:#fff;color:#10335f;border-radius:20px;padding:16px;display:grid;gap:10px;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:Nunito,sans-serif;text-align:left}
+.appc h3{margin:0;font:900 20px Nunito,sans-serif}.appc p{margin:0;font:700 14px/1.45 Nunito,sans-serif;color:#51647f;overflow-wrap:anywhere}
+.appc ol{list-style:none;counter-reset:l;margin:0;padding:0;display:grid;gap:8px}.appc li{counter-increment:l;display:flex;gap:10px;font:700 15px/1.4 Nunito,sans-serif}.appc li:before{content:counter(l);flex:none;width:26px;height:26px;border-radius:50%;background:#10335f;color:#ffd76a;font:900 14px/26px Nunito,sans-serif;text-align:center}.appc li span{min-width:0}
+.appb{display:flex;gap:8px;flex-wrap:wrap}.appb .akbtn{flex:1;min-width:130px}
+@media(max-height:430px){.appc{padding:12px 14px;gap:8px;width:min(640px,100%)}.appc li{font-size:14px}.appb .akbtn{min-height:44px}#pasang{padding:5px 10px}}
 @media(max-width:420px){.feat{grid-template-columns:1fr}}
 @media(min-width:640px) and (max-height:430px){#start .box{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
 @media(max-height:430px){.logo{width:min(290px,100%);margin-bottom:2px}#start .sh h1{font-size:21px}.tag{margin-top:0!important}}
@@ -81,6 +91,8 @@ HTML = r"""<div id="start"><div class="box">
 <div class="sx l">
 <header class="sh"><img class="logo" src="logo-pilarmas.webp" width="900" height="336" alt="Pilar Mas, Kolam Renang Keluarga" onerror="this.remove()">
 <h1>Jelajah Kawasan <em>Pilar Mas</em></h1><p class="tag">Game petualangan 3D · Sukabumi</p></header>
+<button type="button" id="pasang" data-pasang hidden><img src="ikon-192.png?v=1" width="44" height="44" alt=""><span><b>Pasang aplikasi</b><small>Main tinggal klik ikonnya, tanpa buka browser.</small></span><em>Pasang</em></button>
+<p id="appinfo" hidden>Pernah bermain di browser? Tekan <b>Masuk</b> dan pakai akunmu supaya level dan perlengkapanmu muncul di sini.</p>
 <div class="hero"><p>Keliling kawasan, temui warga tiap divisi, dan jadi <b>Ksatria Kebersihan</b> di Kota Petualang.</p>
 <ul class="feat"><li>⚔️<span><b>6 job</b>, level sampai 100</span></li><li>🛡️<span><b>Senjata &amp; zirah</b> keren</span></li><li>👾<span>Lawan <b>monster sampah</b></span></li><li>🎁<span>Cari <b>peti harta</b></span></li><li>🏅<span><b>5 misi divisi</b></span></li><li>👥<span>Main <b>bareng teman</b></span></li></ul></div>
 <div id="srv"><span class="dot"></span><div><b>Server Pilar Mas</b><p id="mpst">Menyambungkan…</p></div><span id="scount">–</span></div>
@@ -101,7 +113,7 @@ HTML = r"""<div id="start"><div class="box">
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.89.0 · Ekspedisi Masuk Cerita Utama</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.90.0 · Aplikasi HP dan Komputer</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">

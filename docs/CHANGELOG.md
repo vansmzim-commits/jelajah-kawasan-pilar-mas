@@ -1,5 +1,12 @@
 # Riwayat versi
 
+## v2.90.0 (25 Desember 2026)
+
+- Game bisa dipasang sebagai aplikasi di HP dan komputer. Tekan "Pasang" di menu awal, atau Menu > Pengaturan > Pasang aplikasi. Setelah itu tinggal klik ikon Pilar Mas.
+- Di Android, Chrome, dan Edge pemasangan langsung dari tombolnya. Di iPhone, Mac, dan browser lain muncul langkah-langkah yang sesuai.
+- Aplikasi di HP terbuka layar penuh dan mendatar. Setelah pernah dibuka sekali, game tetap bisa dibuka saat internet mati (bermain bareng dan akun tetap perlu internet).
+- Pembaruan tetap otomatis dan progres tidak berubah. Di iPhone dan Safari, aplikasi punya tempat simpan sendiri, jadi pemain diingatkan memakai akun supaya progresnya ikut.
+
 ## v2.89.0 (25 Desember 2026)
 
 - Program Astronot dan Ekspedisi Bintang Bab 1 sampai 3 sekarang bagian dari cerita utama, di Bab 9 dan 10 (Level 41 sampai 51), lengkap dengan panah penunjuk jalan.
