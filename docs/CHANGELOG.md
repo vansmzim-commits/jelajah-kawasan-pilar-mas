@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.96.1 (25 Desember 2026)
+
+- Perbaikan: Sabit Perak tidak muncul di langit Bulan kalau pemain sudah bertemu monster Kaleng di Bumi, karena keduanya memakai nama simpanan bentuk yang sama.
+
 ## v2.96.0 (25 Desember 2026)
 
 - **Sabit Perak**, kapal induk bangsa Luna Raya (manusia yang sudah lama tinggal di Bulan bersama robot), kini melayang di langit utara Kota Luna Raya. Rancangannya mengikuti lembar desain Irpan: geladak bergaris merah dan emas, menara bertingkat, hanggar berlampu jingga, delapan turet, radar, dan tujuh pendorong biru. Kode lambung LR-01, lambang bulan sabit bersayap.
