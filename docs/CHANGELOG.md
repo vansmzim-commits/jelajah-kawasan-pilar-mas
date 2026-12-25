@@ -1,12 +1,21 @@
 # Riwayat versi
 
-## v2.99.0 (25 Desember 2026)
+## v2.100.0 (25 Desember 2026)
 
 - **🚀 Naik ke kapal induk Sabit Perak.** Dermaga Sampan Perak di samping Pelabuhan Luna punya kapal jemputan SP-07. Ia terbang di atas kubah kota, menyusuri lambung kapal, lalu mendarat di geladak. Perjalanan naik dan turun bisa dilewati.
 - **🌙 Geladak bisa dijelajahi**: berjalan di antara pesawat, meriam, dan robot; ada batas supaya pemain tidak jatuh. Lift bergaris kuning turun ke hanggar.
 - **🏗️ Hanggar Sabit Perak**: lima bilik robot, dua pesawat, awak yang bekerja, robot kota yang membantu, derek berjalan, dan bukaan bertirai energi dengan pemandangan Bulan.
 - **🤖 Para RAKSA ikut naik**: Nakhoda Ratih memanggil kelima RAKSA dari Hanggar RAKSA di kota. Mereka terbang ke geladak dan berdiri di biliknya, lalu ikut pulang saat pemain turun. Kalau Nox menyerang, mereka langsung membantu kota.
 - Menutup lalu membuka game di atas kapal mengembalikan pemain ke tempat yang sama. Kucing dan peliharaan ikut naik.
+
+## v2.99.0 (25 Desember 2026)
+
+- **⚔️ Pertempuran Galaksi**, tujuan baru di Meja Rute (butuh Lencana Astronot, sama seperti Ekspedisi Bintang). Nox menyerang benteng atau planet, dan kapal induk ras berdatangan lewat portal untuk mempertahankannya. Isinya dua gelombang, senjata andalan, lalu Benteng Induk Nox.
+- Medannya berpindah setiap kali menang dan setiap 20 menit: Benteng Purnama di orbit Bulan, Planet Mars, Benteng Cincin di Saturnus, Lumora, Benteng Kencana di Sabuk Kromaris, Europa, Benteng Nirwana, dan Proxima.
+- **Nusantara** (Bumi) memakai Meriam Inti Bumi. **Sabit Perak** (Luna Raya) memakai **Tombak Purnama**, bulan perak kecil yang meledak seperti bulan purnama, dan ikut menembak saat tombol INTI ditekan.
+- **Regu RAKSA** dari hanggar Bulan dibawa Sabit Perak: Gatotkaca (Sinar Dada), Garuda (Meriam Rel), Naga (Nafas Naga), Macan (Cakar Laser), dan Elang (Laser Runduk). Robot ORION dan kawan-kawan tetap berangkat dari Nusantara.
+- Autopilot, geladak, dan robot yang dikemudikan sendiri juga bisa dipakai di sini. Adegan bisa dilewati, dan kalau kalah gelombangnya bisa diulang dari titik aman.
+- Perbaikan: warna asteroid di Ekspedisi dan Jelajah Galaksi (hanya asteroid pertama yang mendapat warna yang benar).
 
 ## v2.98.0 (25 Desember 2026)
 

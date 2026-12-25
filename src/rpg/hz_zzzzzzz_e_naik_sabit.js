@@ -1,5 +1,5 @@
 /* =====================================================================
-   NAIK KE SABIT PERAK v2.99 — kapal jemputan dari Luna Raya, geladak dan hanggar yang bisa dijelajahi, dan jalan pulangnya.
+   NAIK KE SABIT PERAK v2.100 — kapal jemputan dari Luna Raya, geladak dan hanggar yang bisa dijelajahi, dan jalan pulangnya.
      NSB.di    0 di luar, 1 di geladak, 2 di hanggar; dihitung dari ketinggian pemain, jadi pindah tempat dengan cara apa pun tidak membuatnya salah
      nsW(a,b)  meter kapal -> dunia, nsL(x,z) sebaliknya. a: + ke kanan (utara), - ke sisi kota; b: + ke haluan
      nsPeta()  peta tinggi benda (kotak setengah meter) dari bentuk yang digambar: dipakai tabrakan, pijakan, dan kamera
@@ -89,7 +89,7 @@ function nsAjak(){if(RIDE.on)rideOff();say('🚀 Sampan Perak · SP-07',`Kapal j
 function nsPamit(){say('🚀 Sampan Perak · SP-07',`Kembali ke <b>Luna Raya</b>?${NSB.naik?' Para RAKSA ikut pulang ke hanggar mereka di kota.':''}`,[{t:'🌙 Turun ke Luna Raya',p:1,f:nsTurun},{t:'Di sini dulu'}])}
 function nsJelajah(){const T=NSB.tujuan;if(nsPerang())return say('Nakhoda Ratih · Nakhoda Sabit Perak','Kota sedang diserang <b>armada Nox</b>! Para RAKSA berjaga di bawah, dan turet kapal ini membantu dari atas. Kita bersiap menjelajah setelah kota aman.',[{t:'Siap, Nakhoda!',p:1}]);
  if(!NSB.naik)return say('Nakhoda Ratih · Nakhoda Sabit Perak','Selamat datang di <b>Sabit Perak</b>, Kesatria! Sebelum menjelajah ke luar angkasa, para <b>RAKSA</b> dari Luna Raya ikut naik ke kapal ini.<br>Mau kupanggil mereka sekarang?',[{t:'🤖 Panggil para RAKSA!',p:1,f:()=>nrNaik()},{t:'Lihat-lihat dulu'}]);
- say('Nakhoda Ratih · Nakhoda Sabit Perak',T.length?'Kelima RAKSA sudah di biliknya. Pilih tujuan kita!':'Kelima RAKSA sudah di biliknya dan kapal siap. <b>Tujuan penjelajahan</b> sedang disiapkan, jadi untuk sekarang jelajahi dulu geladak dan hanggarnya.',[...T.map((q,i)=>({t:`${q.ic||'✨'} ${q.n}`,p:!i,f:q.f})),{t:'Oke',p:!T.length}])}
+ say('Nakhoda Ratih · Nakhoda Sabit Perak',T.length?'Kelima RAKSA sudah di biliknya. Pilih tujuan kita!':'Kelima RAKSA sudah di biliknya dan kapal siap. Di <b>Pertempuran Galaksi</b>, kapal ini yang membawa mereka ke medan perang. Kamu bisa ikut lewat <b>Meja Rute</b> di Nusantara.',[...T.map((q,i)=>({t:`${q.ic||'✨'} ${q.n}`,p:!i,f:q.f})),{t:'Oke',p:!T.length}])}
 
 /* ---------- film ---------- */
 const NSF={on:null,t:0,kam:-1,akhir:0,tx:''},_nfo=new THREE.Vector3(),_nfs=new THREE.Vector3(),nfH=u=>u*u*(3-2*u),nfA=(a,b,t)=>nfH(Math.max(0,Math.min(1,(t-a)/(b-a))));

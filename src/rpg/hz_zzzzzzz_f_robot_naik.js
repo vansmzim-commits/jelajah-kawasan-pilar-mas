@@ -1,5 +1,5 @@
 /* =====================================================================
-   PARA RAKSA NAIK KE SABIT PERAK v2.99 — sebelum menjelajah, kelima robot besar Luna Raya pindah ke kapal induk.
+   PARA RAKSA NAIK KE SABIT PERAK v2.100 — sebelum menjelajah, kelima robot besar Luna Raya pindah ke kapal induk.
    Yang dipakai robot pajangan Hanggar RAKSA itu sendiri (RKA.pj), jadi rupanya sama dengan yang dimiliki pemain; setelah film mereka berdiri di bilik hanggar kapal (nsBilik) sampai pemain turun.
      nrNaik(f)   putar film (sekali), lalu jalankan f(); kalau RAKSA sudah di kapal, f() langsung jalan
    ===================================================================== */

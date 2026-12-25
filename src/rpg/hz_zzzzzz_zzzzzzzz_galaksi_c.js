@@ -23,6 +23,7 @@ const apGalaksi=()=>!!EB.gx;
 function apHindar(p,arah,jarak,batas=160){let S=null,ts=1e9;
  const uji=(x,y,z,R_)=>{const cx=x-p.x,cy=y-p.y,cz=z-p.z,t=cx*arah.x+cy*arah.y+cz*arah.z,q=cx*cx+cy*cy+cz*cz;if(t<0&&q>R_*R_||t>jarak+R_*.3)return;const px=cx-arah.x*t,py=cy-arah.y*t,pz=cz-arah.z*t,d=Math.hypot(px,py,pz);if(d<R_&&t<ts){ts=t;S={x,y,z,R:R_,px,py,pz,d,di:q<R_*R_}}};
  if(EB.sek)for(const g of EB.sek.P)uji(g.position.x,g.position.y,g.position.z,g.userData.o.r+batas*4);
+ if(EB.pg&&EB.jaga)uji(EB.jaga.p.x,EB.jaga.p.y,EB.jaga.p.z,EB.jaga.r+batas*2);
  if(EB.gx&&GLX.U)uji(GLX.U.position.x,GLX.U.position.y,GLX.U.position.z,GXU.r+batas*2);
  for(const a of EBA.L){if(a.mati)continue;const dx=a.x-p.x,dz=a.z-p.z;if(dx*dx+dz*dz>1700*1700)continue;uji(a.x,a.y,a.z,a.r+batas)}
  if(!S)return arah;let nx=-S.px,ny=-S.py,nz=-S.pz;if(S.d<S.R*.08){nx=0;ny=1;nz=0}const l=Math.hypot(nx,ny,nz)||1,k=S.R*1.12;
@@ -39,7 +40,7 @@ function apTujuan(dt,o){// mengisi arah o; mengembalikan jarak tujuan (untuk laj
  const e=AP.e,p=EB.p,ke=v=>{o.copy(v).sub(p);const d=o.length()||1;o.divideScalar(d);const m=ebMaju(_aw4).dot(o);/* titik di dalam lingkaran belok: menjauh dulu supaya tidak berputar-putar */if(d<EB.v/.42*2.6&&m<.45)AP.lurus=2.4;return d};
  if(AP.lurus>0){AP.lurus-=dt;ebMaju(o);return 0}
  const K=EB.K.filter(k=>k.ambil!==false);if(K.length)return ke(EB.K[0].gerbang?(EB.K[EB.gi]||K[0]).p:K.reduce((a,b)=>b.p.distanceToSquared(p)<a.p.distanceToSquared(p)?b:a).p);
- if(EB.jaga&&!EB.jaga.mati){apKitar(EB.jaga.p,620,o);return 0}
+ if(EB.jaga&&!EB.jaga.mati&&!(EB.pg&&e)){apKitar(EB.jaga.p,EB.pg?EB.jaga.r+700:620,o);return 0}
  if(e&&!(EB.titik&&!e.J.besar&&!e.J.diam&&e.p.distanceTo(p)<2600)){const d=e.p.distanceTo(p),R_=e.r+(e.J.besar?820:e.J.diam?420:700);
   if(EB.inti>=1&&(e.J.besar||e.J.bos)&&d<5600)return ke(e.p);if(d>R_*1.5)return ke(e.p);apKitar(e.p,R_,o);return 0}
  if(EB.titik)return ke(EB.titik);
@@ -205,7 +206,7 @@ function awUI(segera){const t=performance.now();if(!segera&&t<awUt)return;awUt=t
 {const f=gxUI;gxUI=function(){f();if(EB.awak===2)$('ebR').querySelector('span').textContent='RUDAL';if(EB.awak&&GLX.aksi===gxSandar&&EB.awak===2)GLX.aksi=null}}
 addEventListener('keydown',e=>{if(!EB.on||dlgOpen||PANEL||!playing||e.repeat||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;const k={KeyO:'auto',KeyJ:'geladak',KeyB:'robot',KeyT:'ubah',KeyV:'pedang',KeyH:'layar',KeyL:'pangkalan'}[e.code];if(!k)return;e.preventDefault();e.stopImmediatePropagation();if((k==='ubah'||k==='pedang')&&EB.awak!==2||k==='layar'&&EB.awak!==1||k==='geladak'&&EB.awak===2)return;if(k==='robot'&&EB.awak===1&&AW.dekat)return rbNaik(AW.dekat.i);AWT[k]()},true);
 /* ---------- menu pangkalan (v2.98): pulang dari kemudi, geladak, atau robot ---------- */
-const pgTugas=()=>EB.gx?!!GLX.run&&!GLX.run.acara:!!EB.st;
+const pgTugas=()=>EB.gx?!!GLX.run&&!GLX.run.acara:!!EB.st||!!EB.pg;
 function pgKeluar(f,ms=500){if(EB.awak)awLepas();ebNol();gelapkan(()=>{if(!EB.on)return;ebSimpanLanjut();if(EB.gx)gxLepas();ebBersih();EB.on=false;document.body.classList.remove('ebm','gxm');awBersih();pl.visible=true;f()},ms)}
 // Pangkalan Antariksa di Bumi: titik yang sama dengan Batu Teleportnya
 function pgBumi(){SFX.magic();pgKeluar(()=>{const T=TP.find(q=>q.id==='antariksa'),p=pl.position;KI.on=window.__diKapal=false;p.set(T.x,0,T.z+2.4);vy=0;yaw=0;pitch=.25;pl.rotation.y=Math.PI;cam.position.set(p.x,4,p.z+9);if(PET_ON){const o=petObj();if(o)o.g.position.set(p.x+1.6,0,p.z+1)}window.__mpSend&&window.__mpSend(true);rsave(true);toast('🚀 Pangkalan Antariksa','Selamat datang kembali di Bumi')})}

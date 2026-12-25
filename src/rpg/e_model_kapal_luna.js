@@ -227,6 +227,8 @@ function klMenara(R,r,hm){const c=KLNC,Z=KLN.menara,px=(a,d,e,k)=>krKotakP(-a,a,
  R.ta(pelat(6,5,6,1,.7,.7),c.w,[0,70,Z-2]);R.ta(krKotak(4,.8,.2),c.f,[0,70,Z+.9],[-.2,0,0],1,{g:1});R.ta(cylG(.5,1.3,13,10),c.l,[0,78.6,Z-2.6]);[75,78.4,81.4].forEach((y,i)=>{R.ta(pelat(8-i*2.2,.5,.8,.1),c.m,[0,y,Z-2.6]);[-1,1].forEach(s=>R.ta(sphG(.36,7,5),i%2?[.4,1,.6]:[1,.3,.24],[s*(3.9-i*1.1),y+.5,Z-2.6],[0,0,0],1,{g:1}))});R.ta(sphG(.6,8,6),[1,.3,.24],[0,85.4,Z-2.6],[0,0,0],1,{g:1})}
 
 /* ---------- merakit ---------- */
+// bentuk ringkas untuk dilihat dari jauh
+const klnJauhG=kiSekali(()=>ringkas(klnBadanG(),GFX.r?HEMAT?2.6:2:GFX.g?1.2:1.7));
 const klnBadanG=()=>gget('klnBadan'+(GFX.r?'r':''),()=>klBadan(!!GFX.r)),klnM=kiSekali(()=>{const m=kiBahan(2,1.2);m.fog=false;return m});// tanpa kabut: di atas Bulan kapal tetap terlihat dari jauh
 const klnStikerG=kiSekali(()=>{const A=klnA(),B=klnB(),T={p:[],n:[],u:[],i:[]};[1,-1].forEach(s=>{krStiker(T,A,3,klU(155),klU(198),.27,.9,KLNT.kode,s,1.75);krStiker(T,A,3,klU(131.5),klU(146.5),.1,.86,KLNT.lb,s,1.9);krStiker(T,A,3,klU(204.6),klU(211),.1,.9,KLNT.grs,s,2.1);krStiker(T,B,3,klV(115),klV(153),.07,.45,KLNT.nama,s,2.85);krStiker(T,A,2,klU(-208),klU(-182),.08,.96,KLNT.kota,s,1.2);krStiker(T,A,2,klU(100),klU(120),.12,.94,KLNT.kota,s,1.2);krStiker(T,B,3,klV(-32),klV(-20),.12,.34,KLNT.awas,s,3)});return krStikerG(T)});
 const klnStikerM=kiSekali(()=>new THREE.MeshPhongMaterial({fog:false,map:klTulisT(),emissive:0x7d8894,emissiveMap:klTulisT(),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,shininess:20,specular:0x222222}));
