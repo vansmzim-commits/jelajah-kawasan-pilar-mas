@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.82.0 (25 Desember 2026)
+
+- Awak kapal induk dibuat ulang: 17 orang di geladak, 5 di ruang kendali, dan 11 di pelabuhan. Mereka memakai rompi warna sesuai tugas, helm, kacamata, dan radio, lalu bekerja, mengobrol, berjalan, menoleh, dan memberi hormat saat pemain mendekat.
+- Laksamana Bahari, Letnan Arunika, dan Sersan Damar memakai seragam baru yang rinci.
+- Logam lambung dan geladak lebih tajam: sambungan pelat, paku, goresan, dan tepi garis cat tetap jelas dari dekat.
+- Menara kapal punya jendela berbingkai, pintu baja, tangga, pelampung, kipas, dan pipa. Jet tempur, penarik pesawat, dan gerobak rudal dibuat ulang, ditambah truk pemadam, peti, dan pos pemadam.
+- Nama NUSANTARA dan nomor 01 terpasang di lambung dan menara.
+- Awak dan nama kapal tetap terbaca pada malam hari.
+- Awak yang jauh memakai bentuk hemat supaya HP lemah tetap kuat.
+
 ## v2.81.0 (25 Desember 2026)
 
 - Perubahan wujud empat robot kapal induk dibuat ulang. Tidak ada bagian yang membesar atau mengecil lagi.

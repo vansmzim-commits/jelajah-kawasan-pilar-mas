@@ -58,7 +58,7 @@ KIBG.splice(KIBG.length-1,0,()=>{kpRuang()},()=>{const G=KIV.anj=new THREE.Group
   const ti=KIV.titik=tb(new THREE.InstancedMesh(new THREE.OctahedronGeometry(1,0),new THREE.MeshBasicMaterial({color:0xff4a5c,toneMapped:false}),15));ti.count=0;ti.frustumCulled=false;
   // tuas kemudi kiri dan kanan
   KIV.tuas=[1,-1].map(s=>{const m=tb(new THREE.Mesh(gget('kaTuas',()=>{const R=new Rakit();R.ta(cylG(.075,.1,.08,16),0x5d6b78,[0,.03,0]);R.ta(cylG(.03,.04,.3,10),0x11171d,[0,.17,0]);R.ta(pelat(.1,.24,.12,.045),0x16202b,[0,.36,0]);R.ta(cylG(.035,.035,.03,12),0xff4a3a,[0,.49,-.0],[0,0,0],1,{g:1});R.ta(_kaKot(),0x9fe8ff,[0,.42,-.062],[0,0,0],[.05,.02,.01],{g:1});return R.jadi()}),kaBahan()));m.position.set(s*.80,1.3,6.18);m.rotation.order='YXZ';return m});
-  const aw=prOrang([[-4.75,-5.6,-1],[4.75,-1.6,1],[-4.75,2.4,-1],[4.75,2.4,1]].map(([x,z,s],i)=>({look:{shirt:0x1f3f66,pants:0x1b2430,hair:[0x14100d,0x2a1a10][i%2],hat:0x10335f},x:x*1.13,z,y:.06,ry:s*Math.PI/2,s:1,tg:-1.15,kk:0,rompi:[0x1f3f66,0x7a2430][i%2],diri:1})));aw.traverse(q=>q.userData.nc=true);G.add(aw);
+  KIV.awakR=aRegu(G,'ruang',AWDUDUK(),{sapa:0});
   // dua layar kaca lengkung
   const L=KIV.layar=document.createElement('canvas');L.width=HEMAT||GFX.r?768:1280;L.height=L.width/3.2;const T=KIV.layarT=new THREE.CanvasTexture(L);T.generateMipmaps=false;T.minFilter=THREE.LinearFilter;[1,-1].forEach((s,i)=>{const m=tb(kaLayar(T,i*.5,0,i*.5+.5,1,3.3,2.06));m.position.set(s*4.35,2.62,8.55);m.rotation.y=Math.PI+s*.5});
   KIV.pita=tb(kaPita());
@@ -67,7 +67,7 @@ KIBG.splice(KIBG.length-1,0,()=>{kpRuang()},()=>{const G=KIV.anj=new THREE.Group
   const lb=tb(new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.3),new THREE.MeshBasicMaterial({map:cv(512,185,(c,w,h)=>{c.fillStyle='#101c28';c.fillRect(0,0,w,h);c.strokeStyle='#e9b43a';c.lineWidth=5;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#e9b43a';c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?16:38;c.lineTo(82+Math.cos(a)*r,92+Math.sin(a)*r)}c.fill();c.fillStyle='#fff';c.font='900 52px Nunito,Arial,sans-serif';c.textBaseline='middle';c.fillText('NUSANTARA',146,74);c.fillStyle='#8fe4ff';c.font='800 25px Nunito,Arial,sans-serif';c.fillText('BENTENG PENJAGA BUMI',146,124)}),toneMapped:false})));lb.position.set(0,4.35,-9.3);
   const bd=KIV.bidik=kaBidik();scene.add(bd);
   // papan nama di atas pintu menara
-  const s=new THREE.Mesh(new THREE.PlaneGeometry(6.4,1.2),new THREE.MeshBasicMaterial({map:cv(512,96,(c,w,h)=>{c.fillStyle='#0b2340';c.fillRect(0,0,w,h);c.strokeStyle='#ffc93c';c.lineWidth=6;c.strokeRect(5,5,w-10,h-10);c.fillStyle='#fff';c.font='900 50px Nunito,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('PUSAT KENDALI',w/2,h/2+3)}),toneMapped:false}));s.userData.nc=true;s.position.set(KIA.x-8.35,KIB.dk+4.9,KIA.z);s.rotation.y=-Math.PI/2;KI.G.add(s)});
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(6.4,1.2),new THREE.MeshBasicMaterial({map:cv(512,96,(c,w,h)=>{c.fillStyle='#0b2340';c.fillRect(0,0,w,h);c.strokeStyle='#ffc93c';c.lineWidth=6;c.strokeRect(5,5,w-10,h-10);c.fillStyle='#fff';c.font='900 50px Nunito,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('PUSAT KENDALI',w/2,h/2+3)}),toneMapped:false}));s.userData.nc=true;s.position.set(KIA.x-8.2,KIB.dk+5.1,KIA.z);s.rotation.y=-Math.PI/2;KI.G.add(s)});
 
 /* ---------- isi layar ---------- */
 const kaF=(c,b,s)=>c.font=`${b} ${s}px Nunito,Arial,sans-serif`;
@@ -154,7 +154,7 @@ function kiKemudi(){if(!KI.siap||!KI.on||KI.km||KI.gun>=0||ACT||DRIVE||FLY||B||R
 function kiLepasKemudi(){if(!KI.km)return;KI.km=0;const N=KN_;kiNol();kiPetaTutup();N.auto=null;N.tb=N.pr=0;kiNs=null;document.body.classList.remove('kim');N.v=N.p=0;N.w=2;N.rt=kiJam();kiCatat(0);kiMuat(...KIB.muncul,0);pl.visible=true;mpSend(true)}
 {const f=rpgBusyF;rpgBusyF=function(){return f()||!!KI.km}}
 const KIPD={name:'Pusat Kendali',verb:'Masuk ',btn:'KEMUDI',x:1e6,z:0,r:5,ada:()=>KI.on&&!KI.km&&KI.gun<0&&KI.siap,talk:kiKemudi};BNO.push(KIPD);
-{const f=kiTick;kiTick=function(dt,t){f(dt,t);const N=KN_,A=KIV.anj;if(KI.on){const[x,z]=kiDunia(KIB.menara[0]-9.6,KIB.menara[1]);KIPD.x=x;KIPD.z=z}else KIPD.x=1e6;if(!A)return;kiFiturTick(dt);
+{const f=kiTick;kiTick=function(dt,t){f(dt,t);const N=KN_,A=KIV.anj;if(KI.on){const[x,z]=kiDunia(KIB.menara[0]-9.6,KIB.menara[1]);KIPD.x=x;KIPD.z=z}else KIPD.x=1e6;if(!A)return;{const on=!!KI.km||pl.position.distanceTo(KI.G.position)<(GFX.r?0:95),w=KIV.awakR;w.G.visible=on;if(on&&dt){const[a,b]=kiLok(cam.position.x,cam.position.z);w.tick(dt,t,a-KIA.x,b-KIA.z,KI.km?40:90)}}kiFiturTick(dt);
   if(KI.km&&(!kiAda()||B||FLY||DRIVE)){kiLepasKemudi();return}
   A.visible=!!KI.G&&KI.G.visible&&(KI.km>0||cam.position.distanceTo(KI.G.position)<(GFX.r?130:260));const dalam=KI.km===1;KIV.kaca.visible=!dalam;KIV.pita.visible=dalam;KIV.bidik.visible=KI.km>0;if(!A.visible)return;const m=KI.km?N.m||kiMasuk():{f:0,r:0,u:0},q=Math.min(1,dt*6),sg=KI.raid&&!KI.selesai?1:0;
   // warna ruangan: biru biasa, kuning saat otomatis, merah saat siaga
