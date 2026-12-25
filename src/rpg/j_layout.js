@@ -82,6 +82,6 @@ body.inbattle #hud,body.inbattle #mm,body.inbattle .ibtn,body.inbattle #joy,body
  window.goFull=function(fromBtn){const el=document.documentElement;let p=null;
   try{if(inFS()&&fromBtn){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
    p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):(el.webkitRequestFullscreen?el.webkitRequestFullscreen():null)}catch(e){p=Promise.reject(e)}
-  const fail=()=>{if(inFS())return;if(fromBtn||!tipped){tipped=true;toast('Layar penuh diblokir aplikasi','Buka link game di Chrome, lalu pilih Menu dan Layar penuh')}};
+  const fail=()=>{if(inFS()||(window.__app&&__app.app))return;if(fromBtn||!tipped){tipped=true;toast('Layar penuh diblokir aplikasi','Buka link game di Chrome, lalu pilih Menu dan Layar penuh')}};
   if(p&&p.then)p.then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(fail);
   setTimeout(fail,700)}}

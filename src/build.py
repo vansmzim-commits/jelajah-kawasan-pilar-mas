@@ -188,12 +188,16 @@ IKON='''<link rel="icon" href="favicon.ico?v=1" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="ikon-180.png?v=1">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#10335f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pilar Mas">
 '''
-R("<title>Jelajah Kawasan Pilar Mas</title>\n","<title>Jelajah Kawasan Pilar Mas</title>\n"+IKON+"<script>\n"+open(D+'/pembaruan.js').read().replace('@VERSI@',VER)+"</script>\n")
+R("<title>Jelajah Kawasan Pilar Mas</title>\n","<title>Jelajah Kawasan Pilar Mas</title>\n"+IKON+"<script>\n"+open(D+'/pembaruan.js').read().replace('@VERSI@',VER)+open(D+'/aplikasi.js').read()+"</script>\n")
 # v2.19: peta kecil = potret game dari atas (px foto u 163,5..1066,5 dan v 83,5..793,8), disimpan di dalam halaman
 import base64
 _pm=D+'/peta-mini.webp'
 R('@@PETA_MINI@@','data:image/webp;base64,'+base64.b64encode(open(_pm,'rb').read()).decode() if os.path.exists(_pm) else '')
+open(D+'/../game/sw.js','w').write(open(D+'/sw.js').read())  # v2.90: aplikasi HP dan komputer
 open(D+'/../game/versi.json','w').write(json.dumps({'v':VER})+'\n')
 open(D+'/../game/index.html','w').write(src)
 print('ok',len(src))
