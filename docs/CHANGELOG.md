@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.90.2 (25 Desember 2026)
+
+- Ada aplikasi Android sendiri (`pilar-mas.apk`, 0,4 MB) untuk HP yang ikon dari Chrome-nya tidak mau terbuka. Isinya game yang sama, layar penuh, dan ikut diperbarui sendiri.
+- Progres di aplikasi ini terpisah dari Chrome, jadi pemain diminta masuk dengan akunnya.
+
 ## v2.90.1 (25 Desember 2026)
 
 - Tombol Pasang di HP tidak lagi diam saja. Setelah ditekan selalu muncul keterangan: jendela Instal sedang dibuka, sedang dipasang, atau cara lain kalau jendelanya tidak muncul.
