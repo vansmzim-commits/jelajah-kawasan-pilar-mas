@@ -1,5 +1,12 @@
 # Riwayat versi
 
+## v2.93.1 (25 Desember 2026)
+
+- Tangga Desa Awang di Sarang Pawana pindah ke tanah lapang: dulu titik bawahnya di dalam panggung lepas landas sehingga pemain terbenam. Ujung atasnya kini punya tiang, palang, dan lubang tangga, dan tangga talinya beranak tangga rapat.
+- Panggung Tiba bisa dipijak (pemain tidak terbenam sampai betis). Warga di tanah tidak lagi menyahut dari atas Pulau Awang.
+- Layang dan Selam lebih tinggi dari pemain, Si Siput sedikit lebih tinggi. Sarang Si Rukun tidak menembus panggung, telurnya utuh dan lonjong.
+- Batu Teleport Arga tidak lagi putih menyilaukan di mode Ultra, dan papan namanya memudar saat kamera terlalu dekat.
+
 ## v2.93.0 (25 Desember 2026)
 
 - Bangsa baru **Arga**, penunggang naga yang tinggal di **Teluk Seribu Menara**, laguna berisi menara batu kapur. Panduan rancangannya di `docs/ras/arga.md`. Ilhamnya genre film petualangan suku alam penunggang naga, tetapi semua nama, rupa, dan ceritanya orisinal.

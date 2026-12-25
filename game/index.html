@@ -15,7 +15,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.93.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.93.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -392,7 +392,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.93.0 · Bangsa Arga penunggang naga</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.93.1 · Bangsa Arga penunggang naga</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
