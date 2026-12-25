@@ -25,7 +25,7 @@ Pelajaran bab ini: **Langit dan laut, satu lagu.** Cara kita boleh berbeda, teta
 | ic | 🐉 |
 | sambut | Laguna menara batu tempat bangsa Arga terbang dan menyelam bersama naganya |
 | tamat | Telur Senandung menetas, dua suku bernyanyi lagi |
-| id model | `arga` di `e_model_ras.js`, tinggi `RASH.arga = 2.0` |
+| id model | `arga` di `e_model_ras.js`, tinggi `RASH.arga = 2.9` |
 
 ## 1. Kenapa ras ini akan disukai pemain (hasil riset)
 
@@ -56,13 +56,13 @@ Keputusan rancangan dari riset itu:
 
 ### Dua suku, satu bangsa
 
-Bentuk dasar badannya sama, tetapi hidup di tempat berbeda membuat rupa mereka berbeda:
+**Ukuran dan bentuk badan kedua suku sama persis**: tinggi dan ramping (bagian 3). Yang berbeda hanya hiasan, warna, dan naganya:
 
 | | **Suku Pawana** (langit) | **Suku Ranu** (laut) |
 |---|---|---|
 | Tempat | puncak menara batu, sarang di tebing | rumah panggung di tepi laguna, gua laut |
 | Naga | Sembrani (naga langit berbulu) | Bahari (naga laut bersirip) |
-| Badan | ramping, lengan panjang, ringan | lebih kekar, dada lebar, jari berselaput |
+| Badan | sama: tinggi ramping, sekitar 2,9 m | sama: tinggi ramping, sekitar 2,9 m, jari berselaput tipis |
 | Ciri | jambul bulu dari ubun-ubun sampai punggung | sirip tipis di lengan bawah dan betis |
 | Kulit | cokelat tembaga dengan bintik emas | hijau zaitun ke abu laut, berkilap mutiara |
 | Hiasan wajah | lukisan putih motif **parang** (garis miring seperti angin) | lukisan putih motif **kawung** (bulatan seperti riak) |
@@ -92,7 +92,9 @@ Tiga ragam warna (`v` 0, 1, 2) seperti bangsa lain: **0** tembaga dan emas (Pawa
 
 Aturan repo: tiap bangsa dikenali dari bentuk badannya, bukan hanya warnanya. Arga harus beda dari Segara (manusia ikan bersirip mahkota), Tirta (duyung berekor), dan Alayang (bangsa awan Venus).
 
-- **Tinggi sekitar 2 m**, tegak seperti manusia, tidak berekor.
+- **Tinggi dan ramping, sekitar 2,9 m**, jauh lebih tinggi dari manusia (pemain dan warga Pilar Mas hanya setinggi pinggang sampai dada mereka). Ini pilihan Irpan, mengikuti kesan poster film yang ia suka.
+- **Proporsi panjang**: leher jenjang, bahu sempit, pinggang kecil, lengan dan kaki panjang dengan jari panjang. Gerakannya ringan dan lentur seperti penari.
+- Tegak seperti manusia dan **tidak berekor**. Ukuran dan proporsi ini **sama untuk Suku Pawana dan Suku Ranu**.
 - **Dua tanduk pendek** melengkung ke belakang dari pelipis, berwarna emas tua. Ini ciri yang dipakai kedua suku dan paling terlihat dari jauh.
 - **Telinga kecil membulat** yang tertutup bulu halus (Pawana) atau sirip kecil (Ranu). **Bukan telinga besar dan runcing.**
 - **Mata kuning ambar** dengan pupil bulat.
@@ -136,6 +138,7 @@ Aturan repo: tiap bangsa dikenali dari bentuk badannya, bukan hanya warnanya. Ar
 Supaya orisinal dan tidak meniru film *Avatar* atau waralaba lain:
 
 - **Tidak ada kulit biru, tidak ada garis belang di kulit, tidak ada telinga besar runcing, tidak ada ekor**, dan rambut tidak dikepang panjang.
+- Yang diambil dari kesan poster hanyalah **tubuh tinggi ramping**. Warna kulit, wajah, telinga, tanduk, rambut, dan pola tetap milik Arga sendiri.
 - **Tidak ada ikatan saraf lewat rambut atau ekor** dengan hewan atau pohon.
 - **Tidak ada gunung yang melayang.** Menara batu Arga berdiri di atas air, seperti karst sungguhan.
 - **Naga tidak dijinakkan dengan cara ditaklukkan atau dilawan.** Naga yang menetas memilih penunggangnya.
@@ -171,7 +174,7 @@ Mengikuti pola warga utama di tiap rumah (anak, pemimpin, pemandu kegiatan, warg
 
 ### Pemimpin Pawana: Ratu Kemuning
 
-- `k:'kemuning'`, pemimpin Suku Pawana, skala sekitar 1,2.
+- `k:'kemuning'`, pemimpin Suku Pawana, skala sekitar 1,1 (setinggi 3,2 m).
 - **Tampilan:** sanggul tinggi berhias bulu putih, jubah bulu hitam berujung putih, tanduk emas paling panjang di Sarang Pawana. Menunggang Sembrani tua bernama **Si Mega**.
 - **Watak:** tegas, cepat memutuskan, sangat bangga. Diam-diam merindukan adiknya.
 - **Rahasia:** ia **kakak kandung Ki Sangga Riak**, pemimpin Suku Ranu. Empat puluh tahun lalu mereka bertengkar di Batu Sumpah, dan sejak itu tidak pernah bicara.
@@ -179,14 +182,14 @@ Mengikuti pola warga utama di tiap rumah (anak, pemimpin, pemandu kegiatan, warg
 
 ### Pemimpin Ranu: Ki Sangga Riak
 
-- `k:'sangga'`, pemimpin Suku Ranu, skala sekitar 1,2.
-- **Tampilan:** badan kekar, janggut putih pendek, kalung mutiara besar, tongkat dari tulang ikan. Menunggang Bahari tua bernama **Nini Mutiara**, yang sungutnya sudah memutih.
+- `k:'sangga'`, pemimpin Suku Ranu, skala sekitar 1,1 (setinggi 3,2 m).
+- **Tampilan:** tinggi ramping seperti kakaknya, agak bungkuk karena tua, janggut putih pendek, kalung mutiara besar, tongkat dari tulang ikan. Menunggang Bahari tua bernama **Nini Mutiara**, yang sungutnya sudah memutih.
 - **Watak:** sabar, pendiam, suka memancing sambil bercerita. Kalau sudah memutuskan, sangat keras kepala.
 - **Kalimat contoh:** "Ombak tidak pernah terburu-buru, tetapi ia selalu sampai ke pantai. Kakakku tidak pernah mengerti itu."
 
 ### Layang, anak Pawana
 
-- `k:'layang'`, putri Ratu Kemuning, skala sekitar 0,75.
+- `k:'layang'`, putri Ratu Kemuning, skala sekitar 0,65 (setinggi 1,9 m, sudah lebih tinggi dari orang dewasa Pilar Mas).
 - **Tampilan:** jambul bulu yang masih pendek, selendang layang merah, lukisan parang di pipi yang sering belepotan.
 - **Naga:** **Kilap**, Sembrani muda yang baru bisa terbang jauh.
 - **Watak:** berani, tidak sabar, suka pamer. Ia yakin Suku Ranu malas dan penakut.
@@ -195,7 +198,7 @@ Mengikuti pola warga utama di tiap rumah (anak, pemimpin, pemandu kegiatan, warg
 
 ### Selam, anak Ranu
 
-- `k:'selam'`, putra Ki Sangga Riak, skala sekitar 0,75.
+- `k:'selam'`, putra Ki Sangga Riak, skala sekitar 0,65 (setinggi 1,9 m).
 - **Tampilan:** rambut disanggul kecil dengan tusuk tulang ikan, sirip lengan tipis, lukisan kawung di dahi, selalu membawa jaring kecil untuk memungut sampah.
 - **Naga:** **Gelembung**, anak Bahari yang gemuk, lambat, dan suka meniup gelembung di air.
 - **Watak:** tenang, teliti, banyak bertanya, tidak suka terburu-buru. Ia yakin Suku Pawana sombong.
@@ -381,11 +384,12 @@ Seperti rumah lain, cerita ini diberi catatan bahwa Arga, Sembrani, Bahari, dan 
 
 ```js
 // e_model_ras.js
-RASH.arga = 2.0;             // anak 0.75, pemimpin skala 1.2
+RASH.arga = 2.9;             // tinggi ramping; anak 0.65, pemimpin skala 1.1
 RASM.arga = (b,g,v)=>{...}   // dua tanduk pendek, telinga kecil membulat, sanggul, bercak sisik berpendar
 // suku lewat pilihan tambahan: rasBuat('arga',{v, suku:'pawana'|'ranu'})
 //   pawana: jambul bulu, lengan panjang, selendang layang
-//   ranu:   sirip lengan dan betis, badan kekar, jari berselaput
+//   ranu:   sirip lengan dan betis, jari berselaput (ukuran badan sama dengan pawana)
+//   proporsi: leher, lengan, dan kaki dipanjangkan, bahu dan pinggang dirampingkan
 
 // model naga baru, misalnya e_model_naga_arga.js
 // sembrani: badan ular, sayap berbulu, paruh dan tanduk mahkota, ekor kipas bulu
@@ -412,6 +416,7 @@ const ARGA = wlDaftar({
 - **Menunggang naga:** Sembrani bisa memakai gerak terbang yang sudah ada (`hz_zterbang.js` milik naga GM, atau `rkTerbang` dengan `tunggang`). Bahari perlu gerak baru di permukaan air (mirip perahu di `hz_zzzz_perahu.js`) dan saat menyelam.
 - **Simpanan:** `RS.rs.p.arga = {v, a, c}` seperti wilayah lain. Si Rukun (tumbuh, makan, siulan) dan Buku Naga perlu simpanan sendiri, dan kuncinya harus ditambahkan ke `KS` di `akun.js` dan `KUNCI` di `akun-server/periksa.js` bila ikut akun.
 - Aturan daftar yang hanya boleh ditambah di akhir (`EQ`, `COS`, `PETS`, `MOBIL`, `KISAH`, `PTBAB`) tetap berlaku. Si Rukun sebagai pet atau tunggangan ditambahkan di akhir daftar.
+- **Ukuran:** karena Arga setinggi 2,9 m, pintu rumah, jembatan tali, dan pelana di Teluk dibuat untuk ukuran mereka. Kamera percakapan perlu dicek supaya wajah warga dewasa tetap terlihat saat bicara dengan pemain.
 - **Hemat:** kawanan naga di langit, lamun, dan ikan memakai InstancedMesh dan dikurangi di mode Ringan dan `HEMAT`. Naga yang jauh cukup berupa siluet sederhana.
 
 ## 12. Hal yang perlu diputuskan Irpan
