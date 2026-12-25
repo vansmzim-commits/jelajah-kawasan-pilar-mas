@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.87.1 (25 Desember 2026)
+
+- Cincin emas dari jurus Pusaran VANGUARD tidak lagi tertinggal di langit setelah serangan selesai.
+- Bola api, cincin ledakan, dan bekas hangus juga tidak lagi membeku kalau robot kapal induk menembak saat tidak ada serangan.
+
 ## v2.87.0 (25 Desember 2026)
 
 - Kapal induk Nusantara punya gudang pesawat di dalam lambungnya. Badan robot SATRIA sekarang disimpan di sana, bukan lagi berdiri di geladak.
