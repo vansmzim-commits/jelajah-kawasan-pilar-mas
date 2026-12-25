@@ -40,10 +40,10 @@ function argCorakTungkai(R,v,c,y0,y1,rr,dz=0,sisi=1){const n=Math.max(3,Math.rou
 function argBadan(b,g,v,o={}){const sk=o.sk||rasPil(ARGW.kulit,v),C=o.corak!==undefined?o.corak:rasPil(ARGW.corak,v),kn=o.kain||rasPil(ARGW.kain,v),tp=o.tepi||0xe0a526,K='arga'+(o.k||'')+v,cv=o.cv!==undefined?o.cv:v,M=argM();
  // badan ramping dan atletis: panggul, pinggang kecil, dada, bahu, leher jenjang
  const lk=!!o.lk,bw=lk?1.13:1;
- kul(b,K,.026,M,S=>{S.el(0,1.5,0,.17,.12,.12,sk,{k:.08}).el(0,1.72,0,.125*(lk?1.06:1),.14,.095,sk,{k:.09}).el(0,1.97,lk?-.005:.01,.185*bw,lk?.2:.19,lk?.112:.125,sk,{k:.1}).el(.19*bw,2.13,-.005,.085*bw,.065,.08,sk,{m:1,k:.07}).el(.075,lk?2.0:1.98,lk?.045:.08,lk?.085:.07,lk?.05:.06,lk?.04:.05,sk,{m:1,k:lk?.09:.05}).el(0,1.66,.07,.07,.1,.04,sk,{k:.05}).ka([0,2.12,0],[0,2.33,.025],.072*(lk?1.1:1),.06,sk,{k:.06});
+ kul(b,K,.026,M,S=>{S.el(0,1.5,0,.17,.12,.12,sk,{k:.08}).el(0,1.72,0,.125*(lk?1.06:1),.14,.095,sk,{k:.09}).el(0,1.97,lk?-.005:.01,.185*bw,lk?.2:.19,lk?.112:.125,sk,{k:.1}).el(.19*bw,2.13,-.005,.085*bw,.065,.08,sk,{m:1,k:.07}).el(.235*bw,2.105,-.005,.068*bw,.072,.074,sk,{m:1,k:.06}).el(.105*bw,2.2,-.02,.1*bw,.042,.06,sk,{m:1,k:.07,rot:[0,0,-.38]}).el(.075,lk?2.0:1.98,lk?.045:.08,lk?.085:.07,lk?.05:.06,lk?.04:.05,sk,{m:1,k:lk?.09:.05}).el(0,1.66,.07,.07,.1,.04,sk,{k:.05}).ka([0,2.12,0],[0,2.33,.025],.072*(lk?1.1:1),.06,sk,{k:.06});
   
   // tulang selangka, otot belikat, garis perut, dan lekuk pinggang supaya badan tidak polos
-  S.el(.09*bw,2.12,.085,.075,.012,.014,gelap(sk,.92),{m:1,k:.02,rot:[0,0,-.15]}).el(.1*bw,2.02,-.11,.07,.08,.035,sk,{m:1,k:.04});
+  S.el(.1*bw,2.125,.08,.08,.011,.014,gelap(sk,.97),{m:1,k:.035,rot:[0,0,-.12]}).el(.1*bw,2.02,-.11,.07,.08,.035,sk,{m:1,k:.04});
   S.cat=(x,y,z,c)=>{let k=campur(c,hexC(gelap(sk,.78)),halus(.02,-.06,z)*.35*halus(1.75,2.05,y));k=campur(k,hexC(gelap(sk,.7)),halus(.012,0,Math.abs(x))*halus(1.62,1.68,y)*halus(1.95,1.88,y)*halus(.04,.09,z)*.5);
    k=campur(k,hexC(terang(sk,.12)),halus(.04,.11,z)*halus(1.9,2.02,y)*.4);if(lk)k=campur(k,hexC(gelap(sk,.72)),halus(.014,0,Math.abs(y-1.925+Math.abs(x)*.12))*halus(.03,.05,Math.abs(x))*halus(.14,.11,Math.abs(x))*halus(.05,.09,z)*.6);k=campur(k,hexC(gelap(sk,.82)),halus(-.02,-.1,z)*.25);return[...k,0]}});
  // corak badan
@@ -52,9 +52,15 @@ function argBadan(b,g,v,o={}){const sk=o.sk||rasPil(ARGW.kulit,v),C=o.corak!==un
  // kepala: wajah lonjong, tulang pipi, hidung, dagu
  const kp=grup(b,0,2.3,.03);kul(kp,K+'-h',.017,M,S=>{S.el(0,.16,-.01,.12,.15,.135,sk,{k:.05}).el(0,.06,.07,.088*(lk?1.08:1),.085,.075,sk,{k:.04}).el(.045,.168,.118,.035,.012,.016,sk,{m:1,k:.02,rot:[0,0,.12]}).el(.014,.098,.15,.011,.009,.01,sk,{m:1,k:.01}).el(.05,.14,.118,.022,.016,.01,gelap(sk,.86),{m:1,k:.015,neg:1}).el(.07,.1,.07,.04,.035,.035,sk,{m:1,k:.03}).el(0,.115,.135,.017,.04,.024,sk,{k:.02}).el(0,.0,.1,.038,.028,.03,sk,{k:.03}).el(.118,.13,-.02,.02,.04,.03,sk,{m:1,k:.02});
   S.cat=(x,y,z,c)=>{let k=campur(c,hexC(terang(sk,.12)),halus(.05,.13,z)*.35);k=campur(k,hexC(0x1f6a4a),halus(.06,.02,Math.abs(Math.abs(x)-.065)+Math.abs(y-.1))*halus(.08,.12,z)*.18);k=campur(k,hexC(gelap(sk,.8)),halus(.02,.005,Math.abs(y-.145))*halus(.03,.06,Math.abs(x))*halus(.07,.1,Math.abs(x))*.0);return[...k,0]}});
- ker(kp,K+'-hk',argM({sh:90}),R=>{mata(R,.048,.135,.11,.028,o.mata||0xe8a52a,{ry:.32,lid:sk,buka:.9,ty:1.05,putih:0xf6f0e4});{const lc=gelap(sk,.66);R.ta(sphG(1,18,10),lc,[0,.047,.141],[-.25,0,0],[.027,.0075,.013]);R.ta(sphG(1,18,10),terang(lc,.08),[0,.035,.138],[.2,0,0],[.023,.009,.013]);R.ta(sphG(1,14,6),0x1a0a08,[0,.042,.149],[0,0,0],[.025,.0016,.004]);[-1,1].forEach(s_=>R.ta(sphG(.0045,8,6),gelap(sk,.55),[s_*.026,.045,.139]))}
+ ker(kp,K+'-hk',argM({sh:90}),R=>{mata(R,.048,.136,.108,.025,o.mata||0xe8a52a,{ry:.32,ty:1.0,putih:0xf2ece0});
+  // kelopak atas menutup sepertiga bola mata dan kelopak bawah tipis, supaya mata tidak melotot
+  [-1,1].forEach(s=>{R.ta(gget('agkl',()=>new THREE.SphereGeometry(1,22,10,0,Math.PI*2,0,1.15)),gelap(sk,.93),[s*.048,.136,.108],[.07,s*.32,0],[.0268,.0268,.0192]);R.ta(gget('agkb',()=>new THREE.SphereGeometry(1,22,6,0,Math.PI*2,Math.PI-.75,.75)),gelap(sk,.9),[s*.048,.136,.108],[-.1,s*.32,0],[.026,.026,.0166])});
+  // bulu mata atas tipis di tepi kelopak
+  [-1,1].forEach(s=>R.ta(tabung([[s*.029,.1405,.1155,.0018],[s*.051,.1445,.1245,.0026],[s*.07,.1408,.1135,.0016]],10,5),0x14100c));
+  // bibir tertutup, sudutnya sedikit naik: raut ramah
+  {const lc=gelap(sk,.7);R.ta(sphG(1,18,10),lc,[0,.047,.141],[-.25,0,0],[.026,.0068,.012]);R.ta(sphG(1,18,10),terang(lc,.1),[0,.035,.138],[.2,0,0],[.022,.0085,.012]);R.ta(tabung([[-.027,.0465,.138,.0011],[-.014,.0425,.146,.0015],[0,.0418,.149,.0016],[.014,.0425,.146,.0015],[.027,.0465,.138,.0011]],12,5),0x1a0a08);[-1,1].forEach(s_=>R.ta(sphG(.004,8,6),gelap(sk,.6),[s_*.028,.047,.137]))}
   // alis tipis
-  [-1,1].forEach(s=>{R.ta(tabung([[s*.022,.169,.127,.0045],[s*.05,.177,.122,.0055],[s*.075,.172,.108,.0035]],12,6),0x1a120c)});
+  [-1,1].forEach(s=>{R.ta(tabung([[s*.018,.171,.136,.0042],[s*.034,.176,.139,.0052],[s*.052,.178,.136,.005],[s*.068,.175,.134,.0038],[s*.08,.169,.118,.0026]],16,6),0x1a120c)});
   // telinga kecil membulat berbulu halus
   [-1,1].forEach(s=>{R.ta(sphG(1,12,8),gelap(sk,.9),[s*.128,.135,-.015],[0,s*.25,0],[.012,.04,.03]);R.ta(sphG(1,10,7),0xe8d8c0,[s*.132,.15,-.02],[0,s*.25,0],[.008,.025,.02])});
   // dua tanduk pendek melengkung ke belakang
@@ -82,7 +88,7 @@ function argBadan(b,g,v,o={}){const sk=o.sk||rasPil(ARGW.kulit,v),C=o.corak!==un
   else{const P=[[-.2,2.16,.02],[-.12,2.06,.125],[0,1.88,.15],[.12,1.7,.13],[.17,1.58,.06]],Q=[[.17,1.58,.06],[.16,1.62,-.1],[.02,1.86,-.15],[-.12,2.04,-.12],[-.2,2.16,.02]];[P,Q].forEach(L=>{R.ta(tabung(L.map(q=>[...q,.016]),20,6),argKain(0x5a3a20,tp));L.forEach((q,i)=>i&&R.ta(sphG(.014,8,6),[0xe0a526,0xf4ecd8][i%2],[q[0],q[1],q[2]+(q[2]>0?.012:-.012)]))})}
  });
  // lengan panjang, tangan berjari
- const tg=rasDua(b,K+'-t',.26*bw,2.12,0,.017,M,(S,s)=>S.el(s*-.01,-.04,0,.07*(lk?1.15:1),.1,.068,sk,{k:.05}).ra([[0,0,0,.054*(lk?1.12:1)],[s*.03,-.4,0,.042],[s*.025,-.76,.07,.033]],sk,{k:.03}).el(s*.025,-.83,.095,.03,.058,.045,sk,{k:.02}).el(s*.03,-.4,-.02,.036,.034,.032,sk,{k:.02}).el(s*.026,-.74,.07,.032,.028,.03,sk,{k:.02}).el(s*.012,-.17,.022,.042*(lk?1.15:1),.11,.044,sk,{k:.03}).el(s*.028,-.52,.03,.04,.1,.036,sk,{k:.03}));
+ const tg=rasDua(b,K+'-t',.26*bw,2.12,0,.017,M,(S,s)=>S.el(s*-.006,-.075,0,.062*(lk?1.15:1),.1,.062,sk,{k:.06}).ra([[0,0,0,.054*(lk?1.12:1)],[s*.03,-.4,0,.042],[s*.025,-.76,.07,.033]],sk,{k:.03}).el(s*.025,-.83,.095,.03,.058,.045,sk,{k:.02}).el(s*.03,-.4,-.02,.036,.034,.032,sk,{k:.02}).el(s*.026,-.74,.07,.032,.028,.03,sk,{k:.02}).el(s*.012,-.17,.022,.042*(lk?1.15:1),.11,.044,sk,{k:.03}).el(s*.028,-.52,.03,.04,.1,.036,sk,{k:.03}));
  tg.forEach((q,i)=>{const s=i?1:-1;ker(q,K+'-tk'+s,argM({sh:80}),R=>{for(let f=0;f<4;f++)R.ta(tabung([[s*(.01+f*.012-.018),-.85,.1+f*.004,.0075],[s*(.008+f*.013-.02),-.91,.12,.006],[s*(.006+f*.013-.022),-.95,.115,.0045]],6,5),sk);R.ta(tabung([[s*-.015,-.82,.11,.008],[s*-.03,-.86,.13,.006],[s*-.035,-.89,.135,.004]],6,5),sk);
   R.ta(TRS(1,.12,6,18),tp,[s*.025,-.72,.07],[Math.PI/2+.2,0,0],[.04,.04,.05]);R.ta(TRS(1,.1,6,18),0x6a4a2a,[s*.03,-.2,0],[Math.PI/2,0,0],[.05,.05,.06]);argCorakTungkai(R,cv,C,-.05,-.36,y=>.052-(y+.05)*-.03,0,s);argCorakTungkai(R,cv,C,-.44,-.68,y=>.04-(y+.44)*-.02,.045,s)})});
  // kaki panjang, telapak tanpa alas
@@ -146,22 +152,27 @@ function argSembrani(v=0,o={}){const lt=!!o.lite,G=new THREE.Group(),b=new THREE
  ker(b,K+'-d',rasK({dua:1,sh:20}),R=>{const C_=new THREE.CatmullRomCurve3([[0,3.42,3.3],[0,3.2,2.85],[0,2.75,2.35],[0,2.25,1.55],[0,1.95,.6],[0,1.85,-.3],[0,1.78,-1.3],[0,1.66,-2.4],[0,1.52,-3.6],[0,1.5,-4.8]].map(q=>new THREE.Vector3(...q))),W=[.2,.25,.32,.44,.54,.54,.44,.32,.21,.13];
   for(let i=0;i<(lt?0:34);i++){const u=i/33,p_=C_.getPoint(u),r=W[Math.min(9,Math.floor(u*9))],L=.18+.22*Math.sin(u*Math.PI);if(u>.32&&u<.46)continue;R.ta(bulu(L,.07,.04),warnaBulu(mk,0xf0c040,L),[0,p_.y+r*.92,p_.z],[-.5-u*.5,0,0])}});
  // kepala, paruh panjang, dan tanduk mahkota (balung)
- const kp=grup(b,0,3.5,3.45);kp.scale.setScalar(1.2);ker(kp,K+'-h',rasL({sh:70}),R=>{const sis=(x,y,z)=>{const q=Math.sin(z*40+x*40)*Math.sin(z*40-x*40);return[...hexC(q>.5?terang(bl,.3):bl),0]};R.ta(sphG(1,22,16),sis,[0,.05,0],[0,0,0],[.26,.25,.34]);
-  // moncong naga bersisik dengan rahang bawah, lubang hidung, dan gigi kecil
-  R.ta(tabung([[0,.04,.18,.17],[0,.02,.5,.13],[0,-.02,.8,.095],[0,-.04,.98,.06]],22,14),sis);R.ta(tabung([[0,-.1,.15,.13],[0,-.15,.5,.09],[0,-.16,.82,.05]],18,12),(x,y,z)=>[...hexC(y<-.18?pt:bl),0]);
-  [-1,1].forEach(s=>{R.ta(sphG(1,8,6),0x101010,[s*.045,.04,1.0],[0,0,0],[.016,.012,.02]);for(let i=0;i<6;i++)R.ta(coneG(.012,.04,5),0xf4efe6,[s*(.07-i*.006),-.08,.4+i*.09],[Math.PI,0,0]);
-   R.ta(tabung([[s*.16,.18,-.05,.035],[s*.22,.28,-.25,.025],[s*.24,.32,-.45,.012]],10,6),(x,y,z)=>[...campur(hexC(0x6a4a2a),hexC(0xf0d890),halus(-.05,-.4,z)),0])});
+ const kp=grup(b,0,3.5,3.45);kp.scale.setScalar(1.2);
+  // kepala satu bentuk: tengkorak, tulang alis, pipi, moncong yang menyempit, dan rahang bawah menyatu tanpa sambungan
+  kul(kp,K+'-hs',lt?.06:.026,kulit({pola:'sisik',sk:9,tb:.02,ku:.4,sh:60,sp:0x3a3a3a,rim:.35}),S=>{S.el(0,.06,-.03,.22,.21,.28,bl,{k:.1}).ka([0,.07,.12],[0,-.005,.93],.15,.07,bl,{k:.12}).el(0,.13,.42,.075,.06,.34,bl,{k:.08}).el(.13,.16,.1,.07,.045,.13,bl,{m:1,k:.06}).el(.14,-.02,.08,.1,.1,.14,bl,{m:1,k:.08}).ka([0,-.1,.02],[0,-.14,.82],.12,.045,bl,{k:.07}).el(.03,.035,.93,.016,.012,.02,bl,{m:1,k:.012,neg:1});
+   S.cat=(x,y,z,c)=>{const q=Math.sin(z*34+x*34)*Math.sin(z*34-x*34);let k=hexC(q>.5?terang(bl,.28):bl);k=campur(k,hexC(pt),halus(-.1,-.16,y)*halus(.05,.15,z)*.85);k=campur(k,hexC(0x0c0c0c),halus(.022,.01,Math.hypot(Math.abs(x)-.03,y-.035,(z-.93)*.7))*.9);return[...k,0]}});
+  ker(kp,K+'-h',rasL({sh:70}),R=>{
+   // garis mulut di sisi moncong dan gigi kecil yang mengintip di bawahnya
+   [-1,1].forEach(s=>{R.ta(tabung([[s*.105,-.045,.24,.007],[s*.094,-.062,.42,.006],[s*.074,-.066,.66,.005],[s*.058,-.05,.88,.004]],14,5),0x16100c);for(let i=0;i<5;i++)R.ta(coneG(.009,.03,5),0xf4efe6,[s*(.094-i*.009),-.072,.34+i*.11],[Math.PI,0,0]);
+    R.ta(tabung([[s*.16,.18,-.05,.035],[s*.22,.28,-.25,.025],[s*.24,.32,-.45,.012]],10,6),(x,y,z)=>[...campur(hexC(0x6a4a2a),hexC(0xf0d890),halus(-.05,-.4,z)),0])});
   // mahkota tanduk (balung) di atas moncong, ciri Sembrani
   R.ta(tabung([[0,.22,.1,.1],[0,.22,.4,.08],[0,.16,.7,.04]],14,10),(x,y,z)=>[...campur(hexC(0xf0e0a8),hexC(0xe0a526),halus(.1,.6,z)),0]);
   R.ta(sphG(1,16,12),(x,y,z)=>[...campur(hexC(mk),hexC(0xf0c040),halus(-.2,.25,z)),.05],[0,.3,.2],[-.2,0,0],[.1,.12,.38]);
-  mata(R,.17,.1,.12,.07,0xe8a020,{ry:.9,lid:bl,buka:.8,ty:1,putih:0x2a1a10});[-1,1].forEach(s=>{for(let i=0;i<4;i++)R.ta(cylG(.006,.002,.07,4),0x101010,[s*.2,.17,.13+i*.025],[-.6,0,s*.5])});
+  mata(R,.165,.1,.13,.07,0xe8a020,{ry:.9,lid:bl,buka:.62,ty:1,putih:0x2a1a10});[-1,1].forEach(s=>{for(let i=0;i<4;i++)R.ta(cylG(.006,.002,.07,4),0x101010,[s*.2,.17,.13+i*.025],[-.6,0,s*.5])});
   // jambul bulu kecil di tengkuk
   for(let i=0;i<5;i++)R.ta(bulu(.35,.05,.2),warnaBulu(bl,pt,.35),[0,.2,-.15-i*.06],[-2.4+i*.12,0,0])});
  // sayap: tulang lengan dan bulu terbang berlapis, ujungnya putih
  const sy=[-1,1].map(s=>{const q=grup(b,s*.42,2.15,.8);q.scale.setScalar(1.25);ker(q,K+'-s'+s,rasK({dua:1,sh:20}),R=>{R.ta(tabung([[0,0,0,.14],[s*1.4,.25,-.2,.1],[s*3,.4,-.1,.07],[s*4.6,.3,-.5,.04]],14,8),bl);
+    // sendi siku, pergelangan, dan ujung tulang sayap membulat, supaya tidak tampak seperti pipa terpotong saat menekuk
+    [[1.4,.25,-.2,.112],[3,.4,-.1,.082],[4.6,.3,-.5,.046]].forEach(([x,y,z,r])=>R.ta(sphG(1,12,10),bl,[s*x,y,z],[0,0,0],[r,r,r]));
    for(let i=0,N=lt?12:24;i<N;i++){const u=i/(N-1),x=s*(4.6-u*4.3),z=-.5+u*.35-(1-u)*.2,L=2.1+1.4*Math.sin(u*Math.PI*.8+.4)-(u>.8?.8:0);R.ta(bulu(L,lt?.7:.5,.05),warnaBulu(bl,pt,L),[x,.28-.05*u,z],[-Math.PI/2+.05,0,-s*(.75-u*.8)],[1,1,1])}
-   for(let i=0,N=lt?6:14;i<N;i++){const u=i/(N-1),x=s*(4.2-u*3.9);R.ta(bulu(1.2,.3,.03),warnaBulu(bl,0x4a4a52,1.2),[x,.36,-.08],[-Math.PI/2+.1,0,-s*(.35-u*.4)])}
-   for(let i=0,N=lt?0:10;i<N;i++){const u=i/9,x=s*(3.6-u*3.3);R.ta(bulu(.6,.16,.02),warnaBulu(bl,0x2c2c34,.6),[x,.43,.08],[-Math.PI/2+.15,0,-s*.1])}});return q});
+   for(let i=0,N=lt?6:14;i<N;i++){const u=i/(N-1),x=s*(4.2-u*3.9);R.ta(bulu(1.2,.3,.03),warnaBulu(bl,0x4a4a52,1.2),[x,.36,-.08],[-Math.PI/2+.1,0,-s*(.75-(4.6-Math.abs(x))/4.3*.8)])}
+   for(let i=0,N=lt?0:10;i<N;i++){const u=i/9,x=s*(3.6-u*3.3);R.ta(bulu(.6,.16,.02),warnaBulu(bl,0x2c2c34,.6),[x,.43,.08],[-Math.PI/2+.15,0,-s*(.75-(4.6-Math.abs(x))/4.3*.8)])}});return q});
  // ekor kipas bulu panjang
  ker(b,K+'-e',rasK({dua:1,sh:20}),R=>{for(let i=0;i<9;i++){const a=(i-4)*.17,L=2.2-Math.abs(i-4)*.12;R.ta(bulu(L,.22,.03),(x,y)=>{const u=y/L;return[...hexC(u>.55&&u<.72?bl:pt),0]},[Math.sin(a)*.25,1.9,-6.7],[-Math.PI/2+.25,0,a])}});
  // kaki belakang bercakar

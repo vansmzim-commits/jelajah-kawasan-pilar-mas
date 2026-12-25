@@ -34,7 +34,7 @@ float kl=max(0.,uL.z-p.y);if(kl>0.){float fk=uL.y+(p.z>uB.z?0.:3.1416)+(p.x>0.?3
  sayap:{a:'aS',u:{uS:4,uW:4,uV:4,uR:2},g:`void lentur(inout vec3 p,inout vec3 n){float s=aS.x,lg=step(5.,aS.y),b=max(0.,-(p.z+.11+.128*s));p.x*=uS.x;n.x*=uS.x;
 float e=smoothstep(uS.y-.4,uS.y+.4,s),w=smoothstep(uS.z-.4,uS.z+.4,s),a0=uW.x,a1=a0+uW.y,a2=a1+uW.z,l0=min(s,uS.y),l1=clamp(s-uS.y,0.,uS.z-uS.y),l2=max(s-uS.z,0.),b1=uV.x,b2=uV.x+uV.y;
 vec3 r=vec3(cos(a0),0.,-sin(a0))*l0+vec3(cos(a1)*cos(b1),sin(b1),-sin(a1)*cos(b1))*l1+vec3(cos(a2)*cos(b2),sin(b2),-sin(a2)*cos(b2))*l2;
-r=mix(r,vec3(.06+.17*s,-.13*lg,.16-.27*s),smoothstep(.72,1.,uR.y));float bk=a0+e*uW.y+w*uW.z,ar=mix(bk,mix(bk,aS.y-10.*lg+.05,uW.w),smoothstep(.08,.45,b)),bt=e*uV.x+w*uV.y;
+r=mix(r,vec3(.06+.17*s,-.13*lg,.16-.27*s),smoothstep(.72,1.,uR.y));float bk=a0+e*uW.y+w*uW.z,ar=mix(bk,mix(bk,(aS.y-10.*lg)*(1.-.4*smoothstep(.6,1.,uR.y))+.05,uW.w),smoothstep(.08,.45,b)),bt=e*uV.x+w*uV.y;
 vec3 o=vec3(p.x-s,p.y,p.z);o.y+=uV.z*b*b*.1+uV.w*b*.05*sin(uR.x+s*1.7-b*1.1)+uR.y*(.18-.06*s);
 float c=cos(ar),d=sin(ar);o=vec3(o.x*c+o.z*d,o.y,-o.x*d+o.z*c);n=vec3(n.x*c+n.z*d,n.y,-n.x*d+n.z*c);
 c=cos(bt);d=sin(bt);o.xy=vec2(o.x*c-o.y*d,o.x*d+o.y*c);n.xy=vec2(n.x*c-n.y*d,n.x*d+n.y*c);p=r+o;p.x*=uS.x;n.x*=uS.x;}`},
@@ -121,7 +121,7 @@ function argTempel(o,g,k=1){const p=g.userData.p0||(g.userData.p0=g.position.clo
   const rb=o.rg>0?Math.sin(o.rg*Math.PI):0,buka=o.rj?argS(0,.62,rb):rb*.16,getar=o.rg>0?(o.rj?.16*Math.sin(o.rg*18)*argS(.6,1,rb):.05*Math.sin(o.rg*40)*rb):0;
   const F=argJ(mg*(1-buka)+A*(.05+.42*o.tukik+.3*up*Q*(1-.5*o.rem)),0,1),dkt=o.dekat;
   S.forEach(({q,s,u,p},i)=>{const lain=i?.12:0,W=u.uW.value,V=u.uV.value,bk=argJ(o.belok,-1,1)*s;
-   const bahu=A*(Q*(.16+.66*c)+(1-Q)*(.13+.035*Math.sin(T*1.1+o.s)+.05*argRiak(T*2,o.s+i*3))-.12*o.tukik+.1*bk*(1-Q)+.22*o.rem)+mg*(-1.08*(1-buka)+buka*(.62+getar));
+   const bahu=A*(Q*(.16+.66*c)+(1-Q)*(.13+.035*Math.sin(T*1.1+o.s)+.05*argRiak(T*2,o.s+i*3))-.12*o.tukik+.1*bk*(1-Q)+.22*o.rem)+mg*(-.42*(1-buka)+buka*(.62+getar));/* terlipat: menempel datar di sisi punggung, tidak menjuntai ke tanah */
    q.rotation.z=s*(bahu+getar*.4*(1-buka));q.rotation.x=A*Q*(.2*sn-.05)-.34*o.rem*A+mg*(-.1*(1-buka));q.rotation.y=0;argTempel(o,q);q.position.y+=mg*(1-buka)*.02;
    W.set(1.36*F,-2.74*F,2.86*F,argS(0,.75,F));V.set(A*(Q*.3*Math.sin(th-.25)+(1-Q)*.05),A*(Q*.46*Math.sin(th-.62)+(1-Q)*(.2+.05*Math.sin(T*1.9+i)))*(1-.6*o.tukik)+mg*buka*.12,A*(Q*.42*Math.sin(th-1.1)+(1-Q)*.06)-F*mg*.12,dkt?A*(.35+.65*Q)*argJ(o.laju/14,.3,1.3):0);u.uR.value.set(T*9+i,F)});
   // badan naik saat sayap turun, dan hidung mengikuti arah terbang
