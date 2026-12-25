@@ -12,7 +12,9 @@
 const ALG={L:640,hl:[],menara:[],T:new THREE.Vector3(.50,.62,-.60).normalize(),siap:false,
  u:{t:{value:0},uB:{value:null},uL:{value:null},uH:{value:1},uC:{value:new THREE.Vector2()},n:PNTI.u.n,uD:{value:null},uK:{value:new THREE.Color(0xc6dfe8)},uF:{value:new THREE.Vector2(140,620)}}};
 ALG.u.uI={value:AGI.map(q=>new THREE.Vector3(...q))};ALG.u.uL.value=ALG.T;ALG.u.uC.value.set(ARGA.c[0],ARGA.c[1]);
-const algRingan=()=>!!(GFX.r||HEMAT);
+// HP (layar sentuh) memakai rupa alam ringan secara otomatis, kecuali pemain sendiri sudah memilih mutu grafik di Pengaturan
+const algHP=(()=>{const hp=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;let w=0,v=false;return()=>{if(!hp)return false;const n=performance.now();if(n-w>2000){w=n;try{const s=JSON.parse(localStorage.getItem('pilarmas-grafik'))||{};v=s.g===undefined&&s.r===undefined}catch(e){v=true}}return v}})();
+const algRingan=()=>!!(GFX.r||HEMAT||algHP());
 // garis pantai berlekuk: tambahan di luar jari-jari pulau. Bagian yang bisa diinjak (d < r) tidak berubah
 const algLekuk=(i,a)=>1.9+1.1*Math.sin(2*a+i*1.7)+.8*Math.sin(5*a+i*2.9);
 
@@ -167,7 +169,7 @@ function algTeluk(){const N=algRingan()?256:512,L=ALG.L,D=new Uint8Array(N*N*4),
 agLaut=function(H){algBahan();const n=24,g=new THREE.PlaneGeometry(1900,1900,n,n).rotateX(-Math.PI/2),q=new THREE.Mesh(g,ALG.air);q.renderOrder=-1;q.position.y=0;rkG(H,q,0,0,-.55);ALG.laut=q;
  {// sebelum tekstur teluk jadi: air dalam di mana-mana
   const d=new Uint8Array([255,255,0,0]),t=new THREE.DataTexture(d,1,1,THREE.RGBAFormat);t.needsUpdate=true;ALG.u.uB.value=t}
- H.gerak.push((dt,t)=>{ALG.u.t.value=t/1000%4000;ALG.u.uH.value=GFX.r?0:GFX.g?2:1;ALG.u.uF.value.set(scene.fog.near,scene.fog.far);ALG.u.uK.value.copy(scene.fog.color);if(!ALG.siap){ALG.siap=true;algAkhir(H)}algRumputTick(H)})};
+ H.gerak.push((dt,t)=>{ALG.u.t.value=t/1000%4000;ALG.u.uH.value=GFX.r||algHP()?0:GFX.g?2:1;ALG.u.uF.value.set(scene.fog.near,scene.fog.far);ALG.u.uK.value.copy(scene.fog.color);if(!ALG.siap){ALG.siap=true;algAkhir(H)}algRumputTick(H)})};
 
 /* ---------- batu ---------- */
 // permukaan putar yang bentuknya bebas: f(a,v) -> [x,y,z]; v 0..1 dari bawah ke atas. warna w(a,v,y,ny) -> [r,g,b]
