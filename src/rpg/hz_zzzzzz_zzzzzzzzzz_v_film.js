@@ -8,7 +8,7 @@
    Fakta di layar selalu diawali "Fakta"; Gerbang Bintang sendiri hanya ada di cerita game.
    ===================================================================== */
 const FLM={on:'',t:0,pose:null,go:0,f:null,q:null,sek:null,st:-1,tk:0,lok:[0,96],U:null,w:0,kam:-1,kilat:0};
-const flH=u=>u*u*(3-2*u),flA=(a,b,t)=>flH(Math.max(0,Math.min(1,(t-a)/(b-a)))),FLT={masuk:24.2,lorong:4.4,tiba:6.2,pulang:10.5,lepas:10};
+const flH=u=>u*u*(3-2*u),flA=(a,b,t)=>flH(Math.max(0,Math.min(1,(t-a)/(b-a)))),FLT={simpan:6.6,masuk:24.2,lorong:4.4,tiba:6.2,pulang:10.5,lepas:10};
 const FLF={mars:'Dengan roket sungguhan, perjalanan ke Mars memakan waktu sekitar <b>7 bulan</b>.',venus:'Wahana Venus Express butuh sekitar <b>5 bulan</b> untuk sampai di Venus.',saturnus:'Wahana Cassini terbang hampir <b>7 tahun</b> sebelum sampai di Saturnus.',bulan:'Astronot Apollo butuh sekitar <b>3 hari</b> untuk sampai di Bulan.',merkurius:'Wahana MESSENGER butuh lebih dari <b>6 tahun</b> sampai bisa mengorbit Merkurius.',jupiter:'Wahana Juno terbang hampir <b>5 tahun</b> untuk sampai di Jupiter.',lain:'Cahaya adalah yang tercepat di alam semesta: sekitar <b>300.000 km</b> dalam satu detik.'};
 
 /* ---------- layar film: pita hitam, teks, dan tombol lewati ---------- */
@@ -27,7 +27,7 @@ function flTutup(){// dipanggil saat layar gelap
  if(FLM.on==='pergi')pl.visible=true;const dunia=FLM.on!=='';FLM.on='';FLM.pose=null;GBN.nyala=0;gemuruh(0);FLK.style.opacity=0;document.body.classList.remove('flm');if(dunia){cam.fov=60;cam.far=CF0;cam.updateProjectionMatrix();scene.fog.near=140;scene.fog.far=720}}
 function flBerangkat(q,cepat,f){if(FLM.on||FLM.go)return;if(KI.raid&&!KI.selesai)return toast('Belum bisa berangkat','Kapal sedang diserang. Usir dulu armada Nox!');while(kiBi<KIBG.length)KIBG[kiBi++]();
  if(KI.gun>=0)kiTurun();if(KI.km)kiLepasKemudi();closeDlg();bunyi('sirene',{v:.5});FLM.go=1;FLM.q=q;FLM.f=f;
- gelapkan(()=>{try{const dok=plnSandar();flMulai('pergi');gbBangun();FLM.t=dok?0:10;FLM.y0=dok?PNTI.SL:PNTI.SL+78;FLM.pose=[PLN.dok[0],FLM.y0,PLN.dok[1],0];kiLetak(0);const[x,z]=kiDunia(...FLM.lok);pl.position.set(x,kiDek(),z);pl.rotation.y=KI.h;vy=0;KI.on=window.__diKapal=true;KI.sp=dok?.12:1}catch(e){console.error(e);flSelesai()}},420)}
+ gelapkan(()=>{try{const dok=plnSandar();flMulai('pergi');gbBangun();FLM.t=-FLT.simpan;FLM.udara=!dok;wiSemuaPulang();gdSimpan(1,.32);FLM.y0=dok?PNTI.SL:PNTI.SL+78;FLM.pose=[PLN.dok[0],FLM.y0,PLN.dok[1],0];kiLetak(0);const[x,z]=kiDunia(...FLM.lok);pl.position.set(x,kiDek(),z);pl.rotation.y=KI.h;vy=0;KI.on=window.__diKapal=true;KI.sp=dok?.12:1}catch(e){console.error(e);flSelesai()}},420)}
 // film pergi selesai: tujuan memuat dunianya sendiri di balik layar gelap
 function flSelesai(){if(FLM.akhir)return;FLM.akhir=1;const f=FLM.f,go=FLM.on==='pergi'||FLM.go;FLM.f=null;if(!go){flTutup();return}AXK_.style.opacity=1;setTimeout(()=>{flTutup();kiLetak(0);kiMuat(...KIB.muncul,0);try{f&&f()}finally{FLM.go=0}
  // tujuan yang batal dimuat tidak boleh meninggalkan layar gelap
@@ -49,6 +49,7 @@ function flGerak(t,dt){const P=FLM.pose,SL=PNTI.SL;if(FLM.on==='pergi'){P[0]=flX
 /* ---------- kamera di bumi: tiap bidikan [mulai, letak, sasaran, sudut pandang, teks] ---------- */
 const _fk=new THREE.Vector3(),_fv=new THREE.Vector3(),_fs=new THREE.Vector3(),flK=(x,y,z,o)=>kiTitik(x,y,z,o);
 const FLB={pergi:[
+ [-9,(t,o,s)=>{const u=t+FLT.simpan;flK(15-u*.9,KIB.dk+15+u*1.1,87-u*1.5,o);flK(-1,KIB.dk-1,6,s)},58,()=>'Semua pesawat masuk ke <b>gudang</b>. Geladak ditutup rapat!'],
  [0,(t,o,s)=>{o.set(-652+t*1.6,5.2+t*.5,34-t*3);s.set(KI.x+6,KI.y+17,-70)},62,q=>`<b>Laksamana Bahari:</b> Semua awak bersiap. Tujuan kita, ${q.n}!`],
  [4.3,(t,o,s)=>{const u=t-4.3;o.set(-985+u*13,26+u*9,-20+u*9);s.set(KI.x+14,KI.y+12,-180)},52,()=>'Baling-baling penuh. Nusantara lepas landas!'],
  [9.6,(t,o,s)=>{const u=t-9.6;flK(6.5-u*.5,KIB.dk+4.4+u*.35,FLM.lok[1]-11,o);flK(-1,KIB.dk+3.4,FLM.lok[1]+60,s)},60,()=>'<b>Letnan Arunika:</b> Haluan ke barat. Gerbang Bintang terlihat di depan!'],
@@ -62,7 +63,7 @@ function flKamera(dt){const L=FLB[FLM.on],t=FLM.t;let i=0;while(i<L.length-1&&t>
  // getaran halus saat mesin bekerja
  const g=FLM.on==='pergi'?(t<4.3?.05:t<9?.16:t>20?.5*flA(20,24,t):.04):.03;cam.position.set(_fk.x+Math.sin(t*31)*g,_fk.y+Math.sin(t*37+1)*g,_fk.z);cam.up.set(0,1,0);cam.lookAt(_fs);
  const lebar=innerWidth<innerHeight?1.32:1,fv=Math.min(88,q[2]*lebar),darat=cam.getWorldDirection(_fv).x>.2,far=darat&&GFX.g!==1?760:GFX.r?1900:4200;/* menghadap darat: kota jauh di balik kabut tidak digambar */if(cam.fov!==fv||cam.far!==far){cam.fov=fv;cam.far=far;cam.updateProjectionMatrix()}scene.fog.near=far<800?430:GFX.r?420:520;scene.fog.far=far<800?750:GFX.r?1800:3800;
- if(FLM.kam!==i){FLM.kam=i;flTeks(q[3](FLM.q||{n:''}))}if(t-q[0]>4.6)flTeks('');
+ if(FLM.kam!==i){FLM.kam=i;flTeks(q[3](FLM.q||{n:''}))}if(t-Math.max(q[0],-FLT.simpan)>4.6)flTeks('');
  LAMA.visible=darat&&GFX.g===1&&!GFX.r;if(PNTI.semburat)PNTI.semburat.visible=!KIV.kubah.visible||KIV.kubah.material.uniforms.o.value<.5;cp.copy(cam.position)}
 {const f=benuaSky;benuaSky=function(dt,t,p){f(dt,t,p);if(FLM.on&&!EB.on)flKamera(dt)}}
 
@@ -77,7 +78,7 @@ function flSinema(dt){const t=FLM.t,L=FLT.lorong,A=t>=L&&FLM.ada;if(!A){const k=
 const flFov=v=>{v=Math.min(95,v*(innerWidth<innerHeight?1.3:1));if(Math.abs(EBK.fov-v)>.02){EBK.fov=v;EBK.updateProjectionMatrix()}};
 
 /* ---------- detak ---------- */
-function flTick(dt){if(!FLM.on)return;dt=Math.min(dt,.1);FLM.t+=dt;const t=FLM.t;FLM.kilat=Math.max(0,FLM.kilat-dt*1.4);let ki=FLM.kilat;
+function flTick(dt){if(!FLM.on)return;dt=Math.min(dt,.1);FLM.t+=dt;if(FLM.udara&&FLM.on==='pergi'&&!EB.on&&FLM.t>=0&&FLM.t<10)FLM.t=10;/* kapal sudah terbang: tanpa adegan lepas landas */const t=FLM.t;FLM.kilat=Math.max(0,FLM.kilat-dt*1.4);let ki=FLM.kilat;
  if(EB.on){if(!FLM.akhir&&t>FLT.lorong+(FLM.ada?FLT.tiba:0))flSelesai()}
  else{if(FLM.pose){flGerak(t,dt);if(FLM.on==='pergi'){const[x,z]=kiDunia(...FLM.lok);pl.position.set(x,kiDek(),z);pl.rotation.y=KI.h;gemuruh(.12+.4*flA(1,6,t))}vy=0}
   if(FLM.on==='pergi'){ki=Math.max(ki,flA(22.7,23.9,t));if(t>=FLT.masuk&&!FLM.akhir){FLM.kilat=1;FLM.tiba=0;try{flAntariksa()}catch(e){console.error(e);flSelesai()}}}

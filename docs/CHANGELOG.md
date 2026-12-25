@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.87.0 (25 Desember 2026)
+
+- Kapal induk Nusantara punya gudang pesawat di dalam lambungnya. Badan robot SATRIA sekarang disimpan di sana, bukan lagi berdiri di geladak.
+- Saat kapal berangkat ke luar angkasa, semua robot dan pesawat jaga turun ke gudang dengan lift, lalu pintu geladak menutup rapat. Adegannya menjadi pembuka film keberangkatan. Setelah kapal pulang, semuanya naik lagi ke geladak.
+- Saat SATRIA berubah wujud di dekat kapal, palka geladak terbuka. Badan robot dan bagian Benteng Samudra keluar dari gudang.
+- Pemain bisa masuk ke gudang lewat lift di geladak, melihat pesawat dari dekat, dan naik langsung dari sana.
+- Meja Kendali Lift di gudang bisa menyimpan atau mengeluarkan semua pesawat kapan saja. Robot yang tersimpan bisa dipanggil dari kotak parkirnya.
+- Kalau armada Nox menyerang, semua lift naik sendiri supaya robot tetap ikut melawan.
+
 ## v2.86.0 (25 Desember 2026)
 
 - Awak kapal induk bereaksi saat armada Nox menyerang. Begitu alarm berbunyi mereka melihat ke langit, lalu berlari ke pos masing-masing.

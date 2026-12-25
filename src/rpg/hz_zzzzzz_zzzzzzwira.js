@@ -59,9 +59,9 @@ const S_wi=Math.sin;
 
 /* ---------- letak: geladak atau dunia ---------- */
 WIK.forEach((K,i)=>{const o=Object.assign(wiBuat(K),{i,x:0,y:0,z:0,h:0,vx:0,vy:0,vz:0,hp:100,ps_:0,dek:[...K.dek,0],lama:0,siap:0,tanah:true});o.ob=[1e6,0,0,0,-1];KIHL.push(o.ob);
- o.bn={name:K.n,verb:'Naik ',btn:'NAIK',x:1e6,z:0,r:5,ada:()=>!WI.on&&!!o.F[0]&&!(KI.gun>=0)&&(o.jg?!(o.tunggu>0)&&Math.abs(pl.position.y-kiDek())<4:!o.tf&&Math.abs(pl.position.y-o.y)<4),talk:()=>o.jg?wjPanggil(o):wiNaik(o)};BNO.push(o.bn);WI.U.push(o)});
+ o.bn={name:K.n,verb:'Naik ',btn:'NAIK',x:1e6,z:0,r:5,ada:()=>!WI.on&&!!o.F[0]&&!(KI.gun>=0)&&(o.jg?!(o.tunggu>0)&&Math.abs(pl.position.y-kiDek())<4:!o.tf&&gdAtas(o)&&Math.abs(pl.position.y-o.y)<4),talk:()=>o.jg?wjPanggil(o):wiNaik(o)};BNO.push(o.bn);WI.U.push(o)});
 const wiDiDek=(x,z,y)=>KI.a>=0&&Math.abs(y-kiDek())<1.6&&kpDalam(...kiLok(x,z));
-function wiHalangDek(o){const q=o.ob;if(!o.dek||o===WI.on){q[4]=-1;q[0]=1e6;return}q[0]=o.dek[0];q[1]=o.dek[1];if(wiF(o).j==='pesawat'&&Math.abs(Math.sin(o.dek[2]))<.4){q[2]=2.6;q[3]=11;q[4]=6}else{q[2]=5.5;q[3]=0;q[4]=wiF(o).j==='pesawat'?6:29}}
+function wiHalangDek(o){const q=o.ob;if(!o.dek||o===WI.on||gdTurun(o)>0){q[4]=-1;q[0]=1e6;return}q[0]=o.dek[0];q[1]=o.dek[1];if(wiF(o).j==='pesawat'&&Math.abs(Math.sin(o.dek[2]))<.4){q[2]=2.6;q[3]=11;q[4]=6}else{q[2]=5.5;q[3]=0;q[4]=wiF(o).j==='pesawat'?6:29}}
 function wiPulangkan(o){o.dek=[...o.K.dek,0];o.lama=0;o.hp=100;wiUbahUsai(o);if(o.F[0])wiPasang(o,0);wiHalangDek(o)}
 
 /* ---------- naik dan turun ---------- */
@@ -144,8 +144,8 @@ function wiTick(dt,t){const p=pl.position,ada=kiAda()&&started,dk=ada&&Math.hypo
  if(ada&&dk<(GFX.r?330:620)&&KI.siap&&playing&&(WI.bg=(WI.bg||0)+1)%5===0)cari:for(const m of[0,1,2])for(const o of WI.U)if(o.K.F[m]&&!o.F[m]&&(o===WI.on||!GFX.r||o.K.F[m].j!=='benteng')){// di mode Ringan unit raksasa baru dirakit setelah dinaiki
   wiWujud(o,m);if(!m){scene.add(o.g);wiPasang(o,0)}break cari}
  wuDok();if(WI.on&&WI.bg%3===0)wuHangat(WI.on);wjTick(dt,ada?dk:1e9);const O=WI.on;if(O&&(!ada&&!WI.auto&&p.x<-3e3||B||RKA.on||DRIVE||FLY)){O.tanah=true;wiTurun(true)}
- for(const o of WI.U){if(!o.F[0])continue;if(o!==WI.on){if(o.jg);else if(o.dek){[o.x,o.z]=kiDunia(o.dek[0],o.dek[1]);o.y=kiDek();o.h=KI.h+o.dek[2]}else if(playing&&Math.hypot(p.x-o.x,p.z-o.z)>60){if((o.lama+=dt)>45)wiPulangkan(o)}else o.lama=0;
-   const d=Math.hypot(p.x-o.x,p.z-o.z);o.g.visible=ada&&(!o.dek||KI.G&&KI.G.visible)&&d<(GFX.r?300:900);if(o.jg){wiJaga(o,dt);if(o.jg){wjTanda(o);if(o.g.visible&&(o.lt=(o.lt||0)-dt)<=0){o.lt=.05;wiRinci(o,!GFX.r&&d<70)}continue}}if(!o.g.visible){o.bn.x=1e6;continue}o.g.position.set(o.x,o.y,o.z);o.g.rotation.y=o.h;const e=Math.min(1,8/Math.max(8,d));o.bn.x=o.x+(p.x-o.x)*(d>8?e:1);o.bn.z=o.z+(p.z-o.z)*(d>8?e:1);
+ for(const o of WI.U){if(!o.F[0])continue;if(o!==WI.on){if(o.jg);else if(o.dek){[o.x,o.z]=kiDunia(o.dek[0],o.dek[1]);o.y=kiDek()-gdTurun(o);o.h=KI.h+o.dek[2]}else if(playing&&Math.hypot(p.x-o.x,p.z-o.z)>60){if((o.lama+=dt)>45)wiPulangkan(o)}else o.lama=0;
+   const d=Math.hypot(p.x-o.x,p.z-o.z);o.g.visible=ada&&(!o.dek||KI.G&&KI.G.visible&&(GDG.di?gdTurun(o)>0:gdTurun(o)<GDT))&&d<(GFX.r?300:900);if(o.jg){wiJaga(o,dt);if(o.jg){wjTanda(o);if(o.g.visible&&(o.lt=(o.lt||0)-dt)<=0){o.lt=.05;wiRinci(o,!GFX.r&&d<70)}continue}}if(!o.g.visible){o.bn.x=1e6;continue}o.g.position.set(o.x,o.y,o.z);o.g.rotation.y=o.h;const e=Math.min(1,8/Math.max(8,d));o.bn.x=o.x+(p.x-o.x)*(d>8?e:1);o.bn.z=o.z+(p.z-o.z)*(d>8?e:1);
    if((o.lt=(o.lt||0)-dt)<=0){o.lt=.05;wiRinci(o,!GFX.r&&d<70);wiHalangDek(o)}if(d<260)wiPose(o,{ud:0},dt);wiUbahTick(o,dt)}}
  const o=WI.on;if(o){const S=wiS(o),bisa=playing&&!dlgOpen&&!PANEL;WI.tg=wiTg(o);const uk=.4+.6*wiU_(o);pl.visible=false;if(PET_ON){const q=petObj();q.g.visible=false;if(q.lb)q.lb.visible=false}near=null;window.__terbang=WI.kunci;o.g.visible=true;
   // saat berubah wujud kamera mundur ke jarak wujud yang lebih besar, supaya semua bagian yang bergabung kelihatan
