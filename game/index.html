@@ -26197,7 +26197,7 @@ const AGU={putar:[[60,135,30,15],[54,72,33,14],[50,2,31,15],[66,-62,34,14],[70,-
 function agUdara(H,G){const L={};for(const k in AGU)L[k]=agLintas(H,AGU[k],{tutup:k==='putar',diam:k==='hinggap'?22:0});const o={G,L,k:'hinggap',t:1.5,p:[0,0,0],h:Math.PI,r:0,n:0};agTitik(L.hinggap,o.t,G.position);o.p=G.position.toArray();const dunia=rmB(H,2,170);
  AGN.udara.push(o);H.agSembrani=o;return(dt,t)=>{const u=G.userData,L=o.L[o.k];o.t+=dt;
   if(o.k==='diam'){u.sikap='hinggap';G.position.set(dunia[0],.5,dunia[1]);argKe(o,'r',0,4,dt);G.rotation.z=o.r;if(o.t>o.lama&&!AGM.on){o.k='lepas';o.t=0;SFX.pet&&0}G.userData.gerak(t,0);return}
-  if(o.t>=L.T){const s=o.t-L.T;if(o.k==='hinggap'){o.k='diam';o.t=0;o.lama=15+Math.random()*9;const e=G.position;if(Math.hypot(pl.position.x-e.x,pl.position.z-e.z)<70)burst(e.x,.7,e.z,10,0xe8dcb8,3);return}
+  if(o.t>=L.T){const s=o.t-L.T;if(o.k==='hinggap'){o.k='diam';o.t=0;o.lama=15+Math.random()*9;const e=G.position;e.set(dunia[0],.5,dunia[1]);G.rotation.set(0,o.h,o.r,'YXZ');G.userData.gerak(t,0);if(Math.hypot(pl.position.x-e.x,pl.position.z-e.z)<70)burst(e.x,.7,e.z,10,0xe8dcb8,3);return}
    // panggung sedang dipakai pemain: berputar sekali lagi, tidak mendarat
    if(o.k==='putar'||o.k==='lepas'){const kosong=Math.hypot(pl.position.x-dunia[0],pl.position.z-dunia[1])>7;o.k=o.k==='lepas'||!kosong||(o.n++%2)?'putar':'hinggap'}o.t=s}
   const M=o.L[o.k];agTitik(M,o.t,G.position);u.sikap=o.k==='hinggap'&&o.t>M.T-5||o.k==='lepas'&&o.t<.9?'mendarat':'';agHadap(o,G,dt,1.4);
