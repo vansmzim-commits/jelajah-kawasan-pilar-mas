@@ -1,5 +1,5 @@
 /* =====================================================================
-   MODEL ARMADA NOX v2.82 — jenis musuh untuk serangan rutin di Bulan dan di kapal induk.
+   MODEL ARMADA NOX v2.83 — jenis musuh untuk serangan rutin di Bulan dan di kapal induk.
    Tiap jenis punya siluet dan warna cahaya sendiri supaya langsung dikenali dari jauh:
      pemburu hijau, pembom jingga, duri merah, pelindung biru, tombak ungu,
      naga kabut (kepala, ruas, ekor) biru kehijauan, mortir berkaki emas.

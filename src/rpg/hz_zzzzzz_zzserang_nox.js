@@ -1,5 +1,5 @@
 /* =====================================================================
-   ARMADA NOX v2.82 — musuh beragam untuk serangan koloni Bulan dan kapal induk Nusantara.
+   ARMADA NOX v2.83 — musuh beragam untuk serangan koloni Bulan dan kapal induk Nusantara.
    Satu otak dan satu penggambar dipakai di dua medan. Bedanya hanya "medan" W:
      NMBL  Bulan (perisai kubah, tanah kawah)        dipakai hz_zzzzzz_zzserang.js
      NMKI  kapal induk (perisai lonjong yang ikut kapal)  dipakai hz_zzzzzz_zzzzzkapal.js
