@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## v2.90.1 (25 Desember 2026)
+
+- Tombol Pasang di HP tidak lagi diam saja. Setelah ditekan selalu muncul keterangan: jendela Instal sedang dibuka, sedang dipasang, atau cara lain kalau jendelanya tidak muncul.
+- Di Android selalu ada tombol "Buka di Chrome", karena browser bawaan aplikasi lain sering tidak bisa memasang game.
+- Dari versi Claude, tombol Pasang menampilkan link web game yang harus dibuka.
+
 ## v2.90.0 (25 Desember 2026)
 
 - Game bisa dipasang sebagai aplikasi di HP dan komputer. Tekan "Pasang" di menu awal, atau Menu > Pengaturan > Pasang aplikasi. Setelah itu tinggal klik ikon Pilar Mas.
