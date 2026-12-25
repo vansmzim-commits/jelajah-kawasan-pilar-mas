@@ -7,7 +7,7 @@ const BEKAL=['./','manifest.webmanifest','logo-pilarmas.webp','trystero.js','map
  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',NPM+'loaders/GLTFLoader.js',NPM+'utils/SkeletonUtils.js'];
 const CDN=/^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 const cors=u=>fetch(u,{mode:'cors',credentials:'omit'});
-const taruh=async(k,r)=>{try{const c=await caches.open(C),l=await c.match(k),e=r.headers.get('etag');if(l&&e&&l.headers.get('etag')===e)return;await c.put(k,r)}catch(e){}}; // memori HP penuh: game tetap jalan tanpa salinan
+const taruh=async(k,r)=>{try{const c=await caches.open(C),l=await c.match(k),e=r.headers.get('etag');if(l&&e&&l.headers.get('etag')===e){r.body&&r.body.cancel();return}await c.put(k,r)}catch(e){}}; // memori HP penuh: game tetap jalan tanpa salinan
 self.addEventListener('install',e=>{self.skipWaiting();
  e.waitUntil((async()=>{for(const b of BEKAL)try{const u=new URL(b,AKAR).href,r=await(CDN.test(u)?cors(u):fetch(u));if(r.ok)await taruh(u,r)}catch(x){}})())});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('pilarmas-app-')&&k!==C)await caches.delete(k);await clients.claim()})()));
