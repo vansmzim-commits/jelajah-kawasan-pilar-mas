@@ -46,7 +46,7 @@ let mdRt=0;const radio=(s,T=7)=>{const e=$('mdR');e.textContent=s;e.classList.ad
 function mdTanyaPulang(){KDL.lepas();say('🚪 Pulang ke hanggar?','Kemajuan misimu di Medan Titan sudah tersimpan. Kamu bisa kembali kapan saja lewat Gerbang Titan di samping hanggar atau Kapten Sagara.',[{t:'Lanjut bertarung',p:1},{t:'🌀 Ke Bulan, tetap di robot',f:()=>gelapkan(()=>MDN.on&&gbPulang())},{t:'🏠 Pulang ke hanggar',f:()=>gelapkan(()=>raksaTurun(...blB(4,HGZ+31),0))}])}
 
 /* ---------- masuk dan pulang ---------- */
-const mdBuka=()=>RS.gmb>1||misiSudah('simulasi');
+const mdBuka=()=>RS.gmb>1||!!RS.izb||misiSudah('simulasi');
 function mdMasuk(id,x,z,w,hp){if(!BLN.siap)bulanBangun();medanBangun();if(RKA.on)mkBersih();if(x===undefined)[x,z]=mdB(MDMP[0],MDMP[1]+2);RKA.M=null;raksaNaik(id,x,z,w??0);MDN.on=true;MDN.jatuh=0;MDN.aman=9;MDN.t0=performance.now();RKA.M={medan:1,x,z,t:0,judul:'',teks:''};RKA.hp=hp?Math.max(.3,Math.min(1,hp))*RKA.mhp:RKA.mhp;window.__mekJalan=mdJalan;document.body.classList.add('medan');pl.position.y=tgM(x,z);cam.position.set(x+Math.sin(yaw)*34,pl.position.y+22,z+Math.cos(yaw)*34);
  // bentuk titan disiapkan selagi layar gelap supaya tidak tersendat nanti
  if(!MDN.hangat){MDN.hangat=1;for(const t in TTN)t!=='sarang'&&monMesh(t);MDKL.forEach(q=>monMesh(q.t))}mdOrbBuat();mdSegar();mdHudT=0;const M=mdM();setTimeout(()=>{if(!MDN.on)return;if(!RS.md.v){RS.md.v=1;rsave(true);rtoast('🌋 Cekungan Titan','Bebas menjelajah. Ikuti tanda emas menuju misimu.')}radio(M.s,9)},1600)}

@@ -6,9 +6,9 @@
      bolehAngkasa(id) memeriksa izin dan menjelaskan syaratnya kalau kurang; izBoleh(id) hanya memeriksa.
           id: kapal ekspedisi galaksi arunala utopia luna, atau id rumah planet.
      izTuju(i), izPandu(i) penunjuk jalan ke syarat yang kurang, atau ke Meja Rute kalau sudah lengkap.
-   Izin dihitung dari progres, tidak disimpan. RS.iz = jumlah izin yang sudah diumumkan, RS.v272 = penjelasan sudah tampil.
+   Izin dihitung dari progres, tidak disimpan. RS.izb = semua izin terbuka karena hadiah (..._y_hadiah.js), tanpa hak GM lain. RS.iz = jumlah izin yang sudah diumumkan, RS.v272 = penjelasan sudah tampil.
    ===================================================================== */
-const izGm=()=>!!(RS.gmb||AKUN.gm()),izBab=()=>(RS.eb||{}).b||0;
+const izGm=()=>!!(RS.gmb||RS.izb||AKUN.gm()),izBab=()=>(RS.eb||{}).b||0;
 const izLv=v=>({n:'Level '+v,ok:()=>RS.lv>=v,p:()=>'sekarang '+RS.lv,k:'lv'});
 const IZT=[
  {n:'Kartu Awak',ic:'🛳️',b:'Naik ke kapal induk Nusantara',c:'Kartu tanda awak kapal Nusantara.',s:[izLv(20)]},
@@ -43,7 +43,7 @@ function bolehAngkasa(id,teman){if(id==='medan'&&teman){SFX.fail();toast('Medan 
 /* ---------- penunjuk jalan ---------- */
 const IZ={t:null,cek:0,usir:0};// t = {i: nomor izin, izin: berhenti begitu izinnya didapat}
 const IZG=[25.2,23];// letak Meja Rute di geladak
-function izLangkah(i){const j=izGm()?-1:izKurang(i),T=IZT[j],q=T&&T.s.find(s=>!s.ok()),naik=KI.on?null:plnSandar()?'Naik ke Nusantara':'Temui Sersan Damar';/* pendek, supaya muat di pojok layar HP */
+function izLangkah(i){const j=izGm()?!IZ.t&&(kisahKini()||{}).t==='astro'&&!axLulus()?1:-1:izKurang(i),T=IZT[j],q=T&&T.s.find(s=>!s.ok()),naik=KI.on?null:plnSandar()?'Naik ke Nusantara':'Temui Sersan Damar';/* pendek, supaya muat di pojok layar HP */
  if(!q)return{n:naik||'Buka Meja Rute',kapal:1};
  if(q.k==='lv')return{n:`${T.n}: ${q.n}`,lv:1};if(q.k==='astro')return{n:axKini().n,o:axKini().to()};
  return{n:naik||(q.k==='eb'?`Ekspedisi Bab ${izBab()+1}`:'Terbang ke Luna Raya'),kapal:1}}

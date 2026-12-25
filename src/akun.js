@@ -33,7 +33,7 @@ const cadMilik=()=>{const n=A?A.nama:'';return cadBaca().filter(x=>x.a===n||x.a=
 // v2.31 ke bawah menyimpan progres perangkat sebelum masuk akun di TAMU; ikut ditawarkan sebagai cadangan
 if(A)try{const t=JSON.parse(get(TAMU));if(t&&!cadBaca().some(x=>sidik(x.d)===sidik(t)))cadangkan(t,'',0)}catch(e){}
 let sebab='',gagalSejak=0,kabarGagal=0,ulangT=0;
-let status='',sibuk=false,henti=false,muatUlang=false,cekSelesai=!A;
+let status='',sibuk=false,henti=false,muatUlang=false,cekSelesai=!A,sepakat=false; // sepakat: server sudah menerima sesi dan progres di sini sama dengan yang di akun
 
 /* ---------- kunci & server ---------- */
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -59,7 +59,7 @@ function pasang(d,pemilik){const lm=potret();if(sidik(lm)!==sidik(d)){const p=pe
  // game yang masih berjalan tidak boleh menimpa progres yang baru dipasang
  const lama=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(!KS.includes(k))lama.call(this,k,v)};
  location.reload()}
-function catat(rev,s){A.rev=rev;A.sidik=s;A.t=Date.now();gagalSejak=0;if(kabarGagal){kabarGagal=0;mulai()&&window.__kabar&&window.__kabar('Tersimpan online lagi','Progresmu sudah aman di akun '+A.nama)}delete A.kirim;tulisA()}
+function catat(rev,s){sepakat=true;A.rev=rev;A.sidik=s;A.t=Date.now();gagalSejak=0;if(kabarGagal){kabarGagal=0;mulai()&&window.__kabar&&window.__kabar('Tersimpan online lagi','Progresmu sudah aman di akun '+A.nama)}delete A.kirim;tulisA()}
 
 // Gagal terhubung: coba lagi lebih cepat, dan beri tahu pemain yang sedang bermain setelah 3 menit (lalu tiap 15 menit)
 const kapan=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -84,7 +84,7 @@ const GM_SIDIK=['6d4bf52a63eb865880d1fd31248cd5951c563c6cf4092f77606558b48e38030
 async function gmCek(){if(gmYa||!A)return;const n=A.nama,s=await turunan('gm',n,n);if(A&&A.nama===n&&GM_SIDIK.includes(s)){gmYa=true;if(!A.gm){A.gm=1;tulisA()}window.__gmSiap&&window.__gmSiap()}}
 const gmPernah=()=>{if(!A)return false;if(A.gm)return true;try{return JSON.parse(awal['pilarmas-rpg-v1']).pets.gm!==undefined}catch(e){return false}};
 const jam=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-function putus(){const n=A&&A.nama;A=null;tulisA();status=PESAN.SESI;gambar();if(n&&mulai()&&window.__kabar)window.__kabar('Akun '+n+' terputus','Progres sekarang hanya tersimpan di perangkat ini. Masuk lagi lewat menu awal')}
+function putus(){const n=A&&A.nama;A=null;sepakat=false;tulisA();status=PESAN.SESI;gambar();if(n&&mulai()&&window.__kabar)window.__kabar('Akun '+n+' terputus','Progres sekarang hanya tersimpan di perangkat ini. Masuk lagi lewat menu awal')}
 // Progres di server lebih baru daripada yang dikenal perangkat ini.
 function beda(r){const s=sidik(r.data||{});
  if(s===A.sidik||s===A.kirim){catat(r.rev,s);tampil('');setTimeout(simpan,50);return}  // kiriman kita sendiri yang jawabannya hilang
@@ -95,7 +95,7 @@ async function cek(){if(!A)return;tampil('Mengecek progres…');const siapa=A.to
  if(!A||A.token!==siapa||muatUlang)return;
  if(r.galat==='SESI'||r.galat==='TIDAK_ADA'){cekSelesai=true;return putus()}
  if(!r.ok){gagal('Belum tersambung ke akun');setTimeout(cek,20000);return}
- cekSelesai=true;if(!belumTerkirim&&!r.data){A.t=Date.now();gagalSejak=0;tulisA()}gmCek();if(r.data){beda(r);return}tampil('Tersimpan online');if(belumTerkirim)simpan()}
+ cekSelesai=true;if(!belumTerkirim&&!r.data){sepakat=true;A.t=Date.now();gagalSejak=0;tulisA()}gmCek();if(r.data){beda(r);return}tampil('Tersimpan online');if(belumTerkirim)simpan()}
 
 /* ---------- tampilan ---------- */
 const el=id=>document.getElementById(id);
@@ -189,5 +189,11 @@ function pasangUI(){gambar();if(!AKTIF)return;
  addEventListener('visibilitychange',()=>{if(document.hidden)simpan(true)});addEventListener('pagehide',()=>simpan(true));addEventListener('online',()=>simpan());
  if(gmPernah())gmCek().catch(()=>{});
  cek()}
-return{pasangUI,simpan,buka,muat:()=>muatUlang,gm:()=>gmYa,info:()=>A&&{nama:A.nama,rev:A.rev}}})();
+/* ---------- dipakai rpg/hz_zzzzzz_zzzzzzzzzz_y_hadiah.js ---------- */
+const siap=()=>!!A&&sepakat&&cekSelesai&&!henti&&!muatUlang&&!sibuk;
+const sidikNama=j=>turunan(j,A.nama,A.nama);
+// Menyalin progres sekarang ke cadangan. false = salinannya tidak tersimpan (misalnya penyimpanan perangkat penuh).
+function cadang(){window.__rflush&&window.__rflush();const d=potret(),s=sidik(d);cadangkan(d,A.nama,0);return!berisi(rpg(d))||cadBaca().some(x=>x.a===A.nama&&sidik(x.d)===s)}
+const ukuran=()=>JSON.stringify(potret()).length; // batas server 12000 (akun-server/periksa.js)
+return{siap,sidikNama,cadang,ukuran,pasangUI,simpan,buka,muat:()=>muatUlang,gm:()=>gmYa,info:()=>A&&{nama:A.nama,rev:A.rev}}})();
 AKUN.pasangUI();

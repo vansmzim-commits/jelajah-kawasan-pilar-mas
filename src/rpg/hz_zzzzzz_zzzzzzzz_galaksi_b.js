@@ -8,7 +8,7 @@
 const GLX={sis:null,obj:[],suar:[],pl:[],ras:[],run:null,ch:null,lid:5000,pandu:null,sandar:0,sd:null,acara:90,pinO:null,pinT:0,rcd0:0,pcd0:0,lam0:0,U:null,ua:null,uaL:[],tamu:null,tamuT:20,pergi:[],pesta:0,uiT:0,dekat:null,aksi:null};
 const gxData=()=>{const D=RS.gx||(RS.gx={});for(const[k,v]of Object.entries({sis:'utopia',ras:{bumi:1},sel:{},pindai:{},up:{l:0,m:0,s:0,r:0,b:0},rudal:32,bb:4,lam:1,kenal:0,kunjung:{}}))if(D[k]===undefined)D[k]=JSON.parse(JSON.stringify(v));return D};
 const gxRmax=D=>32+16*D.up.r,gxBmax=D=>4+2*D.up.b;
-const gxBuka=id=>!GXS[id].syarat||((RS.eb||{}).b||0)>=EBBAB.length;
+const gxBuka=id=>!GXS[id].syarat||!!RS.izb||((RS.eb||{}).b||0)>=EBBAB.length;
 const gxRasSemua=['lumora','kroma','sayap','fajar'];
 const _gx1=new THREE.Vector3(),_gx2=new THREE.Vector3(),_gx3=new THREE.Vector3(),_gxo=new THREE.Object3D();
 const gxSudut=a=>Math.atan2(Math.sin(a),Math.cos(a));
