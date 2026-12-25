@@ -119,7 +119,7 @@ const kpBadan=()=>gget('kpBadan'+(GFX.r?'r':''),()=>{const R=new Rakit(),[a,b,c,
   KIB.tepi.forEach((A,i)=>{const B=KIB.tepi[(i+1)%KIB.tepi.length],L=Math.hypot(B[0]-A[0],B[1]-A[1]),r=Math.atan2(B[0]-A[0],B[1]-A[1]),X=(A[0]+B[0])/2,Z=(A[1]+B[1])/2;R.ta(pelat(.5,.7,L,.1),e,[X,19.1,Z],[0,r,0]);
    const k=Math.max(2,Math.round(L/(GFX.r?9:4.5)));for(let j=0;j<k;j++){const u=j/k;R.ta(cylG(.06,.06,1.1,5),w,[A[0]+(B[0]-A[0])*u,20.5,A[1]+(B[1]-A[1])*u])}[20.6,21.05].forEach(y=>R.ta(pelat(.07,.07,L,.01),w,[X,y,Z],[0,r,0]))});
   // penyangga miring di bawah geladak yang menjorok
-  [-1,1].forEach(s=>[-32,-14,4,22].forEach(q=>R.ta(pelat(2.2,16,1.6,.2,.6),b,[s*37,11,q],[0,0,s*-.9])))}
+  [-1,1].forEach(s=>[-34,-19,-4,11].forEach(q=>R.ta(pelat(2.2,16,1.6,.2,.6),b,[s*37,11,q],[0,0,s*-.9])))}
  /* == geladak peluncur bawah di haluan, terowongan bercahaya == */
  R.ta(pelat(30,1.6,46,.4),b,[0,9.6,136]);R.ta(pelat(26,.2,44,.05),c,[0,10.5,136]);[-1,1].forEach(s=>{R.ta(pelat(1.2,6.4,24,.2),a,[s*14.4,13.6,126]);for(let i=0;i<9;i++)R.ta(pelat(.35,.12,2.4,.03),i%2?0xffb02e:l,[s*11.6,10.65,117+i*4.9],[0,0,0],1,{g:1})});R.ta(pelat(27,6,.6,.1),0x10161d,[0,13.6,115.5]);for(let i=0;i<4;i++)R.ta(pelat(22,.22,.3,.04),l,[0,11.6+i*1.4,115.9],[0,0,0],1,{g:.9});R.ta(pelat(.3,.1,40,.03),0xffffff,[0,10.64,137],[0,0,0],1,{g:.5});
  /* == Meriam Inti Bumi: laras raksasa di bawah haluan == */
@@ -136,8 +136,18 @@ const kpBadan=()=>gget('kpBadan'+(GFX.r?'r':''),()=>{const R=new Rakit(),[a,b,c,
  /* == perut kapal: pendorong angkat biru dan rusuk == */
  for(let i=0;i<5;i++){const q=-108+i*48;R.ta(cylG(6.4,7,1.6,GFX.r?14:30),c,[0,-8.1,q]);[5.6,3.4].forEach((r,j)=>R.ta(TRS(r,.45,8,GFX.r?16:32),l,[0,-8.8,q],[Math.PI/2,0,0],1,{g:1}));R.ta(cylG(1.8,1.8,.5,18),0xd8fbff,[0,-8.9,q],[0,0,0],1,{g:1});R.ta(pelat(22,1.4,2,.3),b,[0,-7.9,q+24])}
  /* == buritan: enam mesin dorong, sayap, dan sirip == */
- [[-17,9,4.6],[0,10.5,5.4],[17,9,4.6],[-9,1.6,3.2],[9,1.6,3.2]].forEach(([x,y,r])=>{R.ta(cylG(r*1.14,r,9,GFX.r?14:28,true),b,[x,y,-149],[-Math.PI/2,0,0]);R.ta(cylG(r,r*.96,8.6,GFX.r?14:28),c,[x,y,-148.4],[-Math.PI/2,0,0]);R.ta(TRS(r*1.14,.3,8,28),w,[x,y,-153.4]);R.ta(TRS(r*.72,.36,8,28),0xffb066,[x,y,-152.9],[0,0,0],1,{g:1});R.ta(cylG(r*.5,r*.5,.3,20),0xfff0d8,[x,y,-152.9],[0,0,0].map((v,i)=>i?0:Math.PI/2),1,{g:1})});
- [-1,1].forEach(s=>{R.ta(pelat(30,1.4,20,.4,1,.6),a,[s*38,9,-134],[0,s*.35,s*-.06]);R.ta(pelat(1.4,17,16,.4,1,.55),a,[s*50,13,-139],[-.28,0,s*-.22]);R.ta(pelat(1.6,2,13,.3),e,[s*51.4,21.2,-141.6],[-.28,0,s*-.22])});
+ [[-17,9,4.6],[0,10.5,5.4],[17,9,4.6],[-9,1.6,3.2],[9,1.6,3.2]].forEach(([x,y,r])=>{const sg=GFX.r?16:32;
+  // corong berdinding tebal: sisi luar, bibir, lalu dinding dalam yang menyempit ke ruang bakar
+  R.ta(bubut([[r*1.02,-4.6],[r,-3],[r*1.07,1.6],[r*1.16,4.2],[r*1.16,4.7],[r*1.07,4.75],[r*.98,1.6],[r*.84,-1.6]],sg),(X,Y,Z)=>Y>4.1?[.62,.67,.72]:Math.hypot(X,Z)<r*.99-.02&&Y>-2.5?[.13,.14,.16]:[.3,.35,.41],[x,y,-149],[-Math.PI/2,0,0]);
+  [-1.4,2.4].forEach(o=>R.ta(TRS(r*(1.03+(o+1.4)*.018),.2,6,sg),c,[x,y,-149-o]));if(!GFX.r)for(let i=0;i<10;i++){const A=i*.6283;R.ta(plt_(.34,.5,5.4,.05),a,[x+Math.sin(A)*r*1.07,y+Math.cos(A)*r*1.07,-149.4],[0,0,-A])}
+  R.ta(cylG(r*.9,r*.9,.4,sg),c,[x,y,-147.6],[Math.PI/2,0,0]);R.ta(TRS(r*.62,.3,6,sg),0xff9a48,[x,y,-147.9],[0,0,0],1,{g:.5});R.ta(cylG(r*.4,r*.4,.3,20),0xffc890,[x,y,-147.9],[Math.PI/2,0,0],1,{g:.5})});
+ /* == geladak buritan: menutup lambung di belakang landasan, tempat tali tambat == */
+ {const zb=-146,zd=-135,lb=q=>kpLebar(q,17);R.ta(kpKulit((u,v)=>{const q=zb+(zd-zb)*v;return[(u*2-1)*lb(q),17,q]},8,2,[0,5,0]),[.2,.23,.27]);
+  R.ta(pelat(lb(zb)*2+.5,.8,.6,.1),e,[0,16.9,zb-.05]);
+  const n=GFX.r?8:14,W=lb(zb)-.5;for(let i=0;i<=n;i++)R.ta(cylG(.06,.06,1.2,5),w,[-W+2*W*i/n,17.7,zb+.3]);[17.75,18.3].forEach(y=>R.ta(plt_(W*2,.07,.07,.01),w,[0,y,zb+.3]));
+  [-20,-7,7,20].forEach(X=>{R.ta(plt_(2.6,.25,1,.05),c,[X,17.15,-142]);[-.8,.8].forEach(o=>{R.ta(cylG(.28,.32,.9,10),b,[X+o,17.6,-142]);R.ta(cylG(.4,.4,.14,10),b,[X+o,18.05,-142])})});
+  [-13,13].forEach(X=>{R.ta(cylG(.75,.75,1.8,14),e,[X,18,-141.4],[0,0,Math.PI/2]);[-1,1].forEach(o=>R.ta(plt_(.25,1.9,1.6,.05),b,[X+o,17.9,-141.4]))})}
+ [-1,1].forEach(s=>{R.ta(pelat(30,1.4,20,.4,1,.6),b,[s*38,9,-134],[0,s*.35,s*-.06]);R.ta(pelat(1.4,17,16,.4,1,.55),b,[s*50,13,-139],[-.28,0,s*-.22]);R.ta(pelat(1.6,2,13,.3),e,[s*51.4,21.2,-141.6],[-.28,0,s*-.22])});
  /* == menara komando bertingkat == */
  {const[x,q]=KIB.menara;R.di([x,20,q],null,1,k=>{k.ta(pelat(15,9,40,.6,.94,.94),a,[0,4.5,0]);k.ta(pelat(15.3,1,40.3,.2),e,[0,8.6,0]);k.ta(pelat(13.4,7,30,.5,.92,.92),w,[0,12.4,0]);
    kpMenaraRinci(k,!!GFX.r);

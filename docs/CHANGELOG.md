@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.86.0 (25 Desember 2026)
+
+- Awak kapal induk bereaksi saat armada Nox menyerang. Begitu alarm berbunyi mereka melihat ke langit, lalu berlari ke pos masing-masing.
+- Lima penembak berlindung dan menembak pesawat Nox, tiga regu membawa peluru dari peti ke meriam besar, tiga petugas memadamkan api di geladak, seorang medis menolong awak yang terluka, dan yang lain memberi aba-aba atau berlindung.
+- Awak menunduk saat tembakan mengenai tempat di dekatnya, bersorak saat menang, lalu berlari kembali ke pekerjaan semula.
+- Laksamana Bahari dan Letnan Arunika menunjuk musuh. Awak ruang kendali bekerja lebih sibuk, dan awak pelabuhan bersiaga.
+- Tembakan awak hanya hiasan, jadi tingkat kesulitan pertempuran tidak berubah.
+- Lambung belakang kapal sekarang tertutup rapat. Sebelumnya ada celah di belakang landasan sehingga laut terlihat menembus kapal. Di sana ada geladak buritan dengan pagar, tiang tambat, dan gulungan tali.
+- Corong mesin punya dinding dalam dan bibir tebal, jadi cincinnya tidak lagi melayang. Sayap belakang tidak lagi putih silau.
+- Cat merah di bawah garis air tidak lagi berubah menjadi emas.
+- Di mode Ringan, penyangga robot SATRIA tidak lagi putih polos. Sebabnya ada di pembuat bentuk ringan, jadi model lain yang bisa terkena juga ikut diperbaiki.
+
 ## v2.85.0 (25 Desember 2026)
 
 - Tiap robot di kapal induk sekarang punya senjata, jurus, kelebihan, dan efek sendiri. Tombolnya juga memakai nama jurus robot itu:

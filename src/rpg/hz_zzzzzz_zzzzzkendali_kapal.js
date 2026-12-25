@@ -58,7 +58,7 @@ KIBG.splice(KIBG.length-1,0,()=>{kpRuang()},()=>{const G=KIV.anj=new THREE.Group
   const ti=KIV.titik=tb(new THREE.InstancedMesh(new THREE.OctahedronGeometry(1,0),new THREE.MeshBasicMaterial({color:0xff4a5c,toneMapped:false}),15));ti.count=0;ti.frustumCulled=false;
   // tuas kemudi kiri dan kanan
   KIV.tuas=[1,-1].map(s=>{const m=tb(new THREE.Mesh(gget('kaTuas',()=>{const R=new Rakit();R.ta(cylG(.075,.1,.08,16),0x5d6b78,[0,.03,0]);R.ta(cylG(.03,.04,.3,10),0x11171d,[0,.17,0]);R.ta(pelat(.1,.24,.12,.045),0x16202b,[0,.36,0]);R.ta(cylG(.035,.035,.03,12),0xff4a3a,[0,.49,-.0],[0,0,0],1,{g:1});R.ta(_kaKot(),0x9fe8ff,[0,.42,-.062],[0,0,0],[.05,.02,.01],{g:1});return R.jadi()}),kaBahan()));m.position.set(s*.80,1.3,6.18);m.rotation.order='YXZ';return m});
-  KIV.awakR=aRegu(G,'ruang',AWDUDUK(),{sapa:0});
+  KIV.awakR=aRegu(G,'ruang',AWDUDUK(),{sapa:0,atur:awpRuang});
   // dua layar kaca lengkung
   const L=KIV.layar=document.createElement('canvas');L.width=HEMAT||GFX.r?768:1280;L.height=L.width/3.2;const T=KIV.layarT=new THREE.CanvasTexture(L);T.generateMipmaps=false;T.minFilter=THREE.LinearFilter;[1,-1].forEach((s,i)=>{const m=tb(kaLayar(T,i*.5,0,i*.5+.5,1,3.3,2.06));m.position.set(s*4.35,2.62,8.55);m.rotation.y=Math.PI+s*.5});
   KIV.pita=tb(kaPita());

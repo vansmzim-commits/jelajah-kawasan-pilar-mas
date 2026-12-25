@@ -51,7 +51,7 @@ vec3 wP=pow(abs(normalize(vNa)),vec3(8.));wP/=wP.x+wP.y+wP.z;float jr=length(vVi
 vec3 a1=k3(vPa*${(.052*skala).toFixed(4)},wP)${r?'':`,a2=k3(vPa*${(.21*skala).toFixed(4)}+.37,wP)`};float hP=a1.r${r?'':'*.62+a2.r*.38*dk+.225*(1.-dk)'};
 ${r||jenis===3?'':`{vec3 g=vTO*(kN(vPa*${(.052*skala).toFixed(4)},wP)*1.5+kN(vPa*${(.21*skala).toFixed(4)}+.37,wP)*.8*dk);normal=normalize(normal-(g-normal*dot(normal,g)));}`}
 vec3 cat=diffuseColor.rgb;float nyala=smoothstep(.02,.2,vGl),jd=step(.6,vGl)*step(vGl,.8);
-float kaca=step(cat.r*2.4,cat.b)*(1.-nyala),emas=smoothstep(.18,.34,cat.r-cat.b)*step(cat.g,cat.r)*(1.-nyala),tegak=1.-smoothstep(.35,.8,abs(normalize(vNa).y));
+float kaca=step(cat.r*2.4,cat.b)*(1.-nyala),emas=smoothstep(.18,.34,cat.r-cat.b)*step(cat.g,cat.r)*smoothstep(.42,.56,cat.g/max(cat.r,.01))*(1.-nyala),tegak=1.-smoothstep(.35,.8,abs(normalize(vNa).y));
 float nd=texture2D(uD,vec2((vPa.x+vPa.z)*.11,vPa.y*.021)*${skala.toFixed(2)}).g,nb=texture2D(uD,vPa.xz*.013+vPa.y*.009).b,nh=texture2D(uD,(wP.x>.5?vPa.zy:wP.y>.5?vPa.xz:vPa.xy)*.33).g;
 cat*=mix(1.,.87+a1.b*.25,.85)*(.86+.28*nb);cat*=mix(1.,${r?'1.':'.94+a2.b*.12'},dk);cat*=mix(1.,smoothstep(.12,.5,hP)*.38+.62,mix(.6,1.,dk));
 float noda=smoothstep(.52,.86,nd)*tegak*(.35+.65*smoothstep(.4,.75,a1.g+nh*.5));cat=mix(cat,cat*vec3(.50,.43,.37),noda*.34);
