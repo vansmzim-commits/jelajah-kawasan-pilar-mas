@@ -49,7 +49,7 @@ function rkuPunya(){if(!RS.pets.own.includes('rukun'))RS.pets.own.push('rukun');
 const rkuNaik=()=>RIDE.on&&petP().id==='rukun',RKUA=118;let rkuTahu=0;
 // halangan di udara: tepi wilayah, badan pulau melayang, menara; dekat tanah memakai halangan biasa, dan di atas laguna bebas
 function rkuHalang(x,z,y){const H=ARGA;if(x<H.x0+5||x>H.x1-5||z<H.z0+5||z>H.z1-5)return true;const u=x-H.c[0],w=z-H.c[1];
- for(let j=0;j<AGW.length;j++){const[a,b,y0,r,,ds]=AGW[j],h=r*(ds?.95:1.5+.4*Math.sin(j*1.7)),k=(y-(y0-h))/h;if(k<=0||y>y0-.6+(ds?0:9))continue;if((u-a)**2+(w-b)**2<(r*Math.min(1.02,.12+k*1.05)+2)**2)return true}
+ for(let j=0;j<AGW.length;j++){const[a,b,y0,r,,ds]=AGW[j],h=r*(ds?.95:1.5+.4*Math.sin(j*1.7)),k=(y-(y0-h))/h;if(k<=0||y>y0-.6)continue;if((u-a)**2+(w-b)**2<(r*Math.min(1.02,.12+k*1.05)+2)**2)return true}
  for(const[a,b,r,h]of AM.menara)if(y<h&&(x-a)**2+(z-b)**2<(r+1.4)**2)return true;
  return y<6&&agTepi(u,w)<-.9?hit(x,z,y):false}
 const rkuJalan=(x,z,y)=>{const p=pl.position;return rkuHalang(x,z,y)&&!rkuHalang(p.x,p.z,y)};
