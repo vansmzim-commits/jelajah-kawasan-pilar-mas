@@ -1,5 +1,12 @@
 # Riwayat versi
 
+## v2.89.0 (25 Desember 2026)
+
+- Program Astronot dan Ekspedisi Bintang Bab 1 sampai 3 sekarang bagian dari cerita utama, di Bab 9 dan 10 (Level 41 sampai 51), lengkap dengan panah penunjuk jalan.
+- Syarat ke Bulan disebutkan di cerita utama. Pemain yang sudah melewati Level 40-an tanpa menamatkan Ekspedisi Bab 3 diberi tahu sekali, dan diingatkan lagi sebelum ke Bulan.
+- Cerita Kaum Nox di Bulan menyambung dengan Ekspedisi Bintang. Yang ditemui di Level 100 adalah rombongan terakhir yang dipimpin Ratu Nox, bukan musuh baru.
+- Nomor langkah cerita tidak berubah. Yang sudah lulus latihan atau menamatkan Ekspedisi langsung lewat, dan progres lama tetap aman.
+
 ## v2.88.0 (25 Desember 2026)
 
 - Letak monster di kawasan disusun ulang: makin jauh dari titik mulai, makin kuat. Monster dan boss kuat tidak lagi berada di dekat Titik Awal.
