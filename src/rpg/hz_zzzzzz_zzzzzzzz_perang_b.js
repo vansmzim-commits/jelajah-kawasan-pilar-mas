@@ -4,11 +4,11 @@
      pgFilm  langkah berupa adegan: layar bersih, pita hitam, bisa dilewati (tombol LEWATI, Enter, atau Esc).
      Kamera film kapal datang selalu di depan portal, paling miring sekitar 20 derajat, supaya lambung yang belum keluar tetap tersembunyi.
    ===================================================================== */
-const pgUI=(()=>{const e=document.createElement('div');e.id='pgF';e.innerHTML='<i></i><i></i><div><small></small><b></b><span></span></div><button type="button">LEWATI ⏭</button>';document.body.appendChild(e);const b=document.createElement('div');b.id='pgB';b.innerHTML='<div class="ebb pgj"><i></i><span></span></div>';$('ebBr').insertBefore(b,$('ebBo'));
+const pgUI=(()=>{const e=document.createElement('div');e.id='pgF';e.innerHTML='<i></i><i></i><div><small></small><b></b><span></span></div><button type="button">LEWATI ⏭</button>';document.body.appendChild(e);const b=document.createElement('div');b.id='pgBr';b.innerHTML='<div class="ebb pgj"><i></i><span></span></div>';$('ebBr').insertBefore(b,$('ebBo'));
  const s=document.createElement('style');s.textContent=`#pgF{display:none;position:fixed;inset:0;z-index:6;pointer-events:none;color:#fff;font-family:Nunito,sans-serif}body.pgf #pgF{display:block}#pgF>i{position:absolute;left:0;right:0;height:9vh;background:#000}#pgF>i:first-child{top:0}#pgF>i:nth-child(2){bottom:0}
 #pgF>div{position:absolute;left:max(5vw,env(safe-area-inset-left));bottom:14vh;max-width:min(76vw,620px);opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;text-shadow:0 2px 14px #000,0 0 3px #000}#pgF.tx>div{opacity:1;transform:none}#pgF small{display:block;font:900 13px Nunito,sans-serif;color:#ffd76a;letter-spacing:.06em}#pgF b{display:block;font:900 clamp(28px,5.4vw,54px)/1.05 Nunito,sans-serif}#pgF span{display:block;margin-top:5px;font:800 clamp(13px,1.8vw,18px)/1.35 Nunito,sans-serif;color:#dcebff}
 #pgF button{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(9vh + 10px);min-height:44px;padding:0 18px;border:2px solid rgba(255,255,255,.4);border-radius:22px;background:rgba(8,18,44,.72);color:#fff;font:900 13px Nunito,sans-serif;pointer-events:auto;cursor:pointer}
-body.pgf #ebU>*:not(#ebRd){visibility:hidden}body.pgf #ebRd{top:calc(9vh + 10px)}#pgB{display:none}body.pgm #pgB{display:block}.ebb.pgj i{background:linear-gradient(90deg,#1f9d57,#7dffb0)}.ebb.pgj.mrh i{background:linear-gradient(90deg,#c62828,#ff9a3c)}`;document.head.appendChild(s);e.querySelector('button').addEventListener('click',v=>{v.stopPropagation();pgLewati()});return e})();
+body.pgf #ebU>*:not(#ebRd){visibility:hidden}body.pgf #ebRd{top:calc(9vh + 10px)}#pgBr{display:none}body.pgm #pgBr{display:block}.ebb.pgj i{background:linear-gradient(90deg,#1f9d57,#7dffb0)}.ebb.pgj.mrh i{background:linear-gradient(90deg,#c62828,#ff9a3c)}`;document.head.appendChild(s);e.querySelector('button').addEventListener('click',v=>{v.stopPropagation();pgLewati()});return e})();
 addEventListener('keydown',e=>{if(!PG.film||dlgOpen)return;if(e.code==='Escape'||e.code==='Enter'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)pgLewati()}},true);
 function pgLewati(){if(!PG.film||PG.film.usai)return;SFX.click();PG.t=PG.film.T;PG.film.lewat=1}
 const pgJudul=(a,b,c)=>{const d=pgUI.querySelector('div');if(!b){pgUI.classList.remove('tx');return}d.children[0].textContent=a||'';d.children[1].textContent=b;d.children[2].textContent=c||'';pgUI.classList.add('tx')};
@@ -66,7 +66,7 @@ function pgLangkahTick(dt){if(!EB.kalah&&!EB.selesai&&PG.s){PG.t+=dt;EB.stT=PG.t
  pgJagaTick(dt);PG.S.forEach(S=>pgSekutuTick(S,dt));if(PG.jaga)pgReguTick(dt);pgTombakTick(dt);pgPortalTick(dt);
  // INTI ditekan: kapal ras ikut menembakkan senjata andalannya
  if(EB.intiT>0&&!PG.it){PG.it=1;PG.S.forEach(S=>{const e=EB.kunci&&!EB.kunci.mati&&!(EB.kunci.kubah&&EB.kunci.kubah.visible)&&EB.kunci.J.besar?EB.kunci:pgDekat(S.p,6000,1);if(e){S.ae=e;S.isi=Math.max(S.isi,.55)}})}else if(EB.intiT<=0)PG.it=0;
- if((PG.ut=(PG.ut||0)-dt)<=0&&PG.jaga){PG.ut=.15;const J=PG.jaga,u=J.hp/J.hm,b=pgUI.ownerDocument.getElementById('pgB').firstChild;b.firstChild.style.width=u*100+'%';b.lastChild.textContent=`${PG.A.ik} ${J.nama} ${Math.round(u*100)}%`;b.classList.toggle('mrh',u<.35)}}
+ if((PG.ut=(PG.ut||0)-dt)<=0&&PG.jaga){PG.ut=.15;const J=PG.jaga,u=J.hp/J.hm,b=pgUI.ownerDocument.getElementById('pgBr').firstChild;b.firstChild.style.width=u*100+'%';b.lastChild.textContent=`${PG.A.ik} ${J.nama} ${Math.round(u*100)}%`;b.classList.toggle('mrh',u<.35)}}
 
 /* ---------- mulai, ulang, menang, keluar ---------- */
 function pgSiapkan(A){if(EB.gx&&typeof gxLepas==='function')gxLepas();PG.tetap=1;ebBersih();PG.tetap=0;pgLepas();EB.pg=true;PG.A=A;PG.usai=0;PG.S=[];PG.T=[];const n=Math.min(ebSimpanan().b,8);Object.assign(EB,{bab:-1,L:[],st:null,li:PG.gr,lmax:Math.round(1100*(1+.08*n)),kuat:1+.05*n,inti:.3,energi:1,skor:0,jatuh:0,laju:0,yr:0,pr:0,roll:0,ky:0,kp:0,aman:3,hint:0,rcd:0,pcd:0,v0:95,v:95,Y:0,P:0,kmS:0,tugas:'',musik:'luncur'});EB.lambung=EB.lmax;EB.p.set(0,0,0);EB.q.identity();EB.qv.identity();
@@ -80,11 +80,11 @@ function pgMulai(A){if(!EB.on&&(KI.on||KI.km)&&!FLM.go)return flBerangkat({id:'p
  gelapkan(()=>{try{pgSiapkan(A)}catch(e){console.error(e);pgLepas();EB.on=false;document.body.classList.remove('ebm');toast('Pertempuran gagal dimuat','Coba lagi sebentar lagi')}},500)}
 function pgPilih(k=0){const A=pgKini(k),D=pgData(),jml=PGA.filter(q=>D.s[q.id]).length,R_=PGK.map(d=>`${d.ik} <b>${d.kapal}</b> (${d.n}): ${d.andalan.ik} ${d.andalan.n}`).join('<br>');
  say('⚔️ Pertempuran Galaksi',`📡 Sinyal darurat dari <b>${A.ik} ${A.n}</b>, ${A.t}.<br>${A.des}${D.s[A.id]?' '+'⭐'.repeat(D.s[A.id]):''}<br><br>Kapal induk yang bertempur bersama:<br>🌏 <b>Nusantara</b> (Bumi): 🌋 Meriam Inti Bumi<br>${R_}<br><br><small>Medan perang selalu berpindah: setiap kali menang, dan setiap 20 menit. Sudah diselamatkan: ${jml} dari ${PGA.length}.</small>`,[{t:'⚔️ Berangkat!',p:1,f:()=>pgMulai(A)},{t:'📡 Cari sinyal lain',f:()=>pgPilih((k+1)%PGA.length)},{t:'Nanti dulu'}])}
-function pgMenu(){say(`⚔️ ${PG.A.ik} ${PG.A.n}`,`Tugas: <b>${EB.tugas||'-'}</b><br>Perisai ${PG.A.n}: <b>${PG.jaga?Math.round(PG.jaga.hp/PG.jaga.hm*100):100}%</b>`,[{t:'▶️ Lanjutkan',p:1},{t:'🔁 Ulangi gelombang ini',f:pgUlang},{t:'🏠 Pulang ke geladak',f:()=>ebKeluar()}])}
+function pgMenuPerang(){say(`⚔️ ${PG.A.ik} ${PG.A.n}`,`Tugas: <b>${EB.tugas||'-'}</b><br>Perisai ${PG.A.n}: <b>${PG.jaga?Math.round(PG.jaga.hp/PG.jaga.hm*100):100}%</b>`,[{t:'▶️ Lanjutkan',p:1},{t:'🔁 Ulangi gelombang ini',f:pgUlang},{t:'🏠 Pulang ke geladak',f:()=>ebKeluar()}])}
 
 /* ---------- kait ke mesin Ekspedisi ---------- */
 {const f=ebLangkahTick;ebLangkahTick=function(dt){if(EB.pg)return pgLangkahTick(dt);return f(dt)}}
-{const f=ebMenu;ebMenu=function(){if(EB.on&&EB.pg)return PG.film?pgLewati():pgMenu();return f()}}
+{const f=ebMenu;ebMenu=function(){if(EB.on&&EB.pg)return PG.film?pgLewati():pgMenuPerang();return f()}}
 {const f=ebUlang;ebUlang=function(){if(EB.pg)return pgUlang();return f()}}
 {const f=ebSimpanLanjut;ebSimpanLanjut=function(){if(EB.pg)return;return f()}}
 {const f=ebBersih;ebBersih=function(){if(EB.pg&&!PG.tetap){const J=EB.jaga;pgLepas();if(J===EB.jaga)EB.jaga=null}return f()}}

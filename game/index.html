@@ -15,7 +15,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.98.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.99.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -393,7 +393,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.98.0 · Pertempuran Galaksi: kapal induk Bumi dan Bulan</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.99.0 · Pertempuran Galaksi: kapal induk Bumi dan Bulan</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -12606,7 +12606,7 @@ function pAtur(){return (window.__app&&__app.perlu()?'<h3>Aplikasi</h3>'+barisAt
  +'<h3>Bersama pemain lain</h3>'+barisAtur('teman','Terima permintaan teman','Pemain lain boleh mengajakmu berteman',saklar(!RS.tmOff,'tmset','','Terima permintaan teman'))
  +barisAtur('duel','Terima ajakan duel','Pemain lain boleh menantangmu',saklar(!RS.duelOff,'duelset','','Terima ajakan duel'))}
 function pTombol(){const t=document.body.classList.contains('touch'),L=t?[['Lingkaran kiri','Jalan'],['LARI','Lari, memakai energi'],['Panah atas','Lompat'],['BICARA','Bicara, lawan monster, buka peti, naik kendaraan'],['Geser layar','Melihat ke segala arah'],...(KAMTBL?[['Kamera','Mengunci atau membebaskan kamera']]:[]),['AUTOPILOT, GELADAK, ROBOT','Di antariksa: kapal terbang sendiri, berjalan di geladak, dan mengemudikan robot'],['Foto pemain','Buka Karakter'],['Teks misi','Buka Misi']]
-  :[['W A S D','Jalan (atau tombol panah)'],['Shift','Lari, memakai energi'],['Spasi','Lompat'],['E','Bicara, lawan monster, buka peti, naik kendaraan'],['Seret mouse','Melihat ke segala arah'],['I','Karakter'],['B','Tas'],['P','Pet'],['M','Misi'],['R','Naik atau turun dari pet'],['K','Mengunci atau membebaskan kamera'],['Q','Sapa'],['T','Chat'],['O, J, B','Di antariksa: autopilot, turun ke geladak, dan naik robot'],['Esc','Menu, atau tutup jendela']];
+  :[['W A S D','Jalan (atau tombol panah)'],['Shift','Lari, memakai energi'],['Spasi','Lompat'],['E','Bicara, lawan monster, buka peti, naik kendaraan'],['Seret mouse','Melihat ke segala arah'],['I','Karakter'],['B','Tas'],['P','Pet'],['M','Misi'],['R','Naik atau turun dari pet'],['K','Mengunci atau membebaskan kamera'],['Q','Sapa'],['T','Chat'],['O, J, B','Di antariksa: autopilot, turun ke geladak, dan naik robot'],['L','Di antariksa: menu kembali ke pangkalan'],['Esc','Menu, atau tutup jendela']];
  return '<h3>Tombol</h3><dl class="tbl">'+L.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')+'</dl>'}
 
 /* ---------- rak barang: kotak-kotak di kiri, rincian barang terpilih di kanan ---------- */
@@ -21532,10 +21532,22 @@ function awUI(segera){const t=performance.now();if(!segera&&t<awUt)return;awUt=t
  if(EB.awak===2&&RBT.w){const z=$('awZ'),q=z.querySelectorAll('i');z.querySelector('b').textContent=RBT.w.K.n+' · Zirah '+Math.round(RBT.hp)+'%';q[0].style.width=RBT.hp+'%';q[1].style.width=RBT.en*100+'%';z.classList.toggle('kr',RBT.hp<35)}}
 // tombol lingkaran dan petunjuk memakai angka robot selama robot dikemudikan
 {const f=ebLayarTick;ebLayarTick=function(dt){f(dt);if(EB.awak===2){const C=RBT.cd,p=(i,v)=>$(i).querySelector('u').style.setProperty('--k',v*100+'%');p('ebR',(C.rudal||0)/9);p('ebP',(C.perisai||0)/13);p('ebI',(C.jurus||0)/16);p('ebL',1-RBT.en);$('ebI').classList.toggle('siap',!C.jurus);$('ebP').classList.toggle('on',RBT.ps>0)}
- const n=$('ebHint'),x=!EB.awak?null:sentuh()?'':EB.awak===1?'WASD jalan · Shift lari · seret mouse melihat · C pandangan mata · H layar polos · B robot · J kembali ke kemudi':EB.awak===2?'WASD terbang · Spasi tembak · V pedang · Q rudal · F perisai · R jurus · T ubah wujud · Shift melesat · O otomatis · B pulang':null;if(x!==null&&n.textContent!==x)n.textContent=x}}
+ const n=$('ebHint'),x=!EB.awak?null:sentuh()?'':EB.awak===1?'WASD jalan · Shift lari · seret mouse melihat · C pandangan mata · H layar polos · B robot · J kemudi · L pangkalan':EB.awak===2?'WASD terbang · Spasi tembak · V pedang · Q rudal · F perisai · R jurus · T ubah wujud · Shift melesat · O otomatis · B mendarat · L pangkalan':null;if(x!==null&&n.textContent!==x)n.textContent=x}}
 {const f=gxUI;gxUI=function(){f();if(EB.awak===2)$('ebR').querySelector('span').textContent='RUDAL';if(EB.awak&&GLX.aksi===gxSandar&&EB.awak===2)GLX.aksi=null}}
-addEventListener('keydown',e=>{if(!EB.on||dlgOpen||PANEL||!playing||e.repeat||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;const k={KeyO:'auto',KeyJ:'geladak',KeyB:'robot',KeyT:'ubah',KeyV:'pedang',KeyH:'layar'}[e.code];if(!k)return;e.preventDefault();e.stopImmediatePropagation();if((k==='ubah'||k==='pedang')&&EB.awak!==2||k==='layar'&&EB.awak!==1||k==='geladak'&&EB.awak===2)return;if(k==='robot'&&EB.awak===1&&AW.dekat)return rbNaik(AW.dekat.i);AWT[k]()},true);
-Object.assign(window,{__aw:{AP,AW,RBT,EBW,apSet,awTurun,awKemudi,rbNaik,rbPulang,rbRudal,rbJurus,rbPedang,rbUbah,rbPerisai,awKeGeladak,awLayar,rbPilih,R}});
+addEventListener('keydown',e=>{if(!EB.on||dlgOpen||PANEL||!playing||e.repeat||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;const k={KeyO:'auto',KeyJ:'geladak',KeyB:'robot',KeyT:'ubah',KeyV:'pedang',KeyH:'layar',KeyL:'pangkalan'}[e.code];if(!k)return;e.preventDefault();e.stopImmediatePropagation();if((k==='ubah'||k==='pedang')&&EB.awak!==2||k==='layar'&&EB.awak!==1||k==='geladak'&&EB.awak===2)return;if(k==='robot'&&EB.awak===1&&AW.dekat)return rbNaik(AW.dekat.i);AWT[k]()},true);
+/* ---------- menu pangkalan (v2.98): pulang dari kemudi, geladak, atau robot ---------- */
+const pgTugas=()=>EB.gx?!!GLX.run&&!GLX.run.acara:!!EB.st||!!EB.pg;
+function pgKeluar(f,ms=500){if(EB.awak)awLepas();ebNol();gelapkan(()=>{if(!EB.on)return;ebSimpanLanjut();if(EB.gx)gxLepas();ebBersih();EB.on=false;document.body.classList.remove('ebm','gxm');awBersih();pl.visible=true;f()},ms)}
+// Pangkalan Antariksa di Bumi: titik yang sama dengan Batu Teleportnya
+function pgBumi(){SFX.magic();pgKeluar(()=>{const T=TP.find(q=>q.id==='antariksa'),p=pl.position;KI.on=window.__diKapal=false;p.set(T.x,0,T.z+2.4);vy=0;yaw=0;pitch=.25;pl.rotation.y=Math.PI;cam.position.set(p.x,4,p.z+9);if(PET_ON){const o=petObj();if(o)o.g.position.set(p.x+1.6,0,p.z+1)}window.__mpSend&&window.__mpSend(true);rsave(true);toast('🚀 Pangkalan Antariksa','Selamat datang kembali di Bumi')})}
+function pgUtopia(){if(GLX.sis!=='utopia'){if(EB.awak)awLepas();return gxTarik()}if(GLX.run){GLX.run=null;GLX.ch=null;gxSuarSet()}SFX.magic();gelapkan(()=>{if(!EB.on||!GLX.U)return;if(EB.awak)awLepas();apSet(false,1);ebBersih();GLX.pandu=null;EB.diam=false;const P=gxDokPose(),d=P.p.clone().sub(GLX.U.position).setY(0).normalize();EB.p.copy(P.p).addScaledVector(d,1500).add(_aw1.set(0,260,0));EB.Y=P.Y;EB.P=0;EB.kmS=0;gxSandar()},400)}
+function pgMenu(){if(!EB.on||EB.kalah||EB.selesai||EB.sinema||EB.gx&&GLX.sandar||dlgOpen)return;const o=[];if(EB.awak===2&&!RBT.pulang)o.push({t:'🛬 Mendarat di kapal Nusantara',f:rbPulang,p:1});
+ if(EB.gx)o.push({t:'🏛️ Stasiun Utopia',f:pgUtopia});o.push({t:'🚀 Pangkalan Antariksa di Bumi',f:pgBumi,p:EB.awak!==2});if(izBoleh('luna'))o.push({t:'🌙 Kota Luna Raya di Bulan',f:()=>{SFX.magic();pgKeluar(()=>bulanTiba(true),400)}});o.push({t:'🛳️ Geladak Nusantara di Bumi',f:()=>{if(EB.awak)awLepas();ebKeluar()}},{t:'Batal'});
+ say('🏠 Kembali ke pangkalan','Mau pulang ke mana?'+(pgTugas()?'<br><small>Tugas yang sedang berjalan akan berhenti, kecuali kamu hanya mendarat di kapal Nusantara.</small>':''),o)}
+{const b=document.createElement('button');b.type='button';b.id='pgB';b.setAttribute('aria-label','Kembali ke pangkalan');b.innerHTML='🏠<span> PANGKALAN</span>';b.addEventListener('click',v=>{v.stopPropagation();b.blur();pgMenu()});$('ebNa').insertBefore(b,$('ebKm'));
+ const s=document.createElement('style');s.textContent='#pgB{background:linear-gradient(160deg,#1f6fb0,#12306a)!important;box-shadow:inset 0 0 0 1.5px rgba(150,220,255,.6)}@media (max-width:1000px){body:not(.awr) #pgB span{display:none}}';document.head.appendChild(s)}
+AWT.pangkalan=pgMenu;
+Object.assign(window,{__aw:{pgMenu,AP,AW,RBT,EBW,apSet,awTurun,awKemudi,rbNaik,rbPulang,rbRudal,rbJurus,rbPedang,rbUbah,rbPerisai,awKeGeladak,awLayar,rbPilih,R}});
 
 /* =====================================================================
    PERTEMPURAN GALAKSI — benteng atau planet diserang Nox, dan kapal induk semua ras datang membantu lewat portal.
@@ -21652,11 +21664,11 @@ function pgPurnama(v,e){const R=Math.max(130,Math.min(260,(e?e.r:90)*1.5));ebLed
      pgFilm  langkah berupa adegan: layar bersih, pita hitam, bisa dilewati (tombol LEWATI, Enter, atau Esc).
      Kamera film kapal datang selalu di depan portal, paling miring sekitar 20 derajat, supaya lambung yang belum keluar tetap tersembunyi.
    ===================================================================== */
-const pgUI=(()=>{const e=document.createElement('div');e.id='pgF';e.innerHTML='<i></i><i></i><div><small></small><b></b><span></span></div><button type="button">LEWATI ⏭</button>';document.body.appendChild(e);const b=document.createElement('div');b.id='pgB';b.innerHTML='<div class="ebb pgj"><i></i><span></span></div>';$('ebBr').insertBefore(b,$('ebBo'));
+const pgUI=(()=>{const e=document.createElement('div');e.id='pgF';e.innerHTML='<i></i><i></i><div><small></small><b></b><span></span></div><button type="button">LEWATI ⏭</button>';document.body.appendChild(e);const b=document.createElement('div');b.id='pgBr';b.innerHTML='<div class="ebb pgj"><i></i><span></span></div>';$('ebBr').insertBefore(b,$('ebBo'));
  const s=document.createElement('style');s.textContent=`#pgF{display:none;position:fixed;inset:0;z-index:6;pointer-events:none;color:#fff;font-family:Nunito,sans-serif}body.pgf #pgF{display:block}#pgF>i{position:absolute;left:0;right:0;height:9vh;background:#000}#pgF>i:first-child{top:0}#pgF>i:nth-child(2){bottom:0}
 #pgF>div{position:absolute;left:max(5vw,env(safe-area-inset-left));bottom:14vh;max-width:min(76vw,620px);opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;text-shadow:0 2px 14px #000,0 0 3px #000}#pgF.tx>div{opacity:1;transform:none}#pgF small{display:block;font:900 13px Nunito,sans-serif;color:#ffd76a;letter-spacing:.06em}#pgF b{display:block;font:900 clamp(28px,5.4vw,54px)/1.05 Nunito,sans-serif}#pgF span{display:block;margin-top:5px;font:800 clamp(13px,1.8vw,18px)/1.35 Nunito,sans-serif;color:#dcebff}
 #pgF button{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(9vh + 10px);min-height:44px;padding:0 18px;border:2px solid rgba(255,255,255,.4);border-radius:22px;background:rgba(8,18,44,.72);color:#fff;font:900 13px Nunito,sans-serif;pointer-events:auto;cursor:pointer}
-body.pgf #ebU>*:not(#ebRd){visibility:hidden}body.pgf #ebRd{top:calc(9vh + 10px)}#pgB{display:none}body.pgm #pgB{display:block}.ebb.pgj i{background:linear-gradient(90deg,#1f9d57,#7dffb0)}.ebb.pgj.mrh i{background:linear-gradient(90deg,#c62828,#ff9a3c)}`;document.head.appendChild(s);e.querySelector('button').addEventListener('click',v=>{v.stopPropagation();pgLewati()});return e})();
+body.pgf #ebU>*:not(#ebRd){visibility:hidden}body.pgf #ebRd{top:calc(9vh + 10px)}#pgBr{display:none}body.pgm #pgBr{display:block}.ebb.pgj i{background:linear-gradient(90deg,#1f9d57,#7dffb0)}.ebb.pgj.mrh i{background:linear-gradient(90deg,#c62828,#ff9a3c)}`;document.head.appendChild(s);e.querySelector('button').addEventListener('click',v=>{v.stopPropagation();pgLewati()});return e})();
 addEventListener('keydown',e=>{if(!PG.film||dlgOpen)return;if(e.code==='Escape'||e.code==='Enter'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)pgLewati()}},true);
 function pgLewati(){if(!PG.film||PG.film.usai)return;SFX.click();PG.t=PG.film.T;PG.film.lewat=1}
 const pgJudul=(a,b,c)=>{const d=pgUI.querySelector('div');if(!b){pgUI.classList.remove('tx');return}d.children[0].textContent=a||'';d.children[1].textContent=b;d.children[2].textContent=c||'';pgUI.classList.add('tx')};
@@ -21714,7 +21726,7 @@ function pgLangkahTick(dt){if(!EB.kalah&&!EB.selesai&&PG.s){PG.t+=dt;EB.stT=PG.t
  pgJagaTick(dt);PG.S.forEach(S=>pgSekutuTick(S,dt));if(PG.jaga)pgReguTick(dt);pgTombakTick(dt);pgPortalTick(dt);
  // INTI ditekan: kapal ras ikut menembakkan senjata andalannya
  if(EB.intiT>0&&!PG.it){PG.it=1;PG.S.forEach(S=>{const e=EB.kunci&&!EB.kunci.mati&&!(EB.kunci.kubah&&EB.kunci.kubah.visible)&&EB.kunci.J.besar?EB.kunci:pgDekat(S.p,6000,1);if(e){S.ae=e;S.isi=Math.max(S.isi,.55)}})}else if(EB.intiT<=0)PG.it=0;
- if((PG.ut=(PG.ut||0)-dt)<=0&&PG.jaga){PG.ut=.15;const J=PG.jaga,u=J.hp/J.hm,b=pgUI.ownerDocument.getElementById('pgB').firstChild;b.firstChild.style.width=u*100+'%';b.lastChild.textContent=`${PG.A.ik} ${J.nama} ${Math.round(u*100)}%`;b.classList.toggle('mrh',u<.35)}}
+ if((PG.ut=(PG.ut||0)-dt)<=0&&PG.jaga){PG.ut=.15;const J=PG.jaga,u=J.hp/J.hm,b=pgUI.ownerDocument.getElementById('pgBr').firstChild;b.firstChild.style.width=u*100+'%';b.lastChild.textContent=`${PG.A.ik} ${J.nama} ${Math.round(u*100)}%`;b.classList.toggle('mrh',u<.35)}}
 
 /* ---------- mulai, ulang, menang, keluar ---------- */
 function pgSiapkan(A){if(EB.gx&&typeof gxLepas==='function')gxLepas();PG.tetap=1;ebBersih();PG.tetap=0;pgLepas();EB.pg=true;PG.A=A;PG.usai=0;PG.S=[];PG.T=[];const n=Math.min(ebSimpanan().b,8);Object.assign(EB,{bab:-1,L:[],st:null,li:PG.gr,lmax:Math.round(1100*(1+.08*n)),kuat:1+.05*n,inti:.3,energi:1,skor:0,jatuh:0,laju:0,yr:0,pr:0,roll:0,ky:0,kp:0,aman:3,hint:0,rcd:0,pcd:0,v0:95,v:95,Y:0,P:0,kmS:0,tugas:'',musik:'luncur'});EB.lambung=EB.lmax;EB.p.set(0,0,0);EB.q.identity();EB.qv.identity();
@@ -21728,11 +21740,11 @@ function pgMulai(A){if(!EB.on&&(KI.on||KI.km)&&!FLM.go)return flBerangkat({id:'p
  gelapkan(()=>{try{pgSiapkan(A)}catch(e){console.error(e);pgLepas();EB.on=false;document.body.classList.remove('ebm');toast('Pertempuran gagal dimuat','Coba lagi sebentar lagi')}},500)}
 function pgPilih(k=0){const A=pgKini(k),D=pgData(),jml=PGA.filter(q=>D.s[q.id]).length,R_=PGK.map(d=>`${d.ik} <b>${d.kapal}</b> (${d.n}): ${d.andalan.ik} ${d.andalan.n}`).join('<br>');
  say('⚔️ Pertempuran Galaksi',`📡 Sinyal darurat dari <b>${A.ik} ${A.n}</b>, ${A.t}.<br>${A.des}${D.s[A.id]?' '+'⭐'.repeat(D.s[A.id]):''}<br><br>Kapal induk yang bertempur bersama:<br>🌏 <b>Nusantara</b> (Bumi): 🌋 Meriam Inti Bumi<br>${R_}<br><br><small>Medan perang selalu berpindah: setiap kali menang, dan setiap 20 menit. Sudah diselamatkan: ${jml} dari ${PGA.length}.</small>`,[{t:'⚔️ Berangkat!',p:1,f:()=>pgMulai(A)},{t:'📡 Cari sinyal lain',f:()=>pgPilih((k+1)%PGA.length)},{t:'Nanti dulu'}])}
-function pgMenu(){say(`⚔️ ${PG.A.ik} ${PG.A.n}`,`Tugas: <b>${EB.tugas||'-'}</b><br>Perisai ${PG.A.n}: <b>${PG.jaga?Math.round(PG.jaga.hp/PG.jaga.hm*100):100}%</b>`,[{t:'▶️ Lanjutkan',p:1},{t:'🔁 Ulangi gelombang ini',f:pgUlang},{t:'🏠 Pulang ke geladak',f:()=>ebKeluar()}])}
+function pgMenuPerang(){say(`⚔️ ${PG.A.ik} ${PG.A.n}`,`Tugas: <b>${EB.tugas||'-'}</b><br>Perisai ${PG.A.n}: <b>${PG.jaga?Math.round(PG.jaga.hp/PG.jaga.hm*100):100}%</b>`,[{t:'▶️ Lanjutkan',p:1},{t:'🔁 Ulangi gelombang ini',f:pgUlang},{t:'🏠 Pulang ke geladak',f:()=>ebKeluar()}])}
 
 /* ---------- kait ke mesin Ekspedisi ---------- */
 {const f=ebLangkahTick;ebLangkahTick=function(dt){if(EB.pg)return pgLangkahTick(dt);return f(dt)}}
-{const f=ebMenu;ebMenu=function(){if(EB.on&&EB.pg)return PG.film?pgLewati():pgMenu();return f()}}
+{const f=ebMenu;ebMenu=function(){if(EB.on&&EB.pg)return PG.film?pgLewati():pgMenuPerang();return f()}}
 {const f=ebUlang;ebUlang=function(){if(EB.pg)return pgUlang();return f()}}
 {const f=ebSimpanLanjut;ebSimpanLanjut=function(){if(EB.pg)return;return f()}}
 {const f=ebBersih;ebBersih=function(){if(EB.pg&&!PG.tetap){const J=EB.jaga;pgLepas();if(J===EB.jaga)EB.jaga=null}return f()}}
