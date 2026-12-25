@@ -11,6 +11,10 @@
 - Cerita **Senandung Pasang Angin** dalam 9 langkah dengan Layang, Ratu Kemuning, Paman Garang, Selam, Ki Sangga Riak, dan Mbah Gending, termasuk Balap Gerbang Angin menunggang Sembrani, Selancar Bahari, memadamkan Kabut Jelaga, dan Lagu Penetas. Di akhir cerita, Telur Senandung menetas menjadi **Si Rukun**.
 - Sepuluh pulau dengan jembatan tali, rumah rotan Pawana, rumah panggung Ranu, air terjun, sarang naga di tebing, naga yang terbang dan berenang di laguna, fakta tentang rangkong, pari manta, bom ikan, kabut asap, dan batu apung. Prestasi baru Sahabat Teluk Seribu Menara.
 
+- Setelah cerita Arga tamat, terbuka **delapan misi sampingan** yang bisa diulang: Rawat Si Rukun, Balap Gerbang Angin Mingguan, Lomba Selam Taman Lamun, Tanam Lembah Jelaga, Tanam Karang Gua Biru, Buku Naga, Antar Pelana, dan Si Siput Terbang. Lembah Jelaga dan Gua Biru benar-benar berubah hijau dan berwarna seiring pemain menanam.
+- **Si Rukun** menjadi peliharaan pemain. Ia tumbuh kalau diberi makan dan diajari siulan, membantu bertarung, dan setelah dewasa bisa dinaiki. Di Teluk Seribu Menara ia bisa terbang dan berenang.
+- Halaman Petualangan punya bagian **Kisah tambahan** untuk Arga, lengkap dengan daftar misi dan halaman Buku Naga. **Layang** bisa diajak jalan setelah cerita tamat. Tiga prestasi baru.
+
 ## v2.92.1 (25 Desember 2026)
 
 - Masuk ke Karang Gema lebih mudah: di dekat Pelampung Segara muncul tombol **🤿 Selam**, baik saat masih di perahu maupun saat berenang. Dari perahu, pemain otomatis turun dan perahunya menunggu di pelampung.
