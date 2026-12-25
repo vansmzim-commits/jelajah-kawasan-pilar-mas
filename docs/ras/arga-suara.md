@@ -1,7 +1,7 @@
 # Musik dan suara planet Arga
 
-> Kode: `src/rpg/hz_zzzzzz_zzzzzzzzzz_xb_wl_arga_suara.js` (satu berkas, dimuat sesudah `..._xb_wl_arga.js`). Tidak ada berkas lama yang diubah.
-> Semua bunyi dihitung di HP saat pemain tiba, seperti gamelan Arunala. Tidak ada berkas audio, tidak ada layanan luar. Bank bunyinya sekitar 5 MB dan dicicil 2,5 sampai 4 ms per bingkai.
+> Kode: `src/rpg/hz_zzzzzz_zzzzzzzzzz_xb_wl_arga_suara.js` (satu berkas, dimuat sesudah `..._xb_wl_arga.js`). Satu-satunya berkas lama yang diubah: `a_suara.js`, keterangan ElevenLabs di pengaturan suara.
+> Musik dan siulan dihitung di HP saat pemain tiba, seperti gamelan Arunala. Suara naga, kepak sayap, dan alam memakai rekaman di `game/audio/arga.json` (831 KB, dimuat saat tiba di Arga). Bank bunyinya sekitar 5 MB dan dicicil 2,5 sampai 4 ms per bingkai.
 
 ## Lagu Penetas
 
@@ -35,9 +35,19 @@ Satu jam ketukan untuk semua lapis; berpindah pulau hanya mengubah keras tiap la
 
 Di Lembah Jelaga sebelum tamat, semua suara teredam: kabut memakan suara.
 
+## Rekaman ElevenLabs
+
+Rekaman dipilih Irpan dari akun ElevenLabs miliknya (paket Free: wajib menyebut elevenlabs.io dan tidak untuk keperluan komersial). Berkas asli ada di folder proyek `arga/suara/mentah`.
+
+**Satu pengaturan untuk mematikan rekaman:** `const SUARA_REKAM=true;` di `src/rpg/a_suara.js`. Ubah ke `false` lalu `python3 src/build.py`: rekaman tidak dimuat, semua bunyi Arga kembali dibuat kode di HP, dan sebutan ElevenLabs di Pengaturan ikut hilang.
+
+- `python3 src/suara/arga.py FOLDER_MENTAH` memotong, menyetel keras, dan menulis `game/audio/arga.json`. Titik potongnya di `src/suara/arga-potong.json`. Mengganti satu rekaman cukup taruh berkas baru dengan nama yang sama, sesuaikan detiknya, lalu jalankan lagi.
+- Isi: `sembrani` 3, `bahari` 3, `rukun` 4, `kepak` 5 ragam, dan putaran `angin`, `ombak`, `terjun`, `bawah`.
+- Bunyi yang tidak ada di `arga.json` (`kibas` air, tetes, letupan), atau semuanya bila berkas itu gagal dimuat, memakai bunyi buatan kode.
+
 ## Naga, siulan, alam
 
-- **Sembrani** 3 raungan (Si Mega lebih rendah, Kilap lebih tinggi), **Bahari** 2 dengung panjang, **Si Rukun** 3 suara yang selalu dua nada sekaligus karena ia mendengar dua lagu. Raungan jauh dipantulkan menara batu.
+- **Sembrani** 3 raungan (Si Mega lebih rendah, Kilap lebih tinggi), **Bahari** 3 panggilan panjang, **Si Rukun** 4 suara kecil. Raungan jauh dipantulkan menara batu.
 - **Kepakan sayap** mengikuti gerak sayap yang sebenarnya: `agsKepak` mencari sendi yang ayunannya paling lebar dan berbunyi saat sayap mulai turun. Kalau gerakan naga diubah, bunyinya ikut sendiri selama sayap diputar lewat `rotation.z`.
 - **Siulan pribadi** empat nada (`AGSW`): Layang, Selam, Ratu Kemuning, Ki Sangga, Paman Garang, dan `pemain`. Mereka bersiul saat pemain mendekat, lalu naganya menjawab. Naga Paman Garang baru menjawab setelah cerita tamat.
 - **Alam**: angin (naik di ketinggian dan di Gerbang Angin), ombak (naik di tepi pulau), air terjun (Senandung dan semua air terjun Pulau Awang, makin keras dan makin tajam saat didekati), bawah air, tetes gua di Gua Biru, letupan bara di Lembah Jelaga.

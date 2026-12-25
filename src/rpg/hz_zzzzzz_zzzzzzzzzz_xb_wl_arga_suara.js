@@ -1,7 +1,8 @@
 /* =====================================================================
    SUARA PLANET ARGA — Lagu Penetas, musik jelajah dua suku, suara naga, siulan, dan suara alam Teluk Seribu Menara.
    Panduan dan not lengkapnya: docs/ras/arga-suara.md.
-   Semua bunyi dibuat di HP saat pemain tiba (tanpa berkas dan tanpa layanan luar), seperti gamelan Arunala (arBuf) dan ombak pantai.
+   Musik, siulan, dan cadangan semua bunyi dibuat di HP saat pemain tiba, seperti gamelan Arunala (arBuf).
+   Suara naga, sayap, dan alam memakai rekaman ElevenLabs bila audio/arga.json ada (agsRekam).
    Tombol suara tetap berlaku: musik lewat G_.duck (Musik latar), suara naga lewat G_.ef dan alam lewat G_.sua (Efek & suasana).
    Lagu Penetas (AGSP separuh Pawana, AGSN separuh Ranu): 16 birama 3/4. Separuh tinggi dan separuh rendah saling mengisi; birama 13-16
      ("langit turun, laut naik") baru terdengar setelah dua suku bernyanyi bersama (langkah cerita > 8), atau di kegiatan penetas dan pesta.
@@ -10,7 +11,7 @@
    Dipakai berkas lain: agsNaga(jenis, benda atau [x,y,z], {v,r,t}) jenis 'sembrani' | 'bahari' | 'rukun'; agsSiul(k, tempat);
      AGS.selam=true/false memaksa suara bawah air (tanpa itu: kamera di bawah muka air laguna). Uji: window.__ags.
    ===================================================================== */
-const AGS={B:{},antre:[],minta:{},alam:null,mus:null,naga:[],bisu:0,selam:null,q:0,air:0,T:0,jeda:9,siulT:{},kini:false,lepas:0};
+const AGS={rk:0,rg:{},L:{},B:{},antre:[],minta:{},alam:null,mus:null,naga:[],bisu:0,selam:null,q:0,air:0,T:0,jeda:9,siulT:{},kini:false,lepas:0};
 const AGSR=22050,AGSK=6.28318531;
 
 /* ---------- bengkel bunyi: dicicil sedikit per bingkai supaya game tidak tersendat ---------- */
@@ -59,13 +60,20 @@ const AGSB_={
  kibas:()=>{const N=agsSv(),F=[[0,420],[.28,1700],[1.1,480]],E=[[0,0],[.22,1],[.5,.5],[1.1,0]];return[1.1,t=>N(agsAc(),agsGr(F,t)*(1+.25*Math.sin(t*71)*Math.sin(t*43)),.7)*agsGr(E,t)]},
  ...Object.fromEntries(Object.keys(AGSW).map(k=>['siul-'+k,()=>agsSiulan(AGSW[k])]))};
 function agsMinta(k,dulu){if(AGS.B[k]||AGS.minta[k]||!AGSB_[k])return;AGS.minta[k]=1;const[D,f]=AGSB_[k]();AGS.antre[dulu?'unshift':'push']({k,g:agsIsi(D,f)})}
-function agsKerja(ms){const t0=performance.now();while(AGS.antre.length&&performance.now()-t0<ms){const q=AGS.antre[0],h=q.g.next();if(!h.done)continue;const b=AC.createBuffer(1,h.value.length,AGSR);b.getChannelData(0).set(h.value);AGS.B[q.k]=b;AGS.antre.splice(AGS.antre.indexOf(q),1)}}
+function agsKerja(ms){const t0=performance.now();while(AGS.antre.length&&performance.now()-t0<ms){const q=AGS.antre[0],h=q.g.next();if(!h.done)continue;if(!AGS.B[q.k]){const b=AC.createBuffer(1,h.value.length,AGSR);b.getChannelData(0).set(h.value);AGS.B[q.k]=b}AGS.antre.splice(AGS.antre.indexOf(q),1)}}
 const agsBuf=k=>AGS.B[k]||(agsMinta(k,true),null);
+// rekaman ElevenLabs (audio/arga.json, dibuat src/suara/arga.py) dimuat saat tiba dan menggantikan bunyi buatan kode yang senama;
+//   tanpa berkasnya, atau bila gagal dimuat, semua tetap memakai bunyi buatan kode. AGS.rg = jumlah ragam tiap jenis, AGS.L = suara alam berputar
+function agsRekam(){if(AGS.rk||!SUARA_REKAM)return;AGS.rk=1;ambil('arga.json').then(r=>r.json()).then(j=>{const N={};Object.keys(j.p).forEach(k=>{const a=k.replace(/\d+$/,'');(N[a]=N[a]||[]).push(k)});
+  for(const a in N)Promise.all(N[a].sort().map(k=>decode(bita(j.p[k])))).then(B=>{B.forEach((b,i)=>AGS.B[a+i]=b);AGS.rg[a]=B.length}).catch(()=>{});
+  Promise.all(Object.keys(j.l).map(k=>decode(bita(j.l[k].d)).then(b=>AGS.L[k]={b,s:j.l[k]}).catch(()=>{}))).then(()=>{if(AGS.alam&&Object.keys(AGS.L).length){const A=AGS.alam;Object.keys(A.v).forEach(k=>agsSet(A,k,0,.5));setTimeout(()=>{if(AGS.alam===A)agsLepas()},500)}})}).catch(()=>{})}
+// kepak dan kibas boleh punya beberapa ragam rekaman
+const agsRagam=k=>AGS.rg[k]?k+(Math.random()*AGS.rg[k]|0):k;
 
 /* ---------- memainkan bunyi ---------- */
 const agsArah=(x,z)=>{const e=cam.matrixWorld.elements,a=x-cam.position.x,b=z-cam.position.z,l=Math.hypot(a,b);return l<1?0:(a*e[0]+b*e[2])/l*Math.min(1,l/12)*.75};
 const agsPan=(ke_,p)=>{if(!p||!AC.createStereoPanner)return ke_;const q=AC.createStereoPanner();q.pan.value=Math.max(-1,Math.min(1,p));q.connect(ke_);return q};
-function agsMain(k,{v=1,r=1,w=0,pan=0,ke:J,lp=0}={}){if(!AC||AC.state!=='running'||v<.004)return null;const b=agsBuf(k);if(!b)return null;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=r;g.gain.value=v;let o=s;if(lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;s.connect(f);o=f}o.connect(g);g.connect(agsPan(J||G_.ef,pan));s.start(Math.max(AC.currentTime,w));return{s,g}}
+function agsMain(k,{v=1,r=1,w=0,pan=0,ke:J,lp=0}={}){if(!AC||AC.state!=='running'||v<.004)return null;const b=agsBuf(agsRagam(k));if(!b)return null;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=r;g.gain.value=v;let o=s;if(lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;s.connect(f);o=f}o.connect(g);g.connect(agsPan(J||G_.ef,pan));s.start(Math.max(AC.currentTime,w));return{s,g}}
 // satu nada: alat k, not m (69 = A4), mulai w, lama d detik; alat pukul meluruh sendiri
 const AGSD={suling:[69,76,83],tinggi:[71,76,81],rendah:[45,54,61],bonang:[57],bambu:[69]},AGSU={suling:[.02,.07],tinggi:[.05,.16],rendah:[.07,.2]};
 function agsNot(k,m,w,d,v,J,pan){const D=AGSD[k];let a=D[0];D.forEach(q=>{if(Math.abs(q-m)<Math.abs(a-m))a=q});const q=agsMain(k+a,{v,r:Math.pow(2,(m-a)/12),w,pan,ke:J});if(!q)return;const U=AGSU[k];if(!U)return;const t=Math.max(AC.currentTime,w),G=q.g.gain;G.value=0;G.setValueAtTime(0,t);G.linearRampToValueAtTime(v,t+U[0]);G.setValueAtTime(v,t+Math.max(U[0],d-.04));G.setTargetAtTime(0,t+Math.max(U[0],d-.04),U[1]);q.s.stop(t+d+U[1]*7)}
@@ -132,7 +140,7 @@ const AGSTK=(()=>{const N=Array(48).fill(-1),isi=(L,a)=>L.forEach(([s],i)=>{if(s
 const _agv=new THREE.Vector3(),agsTampak=g=>{for(let o=g;o;o=o.parent){if(!o.visible)return false;if(o===scene)return true}return false};
 const agsDi=q=>q?Array.isArray(q)?_agv.set(...q):q.getWorldPosition(_agv):null;
 // jenis: sembrani | bahari | rukun. i = ragam suara, r = tinggi rendah (naga tua .82, naga muda 1.25), t = tunda
-function agsNaga(j,di,{v=1,r=1,t=0,i,pan}={}){const n={sembrani:3,bahari:2,rukun:3}[j];if(!n||!AC||AC.state!=='running'||!RS.ve)return null;const p=agsDi(di),d=p?p.distanceTo(cam.position):8,k=v*34/(34+d)*(1-.95*AGS.q),P=pan??(p?agsArah(p.x,p.z):0);if(i===undefined)i=Math.random()*n|0;const R_=r*(.96+Math.random()*.08),w=AC.currentTime+t,K=j+i,lp=d>50?Math.max(900,7000-d*30):0,o=agsMain(K,{v:k*.62,r:R_,w,pan:P,lp});
+function agsNaga(j,di,{v=1,r=1,t=0,i,pan}={}){const n=AGS.rg[j]||{sembrani:3,bahari:2,rukun:3}[j];if(!n||!AC||AC.state!=='running'||!RS.ve)return null;const p=agsDi(di),d=p?p.distanceTo(cam.position):8,k=v*34/(34+d)*(1-.95*AGS.q),P=pan??(p?agsArah(p.x,p.z):0);i=i===undefined?Math.random()*n|0:i%n;const R_=r*(.96+Math.random()*.08),w=AC.currentTime+t,K=j+i,lp=d>50?Math.max(900,7000-d*30):0,o=agsMain(K,{v:k*.62,r:R_,w,pan:P,lp});
  // pantulan dari menara batu
  if(o&&j!=='rukun'&&d>14&&!AGS.air){agsMain(K,{v:k*.2,r:R_,w:w+.38,pan:-P,lp:1500});agsMain(K,{v:k*.1,r:R_,w:w+.81,pan:P*.5,lp:900})}return o}
 function agsSiul(k,di,{v=1,t=0}={}){const p=agsDi(di),d=p?p.distanceTo(cam.position):5;return RS.ve?agsMain('siul-'+(AGSW[k]?k:'pemain'),{v:v*.34*16/(16+d)*(1-.95*AGS.q),w:AC?AC.currentTime+t:0,pan:p?agsArah(p.x,p.z):0}):null}
@@ -145,9 +153,11 @@ const _agw=new THREE.Vector3();
 /* ---------- alam: angin, ombak, air terjun, bawah air (satu derau, beberapa saringan) ---------- */
 // air terjun [u, w, y bawah, y atas]: Air Terjun Senandung dan semua air terjun Pulau Awang
 const AGSA=[[0,-29,0,46,1],...AGW.map(([u,w,y,r,L],j)=>{const a=j*2+.4;return L?[u+Math.sin(a)*r,w+Math.cos(a)*r,y-L,y,.8]:null}).filter(Boolean)];
+// lapis alam -> [rekaman, keras, saringan, frekuensi]. Air terjun dari jauh hanya gemuruhnya, dari dekat ditambah desis percik
+const AGSRL={angin:['angin',1.9],ombak:['ombak',1.9],terjun:['terjun',2.6,'lowpass',750],percik:['terjun',2,'highpass',750],bawah:['bawah',1.7]};
 function agsAlam(){if(AGS.alam)return AGS.alam;const n=AGSR*5|0,m=AGSR*.4|0,b=AC.createBuffer(1,n,AGSR),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=agsAc()*.5;for(let i=0;i<m;i++){const k=i/m;d[i]=d[i]*Math.sqrt(k)+d[n-m+i]*Math.sqrt(1-k)}const S=[],A=AGS.alam={S,v:{}};
  const g=(v,J)=>{const q=AC.createGain();q.gain.value=v;q.connect(J);return q},lfo=(f,v,par)=>{const o=AC.createOscillator(),a=AC.createGain();o.frequency.value=f;a.gain.value=v;o.connect(a);a.connect(par);o.start();S.push(o)};
- const lapis_=(nm,L)=>{const pn=AC.createStereoPanner?AC.createStereoPanner():null;if(pn)pn.connect(A.f);const G=A[nm]=g(0,pn||A.f);G.pan=pn;A.v[nm]=0;L.forEach(([tp,fr,Q,v,r,lf,dv,df])=>{const s=AC.createBufferSource(),q=AC.createBiquadFilter(),e=g(v,G);s.buffer=b;s.loop=true;s.loopEnd=(n-m)/AGSR;s.playbackRate.value=r;q.type=tp;q.frequency.value=fr;q.Q.value=Q;s.connect(q);q.connect(e);s.start(0,Math.random()*3);S.push(s);if(lf)lfo(lf,v*dv,e.gain);if(df)lfo(lf*1.37,df,q.frequency)})};
+ const lapis_=(nm,L)=>{const pn=AC.createStereoPanner?AC.createStereoPanner():null;if(pn)pn.connect(A.f);const G=A[nm]=g(0,pn||A.f);G.pan=pn;A.v[nm]=0;const k_=AGSRL[nm],r_=k_&&AGS.L[k_[0]];if(r_){const s=AC.createBufferSource();s.buffer=r_.b;s.loop=true;s.loopStart=r_.s.a;s.loopEnd=r_.s.b;let o=s;if(k_[2]){const q=AC.createBiquadFilter();q.type=k_[2];q.frequency.value=k_[3];s.connect(q);o=q}o.connect(g(k_[1],G));s.start(0,r_.s.a+Math.random()*3);S.push(s);return}L.forEach(([tp,fr,Q,v,r,lf,dv,df])=>{const s=AC.createBufferSource(),q=AC.createBiquadFilter(),e=g(v,G);s.buffer=b;s.loop=true;s.loopEnd=(n-m)/AGSR;s.playbackRate.value=r;q.type=tp;q.frequency.value=fr;q.Q.value=Q;s.connect(q);q.connect(e);s.start(0,Math.random()*3);S.push(s);if(lf)lfo(lf,v*dv,e.gain);if(df)lfo(lf*1.37,df,q.frequency)})};
  A.f=AC.createBiquadFilter();A.f.type='lowpass';A.f.frequency.value=9500;A.f.connect(G_.sua);
  lapis_('angin',[['bandpass',330,.9,1.5,.7,.11,.45,130],['bandpass',900,3.2,.55,1,.17,.8,320],['lowpass',160,.5,1.3,.6,.07,.4]]);
  lapis_('ombak',[['lowpass',380,.4,1.1,.8,.13,.35],['bandpass',1100,.6,.62,1,.119,.85,260],['highpass',2800,.4,.11,1.1,.119,.9]]);
@@ -182,7 +192,7 @@ function agsHidup(dt,H,p){if(AGM.on||dlgOpen||AGS.q>.5||AGS.air&&Math.random()<.
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);const H=RMK.kini,on=started&&H===ARGA&&!B;AGS.kini=on;if(!AC||AC.state!=='running')return;const M=AGS.mus;
   if(M&&M.nut&&AC.currentTime-M.dgr>.5){M.nut=0;ke(M.ut.gain,0,1)}// pertarungan atau pergi: musik surut
   if(!on){if(AGS.alam){const A=AGS.alam;if(!AGS.lepas)Object.keys(A.v).forEach(k=>agsSet(A,k,0,.8));if((AGS.lepas+=dt)>4)agsLepas()}return}
-  AGS.lepas=0;if(!RS.vm&&!RS.ve)return;if(!AGS.mulai){AGS.mulai=true;['bambu69','rebana','suling76','suling83','bonang57','dung','tak','rendah54','rendah45','rendah61','suling69','kepak','plung','sembrani1','sembrani0','siul-layang','tinggi76','tinggi71','tinggi81','bahari1','bahari0','sembrani2','kibas','letup','siul-selam','siul-kemuning','siul-sangga','siul-garang','rukun0','rukun1','rukun2','pecah'].forEach(k=>agsMinta(k))}
+  AGS.lepas=0;if(!RS.vm&&!RS.ve)return;agsRekam();if(!AGS.mulai){AGS.mulai=true;['bambu69','rebana','suling76','suling83','bonang57','dung','tak','rendah54','rendah45','rendah61','suling69','kepak','plung','sembrani1','sembrani0','siul-layang','tinggi76','tinggi71','tinggi81','bahari1','bahari0','sembrani2','kibas','letup','siul-selam','siul-kemuning','siul-sangga','siul-garang','rukun0','rukun1','rukun2','pecah'].forEach(k=>agsMinta(k))}
   agsKerja(HEMAT||GFX.r?2.5:4);const p=pl.position,[u,w]=[p.x-H.c[0],p.z-H.c[1]],h=Math.min(dt,.05),jauh=AGM.on==='selancar'||AGM.on==='jelaga',y=jauh?0:p.y;
   if(RS.ve)for(const q of AGS.naga){if(!agsTampak(q.g)){q.s&&(q.a=0);continue}if(agsDi(q.g).distanceTo(cam.position)<90)agsKepak(q,dt)}
   agsHidup(h,H,p);if((AGS.T-=dt)<=0){AGS.T=.2;if(RS.ve)agsAlamTick(u,w,y);if(RS.vm)agsLapis(agsBus(),u,w,y)}}}
