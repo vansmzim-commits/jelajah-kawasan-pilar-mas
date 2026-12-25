@@ -112,7 +112,7 @@ const ebBatuG=s=>{const g=new THREE.IcosahedronGeometry(1,GFX.r?1:2),p=g.attribu
 const ebBatuM=new THREE.MeshPhongMaterial({color:0xffffff,flatShading:true,shininess:4,specular:0x222222});
 const EBA={L:[],M:[]};// L: {x,y,z,r,hp,ax,ay,az,s,m,i}
 function ebAsteroid(o){EBA.M.forEach(m=>{EBS.remove(m);m.geometry.dispose()});EBA.M=[];EBA.L=[];if(!o)return;const N=Math.round(o.n*(HEMAT?.35:GFX.r?.55:1)),r=ACAK(o.s||9),k=3;
- for(let j=0;j<k;j++){const m=new THREE.InstancedMesh(ebBatuG(17+j*31),ebBatuM,Math.ceil(N/k)+1);m.count=0;m.castShadow=false;m.receiveShadow=false;m.frustumCulled=false;EBS.add(m);EBA.M.push(m)}
+ for(let j=0;j<k;j++){const m=new THREE.InstancedMesh(ebBatuG(17+j*31),ebBatuM,Math.ceil(N/k)+1);/* tempat warna untuk semua batu: r128 hanya membuat sebanyak count saat warna pertama dipasang */m.setColorAt(0,_ebc.setRGB(1,1,1));m.count=0;m.castShadow=false;m.receiveShadow=false;m.frustumCulled=false;EBS.add(m);EBA.M.push(m)}
  for(let i=0;i<N;i++){let x,y,z;if(o.bentuk==='sabuk'){const a=r()*6.283,d=o.R+(r()-.5)*o.w;x=o.c[0]+Math.cos(a)*d;z=o.c[2]+Math.sin(a)*d;y=o.c[1]+(r()-.5)*o.h}else{const t=r();x=o.a[0]+(o.b[0]-o.a[0])*t+(r()-.5)*o.w;y=o.a[1]+(o.b[1]-o.a[1])*t+(r()-.5)*o.h;z=o.a[2]+(o.b[2]-o.a[2])*t+(r()-.5)*o.w}
   const R_=o.r0+Math.pow(r(),3.2)*(o.r1-o.r0),m=i%k,q={x,y,z,r:R_,hp:R_>34?R_*1.6:R_*.6,ax:r()*6.3,ay:r()*6.3,az:r()*6.3,s:(r()-.5)*.25/Math.sqrt(R_/20),m,i:EBA.M[m].count++,c:.45+r()*.35,w:r()};EBA.L.push(q);if(o.es)EBA.M[m].setColorAt(q.i,_ebc.setRGB(.75+q.c*.3,.82+q.c*.25,.9+q.c*.15));else EBA.M[m].setColorAt(q.i,_ebc.setRGB(q.c*1.06,q.c*(.92+q.w*.1),q.c*(.82+q.w*.08)))}
  EBA.M.forEach(m=>{m.instanceColor.needsUpdate=true});ebAsteroidTick(0)}

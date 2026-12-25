@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.99.0 (25 Desember 2026)
+
+- **⚔️ Pertempuran Galaksi**, tujuan baru di Meja Rute (butuh Lencana Astronot, sama seperti Ekspedisi Bintang). Nox menyerang benteng atau planet, dan kapal induk ras berdatangan lewat portal untuk mempertahankannya. Isinya dua gelombang, senjata andalan, lalu Benteng Induk Nox.
+- Medannya berpindah setiap kali menang dan setiap 20 menit: Benteng Purnama di orbit Bulan, Planet Mars, Benteng Cincin di Saturnus, Lumora, Benteng Kencana di Sabuk Kromaris, Europa, Benteng Nirwana, dan Proxima.
+- **Nusantara** (Bumi) memakai Meriam Inti Bumi. **Sabit Perak** (Luna Raya) memakai **Tombak Purnama**, bulan perak kecil yang meledak seperti bulan purnama, dan ikut menembak saat tombol INTI ditekan.
+- **Regu RAKSA** dari hanggar Bulan dibawa Sabit Perak: Gatotkaca (Sinar Dada), Garuda (Meriam Rel), Naga (Nafas Naga), Macan (Cakar Laser), dan Elang (Laser Runduk). Robot ORION dan kawan-kawan tetap berangkat dari Nusantara.
+- Autopilot, geladak, dan robot yang dikemudikan sendiri juga bisa dipakai di sini. Adegan bisa dilewati, dan kalau kalah gelombangnya bisa diulang dari titik aman.
+- Perbaikan: warna asteroid di Ekspedisi dan Jelajah Galaksi (hanya asteroid pertama yang mendapat warna yang benar).
+
 ## v2.98.0 (25 Desember 2026)
 
 - **🏠 Menu Kembali ke pangkalan** di antariksa, bisa dibuka dari kemudi, geladak, atau robot (tombol di kanan atas, atau L). Pilihannya: mendarat di kapal Nusantara, Stasiun Utopia, Pangkalan Antariksa di Bumi, Kota Luna Raya (bila sudah punya izin), dan geladak Nusantara di Bumi.
