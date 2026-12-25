@@ -64,8 +64,8 @@ class Rakit{
  // w: warna hex, [r,g,b], atau fungsi (x,y,z,i)=>[r,g,b] menurut posisi asli; o.g = pendar 0..1; o.m = kembarkan cermin
  ta(geo,w,p=[0,0,0],r=[0,0,0],s=[1,1,1],o={}){if(typeof s==='number')s=[s,s,s];const M=new THREE.Matrix4().compose(new THREE.Vector3(...p),new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)),new THREE.Vector3(...s)).premultiply(this.akar);
   this._(geo,w,M,o.g||0);if(o.m)this._(geo,w,new THREE.Matrix4().makeScale(-1,1,1).multiply(M),o.g||0);return this}
- _(geo,w,M,G){const a=geo.attributes.position,b=geo.attributes.normal,N=new THREE.Matrix3().getNormalMatrix(M),v=new THREE.Vector3(),o=this.p.length/3,balik=M.determinant()<0,cc=typeof w==='function'?null:Array.isArray(w)?w:hexC(w),gc=geo.attributes.color,ga=geo.attributes.aG;
-  for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);const c=w===null&&gc?[gc.getX(i),gc.getY(i),gc.getZ(i)]:cc||w(v.x,v.y,v.z,i);v.applyMatrix4(M);this.p.push(v.x,v.y,v.z);v.fromBufferAttribute(b,i).applyMatrix3(N).normalize();this.n.push(v.x,v.y,v.z);this.c.push(c[0],c[1],c[2]);this.g.push(ga&&w===null?ga.getX(i):c[3]??G)}
+ _(geo,w,M,G){const a=geo.attributes.position,b=geo.attributes.normal,N=new THREE.Matrix3().getNormalMatrix(M),v=new THREE.Vector3(),o=this.p.length/3,balik=M.determinant()<0,cc=typeof w==='function'?null:Array.isArray(w)?w:hexC(w),gc=geo.attributes.color,ga=geo.attributes.aG,wk=skalaW(gc);
+  for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);const c=w===null&&gc?[gc.getX(i)*wk,gc.getY(i)*wk,gc.getZ(i)*wk]:cc||w(v.x,v.y,v.z,i);v.applyMatrix4(M);this.p.push(v.x,v.y,v.z);v.fromBufferAttribute(b,i).applyMatrix3(N).normalize();this.n.push(v.x,v.y,v.z);this.c.push(c[0],c[1],c[2]);this.g.push(ga&&w===null?ga.getX(i):c[3]??G)}
   const I=geo.index,n=I?I.count:a.count;for(let i=0;i<n;i+=3){const q=[0,1,2].map(k=>o+(I?I.getX(i+k):i+k));balik?this.i.push(q[0],q[2],q[1]):this.i.push(...q)}}
  // sub-rakitan yang seluruhnya digeser/diputar
  di(p,r,s,f){const a=this.akar;this.akar=a.clone().multiply(new THREE.Matrix4().compose(new THREE.Vector3(...p),new THREE.Quaternion().setFromEuler(new THREE.Euler(...(r||[0,0,0]))),new THREE.Vector3(...(typeof s==='number'?[s,s,s]:s||[1,1,1]))));f(this);this.akar=a;return this}
@@ -145,8 +145,11 @@ function kul(par,kunci,sel,mat,f){const b=k=>()=>gget('K'+k+':'+kunci,()=>{const
 const NSL={};// kunci bagian -> daftar mulut pendorong {m: matriks setempat, c: warna semburan}
 function ker(par,kunci,mat,f){const b=()=>gget('R:'+kunci,()=>{const R=new Rakit();f(R);NSL[kunci]=R.ns||[];return R.jadi()});par.userData.nsk=kunci;/* mulut pendorong di bagian ini, lihat nosel() */return duaRinci(par,mat,()=>gget('r:'+kunci,()=>ringkas(b(),0.07)),b)}
 // sederhanakan bentuk: titik yang berdekatan (dan searah) disatukan
+// warna yang sudah dipadatkan mode hemat (padatkan) berisi 0-255: kalikan dengan ini saat dibaca lewat getX
+const skalaW=C=>C&&C.normalized?1/(C.array instanceof Uint16Array?65535:255):1;
 function ringkas(g,s){const P=g.attributes.position,N=g.attributes.normal,C=g.attributes.color,G=g.attributes.aG,I=g.index,M=new Map(),to=[],a=[];
- for(let i=0;i<P.count;i++){const k=Math.round(P.getX(i)/s)+','+Math.round(P.getY(i)/s)+','+Math.round(P.getZ(i)/s)+','+(C.getX(i)*3|0)+(C.getY(i)*3|0)+(C.getZ(i)*3|0);let j=M.get(k);if(j===undefined){j=a.length;M.set(k,j);a.push([0,0,0,0,0,0,0,0,0,0,0])}to.push(j);const q=a[j];q[0]+=P.getX(i);q[1]+=P.getY(i);q[2]+=P.getZ(i);q[3]+=N.getX(i);q[4]+=N.getY(i);q[5]+=N.getZ(i);q[6]+=C.getX(i);q[7]+=C.getY(i);q[8]+=C.getZ(i);q[9]+=G.getX(i);q[10]++}
+ const wk=skalaW(C);
+ for(let i=0;i<P.count;i++){const k=Math.round(P.getX(i)/s)+','+Math.round(P.getY(i)/s)+','+Math.round(P.getZ(i)/s)+','+(C.getX(i)*wk*3|0)+(C.getY(i)*wk*3|0)+(C.getZ(i)*wk*3|0);let j=M.get(k);if(j===undefined){j=a.length;M.set(k,j);a.push([0,0,0,0,0,0,0,0,0,0,0])}to.push(j);const q=a[j];q[0]+=P.getX(i);q[1]+=P.getY(i);q[2]+=P.getZ(i);q[3]+=N.getX(i);q[4]+=N.getY(i);q[5]+=N.getZ(i);q[6]+=C.getX(i)*wk;q[7]+=C.getY(i)*wk;q[8]+=C.getZ(i)*wk;q[9]+=G.getX(i);q[10]++}
  const id=[];for(let i=0;i<I.count;i+=3){const x=to[I.getX(i)],y=to[I.getX(i+1)],z=to[I.getX(i+2)];if(x!==y&&y!==z&&x!==z)id.push(x,y,z)}
  const f=(o,n,d)=>a.flatMap(q=>q.slice(o,o+n).map(v=>v/(d?q[10]:Math.hypot(q[3],q[4],q[5])||1)));return jadiG(f(0,3,1),f(3,3),f(6,3,1),f(9,1,1),id)}
 const grup=(par,x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);par.add(g);return g};

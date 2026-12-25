@@ -119,7 +119,7 @@ const kpBadan=()=>gget('kpBadan'+(GFX.r?'r':''),()=>{const R=new Rakit(),[a,b,c,
   KIB.tepi.forEach((A,i)=>{const B=KIB.tepi[(i+1)%KIB.tepi.length],L=Math.hypot(B[0]-A[0],B[1]-A[1]),r=Math.atan2(B[0]-A[0],B[1]-A[1]),X=(A[0]+B[0])/2,Z=(A[1]+B[1])/2;R.ta(pelat(.5,.7,L,.1),e,[X,19.1,Z],[0,r,0]);
    const k=Math.max(2,Math.round(L/(GFX.r?9:4.5)));for(let j=0;j<k;j++){const u=j/k;R.ta(cylG(.06,.06,1.1,5),w,[A[0]+(B[0]-A[0])*u,20.5,A[1]+(B[1]-A[1])*u])}[20.6,21.05].forEach(y=>R.ta(pelat(.07,.07,L,.01),w,[X,y,Z],[0,r,0]))});
   // penyangga miring di bawah geladak yang menjorok
-  [-1,1].forEach(s=>[-32,-14,4,22].forEach(q=>R.ta(pelat(2.2,16,1.6,.2,.6),b,[s*37,11,q],[0,0,s*-.9])))}
+  [-1,1].forEach(s=>[-34,-19,-4,11].forEach(q=>R.ta(pelat(2.2,16,1.6,.2,.6),b,[s*37,11,q],[0,0,s*-.9])))}
  /* == geladak peluncur bawah di haluan, terowongan bercahaya == */
  R.ta(pelat(30,1.6,46,.4),b,[0,9.6,136]);R.ta(pelat(26,.2,44,.05),c,[0,10.5,136]);[-1,1].forEach(s=>{R.ta(pelat(1.2,6.4,24,.2),a,[s*14.4,13.6,126]);for(let i=0;i<9;i++)R.ta(pelat(.35,.12,2.4,.03),i%2?0xffb02e:l,[s*11.6,10.65,117+i*4.9],[0,0,0],1,{g:1})});R.ta(pelat(27,6,.6,.1),0x10161d,[0,13.6,115.5]);for(let i=0;i<4;i++)R.ta(pelat(22,.22,.3,.04),l,[0,11.6+i*1.4,115.9],[0,0,0],1,{g:.9});R.ta(pelat(.3,.1,40,.03),0xffffff,[0,10.64,137],[0,0,0],1,{g:.5});
  /* == Meriam Inti Bumi: laras raksasa di bawah haluan == */

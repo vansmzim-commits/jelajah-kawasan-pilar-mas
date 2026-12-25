@@ -1,12 +1,37 @@
 # Riwayat versi
 
-## v2.84.0 (25 Desember 2026)
+## v2.86.0 (25 Desember 2026)
 
 - Awak kapal induk bereaksi saat armada Nox menyerang. Begitu alarm berbunyi mereka melihat ke langit, lalu berlari ke pos masing-masing.
 - Lima penembak berlindung dan menembak pesawat Nox, tiga regu membawa peluru dari peti ke meriam besar, tiga petugas memadamkan api di geladak, seorang medis menolong awak yang terluka, dan yang lain memberi aba-aba atau berlindung.
 - Awak menunduk saat tembakan mengenai tempat di dekatnya, bersorak saat menang, lalu berlari kembali ke pekerjaan semula.
 - Laksamana Bahari dan Letnan Arunika menunjuk musuh. Awak ruang kendali bekerja lebih sibuk, dan awak pelabuhan bersiaga.
 - Tembakan awak hanya hiasan, jadi tingkat kesulitan pertempuran tidak berubah.
+- Lambung belakang kapal sekarang tertutup rapat. Sebelumnya ada celah di belakang landasan sehingga laut terlihat menembus kapal. Di sana ada geladak buritan dengan pagar, tiang tambat, dan gulungan tali.
+- Corong mesin punya dinding dalam dan bibir tebal, jadi cincinnya tidak lagi melayang. Sayap belakang tidak lagi putih silau.
+- Cat merah di bawah garis air tidak lagi berubah menjadi emas.
+- Di mode Ringan, penyangga robot SATRIA tidak lagi putih polos. Sebabnya ada di pembuat bentuk ringan, jadi model lain yang bisa terkena juga ikut diperbaiki.
+
+## v2.85.0 (25 Desember 2026)
+
+- Tiap robot di kapal induk sekarang punya senjata, jurus, kelebihan, dan efek sendiri. Tombolnya juga memakai nama jurus robot itu:
+  - ORION RAVEN X (penembak tepat): sinar sapuan yang bisa digerakkan, Bilah Gagak yang memburu musuh lalu kembali, dan gelembung energi.
+  - VANGUARD X9 (penghancur area): bola plasma yang meledak, pusaran yang menarik musuh ke tengah, hujan tombak cahaya, dan perisai yang memantulkan tembakan. Zirahnya paling tebal.
+  - RAJAWALI X3 (pemburu tercepat): senapan rentet dengan selongsong yang berjatuhan, satu tembakan runduk yang menembus, kawanan rudal berpilin, dan Bayangan yang membuat tembakan musuh meleset.
+  - SATRIA S4 (penggempur berat): tembakan tiga ketukan, bazoka dengan semburan balik, roket pundak, dan perisai baja. Benteng Samudra memakai dua meriam bergantian, meriam mega, dan 16 rudal.
+- Tembakan keluar tepat dari moncong. Robot mengangkat lengan dulu, larasnya menunjuk ke sasaran, dan senapannya tersentak. Meriam Benteng ikut membidik, dan hidung pesawat mengarah ke sasaran.
+- VANGUARD dan pesawat inti SATRIA mendapat laras di badannya, karena sebelumnya tembakannya keluar dari udara kosong.
+- Robot bisa bergeser ke samping sambil tetap menghadap sasaran, tanpa kamera ikut berputar.
+- Skuadron yang menjaga kapal memakai jurus khasnya masing-masing.
+
+## v2.84.0 (25 Desember 2026)
+
+- Awal permainan lebih mudah. Pemain baru mulai di Kota Petualang, sekitar 13 m dari Kapten Raka (sebelumnya 272 m). Hanya ada satu jendela pembuka yang pendek, dan percakapan Kapten Raka diringkas.
+- Hadiah harian pemain baru muncul setelah kemenangan pertama, dengan sapaan yang sesuai.
+- Enam kegiatan baru di misi utama: pilah sampah, tanam pohon, tolong hewan, lomba lari, ingat urutan kristal, dan antar paket. Semuanya punya cerita dan ucapan penutup.
+- 31 langkah "Capai Level" diganti kegiatan itu. XP-nya mengantar pemain ke level yang dituju, jadi tidak perlu berburu berulang-ulang. Progres pemain lama tetap di langkah yang sama.
+- Kalau level belum cukup untuk boss atau perlengkapan, panah menunjuk tempat berlatih yang cocok.
+- Tombol di HP mendatar menjadi 44 sampai 60 px dengan tulisan paling kecil 11 px, dan tombol jawaban percakapan 44 px.
 
 ## v2.83.0 (25 Desember 2026)
 

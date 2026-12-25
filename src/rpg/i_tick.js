@@ -37,7 +37,9 @@ function rpgEvF(k,v){if(k==='mission'){gainXP(120);addKoin(25);SFX.win();setTime
 const POPS=[];let popT=0;let lastP=null,wasD=false,wasF=false,achT=0,started2=false,tiredT=0;const lp=new THREE.Vector3();
 function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t);langkahku(dt,p);benuaTick(dt,t,p);duelTick();tmTick();petTick(dt,t,moving);konserTick(dt,t);tqUpdate(dt);ftUpdate(dt);spkUpdate(dt);FXL.update(dt);npcTick(dt,t,p);jauhTick(p);kilauTick(dt);kendaraanTick();if(trainCD>0)trainCD-=dt;
  if(playing&&!started2){started2=true;achReady=true;storyCheck();achCheck();
-  popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;RS.bab=0;rsave(true);say('📣 BARU! Kota Petualang','Gerbang batu raksasa sudah terbuka di <b>utara Kolam Dewasa</b>! 🏰<br>Di sana ada <b>Balai Ksatria, Pandai Besi, Toko Armor, Menara Ajaib, Penginapan, dan Arena</b>.<br>Ikuti <b>panah emas di tanah</b> untuk menemui <b>Kapten Raka</b> dan jadi <b>Ksatria Kebersihan</b>!',[{t:'Ayo berangkat! ⚔️',p:1}])});if(giftPending)POPS.push(gift)}
+  popT=0.8;if(!RS.intro)POPS.push(()=>{RS.intro=true;RS.bab=0;rsave(true);say('Selamat datang di Kota Petualang! 🏰','Monster sampah menyerang, dan kota butuh <b>ksatria baru</b>.<br>Ikuti <b>panah emas</b> dan temui <b>Kapten Raka</b>!',[{t:'Ayo! ⚔️',p:1}])})}
+ // hadiah harian pemain baru menunggu kemenangan pertama, supaya awal permainan tidak penuh jendela
+ if(giftPending&&playing&&(RS.lv>2||RS.st.mon>0)){giftPending=false;POPS.push(gift)}
  if(POPS.length&&playing&&!dlgOpen&&!PANEL&&!B&&!RKA.M&&!BLJ.on&&!RK.naik&&!KI.km&&!AGM.on){popT-=dt;if(popT<=0){popT=0.6;POPS.shift()()}}
  // energi
  const sp=!swim&&fast&&moving&&!DRIVE&&!FLY&&!RIDE.on&&!RKA.on&&!WI.on;if(ACT){addEn(dt*(ACT.clip==='Tidur'?30:10))}else if(sp){addEn(-dt*5*(RS.eq.sepatu==='sepatu-angin'?0.7:1))}else if(swim&&fast&&moving){addEn(-dt*3)}else if(!B)addEn(dt*(moving?2:3.5));
@@ -84,7 +86,7 @@ function rpgTickF(dt,t,p,moving,fast){suaraTick(dt,p,moving,fast);fightTick(dt,t
  if((hudT+=dt)>0.25){hudT=0;hudR()}if((achT+=dt)>3){achT=0;achCheck()}
  if(rsT>0){rsT-=dt;if(rsT<=0)rsave(true)}}
 function gift(){giftPending=false;const n=RS.streak.n,k=Math.min(40,10+3*n);addKoin(k,true);SFX.chest();rsave(true);
- say('🎁 Hadiah Harian',`Selamat datang kembali, ksatria! Hari ke-<b>${n}</b> main berturut-turut 🔥<br>Kamu mendapat <b>${k} koin</b>.<br><small>Misi harian baru sudah siap di menu Misi → Harian.</small>`,[{t:'Asyik! 🪙',p:1}])}
+ say('🎁 Hadiah Harian',`${n>1?`Selamat datang kembali, ksatria! Hari ke-<b>${n}</b> main berturut-turut 🔥`:RS.lv<4?'Ini hadiah harian pertamamu! Main lagi besok, hadiahnya <b>lebih besar</b>.':'Senang melihatmu lagi, ksatria! Main lagi besok, hadiahnya <b>lebih besar</b>.'}<br>Kamu mendapat <b>${k} koin</b>.<br><small>Misi harian baru sudah siap di menu Misi → Harian.</small>`,[{t:'Asyik! 🪙',p:1}])}
 
 /* ---------- sambungkan ---------- */
 rpgEv=rpgEvF;rpgTick=rpgTickF;rpgNear=rpgNearF;rpgMM=rpgMMf;rpgCanRun=()=>RKA.on||RIDE.on||RS.en>0.5;rpgSpd=()=>RKA.on?mkLaju():RIDE.on?(petP().spd||1)*spdV():spdV();rpgPanelOpen=()=>!!PANEL;rpgBusy=rpgBusyF;rpgSky=benuaSky;

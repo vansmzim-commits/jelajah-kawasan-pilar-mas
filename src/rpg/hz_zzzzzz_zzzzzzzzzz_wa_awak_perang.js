@@ -1,5 +1,5 @@
 /* =====================================================================
-   AWAK SAAT PERANG v2.84 — awak kapal induk bereaksi terhadap serangan Nox.
+   AWAK SAAT PERANG v2.86 — awak kapal induk bereaksi terhadap serangan Nox.
      AWPT[i]   tugas awak geladak ke-i (urutan sama dengan AWDEK):
        tembak   berlari ke tempat berlindung lalu menembak musuh terdekat, menunduk saat mengisi peluru
        pikul    bolak-balik membawa peluru meriam dari peti ke meriam besar

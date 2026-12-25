@@ -24,7 +24,7 @@
 #hud #zone,#mmk #zone{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mmk #online{margin:0;font-size:11px;white-space:nowrap;flex:none}#online.on:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:4px}
 #nav,#sos,#aksi{position:fixed;display:flex;gap:6px;z-index:3}
 #nav{top:var(--tp);right:calc(var(--kn) + var(--pw) + 8px)}
-#sos{top:calc(var(--tp) + var(--ph) + 8px);right:var(--kn);min-width:var(--pw)}#sos .ibtn{flex:1;width:auto;min-width:38px}#sos .ibtn{font-size:10px}#kamBtn{letter-spacing:-.02em}
+#sos{top:calc(var(--tp) + var(--ph) + 8px);right:var(--kn);min-width:var(--pw)}#sos .ibtn{flex:1;width:auto;min-width:44px;font-size:11.5px}#sos{justify-content:flex-end}#kamBtn{letter-spacing:-.02em}
 #aksi{right:var(--kn);bottom:16px;flex-direction:row-reverse}#aksi .ibtn{width:64px;height:64px}
 .ibtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:var(--t);height:var(--t);padding:0;border:0;border-radius:12px;background:rgba(10,29,59,.86);color:#fff;font:800 11.5px/1 Nunito,sans-serif;cursor:pointer;touch-action:manipulation}
 .ibtn .ikg{width:22px;height:22px}.ibtn:active{transform:scale(.95)}#nav .ibtn .ikg{color:#ffd76a}
@@ -43,18 +43,18 @@ body.touch{--t:50px;--pw:158px;--ph:112px}body.touch #aksi{right:180px;bottom:30
 /* HP tegak */
 @media (orientation:portrait) and (max-width:700px){body.touch #hud{width:calc(100vw - var(--pw) - 32px)}body.touch #nav{flex-direction:column;right:var(--kn);top:calc(var(--tp) + var(--ph) + 8px)}
  body.touch #sos{flex-direction:column;min-width:0;right:calc(var(--kn) + var(--t) + 6px)}body.touch #sos .ibtn{flex:none;width:var(--t)}body.touch #aksi{right:104px;bottom:112px}body.touch #ksBar,body.touch #axHud{bottom:242px!important}body.touch.ks #chat,body.touch.axh #chat{bottom:306px!important}body.touch{--pw:132px;--ph:100px}#toast{top:190px;left:calc(50% - 56px);max-width:calc(100vw - 150px)}#rpgh{padding-right:8px;gap:8px}#rkn{font-size:12px}#rpgh .r1{flex-wrap:wrap;gap:0 6px}#rnm{flex-basis:100%}}
-@media (orientation:portrait) and (max-width:700px) and (max-height:700px){body.touch{--t:42px;--ph:80px}}
+@media (orientation:portrait) and (max-width:700px) and (max-height:700px){body.touch{--t:44px;--ph:80px}}
 /* layar pendek: HP mendatar dan jendela komputer kecil */
 @media (max-height:500px){:root,body.touch{--t:46px;--pw:138px;--ph:98px;--tp:8px}#hud{width:226px;gap:5px}.fto{width:44px;height:44px}#lacak{padding:5px 10px;font-size:12px}#rq{-webkit-line-clamp:1}#hud #rq b{font-size:12px}#mis{font-size:11.5px}
  #joy{width:112px;height:112px;bottom:16px;left:18px}#knob{width:48px!important;height:48px!important;margin:-24px 0 0 -24px!important;left:50%!important;top:50%!important}
  #run{bottom:16px}#talk{bottom:16px;width:62px;height:62px}#jump{bottom:88px}body.touch #aksi{right:168px;bottom:18px}body.touch #aksi .ibtn{width:52px;height:52px}
  #dlg{bottom:8px;max-height:72vh}body.touch #chat{bottom:12px;left:150px;width:min(300px,calc(100vw - 420px))}}
-@media (max-height:430px){:root,body.touch{--t:42px;--pw:124px;--ph:80px}.ibtn{font-size:9.5px;gap:2px;border-radius:10px}.ibtn .ikg{width:18px;height:18px}#nav,#sos{gap:4px}#sos .ibtn{height:38px;font-size:9px}#sos{top:calc(var(--tp) + var(--ph) + 5px)}
- #hud{width:200px}#rpgh{padding:5px 9px 6px 5px;gap:8px}.fto{width:38px;height:38px}.fto .lv{font-size:11px;line-height:14px}#rnm{font-size:12.5px}#rkn{font-size:11.5px}#rpgh .rb.en{height:12px;margin-top:3px}#rent{line-height:12px;font-size:9.5px}#rpgh .rb{height:4px;margin-top:3px}#mis{display:none}#mmk{font-size:10px;padding:2px 6px}#mmk #online{font-size:10px}
+@media (max-height:430px){:root,body.touch{--t:46px;--pw:124px;--ph:80px}.ibtn{font-size:11.5px;gap:2px;border-radius:10px}.ibtn .ikg{width:18px;height:18px}#nav,#sos{gap:4px}#sos .ibtn{height:44px;min-width:46px;font-size:11.5px}#sos{top:calc(var(--tp) + var(--ph) + 5px)}
+ #hud{width:200px}#rpgh{padding:5px 9px 6px 5px;gap:8px}.fto{width:38px;height:38px}.fto .lv{font-size:11px;line-height:14px}#rnm{font-size:12.5px}#rkn{font-size:11.5px}#rpgh .rb.en{height:12px;margin-top:3px}#rent{line-height:12px;font-size:11px}#rpgh .rb{height:4px;margin-top:3px}#mis{display:none}#mmk{font-size:11px;padding:2px 6px}#mmk #online{font-size:11px}
  #joy{width:92px;height:92px;bottom:10px;left:14px}#knob{width:40px!important;height:40px!important;margin:-20px 0 0 -20px!important}
- #run{bottom:10px;right:12px;width:58px;height:58px;font-size:12px}#talk{bottom:10px;right:78px;width:54px;height:54px;font-size:11px}#jump{bottom:76px;right:18px;width:44px;height:44px}body.touch #aksi{right:140px;bottom:11px}
- #dlg{bottom:6px;max-height:80vh;padding:8px 12px}#dtxt{font-size:13.5px;margin:3px 0 6px}#dopts button{min-height:36px;padding:6px 12px;font-size:13px}body.touch #chat{bottom:8px;left:118px}#toast{top:58px}}
-@media (max-height:430px) and (max-width:620px){#hud{width:158px}.fto{width:32px;height:32px}#rkn .ikg{display:none}#nav{gap:3px}:root,body.touch{--t:38px;--pw:112px}}
+ #run{bottom:10px;right:12px;width:58px;height:58px;font-size:12px}#talk{bottom:10px;right:78px;width:60px;height:60px;font-size:12px}#jump{bottom:76px;right:17px;width:48px;height:48px}body.touch #aksi{right:146px;bottom:11px}
+ #dlg{bottom:6px;max-height:80vh;padding:8px 12px}#dtxt{font-size:14.5px;margin:3px 0 6px}#dopts button{min-height:44px;padding:6px 14px;font-size:14px}body.touch #chat{bottom:8px;left:118px}#toast{top:58px}}
+@media (max-height:430px) and (max-width:620px){#hud{width:158px}.fto{width:32px;height:32px}#rkn .ikg{display:none}#nav{gap:3px}:root,body.touch{--t:44px;--pw:112px}#sos .ibtn{min-width:44px}#toast,body.aksl #toast{top:98px!important;left:calc(50% - 40px);max-width:236px}}
 @media (max-height:430px) and (max-width:700px){body.touch #aksi{right:74px;bottom:70px}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body.tl #nav,body.tl #sos,body.tl #aksi,body.inbattle #nav,body.inbattle #sos,body.inbattle #aksi,body.axc #nav,body.axc #sos,body.axc #aksi{display:none}
