@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.84.0 (25 Desember 2026)
+
+- Awak kapal induk bereaksi saat armada Nox menyerang. Begitu alarm berbunyi mereka melihat ke langit, lalu berlari ke pos masing-masing.
+- Lima penembak berlindung dan menembak pesawat Nox, tiga regu membawa peluru dari peti ke meriam besar, tiga petugas memadamkan api di geladak, seorang medis menolong awak yang terluka, dan yang lain memberi aba-aba atau berlindung.
+- Awak menunduk saat tembakan mengenai tempat di dekatnya, bersorak saat menang, lalu berlari kembali ke pekerjaan semula.
+- Laksamana Bahari dan Letnan Arunika menunjuk musuh. Awak ruang kendali bekerja lebih sibuk, dan awak pelabuhan bersiaga.
+- Tembakan awak hanya hiasan, jadi tingkat kesulitan pertempuran tidak berubah.
+
 ## v2.83.0 (25 Desember 2026)
 
 - Musuh di serangan rutin Bulan dan kapal induk sekarang beragam. Delapan jenis baru, masing-masing dengan bentuk, warna cahaya, dan cara menyerang sendiri:

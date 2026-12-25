@@ -84,10 +84,37 @@ const APOS={
  tunjuk:(q,t,o)=>{const s=Math.sin(t*.8+q.f);o.a=[-1.45+.06*Math.sin(t*2.4),.18+.1*s,-.08];o.b=[-.15,.55,-1.35];o.bz=.7;o.ky=.12*s},
  bicara:(q,t,o)=>{const s=Math.sin(t*2.3+q.f),b=Math.sin(t*.45+q.f*2)>0?1:.15;o.a=[-.5-.22*s*b,.16,-1.15-.25*s*b];o.b=[.05,.14,-.25];o.kx=.05*Math.sin(t*3.1+q.f)*b;o.ky=.12*Math.sin(t*.7+q.f)},
  jalan:(q,t,o)=>{const s=Math.sin(q.lk||0)*(q.v||0),c=Math.cos(q.lk||0)*(q.v||0);o.c=[-.62*s,.12+.62*Math.max(0,c)];o.d=[.62*s,.12+.62*Math.max(0,-c)];o.a=[.5*s,.1,-.35];o.b=[-.5*s,.1,-.35];o.y=-.03*Math.abs(s);o.tw=.09*s;o.ky=-.06*s},
- duduk:(q,t,o)=>{const s=Math.sin(t*6.3+q.f)*(Math.sin(t*.6+q.f)>-.2?1:0);o.y=-.29;o.c=[-1.5,1.42];o.d=[-1.46,1.36];o.a=[-.78+.05*s,.1,-.72];o.b=[-.78-.05*s,.1,-.72];o.ln=.05;o.kx=.1;o.ky=.22*Math.sin(t*.33+q.f)}};
+ duduk:(q,t,o)=>{const s=Math.sin(t*6.3+q.f)*(Math.sin(t*.6+q.f)>-.2?1:0);o.y=-.29;o.c=[-1.5,1.42];o.d=[-1.46,1.36];o.a=[-.78+.05*s,.1,-.72];o.b=[-.78-.05*s,.1,-.72];o.ln=.05;o.kx=.1;o.ky=.22*Math.sin(t*.33+q.f)},
+ /* ---- pose perang; q.el = tinggi bidikan (radian), o.ik = letak tangan [kanan, kiri] dalam sumbu badan, o.al = [barang, x, y, z, rx] ---- */
+ lari:(q,t,o)=>{const s=Math.sin(q.lk),c=Math.cos(q.lk);o.c=[-.95*s-.12,.3+1.15*Math.max(0,c)];o.d=[.95*s-.12,.3+1.15*Math.max(0,-c)];o.a=[.95*s,.12,-1.45];o.b=[-.95*s,.12,-1.45];o.y=-.05+.05*Math.abs(c);o.ln=.2;o.tw=.16*s;o.kx=-.1},
+ bidik:(q,t,o)=>{const e=q.el||0,k=q.rc||0;o.ln=-.3*e+.06;o.c=[.16,.12];o.d=[-.26,.3];o.y=-.035;aBidik(o,e*.7,k);o.kx=-.62*e},
+ bidikJ:(q,t,o)=>{const e=q.el||0,k=q.rc||0;o.y=-.46;o.c=[-.02,1.58];o.d=[-1.52,1.62];o.ln=-.3*e+.05;aBidik(o,e*.7,k);o.kx=-.62*e},
+ isi:(q,t,o)=>{APOS.bidikJ(q,t,o);o.al[4]=.5;const u=.5+.5*Math.sin(t*9+q.f);o.ik[1]=[.1,.36+.14*u,.42];o.kx=.38},
+ pikul:(q,t,o)=>{APOS.lari(q,t,o);const g=.02*Math.sin(q.lk*2);o.c=o.c.map(v=>v*.72);o.d=o.d.map(v=>v*.72);o.tw=.05*Math.sin(q.lk);o.ln=.1;o.al=['peluru',0,.34+g,.4,0];o.ik=[[-.23,.2+g,.36],[.23,.2+g,.36]]},
+ taruh:(q,t,o)=>{const u=.5+.5*Math.sin(t*3+q.f);o.ln=.42+.2*u;o.c=[-.5,.75];o.d=[-.35,.6];o.y=-.13;o.al=['peluru',0,.3,.46,0];o.ik=[[-.23,.16,.42],[.23,.16,.42]];o.kx=.2},
+ semprot:(q,t,o)=>{const g=.012*Math.sin(t*31);o.ln=-.08;o.c=[.22,.14];o.d=[-.36,.4];o.y=-.05;o.al=['selang',-.06,.3+g,.2,.1];o.ik=[[-.13,.24+g,.2],[.02,.26+g,.44]];o.kx=.12;o.tw=.05*Math.sin(t*1.7+q.f)},
+ komando:(q,t,o)=>{const e=q.el||0,g=Math.sin(t*5.2+q.f)>0?1:.0,k=.05*Math.sin(t*10)*g;o.a=[-1.5-e*.8+k,.12,-.05];o.ik=[null,[.3,.98,.1]];o.c=[.12,.08];o.d=[-.18,.2];o.kx=-.5*e;o.ky=.5*Math.sin(t*.9+q.f)*(Math.sin(t*.31+q.f)>.3?1:.15);o.tw=.1*Math.sin(t*1.3)},
+ tunduk:(q,t,o)=>{const k=.02*Math.sin(t*8+q.f);o.y=-.56;o.c=[-1.75,2.05];o.d=[-1.35,2.1];o.ln=.62;o.ik=[[-.17,1.17+k,.1],[.17,1.17-k,.1]];o.kx=.42},
+ luka:(q,t,o)=>{const n=.02*Math.sin(t*2.6);o.y=-.79;o.c=[-1.5,.12];o.d=[-1.72,.95];o.ln=-.2+n;o.ik=[[.2,.44,.2],null];o.b=[.05,.12,-.5];o.kx=.3+n*2;o.ky=.2*Math.sin(t*.8)},
+ medis:(q,t,o)=>{const s=.05*Math.sin(t*5+q.f),u=.04*Math.sin(t*3.1);o.y=-.46;o.c=[-1.52,1.62];o.d=[-.02,1.58];o.ln=.5;o.ik=[[-.12,.12+s,.56],[.13,.12-u,.58]];o.kx=.15;o.al=['obat',-.55,.15,.35,0]},
+ lihat:(q,t,o)=>{const e=q.el||0;o.a=[-.4,.12,-.6];o.ln=-.12;o.ik=[[-.13,1.14,.27],null];o.b=[.1,.16,-.3];o.kx=-.75*e;o.ky=.12*Math.sin(t*1.4+q.f)},
+ sorak:(q,t,o)=>{const u=Math.abs(Math.sin(t*4.6+q.f)),s=Math.sin(t*9.2+q.f);o.y=.2*u-.04;o.a=[-2.85+.2*s,.22,-.25-.3*(1-u)];o.b=[-2.85-.2*s,.22,-.25-.3*(1-u)];o.c=[-.15*(1-u),.35*(1-u)];o.d=o.c;o.kx=-.28},
+ sibuk:(q,t,o)=>{APOS.duduk(q,t*1.9,o);o.ln=.2;o.kx=.02;const k=q.kg>0?Math.sin(t*34)*.09*q.kg:0;o.tw=k;o.ky=.75*Math.sin(t*1.1+q.f)*(Math.sin(t*.7+q.f)>.35?1:.1)}};
+const aBidik=(o,e,k)=>{const s=Math.sin(e),c=Math.cos(e),x=-.07,y=.63,z=.17-k*.07,P=(a,b)=>[y+a*c+b*s,z-a*s+b*c],[g,h]=P(-.09,.2),[i,j]=P(-.05,.37);o.al=['senapan',x,y,z,-e-k*.05];o.ik=[[x-.03,g,h],[x+.03,i,j]]};
+// barang perang: senapan pertahanan, peluru meriam, selang pemadam, dan kotak obat
+const AALAT={senapan:()=>{const R=new Rakit(),h=0x1b222a,w=0x5f6b77,b=0x39c8ff;R.ta(aKb(1,.075,.13,.46,.02),0x3a4653,[0,0,.24]);R.ta(aKb(1,.06,.15,.2,.02),h,[0,-.02,-.05]);R.ta(aKb(1,.05,.17,.07,.015),h,[0,-.12,.17],[.25,0,0]);R.ta(aKb(1,.055,.2,.08,.015),w,[0,-.14,.31],[-.12,0,0]);R.ta(cylG(.022,.026,.42,10),w,[0,.015,.66],[Math.PI/2,0,0]);R.ta(cylG(.036,.036,.09,10),h,[0,.015,.87],[Math.PI/2,0,0]);R.ta(aKb(1,.065,.07,.24,.015),0x2b343f,[0,-.01,.52]);R.ta(aKb(1,.04,.05,.18,.012),h,[0,.1,.2]);R.ta(cylG(.03,.03,.02,12),b,[0,.1,.3],[Math.PI/2,0,0],1,{g:1});[-1,1].forEach(s=>R.ta(aKb(0,.004,.025,.24),b,[s*.039,.02,.24],[0,0,0],1,{g:1}));return R.jadi()},
+ peluru:()=>{const R=new Rakit(),q=[0,0,Math.PI/2];R.ta(cylG(.115,.115,.6,18),0xc9983a,[-.08,0,0],q);R.ta(cylG(.128,.128,.05,18),0x9c7428,[-.4,0,0],q);R.ta(cylG(.112,.112,.16,18),0x4d5964,[.3,0,0],q);R.ta(cylG(.03,.112,.24,18),0x4d5964,[.5,0,0],[0,0,-Math.PI/2]);R.ta(cylG(.118,.118,.04,18),0xffb02e,[.24,0,0],q,1,{g:.4});return R.jadi()},
+ selang:()=>{const R=new Rakit();R.ta(cylG(.035,.055,.34,12),0xc9d0d6,[0,0,.36],[Math.PI/2,0,0]);R.ta(cylG(.055,.055,.12,12),0xc92a2a,[0,0,.16],[Math.PI/2,0,0]);R.ta(cylG(.05,.04,.06,12),0x15181c,[0,0,.55],[Math.PI/2,0,0]);R.ta(aKb(1,.03,.13,.05,.01),0x15181c,[0,-.09,.18]);R.ta(tb([[0,0,.12,.045],[-.12,-.05,-.12,.045],[-.32,-.5,-.35,.045],[-.4,-1.12,-.6,.045],[-.25,-1.24,-1.3,.045],[.3,-1.25,-2.1,.045],[-.2,-1.25,-3,.045]],30),0xe8dcc0);return R.jadi()},
+ obat:()=>{const R=new Rakit();R.ta(aKb(1,.42,.28,.2,.03),0xf4f6f8,[0,0,0]);R.ta(aKb(1,.16,.04,.05,.01),0x2b343f,[0,.17,0]);[[.16,.05],[.05,.16]].forEach(([a,b])=>[-1,1].forEach(s=>R.ta(aKb(0,a,b,.012),0x2f9e4f,[0,0,s*.105],[0,0,0],1,{g:.2})));return R.jadi()}};
 const _aM=[0,1,2,3,4].map(()=>new THREE.Matrix4()),_aE=new THREE.Euler(),_aQ=new THREE.Quaternion(),_aV=new THREE.Vector3(),_aS=new THREE.Vector3(1,1,1),_aT=new THREE.Matrix4();
 // H = P * geser * putar; lengan memutar z dulu, lalu x
 const aSendi=(H,P,x,y,z,rx,ry=0,rz=0,s=1)=>{_aE.set(rx,ry,rz,'XYZ');_aQ.setFromEuler(_aE);_aV.set(x,y,z);_aS.setScalar(s);_aT.compose(_aV,_aQ,_aS);return H.multiplyMatrices(P,_aT)};
+// dua ruas lengan menuju titik T (sumbu badan); M1, M2 = lengan atas dan bawah
+const _i=[0,1,2,3,4,5,6].map(()=>new THREE.Vector3()),_iM=new THREE.Matrix4(),_iI=new THREE.Matrix4();
+function aTangan(Mt,X,x,y,z,M1,M2){const[S,D,p,E,u,h,w]=_i,a=.32,b=.385;S.set(X*.345,.65,-.01);D.set(x,y,z).sub(S);const d=Math.max(.12,Math.min(a+b-.004,D.length()));D.normalize();p.set(X*.75,-1,-.25);p.addScaledVector(D,-p.dot(D)).normalize();
+ const c=(a*a+d*d-b*b)/(2*a*d),s=Math.sqrt(Math.max(0,1-c*c));E.copy(S).addScaledVector(D,a*c).addScaledVector(p,a*s);const ruas=(P,arah,M)=>{w.copy(arah).negate();u.crossVectors(h,w);_iM.makeBasis(h,w,u).setPosition(P);M.multiplyMatrices(Mt,_iM)};
+ const u1=E.clone().sub(S).normalize(),u2=S.clone().addScaledVector(D,d).sub(E).normalize();h.crossVectors(u1,u2).negate();if(h.lengthSq()<1e-6)h.set(1,0,0);h.normalize();ruas(S,u1,M1);ruas(E,u2,M2)}
+/* o.atur(q,dt,T,d,rg): pengatur dari luar; mengembalikan nama pose atau null (kegiatan biasa). Ia boleh menggeser q.x, q.z dan mengisi q.th (arah), q.el */
 function aRegu(par,jn,L,o={}){const G=new THREE.Group();G.userData.nc=true;par.add(G);const n=L.length,hm=!!GFX.r,rg={G,L,on:false},c=new THREE.Color(),B=[aBahan(0),aBahan(1)],BR=keras({sh:60}),RD=o.rd||(hm?11:GFX.g?24:15);// RD: jarak bentuk rinci
  L.forEach((q,i)=>{q.f=i*1.7;q.v=0;q.lk=0;q.kp=0;q.ry0=q.ry;q.vr=jn==='ruang'?i%2:0;q.i=0;q.tu=1+i});
  const pr=f=>{// salinan bentuk dengan warna per orang
@@ -95,24 +122,28 @@ function aRegu(par,jn,L,o={}){const G=new THREE.Group();G.userData.nc=true;par.a
  const set=h=>{const S={h,m:[]},ms=(f,k,j)=>{const m=new THREE.InstancedMesh(pr(f),B[k],n*2);m.count=0;m.frustumCulled=false;m.castShadow=h>0&&!hm;m.receiveShadow=!hm;m.userData.nc=true;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);G.add(m);S.m.push(m);return m};
   const J=h<0,B_=k=>aSil(k,jn,0);S.dada=ms(J?B_('dada'):aDada(jn,h),0);S.kep=(jn==='ruang'?[0,1]:[0]).map(v=>ms(J?aSil('kep',jn,v):aKepala(jn,v,h),1));S.la=ms(J?B_('la'):aLenganA(jn,h),0);S.lb=ms(J?B_('lb'):aLenganB(jn,h),0);S.ph=ms(J?B_('ph'):aPaha(h),0);S.bt=ms(J?B_('bt'):aBetis(h),0);return S};
  let dekat=null,jauh=null;const br=(g,N)=>{const m=new THREE.InstancedMesh(g,BR,N);m.count=0;m.frustumCulled=false;m.userData.nc=true;G.add(m);return m};const tk=L.some(q=>q.p==='marsal')?br(aTongkat(),n*2):null,pp=L.some(q=>q.p==='periksa')?br(aPapan(),n):null;
+ const alat={},pakai=(n,M)=>{const m=alat[n]||(alat[n]=br(aG_('alat'+n,AALAT[n]),L.length));if(m.count<L.length)m.setMatrixAt(m.count++,M)},_h=new THREE.Vector3(),_I=new THREE.Matrix4();
  const pasang=(m,M,q)=>{const i=m.count++;m.setMatrixAt(i,M);const T=m.geometry.attributes.iT,K=m.geometry.attributes.iK;c.setHex(q.w);T.setXYZ(i,c.r,c.g,c.b);c.setHex(AWS[(q.k??0)%4]);K.setXYZ(i,c.r,c.g,c.b)};
  /* cx, cz: letak pemain dalam koordinat regu; hidup: jarak tampil */
  rg.tick=(dt,t,cx,cz,maks=150)=>{if(!jauh){jauh=set(-1);return}if(!dekat&&L.some(q=>Math.hypot(q.x-cx,q.z-cz)<RD+4)){dekat=set(hm?0:1);return}
-  const T=t/1000;[dekat,jauh].forEach(S=>S&&S.m.forEach(m=>m.count=0));if(tk)tk.count=0;if(pp)pp.count=0;
-  L.forEach(q=>{const dx=cx-q.x,dz=cz-q.z,d=Math.hypot(dx,dz);if(d>maks)return;let p=q.p;
-   if(q.j){// berjalan menyusuri jalur, berhenti di ujung atau bila pemain dekat
+  const T=t/1000;[dekat,jauh].forEach(S=>S&&S.m.forEach(m=>m.count=0));if(tk)tk.count=0;if(pp)pp.count=0;for(const n in alat)alat[n].count=0;
+  L.forEach(q=>{const dx=cx-q.x,dz=cz-q.z,d=Math.hypot(dx,dz);const W=o.atur?o.atur(q,dt,T,d,rg):null;if(d>maks)return;let p=q.p;
+   if(W)p=W;else if(q.j){// berjalan menyusuri jalur, berhenti di ujung atau bila pemain dekat
     const[a,b]=q.j[q.i],ex=a-q.x,ez=b-q.z,e=Math.hypot(ex,ez),henti=d<2.4||q.tu>0;if(q.tu>0)q.tu-=dt;q.v+=((henti?0:1)-q.v)*Math.min(1,dt*5);if(e<.3){q.i=(q.i+1)%q.j.length;q.tu=3+q.f%4}else if(q.v>.02){const l=Math.min(e,q.v*1.5*dt);q.x+=ex/e*l;q.z+=ez/e*l;q.lk+=l*3.9;q.ry0=Math.atan2(ex,ez)}p=q.v>.05?'jalan':'istirahat'}
-   const sapa=o.sapa!==0&&d<4.2&&(p==='istirahat'||p==='tunjuk');q.sp=Math.max(0,Math.min(1,(q.sp||0)+(sapa&&(q.st=(q.st||0)+dt)<2.6?dt*4:-dt*3)));if(!sapa&&d>9)q.st=0;
-   let th=q.ry0;if(sapa||q.j&&d<2.4)th=Math.atan2(dx,dz);q.ry+=Math.atan2(Math.sin(th-q.ry),Math.cos(th-q.ry))*Math.min(1,dt*5);
-   const A={a:[0,.1,-.15],b:[0,.1,-.15],az:0,bz:0,c:[0,0],d:[0,0],y:0,ln:0,tw:0,kx:0,ky:0};APOS[p](q,T,A);if(q.sp>0){const H={a:[0,0,0],b:[0,0,0],az:0,bz:0};APOS.hormat(q,T,H);const u=q.sp*q.sp*(3-2*q.sp);for(let i=0;i<3;i++){A.a[i]+=(H.a[i]-A.a[i])*u;A.b[i]+=(H.b[i]-A.b[i])*u}A.az+=(H.az-A.az)*u;A.bz*=1-u;A.ky*=1-u}
+   const sapa=!W&&o.sapa!==0&&d<4.2&&(p==='istirahat'||p==='tunjuk');q.sp=Math.max(0,Math.min(1,(q.sp||0)+(sapa&&(q.st=(q.st||0)+dt)<2.6?dt*4:-dt*3)));if(!sapa&&d>9)q.st=0;
+   let th=W&&q.th!==undefined?q.th:q.ry0;if(!W&&(sapa||q.j&&d<2.4))th=Math.atan2(dx,dz);q.ry+=Math.atan2(Math.sin(th-q.ry),Math.cos(th-q.ry))*Math.min(1,dt*(W?9:5));
+   const A={a:[0,.1,-.15],b:[0,.1,-.15],az:0,bz:0,c:[0,0],d:[0,0],y:0,ln:0,tw:0,kx:0,ky:0};APOS[p](q,T,A);
+   // peralihan pose dihaluskan sebentar
+   if(q.pl!==p){q.pl=p;q.pt=.4}if(q.pt>0&&q.A){q.pt-=dt;const k=1-Math.exp(-dt*11),B_=q.A;for(const n of['az','bz','y','ln','tw','kx','ky'])A[n]=B_[n]+(A[n]-B_[n])*k;for(const n of['a','b','c','d'])A[n]=A[n].map((v,i)=>B_[n][i]+(v-B_[n][i])*k)}q.A=A;q.iw=Math.max(0,Math.min(1,(q.iw||0)+(A.ik?dt*5:-dt*9)));
+   if(q.sp>0){const H={a:[0,0,0],b:[0,0,0],az:0,bz:0};APOS.hormat(q,T,H);const u=q.sp*q.sp*(3-2*q.sp);for(let i=0;i<3;i++){A.a[i]+=(H.a[i]-A.a[i])*u;A.b[i]+=(H.b[i]-A.b[i])*u}A.az+=(H.az-A.az)*u;A.bz*=1-u;A.ky*=1-u}
    // kepala menoleh ke pemain yang dekat
-   let ky=A.ky;if(d<7&&p!=='jongkok'&&p!=='jalan'&&p!=='duduk'&&p!=='marsal'){let r=Math.atan2(dx,dz)-q.ry;r=Math.atan2(Math.sin(r),Math.cos(r));if(Math.abs(r)<1.5)ky=Math.max(-.95,Math.min(.95,r))}q.kp+=(ky-q.kp)*Math.min(1,dt*5);
+   let ky=A.ky;if(!W&&d<7&&p!=='jongkok'&&p!=='jalan'&&p!=='duduk'&&p!=='marsal'){let r=Math.atan2(dx,dz)-q.ry;r=Math.atan2(Math.sin(r),Math.cos(r));if(Math.abs(r)<1.5)ky=Math.max(-.95,Math.min(.95,r))}q.kp+=(ky-q.kp)*Math.min(1,dt*5);
    const S=dekat&&d<RD?dekat:jauh,s=q.s||1,[M0,Mt,M1,M2]=_aM;_aE.set(0,q.ry,0);_aQ.setFromEuler(_aE);M0.compose(_aV.set(q.x,(q.y||0),q.z),_aQ,_aS.setScalar(s));
    aSendi(Mt,M0,0,1+A.y,0,A.ln,A.tw);Mt.elements[13]+=Math.sin(T*1.6+q.f)*.003;pasang(S.dada,Mt,q);aSendi(M1,Mt,0,.8,0,A.kx-A.ln*.6,q.kp-A.tw);pasang(S.kep[q.vr]||S.kep[0],M1,q);
-   [[1,A.a,A.az],[-1,A.b,A.bz]].forEach(([k,a,z])=>{/* sisi kanan badan ada di -x */const X=-k;aSendi(M1,Mt,X*.345,.65,-.01,a[0],0,X*a[1]);pasang(S.la,M1,q);aSendi(M2,M1,0,-.32,0,a[2],X*z*-1.5,0);pasang(S.lb,M2,q);
-    if(p==='marsal'&&tk){aSendi(_aM[4],M2,0,-.42,.045,Math.PI/2+.5);tk.setMatrixAt(tk.count++,_aM[4])}if(p==='periksa'&&pp&&k<0){aSendi(_aM[4],M2,.1,-.44,.13,1.35,0,0);pp.setMatrixAt(pp.count++,_aM[4])}});
+   [[1,A.a,A.az],[-1,A.b,A.bz]].forEach(([k,a,z])=>{/* sisi kanan badan ada di -x */const X=-k;aSendi(M1,Mt,X*.345,.65,-.01,a[0],0,X*a[1]);aSendi(M2,M1,0,-.32,0,a[2],X*z*-1.5,0);{const v=A.ik&&A.ik[k>0?0:1];if(v){let[x,y,z]=v;const w=q.iw*q.iw*(3-2*q.iw);if(w<1){_h.set(0,-.385,0).applyMatrix4(M2).applyMatrix4(_I.copy(Mt).invert());x=_h.x+(x-_h.x)*w;y=_h.y+(y-_h.y)*w;z=_h.z+(z-_h.z)*w}aTangan(Mt,X,x,y,z,M1,M2)}}pasang(S.la,M1,q);pasang(S.lb,M2,q);
+    if(k>0&&A.al&&d<90){const v=A.al;aSendi(_aM[4],v[0]==='obat'?M0:Mt,v[1],v[2],v[3],v[4]);pakai(v[0],_aM[4])}if(p==='marsal'&&tk){aSendi(_aM[4],M2,0,-.42,.045,Math.PI/2+.5);tk.setMatrixAt(tk.count++,_aM[4])}if(p==='periksa'&&pp&&k<0){aSendi(_aM[4],M2,.1,-.44,.13,1.35,0,0);pp.setMatrixAt(pp.count++,_aM[4])}});
    [[-1,A.c],[1,A.d]].forEach(([X,a])=>{aSendi(M1,M0,X*.135,.985+A.y,0,a[0]);pasang(S.ph,M1,q);aSendi(M2,M1,0,-.42,.005,a[1]);pasang(S.bt,M2,q)})});
-  [dekat,jauh].forEach(S=>S&&S.m.forEach(m=>{m.visible=m.count>0;if(m.visible){m.instanceMatrix.needsUpdate=true;m.geometry.attributes.iT.needsUpdate=m.geometry.attributes.iK.needsUpdate=true}}));[tk,pp].forEach(m=>{if(m){m.visible=m.count>0;m.instanceMatrix.needsUpdate=true}})};
+  [dekat,jauh].forEach(S=>S&&S.m.forEach(m=>{m.visible=m.count>0;if(m.visible){m.instanceMatrix.needsUpdate=true;m.geometry.attributes.iT.needsUpdate=m.geometry.attributes.iK.needsUpdate=true}}));[tk,pp,...Object.values(alat)].forEach(m=>{if(m){m.visible=m.count>0;m.instanceMatrix.needsUpdate=true}})};
  return rg}
 
 /* ---------- daftar awak ---------- */
