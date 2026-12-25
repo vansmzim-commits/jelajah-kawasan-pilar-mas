@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.94.0 (belum tayang, menunggu persetujuan)
+
+- **Lima teman komputer**: Gilang (Pendekar), Tara (Tabib), Zidan (Pemanah), Keisha (Penyihir), dan Kinan (Ninja). Mereka dijalankan oleh game, berkeliling Kawasan Pilar Mas dan Kota Petualang, berlatih, berenang, dan saling menyapa.
+- Bisa diajak jalan, disuruh menunggu, diminta mengantar ke misi atau ke tempat yang disebut, dan membantu melawan monster. Paling banyak dua yang ikut (satu di HP lemah). Mereka tidak mengambil XP, koin, atau barang, dan level serta senjatanya mengikuti level pemain.
+- Bisa diajak ngobrol di chat: tombol nama di atas kotak chat memilih teman bicara, dengan kalimat cepat. Mereka paham misi, tempat, monster, senjata, job, pet, planet, cara bermain, kartu pengetahuan, hitungan, teka-teki, dan obrolan ringan. Obrolan ini hanya ada di layar pemain, tidak dikirim ke jaringan, dan tidak memakai layanan AI.
+- Namanya nama biasa, tetapi mereka selalu jujur kalau ditanya. Kartu profilnya bertuliskan "teman komputer", dan mereka tidak dihitung sebagai pemain online.
+- Aman untuk anak: tidak menanyakan data pribadi, mengingatkan kalau pemain menulis nomor telepon, alamat, atau sandi, dan mengarahkan ke orang dewasa atau layanan resmi untuk hal yang mengkhawatirkan.
+- Saat bermain bersama, semua pemain melihat teman yang sama di tempat yang sama. Yang sedang diajak seorang pemain terlihat berjalan bersamanya.
+- Bisa dimatikan di Pengaturan > Permainan > Teman komputer, atau di menu awal.
+
 ## v2.93.0 (25 Desember 2026)
 
 - Bangsa baru **Arga**, penunggang naga yang tinggal di **Teluk Seribu Menara**, laguna berisi menara batu kapur. Panduan rancangannya di `docs/ras/arga.md`. Ilhamnya genre film petualangan suku alam penunggang naga, tetapi semua nama, rupa, dan ceritanya orisinal.
