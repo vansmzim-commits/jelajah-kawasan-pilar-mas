@@ -74,7 +74,7 @@ function agDuduk(mb,rl){const{AD,bd}=DIRI,h=-.8;if(AD&&AD.m.visible){AD.m.positi
  else{bd.position.y=h+.2;const L=bd.userData.limbs||[];if(L[0]&&L[1])L[0].rotation.x=L[1].rotation.x=-1.3;if(L[2]&&L[3])L[2].rotation.x=L[3].rotation.x=-1}}
 const agBerdiri=()=>{const{AD,bd}=DIRI;if(AD)AD.m.position.y=0;bd.position.y=0;(bd.userData.limbs||[]).forEach(l=>l.rotation.x=0)};
 // taruh pemain di titik pelana naga G (d = titik di badan naga sebelum dikecilkan)
-function agPelana(G,d,mb){G.updateMatrixWorld(true);const b=G.children[0];pl.position.copy(b.localToWorld(AGN.v.set(...d)));b.getWorldQuaternion(AGN.q);AGN.e.setFromQuaternion(AGN.q,'YXZ');pl.rotation.order='YXZ';pl.rotation.set(AGN.e.x*.6,AGN.e.y,AGN.e.z*.85);agDuduk(mb,pl.rotation.z)}
+function agPelana(G,d,mb){G.updateWorldMatrix(true,true);const b=G.children[0];pl.position.copy(b.localToWorld(AGN.v.set(...d)));b.getWorldQuaternion(AGN.q);AGN.e.setFromQuaternion(AGN.q,'YXZ');pl.rotation.order='YXZ';pl.rotation.set(AGN.e.x*.6,AGN.e.y,AGN.e.z*.85);agDuduk(mb,pl.rotation.z)}
 const agPegas=(o,k,x,w,z,dt)=>{const v=k+'v';o[v]=(o[v]||0)+((x-o[k])*w*w-(o[v]||0)*2*z*w)*dt;o[k]+=o[v]*dt};
 const agSudut=q=>Math.atan2(Math.sin(q),Math.cos(q));
 // pasang rasa menunggang pada kegiatan terbang (rkTerbang) atau lomba (amLomba): S.q naga pemain, S.k yang dikejar, S.L lawan
