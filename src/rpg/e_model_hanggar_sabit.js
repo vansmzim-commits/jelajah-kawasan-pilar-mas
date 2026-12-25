@@ -23,7 +23,7 @@ void main(){vec3 N=normalize(n),V=normalize(cL-p);if(dot(N,V)<0.)N=-N;
  if(g>.4){gl_FragColor=vec4(c*(g>.95?1.12:.85+.27*sin(t*2.4+p.z*.7)),1.);return;}
  float lt=step(.9,N.y)*step(p.y,.05),ds=length(cL-p);vec2 u=abs(N.y)>.6?p.xz:abs(N.x)>.6?p.zy:p.xy;float nb=texture2D(uD,p.xz*.034+p.y*.05).b,nh=texture2D(uD,u*.31).g;vec3 a=c*(.84+.3*nh);
  vec2 fw=fwidth(u)+.001;
- if(lt>.5){vec2 q=abs(fract(p.xz/vec2(4.,6.)+.5)-.5)*vec2(4.,6.);float s=max(1.-smoothstep(.02,.03+fw.x,q.x),1.-smoothstep(.02,.03+fw.y,q.y))*(1.-smoothstep(.3,1.2,fw.x));a*=1.-.55*s;a*=.80+.34*nb;a*=1.-.3*smoothstep(.55,.8,texture2D(uD,p.xz*.017).g);${r?'':'vec2 b=(fract(p.xz/2.)-.5)*2.;a=mix(a,vec3(.03),smoothstep(.09,.06,length(b))*(1.-smoothstep(.1,.5,fw.x))*.7);'}}
+ if(lt>.5){vec2 q=abs(fract(p.xz/vec2(4.,6.)+.5)-.5)*vec2(4.,6.);float s=max(1.-smoothstep(.02,.03+fw.x,q.x),1.-smoothstep(.02,.03+fw.y,q.y))*(1.-smoothstep(.3,1.2,fw.x));a*=1.-.55*s;a*=.80+.34*nb;a*=1.-.3*smoothstep(.55,.8,texture2D(uD,p.xz*.017).g);${r?'':'vec2 b=(fract(p.xz/vec2(4.,3.))-.5)*vec2(4.,3.);float l=length(b),w=max(fw.x,fw.y)*1.2+.004,k=1.-smoothstep(.02,.12,max(fw.x,fw.y)),bi=(1.-smoothstep(.13,.13+w,l))*k;a=mix(a,a*.3,bi);a=mix(a,vec3(.2,.21,.23),max(.8*(1.-smoothstep(.012,.012+w,abs(l-.145)))*k,(1.-smoothstep(.016,.016+w,min(abs(b.x+b.y),abs(b.x-b.y))*.7071))*bi));'}}
  vec3 L=cahaya(N);
  float ao=mix(.45,1.,smoothstep(0.,2.4,min(p.x-(${f(H.x0)}),${f(H.x1)}-p.x)))*mix(.55,1.,smoothstep(0.,1.4,p.y)*.75+lt*.25+.25*step(3.,p.y))*mix(.7,1.,smoothstep(0.,3.,${f(H.h)}-p.y));
  if(lt>.5)for(int i=0;i<9;i++){float d=length(p.xz-st[i].xy)/st[i].z;ao*=1.-.72*st[i].w*(1.-smoothstep(.2,1.1,d));}

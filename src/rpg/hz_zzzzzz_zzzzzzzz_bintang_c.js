@@ -163,7 +163,7 @@ function ebTick(dt){if(!EB.on){return}
  if(jalan){ebKemudiTick(d);ebSenjataTick(d);ebMusuhTick(d);ebWiraTick(d);ebSinarTick(d);ebPelTick(d);ebLangkahTick(d);ebPortalTick(d);ebRadioTick(d);if(EB.hint>0)EB.hint-=d;
   if(!EB.M.length&&EB.lambung<EB.lmax&&!EB.kalah)EB.lambung=Math.min(EB.lmax,EB.lambung+EB.lmax*.012*d);
   // kapal rusak: asap dan api dari geladak
-  const h=EB.lambung/EB.lmax;if(h<.5&&Math.random()<d*(1-h)*14){const v=ebDunia(serak(40),KIB.dk+2,serak(130),new THREE.Vector3());ebFx(v.x,v.y,v.z,{v:[serak(4),8,serak(4)],t:2.2,s:8,s1:24,c:0x2e2a30,c1:0x121114,a:.55,vr:.4},true);if(h<.3)ebFx(v.x,v.y,v.z,{t:.5,s:10,s1:4,c:0xffc060,c1:0xff4010,a:1})}}
+  const h=EB.lambung/EB.lmax;if(h<.5&&Math.random()<d*(1-h)*14){const v=ebDunia(serak(40),KPB.dk+2,serak(130),new THREE.Vector3());ebFx(v.x,v.y,v.z,{v:[serak(4),8,serak(4)],t:2.2,s:8,s1:24,c:0x2e2a30,c1:0x121114,a:.55,vr:.4},true);if(h<.3)ebFx(v.x,v.y,v.z,{t:.5,s:10,s1:4,c:0xffc060,c1:0xff4010,a:1})}}
  ebKameraTick(d);ebKunciTick(d);ebPanggungTick(d);ebLayarTick(dt);pl.visible=false;vy=0}
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);ebTick(dt)}}
 {const f=rpgBusyF;rpgBusyF=function(){return f()||EB.on}}
