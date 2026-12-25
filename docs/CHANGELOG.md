@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.95.0 (25 Desember 2026)
+
+- **Dataran Candra**: Bulan sekarang sekitar 7 kali lebih luas (± 1,6 km persegi). Tanah barunya menyambung langsung di timur Luna Raya tanpa layar muat. Kota, tempat berburu, dan hanggar tidak berubah.
+- Sebelas tempat baru: Pos Jelajah, Taman Batu Seimbang, Kawah Raksasa Purnama (220 m), Laut Tenang Kedua, Jembatan Batu Palung Kelok, Bangkai Kapal Nox, Gua Lava Seribu Kristal, Teleskop Sunyi, Puncak Cahaya Abadi, Danau Es Abadi, dan Kubah Fajar. Tiap tempat punya papan pengetahuan.
+- **LXR-01 Moon Explorer X**: mobil bulan 8 roda sesuai lembar desain Irpan. Railgun memecah kristal, lengan robot mengambil sampel, dan mobilnya melayang kalau lewat bibir kawah dengan kencang. Tombol LXR memanggil mobilnya. Ada juga versi Dukungan Koloni di Kubah Fajar.
+- Petualangan peta bintang: 10 kepingan ditandai tiang cahaya emas. Setelah dirakit Nenek Sasi, rasi Perahu Nusantara menyala di langit Bulan.
+- 24 kristal Bulan, Balap Kawah 13 gerbang, Kapsul Lompat antar tempat yang sudah ditemukan, tiga prestasi baru, dan perhentian maglev Pos Jelajah.
+
 ## v2.94.0 (25 Desember 2026)
 
 - **Lima teman komputer**: Gilang (Pendekar), Tara (Tabib), Zidan (Pemanah), Keisha (Penyihir), dan Kinan (Ninja). Mereka dijalankan oleh game, berkeliling Kawasan Pilar Mas dan Kota Petualang, berlatih, berenang, dan saling menyapa.
