@@ -56,17 +56,16 @@ Keputusan rancangan dari riset itu:
 
 ### Dua suku, satu bangsa
 
-**Ukuran dan bentuk badan kedua suku sama persis**: tinggi dan ramping (bagian 3). Yang berbeda hanya hiasan, warna, dan naganya:
+**Ukuran dan desain badan kedua suku sama persis**: tinggi ramping, kulit, wajah, telinga, tanduk, rambut, dan pakaian sama (bagian 3). **Yang membedakan hanya corak di kulit mereka**, yang terbentuk dari kebiasaan berbeda: terbang di udara atau menyelam di air. Selain itu, mereka berbeda dalam cara hidup dan naganya:
 
 | | **Suku Pawana** (langit) | **Suku Ranu** (laut) |
 |---|---|---|
 | Tempat | puncak menara batu, sarang di tebing | rumah panggung di tepi laguna, gua laut |
 | Naga | Sembrani (naga langit berbulu) | Bahari (naga laut bersirip) |
-| Badan | sama: tinggi ramping, sekitar 2,9 m | sama: tinggi ramping, sekitar 2,9 m, jari berselaput tipis |
-| Ciri | jambul bulu dari ubun-ubun sampai punggung | sirip tipis di lengan bawah dan betis |
-| Kulit | cokelat tembaga dengan bintik emas | hijau zaitun ke abu laut, berkilap mutiara |
-| Hiasan wajah | lukisan putih motif **parang** (garis miring seperti angin) | lukisan putih motif **kawung** (bulatan seperti riak) |
-| Pakaian | kain tenun ringan, **selendang layang** yang bisa dipakai meluncur | sarung tenun ketat, kalung kerang dan mutiara |
+| Badan dan pakaian | sama untuk dua suku | sama untuk dua suku |
+| **Corak** | **Corak Angin**: garis-garis miring seperti helai bulu dan arus angin, dari pelipis menyapu ke bahu, sepanjang lengan, dan ke betis | **Corak Riak**: lingkaran-lingkaran seperti riak air dan jaring cahaya seperti pantulan matahari di dasar laut, di pipi, punggung, dan lengan |
+| Asal corak | tumbuh dari angin yang menerpa kulit saat terbang tinggi | tumbuh dari air dan cahaya yang menari di kulit saat menyelam |
+| Alat kerja | **selendang layang** untuk meluncur | **insang daun** dan jaring kecil |
 | Musik | suling bambu, siulan tinggi | gong kecil, kendang air, dengung rendah |
 | Watak | berani, cepat bertindak, kadang sombong | sabar, teliti, kadang keras kepala |
 
@@ -78,15 +77,15 @@ Kedua suku bisa menjadi pilihan "asal suku" pemain kalau nanti badan bangsa bole
 
 | Nama | Warna | Dipakai untuk |
 |---|---|---|
-| Tembaga Tebing | `#A8612F` | kulit Pawana, batu menara saat senja |
-| Zaitun Laguna | `#5E7A4E` | kulit Ranu, lumut tebing |
+| Tembaga Tebing | `#A8612F` | kulit kedua suku, batu menara saat senja |
+| Zaitun Laguna | `#5E7A4E` | lumut tebing, kain tenun |
 | Toska Laguna | `#2EC4B6` | air laguna, sirip Bahari |
-| Gading Kapur | `#EFE6D2` | menara batu kapur, lukisan wajah |
-| Emas Tanduk | `#E0A526` | tanduk, mahkota Sembrani, bintik kulit |
+| Gading Kapur | `#EFE6D2` | menara batu kapur, Corak Riak |
+| Emas Tanduk | `#E0A526` | tanduk, mahkota Sembrani, Corak Angin |
 | Hitam Bulu | `#1E1E24` | bulu Sembrani, tepi kain |
 | Merah Paruh | `#C8452B` | mahkota Sembrani, aksen pakaian |
 
-Tiga ragam warna (`v` 0, 1, 2) seperti bangsa lain: **0** tembaga dan emas (Pawana), **1** zaitun dan toska (Ranu), **2** campuran keduanya (keluarga yang punya darah dua suku, seperti Layang dan Selam di akhir cerita).
+Tiga ragam (`v` 0, 1, 2) seperti bangsa lain, dan bedanya **hanya di corak**: **0** Corak Angin emas (Pawana), **1** Corak Riak gading (Ranu), **2** dua corak bercampur (orang yang terbiasa terbang dan menyelam, seperti Layang dan Selam di akhir cerita).
 
 ### Bentuk dan siluet bangsa Arga
 
@@ -96,11 +95,12 @@ Aturan repo: tiap bangsa dikenali dari bentuk badannya, bukan hanya warnanya. Ar
 - **Proporsi panjang**: leher jenjang, bahu sempit, pinggang kecil, lengan dan kaki panjang dengan jari panjang. Gerakannya ringan dan lentur seperti penari.
 - Tegak seperti manusia dan **tidak berekor**. Ukuran dan proporsi ini **sama untuk Suku Pawana dan Suku Ranu**.
 - **Dua tanduk pendek** melengkung ke belakang dari pelipis, berwarna emas tua. Ini ciri yang dipakai kedua suku dan paling terlihat dari jauh.
-- **Telinga kecil membulat** yang tertutup bulu halus (Pawana) atau sirip kecil (Ranu). **Bukan telinga besar dan runcing.**
+- **Telinga kecil membulat** yang tertutup bulu halus, sama untuk dua suku. **Bukan telinga besar dan runcing.**
 - **Mata kuning ambar** dengan pupil bulat.
-- **Bercak sisik naga** di tulang selangka dan punggung tangan. Bercak ini **berpendar emas hangat** hanya ketika pemiliknya bersiul kepada naganya.
+- **Corak** di kulit (Corak Angin atau Corak Riak, lihat tabel di bagian 2) **berpendar hangat** hanya ketika pemiliknya bersiul kepada naganya. Corak mulai tumbuh pada hari seorang anak Arga pertama kali menunggang naga, lalu makin jelas seiring kebiasaannya.
 - **Rambut disanggul tinggi** dan ditusuk tusuk konde dari tulang ikan atau bambu. **Bukan rambut dikepang panjang.**
-- Kulit polos tanpa garis belang. Pola di wajah dan lengan adalah **lukisan kapur putih** yang dilukis ulang tiap pagi, bukan bawaan lahir.
+- **Pakaian sama untuk dua suku**: kain tenun ringan yang dililit di badan, sabuk anyaman, dan kalung kerang. Dengan begitu yang terlihat berbeda hanya coraknya.
+- Corak Arga berwarna **terang di atas kulit tembaga** (emas atau gading) dan berbentuk helai bulu atau riak, **bukan garis belang gelap seperti kulit harimau**.
 
 ### Sembrani, naga langit
 
@@ -148,6 +148,18 @@ Supaya orisinal dan tidak meniru film *Avatar* atau waralaba lain:
 - Sembrani dan Bahari juga harus beda dari naga yang sudah ada di game: **naga terbang GM** dan **NAGA** robot (bersisik, bergigi, dan bisa menyemburkan api). Naga Arga **berbulu atau bersirip, berparuh atau bersungut, dan tidak berapi.**
 - Rangkong dihormati oleh banyak suku Dayak. Arga tidak meniru motif atau upacara adat Dayak tertentu, dan cerita menekankan bahwa bulu hanya dipungut kalau rontok.
 
+### Syarat mutu grafik (wajib)
+
+Irpan meminta grafik dan detail Arga **wajib bagus**. Ukurannya:
+
+- **Model warga:** proporsi tinggi ramping terlihat jelas dari jauh, wajah punya mata ambar, alis, dan hidung (bukan bola polos), tanduk melengkung, sanggul bertusuk konde, jari terpisah, dan kain tenun berlapis dengan tepi berwarna.
+- **Corak:** digambar sebagai tekstur kanvas yang rapi di kulit (bukan kotak warna), ujung garisnya halus, dan bisa berpendar saat bersiul.
+- **Naga:** Sembrani punya bulu sayap berlapis dengan ujung putih, paruh dan mahkota yang jelas, ekor kipas, dan sayap yang mengepak. Bahari punya sirip lebar yang bergelombang, sungut yang melambai, sisik berkilau mutiara, dan bintik perut.
+- **Tempat:** menara batu kapur dengan hutan di puncak, air toska yang jernih dengan dasar terlihat, air terjun yang bergerak, rumah rotan dan rumah panggung yang berdetail (tiang, atap, jembatan tali).
+- **Cahaya:** matahari hangat sore, kabut tipis di kejauhan, pantulan di air, dan Kabut Jelaga yang gelap dengan bara merah.
+- **Hemat tetap jalan:** di mode Ringan detail dikurangi, tetapi siluet dan warna tetap sama.
+- **Dicek dengan foto layar** di alat uji sebelum dirilis: tiap distrik, model warga dua suku, dua naga, dan langkah cerita.
+
 ## 4. Kemampuan bangsa
 
 **Kemampuan alami** (untuk cerita dan, nanti, badan bangsa pemain):
@@ -190,7 +202,7 @@ Mengikuti pola warga utama di tiap rumah (anak, pemimpin, pemandu kegiatan, warg
 ### Layang, anak Pawana
 
 - `k:'layang'`, putri Ratu Kemuning, skala sekitar 0,65 (setinggi 1,9 m, sudah lebih tinggi dari orang dewasa Pilar Mas).
-- **Tampilan:** jambul bulu yang masih pendek, selendang layang merah, lukisan parang di pipi yang sering belepotan.
+- **Tampilan:** Corak Angin yang masih tipis karena baru dua tahun menunggang naga, selendang layang merah.
 - **Naga:** **Kilap**, Sembrani muda yang baru bisa terbang jauh.
 - **Watak:** berani, tidak sabar, suka pamer. Ia yakin Suku Ranu malas dan penakut.
 - **Peran:** menemukan pemain di Pilar Mas, menjadi pemandu di Sarang Pawana, dan teman seperjalanan setelah bab tamat.
@@ -199,7 +211,7 @@ Mengikuti pola warga utama di tiap rumah (anak, pemimpin, pemandu kegiatan, warg
 ### Selam, anak Ranu
 
 - `k:'selam'`, putra Ki Sangga Riak, skala sekitar 0,65 (setinggi 1,9 m).
-- **Tampilan:** rambut disanggul kecil dengan tusuk tulang ikan, sirip lengan tipis, lukisan kawung di dahi, selalu membawa jaring kecil untuk memungut sampah.
+- **Tampilan:** rambut disanggul kecil dengan tusuk tulang ikan, Corak Riak di pipi dan punggung, selalu membawa jaring kecil untuk memungut sampah.
 - **Naga:** **Gelembung**, anak Bahari yang gemuk, lambat, dan suka meniup gelembung di air.
 - **Watak:** tenang, teliti, banyak bertanya, tidak suka terburu-buru. Ia yakin Suku Pawana sombong.
 - **Peran:** pemandu di Kampung Ranu dan saingan Layang. Di akhir cerita keduanya tahu bahwa mereka **saudara sepupu**.
@@ -208,7 +220,7 @@ Mengikuti pola warga utama di tiap rumah (anak, pemimpin, pemandu kegiatan, warg
 ### Mbah Gending, penjaga telur
 
 - `k:'gending'`, perempuan tua yang tinggal di gua di balik Air Terjun Senandung.
-- **Tampilan:** tanduknya sudah patah sebelah, kain campuran motif parang dan kawung, memegang gong kecil.
+- **Tampilan:** tanduknya sudah patah sebelah, kulitnya bercorak dua sekaligus (Corak Angin dan Corak Riak) karena dulu ia terbang dan menyelam, memegang gong kecil.
 - **Watak:** jahil, suka berteka-teki, satu-satunya warga yang masih menyanyikan **Lagu Penetas utuh** setiap malam, sendirian.
 - **Rahasia:** malam badai empat puluh tahun lalu, telur naga terakhir yang dijaga kedua suku dikira hilang. Sebenarnya Mbah Gending yang menangkapnya di air terjun dan menyembunyikannya, karena **telur yang mendengar pertengkaran tidak mau menetas**. Telur itu, **Telur Senandung**, masih menunggu.
 - **Kalimat contoh:** "Telur itu seperti anak kecil. Ia pura-pura tidur kalau orang dewasa bertengkar."
@@ -387,8 +399,8 @@ Seperti rumah lain, cerita ini diberi catatan bahwa Arga, Sembrani, Bahari, dan 
 RASH.arga = 2.9;             // tinggi ramping; anak 0.65, pemimpin skala 1.1
 RASM.arga = (b,g,v)=>{...}   // dua tanduk pendek, telinga kecil membulat, sanggul, bercak sisik berpendar
 // suku lewat pilihan tambahan: rasBuat('arga',{v, suku:'pawana'|'ranu'})
-//   pawana: jambul bulu, lengan panjang, selendang layang
-//   ranu:   sirip lengan dan betis, jari berselaput (ukuran badan sama dengan pawana)
+//   badan, kulit, wajah, pakaian SAMA untuk dua suku; yang beda hanya tekstur corak:
+//   pawana: Corak Angin (garis helai bulu, emas)   ranu: Corak Riak (lingkaran riak, gading)
 //   proporsi: leher, lengan, dan kaki dipanjangkan, bahu dan pinggang dirampingkan
 
 // model naga baru, misalnya e_model_naga_arga.js
