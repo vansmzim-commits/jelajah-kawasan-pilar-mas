@@ -180,4 +180,4 @@ function nsTick(dt,t){if(!NSB.pd||!BLN.siap)return;const p=pl.position;nfTick(dt
 if(BLN.siap){try{nsDermaga()}catch(e){console.error('Dermaga Sampan',e)}}
 function nsPulihkan(){let s;try{s=JSON.parse(localStorage.getItem(PSK))}catch(e){}if(!s||s.a!==psNama()||![s.x,s.y,s.z,s.r,s.w].every(Number.isFinite)||!BLN.siap||!NSB.pd)return;const v=nsLv(s.x,s.y+.3,s.z);if(!v)return;nsSiapkan(true);const[a,b]=nsL(s.x,s.z);nsTaruh(a,b,v,s.r,s.w);nsParkir('atas');nsPeriksa()}
 try{nsPulihkan()}catch(e){console.warn('Posisi di Sabit Perak',e)}
-window.__nsb={NSB,NSF,NFL,NSQ,nsW,nsL,nsLv,nsNaik,nsTurun,nsLift,nsSiapkan,nsTaruh,nsPadat,nsPijak,nsBilik,nsParkir,nfTutup,nfLewati,nsFilm,nsPeriksa};
+window.__nsb={nsLantaiT:nsLantai,NSB,NSF,NFL,NSQ,nsW,nsL,nsLv,nsNaik,nsTurun,nsLift,nsSiapkan,nsTaruh,nsPadat,nsPijak,nsBilik,nsParkir,nfTutup,nfLewati,nsFilm,nsPeriksa};
