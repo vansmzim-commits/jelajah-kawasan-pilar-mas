@@ -1,0 +1,104 @@
+/* =====================================================================
+   ALAT GALANGAN KAPAL RAS — dipakai bersama untuk membuat kapal induk bangsa mana pun (yang pertama: Sabit Perak, Luna Raya).
+     krBadan    badan kapal dari irisan: cincin(u) = titik-titik [x,y,z] sekeliling badan pada bagian ke-u (0 buritan .. 1 haluan).
+                Bidang ke-j terletak di antara titik j dan j+1, dan ditunjuk dengan (u, v) 0..1.
+     krDasar    kulit dalam yang gelap. krPanel = pelat baja tebal bertepi miring di atasnya, panjangnya acak tetapi tetap (benih sama).
+     krJendela  deretan jendela, krTempel = menaruh perkakas tegak lurus kulit, krStiker = tulisan dan lambang yang mengikuti kulit.
+     krCermin   mengerjakan sisi kanan lalu kirinya sekaligus.
+     krNanti    pekerjaan rincian: dicatat dulu, dikerjakan sedikit-sedikit sesudah kapal tampil (krGarap), dan hanya digambar dari dekat.
+     krDekat    rincian dekat siap pasang untuk sebuah model (kapal, benteng).
+     krAO       bayangan sudut: celah dan kaki bangunan digelapkan sekali saat bentuk dibuat (peta kotak, bukan lampu).
+   Satuan meter, +z haluan, +y atas. Hasilnya Rakit biasa dengan bahan kiBahan.
+   ===================================================================== */
+const _kr=[...Array(8)].map(()=>new THREE.Vector3());
+function krGeo(P,N,I){const J=[];for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,X=P[b]-P[a],Y=P[b+1]-P[a+1],Z=P[b+2]-P[a+2],x=P[c]-P[a],y=P[c+1]-P[a+1],z=P[c+2]-P[a+2],d=(Y*z-Z*y)*(N[a]+N[b]+N[c])+(Z*x-X*z)*(N[a+1]+N[b+1]+N[c+1])+(X*y-Y*x)*(N[a+2]+N[b+2]+N[c+2]);d<0?J.push(I[i],I[i+2],I[i+1]):J.push(I[i],I[i+1],I[i+2])}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setIndex(J);return g}
+// lengkung halus lewat angka-angka: T = [[u, nilai...], ...]
+const krLengkung=T=>u=>{let i=0;while(i<T.length-2&&u>T[i+1][0])i++;const A=T[i],B=T[i+1],h=B[0]-A[0],t=Math.max(0,Math.min(1,(u-A[0])/h)),P=T[i-1]||A,Q=T[i+2]||B,o=[];for(let k=1;k<A.length;k++){const m0=(B[k]-P[k])/((B[0]-P[0])||1)*h,m1=(Q[k]-A[k])/((Q[0]-A[0])||1)*h,t2=t*t,t3=t2*t;o.push((2*t3-3*t2+1)*A[k]+(t3-2*t2+t)*m0+(3*t2-2*t3)*B[k]+(t3-t2)*m1)}return o};
+function krBadan(cincin){const M=new Map(),C=u=>{const k=Math.round(u*1e5);let r=M.get(k);if(!r)M.set(k,r=cincin(u));return r},n=C(0).length-1,B={n,C};
+ B.S=(j,u,v,o)=>{const r=C(u),a=r[j],b=r[j+1];return(o||new THREE.Vector3()).set(a[0]+(b[0]-a[0])*v,a[1]+(b[1]-a[1])*v,a[2]+(b[2]-a[2])*v)};
+ B.pusat=(u,o)=>{const r=C(u);o.set(0,0,0);r.forEach(p=>{o.x+=p[0];o.y+=p[1];o.z+=p[2]});return o.multiplyScalar(1/r.length)};
+ // arah luar kulit
+ B.N=(j,u,v,o)=>{const e=2e-3,a=B.S(j,Math.min(1,u+e),v,_kr[0]).sub(B.S(j,Math.max(0,u-e),v,_kr[1])),b=B.S(j,u,1,_kr[2]).sub(B.S(j,u,0,_kr[1]));o.crossVectors(a,b).normalize();if(B.luar)B.luar(j,u,v,_kr[3]);else _kr[3].copy(B.S(j,u,.5,_kr[1])).sub(B.pusat(u,_kr[4]));if(o.dot(_kr[3])<0)o.negate();return o};
+ B.L=(j,u0,u1,v=.5)=>{let l=0;const m=8;for(let i=0;i<m;i++)l+=B.S(j,u0+(u1-u0)*i/m,v,_kr[5]).distanceTo(B.S(j,u0+(u1-u0)*(i+1)/m,v,_kr[6]));return l};
+ return B}
+const krWarna=w=>typeof w==='number'?hexC(w):w;
+const krNanti=(R,f,z=0,y=0)=>{if(R.tugas){const m=R.akar.clone();_kr[7].set(0,y,z).applyMatrix4(m);R.tugas.push([m,f,Math.floor(_kr[7].z/60+.5)*4+(_kr[7].x>6?1:_kr[7].x<-6?2:0)])}};
+// isi ruangan berlampu: semua yang dibuat f diberi cahaya dalam g dan rona hangat
+const krHangat=(R,g,f)=>{const o=R.g.length;f(R);for(let i=o;i<R.g.length;i++)if(R.g[i]<g){R.g[i]=g;R.c[i*3]*=1.12;R.c[i*3+2]*=.86}};
+// mengerjakan daftar rincian selama ms milidetik; tiap ruas 60 m (paling banyak 30 ribu titik) menjadi satu mesh lewat jadi(geometri)
+function krGarap(Q,ms,jadi,S){const t=__krJam();if(!Q.urut){Q.urut=1;Q.sort((a,b)=>a[2]-b[2])}while(Q.length||Q.G){if(Q.G){const g=Q.G;Q.G=null;jadi(S?krAO(g,0,.8,S):g)}else{const[m,f,k]=Q.shift(),D=Q.D||(Q.D=new Rakit());D.akar=m;f(D);if(D.p.length>9e4||!Q.length||Q[0][2]!==k){Q.D=null;if(D.p.length)Q.G=D.jadi()}}if(__krJam()-t>ms)break}return Q.length+(Q.G?1:0)}
+const __krJam=()=>Date.now();
+// rincian dekat satu model: D = {Q antrean, L bentuk jadi, S peta kotak}. Hasil {g, garap(ms), jarak(p)}; g ditaruh di dalam model.
+// garap mengerjakan antrean sedikit-sedikit, jarak menampilkan hanya potongan yang dekat dengan kamera p (tanpa p: semua)
+function krDekat(D,M){const g=new THREE.Group(),v=new THREE.Vector3(),tam=G=>{G.computeBoundingSphere();const o=new THREE.Mesh(G,M);o.receiveShadow=ebHalus;o.visible=false;g.add(o)},O={g,f:1};D.L.forEach(tam);
+ O.garap=ms=>D.Q&&D.Q.length+(D.Q.G?1:0)?krGarap(D.Q,ms,G=>{D.L.push(G);tam(G)},D.S):0;
+ O.jarak=p=>{const m=(GFX.g?210:120)*O.f;let n=0;g.updateWorldMatrix(true,false);const e=g.matrixWorld.getMaxScaleOnAxis();for(const o of g.children){const b=o.geometry.boundingSphere;v.copy(b.center).applyMatrix4(g.matrixWorld);if(o.visible=!p||v.distanceTo(p)-b.radius*e<m)n++}return n};return O}
+// bidang datar bersudut empat (a-b bawah, d-c atas) yang bisa dipakai krPelat, krPanel, dan krRinci
+const krBidang=(a,b,c,d,n)=>{const B={n:1,S:(j,u,v,o)=>(o||new THREE.Vector3()).copy(a).multiplyScalar((1-u)*(1-v)).addScaledVector(b,u*(1-v)).addScaledVector(c,u*v).addScaledVector(d,(1-u)*v),N:(j,u,v,o)=>o.copy(n)};B.L=(j,u0,u1,v=.5)=>B.S(0,u0,v,_kr[5]).distanceTo(B.S(0,u1,v,_kr[6]));return B};
+// ubin: pelat-pelat kecil bersela di atas satu bidang, dengan palka, kisi, pegangan, dan lampu kecil
+function krUbin(D,B,w,r,o={}){const L=B.L(0,0,1),H=B.S(0,.5,0,_kr[5]).distanceTo(B.S(0,.5,1,_kr[6]));if(L<1.2||H<.7)return;const n=Math.max(1,Math.round(H/(o.b||2.1))),c=krWarna(w),v_=[];let y=0;for(let i=0;i<n;i++)v_.push(y+=.7+r()*.6);v_.unshift(0);
+ for(let i=0;i<n;i++){const v0=.03+.94*v_[i]/y,v1=.03+.94*v_[i+1]/y;let u=.4/L;while(u<1-.5/L){const l=(o.a||2.2)+r()*(o.a2||4.4),u1=Math.min(1-.35/L,u+l/L)>1-1.4/L?1-.35/L:u+l/L,k=r();if(k>.1){const f=.84+r()*.26,q=k<.86?[c[0]*f,c[1]*f,c[2]*f]:k<.95?[c[0]*.56,c[1]*.58,c[2]*.62]:o.aksen||[.62,.12,.14];krPelat(D,B,0,u,u1,v0,v1,{t:.1+r()*.2,b:.09,g:.05,w:q});
+   const z=r(),m=(u+u1)/2,vm=(v0+v1)/2,lh=(v1-v0)*H,lw=(u1-u)*L;if(lh>.8&&lw>1.6&&z<.5)krTempel(D,B,0,m,vm,p=>{const g=[.08,.1,.12];if(z<.13){for(let e=-2;e<3;e++)p.ta(krKotak(lh*.62,.1,.12),g,[0,.04,e*.26])}else if(z<.24){p.ta(krKotak(lh*.56,.14,.9),[c[0]*.7,c[1]*.7,c[2]*.72],[0,.05,0]);p.ta(krKotak(lh*.3,.12,.1),g,[0,.16,.24])}else if(z<.32){p.ta(krKotak(.12,.2,lw*.6),[.5,.54,.58],[lh*.2,.12,0]);[-1,1].forEach(e=>p.ta(krKotak(.12,.2,.12),g,[lh*.2,.05,e*lw*.27]))}else if(z<.4)[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>p.ta(krKotak(.16,.1,.16),g,[a*lh*.36,.02,b*lw*.4]));else if(z<.45)p.ta(krKotak(.22,.16,.5),r()<.6?[1,.6,.2]:[.6,.9,1],[0,.06,0],[0,0,0],1,{g:1});else p.ta(cylG(.3,.36,.24,8),[c[0]*.6,c[1]*.6,c[2]*.62],[0,.1,0])},.3)}u=u1+.02}}}
+function krDasar(R,B,nu,w,L){(L||[...Array(B.n).keys()]).forEach(j=>{const P=[],N=[],I=[],p=new THREE.Vector3(),n=new THREE.Vector3();for(let i=0;i<=nu;i++)for(let k=0;k<2;k++){B.S(j,i/nu,k,p);B.N(j,i/nu,k,n);P.push(p.x,p.y,p.z);N.push(n.x,n.y,n.z)}for(let i=0;i<nu;i++){const a=i*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}R.ta(krGeo(P,N,I),w)})}
+// satu pelat tebal t dengan tepi miring b, mengikuti kulit
+function krPelat(R,B,j,u0,u1,v0,v1,o={}){const t=o.t??.8,b=Math.min(o.b??t*.8,t),nu=o.nu||1,nv=1,g=(o.g??.22),L=B.L(j,u0,u1,(v0+v1)/2)||1,W=B.S(j,(u0+u1)/2,v0,_kr[5]).distanceTo(B.S(j,(u0+u1)/2,v1,_kr[6]))||1;if(L<g*3||W<g*3)return;
+ const gu=g/L*(u1-u0),gv=g/W*(v1-v0),bu=b/L*(u1-u0),bv=b/W*(v1-v0),A=[u0+gu,u1-gu,v0+gv,v1-gv],D=[A[0]+bu,A[1]-bu,A[2]+bv,A[3]-bv];if(D[1]<=D[0]||D[3]<=D[2])return;
+ const P=[],N=[],I=[],p=new THREE.Vector3(),n=new THREE.Vector3(),q=(u,v,h,a)=>{B.S(j,u,v,p);B.N(j,u,v,n);P.push(p.x+n.x*h,p.y+n.y*h,p.z+n.z*h);if(a)n.multiplyScalar(.7).addScaledVector(a,.72).normalize();N.push(n.x,n.y,n.z);return P.length/3-1};
+ const m0=[];for(let i=0;i<=nu;i++)for(let k=0;k<=nv;k++)m0.push(q(D[0]+(D[1]-D[0])*i/nu,D[2]+(D[3]-D[2])*k/nv,t));for(let i=0;i<nu;i++)for(let k=0;k<nv;k++){const a=i*(nv+1)+k;I.push(m0[a],m0[a+1],m0[a+nv+1],m0[a+1],m0[a+nv+2],m0[a+nv+1])}
+ // empat sisi miring
+ const um=(u0+u1)/2,vm=(v0+v1)/2,du=B.S(j,u1,vm).sub(B.S(j,u0,vm)).normalize(),dv=B.S(j,um,v1).sub(B.S(j,um,v0)).normalize(),sisi=(f,a,k)=>{const o0=[];for(let i=0;i<=k;i++){const[x,y,X,Y]=f(i/k);o0.push([q(x,y,-.15,a),q(X,Y,t,a)])}for(let i=0;i<k;i++)I.push(o0[i][0],o0[i+1][0],o0[i][1],o0[i+1][0],o0[i+1][1],o0[i][1])};
+ const mm=(a,b,x)=>a+(b-a)*x;sisi(x=>[mm(A[0],A[1],x),A[2],mm(D[0],D[1],x),D[2]],dv.clone().negate(),nu);sisi(x=>[mm(A[0],A[1],x),A[3],mm(D[0],D[1],x),D[3]],dv,nu);sisi(x=>[A[0],mm(A[2],A[3],x),D[0],mm(D[2],D[3],x)],du.clone().negate(),1);sisi(x=>[A[1],mm(A[2],A[3],x),D[1],mm(D[2],D[3],x)],du,1);
+ R.ta(krGeo(P,N,I),o.w)}
+// deretan pelat acak di bidang j. o: u:[a,b], v:[a,b], len:[pendek,panjang], t:[tipis,tebal], w:(r,u,p)=>warna atau null (dilewati), r acak
+function krPanel(R,B,j,o){const r=o.r,[ua,ub]=o.u||[0,1],[va,vb]=o.v||[0,1],L=B.L(j,ua,ub),p=new THREE.Vector3();let u=ua;while(u<ub-1e-4){let l=(o.len[0]+(o.len[1]-o.len[0])*r())/L*(ub-ua);if(u+l*1.55>ub)l=ub-u;const u1=Math.min(ub,u+l),W=o.w(r,(u+u1)/2,B.S(j,(u+u1)/2,(va+vb)/2,p));if(W!==null){const nu=Math.max(1,Math.min(6,Math.round(B.L(j,u,u1)*(o.halus||.05)))),t=o.t[0]+(o.t[1]-o.t[0])*r();
+   if(o.belah&&r()<o.belah&&W.length!==1){const s=.35+.3*r(),vm=va+(vb-va)*s,um=u+(u1-u)*(.4+.25*r());krPelat(R,B,j,u,um,va,vb,{t,w:W,nu,g:o.g});krPelat(R,B,j,um,u1,va,vm,{t:t*.7,w:o.w(r,um,p)||W,nu,g:o.g});krPelat(R,B,j,um,u1,vm,vb,{t:t*1.15,w:o.w(r,um,p)||W,nu,g:o.g})}
+   else krPelat(R,B,j,u,u1,va,vb,{t,w:W,nu,g:o.g})}else o.isi&&o.isi(u,u1);u=u1}}
+// menaruh perkakas: y = keluar dari kulit, z = arah haluan
+function krTempel(R,B,j,u,v,f,h=0){const y=B.N(j,u,v,new THREE.Vector3()),p=B.S(j,u,v,new THREE.Vector3()).addScaledVector(y,h),z=B.S(j,Math.min(1,u+4e-3),v,new THREE.Vector3()).sub(B.S(j,Math.max(0,u-4e-3),v,_kr[1])).normalize(),x=new THREE.Vector3().crossVectors(y,z).normalize();z.crossVectors(x,y);const a=R.akar;R.akar=a.clone().multiply(new THREE.Matrix4().makeBasis(x,y,z).setPosition(p));f(R);R.akar=a}
+const krKotak=(w,h,d)=>gget(`kk${w},${h},${d}`,()=>new THREE.BoxGeometry(w,h,d)),krMuka=gget('krmuka',()=>new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2));
+// jendela menyala: sebagian padam, warnanya hangat atau sejuk
+function krJendela(R,B,j,u0,u1,v,o){const L=B.L(j,u0,u1,v),n=Math.floor(L/o.jarak),r=o.r;for(let i=0;i<n;i++){const k=r();if(k<.16)continue;const u=u0+(u1-u0)*(i+.5)/n,w=k<.34?[.05,.09,.13]:k<.8?[1,.84,.56]:[.68,.95,1];krTempel(R,B,j,u,v,q=>q.ta(krMuka,w,[0,0,0],[0,0,0],[o.t||.9,1,o.p||1.5],{g:k<.34?0:.75+.25*r()}),o.h??.12)}}
+// rincian kecil di atas kulit: tutup palka, kisi, kotak, alur; n buah tersebar acak
+function krRinci(R,B,j,o){const r=o.r,[a,b]=o.u||[0,1],[c,d]=o.v||[.1,.9];for(let i=0;i<o.n;i++){const u=a+(b-a)*r(),v=c+(d-c)*r();if(o.kosong&&o.kosong.some(q=>u>q[0]&&u<q[1]))continue;const k=r(),s=(o.s||1)*(.7+r()*.8),w=o.w[r()*o.w.length|0],g=o.gelap||0x1a1f26;krTempel(R,B,j,u,v,q=>{
+  if(k<.3){q.ta(krKotak(1.5,.24,2.2),w,[0,.1,0],[0,0,0],s);q.ta(krKotak(1.1,.1,.18),g,[0,.24,.5],[0,0,0],s);q.ta(krKotak(1.1,.1,.18),g,[0,.24,-.5],[0,0,0],s)}
+  else if(k<.52){q.ta(krKotak(1.7,.16,3),g,[0,.06,0],[0,0,0],s);for(let n=0;n<4;n++)q.ta(krKotak(1.6,.2,.34),w,[0,.14*s,(-1.05+n*.7)*s],[0,0,0],s)}
+  else if(k<.7)q.ta(krKotak(.24,.14,5+r()*7),g,[0,.05,0]);
+  else if(k<.84){q.ta(krKotak(1.1,.7,1.6),w,[0,.3,0],[0,0,0],s);q.ta(krKotak(.5,.3,.5),g,[0,.8*s,.2],[0,0,0],s)}
+  else if(k<.93)q.ta(cylG(.62,.72,.34,10),w,[0,.15,0],[0,0,0],s);
+  else q.ta(krKotak(.3,.2,1.1),k<.965?[1,.62,.2]:[.6,.9,1],[0,.1,0],[0,0,0],s,{g:1})},o.h||0)}}
+function krCermin(R,f){f(R,1);const a=R.akar;R.akar=new THREE.Matrix4().makeScale(-1,1,1).multiply(a);f(R,-1);R.akar=a}
+// tulisan mengikuti kulit: potongan gambar uv [x0,y0,x1,y1] (0..1, y dari atas). T = penampung bentuk
+function krStiker(T,B,j,u0,u1,v0,v1,uv,s=1,h=1.4){const n=8,p=new THREE.Vector3(),q=new THREE.Vector3(),o=T.p.length/3;for(let i=0;i<=n;i++)for(let k=0;k<2;k++){const u=u0+(u1-u0)*i/n,v=k?v1:v0;B.S(j,u,v,p);B.N(j,u,v,q);p.addScaledVector(q,h);T.p.push(p.x*s,p.y,p.z);T.n.push(q.x*s,q.y,q.z);const x=s>0?1-i/n:i/n;T.u.push(uv[0]+(uv[2]-uv[0])*x,1-(k?uv[3]:uv[1]))}for(let i=0;i<n;i++){const a=o+i*2;T.i.push(a,a+1,a+2,a+1,a+3,a+2)}}
+function krStikerG(T){const g=krGeo(T.p,T.n,T.i);g.setAttribute('uv',new THREE.Float32BufferAttribute(T.u,2));return g}
+function krAO(g,s=4,k=1,S0){const P=g.attributes.position.array,N=g.attributes.normal.array,C=g.attributes.color.array,G=g.attributes.aG.array,I=g.index.array;let S=S0;
+ if(!S){g.computeBoundingBox();const b=g.boundingBox,n=['x','y','z'].map(a=>Math.ceil((b.max[a]-b.min[a])/s)+3);S={s,x:b.min.x-s,y:b.min.y-s,z:b.min.z-s,a:n[0],b:n[1],c:n[2],d:new Uint8Array(n[0]*n[1]*n[2])}}s=S.s;const d_=S.d,ox=S.x,oy=S.y,oz=S.z,na=S.a,nb=S.b,nc=S.c;
+ if(!S0)for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,L=Math.max(Math.abs(P[a]-P[b]),Math.abs(P[a+1]-P[b+1]),Math.abs(P[a+2]-P[b+2]),Math.abs(P[a]-P[c]),Math.abs(P[a+1]-P[c+1]),Math.abs(P[a+2]-P[c+2])),n=Math.min(12,Math.ceil(L/s));for(let x=0;x<=n;x++)for(let y=0;y<=n-x;y++){const u=n?x/n:.33,v=n?y/n:.33,w=1-u-v;d_[((P[a]*u+P[b]*v+P[c]*w-ox)/s|0)+na*(((P[a+1]*u+P[b+1]*v+P[c+1]*w-oy)/s|0)+nb*((P[a+2]*u+P[b+2]*v+P[c+2]*w-oz)/s|0))]=1}}
+ const A=[[1,0,0],[0,1,0],[0,0,1],[.58,.58,.58],[-.58,.58,.58],[.58,-.58,.58],[.58,.58,-.58]],D=[1.6,2.8,4.4,6.6];
+ for(let i=0;i<P.length;i+=3){if(G[i/3]>.3)continue;const X=N[i],Y=N[i+1],Z=N[i+2],x=P[i]+X*s*1.25-ox,y=P[i+1]+Y*s*1.25-oy,z=P[i+2]+Z*s*1.25-oz;let o=0,m=0;for(let j=0;j<7;j++){const d=A[j];for(let e=1;e>-2;e-=2){const c=(d[0]*X+d[1]*Y+d[2]*Z)*e;if(!(c>=.12))continue;m+=c;for(let q=0;q<4;q++){const l=D[q]*e,u=x/s+d[0]*l,v=y/s+d[1]*l,w=z/s+d[2]*l;if(u<0||v<0||w<0||u>=na||v>=nb||w>=nc)break;if(d_[(u|0)+na*((v|0)+nb*(w|0))]){o+=c*(1.25-q*.28);break}}}}
+  const a=1-Math.min(.72,o/(m||1)*.8)*k;C[i]*=a;C[i+1]*=a;C[i+2]*=a}
+ g.userData.ruang=S;return g}
+// bangunan bersudut: garis dasar P = [[x,z],...] cembung; L = lapisan [masuk, y, warna, pendar] dari bawah ke atas (masuk = jarak ke dalam dari garis dasar)
+const krTerang=w=>{const c=krWarna(w);return c[0]*.3+c[1]*.5+c[2]*.2},krAcak=x=>ACAK(Math.abs(Math.round(x*97))%99991+3);
+const krKotakP=(x0,x1,z0,z1,c=[0,0,0,0])=>{const[a,b,d,e]=typeof c==='number'?[c,c,c,c]:c,o=[];a?o.push([x0,z0+a],[x0+a,z0]):o.push([x0,z0]);b?o.push([x1-b,z0],[x1,z0+b]):o.push([x1,z0]);d?o.push([x1,z1-d],[x1-d,z1]):o.push([x1,z1]);e?o.push([x0+e,z1],[x0,z1-e]):o.push([x0,z1]);return o};
+const krMasuk=(P,d)=>{if(!d)return P;const n=P.length,cx=P.reduce((s,p)=>s+p[0],0)/n,cz=P.reduce((s,p)=>s+p[1],0)/n,G=P.map((p,i)=>{const q=P[(i+1)%n];let a=q[1]-p[1],b=p[0]-q[0];const l=Math.hypot(a,b)||1;a/=l;b/=l;if(a*(p[0]-cx)+b*(p[1]-cz)<0){a=-a;b=-b}return[a,b,a*p[0]+b*p[1]-d]});return P.map((p,i)=>{const A=G[(i+n-1)%n],B=G[i],D=A[0]*B[1]-A[1]*B[0];return Math.abs(D)<1e-4?[p[0]-B[0]*d,p[1]-B[1]*d]:[(A[2]*B[1]-A[1]*B[2])/D,(A[0]*B[2]-A[2]*B[0])/D]})};
+function krTumpuk(R,P,L,o={}){const n=P.length,V=L.map(l=>krMasuk(P,l[0])),cx=P.reduce((s,p)=>s+p[0],0)/n,cz=P.reduce((s,p)=>s+p[1],0)/n;
+ for(let k=1;k<L.length;k++){const A=V[k-1],B=V[k],y0=L[k-1][1],y1=L[k][1],w=L[k][2];if(w===undefined)continue;const Q=[],N=[],I=[];for(let i=0;i<n;i++){const a=A[i],b=A[(i+1)%n],c=B[(i+1)%n],d=B[i];_kr[0].set(b[0]-a[0]||1e-6,0,b[1]-a[1]);_kr[1].set((d[0]+c[0]-a[0]-b[0])/2,y1-y0,(d[1]+c[1]-a[1]-b[1])/2);const e=_kr[2].crossVectors(_kr[0],_kr[1]).normalize(),dl=L[k][0]-L[k-1][0],X=(a[0]+b[0])/2-cx,Z=(a[1]+b[1])/2-cz;/* lapisan yang masuk ke dalam menghadap atas atau bawah, sisanya keluar */
+   const s=Math.abs(y1-y0)<1e-3?(dl>0?e.y>0?1:-1:e.y>0?-1:1)*(o.lantai||1):e.x*X+e.z*Z>0?1:-1;e.multiplyScalar(s);
+   if(R.tugas&&o.ubin!==0&&!L[k][3]&&Math.hypot(y1-y0,dl)>1.1&&krTerang(w)>.2){const v=[[a,y0],[b,y0],[c,y1],[d,y1]].map(([p,y])=>new THREE.Vector3(p[0],y,p[1])),m=e.clone(),r=krAcak(a[0]*3.1+y0*7.7+a[1]*1.3);if(v[0].distanceTo(v[1])>1.6)krNanti(R,D=>krUbin(D,krBidang(...v,m),w,r,o))}const q=Q.length/3;Q.push(a[0],y0,a[1],b[0],y0,b[1],c[0],y1,c[1],d[0],y1,d[1]);for(let j=0;j<4;j++)N.push(e.x,e.y,e.z);I.push(q,q+1,q+2,q,q+2,q+3)}
+  R.ta(krGeo(Q,N,I),w,[0,0,0],[0,0,0],1,{g:L[k][3]||0})}
+ if(R.tugas&&o.ubin!==0&&o.atap!==null){const V_=V[L.length-1],y=L[L.length-1][1],w=o.atap??L[L.length-1][2];let a=-1e9,b=1e9,c=-1e9,d=1e9;/* persegi di dalam atap */const mx=Math.min(...V_.map(p=>p[0])),Mx=Math.max(...V_.map(p=>p[0])),mz=Math.min(...V_.map(p=>p[1])),Mz=Math.max(...V_.map(p=>p[1])),k=n>4?.76:.94,X=(mx+Mx)/2,Z=(mz+Mz)/2,p=(Mx-mx)/2*k,q=(Mz-mz)/2*k,r=krAcak(X*3+y+Z);if(p>1.4&&q>1.4)krNanti(R,D=>krUbin(D,krBidang(new THREE.Vector3(X-p,y,Z-q),new THREE.Vector3(X-p,y,Z+q),new THREE.Vector3(X+p,y,Z+q),new THREE.Vector3(X+p,y,Z-q),new THREE.Vector3(0,1,0)),w,r,{b:2.6}))}
+ const tt=(P_,y,s,w)=>{const Q=[],N=[],I=[];P_.forEach(p=>{Q.push(p[0],y,p[1]);N.push(0,s,0)});for(let i=1;i<n-1;i++)I.push(0,i,i+1);R.ta(krGeo(Q,N,I),w)};if(o.atap!==null)tt(V[L.length-1],L[L.length-1][1],1,o.atap??L[L.length-1][2]);if(o.alas)tt(V[0],L[0][1],-1,o.alas)}
+// lampu jendela di sepanjang dinding bangunan bersudut
+function krLampu(R,P,d,y,h,o){const V=krMasuk(P,d),n=V.length,r=o.r;V.forEach((a,i)=>{const b=V[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(o.sisi&&!o.sisi.includes(i)||l<o.jarak*1.2)return;const m=Math.floor((l-.6)/o.jarak),cx=P.reduce((s,p)=>s+p[0],0)/n,cz=P.reduce((s,p)=>s+p[1],0)/n;let nx=(b[1]-a[1])/l,nz=(a[0]-b[0])/l;if(nx*(a[0]-cx)+nz*(a[1]-cz)<0){nx=-nx;nz=-nz}if(R.tugas&&o.rangka!==0&&m>0){const t=Math.atan2(nx,nz),ln=l-.6;krNanti(R,D=>{const q=[.17,.2,.24];[-1,1].forEach(s=>D.ta(krKotak(ln,.12,.3),q,[(a[0]+b[0])/2+nx*.12,y+s*h*.62,(a[1]+b[1])/2+nz*.12],[0,t,0]));for(let k=0;k<=m;k++){const u=(k+.0)/m;D.ta(krKotak(.12,h*1.2,.26),q,[a[0]+(b[0]-a[0])*u+nx*.1,y,a[1]+(b[1]-a[1])*u+nz*.1],[0,t,0])}})}
+  for(let k=0;k<m;k++){const e=r();if(e<(o.padam??.25))continue;const u=(k+.5)/m,w=o.w||(e<.82?[1,.74,.34]:[.62,.9,1]);R.ta(krMuka,w,[a[0]+(b[0]-a[0])*u+nx*.09,y,a[1]+(b[1]-a[1])*u+nz*.09],[Math.PI/2,0,-Math.atan2(nx,nz)],[o.jarak*(o.isi||.62),1,h],{g:.8+.2*r()})}})}
+function krTutup(R,B,u,s,w){const r=B.C(u),Q=[],N=[],I=[];let y=0;r.forEach(p=>{y+=p[1]});Q.push(0,y/r.length,r[0][2]);N.push(0,0,s);r.forEach(p=>{Q.push(...p);N.push(0,0,s)});for(let i=1;i<r.length;i++)I.push(0,i,i+1);R.ta(krGeo(Q,N,I),w)}
+// api mesin: satu bahan untuk semua kapal ras; o terang, b tarikan (0 biasa, 1 melaju)
+const krApiM=(a,b)=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{t:{value:0},o:{value:1},a:{value:new THREE.Color(a)},b:{value:new THREE.Color(b)}},vertexShader:'varying vec3 q;varying float f;void main(){q=position;vec3 n=normalize(normalMatrix*normal),e=normalize((modelViewMatrix*vec4(position,1.)).xyz);f=abs(dot(n,e));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform float t,o;uniform vec3 a,b;varying vec3 q;varying float f;void main(){float z=clamp(-q.z,0.,1.);float k=pow(1.-z,1.7)*(.85+.15*sin(z*26.-t*46.))*pow(f,1.3);vec3 c=mix(a,b,smoothstep(0.,.5,z));c=mix(c,vec3(1.),pow(1.-z,7.)*.8);gl_FragColor=vec4(c*k*o,1.);}'});m.toneMapped=false;return m};
+const krApiG=()=>gget('krapi',()=>new THREE.CylinderGeometry(1,.08,1,20,8,true).rotateX(Math.PI/2).translate(0,0,-.5));
+
+/* ---------- model yang sudah ada di game dibekukan menjadi satu bentuk, untuk pajangan di hanggar ---------- */
+function krBeku(g,halus_=.3){const P=[],N=[],C=[],G=[],I=[],v=new THREE.Vector3(),M=new THREE.Matrix3();g.updateMatrixWorld(true);g.traverse(m=>{if(!m.isMesh||!m.visible||!m.geometry.attributes.aG||!m.geometry.attributes.color)return;const q=m.userData.ringan?m.userData.ringan():m.geometry,a=q.attributes,o=P.length/3,k=skalaW(a.color);M.getNormalMatrix(m.matrixWorld);for(let i=0;i<a.position.count;i++){v.fromBufferAttribute(a.position,i).applyMatrix4(m.matrixWorld);P.push(v.x,v.y,v.z);v.fromBufferAttribute(a.normal,i).applyMatrix3(M).normalize();N.push(v.x,v.y,v.z);C.push(a.color.getX(i)*k,a.color.getY(i)*k,a.color.getZ(i)*k);G.push(a.aG.getX(i))}const x=q.index,n=x?x.count:a.position.count;for(let i=0;i<n;i++)I.push(o+(x?x.getX(i):i))});return ringkas(jadiG(P,N,C,G,I),halus_)}
+// awak kecil berbaju antariksa, tinggi 1,8 m
+const krOrangG=w=>gget('krorg'+w,()=>{const R=new Rakit();[-1,1].forEach(s=>{R.ta(krKotak(.22,.84,.26),0x39424d,[s*.15,.42,s*.06]);R.ta(krKotak(.16,.62,.18),w,[s*.37,1.12,.04],[-.2*s,0,s*.12])});R.ta(krKotak(.56,.68,.34),w,[0,1.16,0]);R.ta(krKotak(.4,.5,.2),0xb9c1c9,[0,1.2,-.24]);R.ta(sphG(.2,8,6),0xe8edf1,[0,1.66,0]);R.ta(krKotak(.26,.14,.06),[.05,.1,.17],[0,1.67,.18]);return R.jadi()});

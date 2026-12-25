@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## v2.96.0 (25 Desember 2026)
+
+- **Sabit Perak**, kapal induk bangsa Luna Raya (manusia yang sudah lama tinggal di Bulan bersama robot), kini melayang di langit utara Kota Luna Raya. Rancangannya mengikuti lembar desain Irpan: geladak bergaris merah dan emas, menara bertingkat, hanggar berlampu jingga, delapan turet, radar, dan tujuh pendorong biru. Kode lambung LR-01, lambang bulan sabit bersayap.
+- Kapal terlihat dari pelabuhan, dari dalam kota, dan dari Dataran Candra. Saat Nox menyerang Luna Raya, turetnya ikut membidik dan menembak kapal induk Nox. Tembakan ini hanya hiasan; jalannya serangan dan hadiahnya tidak berubah.
+- Ringan untuk HP: dari jauh dipakai bentuk ringkas, dan rincian kecil hanya digambar kalau pemain berada hampir di bawah kapal.
+
 ## v2.95.0 (25 Desember 2026)
 
 - **Dataran Candra**: Bulan sekarang sekitar 7 kali lebih luas (± 1,6 km persegi). Tanah barunya menyambung langsung di timur Luna Raya tanpa layar muat. Kota, tempat berburu, dan hanggar tidak berubah.
