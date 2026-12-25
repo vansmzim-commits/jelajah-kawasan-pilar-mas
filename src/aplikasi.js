@@ -4,14 +4,15 @@
 window.__app=(()=>{const UA=navigator.userAgent,WEB='https://vansmzim-commits.github.io/jelajah-kawasan-pilar-mas/',K='pilarmas-app';
 const resmi=/\.github\.io$|^localhost$/.test(location.hostname);
 // dinilai sekali saat dibuka: tab biasa yang sedang layar penuh juga cocok dengan display-mode fullscreen
-const app=navigator.standalone===true||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(m=>matchMedia('(display-mode: '+m+')').matches);
+const apk=/ PilarMasApp\//.test(UA); // aplikasi Android sendiri (src/android), layarnya selalu penuh
+const app=apk||navigator.standalone===true||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(m=>matchMedia('(display-mode: '+m+')').matches);
 const ios=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),android=/Android/.test(UA),hp=ios||android;
 const mac=!ios&&/Macintosh/.test(UA),safari=/Safari\//.test(UA)&&!/Chrom(e|ium)|CriOS|FxiOS|EdgiOS|Edg\/|OPR\//.test(UA),firefox=/Firefox|FxiOS/.test(UA);
 const dalam=/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\/|TikTok|musical_ly|BytedanceWebview/i.test(UA)||(ios&&!/Safari\//.test(UA)); // browser di dalam aplikasi lain tidak bisa memasang
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const berprogres=()=>{try{const r=JSON.parse(get('pilarmas-rpg-v1'))||{};return(r.lv||1)>1||(r.xp||0)>0}catch(e){return false}},berakun=()=>!!get('pilarmas-akun');
-// Safari memberi aplikasi tempat simpan sendiri, terpisah dari browsernya
-const pisah=ios||(mac&&safari);
+// APK dan Safari punya tempat simpan sendiri, terpisah dari browsernya
+const pisah=apk||ios||(mac&&safari);
 let acara=null,D=null,balik=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();acara=e;set(K,null);segar()});
 addEventListener('appinstalled',()=>{acara=null;set(K,'1');segar();
@@ -57,4 +58,4 @@ async function pasang(){
  panduan()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pasang]');if(b)pasang()});
 document.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('#pasang b');if(t)t.textContent=hp?'Pasang di HP':'Pasang di komputer';segar()});
-return{app,perlu,pasang}})();
+return{app,apk,perlu,pasang}})();

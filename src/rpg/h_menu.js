@@ -28,7 +28,7 @@ const halamanKini=j=>{const c=PANEL.view||PANEL.tab;return j.hal.find(h=>h[0]===
 function tandaMenu(){return{profil:RS.sp>0,pet:PET_ON&&petS().kn<20,teman:TM.minta.size>0}}
 function pMenu(){const T=tandaMenu(),fs=!!(document.fullscreenElement||document.webkitFullscreenElement);
  return '<div class="mnu">'+[['profil','Karakter','karakter'],['tas','Tas','tas'],['pet','Pet','pet'],['misi','Misi','misi'],['harta','Peta harta','harta'],['prestasi','Prestasi','prestasi'],
-  ['teman','Teman','teman'],['duel','Duel','duel'],['izin','Izin Angkasa','harta'],['ilmubuku','Buku Antariksa','panduan'],['panduan','Panduan','panduan'],['atur','Pengaturan','atur'],['!penuh',fs?'Keluar layar penuh':'Layar penuh','penuh'],['!utama','Akun & avatar','utama']]
+  ['teman','Teman','teman'],['duel','Duel','duel'],['izin','Izin Angkasa','harta'],['ilmubuku','Buku Antariksa','panduan'],['panduan','Panduan','panduan'],['atur','Pengaturan','atur'],['!penuh',fs?'Keluar layar penuh':'Layar penuh','penuh'],['!utama','Akun & avatar','utama']].filter(h=>h[0]!=='!penuh'||!(window.__app&&__app.apk))
   .map(([k,n,i])=>`<button type="button" data-a="ke" data-v="${k}" class="${T[k]?'tanda':''}">${ik(i)}<span>${n}</span></button>`).join('')+'</div>'}
 function keHalaman(v){if(v==='!utama'){closePanel();return openMenu()}if(v==='!penuh'){SFX.click();goFull(true);return setTimeout(()=>{if(PANEL)renderPanel()},800)}
  openPanel(v,null,PANEL&&(PANEL.view||PANEL.tab))}

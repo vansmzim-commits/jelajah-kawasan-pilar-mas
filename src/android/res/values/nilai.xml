@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="latar">#10335f</color>
+  <style name="Game" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+    <item name="android:windowBackground">@color/latar</item>
+    <item name="android:colorPrimary">@color/latar</item>
+    <item name="android:colorPrimaryDark">@color/latar</item>
+  </style>
+</resources>
