@@ -17,9 +17,9 @@ const WIK=[
  {id:'vanguard',n:'VANGUARD X9',kd:'VX-09',dek:[0,8],w:0x7fd4ff,ph:0xffa033,mr:'Meriam Plasma',pd:'Pedang Sinar',F:[{j:'pesawat',s:2,buat:()=>wrVanguardP(WRP.vanguard)},{j:'robot',s:2.35,buat:()=>wrRobot(WRP.vanguard,'vanguard')}]},
  // u = ukuran dibanding dua unit di atas
  {id:'rajawali',n:'RAJAWALI X3',kd:'RJX-03',dek:[0,-34],u:.74,h:21,w:0xffc46a,ph:0xff9a2e,mr:'Senapan Panjang',pd:'Pedang Sinar',F:[{j:'pesawat',s:1.6,buat:()=>wrRajaP(WRP.rajawali)},{j:'gerwalk',s:1.6,buat:()=>wrRajaG(WRP.rajawali)},{j:'robot',s:2,buat:()=>wrRajaR(WRP.rajawali)}]},
- {id:'satria',n:'SATRIA S4',kd:'STR-04',dek:[0,-76],u:.74,h:21,w:0xff7ad0,ph:0xff6a4a,mr:'Bazoka Lipat',pd:'Pedang Sinar',F:[{j:'pesawat',s:1.45,buat:()=>wrSatriaI(WRP.satria)},{j:'robot',s:2,buat:()=>wrSatriaR(WRP.satria)},{j:'benteng',s:2,buat:()=>wrSatriaB(WRP.satria)}]}];
+ {id:'satria',n:'SATRIA S4',kd:'STR-04',dek:[0,-76],u:.74,h:21,w:0xff7ad0,ph:0xff6a4a,mr:'Bazoka Lipat',pd:'Pedang Sinar',F:[{j:'pesawat',s:.95,u:.36,buat:()=>wrSatriaI(WRP.satria)},{j:'robot',s:2,buat:()=>wrSatriaR(WRP.satria)},{j:'benteng',s:2,buat:()=>wrSatriaB(WRP.satria)}]}];
 const WI={on:null,U:[],B:[],auto:0,tk:{},cd:{},sasar:null,hud:0,n:0,lama:0},_wv=new THREE.Vector3(),_ww=new THREE.Vector3(),_wd=new THREE.Vector3(),_wo=new THREE.Object3D(),_wc=new THREE.Color();
-const wiF=o=>o.K.F[o.md],wiS=o=>WIF[wiF(o).j],WITF=1.7,wiU_=o=>o.K.u||1,wiTg=o=>({pesawat:5,gerwalk:12,benteng:36}[wiF(o).j]||16)*wiU_(o);// tinggi tengah badan
+const wiF=o=>o.K.F[o.md],wiS=o=>WIF[wiF(o).j],wiU_=o=>wiF(o).u||o.K.u||1,wiTg=o=>({pesawat:5,gerwalk:12,benteng:36}[wiF(o).j]||16)*wiU_(o);// tinggi tengah badan
 
 /* ---------- unit: akar g (y 0 = alas), tiap wujud punya poros sendiri supaya bisa menukik dan miring ---------- */
 function wiBuat(K){const g=new THREE.Group();g.userData.nc=true;return{K:Object.assign({h:29,w:[0,0,0,K.w]},K),g,F:[],md:0,ps:{},jl:0,fs:0}}
@@ -30,23 +30,6 @@ const wiJet=(o,d,...v)=>{if(!o.tf)jetRobot(o.F[o.md].jo,d,...v)};
 function wiPasang(o,md){wiWujud(o,md);o.F.forEach((f,i)=>f&&(f.g.visible=i===md));o.md=md;o.r=o.F[md].r}
 // rinci hanya untuk unit yang dekat, satu bagian tiap panggilan
 function wiRinci(o,dekat){const f=o.F[o.md];if(!f||o.tf)return;let n=0;f.g.traverse(m=>{const q=m.userData;if(n||!q.rinci||!!q.dk===dekat)return;m.geometry=dekat?q.rinci():q.ringan();q.dk=dekat;n++})}
-
-/* ---------- berubah wujud: tiap bagian meluncur ke bagian yang sesuai pada wujud tujuan ---------- */
-const wiBagian=r=>{const L=[],P=(n,s)=>n&&L.push([n,s]),D=(k,s)=>(r[k]||[]).forEach((n,i)=>P(n,s+i));if(r.jenis==='benteng')return[...wiBagian(r.rb).filter(([n])=>!r.rb.lt.includes(n)&&!r.rb.tp.includes(n)&&n!==r.rb.sn&&n!==r.rb.bz&&n!==r.rb.bl),...r.pr.map(n=>[n,'badan'])];if(r.jenis==='pesawat'){P(r.td,'badan');D('nc','bahu');D('sy','sayap');D('sb','bilah');D('kb','paha');D('sr','betis');(r.rd||[]).forEach(n=>P(n,'badan'))}
- else if(r.jenis==='gerwalk'){P(r.td,'badan');D('nc','bahu');D('sy','sayap');D('sb','bilah');D('sr','betis');D('ph','paha');D('lt','betis');D('tp','betis');D('lb','lengan');D('sk','lengan');P(r.sn,'lengan0')}
- else{P(r.td,'badan');P(r.pg,'badan');P(r.kp,'badan');D('bh','bahu');D('lb','bahu');D('sk','bahu');D('sy','sayap');D('sb','bilah');D('ph','paha');D('lt','betis');D('tp','betis');P(r.sn,'bahu0');P(r.bz,'bahu0')}return L};
-const wiGerak=(a,b,n)=>[a,b].some(r=>['ph','lt','tp','lb','sk','rd'].some(k=>(r[k]||[]).includes(n))||r.sn===n);
-const wiUrai=m=>{const p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3();m.decompose(p,q,s);return{p,q,s}};
-function wiUbah(o,md,cepat){if(o.tf)wiUbahUsai(o);if(o.md===md)return;const A=wiWujud(o,o.md),B=wiWujud(o,md);if(cepat){wiPasang(o,md);return}
- [A,B].forEach(f=>{if(f.jo.jet_)f.jo.jet_.k=0;f.g.visible=true;f.g.rotation.set(0,0,0)});if(B.j==='robot')wrPose(o,B,{ud:1},0,1);else if(B.j==='gerwalk')wrPoseG(o,B,{ud:1},0,1);const mirip=[A,B].every(f=>f.j==='pesawat'||f.j==='gerwalk');// pesawat dan wujud berkaki berbagi badan: badannya diam, hanya kaki dan lengan yang bergerak
- o.g.updateMatrixWorld(true);const inv=o.g.matrixWorld.clone().invert(),rel=n=>new THREE.Matrix4().multiplyMatrices(inv,n.matrixWorld),G=new THREE.Group(),L=[];G.userData.nc=true;
- const a=wiBagian(A.r),b=wiBagian(B.r),cari=(T,s)=>(T.find(q=>q[1]===s)||T.find(q=>q[1]==='badan'))[0];
- [[a,b,0],[b,a,1]].forEach(([S,T,arah])=>S.forEach(([n,s],i)=>{const tuju=wiUrai(rel(cari(T,s))),diam=mirip&&!wiGerak(A.r,B.r,n),tunda={badan:.12,bahu:.26,sayap:.06,bilah:.1,paha:.2,betis:.3,lengan:.22}[s.replace(/\d$/,'')];n.children.forEach(m=>{if(!m.isMesh)return;const c=new THREE.Mesh(m.geometry,m.material),p=wiUrai(rel(m)),q={p:tuju.p,q:tuju.q,s:p.s.clone().multiplyScalar(diam?1:.45)};c.castShadow=m.castShadow;c.userData.nc=true;G.add(c);if(diam)q.p=p.p.clone(),q.q=p.q.clone();L.push({c,a:p,b:q,arah,tunda:diam?.1:tunda,diam})})}));
- A.g.visible=B.g.visible=false;o.g.add(G);o.tf={t:0,G,L,ke:md,e:0};wiUbahPose(o)}
-function wiUbahPose(o){const u=o.tf.t/WITF;o.tf.L.forEach(q=>{const v=jepit((u-q.tunda*.75)/.62,0,1),e=v*v*v*(v*(6*v-15)+10),k=q.arah?1-e:e,l=k<.5;q.c.visible=l;if(!l)return;const m=q.diam?0:Math.sin(e*Math.PI);q.c.position.lerpVectors(q.a.p,q.b.p,k);q.c.position.x*=1+.24*m;q.c.position.y+=m*1.4;q.c.quaternion.copy(q.a.q).slerp(q.b.q,k);q.c.scale.lerpVectors(q.a.s,q.b.s,k)})}
-function wiUbahUsai(o){const T=o.tf;if(!T)return;o.g.remove(T.G);o.tf=null;wiPasang(o,T.ke)}
-function wiUbahTick(o,dt){const T=o.tf;if(!T)return;T.t+=dt;const p=o.g.position,u=T.t/WITF;if(Math.random()<dt*(GFX.r?14:50)){const a=Math.random()*6.283,r=5+Math.random()*5;ptk(p.x+Math.cos(a)*r,p.y+3+u*22,p.z+Math.sin(a)*r,{c:0xffffff,c1:o.K.ph,v:[Math.cos(a)*9,3+Math.random()*7,Math.sin(a)*9],t:.55,s:1.7,s1:.2})}
- [.34,.55,.82].forEach((m,i)=>{if(u>m&&!(T.e&1<<i)){T.e|=1<<i;if(o.dekat!==false)bunyi('pukul',{v:.4+i*.12,r:1.4-i*.35})}});if(T.t>=WITF)wiUbahUsai(o);else wiUbahPose(o)}
 
 /* ---------- gerak badan robot ----------
    s: jalan 0..1, fase langkah, ud 0 menapak .. 1 terbang, lari maju, tb menembak, tu sudut bidik ke atas, tebas 0..1, jaga */
@@ -189,12 +172,13 @@ function wiTick(dt,t){const p=pl.position,ada=kiAda()&&started,dk=ada&&Math.hypo
  // bentuk dirakit satu wujud tiap beberapa bingkai begitu pemain cukup dekat
  if(ada&&dk<(GFX.r?330:620)&&KI.siap&&playing&&(WI.bg=(WI.bg||0)+1)%5===0)cari:for(const m of[0,1,2])for(const o of WI.U)if(o.K.F[m]&&!o.F[m]&&(o===WI.on||!GFX.r||o.K.F[m].j!=='benteng')){// di mode Ringan unit raksasa baru dirakit setelah dinaiki
   wiWujud(o,m);if(!m){scene.add(o.g);wiPasang(o,0)}break cari}
- wjTick(dt,ada?dk:1e9);const O=WI.on;if(O&&(!ada&&!WI.auto&&p.x<-3e3||B||RKA.on||DRIVE||FLY)){O.tanah=true;wiTurun(true)}
+ wuDok();if(WI.on&&WI.bg%3===0)wuHangat(WI.on);wjTick(dt,ada?dk:1e9);const O=WI.on;if(O&&(!ada&&!WI.auto&&p.x<-3e3||B||RKA.on||DRIVE||FLY)){O.tanah=true;wiTurun(true)}
  for(const o of WI.U){if(!o.F[0])continue;if(o!==WI.on){if(o.jg);else if(o.dek){[o.x,o.z]=kiDunia(o.dek[0],o.dek[1]);o.y=kiDek();o.h=KI.h+o.dek[2]}else if(playing&&Math.hypot(p.x-o.x,p.z-o.z)>60){if((o.lama+=dt)>45)wiPulangkan(o)}else o.lama=0;
    const d=Math.hypot(p.x-o.x,p.z-o.z);o.g.visible=ada&&(!o.dek||KI.G&&KI.G.visible)&&d<(GFX.r?300:900);if(o.jg){wiJaga(o,dt);if(o.jg){wjTanda(o);if(o.g.visible&&(o.lt=(o.lt||0)-dt)<=0){o.lt=.05;wiRinci(o,!GFX.r&&d<70)}continue}}if(!o.g.visible){o.bn.x=1e6;continue}o.g.position.set(o.x,o.y,o.z);o.g.rotation.y=o.h;const e=Math.min(1,8/Math.max(8,d));o.bn.x=o.x+(p.x-o.x)*(d>8?e:1);o.bn.z=o.z+(p.z-o.z)*(d>8?e:1);
    if((o.lt=(o.lt||0)-dt)<=0){o.lt=.05;wiRinci(o,!GFX.r&&d<70);wiHalangDek(o)}if(d<260)wiPose(o,{ud:0},dt);wiUbahTick(o,dt)}}
  const o=WI.on;if(o){const S=wiS(o),bisa=playing&&!dlgOpen&&!PANEL;WI.tg=wiTg(o);const uk=.4+.6*wiU_(o);pl.visible=false;if(PET_ON){const q=petObj();q.g.visible=false;if(q.lb)q.lb.visible=false}near=null;window.__terbang=WI.kunci;o.g.visible=true;
-  WI.cj=(WI.cj||S.cj)+(S.cj*uk-(WI.cj||S.cj))*Math.min(1,dt*2);WI.cy=(WI.cy??S.cy)+(S.cy*uk-(WI.cy??S.cy))*Math.min(1,dt*2);window.__camJ=WI.cj;window.__camY=WI.cy;
+  // saat berubah wujud kamera mundur ke jarak wujud yang lebih besar, supaya semua bagian yang bergabung kelihatan
+  let kj=S.cj*uk,ky=S.cy*uk;if(o.tf){const f=o.K.F[o.tf.ke],G=WIF[f.j],k=.4+.6*(f.u||o.K.u||1);kj=Math.max(kj,G.cj*k)*(o.tf.jn==='rapat'?1.35:1.1);ky=Math.max(ky,G.cy*k)}const kl=Math.min(1,dt*(o.tf?3.6:2));WI.cj=(WI.cj||S.cj)+(kj-(WI.cj||S.cj))*kl;WI.cy=(WI.cy??S.cy)+(ky-(WI.cy??S.cy))*kl;window.__camJ=WI.cj;window.__camY=WI.cy;
   if(!playing)WI.tk={};wiKemudi(o,dt,bisa);wiSenjata(o,dt,bisa&&!WI.auto);wiUbahTick(o,dt);wiDiserang(o,dt);wiHud(o,dt);if((o.lt=(o.lt||0)-dt)<=0){o.lt=.04;wiRinci(o,!GFX.r)}
   if(!GFX.r&&cam.far<1500){WI.far=cam.far;cam.far=1500;cam.updateProjectionMatrix()}}
  else if(WI.far){cam.far=WI.far;WI.far=0;cam.updateProjectionMatrix()}
