@@ -2,13 +2,17 @@
    PELIHARAAN v1.3 — pet diberi makan, ikut berpetualang, membantu
    menyerang monster. Pet kecil mengikuti; pet besar bisa ditunggangi.
    ===================================================================== */
+// Si Rukun: poin tumbuh [remaja, dewasa] dan tinggi duduk penunggang
+const RKTU=[5,12],RKRY=1.05,rukunPoin=()=>RS.arg&&Array.isArray(RS.arg.r)&&RS.arg.r[0]||0;
 const PETS=[
  {id:'mochi',n:'Mochi',sp:'Kucing',ic:'🐱',big:false,h:0,lv:1,atk:3,d:'Kucing oranye kesayangan Adela. Lincah mencakar monster.'},
  {id:'bobo',n:'Bobo',sp:'Anjing',ic:'🐶',big:false,h:180,lv:3,atk:4,stun:0.12,d:'Anjing setia. Gonggongannya bisa bikin monster pusing (12%).'},
  {id:'poni',n:'Pelangi',sp:'Kuda Poni',ic:'🐴',big:true,h:650,lv:8,atk:6,spd:1.55,ry:0.95,d:'Kuda poni berponi pelangi. Bisa ditunggangi: lari 55% lebih cepat tanpa menguras energi.'},
  {id:'dino',n:'Dodo',sp:'Dino Hijau',ic:'🦖',big:true,h:1500,lv:15,atk:10,spd:1.75,ry:1.36,d:'Dinosaurus jinak yang kuat. Bisa ditunggangi dan menyeruduk monster dengan keras.'},
  // khusus akun GM: tidak dijual dan tidak pernah masuk RS.pets.own (lihat hz_zterbang.js)
- {id:'naga',n:'Naga Limbah',sp:'Naga GM',ic:'🐉',big:true,gm:true,h:0,lv:1,atk:60,get spd(){return NG.air?2.6:1.9},ry:1.72,jr:4.6,d:'Tunggangan khusus GM. Bisa terbang dan menyemburkan api hijau.'}];
+ {id:'naga',n:'Naga Limbah',sp:'Naga GM',ic:'🐉',big:true,gm:true,h:0,lv:1,atk:60,get spd(){return NG.air?2.6:1.9},ry:1.72,jr:4.6,d:'Tunggangan khusus GM. Bisa terbang dan menyemburkan api hijau.'},
+ // hadiah cerita Teluk Seribu Menara, tidak dijual. Tumbuh dari kecil sampai bisa ditunggangi (lihat ..._xd_arga_rukun.js)
+ {id:'rukun',n:'Si Rukun',sp:'Naga Arga',ic:'🐲',hadiah:true,h:0,lv:1,atk:7,get big(){return rukunPoin()>=RKTU[1]},get spd(){return NG.air?2:1.7},ry:RKRY,get d(){return !RS.pets.own.includes('rukun')?'Hadiah cerita: tamatkan Senandung Pasang Angin di planet Arga.':this.big?'Naga bersayap dan bersirip yang memilihmu. Bisa ditunggangi, dan di planet Arga ia bisa terbang dan berenang.':'Anak naga bersayap dan bersirip yang memilihmu. Rawat di Panggung Tiba, planet Arga, sampai cukup besar untuk ditunggangi.'}}];
 const PETBY=Object.fromEntries(PETS.map(p=>[p.id,p]));
 const FOODH=12;// harga 1 makanan pet
 if(!RS.pets||typeof RS.pets!=='object')RS.pets={own:['mochi'],act:'mochi',food:3,st:{}};
@@ -109,7 +113,7 @@ function pPet(){const P=petP(),s=petS(),f=RS.pets.food,a=akLv(P.id);
  <div class="rkb"><button class="rbtn" data-a="petfeed" data-v="${P.id}" ${f<1||s.kn>=100?'disabled':''}>${s.kn>=100?'Sudah kenyang':'Beri makan'}</button>${P.big&&PET_ON?`<button class="rbtn g" data-a="petride">${ik('naik')}${RIDE.on?'Turun':'Naik'}</button>`:''}<button class="rbtn g" data-a="petshow">${PET_ON?'Sembunyikan':'Tampilkan'}</button></div></div></div>
  <h3>Makanan</h3><div class="it"><span class="ic">🍖</span><span class="tx"><b>Makanan Pet × ${f}</b><small>Kenyang +35% dan keakraban naik. Pet yang kenyang minimal 20% ikut menyerang setiap giliranmu.</small></span><span class="tmb"><button class="rbtn g" data-a="petfood" data-v="1" ${RS.koin<FOODH?'disabled':''}>Beli 1 ${hargaK(FOODH)}</button><button class="rbtn g" data-a="petfood" data-v="5" ${RS.koin<FOODH*5?'disabled':''}>Beli 5 ${hargaK(FOODH*5)}</button></span></div>`}
 function pPetSemua(){return '<h3>Koleksi pet</h3><p class="s">Satu pet bisa ikut bersamamu. Pet besar bisa ditunggangi.</p>'+PETS.filter(p=>!p.gm||GM.ya).map(p=>{const own=punyaPet(p.id),on=RS.pets.act===p.id,lk=RS.lv<p.lv,st=RS.pets.st[p.id];
-  const btn=own?(on?'<button class="rbtn g" disabled>Sedang ikut</button>':`<button class="rbtn" data-a="petuse" data-v="${p.id}">Ajak</button>`):`<button class="rbtn" data-a="petadopt" data-v="${p.id}" ${lk||RS.koin<p.h?'disabled':''}>${lk?'Level '+p.lv:'Adopsi '+hargaK(p.h)}</button>`;
+  const btn=own?(on?'<button class="rbtn g" disabled>Sedang ikut</button>':`<button class="rbtn" data-a="petuse" data-v="${p.id}">Ajak</button>`):p.hadiah?'<button class="rbtn g" disabled>🔒 Hadiah cerita</button>':`<button class="rbtn" data-a="petadopt" data-v="${p.id}" ${lk||RS.koin<p.h?'disabled':''}>${lk?'Level '+p.lv:'Adopsi '+hargaK(p.h)}</button>`;
   return `<div class="it ${on?'on':''} ${lk&&!own?'lock':''}"><span class="ic">${ikon('pet:'+p.id,p.ic)}</span><span class="tx"><b>${p.n} <em>${p.gm?'Khusus GM':p.big?'Bisa ditunggangi':'Mengikuti'}</em></b><small>${p.sp}. ${p.d}${own?` Kenyang ${Math.round(st.kn)}%, akrab Lv ${akLv(p.id)}.`:''}</small></span>${btn}</div>`}).join('')}
 {const st=document.createElement('style');st.textContent=`.ptk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.ptg .ik{width:94%;height:94%}.ptg{width:170px;height:170px;border-radius:14px;display:grid;place-items:center;font-size:92px;background:radial-gradient(circle at 50% 40%,#5d8fd0,#1b3f74 62%,#0d2750)}
 @media(max-height:500px),(max-width:700px){.ptk{gap:12px}.ptg{width:112px;height:112px;font-size:60px}}`;document.head.appendChild(st)}
@@ -118,7 +122,7 @@ function petAct(a,v){const s=petS();if(NG.air&&/^pet(use|adopt|show)$/.test(a)){
  if(a==='petfood'){const n=+v||1;if(RS.koin<FOODH*n)return SFX.fail();RS.koin-=FOODH*n;RS.pets.food+=n;RS.st.buy++;SFX.buy()}
  else if(a==='petfeed'){const st=RS.pets.st[v];if(RS.pets.food<1||!st)return SFX.fail();RS.pets.food--;st.kn=Math.min(100,st.kn+35);st.ak+=10;hungryTold=false;SFX.makan();setTimeout(()=>SFX.pet(v),700);const o=PET_ON?petObj():null;
   if(o){const q=o.g.position;burst(q.x,(o.g.userData.h||0.8)*0.7,q.z,12,0xfb7185,2.5);floatTxt('❤️ Nyam!','#fb7185',new THREE.Vector3(q.x,(o.g.userData.h||0.8)+0.4,q.z))}toast(petP().ic+' '+petP().n+' kenyang!','Kenyang '+Math.round(st.kn)+'% · Akrab Lv '+akLv(v));daily('pet');achCheck()}
- else if(a==='petadopt'){const p=PETBY[v];if(!p||p.gm||RS.koin<p.h||RS.lv<p.lv)return SFX.fail();RS.koin-=p.h;RS.pets.own.push(v);if(RIDE.on)rideOff();RS.pets.act=v;RS.st.buy++;SFX.chest();PET_ON||setPet(true);petShowOnly();const p0=pl.position;burst(p0.x,1.2,p0.z,18,0xffd23f,3);toast(p.ic+' '+p.n+' jadi peliharaanmu!',p.big?'Tekan tombol '+p.ic+' Naik untuk menungganginya':'Dia akan mengikutimu dan membantu bertarung');achCheck()}
+ else if(a==='petadopt'){const p=PETBY[v];if(!p||p.gm||p.hadiah||RS.koin<p.h||RS.lv<p.lv)return SFX.fail();RS.koin-=p.h;RS.pets.own.push(v);if(RIDE.on)rideOff();RS.pets.act=v;RS.st.buy++;SFX.chest();PET_ON||setPet(true);petShowOnly();const p0=pl.position;burst(p0.x,1.2,p0.z,18,0xffd23f,3);toast(p.ic+' '+p.n+' jadi peliharaanmu!',p.big?'Tekan tombol '+p.ic+' Naik untuk menungganginya':'Dia akan mengikutimu dan membantu bertarung');achCheck()}
  else if(a==='petuse'){if(!PETBY[v]||!punyaPet(v))return;if(RIDE.on)rideOff();if(PETBY[v].gm){if(!petP().gm)RS.pets.lalu=RS.pets.act;RS.pets.gm=1}else RS.pets.gm=0;RS.pets.act=v;SFX.pet(v);if(!PET_ON)setPet(true);const o=petObj(),p=pl.position,j=petP().jr?3:1.6;o.g.position.set(p.x+j,p.y,p.z+j);petShowOnly()}
  else if(a==='petride'){closePanel();rideGanti()}
  else if(a==='petshow'){setPet(!PET_ON)}
