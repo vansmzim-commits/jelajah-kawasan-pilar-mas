@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.81.0 (25 Desember 2026)
+
+- Perubahan wujud empat robot kapal induk dibuat ulang. Tidak ada bagian yang membesar atau mengecil lagi.
+- ORION, VANGUARD, dan RAJAWALI berubah lewat engsel: kaki turun dari perut pesawat, badan tegak, hidung melipat ke punggung, dan sayap menempel ke punggung robot.
+- SATRIA berubah lewat penggabungan: pesawat inti melipat jadi balok, lalu badan bawah dan badan atas robot terbang mendekat dan mengunci. Kedua badan itu menunggu di penyangga baru di geladak kapal. Modul Benteng Samudra datang satu per satu dan menempel, sedangkan robotnya tetap sebesar semula.
+- Pesawat inti SATRIA sekarang lebih kecil (sekitar 10 m) supaya muat di dalam badan robotnya.
+- Bahan baru untuk keempat robot: sambungan pelat, paku, noda pemakaian, pantulan langit, dan kaca kokpit yang memantul. Garis tepi hitam dihapus. Ada tutup servis berbaut, kisi panas, pendorong kecil, dan torak hidrolik di lutut dan siku.
+- Kamera mundur saat berubah wujud supaya semua bagian kelihatan.
+
 ## v2.80.0 (25 Desember 2026)
 
 - Semua rumah planet tersambung menjadi satu cerita dua belas bab. Setiap bab dibuka dengan surat dari teman di planet sebelumnya. Kemajuan lama ikut terhitung.
