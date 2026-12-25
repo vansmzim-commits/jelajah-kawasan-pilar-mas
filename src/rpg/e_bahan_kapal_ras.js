@@ -6,6 +6,7 @@
      krJendela  deretan jendela, krTempel = menaruh perkakas tegak lurus kulit, krStiker = tulisan dan lambang yang mengikuti kulit.
      krCermin   mengerjakan sisi kanan lalu kirinya sekaligus.
      krNanti    pekerjaan rincian: dicatat dulu, dikerjakan sedikit-sedikit sesudah kapal tampil (krGarap), dan hanya digambar dari dekat.
+     krDekat    rincian dekat siap pasang untuk sebuah model (kapal, benteng).
      krAO       bayangan sudut: celah dan kaki bangunan digelapkan sekali saat bentuk dibuat (peta kotak, bukan lampu).
    Satuan meter, +z haluan, +y atas. Hasilnya Rakit biasa dengan bahan kiBahan.
    ===================================================================== */
@@ -28,6 +29,11 @@ const krHangat=(R,g,f)=>{const o=R.g.length;f(R);for(let i=o;i<R.g.length;i++)if
 // mengerjakan daftar rincian selama ms milidetik; tiap ruas 60 m (paling banyak 30 ribu titik) menjadi satu mesh lewat jadi(geometri)
 function krGarap(Q,ms,jadi,S){const t=__krJam();if(!Q.urut){Q.urut=1;Q.sort((a,b)=>a[2]-b[2])}while(Q.length||Q.G){if(Q.G){const g=Q.G;Q.G=null;jadi(S?krAO(g,0,.8,S):g)}else{const[m,f,k]=Q.shift(),D=Q.D||(Q.D=new Rakit());D.akar=m;f(D);if(D.p.length>9e4||!Q.length||Q[0][2]!==k){Q.D=null;if(D.p.length)Q.G=D.jadi()}}if(__krJam()-t>ms)break}return Q.length+(Q.G?1:0)}
 const __krJam=()=>Date.now();
+// rincian dekat satu model: D = {Q antrean, L bentuk jadi, S peta kotak}. Hasil {g, garap(ms), jarak(p)}; g ditaruh di dalam model.
+// garap mengerjakan antrean sedikit-sedikit, jarak menampilkan hanya potongan yang dekat dengan kamera p (tanpa p: semua)
+function krDekat(D,M){const g=new THREE.Group(),v=new THREE.Vector3(),tam=G=>{G.computeBoundingSphere();const o=new THREE.Mesh(G,M);o.receiveShadow=ebHalus;o.visible=false;g.add(o)},O={g,f:1};D.L.forEach(tam);
+ O.garap=ms=>D.Q&&D.Q.length+(D.Q.G?1:0)?krGarap(D.Q,ms,G=>{D.L.push(G);tam(G)},D.S):0;
+ O.jarak=p=>{const m=(GFX.g?210:120)*O.f;let n=0;g.updateWorldMatrix(true,false);const e=g.matrixWorld.getMaxScaleOnAxis();for(const o of g.children){const b=o.geometry.boundingSphere;v.copy(b.center).applyMatrix4(g.matrixWorld);if(o.visible=!p||v.distanceTo(p)-b.radius*e<m)n++}return n};return O}
 // bidang datar bersudut empat (a-b bawah, d-c atas) yang bisa dipakai krPelat, krPanel, dan krRinci
 const krBidang=(a,b,c,d,n)=>{const B={n:1,S:(j,u,v,o)=>(o||new THREE.Vector3()).copy(a).multiplyScalar((1-u)*(1-v)).addScaledVector(b,u*(1-v)).addScaledVector(c,u*v).addScaledVector(d,(1-u)*v),N:(j,u,v,o)=>o.copy(n)};B.L=(j,u0,u1,v=.5)=>B.S(0,u0,v,_kr[5]).distanceTo(B.S(0,u1,v,_kr[6]));return B};
 // ubin: pelat-pelat kecil bersela di atas satu bidang, dengan palka, kisi, pegangan, dan lampu kecil
