@@ -1,6 +1,6 @@
 # Panduan Ras: Segara, manusia ikan di bawah laut Pilar Mas
 
-> Status: **rancangan untuk ditinjau**. Belum ada kode yang diubah. Setelah disetujui, ras ini dibangun dengan kerangka yang sama dengan rumah planet (`rmDaftar`, `RASM`, `PTBAB`, `PTS`).
+> Status: **v2.91.0 sudah dibangun**: model bangsa, kota Karang Gema, tujuh langkah cerita, empat kegiatan dan pesta penutup, pelampung dan kerang terompet di pantai. Belum dibangun: monster laut (bagian 6), misi sampingan (bagian 8), Bab 13 di halaman Petualangan, Tiup sebagai teman jalan, dan badan bangsa untuk pemain.
 > Bentuk panduan ini mengikuti susunan data rumah bangsa yang sudah ada (contoh: Arus Balik di `hz_zzzzzz_zzzzzzzzz_y7_triton.js`): nama dan sambutan, warga, langkah cerita, kegiatan, lagu, fakta, lalu kaitannya dengan Petualangan Dua Belas Nada.
 
 ## 0. Ringkasan
