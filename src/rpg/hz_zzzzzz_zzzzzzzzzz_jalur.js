@@ -52,9 +52,9 @@ function izTuju(i){const L=izLangkah(i);if(L.lv)return tujuKe(buruT());if(!L.kap
  if(plnSandar())return{x:PLN.j.xd,z:PLN.j.z,hx:IZHX,hz:PLN.j.z,m:null};const g=KN.damar.g.position;return{x:g.x,z:g.z,m:null}}// jembatan di luar kisi peta jalan, jadi jalurnya dihitung sampai kaki jembatan
 const IZHX=-497;
 function izPandu(i,izin){IZ.t={i,izin:!!izin&&!izPunya(i)};RS.arahOff=false;rsave();ARAH.T=0;ARAH.ganti=true;if(PANEL)closePanel();closeDlg();const L=izLangkah(i);toast('🧭 '+L.n,L.lv?'Misi cerita memberi XP paling besar':L.kapal&&!KI.on?plnSandar()?'Lewat jembatan di Pelabuhan Nusantara, pantai utara':'Ia menunggu di Pelabuhan Nusantara, pantai utara':'Ikuti panah emas');hudR()}
-const izDiBumi=()=>!EB.on&&alamDi(pl.position)==='bumi',izKini=()=>{if(!izDiBumi())return null;if(IZ.t)return IZ.t.i;const s=kisahKini();return s&&s.t==='bln'&&s.v==='tiba'?3:null};
-{const f=tujuan;tujuan=function(){if(!IZ.t||RS.arahOff||!izDiBumi()||RKA.on||izLangkah(IZ.t.i).lv)return f();return izTuju(IZ.t.i)}}
-{const f=kisahHud;kisahHud=function(){const i=izKini();if(i===null)return f();$('rq').innerHTML=arahHtml()+`<b>${izLangkah(i).n}</b>`}}
+const izDiBumi=()=>!EB.on&&alamDi(pl.position)==='bumi',izKini=()=>{if(!izDiBumi())return null;if(IZ.t)return IZ.t.i;const s=kisahKini();return!s?null:s.t==='bln'&&s.v==='tiba'?3:s.t==='astro'||s.t==='eb'?1:null};
+{const f=tujuan;tujuan=function(){const i=izKini();if(i===null||RS.arahOff||RKA.on||izLangkah(i).lv)return f();return izTuju(i)}}
+{const f=kisahHud;kisahHud=function(){const i=izKini();if(i===null)return f();const L=izLangkah(i),s=kisahKini();$('rq').innerHTML=arahHtml()+`<b>${!IZ.t&&s.t==='eb'&&L.kapal&&KI.on?'Meja Rute: Ekspedisi Bab '+(izBab()+1):L.n}</b>`}}
 const izDermaga=(p,t)=>t.hx===IZHX&&p.x<IZHX+1&&Math.abs(p.z-PLN.j.z)<4;
 {const f=rute;rute=function(p,t){if(KI.on||izDermaga(p,t)){ARAH.P=[];ARAH.L=[[p.x,p.z],[t.x,t.z]];return}f(p,t)}}
 // di geladak, panah dan cahaya tujuan ikut setinggi geladak
@@ -106,6 +106,7 @@ let izCincin=null;
 function izUmum(){const n=izJumlah();
  if(!RS.v272){RS.v272=1;RS.iz=n;rsave();if(RS.lv>=20||izBoleh('kapal')){const T=IZT[n];POPS.push(()=>say('🌌 BARU! Izin Angkasa','Sekarang jalan ke dunia atas cuma satu dan rapi: naik ke kapal induk <b>Nusantara</b> di <b>Pelabuhan Nusantara</b>, lalu pilih rute di <b>Meja Rute</b>.<br>'+(T?`Izinnya ada lima, didapat satu per satu. Izinmu berikutnya: <b>${T.ic} ${T.n}</b>.`:'Kelima izinmu sudah lengkap!')+'<br><small>Dunia yang sudah pernah kamu kunjungi tetap terbuka.</small>',[{t:'🗺️ Lihat izinku',p:1,f:()=>openPanel('izin')},{t:'Mengerti'}]))}return}
  if(!RS.v274){RS.v274=1;rsave();if(RS.lv>=20||izBoleh('kapal'))POPS.push(()=>say('⚓ BARU! Pelabuhan Nusantara','Kapal induk <b>Nusantara</b> sekarang bersandar di pelabuhan, di utara <b>Pantai Pilar Mas</b>. Kamu bisa <b>jalan kaki</b> naik lewat jembatannya.<br>Pilih planet di <b>Meja Rute</b>, lalu tonton kapal terbang masuk ke <b>Gerbang Bintang</b> raksasa di atas laut!',[{t:'🧭 Tunjukkan jalan',p:1,f:()=>izPandu(0)},{t:'Mengerti'}]));return}
+ if(!RS.v289){RS.v289=1;rsave();const s=kisahKini();if(RS.lv>=40&&izBab()<3&&!(s&&(s.t==='astro'||s.t==='eb')))POPS.push(()=>say('📜 Cerita utama diperbarui','<b>Ekspedisi Bintang Bab 1 sampai 3</b> sekarang bagian dari cerita utama. Kamu perlu menamatkannya untuk mendapat <b>Izin Jelajah</b> dan <b>Izin Bulan</b>.<br><small>Level, barang, dan misimu tetap sama.</small>',[{t:'🧭 Tunjukkan jalan',p:1,f:()=>izPandu(2)},{t:'Nanti saja'}]));return}
  if(n<=(RS.iz||0))return;RS.iz=n;rsave(true);const T=IZT[n-1],N=IZT[n];POPS.push(()=>{SFX.win();say(`${T.ic} ${T.n} didapat!`,`${T.c}<br>Sekarang terbuka: <b>${T.b}</b>.${N?`<br><small>Izin berikutnya: ${N.ic} ${N.n}.</small>`:''}`,[{t:n<5?'🧭 Tunjukkan jalan':'Siap! 🤖',p:1,f:n<5?()=>izPandu(n-1):null},{t:'🗺️ Lihat semua izin',f:()=>openPanel('izin')},{t:'Nanti saja'}])})}
 {const f=konserTick;konserTick=function(dt,t){f(dt,t);if(izCincin&&KI.G.visible)izCincin.forEach(([g,v])=>{g.rotation.y+=v*dt});
  if(!started||!playing||AKUN.muat()||(IZ.cek-=dt)>0)return;IZ.cek=.5;if(EB.on||BLJ.on||B)return;

@@ -154,7 +154,7 @@ function axTick(dt,t){const p=pl.position,T=axWaktu(),jr=axJarak(p);RK.d=Math.hy
  if((RK.tV-=dt)<=0){RK.tV=.35;const ada=p.z>-760&&jr<(GFX.r?230:640);AXB.G.visible=ada;if(ada){AWANA.visible=!GFX.r;AWANA.material.color.setScalar(.12+.88*dayF);RUMPUN.forEach(([m,n],i)=>{m.count=GFX.r?(i?Math.min(n,70):0):n});const f=(GFX.r?.5:GFX.g?1.15:.85);AXB.area.forEach(a=>{a.g.visible=!RK.naik&&Math.hypot(a.x-p.x,a.z-p.z)<a.d*f||FLY&&Math.hypot(a.x-p.x,a.z-p.z)<a.d*1.3*f})}axHud();const dl=Math.min(Math.hypot(p.x+240,p.z-121),Math.hypot(p.x-AXB.kendali[0],p.z-AXB.kendali[1]));if(ada&&dl<150)axPapan();
   const s=RS.ax.i;SCD.forEach(q=>q.m.visible=s===2&&!RS.ax.s.includes(q.i)&&ada);BTB.forEach(q=>q.m.visible=s===3&&!RS.ax.s.includes(q.i)&&ada);
   if(started&&s===1&&ada)for(const q of AXT)if(!RS.ax.s.includes(q[0])&&Math.hypot(q[1]-p.x,q[2]-p.z)<q[3]&&p.y<6){RS.ax.s.push(q[0]);SFX.coin();rtoast(`✅ ${RS.ax.p+1}/5 ${q[4]}`,q[5]);axMaju();break}
-  const L=kisahKini();if(L&&L.t==='astro'&&axLulus()){RS.al.p=1;storyCheck()}}
+  if(axLulus()&&(kisahKini()||{}).t==='astro')storyCheck()}
  if(!AXB.G.visible){gemuruh(0);if(ASAP.L.length)asapTick(dt);return}
  axPose(T);if(T>-900)axAman(T,p);axEfek(T,dt,RK.d);ujiTick(dt);asapTick(dt);miniTick(dt);
  // benda yang selalu bergerak

@@ -81,13 +81,13 @@ const EBBAB=[
   {t:'radio',s:'lintang',x:'Itu <b>Proxima b</b>, planet yang ditemukan para ilmuwan pada tahun 2016. Ia mengitari bintang katai merah, jadi cahayanya kemerahan.'},
   {t:'radio',s:'nox',x:'<i>…NUSANTARA… kalian… sudah terlambat…</i>',w:3.5},{t:'tunggu',T:3}]},
  {n:'Benteng Induk Nox',ik:'👾',sek:'noxara',L:[
-  {t:'radio',s:'bahari',x:'Inilah sarang Nox, bulan gelap <b>Noxara</b>. Benteng induk mereka ada di depan. Ini pertempuran terakhir!'},
+  {t:'radio',s:'bahari',x:'Inilah sarang Nox, bulan gelap <b>Noxara</b>. Benteng induk mereka ada di depan. Ini pertempuran terbesar kita!'},
   {t:'musuh',g:[['pemburu',8,{dari:'depan'}],['pembom',2,{dari:'depan',t:8}]],tugas:'Tembus pertahanan luar',musik:'serangan'},
   {t:'radio',s:'arunika',x:'Benteng itu dilindungi perisai ungu dari <b>4 generator</b>. Hancurkan generatornya dulu!'},
   {t:'bos',p:[600,500,9000],tugas:'Kalahkan Benteng Induk Nox'},
-  {t:'radio',s:'bahari',x:'Benteng Induk Nox runtuh! Armada Nox kehilangan pemimpinnya.'},
+  {t:'radio',s:'bahari',x:'Benteng Induk Nox runtuh! Tapi di dalamnya hanya ada <b>mesin</b>. Tidak ada satu pun rakyat Nox.'},
   {t:'tiba',T:7,teks:'Bumi selamat'},
-  {t:'radio',s:'lintang',x:'Sisa pesawat Nox mungkin masih datang ke Bulan dan Laut Pilar Mas. Tetap jaga Bumi, ya!'},{t:'tunggu',T:3}]}];
+  {t:'radio',s:'lintang',x:'Sisa mesin perang Nox mungkin masih datang ke Bulan dan Laut Pilar Mas. Tetap jaga Bumi, ya!'},{t:'tunggu',T:3}]}];
 
 /* ---------- penempatan musuh ---------- */
 function ebSebar(o,i,n){const f=ebMaju(new THREE.Vector3()),D=o.jauh?3200:2300;if(o.dari==='titik'){const a=i/n*6.283;return[o.p[0]+Math.cos(a)*o.sebar*(.4+Math.random()*.6),o.p[1]+serak(o.sebar*.3),o.p[2]+Math.sin(a)*o.sebar*(.4+Math.random()*.6)]}
@@ -146,7 +146,7 @@ function ebUlang(){ebBersih();EB.lambung=EB.lmax;EB.p.copy(EB.cpP||EB.p);EB.Y=EB
 function ebKalah(){EB.kalah=true;EB.diam=true;let n=0;const t=setInterval(()=>{if(!EB.on||++n>9){clearInterval(t);return}const v=ebDunia(serak(60),10+Math.random()*30,serak(140),new THREE.Vector3());ebLedak(v.x,v.y,v.z,18+Math.random()*14)},200);bunyi('kalah',{v:.6});
  setTimeout(()=>{if(!EB.on)return;say('💥 Nusantara rusak berat','Lambung kapal terlalu banyak terkena tembakan. Tim teknik Sersan Damar memperbaiki kapal, dan kita bisa mencoba lagi dari titik aman terakhir.<br><small>Tip: nyalakan PERISAI saat musuh menembak dengan sinar berat, dan pakai RUDAL untuk pesawat yang cepat.</small>',[{t:'🔁 Coba lagi',f:ebUlang,p:1},{t:'🏠 Pulang ke geladak',f:()=>ebKeluar()}])},2200)}
 function ebGagal(x){EB.kalah=true;EB.diam=true;setTimeout(()=>{if(!EB.on)return;say('⚠️ Misi gagal',x+'<br>Kita bisa mencoba lagi dari titik aman terakhir.',[{t:'🔁 Coba lagi',f:ebUlang,p:1},{t:'🏠 Pulang ke geladak',f:()=>ebKeluar()}])},1500)}
-function ebBabSelesai(){EB.selesai=true;EB.diam=true;const i=EB.bab,R_=ebSimpanan(),h=EB.lambung/EB.lmax,b=h>=.7?3:h>=.4?2:1,baru=R_.b<=i,k=baru?120+60*i:25,x=baru?200+100*i:50;R_.s[i]=Math.max(R_.s[i]||0,b);if(R_.l&&R_.l.i===i)delete R_.l;if(baru)R_.b=i+1;
+function ebBabSelesai(){EB.selesai=true;EB.diam=true;const i=EB.bab,R_=ebSimpanan(),h=EB.lambung/EB.lmax,b=h>=.7?3:h>=.4?2:1,baru=R_.b<=i,k=baru?120+60*i:25,x=baru?200+100*i:50;R_.s[i]=Math.max(R_.s[i]||0,b);if(R_.l&&R_.l.i===i)delete R_.l;if(baru)R_.b=i+1;storyCheck();
  addKoin(k,true);gainXP(x,true);rsave(true);hudR();SFX.win();const akhir=i===EBBAB.length-1,lanjut=EBBAB[i+1];if(akhir&&baru)R_.gelar=1;
  const isi=`${'⭐'.repeat(b)}${'☆'.repeat(3-b)}<br>Lambung tersisa <b>${Math.round(h*100)}%</b>. Pesawat Nox yang jatuh: <b>${EB.jatuh}</b>. Skor: <b>${EB.skor}</b>.<br>Hadiah: <b>🪙 ${k}</b> dan <b>${x} XP</b>.${baru&&!akhir?'<br><small>🛠️ Tim teknik memasang pelat baru: lambung +8% dan meriam +5%.</small>':''}${akhir&&baru?'<br><br>🎖️ Gelar baru: <b>Laksamana Bintang</b>! Kamu sudah membawa Nusantara ke bintang lain dan mengalahkan Benteng Induk Nox.':''}`;
  say(`🏁 Bab ${i+1} selesai: ${EBBAB[i].n}`,isi,lanjut?[{t:`▶️ Lanjut: ${lanjut.ik} ${lanjut.n}`,f:()=>gelapkan(()=>ebSiapkan(i+1),500),p:1},{t:'🏠 Pulang ke geladak',f:()=>ebKeluar()}]:[{t:'🏠 Pulang ke Nusantara',f:()=>ebKeluar(),p:1}])}
