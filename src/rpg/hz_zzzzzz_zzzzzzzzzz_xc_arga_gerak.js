@@ -2,13 +2,13 @@
    GERAK DI TELUK SERIBU MENARA v2.93 — lintasan naga di wilayah Arga dan rasa menunggang naga. Dimuat sesudah berkas wilayah Arga
    (..._xb_wl_arga.js) dan hanya menimpa letak naganya; bentuk, cerita, dan warga tidak disentuh. Lekukan badan: rpg/e_model_ras_arga_gerak.js.
      agUdara    Sembrani liar: mengepak naik, meluncur, menukik menyusur laguna, lalu hinggap di Panggung Tiba dan terbang lagi
-     agAir      dua Bahari: berenang berkeliling, menyelam, lalu melompat keluar dari air
+     agAir      Bahari: berenang berkeliling, menyelam, lalu melompat keluar dari air
      agTunggang Balap Gerbang Angin (Si Mega) dan Selancar Bahari (Nini Mutiara): naga miring ke arah belok, pemain duduk di pelana
                 dan ikut goyangannya, kamera menyusul dengan lembut
    Menara batu diletakkan acak saat wilayah dibangun, jadi letaknya dicatat (AGN.menara) dan lintasan digeser menghindarinya.
    ===================================================================== */
 const AGN={menara:[],udara:[],air:[],v:new THREE.Vector3(),w:new THREE.Vector3(),q:new THREE.Quaternion(),e:new THREE.Euler(0,0,0,'YXZ')};
-{const f=agMenara;agMenara=function(K,x,z,s,j,X){if(K.dunia&&(K.x||K.z)){const[a,b]=K.dunia(x,z);AGN.menara.push([a,b,(5+2*Math.sin(j*1.3))*s,(26+18*Math.sin(j*2.7+1))*s])}return f(K,x,z,s,j,X)}}
+{const f=agMenara;agMenara=function(K,x,z,s,j,...X){if(K.dunia&&(K.x||K.z)){const[a,b]=K.dunia(x,z);AGN.menara.push([a,b,(5+2*Math.sin(j*1.3))*s,(26+18*Math.sin(j*2.7+1))*s])}return f(K,x,z,s,j,...X)}}
 // pohon kelapa: menghalangi hanya di ketinggian rendah
 {const f=agKelapa;agKelapa=function(K,x,z,s,j){if(K.dunia&&(K.x||K.z)){const a=j*1.9,[X,Z]=K.dunia(x+Math.sin(a)*1.6*s,z+Math.cos(a)*1.6*s);AGN.menara.push([X,Z,-2.6,8*s-4])}return f(K,x,z,s,j)}}
 // lintasan halus lewat titik-titik [u,w,y,laju], dipecah tiap 1/5 detik, digeser dari menara, lalu dihaluskan lagi. tetap(i) = jangan digeser
@@ -55,42 +55,53 @@ function agAir(H,G,u,w,a,b,ar,s0){const T=[];for(let i=0;i<14;i++){const f=i/14*
   argKe(o,'l',lj,2.5,dt);o.t=(o.t+dt*o.l)%L.T;agTitik(L,o.t,G.position);G.position.y=o.y;if(by)byur(by);G.userData.lompat=o.y>-.1&&o.m==='naik'?1:0;agHadap(o,G,dt,.4,.5);G.userData.gerak(t,0)}}
 
 /* ---------- pasang ke wilayah: naga dikenali dari urutan pembuatannya ---------- */
-{const f=agBangun2;agBangun2=function(H,X){const S=[],B_=[],a=argSembrani,b=argBahari;argSembrani=function(v){const g=a(v);S.push(g);return g};argBahari=function(v){const g=b(v);B_.push(g);return g};try{f(H,X)}finally{argSembrani=a;argBahari=b}
- const terbang=S[S.length-1],sw=B_.slice(-2),kerja=[];if(S.length>3)kerja.push(agUdara(H,terbang));if(sw.length===2&&B_.length>2)kerja.push(agAir(H,sw[0],55,132,27,25,1,3),agAir(H,sw[1],-72,12,34,29,-1,19));
+{const f=agBangun2;agBangun2=function(H,X){const S=[],B_=[],a=argSembrani,b=argBahari;let kembar=null;
+ // Sembrani terbang memakai badan rinci saat dekat dan badan ringan (lite) saat jauh; di mode hemat selalu ringan
+ argSembrani=function(v,o){let g=a(v,o);if(o&&o.lite&&!argHemat()){kembar=g;g=a(v)}S.push(g);return g};argBahari=function(v,...q){const g=b(v,...q);B_.push(g);return g};try{f(H,X)}finally{argSembrani=a;argBahari=b}
+ const terbang=S[S.length-1],sw=B_.slice(1),kerja=[];if(S.length>3){const k=agUdara(H,terbang),W=kembar&&agKembar(terbang,kembar);kerja.push((dt,t)=>{k(dt,t);W&&W()})}if(sw[0])kerja.push(agAir(H,sw[0],55,132,27,25,1,3));if(sw[1])kerja.push(agAir(H,sw[1],-72,12,34,29,-1,19));
  // Sembrani di Sarang Pawana: geser kalau tempatnya kena menara
- {const g=S[2];if(g&&S.length>3){const m=AGN.menara.find(([x,z,r])=>Math.hypot(x-g.position.x,z-g.position.z)<r+2.5);if(m){[g.position.x,g.position.z]=rmB(H,...AGS_);g.rotation.y=AGS_[2]}}}
- H.gerak.push((dt,t)=>{for(const k of kerja)k(dt,t)})}}
+ {const g=S[2];if(g&&S.length>3){const m=AGN.menara.find(([x,z,r])=>r>0&&Math.hypot(x-g.position.x,z-g.position.z)<r+2.5);if(m){[g.position.x,g.position.z]=rmB(H,...AGS_);g.rotation.y=AGS_[2]}}}
+ H.gerak.push((dt,t)=>{for(const k of kerja)k(dt,t)});
+ // lomba di berkas misi memakai rasa menunggang yang sama
+ ['am_balap','am_selam','am_siput'].forEach(k=>H.main[k]&&agTunggang(H.main[k]))}}
+function agKembar(G,L){const A=[],B_=[];G.traverse(o=>o.isMesh&&o.userData.lentur&&A.push(o));L.traverse(o=>o.isMesh&&o.userData.lentur&&B_.push(o));if(A.length!==B_.length)return null;const P=A.map((m,i)=>[m,m.geometry,B_[i].geometry]),o=G.userData.otak;let j=0;return()=>{const k=o.d>(j?70:85)?1:0;if(k!==j){j=k;P.forEach(([m,a,b])=>{m.geometry=k?b:a})}}}
 const AGS_=[92,92,2.6];
 
 /* ---------- menunggang naga ---------- */
 // pemain duduk mengangkang di pelana, memegang tali kendali. mb = condong badan ke depan
 function agDuduk(mb,rl){const{AD,bd}=DIRI,h=-.8;if(AD&&AD.m.visible){AD.m.position.y=h;pl.updateMatrixWorld(true);const r=AGN.v.setFromMatrixColumn(pl.matrixWorld,0).normalize().clone(),f=AGN.w.setFromMatrixColumn(pl.matrixWorld,2).normalize().clone();
-  for(const[k,s]of[['l',1],['r',-1]]){const p=tulang(AD,'thigh_'+k),c=tulang(AD,'calf_'+k);boneRot(p,r,-1.02);boneRot(p,f,s*.68);boneRot(c,r,1.12);boneRot(c,f,-s*.34);boneRot(tulang(AD,'upperarm_'+k),r,-.62-mb*.5);boneRot(tulang(AD,'lowerarm_'+k),r,-.62)}boneRot(tulang(AD,'spine_01'),r,.1+mb);boneRot(tulang(AD,'head'),r,-mb*.7);boneRot(tulang(AD,'head'),f,-rl*.4)}
+  for(const[k,s]of[['l',1],['r',-1]]){const p=tulang(AD,'thigh_'+k),c=tulang(AD,'calf_'+k);for(const q of[p,c,tulang(AD,'upperarm_'+k),tulang(AD,'lowerarm_'+k)])if(q&&TLG.has(q))q.quaternion.copy(TLG.get(q));if(p)p.updateMatrixWorld(true);boneRot(p,r,-1.02);boneRot(p,f,s*.68);boneRot(c,r,1.12);boneRot(c,f,-s*.34);boneRot(tulang(AD,'upperarm_'+k),r,-.62-mb*.5);boneRot(tulang(AD,'lowerarm_'+k),r,-.62)}boneRot(tulang(AD,'spine_01'),r,.1+mb);boneRot(tulang(AD,'head'),r,-mb*.7);boneRot(tulang(AD,'head'),f,-rl*.4)}
  else{bd.position.y=h+.2;const L=bd.userData.limbs||[];if(L[0]&&L[1])L[0].rotation.x=L[1].rotation.x=-1.3;if(L[2]&&L[3])L[2].rotation.x=L[3].rotation.x=-1}}
 const agBerdiri=()=>{const{AD,bd}=DIRI;if(AD)AD.m.position.y=0;bd.position.y=0;(bd.userData.limbs||[]).forEach(l=>l.rotation.x=0)};
 // taruh pemain di titik pelana naga G (d = titik di badan naga sebelum dikecilkan)
 function agPelana(G,d,mb){G.updateMatrixWorld(true);const b=G.children[0];pl.position.copy(b.localToWorld(AGN.v.set(...d)));b.getWorldQuaternion(AGN.q);AGN.e.setFromQuaternion(AGN.q,'YXZ');pl.rotation.order='YXZ';pl.rotation.set(AGN.e.x*.6,AGN.e.y,AGN.e.z*.85);agDuduk(mb,pl.rotation.z)}
 const agPegas=(o,k,x,w,z,dt)=>{const v=k+'v';o[v]=(o[v]||0)+((x-o[k])*w*w-(o[v]||0)*2*z*w)*dt;o[k]+=o[v]*dt};
 const agSudut=q=>Math.atan2(Math.sin(q),Math.cos(q));
-{const M=AGM_.balap,tk=M.tick,km=M.kamera,tp=M.tutup,ml=M.mulai;let g=null;const p=new THREE.Vector3(),a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+// pasang rasa menunggang pada kegiatan terbang (rkTerbang) atau lomba (amLomba): S.q naga pemain, S.k yang dikejar, S.L lawan
+function agTunggang(M){const tk=M.tick,km=M.kamera,tp=M.tutup,ml=M.mulai,p=new THREE.Vector3(),a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();let g=null;
+ const jl=o=>q=>o.jalur(q+(AGM.d.a||0)),lj=(o,d)=>d.T===undefined?d.t<0?0:(o.laju||23)+d.b:(o.laju||22)+((o.T||48)-d.T)*.12;
  // dorongan menjauh dari menara di titik lintasan itu: + ke kanan, 0 = aman
- const elak=(H,o,s,x,y,sela)=>{rkJalur(H,o.jalur,s,x,y,c);let u=0;for(const[X,Z,r,h]of AGN.menara){if(r<0||c.y>h+3)continue;const A=c.x-X,B_=c.z-Z,l=Math.hypot(A,B_),R_=r+sela;if(l>=R_)continue;const e=A*_vnb.x+B_*_vnb.z;u+=(Math.abs(e)<.6?(x>0?-1:1):Math.sign(e))*(1.05-l/R_)}return u};
- M.mulai=function(H,...x){ml.call(M,H,...x);g={r:0,x:0,y:null,yo:0,s:0,cx:0,cy:0,f:60,h:null,kr:0,kp:null,kh:0,tk:0}};
- M.tick=function(H,dt,t){tk.call(M,H,dt,t);const{S,o}=window.__rk,d=AGM.d;if(!g||!S.q||!d||dt<=0)return;const v=o.laju+(o.T-d.T)*.12;rkJalur(H,o.jalur,d.s,d.x,d.y,p);const h=Math.atan2(_vna.x,_vna.z),ln=Math.asin(argJ(_vna.y,-1,1)),bl=g.h===null?0:agSudut(h-g.h)/dt;g.h=h;
+ const elak=(H,o,s,x,y,sela)=>{rkJalur(H,jl(o),s,x,y,c);let u=0;for(const[X,Z,r,h]of AGN.menara){if(r<0||c.y>h+3)continue;const A=c.x-X,B_=c.z-Z,l=Math.hypot(A,B_),R_=r+sela;if(l>=R_)continue;const e=A*_vnb.x+B_*_vnb.z;u+=(Math.abs(e)<.6?(x>0?-1:1):Math.sign(e))*(1.05-l/R_)}return u};
+ // hadap dan miring yang mulus dari arah terbangnya sendiri, untuk Kilap dan lawan lomba
+ const ikut=(o,G,dt,h)=>{const e=G.position;if(o.p){a.subVectors(e,o.p);const l=a.length();if(l>.001&&l<20){const q=Math.atan2(a.x,a.z);if(o.h===undefined)o.h=q;const s=agSudut(q-o.h)*(1-Math.exp(-dt*7));o.h+=s;argKe(o,'r',argJ(-s/dt*.8,-.8,.8),3,dt)}}o.p=(o.p||new THREE.Vector3()).copy(e);G.rotation.order='YXZ';G.rotation.set(0,o.h===undefined?h:o.h,o.r)};
+ M.mulai=function(H,...x){ml.call(M,H,...x);g={r:0,x:0,yo:0,bl:0,cx:0,cy:0,f:60,h:null,ko:0,tk:0,K:{r:0},L:{}}};
+ M.tick=function(H,dt,t){tk.call(M,H,dt,t);const{S,o}=window.__rk||{},d=AGM.d;if(!g||!S||!S.q||!d||dt<=0)return;const v=Math.max(6,lj(o,d)),J=jl(o),n=S.q.userData.otak?S.q:S.q.children.find(e=>e.userData.otak);if(!n)return;
+  rkJalur(H,J,d.s,d.x,d.y,p);const h=Math.atan2(_vna.x,_vna.z),ln=Math.asin(argJ(_vna.y,-1,1)),bl=g.h===null?0:agSudut(h-g.h)/dt;g.h=h;
   // belok ke kanan: sayap kanan turun, hidung ikut menengok ke arah belok
-  argKe(g,'bl',argJ(bl,-1.5,1.5),4,dt);if(g.bl!==g.bl)g.bl=0;agPegas(g,'r',argJ(d.vx*.052-(g.bl||0)*.75,-.85,.85),5.4,.72,dt);argKe(g,'x',argJ(-(ln*.8+Math.atan2(d.vy,v)*.95),-.62,.72),5,dt);argKe(g,'yo',-Math.atan2(d.vx,v)*.62,5,dt);
-  S.q.rotation.order='YXZ';S.q.position.copy(p);S.q.rotation.set(g.x,h+g.yo,g.r);agPelana(S.q,[0,2.52,.5],argJ(.12+g.x*.35,0,.4));
-  // menara batu: naga melihat ke depan dan mengelak halus, cincin dan Kilap juga digeser supaya tidak di dalam batu
+  argKe(g,'bl',argJ(bl,-1.5,1.5),4,dt);agPegas(g,'r',argJ(d.vx*.052-g.bl*.75,-.85,.85),5.4,.72,dt);argKe(g,'x',argJ(-(ln*.8+Math.atan2(d.vy,v)*.95),-.62,.72),5,dt);argKe(g,'yo',-Math.atan2(d.vx,v)*.62,5,dt);
+  S.q.rotation.order='YXZ';S.q.position.copy(p);S.q.rotation.set(g.x,h+g.yo,g.r);agPelana(n,n.userData.otak.jenis==='bahari'?[0,1.36,1.55]:[0,2.52,.5],argJ(.12+g.x*.35,0,.4));
+  // menara batu: naga melihat ke depan dan mengelak halus, cincin dan yang dikejar juga digeser supaya tidak di dalam batu
   {let u=0;for(const F of[0,12,24,36])u+=elak(H,o,d.s+F,d.x,d.y,5)*(1-F/55);d.vx+=argJ(u,-1.2,1.2)*95*dt;
-   for(const n of S.n){if(!n.on)n.ck=0;else if(!n.ck){n.ck=1;for(let i=0;i<14;i++){const e=elak(H,o,n.s,n.x,n.y,2.5);if(!e)break;n.x+=Math.sign(e)*1.3}rkJalur(H,o.jalur,n.s,n.x,n.y,n.g.position)}}
-   rkJalur(H,o.jalur,d.s+36,0,0,a);b.copy(_vnb);const kx=a.subVectors(S.k.position,a).dot(b);let e=0;for(const F of[0,12,24])e+=elak(H,o,d.s+36+F,kx+(g.ko||0),S.k.position.y-o.jalur(d.s+36)[1],4);argKe(g,'ko',argJ((g.ko||0)*.6+e*9,-12,12),3,dt);S.k.position.addScaledVector(b,g.ko)}
-  // Kilap di depan: hadap dan miringnya dari arah terbangnya sendiri
-  {const k=S.k,e=k.position;if(g.kp){a.subVectors(e,g.kp);const l=a.length();if(l>.001&&l<20){const q=Math.atan2(a.x,a.z);if(g.kq===undefined)g.kq=q;const s=agSudut(q-g.kq)*(1-Math.exp(-dt*7));g.kq+=s;argKe(g,'kr',argJ(-s/dt*.8,-.8,.8),3,dt)}}g.kp=(g.kp||new THREE.Vector3()).copy(e);k.rotation.order='YXZ';k.rotation.set(0,g.kq===undefined?h:g.kq,g.kr)}};
- M.kamera=function(H,dt,t){km.call(M,H,dt,t);const{S,o}=window.__rk,d=AGM.d;if(!g||!d||!S.q)return;const h_=Math.min(dt,.05);argKe(g,'cx',d.x*.94,5.2,h_);argKe(g,'cy',d.y*.94,5.2,h_);argKe(g,'tk',argS(.05,.5,g.x),2.2,h_);const km_=o.kam;
+   for(const q of S.n||S.C||[]){if(!q.on)q.ck=0;else if(!q.ck){q.ck=1;let u=0;for(let i=0;i<14;i++){const e=elak(H,o,q.s,q.x,q.y,2.5);if(!e)break;u=1;q.x+=Math.sign(e)*1.3}if(u)rkJalur(H,J,q.s,q.x,q.y,q.g.position)}}}
+  if(S.k){rkJalur(H,J,d.s+36,0,0,a);b.copy(_vnb);const kx=a.subVectors(S.k.position,a).dot(b);let e=0;for(const F of[0,12,24])e+=elak(H,o,d.s+36+F,kx+g.ko,S.k.position.y-J(d.s+36)[1],4);argKe(g,'ko',argJ(g.ko*.6+e*9,-12,12),3,dt);S.k.position.addScaledVector(b,g.ko);ikut(g.K,S.k,dt,h)}
+  if(S.L)S.L.forEach((l,i)=>{if(l.g)ikut(g.L[i]||(g.L[i]={r:0}),l.g,dt,l.g.rotation.y)})};
+ M.kamera=function(H,dt,t){km.call(M,H,dt,t);const{S,o}=window.__rk||{},d=AGM.d;if(!g||!d||!S||!S.q)return;const h_=Math.min(dt,.05),k=o.kam||[11,3.6],J=jl(o),maju=argS(0,o.T||20,o.T?o.T-d.T:(d.b||0)*1.6);argKe(g,'cx',d.x*.94,5.2,h_);argKe(g,'cy',d.y*.94,5.2,h_);argKe(g,'tk',argS(.05,.5,g.x),2.2,h_);
   // menukik: kamera sedikit tertinggal dan pandangan melebar; menanjak: mendekat
-  rkJalur(H,o.jalur,d.s,g.cx,g.cy,p);cam.position.copy(p).addScaledVector(_vna,-(km_[0]-1.2+2.6*g.tk));cam.position.y+=km_[1]-.5+1.3*g.tk+.16*S.q.children[0].position.y;for(const[x,z,r,h2]of AGN.menara){if(r<0||cam.position.y>h2+2)continue;const X=cam.position.x-x,Z=cam.position.z-z,l=Math.hypot(X,Z)||1,R_=r*1.1+2.2;if(l<R_){cam.position.x+=X/l*(R_-l);cam.position.z+=Z/l*(R_-l)}}rkJalur(H,o.jalur,d.s+17,g.cx*.4+d.x*.6,g.cy*.4+d.y*.6,a);cam.lookAt(a);cam.rotateZ(-g.r*.24);
-  argKe(g,'f',60+9*g.tk+3*argS(0,o.T,o.T-d.T)-3*argS(.1,.5,-g.x),2.4,h_);if(Math.abs(cam.fov-g.f)>.05){cam.fov=g.f;cam.updateProjectionMatrix()}};
+  rkJalur(H,J,d.s,g.cx,g.cy,p);cam.position.copy(p).addScaledVector(_vna,-(k[0]-1.2+2.6*g.tk));cam.position.y+=k[1]-.5+1.3*g.tk;for(const[x,z,r,h2]of AGN.menara){if(r<0||cam.position.y>h2+2)continue;const X=cam.position.x-x,Z=cam.position.z-z,l=Math.hypot(X,Z)||1,R_=r*1.1+2.2;if(l<R_){cam.position.x+=X/l*(R_-l);cam.position.z+=Z/l*(R_-l)}}
+  rkJalur(H,J,d.s+17,g.cx*.4+d.x*.6,g.cy*.4+d.y*.6,a);cam.lookAt(a);cam.rotateZ(-g.r*.24);
+  argKe(g,'f',60+9*g.tk+5*maju-3*argS(.1,.5,-g.x),2.4,h_);if(Math.abs(cam.fov-g.f)>.05){cam.fov=g.f;cam.updateProjectionMatrix()}};
  M.tutup=function(H){tp.call(M,H);agBerdiri();pl.rotation.set(0,pl.rotation.y,0);cam.fov=60;cam.updateProjectionMatrix()}}
+agTunggang(AGM_.balap);
 {const M=AGM_.selancar,tk=M.tick,km=M.kamera,tp=M.tutup,ml=M.mulai;let g=null;
  M.mulai=function(H,...x){ml.call(M,H,...x);g={r:0,x:0,yo:0,cx:0,cy:null,ly:null,u:0,b:0,f:60};if(H.bhr)H.bhr.rotation.y=0/* menghadap arah selancar */;pl.rotation.order='YXZ'};
  M.tick=function(H,dt,t){tk.call(M,H,dt,t);const{S,o}=window.__rk,d=AGM.d;if(!g||!d||!H.bhr||dt<=0)return;const n=H.bhr,u=n.userData,ud=d.ud>.12;u.laju=d.v*.46;u.lompat=ud?1:0;
