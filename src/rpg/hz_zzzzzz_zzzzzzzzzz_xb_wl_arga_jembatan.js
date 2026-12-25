@@ -26,10 +26,13 @@ const algTutup=(u,w,y)=>{const q=algAtas(u,w,y);return!q||!q.k&&algKena(q.p,u,w)
   if(!y)y=p.y;// peliharaan tidak mengirim ketinggiannya
   const q=algAtas(u,w,y);if(!q)return true;return!q.k&&algKena(q.p,u,w)&&!algTutup(U,W,p.y)}return f?f(x,z,y):null}}
 
+// Mochi ikut naik: jalannya selalu setinggi tanah, jadi di atas pulau dan jembatan ditambah tinggi pijakannya
+{const f=catUpdate;catUpdate=function(dt,t,p){const g=CAT.g,T=ALG.ky||0;g.position.y-=T;f(dt,t,p);const q=RMK.kini===ARGA&&p.y>20?algAtas(g.position.x-ARGA.c[0],g.position.z-ARGA.c[1],p.y)||algAtas(p.x-ARGA.c[0],p.z-ARGA.c[1],p.y):null;ALG.ky=q?q.h:0;g.position.y+=ALG.ky}}
+
 /* ---------- gambar akar: anyaman lantai, jaring pagar, akar rambut; menyambung ke samping ---------- */
 const algAkarT=()=>cv(512,1024,(g,w,h)=>{const r=ACAK(307);g.clearRect(0,0,w,h);
  const garis=(P,l,c)=>{for(const o of[-w,0,w]){[[l,c[0],0],[l*.62,c[1],-l*.10],[l*.22,c[2],-l*.22]].forEach(([b,k,d])=>{g.strokeStyle=k;g.lineWidth=b;g.lineCap='round';g.lineJoin='round';g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x+o,y+d):g.moveTo(x+o,y+d));g.stroke()})}},
-  W=()=>{const v=120+r()*70|0;return[`rgb(${v*.42|0},${v*.33|0},${v*.24|0})`,`rgb(${v},${v*.80|0},${v*.60|0})`,`rgb(${Math.min(255,v*1.32)|0},${v*1.10|0},${v*.84|0})`]},
+  W=()=>{const v=120+r()*70|0;return[`rgb(${v*.42|0},${v*.33|0},${v*.24|0})`,`rgb(${v},${v*.82|0},${v*.65|0})`,`rgb(${Math.min(255,v*1.28)|0},${v*1.10|0},${v*.89|0})`]},
   dalam=(y,t,f)=>{g.save();g.beginPath();g.rect(0,y+2,w,t-4);g.clip();f(y,t);g.restore()};
  // lantai: alas tanah berlumut, akar memanjang yang saling melilit, akar melintang menyelip
  dalam(0,h/2,(y0,t)=>{g.fillStyle='#4a3a28';g.fillRect(0,y0+26,w,t-52);for(let i=0;i<500;i++){g.fillStyle=r()<.5?'rgba(30,22,14,.35)':'rgba(96,112,52,.30)';g.fillRect(r()*w,y0+26+r()*(t-56),2+r()*8,2+r()*4)}
@@ -51,28 +54,37 @@ function algJembatan(K,A,dx,dz,L,Y,lb,ex,o={}){algBahan();const hm=algRingan(),n
  pita(x=>[ps(x,lr(x),0),ps(x,-lr(x),0)],ALGA.lantai,[0,1,0],[1.12,1.04,.92]);
  [-1,1].forEach(s=>{const N=[nx*s*-.45,.89,nz*s*-.45];pita(x=>[ps(x,s*lr(x),-.02),ps(x,s*(lr(x)+.16),ty(x))],ALGA.jaring,N,[1.10,1.0,.88]);if(!o.rendah||!hm)pita(x=>[ps(x,s*lr(x)*.93,-(o.rendah?.55:1.5)-.4*Math.sin(x*.5+s)),ps(x,s*lr(x),.04)],ALGA.rambut,N,[.90,.80,.68])});
  // akar besar: dua di tepi lantai, dua atau tiga melilit di bawah, dua pegangan
- const tb=(f,m,s,c)=>arnTab(K,'agbatu',c,Array.from({length:m+1},(_,i)=>f(T0+(T1-T0)*i/m)),hm?m:m*2,s),m=Math.max(3,Math.round(L/9)),wr=[0x8a6e4c,0x7a6040,0x987a56];
- [-1,1].forEach((s,k)=>{tb(x=>[...ps(x,s*(lr(x)+.02),-.05+.05*Math.sin(x+k)),.17+.05*Math.sin(x*.7+k*2)],m,hm?3:5,wr[k]);tb(x=>[...ps(x,s*(lr(x)+.17),ty(x)),.085+.025*Math.sin(x*.8+k)],m,hm?3:5,wr[2])});
- if(!o.rendah)for(let k=0;k<(hm?1:3);k++)tb(x=>[...ps(x,lb*.72*Math.sin(x*.16+k*2.1+sd),-.30-.16*Math.cos(x*.16+k*2.1)),.20+.05*Math.sin(x*.4+k)],m,4,wr[k]);
+ const tb=(f,m,s,c)=>arnTab(K,'agbatu',c,Array.from({length:m+1},(_,i)=>f(T0+(T1-T0)*i/m)),hm?m:Math.round(m*1.7),s),m=Math.max(3,Math.round(L/9)),wr=[0x8a6e4c,0x7a6040,0x987a56];
+ [-1,1].forEach((s,k)=>{tb(x=>[...ps(x,s*(lr(x)+.02),-.05+.05*Math.sin(x+k)),.17+.05*Math.sin(x*.7+k*2)],m,hm?3:4,wr[k]);tb(x=>[...ps(x,s*(lr(x)+.17),ty(x)),.085+.025*Math.sin(x*.8+k)],m,hm?3:4,wr[2])});
+ if(!o.rendah)for(let k=0;k<(hm?1:3);k++)tb(x=>[...ps(x,lb*.72*Math.sin(x*.16+k*2.1+sd),-.30-.16*Math.cos(x*.16+k*2.1)),.20+.05*Math.sin(x*.4+k)],m,3,wr[k]);
  // rusuk: akar yang memeluk lantai dari pegangan ke pegangan
- const nr=Math.floor(L/(hm?8:4.2));for(let i=0;i<=nr;i++){const x=(i+.5)*L/(nr+1)+.5*Math.sin(i*3),a=lr(x),h=ty(x);arnTab(K,'agbatu',wr[i%3],[[...ps(x-.25,-(a+.18),h+.04),.05],[...ps(x,-(a+.10),.1),.085],[...ps(x+.1,0,o.rendah?-.16:-.34),.10],[...ps(x+.2,a+.10,.1),.085],[...ps(x+.4,a+.18,h+.04),.05]],hm?4:6,3);
+ const nr=Math.floor(L/(hm?8:5));for(let i=0;i<=nr;i++){const x=(i+.5)*L/(nr+1)+.5*Math.sin(i*3),a=lr(x),h=ty(x);arnTab(K,'agbatu',wr[i%3],[[...ps(x-.25,-(a+.18),h+.04),.05],[...ps(x,-(a+.10),.1),.085],[...ps(x+.1,0,o.rendah?-.16:-.34),.10],[...ps(x+.2,a+.10,.1),.085],[...ps(x+.4,a+.18,h+.04),.05]],4,3);
   if(o.rendah&&i%2===0)[-1,1].forEach(s=>arnTab(K,'agbatu',wr[(i+1)%3],[[...ps(x,s*a,0),.13],[...ps(x+.3,s*(a+.25),-1),.10],[...ps(x+.1,s*(a+.15),-2.6),.13]],3,4))}
+ // jembatan bawah: ujungnya mencengkeram pasir dengan akar menjari
+ if(o.rendah)[[0,-1],[L,1]].forEach(([x,e])=>{for(let i=0;i<(hm?3:6);i++){const m=hm?2:5,f=i/m*2-1,b=f*lb*1.06,q=1.6+1.5*((i*3)%4)/3;arnTab(K,'agbatu',wr[i%3],[[...ps(x-e*.8,b,Math.abs(f)>.9?ty(x)*.8:.02),.12],[...ps(x+e*.6,b*1.08,Math.abs(f)>.9?.42:.06),.13],[...ps(x+e*(.6+q*.5),b*1.2+.2*Math.sin(i*2),-.02),.11],[...ps(x+e*(.6+q),b*1.32+.35*Math.sin(i*3),-.30),.05]],hm?4:7,4)}});
  // daun muda di pegangan
  if(!hm)for(let i=0;i<Math.floor(L/(o.rendah?14:9));i++){const x=(i+.6)*L/Math.floor(L/(o.rendah?14:9))-2,s=i%2?1:-1;algSulur(K,...ps(x,s*(lr(x)+.3),ty(x)+.1),1.3+.8*(i%3),1.1,Math.atan2(nx*s,nz*s),[0x6a9a44,0x86a84a][i%2],i%2)}}
 // beringin penjaga jembatan: batang berlekuk dari beberapa akar, tajuk lebar, akar gantung. (x,z) pangkal, y tanah, a arah menjauhi jalan
-function algBeringin(K,x,y,z,s,a,j){const hm=algRingan(),h=5.2*s,wr=[0x8a7050,0x7a6244,0x967a58];for(let i=0;i<(hm?3:6);i++){const b=i/(hm?3:6)*Math.PI*2+j,q=[Math.sin(b),Math.cos(b)];arnTab(K,'agbatu',wr[i%3],[[x+q[0]*1.7*s,y-.35,z+q[1]*1.7*s,.13*s],[x+q[0]*.75*s,y+.55*s,z+q[1]*.75*s,.30*s],[x+q[0]*.36*s,y+2.4*s,z+q[1]*.36*s,.34*s],[x+q[0]*.7*s,y+4.2*s,z+q[1]*.7*s,.22*s],[x+q[0]*2.0*s,y+h,z+q[1]*2.0*s,.09*s]],hm?5:7,hm?4:5)}
+function algBeringin(K,x,y,z,s,a,j){const hm=algRingan(),h=5.2*s,wr=[0x8a7050,0x7a6244,0x967a58];for(let i=0;i<(hm?3:5);i++){const b=i/(hm?3:5)*Math.PI*2+j,q=[Math.sin(b),Math.cos(b)];arnTab(K,'agbatu',wr[i%3],[[x+q[0]*1.7*s,y-.35,z+q[1]*1.7*s,.13*s],[x+q[0]*.75*s,y+.55*s,z+q[1]*.75*s,.30*s],[x+q[0]*.36*s,y+2.4*s,z+q[1]*.36*s,.34*s],[x+q[0]*.7*s,y+4.2*s,z+q[1]*.7*s,.22*s],[x+q[0]*2.0*s,y+h,z+q[1]*2.0*s,.09*s]],5,4)}
  const T=[[0,h+.9*s,0,2.3],[1.9,h+.2*s,.7,1.7],[-1.7,h+.3*s,.9,1.75],[.3,h+.1*s,-2.0,1.7]];T.forEach(([b,e,d,r],i)=>algGumpal(K,x+b*s,y+e,z+d*s,r*s,[0x5a8a3c,0x6f9c44,0x4c7a36,0x82a64a][(i+j)%4],hm?6:11));
  for(let i=0;i<(hm?2:6);i++){const b=a+(i-2.5)*.5,d=(1.5+.5*(i%2))*s;algSulur(K,x+Math.sin(b)*d,y+h-.1*s,z+Math.cos(b)*d,(2.2+.9*(i%3))*s,1.2*s,b,0x6a8a4a,i%2)}}
 
 /* ---------- pasang ---------- */
+// pulau kecil dan jembatan tidak bergerak: satukan per bahan supaya panggilan gambar tidak bertambah. Bayangannya hanya dihitung waktu pemain di atas
+function algGabung(H,K){const G=K.jadi(true),M=new Map(),o=new THREE.Vector3(H.c[0],0,H.c[1]),B=[],v=new THREE.Vector3(),nm=new THREE.Matrix3();G.updateMatrixWorld(true);
+ const ambil=(m,W)=>{if(!M.has(m.material))M.set(m.material,{p:[],n:[],c:[],t:[]});const g=m.geometry,a=g.attributes,ix=g.index,Q=M.get(m.material),n=ix?ix.count:a.position.count;nm.getNormalMatrix(W);for(let k=0;k<n;k++){const i=ix?ix.getX(k):k;v.fromBufferAttribute(a.position,i).applyMatrix4(W).sub(o);Q.p.push(v.x,v.y,v.z);v.fromBufferAttribute(a.normal,i).applyMatrix3(nm).normalize();Q.n.push(v.x,v.y,v.z);if(a.color)Q.c.push(a.color.getX(i),a.color.getY(i),a.color.getZ(i));else Q.c.push(1,1,1);if(a.uv)Q.t.push(a.uv.getX(i),a.uv.getY(i));else Q.t.push(0,0)}};
+ G.traverse(m=>{if(m.isMesh)B.push([m,m.matrixWorld.clone(),null])});H.agAwKecil.forEach(g=>{g.updateMatrixWorld(true);g.traverse(m=>{if(m.isMesh&&Object.values(tataM).includes(m.material))B.push([m,m.matrixWorld.clone(),1])})});
+ B.forEach(([m,W])=>{ambil(m,W);if(m.parent)m.parent.remove(m);m.geometry.dispose()});const J=new THREE.Group();J.position.copy(o);J.userData.nc=true;H.G.add(J);
+ M.forEach((Q,mt)=>{const g=new THREE.BufferGeometry();[['position','p',3],['normal','n',3],['color','c',3],['uv','t',2]].forEach(([a,k,n])=>g.setAttribute(a,new THREE.Float32BufferAttribute(Q[k],n)));const m=new THREE.Mesh(g,mt);m.receiveShadow=true;m.userData.nc=true;J.add(m)});
+ H.gerak.push(()=>{const a=pl.position.y>60;if(J.userData.a!==a){J.userData.a=a;J.children.forEach(m=>m.castShadow=a)}})}
 function algBangunJembatan(H){const K=susunA(...rmB(H,0,0));
  ALG.jb.forEach((J,i)=>{algJembatan(K,[J.u,J.w],J.dx,J.dz,J.L,J.y,1.6,3,{sd:i*1.7});
   // satu beringin di tiap ujung, berselang kiri dan kanan; akarnya merambat ke pegangan dan turun di tebing
   [[J.a,-1.6,1],[J.b,J.L+1.6,-1]].forEach(([p,t,e],k)=>{const P=ALG.pl[p],s=(i+k)%2?1:-1,b=3.2,x=J.u+J.dx*t+J.dz*s*b,z=J.w+J.dz*t-J.dx*s*b,g=AGW[p][5]?1.05:.8,y=P.y-.04;algBeringin(K,x,y,z,g,Math.atan2(J.dz*s,-J.dx*s),i+k);
    const c=Math.cos(p*.7),q=Math.sin(p*.7),X=x-P.u,Z=z-P.w;ALG.hl[p].push([X*c-Z*q,X*q+Z*c,.95*g]);
-   const R=(d,m,h)=>[J.u+J.dx*(t+e*d)+J.dz*m,y+h,J.w+J.dz*(t+e*d)-J.dx*m];arnTab(K,'agbatu',0x8a7050,[[...R(0,s*b,2.1),.20],[...R(2.2,s*(b-.6),1.7),.15],[...R(4.6,s*1.78,1.15),.10],[...R(7.5,s*1.78,.95+J.y(t+e*7.5)-P.y),.05]],6,5);
-   if(!algRingan())[[1.2,2.7,-2.6],[2.0,3.5,-4.4],[1.6,-2.2,-3.4]].forEach(([d,m,h],n)=>arnTab(K,'agbatu',[0x7a6244,0x8a7050,0x967a58][n],[[...R(.2,s*(m>0?b:-1.9),.25),.18],[...R(d+1.2,s*m,.05),.15],[...R(d+2.5,s*(m+.2),h*.4),.11],[...R(d+2.2,s*(m+.5),h),.03]],6,4))})});
- rmPasang(H,K,0,0,900);
+   const hm2=algRingan()?5:9,R=(d,m,h)=>[J.u+J.dx*(t+e*d)+J.dz*m,y+h,J.w+J.dz*(t+e*d)-J.dx*m];for(let n=0;n<(algRingan()?1:3);n++){const q=n*2.1+i;arnTab(K,'agbatu',[0x8a7050,0x967a58,0x7a6244][n],[[...R(0,s*b,2.3-n*.55),.17-.03*n],[...R(1.3,s*(b-.25+.22*Math.sin(q)),1.55-n*.35),.13-.02*n],[...R(2.8,s*(b-.75+.18*Math.sin(q+2)),1.62-n*.42),.10-.01*n],[...R(4.6,s*(1.84+.08*Math.sin(q+4)),1.05-n*.3),.08],[...R(6.4,s*1.8,1.22-n*.4+J.y(t+e*6.4)-P.y),.06],[...R(8.6,s*1.78,.95-n*.35+J.y(t+e*8.6)-P.y),.03]],hm2,4)}
+   if(!algRingan())[[1.2,2.7,-2.6],[2.0,3.5,-4.4],[1.6,-2.2,-3.4]].forEach(([d,m,h],n)=>arnTab(K,'agbatu',[0x7a6244,0x8a7050,0x967a58][n],[[...R(.2,s*(m>0?b:-1.9),.25),.18],[...R(d+1.2,s*m,.05),.15],[...R(d+2.5,s*(m+.2),h*.4),.11],[...R(d+2.2,s*(m+.5),h),.03]],4,4))})});
+ algGabung(H,K);
  // papan cerita di ujung jembatan pertama Desa Awang
  const J=ALG.jb[0],[x,z]=rmB(H,J.u-J.dx*4.4,J.w-J.dz*4.4);BNO.push({name:'Beringin Jembatan Akar',verb:'Amati ',btn:'AMATI',x,z,r:3,ada:()=>RMK.kini===H&&!AGM.on&&pl.position.y>60,talk:()=>say('🌳 Jembatan Akar','Akar beringin di tiap tepi pulau dianyam pelan-pelan sampai bertemu di tengah. Pohonnya masih hidup, jadi jembatannya makin kuat setiap tahun.'+AGF+'di Pesisir Selatan, <b>Sumatra Barat</b>, ada <b>jembatan akar</b> sungguhan sepanjang sekitar 25 meter. Akar dua pohon beringin mulai dianyam tahun <b>1890</b> dan baru aman dilewati pada <b>1916</b>, 26 tahun kemudian.',[{t:'Sabar sekali! 🌱',p:1}])})}
 {const f=ARGA.o.bangun2;ARGA.o.bangun2=function(H,X){f(H,X);algBangunJembatan(H)}}

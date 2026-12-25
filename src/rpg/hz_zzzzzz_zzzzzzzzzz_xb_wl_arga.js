@@ -280,7 +280,7 @@ function agBangun2(H,X){const r=wlAcak(1212);
  const nini=taruh(argBahari(1),-104,58,-.3,.3);ng.push([nini,0]);
  const sw=[argBahari(0)],fl=[argSembrani(0,{lite:1})];sw.forEach(g=>rkG(H,g));fl.forEach(g=>rkG(H,g));
  // Pulau Awang melayang di langit
- const aw=AGW.map(([u,w,y,r_,L,ds],j)=>{const g=agAwang(r_,j,L,ds);rkG(H,g,u,w,y);g.traverse(o=>{if(o.isMesh)o.castShadow=false});g.rotation.y=j*.7;return[g,y,j]});
+ const aw=AGW.map(([u,w,y,r_,L,ds],j)=>{const g=agAwang(r_,j,L,ds);rkG(H,g,u,w,y);g.traverse(o=>{if(o.isMesh)o.castShadow=false});g.rotation.y=j*.7;return[g,y,j]});H.agAwKecil=aw.filter(q=>!AGW[q[2]][5]).map(q=>q[0]);// disatukan dengan jembatan akar oleh algGabung
  // Desa Awang bisa diinjak: lantai khusus di atas pulau raksasa (groundAt), naik dan turun lewat tangga tali di pantai
  AGX.desa=AGW.filter(q=>q[5]).map(([u,w,y,r_])=>{const[x,z]=rmB(H,u,w);return{u,w,x,z,y:y+.86,r:r_}});
  AGTG.forEach(([k,a,d])=>{const D=AGX.desa[k],[X,Z]=rmB(H,D.u+Math.sin(a)*(d+1.6),D.w+Math.cos(a)*(d+1.6)),[X2,Z2]=rmB(H,D.u+Math.sin(a)*(D.r*.72),D.w+Math.cos(a)*(D.r*.72));
