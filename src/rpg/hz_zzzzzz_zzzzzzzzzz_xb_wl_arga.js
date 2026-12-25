@@ -249,8 +249,7 @@ function agAwang(r,j,terjun,desa){const G=new THREE.Group(),K=susunA(0,0),h=r*(d
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2+j,d=r*(.32+.18*(i%2));agRotan(K,X2,[0,0],Math.sin(a)*d,Math.cos(a)*d,1.6,i+j,a+Math.PI,1.4)}
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2+j,d=r*(.32+.18*(i%2));for(let k=0;k<8;k++){const f=k/8;K.geo('rklogam',_kbs,[0x9a7048,0x8a6040][k%2],Math.sin(a)*d*f,1.25,Math.cos(a)*d*f,1.6,.1,.5,0,a,0)}}
   K.geo('rkbatu',batuG(2).toNonIndexed(),0x5a5048,0,1.0,0,1.6,.4,1.6,0,0,0);K.geo('sinar',vnTs,0xff8a2a,0,1.5,0,.7,.9,.7);{const K2=susunA(0,0);K2.bulat=()=>{};[[r*.15,r*.12,.3],[-r*.2,r*.05,2],[r*.05,-r*.2,4]].slice(0,j<2&&!hm?3:1).forEach(([x,z,a],k)=>{agIsiDesa(K2,x,z,a,k+j);K2.geo('rklogam',_kbs,0x8a6a44,x,.01,z,6,.02,6,0,a,0)});AGX.isi=K2}
-  for(let i=0;i<5;i++){const a=i*1.3+j,d=r*.9;arnTab(K,'rklogam',0x5a3a20,[[Math.sin(a)*d,1,Math.cos(a)*d,.12],[Math.sin(a)*d,9,Math.cos(a)*d,.08]],3,5);K.geo('rkkain',_kbs,[0xc8302a,0xe0a526,0x2f5a5e][i%3],Math.sin(a)*d+.9,8,Math.cos(a)*d,1.8,1.1,.05,0,a,0)}}
- else if(j%2===0)agMenara(K,r*.2,-r*.25,.32+.05*(j%3),j+5);
+  for(let i=0;i<5;i++){const a=i*1.3+j,d=r*.9;if(!algLapang(j,Math.sin(a)*d,Math.cos(a)*d,.6))continue;arnTab(K,'rklogam',0x5a3a20,[[Math.sin(a)*d,1,Math.cos(a)*d,.12],[Math.sin(a)*d,9,Math.cos(a)*d,.08]],3,5);K.geo('rkkain',_kbs,[0xc8302a,0xe0a526,0x2f5a5e][i%3],Math.sin(a)*d+.9,8,Math.cos(a)*d,1.8,1.1,.05,0,a,0)}}
  const g=K.jadi(false);if(g.parent)g.parent.remove(g);G.add(g);
  if(AGX.isi){const g2=AGX.isi.jadi(false);if(g2.parent)g2.parent.remove(g2);g2.position.y=.86;G.add(g2);AGX.isi=null}
  if(desa&&j<2){
@@ -262,7 +261,8 @@ function agAwang(r,j,terjun,desa){const G=new THREE.Group(),K=susunA(0,0),h=r*(d
 // tangga tali: [pulau, arah, jarak dari pusat]; ujung bawahnya di pulau Kampung Ranu dan Sarang Pawana
 const AGTG=[[0,2.4,20],[1,-.55,26]];
 // u, w, tinggi, jari-jari, panjang air terjun, jumlah rumah (pulau raksasa berdesa)
-const AGW=[[-104,104,108,46,70,7],[120,40,98,50,64,8],[10,-150,126,58,84,6],[-162,-124,104,15,0],[18,-262,122,26,66],[224,58,92,19,50],[-232,64,78,23,0],[-124,236,112,15,58],[156,214,98,17,0],[-30,190,150,12,0]];
+// semuanya terhubung jembatan akar (ALGJ di ..._arga_jembatan.js), jadi letaknya tetap: tidak naik turun atau berputar. Tiga terakhir = pulau perantara
+const AGW=[[-104,104,108,46,70,7],[120,40,98,50,64,8],[10,-150,114,58,84,6],[-104,-92,112,15,0],[92,-212,118,22,66],[214,14,97,19,50],[-205,64,102,20,0],[-124,214,110,15,58],[142,158,100,17,0],[-30,190,114,13,0],[6,84,103,14,0],[82,-72,106,15,0],[-118,-8,110,15,0]];
 // pindah antara pantai dan Desa Awang lewat tangga tali (layar digelapkan sebentar)
 function agNaik(x,z,y,yw){SFX.click();gelapkan(()=>{const p=pl.position;p.set(x,y+.05,z);vy=0;yaw=yw;pl.rotation.y=yw+Math.PI;cam.position.set(x+Math.sin(yw)*9,y+5,z+Math.cos(yw)*9);if(PET_ON){const o=petObj();if(o)o.g.position.set(x+1.2,y,z+1)}toast(y>1?'🪶 Desa Awang':'🏝️ Pantai Kampung Ranu',y>1?'Desa Suku Pawana di atas pulau melayang':'Kampung Suku Ranu di bawah Pulau Awang')},420)}
 const AGWT=[['Bu Rinai','"Selamat datang di Desa Awang! Dari sini kami melihat seluruh teluk. Kalau angin kencang, rumah rotan kami berderit seperti bernyanyi."','Indah sekali 🪶'],
@@ -280,7 +280,7 @@ function agBangun2(H,X){const r=wlAcak(1212);
  const nini=taruh(argBahari(1),-104,58,-.3,.3);ng.push([nini,0]);
  const sw=[argBahari(0)],fl=[argSembrani(0,{lite:1})];sw.forEach(g=>rkG(H,g));fl.forEach(g=>rkG(H,g));
  // Pulau Awang melayang di langit
- const aw=AGW.map(([u,w,y,r_,L,ds],j)=>{const g=agAwang(r_,j,L,ds);rkG(H,g,u,w,y);g.traverse(o=>{if(o.isMesh)o.castShadow=false});g.rotation.y=j*.7;return[g,y,j]});
+ const aw=AGW.map(([u,w,y,r_,L,ds],j)=>{const g=agAwang(r_,j,L,ds);rkG(H,g,u,w,y);g.traverse(o=>{if(o.isMesh)o.castShadow=false});g.rotation.y=j*.7;return[g,y,j]});H.agAwKecil=aw.filter(q=>!AGW[q[2]][5]).map(q=>q[0]);// disatukan dengan jembatan akar oleh algGabung
  // Desa Awang bisa diinjak: lantai khusus di atas pulau raksasa (groundAt), naik dan turun lewat tangga tali di pantai
  AGX.desa=AGW.filter(q=>q[5]).map(([u,w,y,r_])=>{const[x,z]=rmB(H,u,w);return{u,w,x,z,y:y+.86,r:r_}});
  AGTG.forEach(([k,a,d])=>{const D=AGX.desa[k],[X,Z]=rmB(H,D.u+Math.sin(a)*(d+1.6),D.w+Math.cos(a)*(d+1.6)),[X2,Z2]=rmB(H,D.u+Math.sin(a)*(D.r*.72),D.w+Math.cos(a)*(D.r*.72));
@@ -296,7 +296,7 @@ function agBangun2(H,X){const r=wlAcak(1212);
  {const t=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),new THREE.MeshPhongMaterial({color:0xf4efe6,emissive:0x4a4a30,shininess:100}));t.scale.set(1,1.35,1);t.position.y=1.35;const g=new THREE.Group();g.add(t,(s=>(s.position.y=1.4,s))(glowS(0xfff0b0,5,.5)));rkG(H,g,6,-14);H.agTelur=g}
  // Kabut Jelaga di atas Lembah Jelaga sampai cerita tamat
  {const L=[];for(let i=0;i<22;i++){const a=i*2.4,d=4+i*1.3;L.push([-6+Math.sin(a)*d,1+i%4,-182+Math.cos(a)*d,2.4])}H.agAsap=L;rkAsap(H,L,0x24242a,()=>[rmS(H).a<9?1.2:.02,.2]);const k=new THREE.Group();for(let i=0;i<10;i++){const s=glowS(0xff5a1a,3,.8);s.position.set(-6+Math.sin(i*2.1)*14,.6,-182+Math.cos(i*2.1)*14);k.add(s)}rkG(H,k);H.agBaraG=k}
- H.gerak.push((dt,t)=>{const a=rmS(H).a,u=t/1000;aw.forEach(([g,y,j])=>{if(!AGW[j][5])g.position.y=y+1.2*Math.sin(u*.25+j*1.9);g.rotation.y=j*.7+.03*Math.sin(u*.1+j);if(g.userData.terjun)g.userData.terjun.uniforms.uT.value=u%1000;if(g.userData.naga)g.userData.naga.userData.gerak(t,0);if(g.userData.warga)g.userData.warga.forEach(w=>w.userData.gerak&&w.userData.gerak(t,0,0))});
+ H.gerak.push((dt,t)=>{const a=rmS(H).a,u=t/1000;aw.forEach(([g,y,j])=>{if(g.userData.terjun)g.userData.terjun.uniforms.uT.value=u%1000;if(g.userData.naga)g.userData.naga.userData.gerak(t,0);if(g.userData.warga)g.userData.warga.forEach(w=>w.userData.gerak&&w.userData.gerak(t,0,0))});
 ng.forEach(([g])=>g.visible!==false&&g.userData.gerak&&g.userData.gerak(t,0));if(AGX.rukun)AGX.rukun.visible=a>8;H.agTelur.visible=a<=8;H.agBaraG.visible=a<9;
   sw.forEach((g,i)=>{const b=u*.05*(i?-1:1)+i*3,R_=60+20*i,x=Math.sin(b)*R_-40,z=Math.cos(b)*R_+40;const[X_,Z_]=rmB(H,x,z);g.position.set(X_,-.35+.25*Math.sin(u*.7+i),Z_);g.rotation.y=b+(i?-Math.PI/2:Math.PI/2);g.userData.gerak(t,0)});
   fl.forEach((g,i)=>{const b=u*.09*(i?1:-1)+i*2,R_=150+40*i,x=Math.sin(b)*R_,z=Math.cos(b)*R_;const[X_,Z_]=rmB(H,x,z);g.position.set(X_,40+12*Math.sin(u*.3+i),Z_);g.rotation.y=b+(i?Math.PI/2:-Math.PI/2);g.rotation.z=(i?-.25:.25);g.userData.gerak(t,1)})})}
