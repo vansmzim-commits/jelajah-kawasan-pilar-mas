@@ -119,14 +119,14 @@ const AGM_={
   kejar:()=>{const g=new THREE.Group(),n=argSembrani(2),l=rasBuat('arga_layang',{v:0});n.scale.setScalar(.5);l.scale.setScalar(.42);l.position.set(0,1.25,.75);n.add(l);g.add(n);g.userData.gerak=(t)=>{n.userData.gerak(t,1)};return g},
   tunggang:()=>{const k=argSembrani(1);k.scale.setScalar(.5);return k},duduk:[0,1.22,.75],nada:(H,i)=>agCincin([0xfff0b0,0xffd070,0xffffff][i%3]),kam:[11,3.6],
   tick(H,S){S.q&&S.q.userData.gerak&&S.q.userData.gerak(performance.now(),1)},
-  cahaya(H){rkCahaya(0xbfe6f2,0xffffff,0x6a8a7a,.9,0xfff0d8,.95,140,600);sun.position.set(cam.position.x+40,cam.position.y+80,cam.position.z+30)},
+  cahaya(H){rkCahaya(...ARGA.o.cahaya.slice(0,6),140,600);sun.position.set(cam.position.x+40,cam.position.y+80,cam.position.z+30)},
   m:{a:3,b:16,k:170,x:.15,n:'Paman Garang · Penjaga langit',ok:'"... Kamu tidak jatuh. Si Mega juga tidak marah. Itu artinya naga suka padamu."<br>"Turunlah ke laguna. Cari <b>Selam</b> di <b>Kampung Ranu</b>, pulau rumah panggung di barat. Jangan bilang aku yang menyuruh."'}}),
  selancar:rkLari({judul:'Selancar Bahari!',ic:'🫧',sat:'mutiara cahaya',T:45,laju:30,lebar:15,ca:0xbff4ff,info:()=>' · jauhi kayu hanyut',y:(x,z)=>.9*Math.sin(z*.06+x*.04)+.6*Math.sin(z*.13-x*.07),miring:.03,
-  bahan:()=>new THREE.MeshPhongMaterial({map:RKT.salju,color:0x127070,emissive:0x021c1e,shininess:70,specular:0x9adada,transparent:true,opacity:.95}),
+  bahan:()=>algOmbakM(),
   kendara(H){const g=argBahari(2);g.scale.setScalar(.46);g.rotation.y=Math.PI;const G=new THREE.Group();G.add(g);G.userData.gerak=t=>g.userData.gerak(t,1);H.bhr=g;return G},duduk:[0,.66,-.74],
   ambil:()=>agMutiara(),rintang:(H,i)=>agKayu(i),
   tick(H,S,d,dt,t){H.bhr&&H.bhr.userData.gerak(t,1)},
-  cahaya(H){rkCahaya(0xbfe6f2,0xffffff,0x4a7a7a,.9,0xfff0d8,.9,80,300);sun.position.set(cam.position.x+20,cam.position.y+40,cam.position.z+50)},
+  cahaya(H){rkCahaya(...ARGA.o.cahaya.slice(0,6),80,300);sun.position.set(cam.position.x+20,cam.position.y+40,cam.position.z+50)},
   m:{a:5,b:16,k:170,x:.15,n:'Ki Sangga Riak · Pemimpin Ranu',ok:'"Bahari muda mengikuti cahaya mutiaramu pulang! Nini Mutiara bahkan tersenyum. Itu jarang."<br>"Tapi abu terus turun dari <b>Lembah Jelaga</b> di utara. Layang dan Selam sudah berangkat ke sana, dan kudengar Paman Garang juga. Susul mereka!"'}}),
  jelaga:rkMuncul({judul:'Padamkan Kabut Jelaga',cara:'Ketuk bara, puntung, dan gumpalan asap. Jangan ketuk anak naga!',ic:'🔥',sat:'bara',info:'jangan ketuk anak naga',T:45,maks:6,lama:2.2,naik:1.5,pusat:.9,nilai:[1,1,1,-1],peluang:[.32,.24,.24,.2],cb:[0xff7a2a,0xffffff,0x8a8a90,0x2fb6c0],
   titik:[[-7,0,-6],[-3.5,0,-7.4],[0,0,-8],[3.5,0,-7.4],[7,0,-6],[-5.4,0,-2.6],[-1.8,0,-3.8],[1.8,0,-3.8],[5.4,0,-2.6],[-3.4,0,.4],[0,0,-.4],[3.4,0,.4]],pemain:[1,0,4.6],kamera_:[[0,7.4,10.6],[0,1.2,-4]],
@@ -197,18 +197,18 @@ const AGB={
   papanB(K,'TELUK SERIBU MENARA','Rumah bangsa Arga',6,1.5,9,2.2,4,-.6,'#1a4a50','#fff8e0','#ffd070');[7.2,10.8].forEach(x=>{arnTab(K,'rklogam',0x6a4a2a,[[x,0,4+(x-9)*.55,.12],[x,2.9,4+(x-9)*.55,.1]],4,5);K.bulat(x,4+(x-9)*.55,.3)});
   agPerahu(K,-14,10,.5,0)},
  sumpah(K,H,o,X){// batu besar terbelah dua, lingkaran batu duduk
-  [-1,1].forEach(s=>{K.geo('rkbatu',batuG(s>0?1:3).toNonIndexed(),0xc8bca4,s*3,2.6,-5,2.4,3.4,2.6,0,s*.3,s*.14);X.halang(o[0]+s*3,o[1]-5,2.4)});K.geo('sinar',_kbs,0xffe8a0,0,2.6,-5,.15,5,1.8);X.lampu(K,o,0,1,-5,0xfff0b0,0,6);
-  for(let i=0;i<10;i++){const a=i/10*Math.PI*2;K.geo('rkbatu',batuG(i%5).toNonIndexed(),0xc8bca4,Math.sin(a)*12,.3,Math.cos(a)*12,.8,.5,.8,0,i,0)}},
+  [-1,1].forEach(s=>{algBongkah(K,s*3.1,2.4,-5,2.5,3.6,2.7,s>0?1:4,1.1,1);X.halang(o[0]+s*3,o[1]-5,2.4)});K.geo('sinar',_kbs,0xffe8a0,0,2.6,-5,.15,5,1.8);X.lampu(K,o,0,1,-5,0xfff0b0,0,6);
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2;algBongkah(K,Math.sin(a)*12,.18,Math.cos(a)*12,.9,.5,.8,i)}},
  kampung(K,H,o,X){// rumah panggung di tepi pulau menghadap laguna, dermaga, kolam naga
   [[22,24,-2.3],[-28,12,1.2],[-20,-22,2.4],[28,-14,-1.6],[4,32,-3.1],[-34,-8,1.6],[32,8,-1.9]].forEach(([x,z,ar],j)=>agPanggung(K,X,o,x,z,1.05,j,ar));
   for(let i=0;i<10;i++)K.geo('rklogam',_kbs,[0xa8784a,0x986840][i%2],2+i*1.1,.15,-38,1,.15,4.2,0,0,0);arnTab(K,'rklogam',0x5a3a22,[[2,-2,-40,.12],[2,.4,-40,.1]],3,5);agPerahu(K,14,-41,1.57,1);agPerahu(K,-8,-42,1.4,2);[[10,18,-.6],[-14,-2,1.1],[14,-6,2.2]].forEach(([x,z,a],j)=>agIsiDesa(K,x,z,a,j));
   rkPagar(K,H,o,6,16,a=>true,0x8a6a3a,0x6a4a2a,null,.9)},
  lamun(K,H,o,X){// kolam dangkal berpagar bambu, lamun, papan
-  K.geo('rkkristal',new THREE.CircleGeometry(8,36).rotateX(-Math.PI/2).toNonIndexed(),0x6ad8d0,0,.06,0,1,1,1);for(let i=0;i<40;i++){const a=i*2.4,d=1+i*.17;K.geo('daun',DAUNK,0x3a8a5a,Math.sin(a)*d,.15,Math.cos(a)*d,.25,.6,.25)}rkPagar(K,H,o,8.5,24,a=>Math.abs(a-Math.PI)>.4,0x9a8a5a,0x7a6a4a,null,1);
+  algLamun(K,H,o);rkPagar(K,H,o,8.5,24,a=>Math.abs(a-Math.PI)>.4,0x9a8a5a,0x7a6a4a,null,1);
   papanB(K,'TAMAN LAMUN','Kolam anak Bahari',4.6,1.2,0,1.8,11,0,'#1a4a50','#fff8e0','#7ad8d0')},
  gua(K,H,o,X){// mulut gua batu dengan cahaya biru, Batu Bersih
-  arnPutar(K,'rkbatu',0,0,-8,[[12,0],[11,4],[9,8],[5,11],[0,12]],{c:0x8a8270,c1:0xc8bca4,fl:.12,nf:5,n:24,m:10,rata:1});X.halang(o[0],o[1]-8,11);K.geo('sinar',new THREE.CircleGeometry(4,24).toNonIndexed(),0x2a8ac8,0,3,3.4,1,1.2,1);X.lampu(K,o,0,2.6,4.6,0x5ad0ff,0,8);
-  K.geo('rkbatu',batuG(2).toNonIndexed(),0xd8ccb4,8,.6,6,2,1,2);for(let i=0;i<8;i++)K.geo('sinar',vnTs,[0xffd070,0x7ad8d0][i%2],8+Math.sin(i)*1.6,1.6+i%2*.4,6+Math.cos(i)*1.6,.12,.1,.24)},
+  algGua(K);X.halang(o[0],o[1]-8,11);K.geo('sinar',new THREE.CircleGeometry(4,24).toNonIndexed(),0x2a8ac8,0,3,3.4,1,1.2,1);X.lampu(K,o,0,2.6,4.6,0x5ad0ff,0,8);
+  algBongkah(K,8,.6,6,2.1,1,1.9,2);for(let i=0;i<8;i++)K.geo('sinar',vnTs,[0xffd070,0x7ad8d0][i%2],8+Math.sin(i)*1.6,1.6+i%2*.4,6+Math.cos(i)*1.6,.12,.1,.24)},
  air(K,H,o,X){// menara tertinggi dengan air terjun, kolam, gua Mbah Gending
   agMenara(K,0,-10,1.8,7,X);X.halang(o[0],o[1]-10,14);K.geo('rkkristal',new THREE.CircleGeometry(9,36).rotateX(-Math.PI/2).toNonIndexed(),0x7ae0e8,0,.05,4,1,1,1);
   K.geo('rkkristal',_kbs,0xd8f8ff,0,24,-1,4,48,.6);X.lampu(K,o,0,1,0,0xbff4ff,0,7);for(let i=0;i<6;i++)K.geo('sinar',vnTs,0xffffff,Math.sin(i*1.9)*3,.5,1+Math.cos(i*1.9)*2,1.2,.4,1);
@@ -224,7 +224,7 @@ const AGB={
   agMenara(K,-12,-4,1.25,11,X);X.halang(o[0]-12,o[1]-4,8.5);agMenara(K,12,-6,1.2,12,X);X.halang(o[0]+12,o[1]-6,8);for(let i=0;i<5;i++){const y=6+i*5;tor(K,'sinar',0xfff0b0,0,y,-5,1.6,.06)}
   papanB(K,'GERBANG ANGIN','Celah tempat angin terjepit',4.6,1.2,6,2,12,-.4,'#3a3028','#fff8e0','#ffd070')},
  jelaga(K,H,o,X){// hutan terbakar, tanah abu, batu hitam
-  K.geo('rkbatu',new THREE.CircleGeometry(30,40).rotateX(-Math.PI/2).toNonIndexed(),0x2a2624,0,.05,0,1,1,1);for(let i=0;i<14;i++){const a=i*2.3,d=8+i*1.4;arnTab(K,'rklogam',0x1a1614,[[Math.sin(a)*d,0,Math.cos(a)*d,.3],[Math.sin(a)*d+.3,4+i%3,Math.cos(a)*d,.18],[Math.sin(a)*d+.6,7+i%4,Math.cos(a)*d+.2,.05]],8,5);K.bulat(Math.sin(a)*d,Math.cos(a)*d,.4)}
+  for(let i=0;i<14;i++){const a=i*2.3,d=8+i*1.4;arnTab(K,'rklogam',0x1a1614,[[Math.sin(a)*d,0,Math.cos(a)*d,.3],[Math.sin(a)*d+.3,4+i%3,Math.cos(a)*d,.18],[Math.sin(a)*d+.6,7+i%4,Math.cos(a)*d+.2,.05]],8,5);K.bulat(Math.sin(a)*d,Math.cos(a)*d,.4)}
   papanB(K,'LEMBAH JELAGA','Jangan bakar hutan',4.6,1.2,0,2,24,Math.PI,'#2a2420','#fff8e0','#ff7a2a')}};
 
 /* ---------- laut, menara, naga, kabut ---------- */
@@ -242,15 +242,8 @@ const agTerjunM=()=>{const m=new THREE.ShaderMaterial({uniforms:THREE.UniformsUt
  fragmentShader:'#include <fog_pars_fragment>\nuniform float uT;varying vec2 vU;float h(float x){return fract(sin(x*91.7)*4375.5);}\nvoid main(){float c=floor(vU.x*12.),s=.5+.5*sin(vU.y*34.+uT*(5.+3.*h(c))+h(c)*30.),tp=1.-abs(vU.x-.5)*2.;\nfloat a=(.3+.55*s*(.5+.5*h(c+3.)))*smoothstep(0.,.45,vU.y)*smoothstep(0.,.35,tp);gl_FragColor=vec4(mix(vec3(.80,.92,.96),vec3(1.),s),a);\n#include <fog_fragment>\n}'});return m};
 const agKabutT=()=>AGX.kt||(AGX.kt=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.5,'rgba(240,250,255,.55)');g.addColorStop(1,'rgba(240,250,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})());
 function agAwang(r,j,terjun,desa){const G=new THREE.Group(),K=susunA(0,0),h=r*(desa?.95:1.5+.4*Math.sin(j*1.7)),c=[0xd8ccb4,0xc8bca4,0xe0d4bc][j%3],nb=desa?1.5:1,hm=GFX.r||HEMAT;K.bulat=()=>{};
- // badan batu: lancip ke bawah, bergerigi seperti batu kapur
- arnPutar(K,'rkbatu',0,-h,0,[[0,0],[r*.18,h*.12],[r*.3,h*.3],[r*.52,h*.5],[r*.66,h*.62],[r*.84,h*.8],[r*.97,h*.93],[r*1.02,h],[r*.98,h+.4]],{c:gelap(c,.45),c1:c,fl:desa?.055:.14,nf:desa?13:7,pl:desa?1.5:3,n:desa?40:22,m:desa?34:26,ur:desa?6:3,vs:9,rata:1});
- arnPutar(K,'rkbatu',0,.35,0,desa?[[r*.93,-.3],[r*.92,.42],[r*.86,.5],[r*.4,.52],[0,.52]]:[[r*.93,-.3],[r*.9,.4],[r*.66,.9],[r*.3,1.15],[0,1.2]],{c:0x4a8a3a,c1:0x6aa848,fl:.03,nf:9,n:desa?40:22,m:6,rata:1});
- // akar dan sulur gantung
- for(let i=0;i<(desa?18:12);i++){const a=i*2.39+j,d=r*(.55+.4*((i*7)%5)/4),x=Math.sin(a)*d,z=Math.cos(a)*d,y0=-h*(1-d/r)*.9,L=4+((i*5+j)%7)*2.2;
-  arnTab(K,'rklogam',[0x2f5a2a,0x4a6a30,0x3a3020][i%3],[[x,y0+.4,z,.2],[x*1.02,y0-L*.5,z*1.02,.12],[x*1.03+.3,y0-L,z*1.03,.04]],8,5)}
- // pohon, semak, dan kadang menara kecil di atasnya
- for(let i=0;i<(desa?7:7);i++){const a=i*2.1+j,d=r*(desa?.82+.1*(i%2):.15+.6*(i%4)/3);daunA(K,Math.sin(a)*d,1.1+1.4*(i%3),Math.cos(a)*d,(1.8+.9*(i%3))*(desa?1.5:r/18+.4),[0x3f8a3a,0x5aa044,0x2f7a4a][i%3])}
- for(let i=0;i<3;i++){const a=i*2.6+j*.9,d=r*(desa?.7:.55);agKelapa(K,Math.sin(a)*d,Math.cos(a)*d,.8+.2*(i%3),j+i)}
+ // badan batu, rumput, akar, sulur, dan pohon: ..._xb_wl_arga_alam.js
+ algAwang(K,r,h,j,desa,terjun);
  if(desa){// Desa Awang Suku Pawana: rumah rotan berkaki di atas pulau, jalan papan, api unggun, bendera layang
   const X2={halang:()=>{},acak:Math.random,lampu:(K,o,x,y,z,c,s_=.2)=>K.geo('sinar',vnTs,c,x,y,z,s_,s_,s_)},n=desa;
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2+j,d=r*(.32+.18*(i%2));agRotan(K,X2,[0,0],Math.sin(a)*d,Math.cos(a)*d,1.6,i+j,a+Math.PI,1.4)}
@@ -263,9 +256,7 @@ function agAwang(r,j,terjun,desa){const G=new THREE.Group(),K=susunA(0,0),h=r*(d
  if(desa&&j<2){
   for(let i=0;i<(hm?1:2);i++){const w=rasBuat(i%2?'arga_pria':'arga',{v:0});const a=i*1.6+j+.4,d=r*(.2+.08*i);w.position.set(Math.sin(a)*d,.87,Math.cos(a)*d);w.rotation.y=a+Math.PI;G.add(w);(G.userData.warga=G.userData.warga||[]).push(w)}}
  // air terjun dari tepi, jatuh lalu memudar menjadi kabut
- if(terjun){const a=j*1.3+.4,L=terjun,m=agTerjunM(),q=new THREE.Mesh(new THREE.PlaneGeometry(desa?6+r*.12:3+r*.2,L,1,1),m);q.position.set(Math.sin(a)*r*.99,.6-L/2,Math.cos(a)*r*.99);q.rotation.y=a;G.add(q);G.userData.terjun=m;
-  const kb=new THREE.SpriteMaterial({map:agKabutT(),color:0xffffff,transparent:true,opacity:.6,depthWrite:false});for(let i=0;i<4;i++){const sp=new THREE.Sprite(kb);sp.scale.setScalar(7+i*3);sp.position.set(Math.sin(a)*(r+1+i),.6-L*(.82+i*.06),Math.cos(a)*(r+1+i));G.add(sp)}
-  const kol=new THREE.Mesh(new THREE.CircleGeometry(r*.22,20).rotateX(-Math.PI/2),new THREE.MeshPhongMaterial({color:0x3aa8b0,shininess:120,specular:0xffffff}));kol.position.set(Math.sin(a)*r*.62,desa?.9:1.3,Math.cos(a)*r*.62);G.add(kol)}
+ if(terjun)algJatuh(G,r,j,terjun,desa);
  return G}
 // u, w, tinggi, jari-jari, panjang air terjun
 // tangga tali: [pulau, arah, jarak dari pusat]; ujung bawahnya di pulau Kampung Ranu dan Sarang Pawana
