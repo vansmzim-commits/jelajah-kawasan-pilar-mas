@@ -13,15 +13,15 @@ addEventListener('keydown',e=>{if(!PG.film||dlgOpen)return;if(e.code==='Escape'|
 function pgLewati(){if(!PG.film||PG.film.usai)return;SFX.click();PG.t=PG.film.T;PG.film.lewat=1}
 const pgJudul=(a,b,c)=>{const d=pgUI.querySelector('div');if(!b){pgUI.classList.remove('tx');return}d.children[0].textContent=a||'';d.children[1].textContent=b;d.children[2].textContent=c||'';pgUI.classList.add('tx')};
 const pgKam=(p,t,fov,k,dt)=>{if(!k)EBK.position.copy(p);else EBK.position.lerp(p,1-Math.exp(-dt*k));EBK.up.set(0,1,0);EBK.lookAt(t);if(Math.abs(EBK.fov-fov)>.05){EBK.fov=fov;EBK.updateProjectionMatrix()}};
-function pgFilm(s){return Object.assign({film:1,mulai(){PG.film=s;s.usai=0;s.lewat=0;s.st=-1;EB.diam=true;EB.sinemaHud=false;EB.lambat=.04;EB.titik=null;document.body.classList.add('pgf');ebNol();s.awal&&s.awal(s);EB.sinema=dt=>{s.adegan(Math.min(PG.t,s.T),dt,s)}},tick(){return PG.t>=s.T},
- akhir(){s.usai=1;s.beres&&s.beres(s);PG.film=null;EB.sinema=null;EB.diam=false;EB.lambat=1;EB.kmS=0;pgJudul();document.body.classList.remove('pgf')}},{T:s.T})}
+function pgFilm(s){return Object.assign({film:1,mulai(){PG.film=s;s.usai=0;s.lewat=0;s.st=-1;EB.diam=true;EB.sinemaHud=false;EB.lambat=.04;EB.titik=null;document.body.classList.add('pgf');ebNol();if(EBK.near!==4){EBK.near=4;EBK.updateProjectionMatrix()}s.awal&&s.awal(s);EB.sinema=dt=>{s.adegan(Math.min(PG.t,s.T),dt,s)}},tick(){return PG.t>=s.T},
+ akhir(){s.usai=1;s.beres&&s.beres(s);PG.film=null;EB.sinema=null;EB.diam=false;EB.lambat=1;EB.kmS=0;pgJudul();document.body.classList.remove('pgf');if(EB.awak)awKelas()}},{T:s.T})}
 // sekali jalan pada waktu a
 const pgSaat=(s,k,a,t,f)=>{if(t>=a&&!s['_'+k]){s['_'+k]=1;f()}};
 
 /* ---------- film kapal datang: sama untuk semua ras ---------- */
 // S: {p, q, gambar(dt)}; dari = letak portal, arah = haluan, L = setengah panjang kapal, k = skala jarak kamera
 function pgAdeganDatang(s,t,dt,o){const f=_pg[0].set(0,0,1).applyQuaternion(o.q),sm=_pg[1].set(1,0,0).applyQuaternion(o.q),P=o.dari,L=o.L,c=_pg[2],h=_pg[3];pgSaat(s,'p',.15,t,()=>{s.P=pgPortal(P,o.q,o.R,o.c1,o.c2);gemuruh(.25)});
- const u=Math.max(0,Math.min(1,(t-1.5)/(s.T-2))),x=-L*1.16+(o.jauh+L*1.16)*(1-Math.pow(1-u,1.45));o.p.copy(P).addScaledVector(f,x);pgSaat(s,'k',1.7,t,()=>{bunyi('induk',{v:.8});bunyi('nyala',{v:.8,r:.6});ebFx(P.x,P.y,P.z,{t:.8,s:o.R,s1:o.R*3.2,c:0xffffff,c1:o.c1,a:1.2});for(let i=0;i<2;i++)ebFx(P.x+f.x*20,P.y+f.y*20,P.z+f.z*20,{t:1.2+i*.4,s:o.R,s1:o.R*(4+i*1.6),c:0xffffff,c1:o.c1,a:.8,k:1,d:0})});
+ const u=Math.max(0,Math.min(1,(t-1.5)/(s.T-2))),x=-L*1.16+(o.jauh+L*1.16)*(1-Math.pow(1-u,1.45));o.p.copy(P).addScaledVector(f,x);pgSaat(s,'k',1.7,t,()=>{bunyi('induk',{v:.8});bunyi('nyala',{v:.8,r:.6});const d=o.R*.75;/* di depan cakram, supaya kilaunya tidak terpotong */ebFx(P.x+f.x*d,P.y+f.y*d,P.z+f.z*d,{t:.8,s:o.R*.8,s1:o.R*1.7,c:0xffffff,c1:o.c1,a:.9});for(let i=0;i<2;i++)ebFx(P.x+f.x*d,P.y+f.y*d,P.z+f.z*d,{t:1.2+i*.4,s:o.R,s1:o.R*(4+i*1.6),c:0xffffff,c1:o.c1,a:.8,k:1,d:0})});
  pgSaat(s,'j',2.4,t,()=>pgJudul(o.a,o.b,o.d));if(x>L*1.25&&t>s.T-2.6)pgPortalTutup(s.P);if(t>s.T-1)pgJudul();ebLampu(c.copy(P).addScaledVector(f,30),o.c1,o.R*1.6,.05);
  // potongan 1 di depan portal, potongan 2 mengikuti dari buritan ke arah yang dijaga
  const sd=o.sisi||1,b=s.T*.58;if(t<b){const e=pgLembut(t/b);c.copy(P).addScaledVector(f,L*(4.5-e*1.35)).addScaledVector(sm,sd*L*(1.12+e*.12));c.y+=L*(.4-e*.28);h.copy(P).addScaledVector(f,Math.max(0,x)*.55);pgKam(c,h,44)}

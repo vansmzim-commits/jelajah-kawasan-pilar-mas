@@ -173,7 +173,7 @@ function gxPestaTick(d){const D=gxData();if(!GLX.U||GLX.sandar)return;if(!GLX.ps
  if(GLX.pesta<=0){GLX.pesta=0;GLX.pstM=0;D.pesta=1;D.gelar=1;addKoin(1000,true);gainXP(1200,true);rsave(true);hudR();SFX.win();say('🎉 Pesta Perdamaian Utopia','Semua bangsa (Manusia Bumi, Lumora, Kroma, Sayapura, dan Nox Fajar) bersatu di Utopia berkat Nusantara.<br>Hadiah: <b>🪙 1000</b> dan <b>1200 XP</b>.<br><br>🎖️ Gelar baru: <b>Duta Utopia</b>!',[{t:'Hore! 🎉',p:1}])}}
 
 /* ---------- layar: label, tombol, persediaan ---------- */
-function gxLabelGambar(){if(EB.sinema&&!EB.sinemaHud)return;const g=EBCX,W=innerWidth,H=innerHeight,D=gxData();g.save();g.font='900 11.5px Nunito,sans-serif';g.textAlign='center';
+function gxLabelGambar(){if(EB.sinema&&!EB.sinemaHud||EB.polos)return;const g=EBCX,W=innerWidth,H=innerHeight,D=gxData();g.save();g.font='900 11.5px Nunito,sans-serif';g.textAlign='center';
  const tulis=(v,t,c,dy=0)=>{_gx1.copy(v).applyMatrix4(EBK.matrixWorldInverse);if(_gx1.z>-1)return;_gx2.copy(v).project(EBK);const x=(_gx2.x*.5+.5)*W,y=(-_gx2.y*.5+.5)*H+dy;if(x<-40||x>W+40||y<-20||y>H+20)return;g.fillStyle='rgba(8,20,44,.6)';const w=g.measureText(t).width+12;g.fillRect(x-w/2,y-9,w,17);g.fillStyle=c;g.fillText(t,x,y+4)};
  if(GLX.U)tulis(GLX.U.position,'🏛️ UTOPIA · '+gxKm(GLX.U.position.distanceTo(EB.p)),'#ffd88a',-40);
  GLX.pl.forEach(p=>{const o=p.userData.o;if(o.nm&&o.fk)tulis(p.position,(D.pindai[o.id]?'✅ ':'📡 ')+izNama(o)+' · '+gxKm(Math.max(0,p.position.distanceTo(EB.p)-o.r)),D.pindai[o.id]?'#b8f0c8':'#9fdcff')});

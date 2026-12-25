@@ -10,13 +10,13 @@
 const EBW={L:[],siap:false,diam:0,kabar:0};
 function ebWiraBuat(){if(EBW.siap)return;EBW.siap=true;WIK.forEach((K,i)=>{const bentuk=j=>{const f=K.F.findIndex(q=>q.j===j);if(f<0)return null;try{const m=K.F[f].buat(),g=new THREE.Group();m.g.scale.setScalar(K.F[f].s);g.add(m.g);if(j==='robot'&&typeof wrDiri==='function')try{wrDiri(m)}catch(e){}g.traverse(q=>{if(q.isMesh){q.castShadow=false;q.receiveShadow=false}});if(m.r&&m.r.sj)m.r.sj.visible=false;g.visible=false;EBS.add(g);return{g,m,y:j==='robot'?-14*(K.u||1):0}}catch(e){console.warn('ebWira',K.id,e);return null}};
   const P=bentuk('pesawat'),Rb=bentuk('robot');if(!P)return;const c=ebPijar(K.ph||0x38b0ff);c.scale.setScalar(26*(K.u||1));c.position.z=-11*(K.u||1);P.g.add(c);
-  EBW.L.push({K,i,P,Rb,p:new THREE.Vector3(),q:new THREE.Quaternion(),st:'parkir',md:0,e:null,cd:Math.random(),rcd:3+Math.random()*3,t:0,v:0,ofs:new THREE.Vector3(serak(1),serak(.4),serak(1)).normalize(),dek:K.dek})})}
+  EBW.L.push({K,i,P,Rb,c,p:new THREE.Vector3(),q:new THREE.Quaternion(),st:'parkir',md:0,e:null,cd:Math.random(),rcd:3+Math.random()*3,t:0,v:0,ofs:new THREE.Vector3(serak(1),serak(.4),serak(1)).normalize(),dek:K.dek})})}
 const ebWiraLuncur=()=>EB.M.some(e=>!e.mati&&e.j!=='puing');
 function ebWiraTick(dt){if(!EB.on)return;const ada=ebWiraLuncur()&&!EB.diam;if(ada&&!EBW.siap)ebWiraBuat();
  if(ada&&EBW.L.some(w=>w.st==='parkir')&&(EBW.kabar-=dt)<=0){EBW.kabar=30;ebPesan('arunika','🛩️ <b>Skuadron robot pesawat</b> lepas landas! ORION, VANGUARD, RAJAWALI, dan SATRIA ikut bertempur.',3.5)}
  if(!ada)EBW.diam+=dt;else EBW.diam=0;
- EBW.L.forEach((w,n)=>{w.t+=dt;const deck=()=>ebDunia(w.dek[0],KIB.dk+3,w.dek[1],_eb1);
-  if(w.st==='parkir'){if(ada&&w.t>n*.7){w.st='luncur';w.t=0;w.p.copy(deck());w.q.copy(EB.q);w.v=EB.v;ebFx(w.p.x,w.p.y,w.p.z,{t:.4,s:30,s1:10,c:0xffffff,c1:w.K.ph,a:1})}else{w.P.g.visible=false;if(w.Rb)w.Rb.g.visible=false;return}}
+ EBW.L.forEach((w,n)=>{if(w.st==='pemain')return;/* dikemudikan pemain: galaksi_c.js */w.t+=dt;const deck=()=>ebDunia(w.dek[0],KIB.dk+3,w.dek[1],_eb1);
+  if(w.st==='parkir'){if(ada&&w.t>n*.7&&!(w.ist>EB.t)){w.st='luncur';if(w.c)w.c.visible=true;w.t=0;w.p.copy(deck());w.q.copy(EB.q);w.v=EB.v;ebFx(w.p.x,w.p.y,w.p.z,{t:.4,s:30,s1:10,c:0xffffff,c1:w.K.ph,a:1})}else{ebWiraPajang(w);return}}
   if(w.st==='luncur'){w.v=Math.min(260,w.v+dt*160);_eb2.set(0,.18,1).applyQuaternion(EB.q).normalize();_ebo.position.copy(w.p);_ebo.lookAt(_eb3.copy(w.p).add(_eb2));w.q.rotateTowards(_ebo.quaternion,dt*2);w.p.addScaledVector(_eb2.set(0,0,1).applyQuaternion(w.q),w.v*dt);if(w.t>2.2){w.st='tempur';w.t=0}}
   else if(w.st==='tempur'){if(EBW.diam>4){w.st='pulang';w.t=0}
    if(!w.e||w.e.mati||(w.tc=(w.tc||0)-dt)<=0){w.tc=1.2;let b=null,bs=1e18;for(const e of EB.M){if(e.mati||e.j==='puing'||e.kubah&&e.kubah.visible&&e.J.bos)continue;let d=e.p.distanceToSquared(w.p)*(e.j==='torpedo'?.3:1)*(e.p.distanceToSquared(EB.p)<1e6?.6:1);if(d<bs){bs=d;b=e}}w.e=b}

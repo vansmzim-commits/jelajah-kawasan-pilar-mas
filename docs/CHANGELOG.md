@@ -1,5 +1,21 @@
 # Riwayat versi
 
+## v2.98.0 (25 Desember 2026)
+
+- **⚔️ Pertempuran Galaksi**, tujuan baru di Meja Rute (butuh Lencana Astronot, sama seperti Ekspedisi Bintang). Nox menyerang benteng atau planet, dan kapal induk ras berdatangan lewat portal untuk mempertahankannya. Isinya dua gelombang, senjata andalan, lalu Benteng Induk Nox.
+- Medannya berpindah setiap kali menang dan setiap 20 menit: Benteng Purnama di orbit Bulan, Planet Mars, Benteng Cincin di Saturnus, Lumora, Benteng Kencana di Sabuk Kromaris, Europa, Benteng Nirwana, dan Proxima.
+- **Nusantara** (Bumi) memakai Meriam Inti Bumi. **Sabit Perak** (Luna Raya) memakai **Tombak Purnama**, bulan perak kecil yang meledak seperti bulan purnama, dan ikut menembak saat tombol INTI ditekan.
+- **Regu RAKSA** dari hanggar Bulan dibawa Sabit Perak: Gatotkaca (Sinar Dada), Garuda (Meriam Rel), Naga (Nafas Naga), Macan (Cakar Laser), dan Elang (Laser Runduk). Robot ORION dan kawan-kawan tetap berangkat dari Nusantara.
+- Autopilot, geladak, dan robot yang dikemudikan sendiri juga bisa dipakai di sini. Adegan bisa dilewati, dan kalau kalah gelombangnya bisa diulang dari titik aman.
+- Perbaikan: warna asteroid di Ekspedisi dan Jelajah Galaksi (hanya asteroid pertama yang mendapat warna yang benar).
+
+## v2.97.0 (25 Desember 2026)
+
+- **🤖 Autopilot kapal Nusantara** di Ekspedisi Bintang dan Jelajah Galaksi. Saat perjalanan: terbang ke tujuan, meluncur sendiri, menghindari planet dan asteroid, lalu berkeliling memindai planet kalau tidak ada tujuan. Saat perang: memilih sasaran, menembak, meluncurkan rudal, menyalakan perisai, dan menembakkan Meriam Inti Bumi. Tuas yang digerakkan pemain mengambil alih sebentar.
+- **🚶 Turun dari kemudi**: berjalan di geladak Nusantara di antariksa, melihat ke segala arah (sampai tegak lurus ke atas), menonton pertempuran dari geladak, pandangan mata (🎥), dan layar polos tanpa tulisan (👁️). Autopilot memegang kapal selama itu.
+- **🦾 Robot di antariksa**: ORION, VANGUARD, RAJAWALI, dan SATRIA bisa dikemudikan sendiri. Tembakan, enam rudal, pedang, perisai, jurus sinar, melesat, dan ubah wujud pesawat atau robot. Musuh ikut menembaki robot; zirah habis berarti robot pulang untuk diperbaiki 20 detik. Robot juga punya mode otomatis.
+- Tombol papan ketik: O autopilot, J geladak atau kemudi, B robot, T ubah wujud, V pedang, H layar polos.
+
 ## v2.96.1 (25 Desember 2026)
 
 - Perbaikan: Sabit Perak tidak muncul di langit Bulan kalau pemain sudah bertemu monster Kaleng di Bumi, karena keduanya memakai nama simpanan bentuk yang sama.
