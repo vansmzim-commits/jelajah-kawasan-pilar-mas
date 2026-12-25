@@ -6,8 +6,9 @@
      bahan makhluk         semua bahan kulit() (e_model.js) milik warga dan naga: cahaya dihitung linear dengan pantulan GGX, tembus cahaya
                            pada kulit dan sirip, serat pada kain, serta pantulan langit. Jenis tiap bagian ada di atribut aU.x (AUJ), dihitung
                            aulPilah() dari kepingan modelnya: mata, tanduk, emas, rambut, bulu, kain, dan seterusnya
-     AUD                   lampu bayangan kedua yang rapat di sekitar pemain (28 m, 1,4 cm per titik), bayangannya makin lembut makin jauh
+     AUD                   lampu bayangan kedua yang rapat di sekitar pemain (28 m, 1,4 cm per titik); bayangannya makin lembut makin jauh dari bendanya
      aulGambar             pemrosesan akhir: penghalus tepi 4x, bayangan sudut (AO), pendar cahaya di atas 1, lalu pewarnaan
+     aulTick               memeriksa shader yang ditolak kartu grafis: kembali ke Tinggi daripada makhluknya tidak tergambar
      aulJaga               kalau tersendat: ketajaman turun dua tingkat, lalu kembali ke mode Tinggi dan memberi tahu pemain
    ===================================================================== */
 const AUL={on:false,rusak:!R.capabilities.isWebGL2,q:0,B:new Map(),L:new Set(),t:0,ukT:0,ukN:0,ukL:0,
@@ -71,10 +72,14 @@ const AUG={
  bayang:`#ifdef USE_SHADOWMAP
  #if NUM_DIR_LIGHT_SHADOWS > 1
  vec2 auV(float i,float n,float q){float r=sqrt((i+.5)/n),a=i*2.39996+q;return vec2(cos(a),sin(a))*r;}
+ float auS(float z,vec2 u){return step(z,unpackRGBAToDepth(texture2D(directionalShadowMap[1],u)));}
  float auDekat(vec3 p){float q=6.2832*fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),b=0.,n=0.;p.z-=.00012;
-  for(int i=0;i<6;i++){float d=unpackRGBAToDepth(texture2D(directionalShadowMap[1],p.xy+auV(float(i),6.,q)*.0065));if(d<p.z){b+=d;n+=1.;}}
-  if(n<.5)return 1.;float w=clamp((p.z-b/n)*.30,.00075,.0085),s=0.;
-  for(int i=0;i<14;i++)s+=step(p.z,unpackRGBAToDepth(texture2D(directionalShadowMap[1],p.xy+auV(float(i),14.,q)*w)));return s/14.;}
+  for(int i=0;i<6;i++){float d=unpackRGBAToDepth(texture2D(directionalShadowMap[1],p.xy+auV(float(i),6.,q)*.0045));if(d<p.z){b+=d;n+=1.;}}
+  if(n<.5)return 1.;float w=clamp((p.z-b/n)*.20,.0007,.0060),s=0.,k=0.;
+  for(int i=0;i<20;i++){float a=1.25-(float(i)+.5)/20.;s+=a*auS(p.z,p.xy+auV(float(i),20.,q)*w);k+=a;}
+  // tepi yang rapat dihaluskan dengan membaurkan empat titik terdekat, supaya tidak berbintik
+  vec2 g=p.xy*2048.-.5,f=fract(g),o=(floor(g)+.5)/2048.;float e=1./2048.,h=mix(mix(auS(p.z,o),auS(p.z,o+vec2(e,0.)),f.x),mix(auS(p.z,o+vec2(0.,e)),auS(p.z,o+vec2(e)),f.x),f.y);
+  return mix(s/k,h,.55*(1.-smoothstep(.0012,.004,w))+.12);}
  #endif
  #endif
  float auBayang(){float s=1.;
@@ -156,8 +161,8 @@ const AUF=`#ifdef DOUBLE_SIDED
  // cahaya langit dan pantulannya
  vec3 ir=auLangit(T,1.)*mix(.62,1.,smoothstep(-1.,.8,TG.y));float ao=mix(.62,1.,kt);ir=mix(vec3(dot(ir,vec3(.3,.5,.2))),ir,.62);c+=dif*ir*ao*.74;c+=dif*sc*vec3(.050,.055,.032)*max(0.,-T.y+.35)*ao;
  vec3 Rf=inverseTransformDirection(reflect(-V,N),viewMatrix);float hz=clamp(1.+dot(reflect(-V,N),aN0)*1.6,0.,1.);
- vec3 en=auLangit(Rf,a2>.42?1.:rn)*hz*hz;c+=en*auE(F0,rn,nv)*so*mix(.55,1.25,vA.y)*mix(.45,1.,bn);
- if(sr>0.){vec3 q=.5+.5*cos(6.2832*(vec3(.0,.33,.60)+nv*1.1+.25));c+=q*vec3(.03,.075,.095)*sr*(.4+ls*2.2)*(1.-nv*.6);}
+ vec3 en=auLangit(Rf,a2>.42?1.:rn)*hz*hz;c+=en*auE(F0,rn,nv)*so*(jn==11.?.35:1.)*mix(.55,1.25,vA.y)*mix(.45,1.,bn);
+ if(sr>0.){vec3 q=.5+.5*cos(6.2832*(vec3(.0,.33,.60)+nv*1.1+.25));c+=q*vec3(.008,.050,.062)*sr*(.4+ls*2.0)*(1.-nv*.6);}
  if(vB.w>.01){float f=.04+.96*pow(1.-nv,5.);vec3 E=auLangit(inverseTransformDirection(reflect(-V,aN0),viewMatrix),.05);c=c*(1.-f*vB.w*.7)+E*f*vB.w*.8*mix(.5,1.,bn);c+=vec3(1.)*min(auD(max(dot(aN0,H),0.),.012),jn==8.?26.:9.)*.045*sc*step(0.,ng)*bn*vB.w;}
  #if NUM_POINT_LIGHTS > 0
  for(int i=0;i<NUM_POINT_LIGHTS;i++){vec3 q=pointLights[i].position+vViewPosition;float d=length(q);c+=dif*auL(pointLights[i].color)*max(0.,dot(N,q/d))*pow(clamp(1.-d/max(pointLights[i].distance,.01),0.,1.),2.)*2.;}
@@ -199,7 +204,7 @@ function aulBenda(m,k,o){aulBungkus(m,'benda-'+k,s=>{s.vertexShader='varying vec
  g*=${o.tb}*(1.-smoothstep(12.,60.,jd)*.8);g-=nW*dot(g,nW);vec3 T=normalize(nW-g),N=normalize((viewMatrix*vec4(T,0.)).xyz),V=normalize(vViewPosition),L=directionalLights[0].direction,H=normalize(L+V);
  vec3 al=auL(diffuseColor.rgb)*(.62+.55*kt)*(.72+.56*rg);al=mix(al,vec3(dot(al,vec3(.35,.5,.15))),.18);float bs=smoothstep(.5,.85,texture2D(uN,vPw.xz*.043+vPw.y*.09).a);al*=mix(vec3(1.),vec3(.70,.72,.66),bs*.6);
  float rn=clamp(${o.r}+.2*(rg-.5),.2,1.),a2=rn*rn,nl=dot(N,L),nv=clamp(abs(dot(N,V)),.02,1.),bn=auBayang(),ng=dot(nW,(vec4(L,0.)*viewMatrix).xyz),ls=clamp(nl,0.,1.)*bn*smoothstep(-.02,.1,ng);vec3 sc=auL(directionalLights[0].color)*2.05,F0=vec3(.032);
- vec3 c=al*sc*ls+min(auD(max(dot(N,H),0.),a2)*auG(clamp(nl,0.,1.),nv,a2),3.)*F0*sc*ls*kt;float ao=mix(.6,1.,kt);c+=al*auLangit(T,1.)*mix(.62,1.,smoothstep(-1.,.8,nW.y))*ao*.95+al*sc*vec3(.060,.056,.034)*max(0.,.35-T.y);
+ vec3 c=al*sc*ls+min(auD(max(dot(N,H),0.),a2)*auG(clamp(nl,0.,1.),nv,a2),3.)*F0*sc*ls*kt;float ao=mix(.6,1.,kt);vec3 ir=auLangit(T,1.);ir=mix(vec3(dot(ir,vec3(.3,.5,.2))),ir,.5);c+=al*ir*mix(.62,1.,smoothstep(-1.,.8,nW.y))*ao*.90+al*sc*vec3(.060,.056,.034)*max(0.,.35-T.y);
  c+=auLangit(inverseTransformDirection(reflect(-V,N),viewMatrix),max(rn,.45))*auE(F0,rn,nv)*kt*.7;
  gl_FragColor=vec4(auAkhir(c),diffuseColor.a);`+f.slice(b+e.length);s.fragmentShader=f})}
 function aulAlamPasang(){const T=tataM;T.agbatu&&aulAlam(T.agbatu,'batu',[.085,.33,2.4,1.35]);T.agtanah&&aulAlam(T.agtanah,'tanah',[.11,.47,1.3,1.7]);T.agdaun&&aulAlam(T.agdaun,'daun');ALG.rm&&aulAlam(ALG.rm.material,'rumput');
@@ -239,7 +244,7 @@ function aulPasca(){if(AUP.s)return;AUP.s=new THREE.Scene();AUP.k=new THREE.Orth
  AUP.f=M(`uniform sampler2D x,a,b,d;uniform vec2 p;uniform float uAo,uPe;${jr}void main(){vec3 c=texture2D(x,q).rgb;vec3 n=min(texture2D(x,q+vec2(p.x,0.)).rgb,1.2)+min(texture2D(x,q-vec2(p.x,0.)).rgb,1.2)+min(texture2D(x,q+vec2(0.,p.y)).rgb,1.2)+min(texture2D(x,q-vec2(0.,p.y)).rgb,1.2);vec3 tj=(min(c,1.2)-n*.25)*.32;c+=clamp(tj,-.045,.045);
   c=max(c,vec3(0.));float l0=dot(c,vec3(.3,.55,.15));float o=mix(1.,texture2D(a,q).r,uAo);o=mix(o,1.,smoothstep(.75,1.15,l0)*.6);c*=mix(vec3(pow(o,.62)),vec3(1.),0.)*mix(vec3(1.),vec3(1.02,1.,.97),1.-o);
   c+=texture2D(b,q).rgb*uPe;c=mix(c,.80+.22*(1.-exp(-(c-.80)/.22)),step(vec3(.80),c));
-  c*=1.05;vec3 s=c*c*(3.-2.*c);c=mix(c,s,.16);float l=dot(c,vec3(.3,.59,.11)),st=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));c=mix(vec3(l),c,1.+.20*(1.-smoothstep(.15,.75,st)));
+  c*=1.05;vec3 s=c*c*(3.-2.*c);c=mix(c,s,.16);float l=dot(c,vec3(.3,.59,.11)),st=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));c=mix(vec3(l),c,1.+.13*(1.-smoothstep(.15,.75,st)));
   c+=mix(vec3(-.010,-.001,.014),vec3(.012,.004,-.012),smoothstep(.15,.75,l))*(1.-abs(l-.45));vec2 e=q-.5;c*=1.-.32*dot(e,e);
   c+=(fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.;gl_FragColor=vec4(clamp(c,0.,1.),1.);}`,{x:v(null),a:v(null),b:v(null),d:v(null),p:V2(),uAo:v(1),uPe:v(.85),uA:v(.1),uB_:v(1000)})}
 function aulTarget(w,h){if(AUP.w===w&&AUP.h===h&&AUP.lv===AUL.q)return;aulBuang();AUP.w=w;AUP.h=h;AUP.lv=AUL.q;const hf=R.extensions.has('EXT_color_buffer_float')||R.extensions.has('EXT_color_buffer_half_float'),ty=AUL.t8||!hf?THREE.UnsignedByteType:THREE.HalfFloatType,o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,type:ty,stencilBuffer:false};AUP.b0.uniforms.uAm.value=ty===THREE.HalfFloatType?1.06:.97;
