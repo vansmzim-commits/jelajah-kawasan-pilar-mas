@@ -68,9 +68,9 @@ function mulaiLangkah(i){RS.al={i,p:0,b:KISAH[i]&&KISAH[i].t==='stat'?nilaiS(KIS
 {const ARAH0=!RS.al||typeof RS.al.i!=='number';if(ARAH0){let i=0;if(RS.v24===2&&RS.met){i=KISAH.findIndex(s=>s.lv>RS.lv&&s.bab<10);if(i<0)i=menangK('ragabara')?KISAH.findIndex(s=>s.bab===10):KISAH.findIndex(s=>s.v==='ragabara')}
  RS.al={i,p:0,b:KISAH[i]&&KISAH[i].t==='stat'?nilaiS(KISAH[i].v):0}}}
 function kisahEv(t,v){const s=kisahKini();if(!s||s.t!==t||((t==='bunuh'||t==='bln')&&s.v!==v))return;RS.al.p++;if(RS.al.p<s.g)rtoast(`📜 ${RS.al.p}/${s.g}`,s.n)}
-let stBusy=false,kisahBuka=-1;
+let stBusy=false,kisahBuka=-1,kisahU=null;
 function storyCheck(){if(stBusy)return;stBusy=true;try{let s,n=0;while((s=kisahKini())&&kemajuan(s)>=s.g){const h=hadiahK(s),i=RS.al.i;mulaiLangkah(i+1);gainXP(h.xp,true);addKoin(h.k,true);if(s.besar===4){RS.pot.besar+=2;if(s.lv>=27)RS.batu+=6}if(s.sup)RS.pot.super+=s.sup;
-  if(s.u&&!n++)POPS.push(function f(){if(EB.on)return POPS.push(f);say(s.u[0],s.u[1],[{t:s.u[2],p:1}])});
+  const u=s.u;if(u&&!n++){kisahU=u;POPS.push(function f(){if(kisahU!==u)return;if(EB.on)return POPS.push(f);say(u[0],u[1],[{t:u[2],p:1}])})}/* menunggu pemain pulang dari antariksa; hanya ucapan terbaru yang tampil */
   SFX.win();rtoast('✅ Misi selesai!',s.n+' · '+hadiahT(s));const q=KISAH[i+1];if(!q)rtoast('🏆 Semua bab tamat!','Kamu Pelindung Dua Dunia');else if(q.bab===s.bab)rtoast('📜 Misi berikutnya',q.n)}
  }finally{stBusy=false}rsave();hudR()}
 const kisahCek=storyCheck;
