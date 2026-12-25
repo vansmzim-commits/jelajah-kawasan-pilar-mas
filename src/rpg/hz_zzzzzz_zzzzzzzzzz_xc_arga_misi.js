@@ -206,7 +206,7 @@ amWarga('siput',(H,s)=>s.p===0?['"Kamu pernah naik naga, kan? Aku ingin sekali, 
 /* ---------- daftar misi ---------- */
 const amOrg=k=>()=>{const q=ARGA.org[k];return[q.x-ARGA.c[0],q.z-ARGA.c[1]]};
 const amDekatP=(L,s)=>{const p=pl.position;let b=null,d=1e9;L.forEach((P,i)=>{if(amS()[s][i])return;const e=Math.hypot(P.x-p.x,P.z-p.z);if(e<d){d=e;b=[P.u,P.w]}});return b};
-const AMNEST=[-4,182],AMKRJ=[AGI[9][0]+9,AGI[9][1]+30];
+const AMNEST=[-3,185],AMKRJ=[AGI[9][0]+9,AGI[9][1]+30];
 const AMI=[
  {k:'rukun',n:'Rawat Si Rukun',ic:'🐣',di:'Panggung Tiba',d:'Beri makan, ajari siulan, dan temani sampai cukup besar untuk ditunggangi.',st:()=>`Tumbuh ${Math.min(RKTU[1],amS().r[0])} dari ${RKTU[1]}`,hud:()=>{const s=amS();return amAraN()&&s.r[1]+s.r[2]<1?'Petik buah ara untuk Si Rukun':'Rawat Si Rukun di sarangnya'},at:()=>{const s=amS();if(s.r[1]+s.r[2]<1){const a=amAraDekat();if(a)return a}return AMNEST}},
  {k:'balap',n:'Balap Gerbang Angin Mingguan',ic:'🌬️',di:'Paman Garang, Gerbang Angin',d:'Kalahkan Paman Garang atau Layang. Lintasannya berganti setiap minggu.',st:()=>'Terbaik '+amWaktu(amS().b[2]),hud:()=>'Balap mingguan: temui Paman Garang',at:amOrg('garang')},
