@@ -8,9 +8,9 @@
    Menara batu diletakkan acak saat wilayah dibangun, jadi letaknya dicatat (AGN.menara) dan lintasan digeser menghindarinya.
    ===================================================================== */
 const AGN={menara:[],udara:[],air:[],v:new THREE.Vector3(),w:new THREE.Vector3(),q:new THREE.Quaternion(),e:new THREE.Euler(0,0,0,'YXZ')};
-{const f=agMenara;agMenara=function(K,x,z,s,j,...X){if(K.dunia&&(K.x||K.z)){const[a,b]=K.dunia(x,z);AGN.menara.push([a,b,(5+2*Math.sin(j*1.3))*s,(26+18*Math.sin(j*2.7+1))*s])}return f(K,x,z,s,j,...X)}}
+{const f=agMenara;agMenara=function(K,x,z,s,j,...X){if(K.dunia&&(K.x||K.z)){const[a,b]=K.dunia(x,z);AGN.menara.push([a,b,j===9&&s===1.3?8.6:(5+2*Math.sin(j*1.3))*s,(26+18*Math.sin(j*2.7+1))*s])}return f(K,x,z,s,j,...X)}}
 // pohon kelapa: menghalangi hanya di ketinggian rendah
-{const f=agKelapa;agKelapa=function(K,x,z,s,j){if(K.dunia&&(K.x||K.z)){const a=j*1.9,[X,Z]=K.dunia(x+Math.sin(a)*1.6*s,z+Math.cos(a)*1.6*s);AGN.menara.push([X,Z,-2.6,8*s-4])}return f(K,x,z,s,j)}}
+{const f=agKelapa;agKelapa=function(K,x,z,s,j,...X){if(!X.length&&K.dunia&&(K.x||K.z)){const a=j*1.9,[X,Z]=K.dunia(x+Math.sin(a)*1.6*s,z+Math.cos(a)*1.6*s);AGN.menara.push([X,Z,-2.6,8*s-4])}return f(K,x,z,s,j,...X)}}
 // lintasan halus lewat titik-titik [u,w,y,laju], dipecah tiap 1/5 detik, digeser dari menara, lalu dihaluskan lagi. tetap(i) = jangan digeser
 function agLintas(H,T,{tutup=false,sela=7.5,air=false,diam=0}={}){const n=T.length,m=tutup?n:n-1,D=[],P=i=>T[tutup?(i%n+n)%n:Math.max(0,Math.min(n-1,i))],L=[];let N=0;
  for(let i=0;i<m;i++){const a=P(i),b=P(i+1),l=Math.hypot(b[0]-a[0],b[1]-a[1],(b[2]-a[2])*1.2);L.push(b[4]||2*l/((a[3]||.01)+(b[3]||.01)))}
@@ -42,7 +42,8 @@ function agUdara(H,G){const L={};for(const k in AGU)L[k]=agLintas(H,AGU[k],{tutu
 
 /* ---------- Bahari di laguna ---------- */
 // cipratan air: cincin buih yang melebar dan butir air yang terlempar. Satu kumpulan dipakai berulang, tersembunyi saat diam
-function agByur(H){const G=new THREE.Group(),n=argHemat()?7:16,cincin=new THREE.Mesh(gget('agbyr',()=>new THREE.RingGeometry(.72,1,36).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false})),B_=[];cincin.position.y=.12;G.add(cincin);
+const agBuihT=()=>gget('agbuih',()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),r=wlAcak(77);for(let i=0;i<900;i++){const a=r()*6.283,k=r(),d=116-(k*k)*62*(.55+.45*Math.sin(a*5+1.3)*Math.sin(a*3)),s=1.2+r()*r()*6.5,g=(.10+.32*r())*(1-k*.55);x.fillStyle=`rgba(255,255,255,${g})`;x.beginPath();x.arc(128+Math.sin(a)*d,128+Math.cos(a)*d,s,0,7);x.fill()}return new THREE.CanvasTexture(c)});
+function agByur(H){const G=new THREE.Group(),n=argHemat()?7:16,cincin=new THREE.Mesh(gget('agbyr',()=>new THREE.PlaneGeometry(2.2,2.2).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({map:agBuihT(),color:0xffffff,transparent:true,opacity:0,depthWrite:false})),B_=[];cincin.position.y=.12;G.add(cincin);
  const m=new THREE.SpriteMaterial({map:agKabutT(),color:0xffffff,transparent:true,opacity:0,depthWrite:false});for(let i=0;i<n;i++){const s=new THREE.Sprite(m);G.add(s);B_.push({s,v:new THREE.Vector3()})}G.visible=false;rkG(H,G);let t=9,k=1;
  return{mulai(p,q){G.position.set(p.x,-.5,p.z);G.visible=true;t=0;k=q;B_.forEach((b,i)=>{const a=i/n*6.283+Math.random()*.5,v=(1.4+Math.random()*2.4)*q;b.s.position.set(Math.sin(a)*.8,.2,Math.cos(a)*.8);b.v.set(Math.sin(a)*v,(3.6+Math.random()*4)*q,Math.cos(a)*v);b.z=.5+Math.random()*.9})},
   tick(dt){if(!G.visible)return;t+=dt;if(t>1.7){G.visible=false;return}const u=t/1.7;cincin.scale.setScalar((1.4+6.5*(1-(1-u)*(1-u)))*k);cincin.material.opacity=.7*(1-u)*(1-u);m.opacity=.85*(1-argS(.35,.95,u));for(const b of B_){b.v.y-=9.5*dt;b.s.position.addScaledVector(b.v,dt);b.s.scale.setScalar(b.z*k*(.7+1.6*u));b.s.visible=b.s.position.y>-.2}}}}
