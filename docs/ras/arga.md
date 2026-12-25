@@ -94,19 +94,21 @@ Aturan repo: tiap bangsa dikenali dari bentuk badannya, bukan hanya warnanya. Ar
 
 - **Tinggi dan ramping, sekitar 2,9 m**, jauh lebih tinggi dari manusia (pemain dan warga Pilar Mas hanya setinggi pinggang sampai dada mereka). Ini pilihan Irpan, mengikuti kesan poster film yang ia suka.
 - **Proporsi panjang**: leher jenjang, bahu sempit, pinggang kecil, lengan dan kaki panjang dengan jari panjang. Gerakannya ringan dan lentur seperti penari.
-- Tegak seperti manusia dan **tidak berekor**. Ukuran dan proporsi ini **sama untuk Suku Pawana dan Suku Ranu**.
+- **Kulit hijau zamrud** (pilihan Irpan, 25 Desember 2026), sama untuk kedua suku, dengan bayangan lebih gelap di punggung.
+- Tegak seperti manusia, dengan **ekor naga bersisik**: tebal di pangkal, berduri kecil di punggung ekor, ujung pipih seperti sekop (permintaan Irpan). Ekornya sama untuk dua suku; yang berbeda hanya corak di atasnya. Ukuran dan proporsi ini **sama untuk Suku Pawana dan Suku Ranu**.
+- Laki-laki berbahu lebih lebar dan memakai selempang bermanik tanpa ikat dada; perempuan memakai ikat dada tenun.
 - **Dua tanduk pendek** melengkung ke belakang dari pelipis, berwarna emas tua. Ini ciri yang dipakai kedua suku dan paling terlihat dari jauh.
 - **Telinga kecil membulat** yang tertutup bulu halus, sama untuk dua suku. **Bukan telinga besar dan runcing.**
 - **Mata kuning ambar** dengan pupil bulat.
 - **Corak** di kulit (Corak Angin atau Corak Riak, lihat tabel di bagian 2) **berpendar hangat** hanya ketika pemiliknya bersiul kepada naganya. Corak mulai tumbuh pada hari seorang anak Arga pertama kali menunggang naga, lalu makin jelas seiring kebiasaannya.
-- **Rambut disanggul tinggi** dan ditusuk tusuk konde dari tulang ikan atau bambu. **Bukan rambut dikepang panjang.**
+- **Rambut disanggul tinggi** dengan anyaman yang terlihat, bando bermanik, dan dua untai pendek bermanik di depan telinga, ditusuk tusuk konde dari tulang ikan atau bambu. **Bukan rambut dikepang panjang.**
 - **Pakaian sama untuk dua suku**: kain tenun ringan yang dililit di badan, sabuk anyaman, dan kalung kerang. Dengan begitu yang terlihat berbeda hanya coraknya.
-- Corak Arga berwarna **terang di atas kulit tembaga** (emas atau gading) dan berbentuk helai bulu atau riak, **bukan garis belang gelap seperti kulit harimau**.
+- Corak Arga berwarna **terang di atas kulit hijau zamrud** (emas atau gading) dan berbentuk helai bulu atau riak, **bukan garis belang gelap seperti kulit harimau**.
 
 ### Sembrani, naga langit
 
 - **Ilham hewan nyata:** burung **rangkong** (enggang), terutama julang Sulawesi yang bermahkota merah.
-- Panjang sekitar 9 m, rentang sayap 14 m. Badan memanjang seperti ular, **sayap berbulu** hitam dengan ujung putih, ekor berakhir dengan kipas bulu.
+- Panjang sekitar 10 m, rentang sayap sekitar 16 m. Leher panjang melengkung, badan bersisik, **empat kaki** bercakar, **sayap berbulu** hitam dengan ujung putih, duri bulu merah emas di sepanjang punggung, moncong naga bergigi dengan mahkota tanduk seperti rangkong, ekor panjang berakhir dengan kipas bulu.
 - **Tanduk mahkota** (balung) besar di atas paruh, berwarna emas dan merah. Tidak bergigi: mulutnya berupa paruh.
 - **Tidak menyemburkan api.** Kekuatannya angin: kepakan sayap yang mendorong lawan dan suara "wusss" yang terdengar jauh.
 - Makan buah ara dan buah hutan, lalu **menebar bijinya** saat terbang. Suku Pawana menyebut Sembrani "petani hutan".
@@ -138,7 +140,7 @@ Aturan repo: tiap bangsa dikenali dari bentuk badannya, bukan hanya warnanya. Ar
 
 Supaya orisinal dan tidak meniru film *Avatar* atau waralaba lain:
 
-- **Tidak ada kulit biru, tidak ada garis belang di kulit, tidak ada telinga besar runcing, tidak ada ekor**, dan rambut tidak dikepang panjang.
+- **Tidak ada kulit biru, tidak ada garis belang di kulit, tidak ada telinga besar runcing, tidak ada ekor tipis berumbai** (ekor Arga ekor naga bersisik), mata berukuran wajar, dan rambut tidak dikepang panjang. Irpan sempat meminta rupanya dibuat sama dengan makhluk film; itu tidak dilakukan karena karakter itu milik pembuat film dan game ini dimainkan umum.
 - Yang diambil dari kesan poster hanyalah **tubuh tinggi ramping**. Warna kulit, wajah, telinga, tanduk, rambut, dan pola tetap milik Arga sendiri.
 - **Tidak ada ikatan saraf lewat rambut atau ekor** dengan hewan atau pohon.
 - **Tidak ada gunung yang melayang.** Menara batu Arga berdiri di atas air, seperti karst sungguhan.
@@ -265,8 +267,9 @@ Mengikuti pola warga utama di tiap rumah (anak, pemimpin, pemandu kegiatan, warg
 
 ### Pulau Awang: pulau batu yang melayang
 
-- Sepuluh pulau batu kapur melayang 60 sampai 140 m di atas laguna. Bentuknya lancip ke bawah, dengan rumput, pohon, kelapa, akar dan sulur yang menggantung, dan kadang menara kecil di atasnya. Pulau-pulau itu naik turun pelan.
-- Enam di antaranya punya **air terjun** yang jatuh dari tepi lalu memudar menjadi kabut sebelum sampai ke laut.
+- **Tiga pulau raksasa berdesa** (jari-jari 46 sampai 58 m): **Desa Awang** Suku Pawana, rumah rotan berkaki, jalan papan, api unggun, tiang bendera, warga, dan Sembrani yang hinggap. Satu pulau melayang tepat di atas **Kampung Ranu**, jadi Suku Pawana tinggal di atas pulau dan Suku Ranu di pantai di bawahnya. Tangga tali dan keranjang angkut menjulur dari dua desa sampai ke pantai.
+- Tujuh pulau lain yang lebih kecil melayang 78 sampai 150 m di atas laguna. Bentuknya lancip ke bawah, dengan rumput, pohon, kelapa, akar dan sulur yang menggantung, dan kadang menara kecil di atasnya. Pulau-pulau itu naik turun pelan.
+- Delapan di antaranya punya **air terjun** yang jatuh dari tepi lalu memudar menjadi kabut sebelum sampai ke laut.
 - Dalam dongeng planet Arga, batu Pulau Awang penuh rongga berisi gas yang sangat ringan. Layang menyebutnya dongeng, lalu memberi fakta nyata: **batu apung** di Bumi mengapung di air karena penuh gelembung gas, dan setelah letusan gunung api bisa membentuk rakit batu apung yang hanyut di laut.
 - Ilhamnya hanya suasana gambar pulau melayang yang dikirim Irpan. Nama, bentuk, dan penjelasannya buatan kita sendiri, tanpa mineral atau nama dari film.
 
