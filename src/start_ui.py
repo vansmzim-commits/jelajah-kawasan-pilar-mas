@@ -110,10 +110,11 @@ HTML = r"""<div id="start"><div class="box">
 <div id="petrow">Peliharaan 🐱 <button data-p="1">Tampil</button><button data-p="0">Sembunyi</button></div>
 <div id="sndrow"><button type="button" data-s="vm">🎵 Musik</button><button type="button" data-s="ve">🔊 Suara efek</button></div>
 <div id="kamrow">Kamera 🎥 <button type="button" data-k="0">Bebas</button><button type="button" data-k="1">Terkunci</button></div>
+<div id="kwnrow">Teman komputer 🤝 <button type="button" data-w="1">Ada</button><button type="button" data-w="0">Tidak</button></div>
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.93.1 · Bangsa Arga penunggang naga</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.94.0 · Bangsa Arga penunggang naga</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
