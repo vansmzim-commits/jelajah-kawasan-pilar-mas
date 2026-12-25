@@ -39,6 +39,8 @@ Di Lembah Jelaga sebelum tamat, semua suara teredam: kabut memakan suara.
 
 Rekaman dipilih Irpan dari akun ElevenLabs miliknya (paket Free: wajib menyebut elevenlabs.io dan tidak untuk keperluan komersial). Berkas asli ada di folder proyek `arga/suara/mentah`.
 
+**Satu pengaturan untuk mematikan rekaman:** `const SUARA_REKAM=true;` di `src/rpg/a_suara.js`. Ubah ke `false` lalu `python3 src/build.py`: rekaman tidak dimuat, semua bunyi Arga kembali dibuat kode di HP, dan sebutan ElevenLabs di Pengaturan ikut hilang.
+
 - `python3 src/suara/arga.py FOLDER_MENTAH` memotong, menyetel keras, dan menulis `game/audio/arga.json`. Titik potongnya di `src/suara/arga-potong.json`. Mengganti satu rekaman cukup taruh berkas baru dengan nama yang sama, sesuaikan detiknya, lalu jalankan lagi.
 - Isi: `sembrani` 3, `bahari` 3, `rukun` 4, `kepak` 5 ragam, dan putaran `angin`, `ombak`, `terjun`, `bawah`.
 - Bunyi yang tidak ada di `arga.json` (`kibas` air, tetes, letupan), atau semuanya bila berkas itu gagal dimuat, memakai bunyi buatan kode.

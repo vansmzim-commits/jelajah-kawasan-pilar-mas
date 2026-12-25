@@ -64,7 +64,7 @@ function agsKerja(ms){const t0=performance.now();while(AGS.antre.length&&perform
 const agsBuf=k=>AGS.B[k]||(agsMinta(k,true),null);
 // rekaman ElevenLabs (audio/arga.json, dibuat src/suara/arga.py) dimuat saat tiba dan menggantikan bunyi buatan kode yang senama;
 //   tanpa berkasnya, atau bila gagal dimuat, semua tetap memakai bunyi buatan kode. AGS.rg = jumlah ragam tiap jenis, AGS.L = suara alam berputar
-function agsRekam(){if(AGS.rk)return;AGS.rk=1;ambil('arga.json').then(r=>r.json()).then(j=>{const N={};Object.keys(j.p).forEach(k=>{const a=k.replace(/\d+$/,'');(N[a]=N[a]||[]).push(k)});
+function agsRekam(){if(AGS.rk||!SUARA_REKAM)return;AGS.rk=1;ambil('arga.json').then(r=>r.json()).then(j=>{const N={};Object.keys(j.p).forEach(k=>{const a=k.replace(/\d+$/,'');(N[a]=N[a]||[]).push(k)});
   for(const a in N)Promise.all(N[a].sort().map(k=>decode(bita(j.p[k])))).then(B=>{B.forEach((b,i)=>AGS.B[a+i]=b);AGS.rg[a]=B.length}).catch(()=>{});
   Promise.all(Object.keys(j.l).map(k=>decode(bita(j.l[k].d)).then(b=>AGS.L[k]={b,s:j.l[k]}).catch(()=>{}))).then(()=>{if(AGS.alam&&Object.keys(AGS.L).length){const A=AGS.alam;Object.keys(A.v).forEach(k=>agsSet(A,k,0,.5));setTimeout(()=>{if(AGS.alam===A)agsLepas()},500)}})}).catch(()=>{})}
 // kepak dan kibas boleh punya beberapa ragam rekaman
