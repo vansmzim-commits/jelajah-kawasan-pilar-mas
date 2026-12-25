@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.101.0 (26 Desember 2026)
+
+- **🛸 Kapal induk untuk semua ras.** Enam belas kapal baru: Medusa Cahaya (Lumora), Bahtera Permata (Kroma), Rajawali Angin (Sayapura), Fajar Ungu (Nox Fajar), Cincin Gema (Laras), Trisula Samudra (Segara), Naga Sembrani (Arga), Tungku Senja (Tambra), Layang Kartika (Alayang), Pelita Merah (Abrit), Karavan Garam (Krikil), Bedug Guntur (Gemuruh), Lentera Dalam (Pendar), Rusa Dwimusim (Intara), Mutiara Arus (Tirta), dan Hati Salju (Halimun). **Sabit Perak** (Luna Raya) sekarang juga bisa dikemudikan.
+- Standar operasionalnya sama dengan Nusantara di antariksa: 8 meriam besar, 10 meriam cepat, 8 rudal, perisai, Meriam Inti dengan nama dan warna sendiri, LAJU, autopilot, dan geladak yang bisa dijelajahi. Berlaku di Ekspedisi Bintang, Jelajah Galaksi, dan Pertempuran Galaksi.
+- **🎮 Anjungan kemudi** di haluan tiap kapal: roda kemudi, meja kendali, atap, dan nakhoda khas bangsanya. Dekati rodanya lalu tekan PEGANG KEMUDI, atau tekan 🎥 sampai masuk ke kursi kemudi. Rodanya berputar mengikuti tuas.
+- **🦾 68 robot baru**, empat untuk tiap kapal, dengan wujud robot dan pesawat. Kepala, bahu, sayap, senjata, dan perisainya mengikuti bangsanya.
+- Tombol **🛸 KAPAL** di antariksa dan **Ganti kapal** di Meja Rute membuka kartu bergambar semua kapal. Pilihan tersimpan bersama progres.
+- Kapal semua ras bergantian datang membantu di Pertempuran Galaksi, tuan rumah lokasinya lebih dulu. Kapal ras yang sandar di Stasiun Utopia memakai bentuk baru.
+
 ## v2.100.0 (25 Desember 2026)
 
 - **🚀 Naik ke kapal induk Sabit Perak.** Dermaga Sampan Perak di samping Pelabuhan Luna punya kapal jemputan SP-07. Ia terbang di atas kubah kota, menyusuri lambung kapal, lalu mendarat di geladak. Perjalanan naik dan turun bisa dilewati.
