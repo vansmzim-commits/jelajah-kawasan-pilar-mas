@@ -102,7 +102,9 @@ function efekTick(dt,t){EFT.value=t/1000%3600;lampuTick(dt);pecahTick(dt);bangka
  if(TGC.visible){TGC.t+=dt;const k=TGC.t/1.7;if(k>=1)TGC.visible=false;else{const H=TGC.H;TGC.scale.set(H*.34*(1-k*.6),H*2.2,H*.34*(1-k*.6));TGC.material.uniforms.uA.value=.9*Math.sin(Math.PI*Math.pow(k,.5));TGC.material.uniforms.uT.value=EFT.value}}
  const h=PRS.material.uniforms.h;h.value=Math.max(0,h.value-dt*3.2);
 }
-{const f=raksaTick;raksaTick=function(dt,t){f(dt,t);const on=RKA.on||efekLain.on;if(on||efekTick.on){efekTick.on=on;if(!on){[...APB,...CKJ,...HGS,TGC,SSP].forEach(m=>m.visible=false);PCH.length=0;PCM.count=0;BKI.forEach(q=>scene.remove(q.g));BKI.length=0;return}efekTick(dt,t)}}}
+// efek yang masih menyala dihabiskan dulu, juga kalau muncul di luar pertempuran (robot kapal induk menembak saat damai); tanpa ini bola api dan cincinnya membeku di langit
+const efSisa=()=>PCH.length>0||APB.some(m=>m.visible)||CKJ.some(m=>m.visible)||HGS.some(m=>m.visible)||TGC.visible;
+{const f=raksaTick;raksaTick=function(dt,t){f(dt,t);const on=RKA.on||efekLain.on||efSisa();if(on||efekTick.on){efekTick.on=on;if(!on){[...APB,...CKJ,...HGS,TGC,SSP].forEach(m=>m.visible=false);PCH.length=0;PCM.count=0;BKI.forEach(q=>scene.remove(q.g));BKI.length=0;return}efekTick(dt,t)}}}
 
 /* ---------- pendar layar (mode Tinggi): hanya cahaya berwarna yang melebar, tanah terang tidak ikut ---------- */
 const PND={ok:1};function pendarSiap(w,h){PND.w=w;PND.h=h;const T=(a,b)=>new THREE.WebGLRenderTarget(Math.max(2,a|0),Math.max(2,b|0),{depthBuffer:false,stencilBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});[PND.a,PND.b,PND.c,PND.d].forEach(q=>q&&q.dispose());PND.x&&PND.x.dispose();PND.a=T(w/4,h/4);PND.b=T(w/4,h/4);PND.c=T(w/10,h/10);PND.d=T(w/10,h/10);const x=PND.x=new THREE.DataTexture(new Uint8Array(w*h*3),w,h,THREE.RGBFormat);x.unpackAlignment=1;x.minFilter=x.magFilter=THREE.LinearFilter;x.generateMipmaps=false;x.needsUpdate=true;
