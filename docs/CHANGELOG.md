@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.91.0 (25 Desember 2026)
+
+- Bangsa baru **Segara**, manusia ikan yang tinggal di **Karang Gema**, kota terumbu di bawah laut Pantai Pilar Mas. Panduan rancangannya di `docs/ras/segara.md`.
+- Ceritanya dimulai dari **kerang terompet** di dekat menara Kang Samudra. Pintu masuknya **Pelampung Segara** di selatan teluk: naik perahu Mang Dadan atau berenang ke sana, lalu tekan Menyelam. Tidak butuh Izin Angkasa.
+- Tujuh langkah cerita dengan Tiup, Prabu Arung, Senapati Cucut, Nini Malih, dan Ratu Lirih, ditambah empat kegiatan: Balap Arus menunggang Kuda Segara, mencari Nini Malih yang menyamar, Nyanyian Gema, dan mengurai Jaring Hantu, lalu pesta penutup.
+- Kota makin terang dan ikan makin banyak seiring cerita. Fakta laut di percakapan (kecepatan suara di air, suara terumbu, gurita peniru, kuda laut, jaring hantu, dan lainnya).
+- Prestasi baru Sahabat Segara. Hitungan dua belas nada tidak berubah.
+
 ## v2.90.2 (25 Desember 2026)
 
 - Ada aplikasi Android sendiri (`pilar-mas.apk`, 0,4 MB) untuk HP yang ikon dari Chrome-nya tidak mau terbuka. Isinya game yang sama, layar penuh, dan ikut diperbarui sendiri.
