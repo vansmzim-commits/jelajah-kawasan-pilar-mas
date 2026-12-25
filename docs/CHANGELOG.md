@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.98.0 (25 Desember 2026)
+
+- **🏠 Menu Kembali ke pangkalan** di antariksa, bisa dibuka dari kemudi, geladak, atau robot (tombol di kanan atas, atau L). Pilihannya: mendarat di kapal Nusantara, Stasiun Utopia, Pangkalan Antariksa di Bumi, Kota Luna Raya (bila sudah punya izin), dan geladak Nusantara di Bumi.
+
 ## v2.97.0 (25 Desember 2026)
 
 - **🤖 Autopilot kapal Nusantara** di Ekspedisi Bintang dan Jelajah Galaksi. Saat perjalanan: terbang ke tujuan, meluncur sendiri, menghindari planet dan asteroid, lalu berkeliling memindai planet kalau tidak ada tujuan. Saat perang: memilih sasaran, menembak, meluncurkan rudal, menyalakan perisai, dan menembakkan Meriam Inti Bumi. Tuas yang digerakkan pemain mengambil alih sebentar.
