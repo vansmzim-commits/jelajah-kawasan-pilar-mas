@@ -61,10 +61,10 @@ function jadiG(pos,nor,col,gl,id){const g=new THREE.BufferGeometry(),f=(a,n)=>ne
 /* ---------- rakitan bagian keras ---------- */
 class Rakit{
  constructor(){this.p=[];this.n=[];this.c=[];this.g=[];this.i=[];this.akar=new THREE.Matrix4()}
- // w: warna hex, atau fungsi (x,y,z,i)=>[r,g,b] menurut posisi asli; o.g = pendar 0..1; o.m = kembarkan cermin
+ // w: warna hex, [r,g,b], atau fungsi (x,y,z,i)=>[r,g,b] menurut posisi asli; o.g = pendar 0..1; o.m = kembarkan cermin
  ta(geo,w,p=[0,0,0],r=[0,0,0],s=[1,1,1],o={}){if(typeof s==='number')s=[s,s,s];const M=new THREE.Matrix4().compose(new THREE.Vector3(...p),new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)),new THREE.Vector3(...s)).premultiply(this.akar);
   this._(geo,w,M,o.g||0);if(o.m)this._(geo,w,new THREE.Matrix4().makeScale(-1,1,1).multiply(M),o.g||0);return this}
- _(geo,w,M,G){const a=geo.attributes.position,b=geo.attributes.normal,N=new THREE.Matrix3().getNormalMatrix(M),v=new THREE.Vector3(),o=this.p.length/3,balik=M.determinant()<0,cc=typeof w==='function'?null:hexC(w),gc=geo.attributes.color,ga=geo.attributes.aG;
+ _(geo,w,M,G){const a=geo.attributes.position,b=geo.attributes.normal,N=new THREE.Matrix3().getNormalMatrix(M),v=new THREE.Vector3(),o=this.p.length/3,balik=M.determinant()<0,cc=typeof w==='function'?null:Array.isArray(w)?w:hexC(w),gc=geo.attributes.color,ga=geo.attributes.aG;
   for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);const c=w===null&&gc?[gc.getX(i),gc.getY(i),gc.getZ(i)]:cc||w(v.x,v.y,v.z,i);v.applyMatrix4(M);this.p.push(v.x,v.y,v.z);v.fromBufferAttribute(b,i).applyMatrix3(N).normalize();this.n.push(v.x,v.y,v.z);this.c.push(c[0],c[1],c[2]);this.g.push(ga&&w===null?ga.getX(i):c[3]??G)}
   const I=geo.index,n=I?I.count:a.count;for(let i=0;i<n;i+=3){const q=[0,1,2].map(k=>o+(I?I.getX(i+k):i+k));balik?this.i.push(q[0],q[2],q[1]):this.i.push(...q)}}
  // sub-rakitan yang seluruhnya digeser/diputar

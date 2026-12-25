@@ -1,5 +1,21 @@
 # Riwayat versi
 
+## v2.83.0 (25 Desember 2026)
+
+- Musuh di serangan rutin Bulan dan kapal induk sekarang beragam. Delapan jenis baru, masing-masing dengan bentuk, warna cahaya, dan cara menyerang sendiri:
+  - Pemburu (hijau): menyerbu zig-zag, menembak beruntun, lalu berguling pergi.
+  - Pembom (jingga): melintas di atas perisai sambil menjatuhkan bom plasma.
+  - Kawanan duri (merah): berputar bersama lalu menukik dan meledakkan diri.
+  - Pelindung (biru): memberi gelembung pelindung ke kawannya, jadi perlu dihancurkan lebih dulu.
+  - Tombak cahaya (ungu): mengisi tenaga di kejauhan lalu menembakkan sinar panjang.
+  - Naga Kabut: naga raksasa beruas yang meliuk mengelilingi medan dan menyembur bola api.
+  - Mortir berkaki (emas, hanya di Bulan): menembak melengkung melewati perisai. Lingkaran merah menandai tempat jatuhnya.
+  - Cacing penggali (hanya di Bulan): datang dari bawah tanah lalu melompat keluar.
+- Susunan musuh berganti tiap jam, sama untuk semua pemain. Bulan punya tiga ragam untuk tiap gelombang, kapal induk punya empat ragam serangan. Raksasa terakhir di Bulan bergantian: Naganox, Kepiting, atau Naga Kabut.
+- Efek baru: pusaran tempat musuh muncul, lidah api mesin, gelembung pelindung, bangkai yang jatuh berputar dan berasap, dan naga yang runtuh ruas demi ruas.
+- Di kapal induk, pertahanan otomatis tidak lagi menghabiskan musuh sebelum pemain sempat ikut menembak. Nilai tiap jenis musuh berbeda.
+- Perbaikan: badan kapal induk Nox dan sarang alien dulu tergambar terbalik (bagian dalamnya yang terlihat).
+
 ## v2.82.0 (25 Desember 2026)
 
 - Awak kapal induk dibuat ulang: 17 orang di geladak, 5 di ruang kendali, dan 11 di pelabuhan. Mereka memakai rompi warna sesuai tugas, helm, kacamata, dan radio, lalu bekerja, mengobrol, berjalan, menoleh, dan memberi hormat saat pemain mendekat.
