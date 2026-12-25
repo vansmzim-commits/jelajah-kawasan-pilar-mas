@@ -1,5 +1,12 @@
 # Riwayat versi
 
+## v2.97.0 (25 Desember 2026)
+
+- **🤖 Autopilot kapal Nusantara** di Ekspedisi Bintang dan Jelajah Galaksi. Saat perjalanan: terbang ke tujuan, meluncur sendiri, menghindari planet dan asteroid, lalu berkeliling memindai planet kalau tidak ada tujuan. Saat perang: memilih sasaran, menembak, meluncurkan rudal, menyalakan perisai, dan menembakkan Meriam Inti Bumi. Tuas yang digerakkan pemain mengambil alih sebentar.
+- **🚶 Turun dari kemudi**: berjalan di geladak Nusantara di antariksa, melihat ke segala arah (sampai tegak lurus ke atas), menonton pertempuran dari geladak, pandangan mata (🎥), dan layar polos tanpa tulisan (👁️). Autopilot memegang kapal selama itu.
+- **🦾 Robot di antariksa**: ORION, VANGUARD, RAJAWALI, dan SATRIA bisa dikemudikan sendiri. Tembakan, enam rudal, pedang, perisai, jurus sinar, melesat, dan ubah wujud pesawat atau robot. Musuh ikut menembaki robot; zirah habis berarti robot pulang untuk diperbaiki 20 detik. Robot juga punya mode otomatis.
+- Tombol papan ketik: O autopilot, J geladak atau kemudi, B robot, T ubah wujud, V pedang, H layar polos.
+
 ## v2.96.1 (25 Desember 2026)
 
 - Perbaikan: Sabit Perak tidak muncul di langit Bulan kalau pemain sudah bertemu monster Kaleng di Bumi, karena keduanya memakai nama simpanan bentuk yang sama.
