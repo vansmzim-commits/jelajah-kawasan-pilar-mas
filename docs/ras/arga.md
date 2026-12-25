@@ -1,6 +1,6 @@
 # Panduan Ras: Arga, penunggang naga langit dan naga laut
 
-> Status: **v2.93.0 sudah dibangun**: model bangsa (dua suku, enam tokoh), naga Sembrani, Bahari, dan Si Rukun, Teluk Seribu Menara (sepuluh pulau), sembilan langkah cerita dengan empat kegiatan dan pesta penutup, serta **planet Arga** sendiri di tata bintang **Bintang Sembrani**, lengkap dengan **Pulau Awang** yang melayang di langitnya. Pemain datang lewat Meja Rute seperti ke planet bangsa lain. Belum dibangun: misi sampingan (bagian 8), Bab 14 di halaman Petualangan, Layang sebagai teman jalan, Si Rukun sebagai pet, dan badan bangsa untuk pemain.
+> Status: **v2.93.0 sudah dibangun**: model bangsa (dua suku, enam tokoh), naga Sembrani, Bahari, dan Si Rukun, Teluk Seribu Menara (sepuluh pulau), sembilan langkah cerita dengan empat kegiatan dan pesta penutup, serta **planet Arga** sendiri di tata bintang **Bintang Sembrani**, lengkap dengan **Pulau Awang** yang melayang di langitnya. Pemain datang lewat Meja Rute seperti ke planet bangsa lain. Setelah tamat terbuka **delapan misi sampingan** (bagian 8), **Si Rukun** sebagai peliharaan yang tumbuh, bagian **Kisah tambahan** di halaman Petualangan, dan **Layang** sebagai teman jalan. Belum dibangun: badan bangsa untuk pemain.
 > Kode: `src/rpg/e_model_ras_arga.js` (model) dan `src/rpg/hz_zzzzzz_zzzzzzzzzz_xb_wl_arga.js` (wilayah, warga, cerita, planet di Peta Galaksi, Pulau Awang).
 > Bentuk panduan ini mengikuti panduan Segara (`docs/ras/segara.md`) dan susunan data rumah bangsa yang sudah ada: nama dan sambutan, warga, langkah cerita, kegiatan, lagu, fakta, lalu kaitannya dengan ras lain.
 > Ilham genre: film *Avatar* karya James Cameron (suku yang dekat dengan alam, ikatan dengan tunggangan, suku langit dan suku laut, rasa takjub saat terbang dan menyelam). **Semua nama, rupa, makhluk, dan alur di sini orisinal.** Lihat bagian 3, "Yang sengaja dihindari".
@@ -361,7 +361,7 @@ Semua pilihan berhasil dengan jawaban yang berbeda. Ratu Kemuning terbang turun 
 
 ## 8. Misi sampingan
 
-Untuk dimainkan berulang setelah cerita tamat:
+Untuk dimainkan berulang setelah cerita tamat. Semuanya sudah dibangun, dan daftarnya bisa dibuka dari Petualangan lewat Kisah tambahan:
 
 - **Rawat Si Rukun**: beri makan buah ara dan ikan, ajari siulan baru, dan lihat Si Rukun tumbuh dari kecil sampai bisa ditunggangi.
 - **Balap Gerbang Angin Mingguan**: lomba terbang dengan catatan waktu terbaik, melawan Paman Garang dan Layang.
@@ -446,9 +446,9 @@ const ARGA = wlDaftar({
 
 1. **Nama** bangsa (Arga), suku (Pawana dan Ranu), naga (Sembrani, Bahari, Si Rukun), wilayah (Teluk Seribu Menara), dan tokoh: sudah cocok, atau mau diganti?
 2. ~~**Letak pintu masuk**~~: sudah diputuskan, planet sendiri seperti bangsa lain (lewat Meja Rute).
-3. **Si Rukun**: menjadi pet yang mengikuti pemain, tunggangan yang bisa dinaiki di seluruh peta, atau keduanya?
+3. **Si Rukun**: sementara dibangun sebagai keduanya. Ia peliharaan yang mengikuti pemain, dan setelah dewasa bisa dinaiki di seluruh peta. Terbang dan berenang hanya di Teluk Seribu Menara. Perlu diubah?
 4. **Badan bangsa untuk pemain**: apakah pemain nanti boleh memilih menjadi Arga (Pawana atau Ranu), atau cukup sebagai warga dan teman jalan?
-5. **Urutan bab**: Bab 14 sesudah Segara, atau bisa dimainkan kapan saja setelah Bab 1?
+5. **Urutan bab**: sementara Arga ada di bagian **Kisah tambahan**, di luar dua belas bab, supaya hitungan Dua Belas Nada dan festival penutup tidak berubah. Perlu dijadikan Bab 14?
 
 ## Sumber riset
 

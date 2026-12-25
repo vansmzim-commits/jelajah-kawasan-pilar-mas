@@ -13653,13 +13653,17 @@ rpgAv=(a,dt,t,sp)=>{const s=a.tgt,H={root:a.g,AD:a.ad,bd:a.body};
    PELIHARAAN v1.3 — pet diberi makan, ikut berpetualang, membantu
    menyerang monster. Pet kecil mengikuti; pet besar bisa ditunggangi.
    ===================================================================== */
+// Si Rukun: poin tumbuh [remaja, dewasa] dan tinggi duduk penunggang
+const RKTU=[5,12],RKRY=1.05,rukunPoin=()=>RS.arg&&Array.isArray(RS.arg.r)&&RS.arg.r[0]||0;
 const PETS=[
  {id:'mochi',n:'Mochi',sp:'Kucing',ic:'🐱',big:false,h:0,lv:1,atk:3,d:'Kucing oranye kesayangan Adela. Lincah mencakar monster.'},
  {id:'bobo',n:'Bobo',sp:'Anjing',ic:'🐶',big:false,h:180,lv:3,atk:4,stun:0.12,d:'Anjing setia. Gonggongannya bisa bikin monster pusing (12%).'},
  {id:'poni',n:'Pelangi',sp:'Kuda Poni',ic:'🐴',big:true,h:650,lv:8,atk:6,spd:1.55,ry:0.95,d:'Kuda poni berponi pelangi. Bisa ditunggangi: lari 55% lebih cepat tanpa menguras energi.'},
  {id:'dino',n:'Dodo',sp:'Dino Hijau',ic:'🦖',big:true,h:1500,lv:15,atk:10,spd:1.75,ry:1.36,d:'Dinosaurus jinak yang kuat. Bisa ditunggangi dan menyeruduk monster dengan keras.'},
  // khusus akun GM: tidak dijual dan tidak pernah masuk RS.pets.own (lihat hz_zterbang.js)
- {id:'naga',n:'Naga Limbah',sp:'Naga GM',ic:'🐉',big:true,gm:true,h:0,lv:1,atk:60,get spd(){return NG.air?2.6:1.9},ry:1.72,jr:4.6,d:'Tunggangan khusus GM. Bisa terbang dan menyemburkan api hijau.'}];
+ {id:'naga',n:'Naga Limbah',sp:'Naga GM',ic:'🐉',big:true,gm:true,h:0,lv:1,atk:60,get spd(){return NG.air?2.6:1.9},ry:1.72,jr:4.6,d:'Tunggangan khusus GM. Bisa terbang dan menyemburkan api hijau.'},
+ // hadiah cerita Teluk Seribu Menara, tidak dijual. Tumbuh dari kecil sampai bisa ditunggangi (lihat ..._xd_arga_rukun.js)
+ {id:'rukun',n:'Si Rukun',sp:'Naga Arga',ic:'🐲',hadiah:true,h:0,lv:1,atk:7,get big(){return rukunPoin()>=RKTU[1]},get spd(){return NG.air?2:1.7},ry:RKRY,get d(){return !RS.pets.own.includes('rukun')?'Hadiah cerita: tamatkan Senandung Pasang Angin di planet Arga.':this.big?'Naga bersayap dan bersirip yang memilihmu. Bisa ditunggangi, dan di planet Arga ia bisa terbang dan berenang.':'Anak naga bersayap dan bersirip yang memilihmu. Rawat di Panggung Tiba, planet Arga, sampai cukup besar untuk ditunggangi.'}}];
 const PETBY=Object.fromEntries(PETS.map(p=>[p.id,p]));
 const FOODH=12;// harga 1 makanan pet
 if(!RS.pets||typeof RS.pets!=='object')RS.pets={own:['mochi'],act:'mochi',food:3,st:{}};
@@ -13760,7 +13764,7 @@ function pPet(){const P=petP(),s=petS(),f=RS.pets.food,a=akLv(P.id);
  <div class="rkb"><button class="rbtn" data-a="petfeed" data-v="${P.id}" ${f<1||s.kn>=100?'disabled':''}>${s.kn>=100?'Sudah kenyang':'Beri makan'}</button>${P.big&&PET_ON?`<button class="rbtn g" data-a="petride">${ik('naik')}${RIDE.on?'Turun':'Naik'}</button>`:''}<button class="rbtn g" data-a="petshow">${PET_ON?'Sembunyikan':'Tampilkan'}</button></div></div></div>
  <h3>Makanan</h3><div class="it"><span class="ic">🍖</span><span class="tx"><b>Makanan Pet × ${f}</b><small>Kenyang +35% dan keakraban naik. Pet yang kenyang minimal 20% ikut menyerang setiap giliranmu.</small></span><span class="tmb"><button class="rbtn g" data-a="petfood" data-v="1" ${RS.koin<FOODH?'disabled':''}>Beli 1 ${hargaK(FOODH)}</button><button class="rbtn g" data-a="petfood" data-v="5" ${RS.koin<FOODH*5?'disabled':''}>Beli 5 ${hargaK(FOODH*5)}</button></span></div>`}
 function pPetSemua(){return '<h3>Koleksi pet</h3><p class="s">Satu pet bisa ikut bersamamu. Pet besar bisa ditunggangi.</p>'+PETS.filter(p=>!p.gm||GM.ya).map(p=>{const own=punyaPet(p.id),on=RS.pets.act===p.id,lk=RS.lv<p.lv,st=RS.pets.st[p.id];
-  const btn=own?(on?'<button class="rbtn g" disabled>Sedang ikut</button>':`<button class="rbtn" data-a="petuse" data-v="${p.id}">Ajak</button>`):`<button class="rbtn" data-a="petadopt" data-v="${p.id}" ${lk||RS.koin<p.h?'disabled':''}>${lk?'Level '+p.lv:'Adopsi '+hargaK(p.h)}</button>`;
+  const btn=own?(on?'<button class="rbtn g" disabled>Sedang ikut</button>':`<button class="rbtn" data-a="petuse" data-v="${p.id}">Ajak</button>`):p.hadiah?'<button class="rbtn g" disabled>🔒 Hadiah cerita</button>':`<button class="rbtn" data-a="petadopt" data-v="${p.id}" ${lk||RS.koin<p.h?'disabled':''}>${lk?'Level '+p.lv:'Adopsi '+hargaK(p.h)}</button>`;
   return `<div class="it ${on?'on':''} ${lk&&!own?'lock':''}"><span class="ic">${ikon('pet:'+p.id,p.ic)}</span><span class="tx"><b>${p.n} <em>${p.gm?'Khusus GM':p.big?'Bisa ditunggangi':'Mengikuti'}</em></b><small>${p.sp}. ${p.d}${own?` Kenyang ${Math.round(st.kn)}%, akrab Lv ${akLv(p.id)}.`:''}</small></span>${btn}</div>`}).join('')}
 {const st=document.createElement('style');st.textContent=`.ptk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.ptg .ik{width:94%;height:94%}.ptg{width:170px;height:170px;border-radius:14px;display:grid;place-items:center;font-size:92px;background:radial-gradient(circle at 50% 40%,#5d8fd0,#1b3f74 62%,#0d2750)}
 @media(max-height:500px),(max-width:700px){.ptk{gap:12px}.ptg{width:112px;height:112px;font-size:60px}}`;document.head.appendChild(st)}
@@ -13769,7 +13773,7 @@ function petAct(a,v){const s=petS();if(NG.air&&/^pet(use|adopt|show)$/.test(a)){
  if(a==='petfood'){const n=+v||1;if(RS.koin<FOODH*n)return SFX.fail();RS.koin-=FOODH*n;RS.pets.food+=n;RS.st.buy++;SFX.buy()}
  else if(a==='petfeed'){const st=RS.pets.st[v];if(RS.pets.food<1||!st)return SFX.fail();RS.pets.food--;st.kn=Math.min(100,st.kn+35);st.ak+=10;hungryTold=false;SFX.makan();setTimeout(()=>SFX.pet(v),700);const o=PET_ON?petObj():null;
   if(o){const q=o.g.position;burst(q.x,(o.g.userData.h||0.8)*0.7,q.z,12,0xfb7185,2.5);floatTxt('❤️ Nyam!','#fb7185',new THREE.Vector3(q.x,(o.g.userData.h||0.8)+0.4,q.z))}toast(petP().ic+' '+petP().n+' kenyang!','Kenyang '+Math.round(st.kn)+'% · Akrab Lv '+akLv(v));daily('pet');achCheck()}
- else if(a==='petadopt'){const p=PETBY[v];if(!p||p.gm||RS.koin<p.h||RS.lv<p.lv)return SFX.fail();RS.koin-=p.h;RS.pets.own.push(v);if(RIDE.on)rideOff();RS.pets.act=v;RS.st.buy++;SFX.chest();PET_ON||setPet(true);petShowOnly();const p0=pl.position;burst(p0.x,1.2,p0.z,18,0xffd23f,3);toast(p.ic+' '+p.n+' jadi peliharaanmu!',p.big?'Tekan tombol '+p.ic+' Naik untuk menungganginya':'Dia akan mengikutimu dan membantu bertarung');achCheck()}
+ else if(a==='petadopt'){const p=PETBY[v];if(!p||p.gm||p.hadiah||RS.koin<p.h||RS.lv<p.lv)return SFX.fail();RS.koin-=p.h;RS.pets.own.push(v);if(RIDE.on)rideOff();RS.pets.act=v;RS.st.buy++;SFX.chest();PET_ON||setPet(true);petShowOnly();const p0=pl.position;burst(p0.x,1.2,p0.z,18,0xffd23f,3);toast(p.ic+' '+p.n+' jadi peliharaanmu!',p.big?'Tekan tombol '+p.ic+' Naik untuk menungganginya':'Dia akan mengikutimu dan membantu bertarung');achCheck()}
  else if(a==='petuse'){if(!PETBY[v]||!punyaPet(v))return;if(RIDE.on)rideOff();if(PETBY[v].gm){if(!petP().gm)RS.pets.lalu=RS.pets.act;RS.pets.gm=1}else RS.pets.gm=0;RS.pets.act=v;SFX.pet(v);if(!PET_ON)setPet(true);const o=petObj(),p=pl.position,j=petP().jr?3:1.6;o.g.position.set(p.x+j,p.y,p.z+j);petShowOnly()}
  else if(a==='petride'){closePanel();rideGanti()}
  else if(a==='petshow'){setPet(!PET_ON)}
@@ -22803,7 +22807,7 @@ Object.assign(window,{__flm:{lihat:(y,p)=>{yaw=y;pitch=p},gelapkan,GFX,LAMA,PNTI
    ===================================================================== */
 if(!RS.pt||typeof RS.pt!=='object')RS.pt={};
 {const d={k:0,s:0,h:[],b:-1,t:'',f:0};for(const k in d)if(RS.pt[k]===undefined)RS.pt[k]=d[k]}
-const ptRumah=id=>id==='arunala'?RS.rs.a>=ARQ.length:!!RS.rs.p[id]&&RS.rs.p[id].a>=7;
+const ptRumah=id=>id==='arunala'?RS.rs.a>=ARQ.length:!!RS.rs.p[id]&&RS.rs.p[id].a>=(id==='arga'?9:7);/* cerita Arga sembilan langkah */
 const PTBAB=[
  {n:'Konser yang Hilang',ic:'🎤',id:[],t:'Pilar Mas, Bumi',m:'Kita punya tetangga di langit'},
  {n:'Air Terakhir',ic:'🏮',id:['mars'],t:'Gua Pelita, Mars',m:'Berbagi, juga saat takut',s:['Nyi Rantan · Mars','"Kamu mendengarku! Datanglah ke <b>Gua Pelita</b> di Mars. Sungai kami makin kecil, dan semua orang mulai saling curiga. Aku simpan segelas air untukmu."']},
@@ -22827,7 +22831,8 @@ const PTS={
  ting:{id:'tambra',v:2,s:.78,n:'Ting',ic:'🔨',dari:'merkurius',r:'Murid tempa dari Merkurius',d:'Kecil, berisik, dan bisa membetulkan apa saja.',ucap:{bumi:'RUMPUT! Lantainya HIDUP!',kapal:'Baut nomor tujuh kendur. Sudah kukencangkan!',utopia:'Siapa yang mengelas ini? RAPI SEKALI!',luna:'Robot! Boleh kubongkar satu? Kupasang lagi, janji!',mars:'Tanahnya karat semua. Besi gratis!',venus:'Balon sebesar itu cuma diikat tali?! HEBAT!',ceres:'Aku menukar satu paku dengan dua paku. Aku kaya!',jupiter:'Bedugnya BESAR! Boleh kupukul? Pelan? Sekali?',arunala:'Lonceng es. Jangan dipukul palu. Aku tahu. AKU TAHU.',titan:'Kapal tambal sulam! Ini karya seni.',europa:'Ssst. Aku bisa pelan, kok. Lihat, aku pelan.',uranus:'Dingin sekali. Paluku menempel di tangan!',neptunus:'Besi bisa berkarat di sini. Aku harus cepat kering.',pluto:'Mereka memberiku syal. SYAL! Untuk PALUKU juga!',proxima:'Semua rusak? Berarti semua bisa DIBETULKAN!'}},
  lindu:{id:'gemuruh',v:1,s:.55,n:'Lindu',ic:'🥁',dari:'jupiter',r:'Raksasa kecil dari Jupiter',d:'Badannya besar, langkahnya hati-hati.',ucap:{bumi:'Semua kecil di sini. Aku jalan pelan-pelan, ya.',kapal:'Kapal ini kuat. Aku sudah coba melompat. Sekali.',utopia:'Pintunya tinggi. Terima kasih sudah memikirkanku.',luna:'Aku ringan! Belum pernah aku seringan ini!',mars:'Guanya cukup tinggi. Aku tidak perlu menunduk.',venus:'Jembatannya aman untukku? ... Aku lewat tengah saja.',merkurius:'Mereka memberiku kursi. Kursinya jadi gepeng. Maaf.',ceres:'Orang batu kecil naik ke pundakku. Biar saja.',arunala:'Aku tepuk tangan pelan. Takut esnya retak.',titan:'Perahunya miring kalau aku naik. Aku duduk di darat.',europa:'Cahayanya lembut. Aku suka yang lembut.',uranus:'Hati-hati, ada bunga di dekat kakimu.',neptunus:'Di air aku tidak berat. Aku ingin di sini lama.',pluto:'Selimut mereka cukup untuk satu jariku. Hangat.',proxima:'Reruntuhan ini bisa kuangkat. Pelan-pelan.'}},
  sira:{id:'lj_sira',v:0,s:1,n:'Sira',ic:'🎼',dari:'arunala',r:'Penyanyi elf dari Saturnus',d:'Suaranya sumbang, dan sekarang bangga karenanya.',ucap:{bumi:'Burung-burung di sini bernyanyi tanpa latihan!',kapal:'Mesin kapal ini bernada rendah. Mmmm.',utopia:'Dua belas nada di satu tempat. Merinding!',luna:'Di Bulan tidak ada udara, jadi tidak ada suara. Aku bernyanyi di dalam helm.',mars:'Guanya bergema bagus. Laaa!',venus:'Angin di sini bernyanyi lebih dulu daripada aku.',merkurius:'Ketukan palu mereka selalu pas. Iri aku.',ceres:'Orang menawar pun ada iramanya.',jupiter:'Bedug itu terasa di dada, ya?',titan:'Sepupuku ribut sekali. Aku sayang mereka.',europa:'Di sini aku bernyanyi dengan warna.',uranus:'Kristalnya berdenting kalau aku sumbang. Setuju atau protes?',neptunus:'Suara di dalam air terdengar dari segala arah.',pluto:'Lagu mereka pendek dan hangat.',proxima:'Sunyi sekali. Biar aku mulai dengan satu nada.'}},
- upi:{id:'halimun',v:0,s:.8,n:'Upi',ic:'🤍',dari:'pluto',r:'Penyambut tamu dari Pluto',d:'Kecil, berbulu, dan pemberi pelukan terbaik.',ucap:{bumi:'Mataharinya besar! Aku kepanasan, tapi senang.',kapal:'Kursi tamunya mana? Oh, semua orang di sini tamu.',utopia:'Aku sudah memeluk tujuh orang. Baru tujuh.',luna:'Bulan kalian cuma satu? Kami punya lima!',mars:'Hangat! Boleh aku lepas syal?',venus:'Tinggi sekali. Pegang tanganku, ya.',merkurius:'Palunya ribut, tapi orangnya baik.',ceres:'Ceres juga planet kerdil. Kita tetangga jauh!',jupiter:'Besaaar. Aku peluk satu jarinya saja.',arunala:'Esnya kinclong! Es di rumahku bersalju.',titan:'Perahu mereka bergoyang. Aku duduk di tengah.',europa:'Gelap, tapi cahayanya ramah.',uranus:'Aku mau kirim surat juga. Untuk Eyang.',neptunus:'Saudara jauh! Kita ketemu juga!',proxima:'Kasihan, kota ini kesepian. Sini, peluk.'}}};
+ upi:{id:'halimun',v:0,s:.8,n:'Upi',ic:'🤍',dari:'pluto',r:'Penyambut tamu dari Pluto',d:'Kecil, berbulu, dan pemberi pelukan terbaik.',ucap:{bumi:'Mataharinya besar! Aku kepanasan, tapi senang.',kapal:'Kursi tamunya mana? Oh, semua orang di sini tamu.',utopia:'Aku sudah memeluk tujuh orang. Baru tujuh.',luna:'Bulan kalian cuma satu? Kami punya lima!',mars:'Hangat! Boleh aku lepas syal?',venus:'Tinggi sekali. Pegang tanganku, ya.',merkurius:'Palunya ribut, tapi orangnya baik.',ceres:'Ceres juga planet kerdil. Kita tetangga jauh!',jupiter:'Besaaar. Aku peluk satu jarinya saja.',arunala:'Esnya kinclong! Es di rumahku bersalju.',titan:'Perahu mereka bergoyang. Aku duduk di tengah.',europa:'Gelap, tapi cahayanya ramah.',uranus:'Aku mau kirim surat juga. Untuk Eyang.',neptunus:'Saudara jauh! Kita ketemu juga!',proxima:'Kasihan, kota ini kesepian. Sini, peluk.'}},
+ layang:{id:'arga_layang',v:0,s:.66,n:'Layang',ic:'🪶',dari:'arga',syarat:'Tamatkan Senandung Pasang Angin di planet Arga',r:'Penunggang naga dari Arga',d:'Berani, tidak sabar, dan rindu tempat tinggi.',ucap:{bumi:'Pilar Mas datar sekali! Di mana tebingnya? Aku mau lompat.',kapal:'Kapal ini terbang tanpa sayap? Kilap pasti cemburu.',utopia:'Gedungnya setinggi menara! Boleh aku naik ke atap?',luna:'Lompat sekali, turunnya lama. Aku suka tempat ini!',mars:'Tebingnya bagus, tapi anginnya penuh pasir. Pfft!',venus:'Kota di atas awan! Akhirnya ada yang mengerti hidup di ketinggian.',merkurius:'Kota yang berjalan? Kalau terbang, baru aku kagum.',ceres:'Aku menukar satu bulu rontok dengan garam. Untung besar!',jupiter:'Anginnya kencang sekali! Kilap pasti mau balapan di sini.',arunala:'Tanduk emas dan cincin emas. Cocok, kan?',titan:'Hujannya jatuh pelan. Bulu Kilap tidak akan suka.',europa:'Tidak ada langit. Aku ... baik-baik saja. Jangan jauh-jauh, ya.',uranus:'Dua musim yang bersahabat. Seperti dua suku kami.',neptunus:'Air lagi. Selam pasti senang. Aku pura-pura senang saja.',pluto:'Kecil, tapi hangat. Tandukku diberi syal!',proxima:'Rumah yang ditinggalkan. Untung kami tidak terlambat.',segara:'Kota di dasar laut? Jangan bilang Selam aku kagum.'}}};
 const ptPunya=k=>PTS[k]&&ptRumah(PTS[k].dari),PTIK={k:'',J:[],x:0,z:0,r:0,j:0,di:'',b:null,bt:0,ada:false,M:{}};
 function ptModel(k){let m=PTIK.M[k];if(m)return m;const o=PTS[k],g=rasBuat(o.id,{v:o.v,tunda:true});g.scale.setScalar(o.s);g.visible=false;g.userData.nc=true;scene.add(g);const lb=label(o.n,o.r,2.6);lb.position.y=(g.userData.h||2.4)+.55/o.s;lb.scale.multiplyScalar(1/o.s);lb.userData.nc=true;g.add(lb);m=PTIK.M[k]={g,lb,r:0};return m}
 const ptIsi=m=>{if(!m.g.userData.isi)return false;monIsi(m.g,false,true);m.g.traverse(o=>{o.userData.nc=true});return true};
@@ -22900,7 +22905,7 @@ BNO.push({name:'Lingkaran Nada',verb:'Berdiri di ',btn:'DENGARKAN',x:PTX[0],z:PT
 const PTL=[0,2,3,2,4,3,2,0,1,3,4,5,4,3,2,0,5,6,7,6,8,7,6,5,9,10,11,10,9,8,7,5,0,1,2,3,4,5,6,7,8,9,10,11,11];// urutan gong
 const PTU=[['kelip','pendar',0,1],['wening','intara',0,.85],['cek','krikil',0,1],['balik','tirta',1,.7]];
 function ptFestival(){PTT.on={k:'fest',t:0,i:-1};PTT.nn.visible=true;KS.on||SFX.magic();rtoast('🎶 Festival Dua Belas Nada','Semua gong berbunyi bergantian. Ayo menari!')}
-function ptTamu(){if(PTT.tamu)return PTT.tamu;const T=Object.keys(PTS).map(k=>ptModel(k)).concat((GFX.r||HEMAT?PTU.slice(0,1):PTU).map(([k,id,v,s])=>{const g=rasBuat(id,{v,tunda:true});g.scale.setScalar(s);g.visible=false;scene.add(g);return{g}}));return PTT.tamu=T}
+function ptTamu(){if(PTT.tamu)return PTT.tamu;const T=Object.keys(PTS).filter(k=>!PTS[k].syarat||ptPunya(k)).map(k=>ptModel(k)).concat((GFX.r||HEMAT?PTU.slice(0,1):PTU).map(([k,id,v,s])=>{const g=rasBuat(id,{v,tunda:true});g.scale.setScalar(s);g.visible=false;scene.add(g);return{g}}));return PTT.tamu=T}
 function ptFestTick(dt,t){const F=PTT.on;F.t+=dt;const T=ptTamu(),bt=.52,i=Math.floor(F.t/bt)-2;let muat=false;for(const m of T)if(m.g.userData.isi){ptIsi(m);muat=true;break}
  if(i>F.i&&i<PTL.length){F.i=i;ptPukul(PTL[i],.5);if(i>=32&&i<44&&!GFX.r)arNada('gong',ptCents(PTL[i]%5),.25)}
  T.forEach((m,n)=>{if(m.g.userData.isi)return;const ikut=RS.pt.t&&PTIK.M[RS.pt.t]===m;if(ikut&&PTIK.ada)return;const a=n/T.length*Math.PI*2+F.t*.22,x=PTX[0]+Math.sin(a)*4.6,z=PTX[1]+Math.cos(a)*4.6;m.g.visible=true;if(m.lb)m.lb.visible=true;m.g.position.set(x,Math.abs(Math.sin(F.t*Math.PI/bt/2+n))*.28,z);m.g.rotation.y=a+Math.PI+Math.sin(F.t*2+n)*.5;m.g.userData.gerak&&m.g.userData.gerak(t+n*300,.4,1)});
@@ -22937,7 +22942,7 @@ const ptDiTuju=()=>PTT.t&&izDiBumi()&&!KI.on&&!RKA.on&&!IZ.t&&!RS.arahOff;
 /* ---------- halaman Petualangan ---------- */
 function pPetualangan(){const k=ptKini(),n=RS.rs.n.length,s=PTBAB.filter((b,i)=>ptUsai(i)).length;
  return `<p class="s">${k<0?'🏆 Semua bab tamat. Kamu <b>Penjaga Dua Belas Nada</b>!':'Datangi semua bangsa dan pulangkan nada mereka.'} Bab tamat <b>${s} dari 12</b>, nada pulang <b>${n} dari 12</b>.</p>${k<0?'':`<div class="it on"><span class="ic">${PTBAB[k].ic}</span><span class="tx"><b>Bab ${k+1}: ${PTBAB[k].n}</b><small>${PTBAB[k].t}</small></span>${izTbl('ptarah',0,ptDunia()==='kapal'&&k?'Pilih rute':'Tunjukkan jalan')}</div>`}<ol class="izt ptb">`+PTBAB.map((b,i)=>{const ok=ptUsai(i),kn=i===k,q=ok?b.m:b.t;return`<li class="${ok?'ok':kn?'kini':''}"><span class="izn">${ok?'✓':i+1}</span><span class="tx"><b>${b.ic} ${b.n}</b><small>${ok?'Pelajaran: '+q:q}${kn&&i&&!izBoleh(ptTujuan(i))?'<br>🔒 Butuh Izin Jelajah':''}</small></span></li>`}).join('')+'</ol>'+(k<0?`<p>${izTbl('ptarah',0,'Ke Taman Dua Belas Nada')}</p>`:'')}
-function pSahabat(){return'<p class="s">Satu teman bisa berjalan bersamamu di semua dunia. Yang lain menunggu di Taman Dua Belas Nada.</p><div class="izd">'+Object.entries(PTS).map(([k,o])=>{const p=ptPunya(k),on=RS.pt.t===k,b=PTBAB.findIndex(b=>b.id.includes(o.dari));return`<div class="${p?'':'lock'}"><span class="ic">${o.ic}</span><b>${o.n}</b><small>${o.r}. ${o.d}</small><div class="izk">${p?izTbl('ptajak',k,on?'Suruh menunggu':'Ajak ikut',on?'g':'')+(on?izTbl('ptngobrol',k,'Bicara','g'):''):`<em>🔒 Tamatkan Bab ${b+1}</em>`}</div></div>`}).join('')+'</div>'}
+function pSahabat(){return'<p class="s">Satu teman bisa berjalan bersamamu di semua dunia. Yang lain menunggu di Taman Dua Belas Nada.</p><div class="izd">'+Object.entries(PTS).map(([k,o])=>{const p=ptPunya(k),on=RS.pt.t===k,b=PTBAB.findIndex(b=>b.id.includes(o.dari));return`<div class="${p?'':'lock'}"><span class="ic">${o.ic}</span><b>${o.n}</b><small>${o.r}. ${o.d}</small><div class="izk">${p?izTbl('ptajak',k,on?'Suruh menunggu':'Ajak ikut',on?'g':'')+(on?izTbl('ptngobrol',k,'Bicara','g'):''):`<em>🔒 ${o.syarat||'Tamatkan Bab '+(b+1)}</em>`}</div></div>`}).join('')+'</div>'}
 JENDELA.splice(JENDELA.findIndex(j=>j.n==='Izin Angkasa'),0,{n:'Petualangan',ic:'konser',hal:[['petualangan','Bab','misi',()=>pPetualangan()],['sahabat','Teman jalan','teman',()=>pSahabat()]]});
 {const f=act;act=function(a,v){if(a==='ptarah'){SFX.click();return ptArah()}if(a==='ptajak'){ptAjak(v);return renderPanel()}if(a==='ptngobrol'){closePanel();return ptNgobrol(v)}return f(a,v)}}
 {const f=pMenu;pMenu=function(){return f().replace(/(<button[^>]*data-v="izin")/,`<button type="button" data-a="ke" data-v="petualangan" class="">${ik('konser')}<span>Petualangan</span></button>$1`)}}
@@ -25345,6 +25350,525 @@ GXDATANG.naga=[{t:'radio',s:'lintang',x:'Kita tiba di <b>Bintang Sembrani</b>. P
 // lantai Desa Awang: dipakai hanya bila pemain sudah di atas pulau (y dekat lantainya), jadi pantai di bawahnya tetap biasa
 {const f=groundAt;groundAt=function(x,z,y){const L=AGX.desa;if(L&&y!==undefined&&y>20&&RMK.kini===ARGA)for(const D of L){if(y>D.y-2.6&&(x-D.x)**2+(z-D.z)**2<(D.r*.88)**2)return D.y}return f(x,z,y)}}
 Object.assign(window.__wl,{ARGA,AGX});
+
+/* =====================================================================
+   SUARA PLANET ARGA — Lagu Penetas, musik jelajah dua suku, suara naga, siulan, dan suara alam Teluk Seribu Menara.
+   Panduan dan not lengkapnya: docs/ras/arga-suara.md.
+   Semua bunyi dibuat di HP saat pemain tiba (tanpa berkas dan tanpa layanan luar), seperti gamelan Arunala (arBuf) dan ombak pantai.
+   Tombol suara tetap berlaku: musik lewat G_.duck (Musik latar), suara naga lewat G_.ef dan alam lewat G_.sua (Efek & suasana).
+   Lagu Penetas (AGSP separuh Pawana, AGSN separuh Ranu): 16 birama 3/4. Separuh tinggi dan separuh rendah saling mengisi; birama 13-16
+     ("langit turun, laut naik") baru terdengar setelah dua suku bernyanyi bersama (langkah cerita > 8), atau di kegiatan penetas dan pesta.
+   Musik jelajah: satu jam ketukan untuk semua lapis (P Pawana, R Ranu, B bersama, G Mbah Gending, J jelaga); berpindah pulau hanya
+     mengubah keras tiap lapis, jadi tidak pernah putus atau bertabrakan nada.
+   Dipakai berkas lain: agsNaga(jenis, benda atau [x,y,z], {v,r,t}) jenis 'sembrani' | 'bahari' | 'rukun'; agsSiul(k, tempat);
+     AGS.selam=true/false memaksa suara bawah air (tanpa itu: kamera di bawah muka air laguna). Uji: window.__ags.
+   ===================================================================== */
+const AGS={B:{},antre:[],minta:{},alam:null,mus:null,naga:[],bisu:0,selam:null,q:0,air:0,T:0,jeda:9,siulT:{},kini:false,lepas:0};
+const AGSR=22050,AGSK=6.28318531;
+
+/* ---------- bengkel bunyi: dicicil sedikit per bingkai supaya game tidak tersendat ---------- */
+// satu gelombang dari kekuatan nada-nada harmoniknya, dibaca dengan agsBc(tabel, fase)
+const agsTb=A=>{const n=1024,d=new Float32Array(n+1);let m=0;for(let i=0;i<=n;i++){let v=0;A.forEach((a,k)=>{if(a)v+=a*Math.sin(i/n*AGSK*(k+1))});d[i]=v;m=Math.max(m,Math.abs(v))}for(let i=0;i<=n;i++)d[i]/=m;return d};
+const agsBc=(T,p)=>{p=(p-Math.floor(p))*1024;const i=p|0;return T[i]+(T[i+1]-T[i])*(p-i)};
+// saringan kecil: keluaran pita sekitar f; o.l = bagian rendah
+const agsSv=()=>{let l=0,b=0;const o=(x,f,q)=>{const g=2*Math.sin(Math.PI*Math.min(f,3300)/AGSR);l+=g*b;b+=g*(x-l-q*b);o.l=l;return b};return o};
+// garis patah [[detik, nilai], ...]
+const agsGr=(L,t)=>{if(t<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(t<L[i][0]){const[a,b]=L[i-1],[c,d]=L[i],k=(t-a)/(c-a);return b+(d-b)*k*k*(3-2*k)}return L[L.length-1][1]};
+const agsAc=()=>Math.random()*2-1;
+function*agsIsi(D,f){const n=AGSR*D|0,d=new Float32Array(n);let m=0;for(let i=0;i<n;i++){const v=f(i/AGSR);d[i]=v;if(v>m)m=v;else if(-v>m)m=-v;if((i&1023)===1023)yield}const k=.9/(m||1),e=Math.min(n,400);for(let i=0;i<n;i++)d[i]*=k*(n-i<e?(n-i)/e:1);return d}
+const agsHz=m=>440*Math.pow(2,(m-69)/12);
+// suling bambu: tiupan awal, desis napas, getar yang datang belakangan
+const agsSuling=m=>{const f=agsHz(m),T=agsTb([1,.34,.13,.05,.02]),N=agsSv(),N2=agsSv();let p=0;return[2.8,t=>{const g=Math.min(1,Math.max(0,(t-.28)/.5)),s=Math.sin(AGSK*5.1*t);p+=f*(1+.0055*g*s-.028*Math.exp(-t/.035))/AGSR;const n=agsAc(),e=Math.min(1,t/.05);return e*(1+.09*g*s)*agsBc(T,p)+(.05*e+.3*Math.exp(-t/.035))*N(n,f*2,.35)+.05*e*N2(n,Math.min(3200,f*3.1),.5)}]};
+// tiga penyanyi: mulai bergumam lalu membuka mulut; F = letak dengung rongga mulut [hz, lebar, kuat]
+const agsSwara=(m,F,D=3.1)=>{const f=agsHz(m),n=Math.min(40,9000/f|0),B=(L,s)=>agsTb(Array.from({length:n},(_,k)=>{const h=(k+1)*f;let v=.012;L.forEach(([a,b,g])=>v+=g*Math.exp(-(((h-a)/b)**2)));return v/Math.pow(k+1,s)})),T0=B([[260,170,1]],.9),T1=B(F,.55),N=agsSv(),
+  O=[[-.0042,4.8,0,.36],[0,5.25,.025,.4],[.0037,5.6,.055,.33]].map(([d,r,w,a],i)=>({d,r,w,a,p:i*.31}));return[D,t=>{const o=Math.min(1,t/.22),k=o*o*(3-2*o),g=Math.min(1,t/.7);let v=0;for(const q of O){if(t<q.w)continue;q.p+=f*(1+q.d+.0085*g*Math.sin(AGSK*q.r*t+q.a*20))/AGSR;v+=q.a*Math.min(1,(t-q.w)/.09)*(agsBc(T0,q.p)*(1-k)+agsBc(T1,q.p)*k)}return v+.035*N(agsAc(),F[0][0],.4)*k}]};
+const AGSF={tinggi:[[560,210,1],[1150,260,.5],[2900,420,.16]],rendah:[[430,170,1],[820,190,.55],[2450,350,.12]]};
+const agsPukul=(P,D,f,ketuk=.12)=>{let N=agsSv();return[D,t=>{let v=0;for(const[r,a,q]of P)v+=a*Math.sin(AGSK*f*r*(t+.0006*Math.exp(-t/.02)))*Math.exp(-q*t);return v*Math.min(1,t*500)+ketuk*N(agsAc(),900,.6)*Math.exp(-t/.008)}]};
+// suara naga: pita suara bergetar kasar yang disaring rongga mulut yang membuka dan menutup
+const agsRaung=(D,F,M,E,{kasar=.5,G=31,napas=.25,sub=.5,h=24,dua=0}={})=>{const T=agsTb(Array.from({length:h},(_,k)=>1/Math.pow(k+1,.95))),A=agsSv(),B=agsSv();let p=Math.random(),j=0;return[D,t=>{j+=.004*(agsAc()-j*.6);const f=agsGr(F,t)*(1+j);p+=f/AGSR;let s=agsBc(T,p)+sub*agsBc(T,p*.5)+(dua?dua*agsBc(T,p*1.5):0);s*=1-kasar*(.5+.5*Math.sin(AGSK*G*t+2*Math.sin(AGSK*3.1*t)));const x=s+napas*agsAc(),m=agsGr(M,t),a=A(x,m,.24);return Math.tanh(1.3*(a+.55*B(x,m*2.45,.22)+.3*A.l))*agsGr(E,t)}]};
+const agsSiulan=N=>{const J=[];let w=.02;N.forEach(([m,d])=>{J.push([w,agsHz(m)],[w+d-.035,agsHz(m)]);w+=d});const D=w+.22,B=agsSv();let p=0;const E=[[0,0]];w=.02;N.forEach(([,d],i)=>{E.push([w+.03,1],[w+d*.7,.85],[w+d-.012,i<N.length-1?.3:.8]);w+=d});E.push([w+.16,0]);return[D,t=>{const f=agsGr(J,t);p+=f*(1+.004*Math.sin(AGSK*6*t))/AGSR;const e=agsGr(E,t);return e*(Math.sin(AGSK*p)+.05*Math.sin(AGSK*2*p)+.16*B(agsAc(),Math.min(3200,f),.2))}]};
+// siulan pribadi tiap penunggang: empat nada, tidak ada yang sama
+const AGSW={layang:[[83,.17],[88,.2],[85,.15],[90,.42]],selam:[[85,.3],[81,.26],[83,.22],[78,.5]],kemuning:[[90,.36],[88,.18],[83,.18],[88,.55]],sangga:[[78,.42],[81,.3],[76,.3],[78,.62]],garang:[[88,.13],[88,.13],[81,.2],[85,.4]],pemain:[[81,.2],[85,.2],[88,.2],[93,.5]]};
+const AGSB_={
+ ...Object.fromEntries([69,76,83].map(m=>['suling'+m,()=>agsSuling(m)])),...Object.fromEntries([71,76,81].map(m=>['tinggi'+m,()=>agsSwara(m,AGSF.tinggi)])),...Object.fromEntries([45,54,61].map(m=>['rendah'+m,()=>agsSwara(m,AGSF.rendah,m<50?4.2:3.1)])),
+ bonang57:()=>agsPukul([[1,1,2.1],[1.004,.5,1.9],[1.51,.24,4],[2.02,.32,3.4],[2.98,.12,7],[4.12,.05,12]],2.4,220),
+ bambu69:()=>agsPukul([[1,1,8.5],[2.02,.08,15],[3.03,.22,24],[5.2,.06,40]],.75,440,.35),
+ dung:()=>{let p=0,q=0;return[.75,t=>{p+=(64+96*Math.exp(-t/.034))/AGSR;let v=Math.tanh(2.4*Math.sin(AGSK*p)*Math.exp(-t/.17));if(t>.045){const u=t-.045;q+=(270+1500*u)/AGSR;v+=.42*Math.sin(AGSK*q)*Math.exp(-u/.045)}return v}]},
+ tak:()=>{const N=agsSv();return[.26,t=>1.6*N(agsAc(),1450,.35)*Math.exp(-t/.02)+.7*Math.sin(AGSK*395*t)*Math.exp(-t/.04)]},
+ rebana:()=>{const N=agsSv();let p=0;return[.85,t=>{p+=(84+58*Math.exp(-t/.022))/AGSR;return Math.tanh(2.2*Math.sin(AGSK*p)*Math.exp(-t/.2))+.8*N(agsAc(),820,.5)*Math.exp(-t/.03)}]},
+ plung:()=>{let p=0;return[.4,t=>{p+=(470+7200*t*Math.exp(-t/.09))/AGSR;return Math.sin(AGSK*p)*Math.min(1,t*300)*Math.exp(-t/.06)}]},
+ letup:()=>{const N=agsSv();return[.07,t=>N(agsAc(),2600,.4)*Math.exp(-t/.009)]},
+ pecah:()=>{const N=agsSv(),K=[0,.09,.15,.31,.36,.4,.62,.65];return[1,t=>{let v=0;K.forEach((w,i)=>{if(t>=w)v+=(1+i*.12)*Math.exp(-(t-w)/.012)});return v*N(agsAc(),2100+700*Math.sin(t*40),.4)}]},
+ sembrani0:()=>agsRaung(1.65,[[0,150],[.2,238],[.6,268],[1.05,182],[1.65,112]],[[0,380],[.45,860],[1,640],[1.65,340]],[[0,0],[.09,.8],[.5,1],[1,.7],[1.65,0]],{kasar:.55}),
+ sembrani1:()=>agsRaung(1.05,[[0,225],[.12,318],[.36,205],[.46,240],[.6,345],[1.05,190]],[[0,480],[.14,980],[.36,460],[.62,1050],[1.05,420]],[[0,0],[.05,1],[.28,.6],[.4,.04],[.47,.1],[.56,1],[.8,.5],[1.05,0]],{kasar:.35,G:38,napas:.32}),
+ sembrani2:()=>agsRaung(2.4,[[0,205],[.35,392],[1.2,428],[1.8,330],[2.4,226]],[[0,420],[.5,900],[1.5,780],[2.4,400]],[[0,0],[.16,.8],[.9,1],[1.7,.6],[2.4,0]],{kasar:.2,G:9,napas:.2,sub:.3}),
+ bahari0:()=>agsRaung(3.8,[[0,72],[.9,121],[2,99],[2.9,150],[3.8,90]],[[0,210],[1,430],[2,300],[2.9,560],[3.8,230]],[[0,0],[.5,.8],[1.7,.75],[2.8,1],[3.8,0]],{kasar:.16,G:5.4,napas:.05,sub:.35,h:30,dua:.28}),
+ bahari1:()=>agsRaung(2.1,[[0,112],[.45,157],[1.2,128],[2.1,82]],[[0,240],[.5,520],[2.1,220]],[[0,0],[.2,1],[1.1,.8],[2.1,0]],{kasar:.22,G:6.2,napas:.06,sub:.3,h:30,dua:.24}),
+ // Si Rukun mendengar dua lagu sekaligus, jadi suaranya dua nada berjarak kwint
+ rukun0:()=>agsRaung(.58,[[0,430],[.14,700],[.32,610],[.58,840]],[[0,800],[.2,1500],[.58,1200]],[[0,0],[.04,1],[.24,.6],[.36,.95],[.58,0]],{kasar:.1,G:24,napas:.08,sub:0,h:7,dua:.7}),
+ rukun1:()=>agsRaung(.95,[[0,480],[.2,560],[.26,540],[.44,660],[.5,620],[.95,860]],[[0,900],[.3,1500],[.95,1300]],[[0,0],[.04,1],[.17,.1],[.26,1],[.4,.1],[.52,1],[.7,.7],[.95,0]],{kasar:.05,G:20,napas:.06,sub:0,h:7,dua:.7}),
+ rukun2:()=>agsRaung(1.3,[[0,265],[.6,300],[1.3,235]],[[0,600],[.6,900],[1.3,600]],[[0,0],[.15,1],[.9,.8],[1.3,0]],{kasar:.85,G:23,napas:.12,sub:.2,h:12,dua:.4}),
+ kepak:()=>{const N=agsSv(),F=[[0,170],[.1,560],[.28,300],[.66,140]],E=[[0,0],[.085,1],[.2,.5],[.66,0]];let p=0;return[.66,t=>{p+=(48+40*Math.exp(-t/.08))/AGSR;return N(agsAc(),agsGr(F,t),.95)*agsGr(E,t)*(1-.28*Math.sin(AGSK*37*t))+.3*Math.sin(AGSK*p)*Math.exp(-(((t-.1)/.07)**2))}]},
+ kibas:()=>{const N=agsSv(),F=[[0,420],[.28,1700],[1.1,480]],E=[[0,0],[.22,1],[.5,.5],[1.1,0]];return[1.1,t=>N(agsAc(),agsGr(F,t)*(1+.25*Math.sin(t*71)*Math.sin(t*43)),.7)*agsGr(E,t)]},
+ ...Object.fromEntries(Object.keys(AGSW).map(k=>['siul-'+k,()=>agsSiulan(AGSW[k])]))};
+function agsMinta(k,dulu){if(AGS.B[k]||AGS.minta[k]||!AGSB_[k])return;AGS.minta[k]=1;const[D,f]=AGSB_[k]();AGS.antre[dulu?'unshift':'push']({k,g:agsIsi(D,f)})}
+function agsKerja(ms){const t0=performance.now();while(AGS.antre.length&&performance.now()-t0<ms){const q=AGS.antre[0],h=q.g.next();if(!h.done)continue;const b=AC.createBuffer(1,h.value.length,AGSR);b.getChannelData(0).set(h.value);AGS.B[q.k]=b;AGS.antre.splice(AGS.antre.indexOf(q),1)}}
+const agsBuf=k=>AGS.B[k]||(agsMinta(k,true),null);
+
+/* ---------- memainkan bunyi ---------- */
+const agsArah=(x,z)=>{const e=cam.matrixWorld.elements,a=x-cam.position.x,b=z-cam.position.z,l=Math.hypot(a,b);return l<1?0:(a*e[0]+b*e[2])/l*Math.min(1,l/12)*.75};
+const agsPan=(ke_,p)=>{if(!p||!AC.createStereoPanner)return ke_;const q=AC.createStereoPanner();q.pan.value=Math.max(-1,Math.min(1,p));q.connect(ke_);return q};
+function agsMain(k,{v=1,r=1,w=0,pan=0,ke:J,lp=0}={}){if(!AC||AC.state!=='running'||v<.004)return null;const b=agsBuf(k);if(!b)return null;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=r;g.gain.value=v;let o=s;if(lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;s.connect(f);o=f}o.connect(g);g.connect(agsPan(J||G_.ef,pan));s.start(Math.max(AC.currentTime,w));return{s,g}}
+// satu nada: alat k, not m (69 = A4), mulai w, lama d detik; alat pukul meluruh sendiri
+const AGSD={suling:[69,76,83],tinggi:[71,76,81],rendah:[45,54,61],bonang:[57],bambu:[69]},AGSU={suling:[.02,.07],tinggi:[.05,.16],rendah:[.07,.2]};
+function agsNot(k,m,w,d,v,J,pan){const D=AGSD[k];let a=D[0];D.forEach(q=>{if(Math.abs(q-m)<Math.abs(a-m))a=q});const q=agsMain(k+a,{v,r:Math.pow(2,(m-a)/12),w,pan,ke:J});if(!q)return;const U=AGSU[k];if(!U)return;const t=Math.max(AC.currentTime,w),G=q.g.gain;G.value=0;G.setValueAtTime(0,t);G.linearRampToValueAtTime(v,t+U[0]);G.setValueAtTime(v,t+Math.max(U[0],d-.04));G.setTargetAtTime(0,t+Math.max(U[0],d-.04),U[1]);q.s.stop(t+d+U[1]*7)}
+
+/* ---------- Lagu Penetas: [ketuk, lama, not], satu ketuk = seperempat, 48 ketuk ---------- */
+const AGSP=[[0,1,71],[1,1,76],[2,1,78],[3,2,81],[5,1,78], [12,1,71],[13,1,76],[14,1,78],[15,2,83],[17,1,81], [24,1,81],[25,1,78],[26,1,76],[30,1,78],[31,1,76],[32,1,73], [36,2,76],[38,1,78],[39,1,81],[40,1,78],[41,1,76],[42,2,73],[44,1,71],[45,3,69]];
+const AGSN=[[6,2,61],[8,1,64],[9,3,59], [18,2,64],[20,1,61],[21,3,54], [27,1,54],[28,1,57],[29,1,59],[33,1,57],[34,1,59],[35,1,61], [36,2,61],[38,1,59],[39,1,57],[40,1,59],[41,1,61],[42,2,64],[44,1,64],[45,3,57]];
+// sela di antara lagu: suling bebas Pawana dan gong kecil Ranu
+const AGSV={P:[[[0,3,81],[3,1.5,83],[4.5,.5,81],[5,1,78],[6,3,76],[12,1,73],[13,1,76],[14,1,78],[15,3,81],[18,1.5,83],[19.5,1.5,81],[21,3,78],[27,.5,76],[27.5,.5,78],[28,2,81],[30,1,88],[31,1,85],[32,1,83],[33,3,81],[39,1,78],[40,1,76],[41,1,73],[42,4,76]],[[0,5,76],[6,5,83],[12,2,81],[14,4,78],[24,5,85],[30,2,83],[32,4,78],[38,5,76]]],
+ R:[[[0,2,57],[2,1,59],[3,3,61],[6,2,64],[8,1,61],[9,3,59],[15,1,54],[16,1,57],[17,1,59],[18,3,57],[24,2,61],[26,1,64],[27,3,66],[30,1,64],[31,1,61],[32,1,59],[33,3,61],[39,2,59],[41,1,57],[42,4,54]],[[0,3,57],[6,3,61],[12,3,59],[18,3,54],[24,3,57],[30,3,64],[36,3,61],[42,3,57]]]};
+// iringan tiap birama: [nada dasar, tiga nada petikan]
+const AGSC=(E,F,A,B)=>[E,F,A,B,E,B,A,F,A,F,A,E,A,F,E,A],AGSH=AGSC([40,[64,71,76]],[42,[66,69,73]],[45,[69,73,76]],[47,[66,71,76]]);
+const agsBus=()=>{if(AGS.mus&&AGS.mus.ac===AC)return AGS.mus;const g=(v,ke_)=>{const q=AC.createGain();q.gain.value=v;q.connect(ke_);return q},f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=9000;const M=AGS.mus={ac:AC,f,w:0,i:0,k:{},dgr:0};M.ut=g(0,G_.duck);f.connect(M.ut);
+ // ruang bergema: hanya di HP yang kuat
+ if(!HEMAT&&!GFX.r){const R_=AC.sampleRate,n=R_*1.7|0,b=AC.createBuffer(2,n,R_)/* laju harus sama dengan AC */;for(let c=0;c<2;c++){const d=b.getChannelData(c);let l=0;for(let i=0;i<n;i++){l+=(.5-.35*i/n)*Math.min(1,22050/R_)*(agsAc()-l);d[i]=l*Math.exp(-i/n*5)*Math.min(1,i/300)}}const C=AC.createConvolver();C.buffer=b;M.gema=g(.34,C);C.connect(f)}
+ ['P','R','B','G','J'].forEach(k=>{M[k]=g(0,f);M.k[k]=0;if(M.gema&&k!=='J')M[k].connect(M.gema)});return M};
+const agsLagu=(L,s,f)=>{for(const n of L)if(n[0]===s)f(n[1],n[2])};
+// satu setengah ketuk musik jelajah. i = setengah ketuk ke berapa, L = lama satu ketuk
+function agsKetuk(M,i,w,L){const x=i%96,s=x/2,br=(x/6|0)%16,b=x%6,n=(i/96|0)%4,[d,T]=AGSH[br],a=rmS(ARGA).a,utuh=a>8,on=k=>M.k[k]>.02,sm=AGM.on,h=L/2,tema=n%2===0,l4=s>=36&&!utuh;
+ if(on('P')){const J=M.P,p=sm==='balap';
+  if(p||n<3||b%2===0)agsNot('bambu',T[[0,1,2,1,2,1][b]]+(br%4===3&&b>3?12:0),w,0,(b?.075:.12)*(p?1.3:1),J,.25);
+  if(b===0)agsMain('rebana',{v:p?.42:.17,w,ke:J});else if(p&&(b===3||b===5))agsMain('rebana',{v:.24,r:1.25,w,ke:J});if(p&&b%2)agsMain('tak',{v:.07,r:1.4,w,ke:J,pan:-.3});
+  if(tema){if(!l4)agsLagu(AGSP,s,(D,m)=>{agsNot('suling',m,w,D*L,.3,J,.12);if(n===2||utuh)agsNot('tinggi',m,w,D*L,.13,J,-.15)})}else agsLagu(AGSV.P[n===1?0:1],s,(D,m)=>{agsNot('suling',m,w,D*L,.24,J,.12);if(D>=3&&Math.random()<.5)agsNot('suling',m>83?m-12:m+(m%12===4||m%12===9||m%12===6?7:5),w+L,(D-1)*L,.06,J,-.35)});
+  if(x%24===0&&n===3)agsNot('tinggi',T[1],w,5.4*L,.07,J,-.2)}
+ if(on('R')){const J=M.R,p=sm==='selancar',K=x%12;
+  if(K===0||K===7&&(p||n!==3)||p&&K===3)agsMain('dung',{v:K?.24:.36,w,ke:J});if(K===4||K===9||K===11||p&&K%2===1&&K!==7)agsMain('tak',{v:K===11?.06:.11,r:.8+.05*(K%3),w,ke:J,pan:.2});if(Math.random()<(p?.1:.05))agsMain('plung',{v:.07,r:.7+Math.random()*.8,w:w+Math.random()*h,ke:J,pan:Math.random()*1.2-.6});
+  if([0,2,5].includes(b)||p&&b===3)agsNot('bonang',[d+12,0,d+19,d+24,0,d+24][b],w,0,b?.11:.17,J,-.25);
+  if(x%12===0)agsNot('rendah',d,w,5.6*L,.15,J,0);
+  if(tema){if(!l4)agsLagu(AGSN,s,(D,m)=>{agsNot('rendah',m,w,D*L,.32,J,-.1);agsNot('bonang',m,w,0,.13,J,.15)})}else agsLagu(AGSV.R[n===1?0:1],s,(D,m)=>agsNot('bonang',m,w,0,.22,J,.15))}
+ if(on('B')){const J=M.B;if(x%48===0)arNada('gong',-100,.34,w,J);else if(x%48===24)arNada('gong',400,.2,w,J);if(b===0||b===3&&n%2)arNada('bilah',(T[(br+b)%3]-60)*100,.12,w,J);if(b===4&&br%2)arNada('bilah',(T[2]-60)*100,.06,w,J)}
+ if(on('G')){const J=M.G;agsLagu(AGSP,s,(D,m)=>agsNot('tinggi',m,w,D*L*1.05,.17,J,0));if(s<36)agsLagu(AGSN,s,(D,m)=>agsNot('rendah',m,w,D*L*1.05,.2,J,0));if(x%24===0)agsNot('bonang',d+12,w,0,.16,J,0)}
+ if(on('J')){const J=M.J,K=x%8;if(K===0||K===3)agsMain('dung',{v:K?.3:.45,r:.8,w,ke:J});if(K===6||K===7&&n%2)agsMain('rebana',{v:.22,r:.9,w,ke:J});if(x%16===0){agsNot('rendah',42,w,9*h,.26,J,-.2);agsNot('rendah',43,w+.05,9*h,.1,J,.25)}if(x%32===20)agsNot('suling',[69,66+3,73,71][(i/32|0)%4],w,3*L,.1,J,.3)}}
+// keras tiap lapis menurut tempat pemain
+function agsLapis(M,u,w,y){const a=rmS(ARGA).a,V={P:0,R:0,B:0,G:0,J:0},m=AGM.on;if(m==='balap')V.P=1.1;else if(m==='selancar')V.R=1.1;else if(m==='jelaga')V.J=1;else{const h=wlHal(12,60,y),di=AGI.map(([p,q,r])=>Math.max(0,1-Math.max(0,Math.hypot(u-p,w-q)-r)/34)),tm=Math.max(di[6],di[7],di[8]),br=Math.max(di[2],di[3],di[4]),g=wlHal(30,14,Math.hypot(u,w+8));
+  V.P=Math.max(h,tm*(1-h));V.R=br*(1-h);V.B=(1-Math.max(tm,br))*(1-h);V.P=Math.max(V.P,V.B*.38);V.R=Math.max(V.R,V.B*.38);V.B=Math.max(V.B,.25);
+  if(a>8){V.P=Math.max(V.P,.55);V.R=Math.max(V.R,.55)}else{V.G=g*(1-h);const k=1-.92*V.G;V.P*=k;V.R*=k;V.B*=k}}
+ for(const k in V)if(Math.abs(V[k]-M.k[k])>.03||!V[k]&&M.k[k]){M.k[k]=V[k];ke(M[k].gain,V[k],m?.8:3)}}
+function agsMusik(){if(!AC||AC.state!=='running'||!RS.vm)return;const M=agsBus(),n=AC.currentTime,L=.55;M.dgr=n;if(!M.nut){M.nut=1.15;ke(M.ut.gain,1.15,1)}if(M.w<n-.5){M.w=n+.25}while(M.w<n+.35){agsKetuk(M,M.i++,M.w,L);M.w+=L/2}}
+{const f=rmMusik;rmMusik=function(H){return H===ARGA?agsMusik():f(H)}}
+
+/* ---------- kegiatan Lagu Penetas dan pesta: lagunya dinyanyikan utuh ---------- */
+{const f=arNada;arNada=function(k,c,v,w,j){if(!AGS.bisu)return f(k,c,v,w,j)}}
+// iringan utuh pada setengah ketuk x; vP dan vR = keras nyanyian tiap suku
+function agsUtuh(x,w,L,vP,vR,J){const s=x/2,b=x%6,br=(x/6|0)%16,[d,T]=AGSH[br];if(x>=96)return;agsNot('bambu',T[[0,1,2,1,2,1][b]],w,0,b?.07:.11,J,.3);if([0,2,5].includes(b))agsNot('bonang',[d+12,0,d+19,0,0,d+24][b],w,0,b?.1:.16,J,-.3);if(b===0){agsMain(br%2?'rebana':'dung',{v:.26,w,ke:J});if(br%2===0)agsNot('rendah',d,w,5.6*L,.13,J,0)}else if(b===4)agsMain('tak',{v:.07,w,ke:J,pan:.2});if(x%48===0||x===90)arNadaAsli('gong',-300,.42,w,J);
+ if(vP)agsLagu(AGSP,s,(D,m)=>{agsNot('tinggi',m,w,D*L,.3*vP,J,.18);agsNot('suling',m,w,D*L,.17*vP,J,.3);if(s>=36)agsNot('suling',m+12>88?m:m+12,w,D*L,.05*vP,J,.4)});if(vR)agsLagu(AGSN,s,(D,m)=>{agsNot('rendah',m,w,D*L,.42*vR,J,-.18);agsNot('bonang',m,w,0,.12*vR,J,-.3)})}
+const arNadaAsli=(k,c,v,w,J)=>{const b=AGS.bisu;AGS.bisu=0;arNada(k,c,v,w,J);AGS.bisu=b};
+// T = detik lagu yang sedang berjalan; menjadwalkan sedikit di depan
+function agsIring(d,T,L,vP,vR){if(!AC||AC.state!=='running')return;const M=agsBus(),J=M.f;M.dgr=AC.currentTime;if(M.nut!==1.15){M.nut=1.15;ke(M.ut.gain,1.15,.3)}if((M.lp||9000)!==9000){M.lp=9000;ke(M.f.frequency,9000,.3)}d.agx=d.agx||0;while(d.agx<96&&d.agx*L/2<T+.22){const t=d.agx*L/2-T;if(t>-.1)agsUtuh(d.agx,AC.currentTime+Math.max(0,t),L,vP,vR,RS.vm?J:G_.ef);d.agx++}}
+// landasan: 0 emas (Pawana), 2 toska (Ranu), 1 putih (nada sela dan nada bersama)
+const AGSTK=(()=>{const N=Array(48).fill(-1),isi=(L,a)=>L.forEach(([s],i)=>{if(s<36)N[s]=s%2?1:a});isi(AGSP,0);isi(AGSN,2);[36,38,39,40,41,42,44,45].forEach((s,i)=>N[s]=[0,1,2,1,0,2,1,1][i]);return N})();
+{const M=AGM_.penetas,mulai=M.mulai,tick=M.tick,tekan=M.tekan;M.sunyi=1;
+ M.mulai=function(H){['tinggi71','tinggi76','tinggi81','rendah54','rendah61','rendah45','suling76','suling83','bonang57','bambu69','dung','rebana','tak'].forEach(k=>agsMinta(k,true));mulai.call(this,H);if(window.__rk&&window.__rk.o)window.__rk.o.nada=AGSTK};
+ M.tick=function(H,dt,t){tick.call(this,H,dt,t);const d=AGM.d;if(d&&AGM.f!=='usai')agsIring(d,d.T-1.9,.5,.16,.16)};
+ // nada yang tepat dinyanyikan suku pemiliknya; yang meleset tetap bunyi gong pelan seperti kegiatan irama lain
+ M.tekan=function(j){const S=window.__rk&&window.__rk.S,L=S?S.n.filter(n=>n.on&&n.j===j).map(n=>[n,n.t]):[],s0=AGM.s;AGS.bisu=1;try{tekan.call(this,j)}finally{AGS.bisu=0}if(AGM.f==='usai')return;if(AGM.s===s0)return arNada('gong',ARGA.lagu.dasar-600,.12);const q=L.find(([n])=>!n.on);if(!q||!AC||AC.state!=='running')return;const s=Math.round((q[1]-1.9)/.5),w=AC.currentTime;let ada=0;
+  agsLagu(AGSP,s,(D,m)=>{ada=1;agsNot('tinggi',m,w,D*.5,.42,G_.ef,.15);agsNot('suling',m,w,D*.5,.24,G_.ef,.25)});agsLagu(AGSN,s,(D,m)=>{ada=1;agsNot('rendah',m,w,D*.5,.55,G_.ef,-.15);agsNot('bonang',m,w,0,.3,G_.ef,-.2)});if(!ada)arNada('bilah',ARGA.lagu.dasar,.4)}}
+{const M=AGM_.pesta,mulai=M.mulai,tick=M.tick;
+ M.mulai=function(H){mulai.call(this,H);AGM.d.ags=[[5.7,()=>agsMain('pecah',{v:.7})],[6.9,()=>agsNaga('rukun',AGX.rukun,{v:1,i:0})],[9.6,()=>agsNaga('rukun',AGX.rukun,{v:.9,i:1})],[13.8,()=>agsNaga('sembrani',null,{v:.7,i:2,pan:-.5})],[15,()=>agsNaga('bahari',null,{v:.7,i:0,pan:.5})],[16.6,()=>agsNaga('sembrani',null,{v:.45,i:0,r:.85,pan:.4})],[20.6,()=>agsNaga('rukun',AGX.rukun,{v:.8,i:1})]]};
+ M.tick=function(H,dt,t){AGS.bisu=1;try{tick.call(this,H,dt,t)}finally{AGS.bisu=0}const d=AGM.d;if(!d||AGM.f==='usai')return;agsIring(d,AGM.t-.8,.5,1,1);while(d.ags&&d.ags.length&&AGM.t>=d.ags[0][0])d.ags.shift()[1]()}}
+
+/* ---------- naga dan siulan ---------- */
+// tiap naga yang dibuat dicatat, jadi suaranya datang dari tempat naganya
+{const c=(f,j)=>function(...q){const g=f.apply(this,q);AGS.naga.push({g,j,v:q[0]||0,s:null,z:0,a:0,k:0});return g};argSembrani=c(argSembrani,'sembrani');argBahari=c(argBahari,'bahari');argRukun=c(argRukun,'rukun')}
+const _agv=new THREE.Vector3(),agsTampak=g=>{for(let o=g;o;o=o.parent){if(!o.visible)return false;if(o===scene)return true}return false};
+const agsDi=q=>q?Array.isArray(q)?_agv.set(...q):q.getWorldPosition(_agv):null;
+// jenis: sembrani | bahari | rukun. i = ragam suara, r = tinggi rendah (naga tua .82, naga muda 1.25), t = tunda
+function agsNaga(j,di,{v=1,r=1,t=0,i,pan}={}){const n={sembrani:3,bahari:2,rukun:3}[j];if(!n||!AC||AC.state!=='running'||!RS.ve)return null;const p=agsDi(di),d=p?p.distanceTo(cam.position):8,k=v*34/(34+d)*(1-.95*AGS.q),P=pan??(p?agsArah(p.x,p.z):0);if(i===undefined)i=Math.random()*n|0;const R_=r*(.96+Math.random()*.08),w=AC.currentTime+t,K=j+i,lp=d>50?Math.max(900,7000-d*30):0,o=agsMain(K,{v:k*.62,r:R_,w,pan:P,lp});
+ // pantulan dari menara batu
+ if(o&&j!=='rukun'&&d>14&&!AGS.air){agsMain(K,{v:k*.2,r:R_,w:w+.38,pan:-P,lp:1500});agsMain(K,{v:k*.1,r:R_,w:w+.81,pan:P*.5,lp:900})}return o}
+function agsSiul(k,di,{v=1,t=0}={}){const p=agsDi(di),d=p?p.distanceTo(cam.position):5;return RS.ve?agsMain('siul-'+(AGSW[k]?k:'pemain'),{v:v*.34*16/(16+d)*(1-.95*AGS.q),w:AC?AC.currentTime+t:0,pan:p?agsArah(p.x,p.z):0}):null}
+// kepakan mengikuti gerak sayap yang sebenarnya: sendi yang paling lebar ayunannya dianggap sayap, bunyi saat mulai mengayun turun
+function agsKepak(q,dt){const g=q.g;if(!q.s){q.s=[];const cari=(o,n)=>{o.children.forEach(c=>{if(c.isMesh)return;q.s.push([c,c.rotation.z,0]);if(n<3)cari(c,n+1)})};cari(g,0)}
+ let b=null;for(const e of q.s){const d=e[0].rotation.z-e[1];e[1]=e[0].rotation.z;e[2]=e[2]*.985+Math.abs(d);e[3]=d;if(!b||e[2]>b[2])b=e}if(!b||dt<=0)return;const l=b[3]/dt*(b[0].position.x<0?-1:1);q.k=Math.max(q.k*.97,Math.abs(l));const naik=l>.15?1:l<-.15?-1:q.a;if(q.a===1&&naik===-1&&q.k>.8){const p=agsDi(g),d=p.distanceTo(cam.position),s=g.getWorldScale(_agw).x;if(d<80){const v=(1-.95*AGS.q)*14/(14+d)*(1-d/80);if(q.j==='bahari')agsMain('kibas',{v:v*.3,r:.9+Math.random()*.2,pan:agsArah(p.x,p.z)});else agsMain('kepak',{v:v*(q.j==='rukun'?.4:.8),r:(q.j==='rukun'?1.7:s<.7?1.12:.86)*(.94+Math.random()*.12),pan:agsArah(p.x,p.z)})}}q.a=naik}
+const _agw=new THREE.Vector3();
+{const f=SFX.pet;SFX.pet=id=>/rukun/i.test(id)?agsNaga('rukun',pl,{v:.9}):f(id)}
+
+/* ---------- alam: angin, ombak, air terjun, bawah air (satu derau, beberapa saringan) ---------- */
+// air terjun [u, w, y bawah, y atas]: Air Terjun Senandung dan semua air terjun Pulau Awang
+const AGSA=[[0,-29,0,46,1],...AGW.map(([u,w,y,r,L],j)=>{const a=j*2+.4;return L?[u+Math.sin(a)*r,w+Math.cos(a)*r,y-L,y,.8]:null}).filter(Boolean)];
+function agsAlam(){if(AGS.alam)return AGS.alam;const n=AGSR*5|0,m=AGSR*.4|0,b=AC.createBuffer(1,n,AGSR),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=agsAc()*.5;for(let i=0;i<m;i++){const k=i/m;d[i]=d[i]*Math.sqrt(k)+d[n-m+i]*Math.sqrt(1-k)}const S=[],A=AGS.alam={S,v:{}};
+ const g=(v,J)=>{const q=AC.createGain();q.gain.value=v;q.connect(J);return q},lfo=(f,v,par)=>{const o=AC.createOscillator(),a=AC.createGain();o.frequency.value=f;a.gain.value=v;o.connect(a);a.connect(par);o.start();S.push(o)};
+ const lapis_=(nm,L)=>{const pn=AC.createStereoPanner?AC.createStereoPanner():null;if(pn)pn.connect(A.f);const G=A[nm]=g(0,pn||A.f);G.pan=pn;A.v[nm]=0;L.forEach(([tp,fr,Q,v,r,lf,dv,df])=>{const s=AC.createBufferSource(),q=AC.createBiquadFilter(),e=g(v,G);s.buffer=b;s.loop=true;s.loopEnd=(n-m)/AGSR;s.playbackRate.value=r;q.type=tp;q.frequency.value=fr;q.Q.value=Q;s.connect(q);q.connect(e);s.start(0,Math.random()*3);S.push(s);if(lf)lfo(lf,v*dv,e.gain);if(df)lfo(lf*1.37,df,q.frequency)})};
+ A.f=AC.createBiquadFilter();A.f.type='lowpass';A.f.frequency.value=9500;A.f.connect(G_.sua);
+ lapis_('angin',[['bandpass',330,.9,1.5,.7,.11,.45,130],['bandpass',900,3.2,.55,1,.17,.8,320],['lowpass',160,.5,1.3,.6,.07,.4]]);
+ lapis_('ombak',[['lowpass',380,.4,1.1,.8,.13,.35],['bandpass',1100,.6,.62,1,.119,.85,260],['highpass',2800,.4,.11,1.1,.119,.9]]);
+ lapis_('terjun',[['lowpass',420,.5,1.5,.75,.31,.08],['bandpass',1000,.5,.8,1,.43,.1]]);lapis_('percik',[['highpass',2300,.4,.55,1.15,.7,.12],['bandpass',1900,.6,.6,.9,.53,.12]]);
+ // bawah air melewati saringan sendiri supaya tetap terdengar saat yang lain teredam
+ lapis_('bawah',[['lowpass',210,.8,2.4,.55,.09,.4,60],['bandpass',420,2.5,.7,.5,.15,.6,110]]);return A}
+function agsLepas(){const A=AGS.alam;AGS.alam=null;if(A)A.S.forEach(s=>{try{s.stop()}catch(e){}})}
+const agsSet=(A,k,v,s=1.2)=>{if(Math.abs(v-A.v[k])>.012||!v&&A.v[k]){A.v[k]=v;ke(A[k].gain,v,s)}};
+function agsAlamTick(u,w,y){const A=agsAlam(),m=AGM.on,a=rmS(ARGA).a,c=ARGA.c,cx=cam.position.x-c[0],cz=cam.position.z-c[1],cy=cam.position.y,jauh=m==='selancar'||m==='jelaga';
+ const q=m==='jelaga'?.55:a<9&&!m?wlHal(66,30,Math.hypot(u+6,w+182))*wlHal(60,30,y):0;AGS.q=q;const air=AGS.selam!==null?+!!AGS.selam:!jauh&&cy<-.6?1:0;if(air!==AGS.air){AGS.air=air;if(air)agsMain('kibas',{v:.5,r:.7})}
+ const e=agTepi(u,w),darat=1-.8*wlHal(-4,-30,e),tinggi=1/(1+Math.max(0,y)/22),gb=wlHal(52,16,Math.hypot(u-100,w+118)),dg=1-q*.8,ud=1-air;
+ agsSet(A,'angin',(m==='balap'?.85:m==='selancar'?.3:m==='jelaga'?.35:Math.min(.8,.12+.42*wlHal(20,90,y)+.5*gb*tinggi))*(m==='jelaga'?1:dg)*ud);
+ // air terjun didengar dari antara kamera dan pemain; ombak mengalah bila air terjun dekat
+ let v=0,px=0,b=0;const lx=cx*.4+u*.6,lz=cz*.4+w*.6;if(!jauh)AGSA.forEach(([p,r,y0,y1,s])=>{const d=Math.max(0,Math.hypot(lx-p,lz-r,Math.max(0,y0-cy,cy-y1))-5),k=s/(1+(d/19)**2);v+=k;if(k>b)b=k;px+=k*agsArah(p+c[0],r+c[1])});
+ agsSet(A,'ombak',(m==='selancar'?.75:m==='jelaga'?0:m==='balap'?.12:.6*darat*tinggi*(1-.6*Math.min(1,v)))*dg*ud);
+ agsSet(A,'terjun',Math.min(1,v)*dg*(1-.6*air),.7);agsSet(A,'percik',Math.min(1,Math.pow(Math.min(1,v),1.7))*dg*ud,.7);if(A.terjun.pan&&v>.02){const P=px/v*(1-b*.6);[A.terjun,A.percik].forEach(o=>ke(o.pan.pan,P,.6))}
+ agsSet(A,'bawah',air?.9:0,.4);const f=air?1100:9500-7600*q;if(Math.abs(f-(A.lp||9500))>60){A.lp=f;ke(A.f.frequency,f,.5)}
+ const M=AGS.mus;if(M&&m!=='penetas'&&m!=='pesta'){const h=air?620:m==='jelaga'?9000:9000-8350*Math.min(1,q*1.15);if(Math.abs(h-(M.lp||9000))>50){M.lp=h;ke(M.f.frequency,Math.max(320,h),.8)}const o=1.15*(m?1:1-.55*q)*(air?.8:1);if(Math.abs(o-M.nut)>.03){M.nut=o;ke(M.ut.gain,o,.8)}}
+ // bunyi kecil: gelembung, tetes gua, letupan bara
+ if(air&&Math.random()<.35)for(let i=0,n=2+Math.random()*4;i<n;i++)agsMain('plung',{v:.05+.06*Math.random(),r:.6+Math.random()*.9,w:AC.currentTime+i*.07,pan:Math.random()*1.2-.6,ke:G_.sua});
+ const dgua=Math.hypot(u+126,w+104);if(!m&&!air&&dgua<30&&Math.random()<.1){const r=1.1+Math.random()*.7;[0,.23,.46].forEach((x,i)=>agsMain('plung',{v:.2*(1-dgua/32)*Math.pow(.42,i),r,w:AC.currentTime+x,pan:(i%2?-.4:.4),ke:G_.sua}))}
+ if((q>.12&&y<30)&&Math.random()<.75*q+.1)for(let i=0;i<3;i++)agsMain('letup',{v:q*(.1+.35*Math.random()),r:.6+Math.random()*.9,w:AC.currentTime+Math.random()*.2,pan:Math.random()*1.4-.7,ke:G_.sua})}
+// burung siang dan jangkrik dari suasana umum ikut meredup di dalam kabut, di bawah air, dan di atas awan
+{const f=suasana;suasana=function(n,v,r){f(n,AGS.kini&&(n==='s-siang'||n==='s-malam')?v*(1-.95*AGS.q)*(AGS.air?0:1)*(pl.position.y>40?.4:.8):v,r)}}
+
+/* ---------- detak ---------- */
+// penunggang bersiul saat pemain mendekat, lalu naganya menjawab
+const AGSJ={layang:['sembrani',1.22],kemuning:['sembrani',.82],garang:['sembrani',.9],selam:['bahari',1.5],sangga:['bahari',.85]};
+function agsHidup(dt,H,p){if(AGM.on||dlgOpen||AGS.q>.5||AGS.air&&Math.random()<.5)return;for(const k in AGSJ){AGS.siulT[k]=(AGS.siulT[k]||0)-dt;const o=H.org[k];if(!o||AGS.siulT[k]>0||Math.hypot(o.x-p.x,o.z-p.z)>13||p.y>8)continue;AGS.siulT[k]=55;if(!agsSiul(k,[o.x,2.4,o.z])){AGS.siulT[k]=1;continue}for(const e in AGSJ)if(e!==k)AGS.siulT[e]=Math.max(AGS.siulT[e]||0,8);/* bergantian, tidak bersahutan sekaligus */const J=AGSJ[k];if(k!=='garang'||rmS(H).a>8){// naga Paman Garang baru pulang di akhir cerita
+  const q=AGS.naga.filter(n=>n.j===J[0]&&agsTampak(n.g)).map(n=>[n,agsDi(n.g).distanceTo(p)]).sort((a,b)=>a[1]-b[1])[0];agsNaga(J[0],q&&q[1]<120?q[0].g:null,{v:q&&q[1]<120?1:.35,r:J[1],t:1.5})}AGS.jeda=Math.max(AGS.jeda,9)}
+ if((AGS.jeda-=dt)<=0){const L=AGS.naga.filter(n=>agsTampak(n.g)&&agsDi(n.g).distanceTo(p)<230);if(!L.length){AGS.jeda=8;return}const n=L[Math.random()*L.length|0];AGS.jeda=13+Math.random()*17;agsNaga(n.j,n.g,{v:n.j==='rukun'?.7:.85,r:n.j==='sembrani'?[1,.82,1.22][n.v%3]:n.j==='bahari'?[1,.85,1.2][n.v%3]:1})}}
+{const f=konserTick;konserTick=function(dt,t){f(dt,t);const H=RMK.kini,on=started&&H===ARGA&&!B;AGS.kini=on;if(!AC||AC.state!=='running')return;const M=AGS.mus;
+  if(M&&M.nut&&AC.currentTime-M.dgr>.5){M.nut=0;ke(M.ut.gain,0,1)}// pertarungan atau pergi: musik surut
+  if(!on){if(AGS.alam){const A=AGS.alam;if(!AGS.lepas)Object.keys(A.v).forEach(k=>agsSet(A,k,0,.8));if((AGS.lepas+=dt)>4)agsLepas()}return}
+  AGS.lepas=0;if(!RS.vm&&!RS.ve)return;if(!AGS.mulai){AGS.mulai=true;['bambu69','rebana','suling76','suling83','bonang57','dung','tak','rendah54','rendah45','rendah61','suling69','kepak','plung','sembrani1','sembrani0','siul-layang','tinggi76','tinggi71','tinggi81','bahari1','bahari0','sembrani2','kibas','letup','siul-selam','siul-kemuning','siul-sangga','siul-garang','rukun0','rukun1','rukun2','pecah'].forEach(k=>agsMinta(k))}
+  agsKerja(HEMAT||GFX.r?2.5:4);const p=pl.position,[u,w]=[p.x-H.c[0],p.z-H.c[1]],h=Math.min(dt,.05),jauh=AGM.on==='selancar'||AGM.on==='jelaga',y=jauh?0:p.y;
+  if(RS.ve)for(const q of AGS.naga){if(!agsTampak(q.g)){q.s&&(q.a=0);continue}if(agsDi(q.g).distanceTo(cam.position)<90)agsKepak(q,dt)}
+  agsHidup(h,H,p);if((AGS.T-=dt)<=0){AGS.T=.2;if(RS.ve)agsAlamTick(u,w,y);if(RS.vm)agsLapis(agsBus(),u,w,y)}}}
+window.__ags={AGS,AGSB_,AGSP,AGSN,AGSTK,agsMain,agsNaga,agsSiul,agsKetuk,agsUtuh,agsBus,agsIsi,agsAlam};
+
+/* =====================================================================
+   MISI SAMPINGAN TELUK SERIBU MENARA — delapan misi yang terbuka setelah cerita "Senandung Pasang Angin" tamat
+   (docs/ras/arga.md bagian 8). Semua misi boleh diulang.
+     AMI      daftar misi: {k, n, ic, d keterangan, di tempat, st() tulisan kemajuan, at() tujuan panah [u,w]}
+     amLomba  mesin lomba terbang atau menyelam: lintasan, gelang, lawan, dan catatan waktu
+     amKebun  petak tanam yang tumbuh menurut waktu sungguhan (bibit pohon di Lembah Jelaga, rangka karang di Gua Biru)
+   Warga lama mendapat pilihan tambahan lewat amWarga(k, f), jadi berkas wilayah (..._xb_wl_arga.js) tidak diubah.
+   Si Rukun sebagai peliharaan ada di ..._xd_arga_rukun.js, bab dan halamannya di ..._xe_arga_bab.js.
+   Simpanan RS.arg, baru dibuat setelah cerita tamat. Simpanan akun dibatasi 12.000 huruf, jadi isinya ringkas:
+     m misi yang tuntas, k misi yang diikuti panah, h hari terakhir, d jatah hari itu, r [poin tumbuh, buah ara, ikan, hafal siulan, tahap yang sudah dirayakan],
+     s siulan (empat nada), b balap [minggu, catatan minggu ini, catatan terbaik, piala], l catatan terbaik selam,
+     t petak pohon, c petak karang (menit saat ditanam), n bit naga yang tercatat, j langkah antar pelana, p langkah Si Siput
+   ===================================================================== */
+const amBuka=()=>!!RS.rs.p.arga&&RS.rs.p.arga.a>=9;
+const AM={o:null,H:null,PT:[],PK:[],naga:[],menara:[]};
+function amS(){let s=RS.arg;if(!s||typeof s!=='object'||Array.isArray(s))s=RS.arg={};if(AM.o!==s){AM.o=s;const D={m:[],k:'',h:'',d:{},r:[0,0,0,0,1],s:[],b:[0,0,0,0],l:0,t:[],c:[],n:0,j:0,p:0};for(const k in D)if(typeof s[k]!==typeof D[k]||Array.isArray(s[k])!==Array.isArray(D[k])||s[k]===null)s[k]=D[k];[['r',5],['b',4]].forEach(([k,n])=>{for(let i=0;i<n;i++)if(!Number.isFinite(s[k][i]))s[k][i]=0})}
+ const h=today();if(s.h!==h){s.h=h;s.d={}}return s}
+const amJatah=k=>amS().d[k]||0,amPakai=(k,n=1)=>{amS().d[k]=amJatah(k)+n};
+const amSudah=k=>amS().m.includes(k),amMenit=()=>Math.floor(Date.now()/6e4)-29453760;
+const amMinggu=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)};
+const amWaktu=t=>t?t.toFixed(1).replace('.',',')+' detik':'belum ada';
+// satu misi tuntas: hadiah sekali, Si Rukun ikut tumbuh, lalu tawarkan misi berikutnya
+function amTuntas(k,n,x,t){const s=amS(),M=AMI.find(q=>q.k===k),baru=!s.m.includes(k);if(baru){s.m.push(k);if(k!=='rukun')s.r[0]++}if(s.k===k)s.k='';rsave(true);ARAH.T=0;hudR();if(!baru)return say(n,x,[{t:t||'Sip! 🌟',p:1}]);
+ SFX.magic();const p=pl.position;for(let i=0;i<4;i++)setTimeout(()=>burst(p.x+Math.sin(i*1.6)*3,p.y+3+i%2,p.z+Math.cos(i*1.6)*3,24,[0xffd070,0x2ec4b6,0xffffff,0xff7a9a][i],7),i*220);
+ const h=arHadiah(260,.12),sisa=AMI.filter(q=>!s.m.includes(q.k));achCheck();
+ say(n,`${x}<br><b>${h}</b><br>${M.ic} Misi <b>${M.n}</b> tuntas! ${sisa.length?`Misi sampingan Arga: <b>${AMI.length-sisa.length} dari ${AMI.length}</b>.`:'<b>Semua misi sampingan Arga tuntas!</b> 🎉'}`,[{t:t||'Hore! 🌟',p:1},...(sisa.length?[{t:'📋 Misi lain',f:()=>openPanel('misiarga')}]:[])])}
+const amPilih=k=>{const s=amS();s.k=k;rsave(true);RS.arahOff=false;ARAH.T=0;ARAH.ganti=true;hudR()};
+// pilihan tambahan di percakapan warga: f(H,s) mengembalikan [teks, [pilihan...]] atau null (obrolan biasa)
+const amWarga=(k,f)=>{const o=ARGA.orang.find(q=>q.k===k),g=o.talk;o.talk=(H,q)=>{const r=amBuka()&&f(H,amS());if(!r)return g(H,q);say(`${o.n} · ${o.r}`,r[0],[...r[1],{t:'💬 Ngobrol',p:!r[1].length,f:()=>g(H,q)}])}};
+const amB=(u,w)=>rmB(ARGA,u,w),amBNO=o=>{const f=o.ada;BNO.push(Object.assign(o,{ada:()=>RMK.kini===ARGA&&!AGM.on&&amBuka()&&pl.position.y<6&&(!f||f())}))};
+// menara di laguna dicatat letaknya, supaya Si Rukun tidak terbang menembusnya
+{const f=agMenara;agMenara=function(K,x,z,s,j,...L){f(K,x,z,s,j,...L);const n=circ.length;K.bulat(x,z,1);if(circ.length>n){const c=circ.pop();AM.menara.push([c[0],c[1],(5+2*Math.sin(j*1.3))*s*1.04,(26+18*Math.sin(j*2.7+1))*s])}}}
+
+/* ---------- petak tanam ---------- */
+const AMTAHAP=[5,1200];// menit sampai tahap 2 (muda) dan tahap 3 (besar)
+const amUmur=q=>{if(!q)return 0;const m=amMenit()-q;return m>=AMTAHAP[1]?3:m>=AMTAHAP[0]||m<0?2:1};
+// o: simpan 't' atau 'c', jatah per hari, L daftar petak, rupa(K,tahap,i), kata
+function amKebun(o){o.L.forEach((P,i)=>{[P.x,P.z]=amB(P.u,P.w);P.th=-1;P.g=null;amBNO({name:o.n,verb:o.verb+' ',btn:o.btn,x:P.x,z:P.z,r:o.r||3,ada:()=>!amS()[o.s][i]&&amJatah(o.s)<o.jatah&&(o.bebas||amJatah(o.s+'x')>0),talk:()=>{const s=amS();for(let k=0;k<=i;k++)s[o.s][k]=s[o.s][k]||0;s[o.s][i]=Math.max(1,amMenit());amPakai(o.s);rsave(true);SFX.magic();burst(P.x,1.2,P.z,20,o.c,5);arNada('bilah',ARGA.lagu.dasar+ARGA.lagu.skala[i%5]+(i>4?1200:0),.5);const n=amTanam(o.s);floatTxt(`${o.ic} ${n}/${o.L.length}`,'#d8ffc0');ARAH.T=0;hudR();setTimeout(()=>o.usai(n),700)}})});
+ return(p)=>{const s=amBuka()?amS()[o.s]:[];o.L.forEach((P,i)=>{const th=amUmur(s[i]);if(th===P.th)return;if(Math.hypot(P.x-p.x,P.z-p.z)>120)return;P.th=th;if(P.g){ARGA.G.remove(P.g);P.g.traverse(e=>{if(e.isMesh&&e.geometry)e.geometry.dispose()})}const K=susunA(0,0);o.rupa(K,th,i);const g=K.jadi(false);if(g.parent)g.parent.remove(g);g.position.set(P.x,0,P.z);g.traverse(e=>{e.userData.nc=true});P.g=g;ARGA.G.add(g)})}}
+const amTanam=s=>amS()[s].filter(Boolean).length;
+// tempat kosong di sekitar pusat pulau, menjauh dari penghalang dan petak lain
+function amLapang(u0,w0,r0,r1,n,jarak,bebas=2.4){const L=[];for(let k=0;k<700&&L.length<n;k++){const r=r0+(r1-r0)*Math.sqrt((k%100)/100),a=k*2.39996,u=u0+Math.sin(a)*r,w=w0+Math.cos(a)*r,[x,z]=amB(u,w);if([[0,0],[bebas,0],[-bebas,0],[0,bebas],[0,-bebas]].some(([a,b])=>!ARGA.darat(u+a,w+b)))continue;if(circ.some(q=>Math.hypot(q[0]-x,q[1]-z)<q[2]+bebas))continue;if(L.some(q=>Math.hypot(q.u-u,q.w-w)<jarak)||agRuas(u,w)<4)continue;L.push({u,w})}return L}
+
+/* ---------- mesin lomba ---------- */
+// o: judul, ic, info, jalur(s) titik lintasan, awal() geser lintasan, P panjang, n gelang, x,yy batas geser, laju, cincin(H,i), tunggang(H), duduk, kam,
+//    lawan [{n, buat(H), t waktu tempuh, x, y}], siap(H,G) hiasan tempat, cahaya(H), dalam: true bila tempatnya terpisah dari teluk, usai(H,hasil)
+function amLomba(o){let S=null;const hit3=3,X=o.x||13,Y=o.yy||7;
+ const siap=H=>{const G=new THREE.Group();S={G,q:o.tunggang(H),C:[...Array(o.n)].map((_,i)=>({g:o.cincin(H,i),on:false})),L:(o.lawan||[]).map(l=>{const g=l.buat(H),b=label(l.n,'',2.6);b.position.y=l.tl||3.4;g.add(b);return Object.assign({g},l)}),f:amGaris()};G.add(S.q,S.f,...S.C.map(c=>c.g),...S.L.map(l=>l.g));o.siap&&o.siap(H,G,S);G.traverse(e=>{e.userData.nc=true});H.G.add(G)};
+ const taruh=(H,s,x,y,g)=>{rkJalur(H,q=>o.jalur(q+AGM.d.a),s,x,y,g.position);g.rotation.order='YXZ';g.rotation.y=Math.atan2(_vna.x,_vna.z)};
+ return{kemudi:1,mulai(H){if(!S)siap(H);window.__rk={j:'amlomba',S,o};S.G.visible=true;const r=wlAcak((o.benih?o.benih():7)*37+11);AGM.d={t:-hit3,s:0,x:0,y:0,vx:0,vy:0,b:0,a:o.awal?o.awal():0,i:0,hb:9,ny:55};
+   S.C.forEach((c,i)=>{c.s=44+i*(o.P-70)/o.n;c.x=X*.72*Math.sin(i*.9+r()*2.2)*(.55+.45*r());c.y=Y*.62*Math.sin(i*.7+r()*2.4);c.on=true;c.g.visible=true;taruh(H,c.s,c.x,c.y,c.g)});S.L.forEach(l=>{l.s=0;l.sl=0;l.g.visible=true});taruh(H,o.P,0,0,S.f);vnPose(true);toastL(o.judul,document.body.classList.contains('touch')?'Joystick ke segala arah. Gelang menambah kecepatan':'WASD ke segala arah. Gelang menambah kecepatan')},
+  tick(H,dt,t){const d=AGM.d,[ix,iy]=rmKemudi(),q=1-Math.exp(-dt*(o.licin||3.8)),jalan=d.t>=0;d.t+=dt;const hb=Math.ceil(-d.t);if(!jalan&&hb!==d.hb){d.hb=hb;arNada('bilah',H.lagu.dasar+(hb>0?0:1200),.5)}
+   d.vx+=(ix*15-d.vx)*q;d.vy+=(iy*11-d.vy)*q;d.x=Math.max(-X,Math.min(X,d.x+d.vx*dt));d.y=Math.max(-Y,Math.min(Y,d.y+d.vy*dt));
+   d.b*=Math.exp(-dt*.34);const v=jalan?(o.laju||23)+d.b:0;d.s+=v*dt;
+   while(d.i<S.C.length&&S.C[d.i].s<d.s-1.5){const c=S.C[d.i++];if(c.on){c.on=c.g.visible=false;d.b*=.75;d.ny-=7}}
+   for(let i=d.i;i<Math.min(S.C.length,d.i+2);i++){const c=S.C[i],e=c.s-d.s;c.g.scale.setScalar(1+.06*Math.sin(t/160));if(c.on&&e<1.6&&e>-1.6&&Math.hypot(c.x-d.x,c.y-d.y)<3.4){c.on=c.g.visible=false;AGM.s++;d.b=Math.min(12.5,d.b+5);d.ny=Math.min(100,d.ny+9);arNada('bilah',H.lagu.dasar+H.lagu.skala[AGM.s%5]+(AGM.s%10>4?1200:0),.5);const p=c.g.position;burst(p.x,p.y,p.z,14,o.ca||0xffe08a,5);floatTxt(o.kata||'Wusss!','#fff0b0')}}
+   if(o.nyali&&jalan)d.ny=Math.max(0,d.ny-dt*2.1);
+   S.L.forEach((l,i)=>{if(jalan&&!l.sl){l.s+=o.P/l.t*dt*(1+.14*Math.sin(t/1700+i*2.1));if(l.s>=o.P)l.sl=d.t}taruh(H,l.s+3,l.x+2*Math.sin(t/900+i),l.y+1.4*Math.sin(t/700+i*2),l.g);l.g.userData.gerak&&l.g.userData.gerak(t,1)});
+   taruh(H,d.s,d.x,d.y,S.q);S.q.rotation.x=-d.vy*.03;S.q.rotation.z=-d.vx*.03;S.q.userData.gerak&&S.q.userData.gerak(t,1);const e=o.duduk;pl.position.copy(S.q.position);pl.position.y+=e[1];pl.position.addScaledVector(_vna,e[2]);pl.rotation.set(0,S.q.rotation.y,-d.vx*.02);poseNaik(DIRI,o.naik??-.5);
+   const k=1+S.L.filter(l=>l.s>d.s).length;arTeks(jalan?`${o.ic} ${d.t.toFixed(1)} detik`:hb>0?`${o.ic} ${hb}`:`${o.ic} Mulai!`,!jalan?'Bersiap ...':o.nyali?`Keberanian Si Siput ${Math.round(d.ny)}% · sisa ${Math.max(0,Math.round(o.P-d.s))} m`:`Urutan ${k} dari ${S.L.length+1} · gelang ${AGM.s} · sisa ${Math.max(0,Math.round(o.P-d.s))} m`);
+   if(d.s>=o.P||o.nyali&&d.ny<=0){d.akhir={t:d.t,k,g:AGM.s,ny:d.ny,sampai:d.s>=o.P};AM.hasil=d.akhir;rmUsai()}},
+  kamera(H,dt,t){const d=AGM.d,b=o.kam||[11,3.6];if(o.dalam){rkSembunyi(H,S.G);H.kubah.visible=false}rkJalur(H,q=>o.jalur(q+d.a),d.s,d.x*.72,d.y*.72,_vnc);cam.position.copy(_vnc).addScaledVector(_vna,-b[0]);cam.position.y+=b[1];_vnc.addScaledVector(_vna,16);cam.lookAt(_vnc);o.cahaya&&o.cahaya(H,t);o.gerak&&o.gerak(H,S,t)},
+  tutup(H){S.G.visible=false;if(o.dalam){rkBuka(H);H.kubah.visible=true}vnPose(false)},selesai:H=>o.usai(H,AM.hasil)}}
+// garis akhir: gapura kain dua warna
+function amGaris(){const g=new THREE.Group(),c=[0xc8302a,0x2ec4b6];[-1,1].forEach((s,i)=>{const m=new THREE.Mesh(gget('amgt',()=>new THREE.CylinderGeometry(.35,.5,26,10)),new THREE.MeshPhongMaterial({color:0x7a5a34}));m.position.set(s*15,0,0);g.add(m)});for(let i=0;i<14;i++){const m=new THREE.Mesh(gget('amgk',()=>new THREE.PlaneGeometry(2.1,2.6)),new THREE.MeshBasicMaterial({color:i%2?0xfff4dc:c[i>>1&1],side:THREE.DoubleSide}));m.position.set(-14+i*2.15,12.4,0);g.add(m)}return g}
+const amGelang=(c,r=1.7)=>{const g=new THREE.Group(),m=new THREE.Mesh(gget('amgl'+r,()=>new THREE.TorusGeometry(r,.14,10,34)),new THREE.MeshBasicMaterial({color:c,fog:false}));g.add(m,glowS(c,r*2.6,.4));return g};
+const amNagaKecil=(f,sk,id,v,s,d)=>{const G=new THREE.Group(),n=f(),l=rasBuat(id,{v});n.scale.setScalar(sk);l.scale.setScalar(s);l.position.set(0,d[1],d[2]);G.add(n,l);G.userData.gerak=t=>n.userData.gerak(t,1);return G};
+
+// lintasan terbang: agJalur digeser ke samping supaya tidak menembus menara dan tangga tali. Dihitung sekali (satu putaran = 377 m)
+const AMPJ=60*Math.PI*2;function amJalur(s){if(!AM.jl){const T=[...AM.menara,...AGTG.map(([k,a,d])=>[...amB(AGW[k][0]+Math.sin(a)*d,AGW[k][1]+Math.cos(a)*d),1.6,200])],n=378,G=new Float32Array(n),N=[],P=[...Array(n)].map((_,i)=>agJalur(i/n*AMPJ));P.forEach((p,i)=>{const q=P[(i+1)%n],l=Math.hypot(q[0]-p[0],q[2]-p[2])||1;N.push([(q[2]-p[2])/l,-(q[0]-p[0])/l])});
+  T.forEach(([x,z,r,h])=>{const u=x-ARGA.c[0],w=z-ARGA.c[1];let b=-1,d=1e9;P.forEach((p,i)=>{const e=Math.hypot(p[0]-u,p[2]-w);if(e<d&&h>p[1]-7){d=e;b=i}});const mau=r+11;if(b<0||d>mau)return;const m=(u-P[b][0])*N[b][0]+(w-P[b][2])*N[b][1],g=(m>0?-1:1)*(mau-d);for(let k=-34;k<=34;k++){const c=(1+Math.cos(k/34*Math.PI))/2,i=(b+k+n)%n;if(Math.abs(g*c)>Math.abs(G[i])||g*G[i]<0)G[i]=g*G[i]<0?G[i]+g*c:g*c}});
+  for(let k=0;k<6;k++){const a=Float32Array.from(G);for(let i=0;i<n;i++)G[i]=(a[(i+n-2)%n]+a[(i+n-1)%n]+a[i]*2+a[(i+1)%n]+a[(i+2)%n])/6}AM.jl=P.map((p,i)=>[p[0]+N[i][0]*G[i],p[1],p[2]+N[i][1]*G[i]])}
+ const f=((s/AMPJ%1)+1)%1*AM.jl.length,i=Math.floor(f),e=f-i,a=AM.jl[i%AM.jl.length],b=AM.jl[(i+1)%AM.jl.length];return[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e,a[2]+(b[2]-a[2])*e]}
+
+/* ---------- misi 2: Balap Gerbang Angin Mingguan ---------- */
+const AMANGIN=['Angin Darat','Angin Laut','Angin Barat','Angin Timur','Angin Puncak','Angin Purnama'],amAngin=()=>AMANGIN[amMinggu()%AMANGIN.length];
+const amCahayaTeluk=()=>{rkCahaya(0xbfe6f2,0xffffff,0x6a8a7a,.9,0xfff0d8,.95,140,600);sun.position.set(cam.position.x+40,cam.position.y+80,cam.position.z+30)};
+ARGA.main.am_balap=amLomba({judul:'Balap Gerbang Angin Mingguan!',ic:'🌬️',kata:'Wusss!',P:1120,n:26,jalur:amJalur,awal:()=>amMinggu()%6*62,benih:amMinggu,x:13,yy:7,laju:23,ca:0xfff0b0,cincin:(H,i)=>amGelang([0xfff0b0,0xffd070,0xffffff][i%3]),
+ tunggang:()=>{const k=argSembrani(1);k.scale.setScalar(.5);return k},duduk:[0,1.22,.75],cahaya:amCahayaTeluk,
+ lawan:[{n:'Paman Garang',t:35.5,x:-6,y:2,buat:()=>amNagaKecil(()=>argSembrani(0),.5,'arga_garang',0,.36,[0,1.25,.4])},{n:'Layang',t:40.5,x:6,y:-1,buat:()=>amNagaKecil(()=>argSembrani(2),.5,'arga_layang',0,.42,[0,1.0,.4])}],
+ usai(H,q){const s=amS(),B=s.b,m=amMinggu(),n='Paman Garang · Penjaga langit';if(B[0]!==m){B[0]=m;B[1]=0;B[3]=0}const rk=!B[2]||q.t<B[2],mg=!B[1]||q.t<B[1];if(rk)B[2]=+q.t.toFixed(1);if(mg)B[1]=+q.t.toFixed(1);
+  let x=`Waktumu <b>${amWaktu(q.t)}</b>, urutan <b>${q.k} dari 3</b>, dengan ${q.g} gelang angin.${rk?' <b>Catatan terbaik baru!</b> 🎉':`<br><small>Terbaik minggu ini ${amWaktu(B[1])}, sepanjang masa ${amWaktu(B[2])}.</small>`}`;
+  if(q.k===1&&!B[3]){B[3]=1;x+=`<br>🏆 Piala <b>${amAngin()}</b> minggu ini milikmu. <b>${arHadiah(180,.05)}</b>`}rsave(true);
+  if(q.k<3&&!amSudah('balap'))return amTuntas('balap',n,x+'<br>"Hah! Kamu tidak kalah dari kami. Minggu depan anginnya berubah, jadi lintasannya juga. Datang lagi."','Siap, Paman! 🌬️');
+  say(n,x+(q.k===3?'<br>"Gelang angin itu mendorongmu. Lewati sebanyak mungkin, jangan cuma mengejar kami."':'<br>"Lumayan. Naga suka padamu."'),[{t:'🔁 Balap lagi',p:1,f:()=>rmMain(H,'am_balap')},{t:'Cukup dulu'}])}});
+amWarga('garang',(H,s)=>[`"Setiap minggu angin di celah ini berubah, jadi lintasannya ikut berubah. Minggu ini <b>${amAngin()}</b>."<br>"Kejar aku dan Layang. Gelang angin mendorong nagamu lebih cepat."<br><small>Terbaik minggu ini: <b>${amWaktu(s.b[0]===amMinggu()?s.b[1]:0)}</b> · sepanjang masa: <b>${amWaktu(s.b[2])}</b>${s.b[0]===amMinggu()&&s.b[3]?' · 🏆 piala minggu ini':''}</small>`,[{t:'🏁 Balap mingguan',p:1,f:()=>{amPilih('balap');rmMain(H,'am_balap')}}]]);
+
+/* ---------- misi 3: Lomba Selam Taman Lamun ---------- */
+const AMY=500,amJalurAir=s=>{const a=s/52,R_=104+26*Math.sin(a*1.7);return[Math.sin(a)*R_,AMY+3*Math.sin(a*2.3),Math.cos(a)*R_]};
+// dasar laut terpisah, 500 m di atas teluk: pasir, lamun, karang, tiang cahaya, dan permukaan air di atas
+function amDasar(H,G,S){const hm=GFX.r||HEMAT,W=(g,u=0,y=0,w=0)=>{g.position.set(H.c[0]+u,AMY+y,H.c[1]+w);G.add(g);return g},r=wlAcak(77),tinggi=(u,w)=>-9.5+2.2*Math.sin(u*.045+1)*Math.cos(w*.05)+1.1*Math.sin(u*.13+w*.09);
+ {const n=hm?60:92,L=420,P=[],C=[],I=[];for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const u=(i/n-.5)*L,w=(j/n-.5)*L,y=tinggi(u,w),k=.8+.2*Math.sin(u*.4+w*.3)*Math.sin(w*.5);P.push(u,y,w);C.push(.60*k,.60*k,.46*k)}for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;I.push(a,a+n+1,a+1,a+1,a+n+1,a+n+2)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();W(new THREE.Mesh(g,new THREE.MeshPhongMaterial({vertexColors:true,shininess:8})))}
+ const T=(f)=>{const a=r()*Math.PI*2,R_=60+r()*95,u=Math.sin(a)*R_,w=Math.cos(a)*R_;f(u,tinggi(u,w),w)};
+ const im=(g,m,n,f)=>{const q=new THREE.InstancedMesh(g,m,n),e=new THREE.Object3D(),c=new THREE.Color();for(let i=0;i<n;i++)T((u,y,w)=>{e.position.set(u,y,w);e.rotation.set(0,r()*6.3,0);e.scale.setScalar(1);c.setHex(f(i,e));e.updateMatrix();q.setMatrixAt(i,e.matrix);q.setColorAt(i,c)});q.frustumCulled=false;return W(q)};
+ {const s=new THREE.PlaneGeometry(.5,3.2,1,4);s.translate(0,1.5,0);const m=new THREE.MeshPhongMaterial({side:THREE.DoubleSide,shininess:20});m.onBeforeCompile=q=>{q.uniforms.uT=S.lt={value:0};q.vertexShader='uniform float uT;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=.12*position.y*sin(uT*1.6+instanceMatrix[3].x*.3+position.y);')};im(s,m,hm?900:2200,(i,e)=>{e.scale.set(1,.5+r()*.9,1);return[0x3a9a5a,0x5ab86a,0x2f8a5a][i%3]})}
+ im(new THREE.IcosahedronGeometry(1.6,1),new THREE.MeshPhongMaterial({flatShading:true,shininess:30}),hm?70:150,(i,e)=>{e.scale.set(.7+r(),.5+r()*.8,.7+r());return[0xff8a7a,0xffb060,0xd07ae0,0xf0d070,0x7ab0e0][i%5]});
+ im(new THREE.ConeGeometry(.35,3.4,6).translate(0,1.4,0),new THREE.MeshPhongMaterial({shininess:30}),hm?90:220,(i,e)=>{e.rotation.z=(r()-.5)*.7;e.scale.set(1,.6+r()*.8,1);return[0xffd0a0,0xff9ab0,0xc090f0,0x80d8c8][i%4]});
+ {const m=new THREE.MeshBasicMaterial({color:0xd8fff4,transparent:true,opacity:.055,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,fog:false});for(let i=0;i<(hm?8:18);i++){const q=new THREE.Mesh(gget('amsr',()=>new THREE.CylinderGeometry(1.6,5,34,10,1,true)),m),a=i*2.4,R_=70+i%5*18;q.rotation.z=.18;W(q,Math.sin(a)*R_,3,Math.cos(a)*R_)}}
+ {const m=new THREE.Mesh(new THREE.CircleGeometry(230,40).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:0x9af0e6,transparent:true,opacity:.75,side:THREE.DoubleSide}));W(m,0,20,0)}
+ {const f=new THREE.ConeGeometry(.22,.9,5).rotateX(Math.PI/2),n=hm?40:110,q=new THREE.InstancedMesh(f,new THREE.MeshPhongMaterial({shininess:80}),n),c=new THREE.Color();S.ik=[...Array(n)].map((_,i)=>{q.setColorAt(i,c.setHex([0xffd040,0xff7a4a,0x7ad0ff,0xffffff][i%4]));return[Math.floor(i/10),r()*3-1.5,r()*2.4-1.2,r()*3-1.5]});q.frustumCulled=false;S.im=W(q)}}
+const _amo=new THREE.Object3D();
+function amDasarGerak(H,S,t){if(S.lt)S.lt.value=t/1000%1000;const u=t/1000;S.ik.forEach(([k,a,b,c],i)=>{const g=u*.09*(k%2?1:-1)+k*.6,R_=92+k%4*12;_amo.position.set(Math.sin(g)*R_+a,-3+k%3*2.4+b+.3*Math.sin(u*2+i),Math.cos(g)*R_+c);_amo.rotation.set(0,g+(k%2?Math.PI/2:-Math.PI/2),0);_amo.updateMatrix();S.im.setMatrixAt(i,_amo.matrix)});S.im.instanceMatrix.needsUpdate=true}
+ARGA.main.am_selam=amLomba({judul:'Lomba Selam Taman Lamun!',ic:'🤿',kata:'Blub!',P:980,n:24,jalur:amJalurAir,awal:()=>Math.floor(Math.random()*6)*50,benih:()=>Math.floor(Math.random()*900),x:11,yy:6,laju:20.5,ca:0xbff4ff,dalam:true,cincin:(H,i)=>amGelang([0xbff4ff,0xffffff,0x9af0d8][i%3]),
+ tunggang:()=>{const k=argBahari(2);k.scale.setScalar(.5);return k},duduk:[0,.72,.5],siap:amDasar,gerak:amDasarGerak,cahaya:()=>{rkCahaya(0x1f8fa0,0xc8f4f0,0x2a5a60,.85,0xeafff4,.62,16,130);sun.position.set(cam.position.x+20,cam.position.y+60,cam.position.z+10)},
+ lawan:[{n:'Selam dan Gelembung',t:34.5,x:-5,y:1,tl:2.6,buat:()=>amNagaKecil(()=>argBahari(1),.44,'arga_selam',1,.42,[0,.6,.7])},{n:'Si Siput dan Buih',t:39.5,x:5,y:-1,tl:2.4,buat:()=>amNagaKecil(()=>argBahari(0),.36,'arga',1,.27,[0,.5,.55])}],
+ usai(H,q){const s=amS(),n='Selam · Anak Ranu',rk=!s.l||q.t<s.l;if(rk)s.l=+q.t.toFixed(1);rsave(true);const x=`Waktumu <b>${amWaktu(q.t)}</b>, urutan <b>${q.k} dari 3</b>.${rk?' <b>Catatan terbaik baru!</b> 🎉':` Terbaikmu ${amWaktu(s.l)}.`}`;
+  if(q.k<3&&!amSudah('selam'))return amTuntas('selam',n,x+'<br>"Kamu menyelam seperti orang Ranu! Gelembung sampai lupa meniup gelembung."'+AGF+'padang <b>lamun</b> adalah tumbuhan berbunga yang hidup di dalam laut. Dugong dan penyu hijau makan di sana.','Ombak tenang! 🌊');
+  say(n,x+(q.k===3?'<br>"Jangan buru-buru. Ikuti gelang gelembung, arusnya mendorongmu."':'<br>"Lomba lagi? Gelembung belum capek. Dia memang selalu pelan."')+(q.k<3?`<br><b>${arHadiah(20)}</b>`:''),[{t:'🔁 Lomba lagi',p:1,f:()=>rmMain(H,'am_selam')},{t:'Cukup dulu'}])}});
+amWarga('selam',(H,s)=>[`"Mau <b>lomba selam</b> di Taman Lamun? Aku naik Gelembung, Si Siput naik Buih. Kamu boleh pinjam Bahari muda."<br><small>Catatan terbaikmu: <b>${amWaktu(s.l)}</b></small>`,[{t:'🤿 Ayo lomba!',p:1,f:()=>{amPilih('selam');rmMain(H,'am_selam')}}]]);
+
+/* ---------- misi 4 dan 5: menanam pohon dan karang ---------- */
+const AMPOHON={s:'t',n:'Petak Abu',verb:'Tanam bibit di',btn:'TANAM',ic:'🌱',c:0x8ae060,jatah:6,r:3,L:[],
+ usai(n){if(n===AMPOHON.L.length&&!amSudah('hutanpenuh')){amS().m.push('hutanpenuh');rsave(true);achCheck();return say('🌳 Lembah Jelaga',`Semua petak sudah ditanami. Besok lembah ini sudah menjadi hutan kecil. Sembrani mulai hinggap di sini lagi.<br><b>${arHadiah(200,.06)}</b>`,[{t:'Indah sekali 🌳',p:1}])}
+  if(n>=6&&!amSudah('hutan'))return amTuntas('hutan','🌱 Lembah Jelaga','Enam bibit pertama sudah berdiri di atas abu. Beberapa menit lagi mereka menjadi pohon muda, dan besok menjadi pohon besar. Datanglah lagi untuk menanam sisanya.'+AGF+'tahun <b>2015</b>, asap kebakaran lahan gambut di Sumatra dan Kalimantan membuat jarak pandang di beberapa tempat kurang dari 50 meter. Karena itu lahan jangan dibakar.','Aku akan kembali 🌳');
+  if(amJatah('t')>=6)toast('Bibit hari ini habis 🌱','Besok ada enam bibit baru di Keranjang Bibit')},
+ rupa(K,th,i){if(!th){arnPutar(K,'rkbatu',0,0,0,[[1.2,0],[1,.16],[.5,.26],[0,.28]],{c:0x3a3230,c1:0x5a4a40,n:16,m:4,rata:1});K.geo('sinar',_kbs,0xb8e08a,0,.55,0,.05,.6,.05);return}
+  const R_=[0,2.2,4.4,6][th];K.geo('rkbatu',new THREE.CircleGeometry(R_,26).rotateX(-Math.PI/2).toNonIndexed(),[0x6aa848,0x5a9a44,0x7ab050][i%3],0,.075+i*.003,0,1,1,1);for(let k=0;k<th*5;k++){const a=k*2.4+i,d=R_*(.25+.65*((k*7)%10)/10);K.geo('daun',DAUNK,[0x5aa044,0x7ac058][k%2],Math.sin(a)*d,.2,Math.cos(a)*d,.22,.34,.22);if(k%4===0)K.geo('sinar',vnTs,[0xffd070,0xff9ab8,0xffffff][k%3],Math.sin(a)*d,.5,Math.cos(a)*d,.1,.1,.1)}
+  if(th===1){arnTab(K,'rklogam',0x6a8a3a,[[0,0,0,.05],[.04,.7,0,.03]],4,5);[-1,1].forEach(s=>K.geo('daun',DAUNK,0x7ad050,s*.2,.72,0,.26,.08,.13,0,0,s*.5));return}
+  const h=th===2?2.6:6.4+i%3*.8,r=th===2?.13:.34;arnTab(K,'rklogam',0x6a4a2a,[[0,0,0,r],[.12*h/3,h*.5,0,r*.75],[0,h,.1,r*.45]],8,7);if(th===2){daunA(K,0,h,0,1.15,0x6ab84a);daunA(K,.5,h-.5,.3,.75,0x5aa044)}else{[[0,.6,0,2.3],[1.6,-.5,.4,1.6],[-1.4,-.4,.8,1.7],[.2,-.7,-1.5,1.6]].forEach(([x,y,z,s],k)=>daunA(K,x,h+y,z,s,[0x3f8a3a,0x5aa044,0x4a9a4a][(k+i)%3]));for(let k=0;k<4;k++)K.geo('sinar',vnTs,0x9a1a3a,Math.sin(k*1.6)*1.7,h-.6,Math.cos(k*1.6)*1.7,.17,.19,.17)}}};
+const AMKARANG={s:'c',n:'Kolam Puing',verb:'Pasang rangka di',btn:'PASANG',ic:'🪸',c:0x7af0e0,jatah:3,r:4.4,L:[],
+ usai(n){if(n===AMKARANG.L.length&&!amSudah('karangpenuh')){amS().m.push('karangpenuh');rsave(true);achCheck();return say('🪸 Gua Biru',`Enam rangka sudah terpasang. Ikan-ikan kecil dari Batu Bersih pindah ke rumah barunya.<br><b>${arHadiah(200,.06)}</b>`,[{t:'Rumah ikan! 🐠',p:1}])}
+  if(n>=3&&!amSudah('karang'))return amTuntas('karang','🪸 Gua Biru','Tiga rangka terpasang di kolam bekas bom ikan. Potongan karang hidup sudah diikat di sana. Sebentar lagi mulai tumbuh, dan besok ikannya datang.'+AGF+'puing karang bekas bom ikan terus bergeser, jadi karang baru sulit menempel. Kalau pengeboman berhenti dan karang ditanam di rangka, terumbu bisa pulih.','Semoga cepat tumbuh 🐠');
+  if(amJatah('c')>=3)toast('Rangka hari ini habis 🪸','Penjaga Gua menyiapkan tiga rangka lagi besok')},
+ rupa(K,th,i){arnPutar(K,'rkbatu',0,0,0,[[2.5,0],[2.55,.3],[2.25,.42],[2.05,.2],[2,.04]],{c:0xb8ac94,c1:0xe0d4bc,fl:.05,nf:8,n:30,m:6,rata:1});K.geo('rkkristal',new THREE.CircleGeometry(2.1,28).rotateX(-Math.PI/2).toNonIndexed(),0x5ad0d8,0,.16,0,1,1,1);
+  for(let k=0;k<(th?4:9);k++){const a=k*2.4+i;K.geo('rkbatu',batuG(k%5).toNonIndexed(),0xd0c8bc,Math.sin(a)*1.3,.2,Math.cos(a)*1.3,.34,.2,.28,0,k,0)}if(!th)return;
+  for(let k=0;k<6;k++){const a=k/6*Math.PI*2,b=a+Math.PI/3;arnTab(K,'rklogam',0x8a9aa0,[[Math.sin(a)*1.25,.1,Math.cos(a)*1.25,.05],[Math.sin(a)*.8,.95,Math.cos(a)*.8,.05],[0,1.35,0,.05]],6,5);arnTab(K,'rklogam',0x8a9aa0,[[Math.sin(a)*1.05,.55,Math.cos(a)*1.05,.04],[Math.sin(b)*1.05,.55,Math.cos(b)*1.05,.04]],3,4)}
+  const W=[0xff7a9a,0xffb050,0xc07af0,0x5ae0b0,0xf0e060],n=[0,6,14,26][th],s=[0,.16,.32,.5][th];for(let k=0;k<n;k++){const a=k*2.4+i,u=(k%7)/7,d=1.25*(1-u*.75),y=.35+u*1.05,c=W[(k+i)%5];if(k%3===0)K.geo('rkhalus',vnTs,c,Math.sin(a)*d,y,Math.cos(a)*d,s*.8,s*.6,s*.8);else for(let q=0;q<(th>1?3:1);q++)arnTab(K,'rkhalus',c,[[Math.sin(a)*d,y-.1,Math.cos(a)*d,s*.22],[Math.sin(a+q-1)*(d+s*.4),y+s*.9,Math.cos(a+q-1)*(d+s*.4),s*.1]],4,5)}
+  if(th===3)for(let k=0;k<7;k++){const a=k*.9+i,d=1.5+.3*(k%2);K.geo('sinar',vnTs,[0xffd040,0x5ab8ff,0xff8a4a][k%3],Math.sin(a)*d,.75+.25*(k%3),Math.cos(a)*d,.08,.13,.24,0,a+Math.PI/2,0)}}};
+// kolam karang ada sejak awal, letaknya tetap: melingkar di sisi depan pulau Gua Biru
+AMKARANG.L=amLapang(AGI[4][0],AGI[4][1]+4,13,25,6,7.2,3.1);AMKARANG.L.forEach(P=>{const[x,z]=amB(P.u,P.w);circ.push([x,z,2.3])});
+const amKarangTick=amKebun(AMKARANG);let amPohonTick=null;
+amWarga('gua',(H,s)=>{const n=amTanam('c');if(n>=AMKARANG.L.length)return null;const ada=amJatah('cx')>0,sisa=3-amJatah('c');return[sisa<1?'"Rangka hari ini sudah habis. Aku menganyam tiga lagi untuk besok."':`"Kolam-kolam di depan gua ini dulu penuh karang. Lalu orang luar melempar <b>bom ikan</b>, dan yang tersisa hanya puing."<br>"Mau membantu <b>menanam karang</b>? Bawa rangka ini, pasang di <b>tiga kolam</b> hari ini."<br><small>Kolam pulih: <b>${n} dari ${AMKARANG.L.length}</b></small>`,sisa<1?[]:[{t:ada?'🪸 Tunjukkan kolamnya':'🪸 Ambil tiga rangka',p:1,f:()=>{if(!ada)amPakai('cx');amPilih('karang');toast('🪸 Rangka karang siap','Tekan PASANG di kolam puing')}}]]});
+
+/* ---------- misi 6: Buku Naga ---------- */
+// b = Bahari (pola bintik perut), s = Sembrani (bentuk mahkota). p: titik [x,y,besar] di gambar 100 x 60, atau puncak mahkota [x,tinggi]
+const AMN=[
+ {n:'Nini Mutiara',j:'b',v:1,c:'bintik berbentuk kalung',p:[[22,22,3],[30,33,3.4],[40,40,3.8],[50,42,4.4],[60,40,3.8],[70,33,3.4],[78,22,3]],di:[2,-104,69],x:'Bahari tertua di teluk. Sungutnya sudah memutih, dan ia hafal semua lagu dengung.'},
+ {n:'Gelembung',j:'b',v:2,s:.8,c:'tiga bintik besar',p:[[28,30,7],[50,30,8.5],[72,30,7]],di:[2],x:'Sahabat Selam. Gemuk, lambat, dan paling pandai meniup gelembung.'},
+ {n:'Buih',j:'b',v:0,s:.7,c:'banyak bintik kecil',p:[...Array(22)].map((_,i)=>[18+(i*29)%66,16+(i*17)%30,1.7]),di:[3],x:'Masih kecil. Ia belajar berenang di Taman Lamun dan suka mengejar ikan.'},
+ {n:'Tiram',j:'b',v:1,s:.95,c:'dua baris bintik sejajar',p:[...Array(12)].map((_,i)=>[20+(i%6)*12,i<6?23:38,3]),di:[4],x:'Pelanggan tetap Batu Bersih. Ia bisa diam satu jam penuh selama ikan kecil membersihkan sisiknya.'},
+ {n:'Sabit',j:'b',v:2,s:.95,c:'bintik berbentuk bulan sabit',p:[[62,14,3],[53,17,3.6],[46,23,4.2],[43,31,4.6],[46,39,4.2],[53,45,3.6],[62,48,3]],di:[5],x:'Penyendiri yang suka mandi di bawah Air Terjun Senandung.'},
+ {n:'Si Mega',j:'s',v:1,c:'mahkota tiga puncak',p:[[34,14],[48,22],[62,15]],di:[0,12,170],x:'Naga Ratu Kemuning. Ia mengawal setiap kapal tamu yang turun ke teluk.'},
+ {n:'Kilap',j:'s',v:2,c:'mahkota kecil satu puncak',p:[[46,11]],di:[0,-12,176],x:'Naga Layang. Baru dua tahun terbang jauh, dan suka bersin kalau senang.'},
+ {n:'Rimba',j:'s',v:0,c:'mahkota datar dan panjang',p:[[30,12],[40,13],[50,13],[60,12],[70,9]],di:[6,118,52],x:'Petani hutan paling rajin. Pohon ara di puncak menara banyak yang tumbuh dari bijinya.'},
+ {n:'Guruh',j:'s',v:0,s:.85,c:'mahkota retak dua puncak',p:[[34,20],[47,4],[60,20]],di:[8],x:'Naga Paman Garang yang pulang setelah bertahun-tahun pergi. Mahkotanya retak karena badai.'},
+ {n:'Cendana',j:'s',v:1,s:.85,c:'mahkota tinggi melengkung',p:[[38,16],[50,27],[58,18]],di:[7],x:'Induk di Tebing Sarang. Tahun ini telurnya menetas, yang pertama setelah lama sekali.'}];
+function amGambar(q,w=112){const g=q.j==='b'?`<path d="M4 30Q18 6 50 6Q82 6 96 30Q82 54 50 54Q18 54 4 30Z" fill="#eaf2ee" stroke="#1d5a63" stroke-width="2.5"/>${q.p.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1a4a52"/>`).join('')}`
+  :`<path d="M${q.p[0][0]-10} 40${q.p.map(([x,h],i)=>{const a=i?(q.p[i-1][0]+x)/2:q.p[0][0]-10;return`${i?`L${a} ${40-Math.min(h,q.p[i-1][1])*.45}`:''}L${x} ${40-h}`}).join('')}L${q.p[q.p.length-1][0]+11} 40Z" fill="#e0a526" stroke="#a0301c" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 46Q20 36 34 38L74 40Q92 44 96 51Q80 57 52 55Q24 57 14 46Z" fill="#2a2a32" stroke="#6a6a76" stroke-width="1.5"/><circle cx="33" cy="45" r="2.6" fill="#ffc040"/>`;
+ return`<svg viewBox="0 0 100 60" width="${w}" height="${Math.round(w*.6)}" role="img" aria-label="${q.c}" style="background:#123a4a;border-radius:10px">${g}</svg>`}
+const amCatat=i=>!!(amS().n>>i&1),amNagaN=()=>AMN.filter((_,i)=>amCatat(i)).length;
+function amAmati(i,salah){const q=AMN[i];if(amCatat(i))return say('📖 '+q.n,`${amGambar(q)}<br>${q.x}`,[{t:'Halo, '+q.n+'! 👋',p:1}]);
+ const L=AMN.map((e,j)=>j).filter(j=>j!==i&&AMN[j].j===q.j),a=i%L.length,P=[i,L[a],L[(a+1)%L.length]].sort((x,y)=>(x*7+i)%5-(y*7+i)%5||x-y);
+ say('📖 Buku Naga',`${salah?'<b>Belum cocok.</b> Lihat gambarnya sekali lagi.<br>':''}${q.j==='b'?'Naga ini membalikkan badan dan memperlihatkan <b>bintik di perutnya</b>':'Naga ini menunduk dan memperlihatkan <b>mahkota tanduknya</b>'}:<br>${amGambar(q,150)}<br>Di Buku Naga ada tiga yang mirip. Siapa dia?<br><span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">${P.map(j=>`<span style="text-align:center;font-size:13px"><b>${AMN[j].n}</b><br>${amGambar(AMN[j],92)}</span>`).join('')}</span>`,[...P.map(j=>({t:AMN[j].n,f:()=>{if(j!==i){SFX.fail();return amAmati(i,1)}const s=amS();s.n|=1<<i;rsave(true);SFX.magic();const n=amNagaN(),p=pl.position;burst(p.x,2.4,p.z,20,0xffd070,5);ARAH.T=0;hudR();
+   if(n===AMN.length)return amTuntas('buku','📖 Buku Naga',`<b>${q.n}</b>. ${q.x}<br>Sepuluh naga sudah tercatat, langit dan laut dalam satu buku. Mbah Gending pasti senang.`+AGF+'peneliti mengenali tiap <b>pari manta</b> dari pola bintik di perutnya, karena tidak ada dua yang sama.','Buku lengkap! 📖');
+   say('📖 '+q.n,`Benar! ${q.x}<br><b>${arHadiah(25)}</b> · tercatat <b>${n} dari ${AMN.length}</b>`,[{t:'Lanjut mencari 🔎',p:1}])}})),{t:'Nanti dulu'}])}
+
+/* ---------- misi 7: Antar Pelana ---------- */
+const AMA=[
+ ['ijuk','nelayan','pelana kecil','🧺','"Anak Bahari di Taman Lamun mulai belajar ditunggangi. Pelana kecil ini untuk mereka. Antar ke <b>Nelayan Ranu</b>, ya."','"Dari Bu Ijuk? Orang Pawana menganyam pelana untuk kami? ... Halus sekali. Bilang terima kasih, dari kami semua."'],
+ ['cadik','tebing','ikan asap','🐟','"Kudengar pemanjat di atas sana makan buah ara terus. Kasihan! Antar <b>ikan asap</b> ini ke <b>Pemanjat Tebing</b>."','"Ikan asap? Sudah empat puluh tahun Sarang Pawana tidak mencium bau seenak ini. Aku bagi dengan para induk."'],
+ ['ijuk','gua','pelana lebar','🧺','"Bahari tua punggungnya lebar. Pelana ini kuanyam dua kali lebih empuk. Untuk <b>Penjaga Gua</b> di Gua Biru."','"Tiram langsung tidur di atasnya. Sekarang ia tidak mau pindah. Itu pujian tertinggi dari Bahari."'],
+ ['cadik','penjaga','ikan asap pedas','🐟','"Penjaga di Gerbang Angin kedinginan terus. Ini <b>ikan asap pedas</b> resep Ranu. Untuk <b>Penjaga Langit</b>."','"Pedas! Pedas! ... Tambah lagi, ada? Jangan bilang Paman Garang aku menangis."'],
+ ['ijuk','sangga','pelana mutiara','🧺','"Yang ini istimewa: <b>pelana Nini Mutiara</b>. Dulu ibuku yang membuat pelananya. Antar ke <b>Ki Sangga Riak</b>."','"Anyaman ini ... sama dengan yang dulu. Ibunya Ijuk membuatkan pelana pertama kami. Terima kasih sudah membawanya pulang."'],
+ ['cadik','kemuning','bekal purnama','🍱','"Purnama nanti dua suku makan bersama. Ini <b>bekal pertama</b> untuk <b>Ratu Kemuning</b>. Jangan dimakan di jalan!"','"Ikan bakar daun pisang. Adikku ingat makanan kesukaanku. ... Bilang padanya, aku yang membawa buah ara nanti malam."']];
+const amAntar=()=>{const s=amS(),i=s.j>>1;return{s,i,q:AMA[i%AMA.length],bawa:s.j&1}},amAntarOn=()=>{const s=amS();return s.j>0||s.k==='antar'};
+const amNm=k=>ARGA.orang.find(o=>o.k===k).n;
+function amAmbil(){const{s,q}=amAntar();s.j|=1;amPilih('antar');SFX.click();toast(`${q[3]} Kamu membawa ${q[2]}`,'Antar ke '+amNm(q[1]))}
+['ijuk','cadik'].forEach(k=>amWarga(k,(H,s)=>{const L=[];let x='';const A=amAntar();
+ if(A.bawa)x=`"${A.q[2][0].toUpperCase()+A.q[2].slice(1)} itu untuk <b>${amNm(A.q[1])}</b>. Hati-hati di jembatan tali, ya."`;
+ else if(A.q[0]===k){x=(A.i===0&&!amSudah('antar')&&!s.j?'"Dulu Pawana dan Ranu selalu bertukar barang. Sejak bertengkar, jembatan di tengah jarang dilewati. Kamu mau jadi <b>pengantar pertama</b>?"<br>':'')+A.q[4];L.push({t:`${A.q[3]} Antar ${A.q[2]}`,p:1,f:amAmbil})}
+ else if(amAntarOn())x=`"Giliran <b>${amNm(A.q[0])}</b> yang menitipkan barang. Temui dia dulu, ya."`;
+ if(k==='cadik'){const n=2-amJatah('i');if(n>0)L.push({t:`🐟 Ikan untuk Si Rukun (${n})`,p:!L.length,f:()=>{s.r[2]+=n;amPakai('i',n);rsave(true);SFX.coin();toast(`🐟 Dapat ${n} ikan asap`,'Berikan di Sarang Si Rukun, Panggung Tiba')}});x=x||'"Si Rukun sudah makan? Setiap hari aku sisihkan <b>dua ikan asap</b> untuknya. Gratis, asal dia tidak meniup air ke perahuku lagi."'}
+ return x?[x,L]:null}));
+// penerima: selama membawa barang untuknya, warga itu menerima kiriman lebih dulu sebelum obrolan lain
+AMA.map(q=>q[1]).forEach(k=>{const o=ARGA.orang.find(q=>q.k===k),f=o.talk;o.talk=(H,w)=>{if(!amBuka()||!amAntar().bawa||amAntar().q[1]!==k)return f(H,w);const{s,i,q}=amAntar();s.j++;let x=`${q[5]}<br><small>Keakraban dua suku: <b>${'🤝'.repeat(Math.min(6,i+1))}</b> ${Math.min(6,i+1)} dari 6</small>`;if(s.j>=AMA.length*2){s.j=0;return amTuntas('antar',`${o.n} · ${o.r}`,x+(amSudah('antar')?`<br><b>${arHadiah(60)}</b>`:'<br>Jembatan di tengah teluk ramai lagi. Dua suku berpapasan sambil bertukar salam.'),'Angin baik, ombak tenang! 🤝')}
+ const b=AMA[s.j>>1];rsave(true);SFX.coin();ARAH.T=0;hudR();say(`${o.n} · ${o.r}`,`${x}<br><b>${arHadiah(25)}</b><br>Berikutnya: temui <b>${amNm(b[0])}</b>.`,[{t:'Siap antar lagi 📦',p:1}])}});
+
+/* ---------- misi 8: Si Siput Terbang ---------- */
+const AMSP={g:null,u:0,w:0};
+function amSiputTulis(i=0,b=0){const Q=[['"Kakiku gemetar kalau melihat ke bawah. Apa yang harus kulakukan?"',[['Tarik napas pelan, hitung sampai empat 🌬️','"Satu ... dua ... tiga ... empat. Oh. Dadaku tidak berdebar lagi."',1],['Jangan takut, itu cuma tinggi','"Aku sudah mencoba tidak takut. Tidak berhasil."',0]]],['"Kalau aku takut, apa aku boleh berhenti?"',[['Boleh. Kamu yang memutuskan 💛','"Kalau boleh berhenti ... aku malah jadi berani mencoba."',1],['Tidak boleh, harus sampai!','"Uh. Kakiku gemetar lagi."',0]]],['"Naganya nanti memegangku, kan?"',[['Pelananya erat, dan aku duduk bersamamu 🤝','"Bersama. Oke. Bersama itu tidak seseram sendirian."',1],['Semoga saja','"SEMOGA?!"',0]]]];
+ if(i>=Q.length){const s=amS();s.p=1;amPilih('siput');return say('Si Siput','"Aku mau coba lihat dari <b>Desa Awang</b> dulu. Pegang tanganku waktu naik tangga, ya."',[{t:'🪜 Naik bersama',p:1,f:amSiputNaik},{t:'Sebentar lagi'}])}
+ const[x,P]=Q[i];say('Si Siput',(b?'<small>Coba cara lain yang lebih menenangkan.</small><br>':'')+x,(i%2?[P[1],P[0]]:P).map(([t,j,ok])=>({t,f:()=>say('Si Siput',j,[{t:ok?'Bagus! 🌟':'Hmm, coba lagi',p:1,f:()=>amSiputTulis(ok?i+1:i,!ok)}])})))}
+function amSiputNaik(){const D=AGX.desa[0],a=AGTG[0][1],r=D.r*.72,[x,z]=amB(D.u+Math.sin(a)*r,D.w+Math.cos(a)*r);agNaik(x,z,D.y,a+Math.PI)}
+function amSiputLihat(){const s=amS();say('Si Siput','"Wah ... lagunanya hijau semua. Perahu Pak Cadik cuma sebesar biji ara!"<br><em>(Tangannya masih gemetar, tetapi ia tersenyum.)</em><br>"Aku siap. Layang sudah meminjamkan <b>Kilap</b>."',[{t:'🐉 Terbang bersama Si Siput',p:1,f:()=>{s.p=2;amPilih('siput');rsave(true);rmMain(ARGA,'am_siput')}},{t:'Lihat pemandangan dulu'}])}
+ARGA.main.am_siput=amLomba({judul:'Terbang pelan bersama Si Siput',ic:'🐌',kata:'Tenang ...',nyali:true,P:720,n:20,jalur:amJalur,awal:()=>40,benih:()=>amMinggu()+5,x:11,yy:6,laju:19,ca:0xd8ffe8,cincin:(H,i)=>amGelang([0xd8ffe8,0xffffff,0xffe0a0][i%3],1.9),
+ tunggang:()=>{const G=new THREE.Group(),n=argSembrani(2),l=rasBuat('arga',{v:1});n.scale.setScalar(.62);l.scale.setScalar(.3);l.position.set(0,1.02,-.35);G.add(n,l);G.userData.gerak=t=>{n.userData.gerak(t,1);l.userData.gerak&&l.userData.gerak(t,0,1)};return G},duduk:[0,1.1,.55],cahaya:amCahayaTeluk,
+ usai(H,q){const s=amS(),o=H.org.siput;rmTaruh(H,AGI[3][0]+4,AGI[3][1]+10,0);if(!q.sampai)return say('Si Siput','"Turun dulu, turun dulu! ... Maaf. Boleh kita coba lagi?"<br><small>Lewati gelang angin tenang supaya keberanian Si Siput naik.</small>',[{t:'🔁 Boleh, pelan-pelan',p:1,f:()=>rmMain(H,'am_siput')},{t:'Istirahat dulu'}]);
+  s.p=3;rsave(true);const x=`Keberanian Si Siput sampai di akhir: <b>${Math.round(q.ny)}%</b>.<br>"AKU TERBANG! Aku lihat rumahku dari atas! Aku menangis, tapi itu angin. Angin kena mata."`;if(!amSudah('siput'))return amTuntas('siput','Si Siput',x+'<br>Takut itu wajar. Yang penting tidak sendirian.','Kamu hebat, Siput! 🐌');say('Si Siput',x+`<br><b>${arHadiah(20)}</b>`,[{t:'🔁 Terbang lagi',f:()=>rmMain(H,'am_siput')},{t:'Sampai nanti 👋',p:1}])}});
+amWarga('siput',(H,s)=>s.p===0?['"Kamu pernah naik naga, kan? Aku ingin sekali, <b>sekali saja</b>. Tapi setiap lihat ke bawah, kakiku jadi agar-agar."',[{t:'🐌 Aku bantu supaya berani',p:1,f:()=>{amPilih('siput');amSiputTulis()}}]]:s.p===1?['"Aku siap naik ke <b>Desa Awang</b>. Tapi pegang tanganku."',[{t:'🪜 Naik bersama',p:1,f:amSiputNaik}]]:s.p===2?['"Ayo coba lagi! Aku sudah menarik napas sampai empat."',[{t:'🐉 Terbang bersama',p:1,f:()=>rmMain(H,'am_siput')}]]:['"Terbang lagi, yuk! Kali ini aku mau membuka mata dari awal."',[{t:'🐉 Terbang bersama',p:1,f:()=>rmMain(H,'am_siput')}]]);
+
+/* ---------- daftar misi ---------- */
+const amOrg=k=>()=>{const q=ARGA.org[k];return[q.x-ARGA.c[0],q.z-ARGA.c[1]]};
+const amDekatP=(L,s)=>{const p=pl.position;let b=null,d=1e9;L.forEach((P,i)=>{if(amS()[s][i])return;const e=Math.hypot(P.x-p.x,P.z-p.z);if(e<d){d=e;b=[P.u,P.w]}});return b};
+const AMNEST=[-4,182],AMKRJ=[AGI[9][0]+9,AGI[9][1]+30];
+const AMI=[
+ {k:'rukun',n:'Rawat Si Rukun',ic:'🐣',di:'Panggung Tiba',d:'Beri makan, ajari siulan, dan temani sampai cukup besar untuk ditunggangi.',st:()=>`Tumbuh ${Math.min(RKTU[1],amS().r[0])} dari ${RKTU[1]}`,hud:()=>{const s=amS();return amAraN()&&s.r[1]+s.r[2]<1?'Petik buah ara untuk Si Rukun':'Rawat Si Rukun di sarangnya'},at:()=>{const s=amS();if(s.r[1]+s.r[2]<1){const a=amAraDekat();if(a)return a}return AMNEST}},
+ {k:'balap',n:'Balap Gerbang Angin Mingguan',ic:'🌬️',di:'Paman Garang, Gerbang Angin',d:'Kalahkan Paman Garang atau Layang. Lintasannya berganti setiap minggu.',st:()=>'Terbaik '+amWaktu(amS().b[2]),hud:()=>'Balap mingguan: temui Paman Garang',at:amOrg('garang')},
+ {k:'selam',n:'Lomba Selam Taman Lamun',ic:'🤿',di:'Selam, Kampung Ranu',d:'Menyelam cepat melawan Selam dan Si Siput di atas padang lamun.',st:()=>'Terbaik '+amWaktu(amS().l),hud:()=>'Lomba selam: temui Selam',at:amOrg('selam')},
+ {k:'hutan',n:'Tanam Lembah Jelaga',ic:'🌱',di:'Keranjang Bibit, Lembah Jelaga',d:'Tanam enam bibit sehari dan lihat lembah abu menjadi hutan.',st:()=>`Pohon ${amTanam('t')} dari ${AMPOHON.L.length||12}`,hud:()=>amJatah('tx')?`Tanam bibit ${amTanam('t')}/${AMPOHON.L.length}`:'Ambil bibit di Lembah Jelaga',at:()=>amJatah('tx')&&amJatah('t')<6&&amDekatP(AMPOHON.L,'t')||AMKRJ},
+ {k:'karang',n:'Tanam Karang Gua Biru',ic:'🪸',di:'Penjaga Gua, Gua Biru',d:'Pasang rangka karang di kolam bekas bom ikan, lalu lihat karangnya tumbuh.',st:()=>`Kolam ${amTanam('c')} dari ${AMKARANG.L.length}`,hud:()=>amJatah('cx')&&amJatah('c')<3?`Pasang rangka karang ${amTanam('c')}/${AMKARANG.L.length}`:'Temui Penjaga Gua',at:()=>amJatah('cx')&&amJatah('c')<3&&amDekatP(AMKARANG.L,'c')||amOrg('gua')()},
+ {k:'buku',n:'Buku Naga',ic:'📖',di:'Seluruh teluk',d:'Kenali sepuluh naga dari bintik perut atau bentuk mahkotanya.',st:()=>`Tercatat ${amNagaN()} dari ${AMN.length}`,hud:()=>`Buku Naga ${amNagaN()}/${AMN.length}: cari naga`,at:()=>{const p=pl.position;let b=null,d=1e9;AM.naga.forEach((q,i)=>{if(amCatat(i))return;const e=Math.hypot(q.x-p.x,q.z-p.z);if(e<d){d=e;b=[q.u,q.w]}});return b}},
+ {k:'antar',n:'Antar Pelana',ic:'🧺',di:'Bu Ijuk, Sarang Pawana',d:'Antar pelana dan ikan asap ke suku seberang supaya dua suku makin akrab.',st:()=>`Kiriman ${amSudah('antar')&&!amS().j?6:amS().j>>1} dari 6`,hud:()=>{const A=amAntar();return A.bawa?`Antar ${A.q[2]} ke ${amNm(A.q[1])}`:`Ambil titipan ${amNm(A.q[0])}`},at:()=>{const A=amAntar();return amOrg(A.q[A.bawa?1:0])()}},
+ {k:'siput',n:'Si Siput Terbang',ic:'🐌',di:'Si Siput, Taman Lamun',d:'Bantu Si Siput mengatasi takut tinggi sampai berani naik Sembrani.',st:()=>['Belum mulai','Siap naik ke Desa Awang','Siap terbang','Sudah berani'][amS().p]||'',hud:()=>pl.position.y>40&&amS().p===1?'Temani Si Siput melihat ke bawah':'Temui Si Siput di Taman Lamun',at:()=>pl.position.y>40&&amS().p===1&&AMSP.g?[AMSP.u,AMSP.w]:amOrg('siput')()}];
+const amAktif=()=>RMK.kini===ARGA&&!AGM.on&&amBuka()&&AMI.find(q=>q.k===amS().k)||null;
+
+/* ---------- buah ara harian ---------- */
+const amAraN=()=>AM.ara?AM.ara.filter((_,i)=>!(amJatah('a')>>i&1)).length:0;
+const amAraDekat=()=>{const p=pl.position;let b=null,d=1e9;(AM.ara||[]).forEach((q,i)=>{if(amJatah('a')>>i&1)return;const e=Math.hypot(q.x-p.x,q.z-p.z);if(e<d){d=e;b=[q.u,q.w]}});return b};
+ARGA.cariL[1].q.forEach((q,i)=>amBNO({name:'Pohon Ara',verb:'Petik ',btn:'PETIK',x:q.x,z:q.z,r:3.6,ada:()=>!(amJatah('a')>>i&1),talk:()=>{const s=amS();s.d.a=amJatah('a')|1<<i;s.r[1]++;rsave(true);burst(q.x,1.8,q.z,18,0xc8302a,5);SFX.coin();floatTxt('🍇 +1 ('+s.r[1]+')','#ffc8d8');ARAH.T=0;hudR()}}));
+
+/* ---------- pasang di teluk ---------- */
+const amLuar=k=>{const[u,w,r]=AGI[k];let b=0,d=-1;for(let i=0;i<48;i++){const a=i/48*Math.PI*2,x=u+Math.sin(a)*(r+8),z=w+Math.cos(a)*(r+8);const e=Math.min(agRuas(x,z),...AGI.map(([p,q,s],j)=>j===k?99:Math.hypot(x-p,z-q)-s),...AMN.map((_,j)=>AM.naga[j]?Math.hypot(AM.naga[j].u-x,AM.naga[j].w-z):99));if(e>d){d=e;b=a}}return b};
+function amBangun(H){// pohon ara yang berbuah tiap hari
+ const C=H.cariL[1];AM.ara=C.q.map((q,i)=>{const g=C.C.buat(H,i);rkG(H,g,q.u,q.w);g.visible=false;return{g,x:q.x,z:q.z,u:q.u,w:q.w}});
+ // petak abu di Lembah Jelaga dan keranjang bibit
+ AMPOHON.L=amLapang(AGI[9][0],AGI[9][1]-2,5,35,12,7);amPohonTick=amKebun(AMPOHON);{const m=new THREE.Mesh(new THREE.CircleGeometry(AGI[9][2]-3,48).rotateX(-Math.PI/2),new THREE.MeshPhongMaterial({color:0x5a8a44,shininess:4,transparent:true,opacity:0,depthWrite:false}));m.receiveShadow=true;m.visible=false;rkG(H,m,AGI[9][0],AGI[9][1],.066);AM.hijau=m}
+ {const K=susunA(...rmB(H,...AMKRJ));arnPutar(K,'rkkain',0,0,0,[[.75,0],[1.05,.8],[1,.95],[.9,.9]],{c:0xb89050,c1:0xd8b070,n:20,m:5,ur:4,rata:1});for(let i=0;i<7;i++){const a=i*.9;arnTab(K,'rklogam',0x6a8a3a,[[Math.sin(a)*.5,.6,Math.cos(a)*.5,.04],[Math.sin(a)*.7,1.4,Math.cos(a)*.7,.03]],3,4);daunA(K,Math.sin(a)*.7,1.5,Math.cos(a)*.7,.34,[0x7ad050,0x5ab048][i%2])}papanB(K,'KERANJANG BIBIT','Titipan Bu Ijuk',3,.85,1.9,1.5,0,-.3,'#24502a','#fff8e0','#b8f08a');arnTab(K,'rklogam',0x6a4a2a,[[1.9,0,-.05,.08],[1.9,1.9,-.05,.07]],3,5);rmPasang(H,K,...AMKRJ,140);const[x,z]=rmB(H,...AMKRJ);circ.push([x,z,.9]);
+  amBNO({name:'Keranjang Bibit',verb:'Lihat ',btn:'BUKA',x,z,r:3.4,talk:()=>{const s=amS(),n=amTanam('t'),N=AMPOHON.L.length,sisa=6-amJatah('t');say('🌱 Keranjang Bibit',n>=N?'Semua petak sudah hijau. Terima kasih sudah menanam!':sisa<1?`Bibit hari ini sudah habis. Besok ada enam bibit baru.<br><small>Pohon di lembah: <b>${n} dari ${N}</b></small>`:`<em>"Untuk siapa saja yang mau menanam lembah ini lagi. Dari Bu Ijuk."</em><br>Ada <b>${Math.min(sisa,N-n)} bibit ara</b> hari ini. Tanam di gundukan abu di seluruh lembah.<br><small>Pohon di lembah: <b>${n} dari ${N}</b></small>`,n>=N||sisa<1?[{t:'Sampai besok 🌱',p:1}]:[{t:'🌱 Ambil bibit',p:1,f:()=>{if(!amJatah('tx'))amPakai('tx');amPilih('hutan');toast('🌱 Bibit siap ditanam','Tekan TANAM di gundukan abu')}},{t:'Nanti saja'}])}})}
+ // naga untuk Buku Naga: yang sudah ada di teluk dipakai letaknya, sisanya hinggap di darat atau berenang di tepi pulau
+ AMN.forEach((q,i)=>{const[k,u0,w0]=q.di;let u=u0,w=w0,g=null;if(u0===undefined){if(q.j==='b'){const a=amLuar(k),r=AGI[k][2];u=AGI[k][0]+Math.sin(a)*(r-2.6);w=AGI[k][1]+Math.cos(a)*(r-2.6);g=argBahari(q.v);g.scale.setScalar(q.s);rkG(H,g,AGI[k][0]+Math.sin(a)*(r+6),AGI[k][1]+Math.cos(a)*(r+6),-.3);g.rotation.y=a+Math.PI/2}
+   else{const P=amLapang(AGI[k][0],AGI[k][1],AGI[k][2]*.35,AGI[k][2]-6,1,1,3.4)[0]||{u:AGI[k][0],w:AGI[k][1]};u=P.u;w=P.w;g=argSembrani(q.v);g.scale.setScalar(q.s*.62);rkG(H,g,u,w);g.rotation.y=Math.atan2(AGI[k][0]-u,AGI[k][1]-w);const[x,z]=rmB(H,u,w);circ.push([x,z,1.5])}}
+  const[x,z]=rmB(H,u,w);AM.naga[i]={u,w,x,z,g};if(g)H.area.push({g,x:g.position.x,z:g.position.z,d:95});
+  amBNO({get name(){return amCatat(i)?q.n:q.j==='b'?'Naga laut':'Naga langit'},verb:'Amati ',btn:'AMATI',x,z,r:q.j==='b'?4.2:u0===undefined?4.6:4.4,ada:()=>amSudah('buku')||!!amS().k&&amS().k==='buku'||!amCatat(i),talk:()=>{if(!amS().k)amPilih('buku');amAmati(i)}})});
+ // Si Siput menunggu di tepi Desa Awang
+ {const D=AGX.desa[0],a=AGTG[0][1]+.32,r=D.r*.74;AMSP.u=D.u+Math.sin(a)*r;AMSP.w=D.w+Math.cos(a)*r;const g=rasBuat('arga',{v:1});g.scale.setScalar(.56);const[x,z]=rmB(H,AMSP.u,AMSP.w);rkG(H,g,AMSP.u,AMSP.w,D.y);g.rotation.y=a+Math.PI;g.visible=false;AMSP.g=g;const lb=label('Si Siput','Anak Ranu yang takut tinggi',2.6);lb.position.y=(g.userData.h||2.8)+.9;lb.scale.multiplyScalar(1/.56);g.add(lb);
+  BNO.push({name:'Si Siput',verb:'Bicara dengan ',btn:'BICARA',x,z,r:3.6,ada:()=>g.visible&&RMK.kini===H&&!AGM.on,talk:amSiputLihat})}
+ let T=0;H.gerak.push((dt,t,p)=>{const on=amBuka();AM.ara.forEach((q,i)=>{q.g.visible=on&&!(amJatah('a')>>i&1)});AM.naga.forEach(q=>{if(q.g&&q.g.visible&&q.g.userData.gerak)q.g.userData.gerak(t,0)});AMSP.g.visible=on&&amS().p===1&&p.y>40;if(AMSP.g.visible){AMSP.g.rotation.y=Math.atan2(p.x-AMSP.g.position.x,p.z-AMSP.g.position.z);AMSP.g.userData.gerak&&AMSP.g.userData.gerak(t,0,1)}if((T-=dt)<=0){T=1;amPohonTick(p);amKarangTick(p);const k=on?amS().t.filter(q=>amUmur(q)>2).length/AMPOHON.L.length:0;AM.hijau.visible=k>.2;AM.hijau.material.opacity=Math.min(1,k*1.05)}})}
+{const f=ARGA.bangun;ARGA.bangun=function(H){f(H);amBangun(H)}}
+
+/* ---------- penunjuk jalan, tulisan di layar, peta kecil ---------- */
+{const f=tujuan;tujuan=function(){const M=!RS.arahOff&&amAktif();if(!M)return f();const a=M.at();if(!a||pl.position.y>40&&a[0]!==AMSP.u)return null;const[x,z]=amB(...a);return{x,z,hx:x,hz:z,m:null}}}
+{const f=kisahHud;kisahHud=function(){const M=amAktif();if(!M)return f();$('rq').innerHTML=(pl.position.y>40?'':arahHtml())+`<b>${M.ic} ${M.hud()}</b>`}}
+{const f=ARGA.peta;ARGA.peta=function(H,X,Y,S){f(H,X,Y,S);const M=amAktif();if(!M)return;const a=M.at();if(a)rkTitik(X,Y,S,a[0],a[1],Math.max(3.4,5/S*.5),'#ffe040','#5a3a00')}}
+
+/* =====================================================================
+   SI RUKUN — anak naga dari Telur Senandung, peliharaan pemain setelah cerita Arga tamat (docs/ras/arga.md bagian 5 dan 8).
+     Tumbuh tiga tahap dari poin RS.arg.r[0]: kecil, remaja (RKTU[0]), dewasa (RKTU[1]) yang bisa ditunggangi di mana saja.
+     Di planet Arga, Si Rukun dewasa juga bisa terbang di antara menara dan berenang di laguna (rkuTerbang). Di luar Arga ia berlari melayang.
+     Daftarnya di PETS (hz_pet.js). Bentuknya argRukun() di e_model_ras_arga.js, di sini hanya diatur ukurannya.
+     Pemain lain: huruf terakhir presence "q" = 1 bila ditunggangi, 2 sampai 4 = tahap 1 sampai 3 (versi lama membacanya sebagai tidak ditunggangi).
+   ===================================================================== */
+const RKUK=[.8,1.2,2.05],RKUN=['anak naga kecil','naga remaja','naga dewasa'],rkuTahap=(n=rukunPoin())=>n>=RKTU[1]?3:n>=RKTU[0]?2:1;
+const RKUP=[1,2,3].map(i=>({id:'rukun:'+i,n:'Si Rukun',sp:'Naga Arga',big:i>2,ry:RKRY,rukun:i}));
+if(!RS.pets.st.rukun)RS.pets.st.rukun={kn:80,ak:0};
+{const f=petMesh;petMesh=function(id){if(!/^rukun/.test(id))return f(id);const g=new THREE.Group(),isi=argRukun(),th=+id.slice(6)||0,s=RKUK[(th||rkuTahap())-1];g.userData.nc=true;isi.scale.setScalar(s);g.add(isi);g.userData.h=1.25*s;const lb=label('Si Rukun','Naga Arga · sahabatmu',2.2);lb.position.y=1.25*s+.45;g.add(lb);g.traverse(e=>{e.userData.nc=true});return{g,isi,body:new THREE.Object3D(),legs:[],head:null,tail:null,lb,ph:0,stuck:0,rukun:th||0}}}
+{const f=petAnim;petAnim=function(o,dt,t,mv,big){if(o.rukun===undefined)return f(o,dt,t,mv,big);const s=RKUK[(o.rukun||rkuTahap())-1];if(!o.rukun&&o.isi.scale.x!==s){o.isi.scale.setScalar(o.isi.scale.x+(s-o.isi.scale.x)*Math.min(1,dt*2));if(Math.abs(o.isi.scale.x-s)<.005)o.isi.scale.setScalar(s);o.g.userData.h=1.25*s;if(o.lb)o.lb.position.y=1.25*s+.45}
+ const air=o.rukun?o.g.position.y>2:NG.air;o.kp=(o.kp||0)+((mv>.3||air?1:0)-(o.kp||0))*Math.min(1,dt*6);o.isi.userData.gerak(t,o.kp>.5?1:0);o.isi.rotation.x=o.kp*(air?-(NG.vs||0)*.03:.06)}}
+{const f=alatKode;alatKode=function(){const q=f();return PET_ON&&RS.pets.act==='rukun'&&!RIDE.on?q.slice(0,8)+(1+rkuTahap()):q};window.__alat=alatKode}
+{const f=alatBaca;alatBaca=function(q){const o=f(q);if(o.pet&&o.pet.id==='rukun'){const c=+q[8];o.naik=c===1;o.pet=RKUP[c===1?2:Math.max(0,Math.min(2,(c||2)-2))]}return o}}
+// suara: empat nada siulan pemain, dijawab pekik kecil
+const rkuNada=i=>arNada('bilah',ARGA.lagu.dasar+ARGA.lagu.skala[i%5]+1200,.5),rkuSiul=()=>{const s=amS().s;(s.length===4?s:[0,2,4,2]).forEach((i,k)=>setTimeout(()=>rkuNada(i),k*190))};
+{const f=SFX.pet;SFX.pet=id=>{if(id!=='rukun')return f(id);if(amBuka())rkuSiul();setTimeout(()=>bunyi('raung',{v:.3,r:[2.3,1.9,1.45][rkuTahap()-1],acak:.06}),820)}}
+
+/* ---------- sarang di Panggung Tiba: makan, siulan, tumbuh ---------- */
+const rkuIkut=()=>PET_ON&&RS.pets.act==='rukun'&&RS.pets.own.includes('rukun');
+function rkuAjak(){if(RS.pets.act!=='rukun'||!PET_ON){petAct('petuse','rukun');rsave(true)}toast('🐲 Si Rukun ikut denganmu!',rkuTahap()>2?'Tekan tombol Naik untuk menungganginya':'Ia akan mengikutimu dan membantu bertarung')}
+// rayakan pergantian tahap sekali; dipanggil setelah diberi makan dan tiap detik dari ..._xe_arga_bab.js (poin juga datang dari misi lain)
+function rkuTumbuh(){const s=amS(),b=rkuTahap();if(b<=Math.max(1,s.r[4]))return false;s.r[4]=b;rsave(true);SFX.magic();const p=pl.position;burst(p.x,2,p.z,30,0x2ec4b6,6);
+ if(b===2){say('🐲 Si Rukun tumbuh!','Si Rukun sekarang <b>naga remaja</b>. Bulu sayapnya mulai tebal, dan ia sudah berani terbang setinggi pohon kelapa.<br><small>Selesaikan misi lain dan beri makan setiap hari sampai ia cukup besar untuk ditunggangi.</small>',[{t:'Cepat besar, ya! 💛',p:1}]);return true}
+ amTuntas('rukun','🐲 Si Rukun dewasa!','Si Rukun merentangkan sayap dan menunduk di depanmu. <b>Sekarang kamu boleh menungganginya!</b><br>Tekan tombol <b>Naik</b> di mana saja. Di planet Arga ia juga bisa <b>terbang</b> dan <b>berenang</b> di laguna.','🐉 Ayo terbang!');return true}
+function rkuMakan(i){const s=amS(),ic=['🍇','🐟'][i];if(s.r[1+i]<1)return;const tb=amJatah('m')<4;s.r[1+i]--;amPakai('m');if(tb)s.r[0]++;const st=RS.pets.st.rukun;st.kn=Math.min(100,st.kn+35);st.ak+=10;rsave(true);SFX.makan();const[x,z]=amB(...AMNEST);burst(x,1.4,z,14,0xff9ab8,3);floatTxt(ic+' Nyam!','#ffc8d8');petHud();daily('pet');achCheck();if(!rkuTumbuh())setTimeout(()=>rkuSarang(tb?'':'<small>Si Rukun sudah kenyang sekali hari ini. Besok ia tumbuh lagi.</small><br>'),350)}
+function rkuSarang(c=''){const s=amS(),n=s.r[0],th=rkuTahap(),m=th===1?RKTU[0]:RKTU[1],L=[];
+ if(s.r[1]>0)L.push({t:`🍇 Beri buah ara (${s.r[1]})`,p:1,f:()=>rkuMakan(0)});if(s.r[2]>0)L.push({t:`🐟 Beri ikan asap (${s.r[2]})`,p:!L.length,f:()=>rkuMakan(1)});
+ L.push({t:s.r[3]?'🎶 Ganti siulan':'🎵 Ajari siulan',p:!L.length,f:()=>s.r[3]?rkuPilihSiul():rmMain(ARGA,'am_siul')});if(!rkuIkut())L.push({t:'🐾 Ajak ikut',f:rkuAjak});L.push({t:'📋 Misi sampingan',f:()=>openPanel('misiarga')},{t:'Sampai nanti 👋'});
+ say('🐲 Si Rukun · '+RKUN[th-1],`${c}${th>2?'Si Rukun menggosokkan kepalanya ke bahumu. Ia sudah besar dan siap terbang bersamamu.':`${'💚'.repeat(Math.min(12,n))}${'🤍'.repeat(Math.max(0,RKTU[1]-n))}<br>Tumbuh <b>${n} dari ${RKTU[1]}</b>. ${th===1?`Remaja di ${m}, dewasa di ${RKTU[1]}.`:'Sedikit lagi ia bisa ditunggangi!'}`}${s.r[1]+s.r[2]<1?'<br><small>Makanannya habis. Petik 🍇 <b>buah ara</b> di pohon sekitar teluk, atau minta 🐟 <b>ikan asap</b> dari Pak Cadik. Setiap misi sampingan yang tuntas juga membuatnya tumbuh.</small>':`<br><small>Empat suap pertama setiap hari membuatnya tumbuh.</small>`}`,L)}
+// pemain memilih empat nada siulannya sendiri
+function rkuPilihSiul(L=[]){const N=['Do','Re','Mi','Sol','La'];if(L.length===4){amS().s=L;rsave(true);rkuSiul();return setTimeout(()=>{bunyi('raung',{v:.3,r:2});say('🎶 Siulan pribadi',`Siulanmu: <b>${L.map(i=>N[i]).join(' · ')}</b>.<br>Si Rukun menirukan nada yang sama. Mulai sekarang ia mengenali siulanmu dari jauh, dan tidak ada siulan lain yang sama.`,[{t:'Pintar! 🐲',p:1},{t:'🔁 Dengar lagi',f:()=>{rkuSiul()}}])},900)}
+ say('🎶 Siulan pribadi',`Setiap orang Arga punya siulan <b>empat nada</b>. Pilih nada ke-${L.length+1}:<br><b>${[0,1,2,3].map(i=>L[i]===undefined?'○':N[L[i]]).join(' · ')}</b>`,N.map((n,i)=>({t:'♪ '+n,f:()=>{rkuNada(i);rkuPilihSiul([...L,i])}})))}
+const RKUW=[0xffd070,0x2ec4b6,0xff7a9a,0xffffff];
+ARGA.main.am_siul=rkWarna({judul:'Ajari Si Rukun bersiul',ic:'🎵',sat:'siulan',w:RKUW,maks:5,
+ siap(H){const G=new THREE.Group(),L=[];[[-3.6,1.5],[-1.35,2.5],[1.35,2.5],[3.6,1.5]].forEach(([x,y],i)=>{const[X,Z]=amB(AMNEST[0]+x,AMNEST[1]-1.6),c=RKUW[i],m=new THREE.Mesh(new THREE.SphereGeometry(.62,22,16),new THREE.MeshPhongMaterial({color:c,emissive:c,emissiveIntensity:.2,shininess:120})),s=glowS(c,4,.2);m.position.set(X,y+1,Z);s.position.copy(m.position);G.add(m,s);L.push({p:m.position.clone(),m,s,k:0})});const g=argRukun();g.userData.nc=true;const[x,z]=amB(...AMNEST);g.position.set(x,.35,z);G.add(g);L.R=g;G.traverse(e=>{e.userData.nc=true});H.G.add(G);L.G=G;return L},
+ tick(H,S,d,dt,t){S.G.visible=true;S.R.scale.setScalar(RKUK[Math.min(1,rkuTahap()-1)]);S.R.userData.gerak(t,S.some(q=>q.k>.5)?1:0);S.forEach((q,i)=>{q.m.material.emissiveIntensity=.12+q.k;q.s.material.opacity=.15+q.k*.85;q.m.scale.setScalar(1+q.k*.3+.03*Math.sin(t/300+i))});const[x,z]=amB(AMNEST[0]+3.4,AMNEST[1]+3);pl.position.set(x,0,z);pl.rotation.y=Math.PI+.7},
+ kam(H){const[x,z]=amB(...AMNEST);cam.position.set(x,2.9,z+8.6);cam.lookAt(x,2,z-3)},tutup(H,S){S.G.visible=false},
+ m:{selesai(H){const s=amS(),q=AGM.s;if(q>=3&&!s.r[3]){s.r[3]=1;s.r[0]+=2;rsave(true);SFX.magic();return say('🎵 Si Rukun bisa bersiul!',`Ia menirukan <b>${q} siulan</b> tanpa salah. Sekarang pilih siulan pribadimu.<br><b>${arHadiah(80,.04)}</b>`,[{t:'🎶 Pilih siulanku',p:1,f:()=>rkuPilihSiul()}])}
+  if(!s.r[3])return say('🎵 Ajari Si Rukun bersiul',`Si Rukun menirukan <b>${q} siulan</b>. Ajari sampai <b>tiga</b> supaya ia hafal.`,[{t:'🔁 Coba lagi',p:1,f:()=>rmMain(H,'am_siul')},{t:'Istirahat dulu'}]);say('🎵 Bersiul bersama',`<b>${q} siulan</b> beruntun!`,[{t:'🎶 Ganti siulanku',f:()=>rkuPilihSiul()},{t:'Sip!',p:1}])}}});
+amBNO({name:'Sarang Si Rukun',verb:'Rawat di ',btn:'RAWAT',x:amB(...AMNEST)[0],z:amB(...AMNEST)[1],r:3.4,talk:()=>{if(!RS.pets.own.includes('rukun'))rkuPunya();if(amS().k!=='rukun'&&!amSudah('rukun')&&!amS().k)amPilih('rukun');rkuSarang()}});
+{const f=ARGA.bangun;ARGA.bangun=function(H){f(H);const K=susunA(...rmB(H,...AMNEST));arnPutar(K,'rkkain',0,0,0,[[1.25,0],[1.6,.25],[1.65,.5],[1.4,.62],[1.2,.4],[0,.3]],{c:0x8a6a3a,c1:0xd0a868,fl:.05,nf:17,n:34,m:8,ur:6,rata:1});for(let i=0;i<14;i++){const a=i*.45;arnTab(K,'rklogam',[0x7a5a34,0xa8844a][i%2],[[Math.sin(a)*1.45,.5,Math.cos(a)*1.45,.05],[Math.sin(a+.5)*1.75,.62+.12*(i%3),Math.cos(a+.5)*1.75,.03]],4,4)}[0x2ec4b6,0xffd070,0xf4efe6].forEach((c,i)=>K.geo('daun',DAUNK,c,Math.sin(i*2)*.7,.4,Math.cos(i*2)*.7,.3,.05,.14,0,i,0));const g=rmPasang(H,K,...AMNEST,140);
+ H.gerak.push((dt,t)=>{const r=AGX.rukun,on=rmS(H).a>=9;g.visible=g.visible&&on;if(!r||AGM.on==='pesta')return;const[x,z]=rmB(H,...AMNEST);if(on){r.position.set(x,.35,z);r.scale.setScalar(RKUK[Math.min(1,rkuTahap()-1)])}r.visible=on&&!rkuIkut()&&AGM.on!=='am_siul'})}}
+// milik pemain begitu cerita tamat, juga untuk yang sudah tamat sebelum pembaruan ini
+function rkuPunya(){if(!RS.pets.own.includes('rukun'))RS.pets.own.push('rukun');rsave(true);achCheck()}
+
+/* ---------- terbang dan berenang di planet Arga ---------- */
+const rkuNaik=()=>RIDE.on&&petP().id==='rukun',RKUA=118;let rkuTahu=0;
+// halangan di udara: tepi wilayah, badan pulau melayang, menara; dekat tanah memakai halangan biasa, dan di atas laguna bebas
+function rkuHalang(x,z,y){const H=ARGA;if(x<H.x0+5||x>H.x1-5||z<H.z0+5||z>H.z1-5)return true;const u=x-H.c[0],w=z-H.c[1];
+ for(let j=0;j<AGW.length;j++){const[a,b,y0,r,,ds]=AGW[j],h=r*(ds?.95:1.5+.4*Math.sin(j*1.7)),k=(y-(y0-h))/h;if(k<=0||y>y0-.6+(ds?0:9))continue;if((u-a)**2+(w-b)**2<(r*Math.min(1.02,.12+k*1.05)+2)**2)return true}
+ for(const[a,b,r,h]of AM.menara)if(y<h&&(x-a)**2+(z-b)**2<(r+1.4)**2)return true;
+ return y<6&&agTepi(u,w)<-.9?hit(x,z,y):false}
+const rkuJalan=(x,z,y)=>{const p=pl.position;return rkuHalang(x,z,y)&&!rkuHalang(p.x,p.z,y)};
+function rkuUdara(on){nagaUdara(on);if(on)window.__terbang=rkuJalan}
+function rkuTerbang(dt){const p=pl.position,di=RMK.kini===ARGA&&!AGM.on;if(!di){if(NG.air){rkuUdara(false);p.y=groundAt(p.x,p.z,p.y);vy=0}return}
+ const bisa=playing&&!dlgOpen&&!PANEL&&!B,naik=bisa&&(keys.Space||HKEY.up),turun=bisa&&(keys.KeyC||HKEY.dn);
+ if(!NG.air){if(naik||vy>0){rkuUdara(true);NG.vs=5;vy=0;SFX2.swish();dustFX(p.x,p.z,10);if(!rkuTahu){rkuTahu=1;toast('🐉 Si Rukun terbang!',sentuh()?'Tahan ▲ naik dan ▼ turun. Turun di atas laguna untuk berenang':'Spasi naik · C turun · Shift lebih cepat. Turun di atas laguna untuk berenang')}}else if(onG&&!hit(p.x,p.z,p.y))nagaDarat.copy(p);return}
+ onG=false;vy=0;if(naik)NG.turun=false;const mau=naik?9:turun||NG.turun?-9:0;NG.vs+=(mau-NG.vs)*Math.min(1,dt*3.5);
+ const u=p.x-ARGA.c[0],w=p.z-ARGA.c[1],g0=groundAt(p.x,p.z,p.y),air=g0<20&&!ARGA.darat(u,w)&&!(agTepi(u,w)<-.9),lt=air?-.5:g0;let y=p.y+NG.vs*dt;const atap=RKUA+18;if(y>atap){y=atap;NG.vs=Math.min(0,NG.vs)}
+ if(rkuHalang(p.x,p.z,y)&&!rkuHalang(p.x,p.z,p.y)){y=p.y;NG.vs=0;if(NG.turun){NG.turun=false;toast('Belum bisa mendarat','Cari tempat yang lapang, lalu tekan Turun lagi')}}
+ NG.renang=false;if(y<=lt+.02){y=lt;if(air){NG.renang=true;NG.vs=Math.max(0,NG.vs);if(NG.turun){NG.turun=false;toast('Belum bisa turun di sini','Di bawahmu laguna. Cari pulau dulu')}}
+  else if(NG.vs<=0){if(hit(p.x,p.z,y)){NG.vs=0;y=Math.max(lt+1.2,p.y);NG.turun=false}else{const s=NG.turun;p.y=y;rkuUdara(false);onG=true;dustFX(p.x,p.z,12);SFX2.thud();if(s)rideOff();return}}}
+ p.y=y+(NG.renang?.06*Math.sin(performance.now()/420):0);$('alt').textContent=NG.renang?'🌊 Berenang di laguna':'🐉 Ketinggian '+Math.round(Math.max(0,y))+' m';const k=y-Math.max(-.4,g0);NGB.visible=k>.5&&!NG.renang;NGB.position.set(p.x,(air?-.35:g0)+.08,p.z);NGB.rotation.y=pl.rotation.y;NGB.scale.setScalar(Math.max(.3,.5-k/260));NGB.material.opacity=Math.max(.06,.3-k/300);
+ if(NG.renang&&!GFX.r&&(NG.cp=(NG.cp||0)-dt)<=0){NG.cp=.12;burst(p.x-Math.sin(pl.rotation.y)*1.6,.1,p.z-Math.cos(pl.rotation.y)*1.6,3,0xe8ffff,2)}
+ if((NG.kp=(NG.kp||0)+dt)>(NG.vs>1?.75:1.2)){NG.kp=0;if(!NG.renang)SFX2.swish()}}
+{const f=rideTick;rideTick=function(dt,t,m){if(rkuNaik())rkuTerbang(dt);f(dt,t,m)}}
+{const f=petTick;petTick=function(dt,t,m){f(dt,t,m);if(rkuNaik()){window.__camJ=NG.air?15:12;window.__camY=.8;RKN_=1}else if(RKN_&&!nagaNaik()){RKN_=0;window.__camJ=0;window.__camY=0}}}
+let RKN_=0;
+{const f=rideGanti;rideGanti=function(){if(rkuNaik()&&NG.air&&NG.renang)return toast('Belum bisa turun di sini','Di bawahmu laguna. Berenanglah ke pulau dulu');f()}}
+
+/* =====================================================================
+   BAB ARGA di halaman Petualangan, halaman Misi Arga, dan Buku Naga.
+     Cerita Arga ditulis sebagai "Kisah tambahan" di bawah dua belas bab, bukan di PTBAB: bab 1 sampai 12 dihitung untuk
+     dua belas nada, festival, dan prestasi Penjaga Dua Belas Nada. Kisah tambahan lain cukup ditambahkan ke PTKT.
+   ===================================================================== */
+const PTKT=[{id:'arga',n:'Senandung Pasang Angin',ic:'🐉',t:'Teluk Seribu Menara, planet Arga',m:'Langit dan laut, satu lagu',s:'"Kilap batuk abu, dan ibuku tidak mau bicara dengan pamanku di laguna. Kamu orang luar, jadi mungkin mereka mau mendengarmu. Cepat, ya!"',dari:'Layang · Arga'}];
+const ktH=o=>RMK.L.find(H=>H.id===o.id),ktA=o=>RS.rs.p[o.id]?RS.rs.p[o.id].a:0,ktUsai=o=>ktA(o)>=ktH(o).langkah.length;
+function ktArah(id){const w=ptDunia();if(PANEL)closePanel();closeDlg();PTT.t=false;RS.arahOff=false;ARAH.T=0;ARAH.ganti=true;if(w===id)return toast('Kamu sudah sampai!','Ikuti panah emas dan tulisan di pojok kiri atas');if(w==='kapal')return openPanel('gerbang');if(w!=='bumi')return izPulang();izPandu(2,!izPunya(2))}
+{const f=pPetualangan;pPetualangan=function(){return f()+'<h3>Kisah tambahan</h3><ol class="izt ptb">'+PTKT.map(o=>{const n=ktH(o).langkah.length,a=Math.min(n,ktA(o)),ok=a>=n,v=!!RS.rs.p[o.id]&&RS.rs.p[o.id].v;
+  return`<li class="${ok?'ok':v?'kini':''}"><span class="izn">${ok?'✓':o.ic}</span><span class="tx"><b>${o.ic} ${o.n}</b><small>${ok?'Pelajaran: '+o.m:o.t}${!ok&&v?`<br>Langkah ${a+1} dari ${n}: ${ktH(o).langkah[a].n}`:''}${!ok&&!v?`<br><em>${o.dari}: ${o.s}</em>`:''}${izBoleh(o.id)||ok?'':'<br>🔒 Butuh Izin Jelajah'}</small></span>${ok?izTbl('ke','misiarga','Misi Arga'):izTbl('ktarah',o.id,'Tunjukkan jalan')}</li>`}).join('')+'</ol>'}}
+function pMisiArga(){if(!amBuka())return`<p class="s">Delapan misi di Teluk Seribu Menara menunggu setelah dua suku berdamai.</p><div class="it lock"><span class="ic">🐉</span><span class="tx"><b>Tamatkan dulu Senandung Pasang Angin</b><small>Cerita utama di planet Arga. Telur Senandung akan menetas menjadi Si Rukun, naga milikmu.</small></span>${izTbl('ktarah','arga','Tunjukkan jalan')}</div>`;
+ const s=amS(),n=AMI.filter(q=>amSudah(q.k)).length;return`<p class="s">Misi tuntas <b>${n} dari ${AMI.length}</b>. Semuanya boleh diulang, dan setiap misi baru membuat Si Rukun tumbuh.</p>`+AMI.map(q=>{const ok=amSudah(q.k),on=s.k===q.k;return`<div class="it ${on?'on':''}"><span class="ic">${q.ic}</span><span class="tx"><b>${ok?'✓ ':''}${q.n}</b><small>${q.d}<br>${q.st()} · ${q.di}</small></span>${izTbl('amarah',q.k,on?'Sedang diikuti':'Tunjukkan',on?'g':'')}</div>`}).join('')}
+function pBukuNaga(){const on=amBuka();return`<p class="s">Setiap Bahari punya bintik perut sendiri, dan setiap Sembrani punya mahkota sendiri. ${on?`Tercatat <b>${amNagaN()} dari ${AMN.length}</b>.`:'Buku ini terbuka setelah cerita Arga tamat.'}</p><div class="izd">`+AMN.map((q,i)=>{const p=on&&amCatat(i);return`<div class="${p?'':'lock'}">${p?amGambar(q,120):'<span class="ic">❔</span>'}<b>${p?q.n:q.j==='b'?'Naga laut':'Naga langit'}</b><small>${p?q.x:'Cari di '+AGD.find(d=>d[3]===AGI[q.di[0]][0]&&d[4]===AGI[q.di[0]][1])[1]}</small></div>`}).join('')+'</div>'}
+JENDELA.find(j=>j.n==='Petualangan').hal.push(['misiarga','Misi Arga','misi',()=>pMisiArga()],['bukunaga','Buku Naga','panduan',()=>pBukuNaga()]);
+{const f=act;act=function(a,v){if(a==='ktarah'){SFX.click();return ktArah(v)}if(a==='amarah'){SFX.click();if(ptDunia()!=='arga'){amPilih(v);return ktArah('arga')}amPilih(v);closePanel();const q=AMI.find(e=>e.k===v);return toast(q.ic+' '+q.n,'Ikuti panah emas. '+q.di)}return f(a,v)}}
+amWarga('layang',(H,s)=>{const n=AMI.filter(q=>!amSudah(q.k)).length,ikut=RS.pt.t==='layang';return[n?`"Teluk ini masih butuh bantuanmu! Ada <b>${n} pekerjaan</b> yang belum selesai, dan Si Rukun ingin cepat besar."`:'"Semua orang di teluk membicarakanmu. Aku juga, tapi jangan besar kepala."',[{t:'📋 Lihat misi',p:1,f:()=>openPanel('misiarga')},{t:ikut?'🪶 Tunggu di sini dulu, ya':'🤝 Ayo berpetualang bersamaku',f:()=>{ptAjak('layang');if(!ikut)toast('🪶 Layang ikut denganmu!','Ia mulai berjalan di sampingmu begitu kamu meninggalkan Arga')}}]]});
+
+/* ---------- setelah cerita tamat: Si Rukun, misi, dan Layang ---------- */
+let ktT=0;{const f=konserTick;konserTick=function(dt,t){f(dt,t);if(!started||!playing||AKUN.muat()||(ktT-=dt)>0)return;ktT=1;if(!amBuka()||dlgOpen||PANEL||AGM.on||B||EB.on||BLJ.on)return;if(RS.pets.own.includes('rukun'))return void rkuTumbuh();rkuPunya();const di=RMK.kini===ARGA;
+ POPS.push(()=>{SFX.magic();say('🐲 Si Rukun memilihmu!',`Anak naga dari Telur Senandung menjawab siulanmu. Mulai sekarang <b>Si Rukun</b> menjadi peliharaanmu.<br>Rawat di sarangnya di <b>Panggung Tiba</b>, planet Arga, sampai cukup besar untuk <b>ditunggangi dan diajak terbang</b>.<br><small>Delapan misi sampingan Arga juga sudah terbuka di Menu > Petualangan > Misi Arga, dan Layang mau menjadi teman jalanmu.</small>`,[{t:'🐾 Ajak Si Rukun',p:1,f:rkuAjak},di?{t:'🐣 Lihat sarangnya',f:()=>{amPilih('rukun');toast('🐣 Rawat Si Rukun','Ikuti panah emas ke sarangnya')}}:{t:'📋 Lihat misi',f:()=>openPanel('misiarga')},{t:'Nanti dulu'}])})}}
+ACH.push(['rukunbesar','Penunggang Si Rukun','🐲','Rawat Si Rukun sampai bisa ditunggangi',()=>rukunPoin()>=RKTU[1]],['duasuku','Sahabat Dua Suku','🤝','Tuntaskan delapan misi sampingan Arga',()=>amBuka()&&AMI.every(q=>amSudah(q.k))],['hijaulagi','Teluk Hijau Lagi','🌳','Tanami semua petak Lembah Jelaga dan semua kolam Gua Biru',()=>amBuka()&&amSudah('hutanpenuh')&&amSudah('karangpenuh')]);
+Object.assign(window.__wl,{AM,AMI,AMN,AMA,amS,amUmur});
 
 /* =====================================================================
    HEMAT v2.54 — supaya game tetap jalan di HP ber-RAM 2 GB.
