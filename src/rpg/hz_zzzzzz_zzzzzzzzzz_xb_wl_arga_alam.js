@@ -9,7 +9,7 @@
      tataM.agtanah rumput, jalan setapak, pasir, dan pasir basah      algAirM       air; KOLAM = kolam kecil
    Semua daun adalah lembaran bergambar, bukan bola, jadi segitiganya jauh lebih sedikit daripada sebelumnya.
    ===================================================================== */
-const ALG={L:640,menara:[],T:new THREE.Vector3(.50,.62,-.60).normalize(),siap:false,
+const ALG={L:640,hl:[],menara:[],T:new THREE.Vector3(.50,.62,-.60).normalize(),siap:false,
  u:{t:{value:0},uB:{value:null},uL:{value:null},uH:{value:1},uC:{value:new THREE.Vector2()},n:PNTI.u.n,uD:{value:null},uK:{value:new THREE.Color(0xc6dfe8)},uF:{value:new THREE.Vector2(140,620)}}};
 ALG.u.uI={value:AGI.map(q=>new THREE.Vector3(...q))};ALG.u.uL.value=ALG.T;ALG.u.uC.value.set(ARGA.c[0],ARGA.c[1]);
 // HP (layar sentuh) memakai rupa alam ringan secara otomatis, kecuali pemain sendiri sudah memilih mutu grafik di Pengaturan
@@ -71,6 +71,9 @@ const algBahan=()=>{if(tataM.agbatu)return;ALG.u.uD.value=algDerau(HEMAT?256:512
  const dt=algDaunT();tataM.agdaun=kait('daun',new THREE.MeshLambertMaterial({vertexColors:true,map:dt,alphaTest:.42,side:THREE.DoubleSide}),v=>v.replace('vP=(modelMatrix*vec4(position,1.)).xyz;','vP=(modelMatrix*vec4(position,1.)).xyz;{float a=uT*1.1+vP.x*.21+vP.z*.17,b=.5+.5*sin(uT*.31+vP.x*.02);transformed.x+=(.05+.05*b)*sin(a)+.018*sin(uT*3.7+vP.x*2.3+vP.y*1.7);transformed.z+=(.04+.04*b)*cos(a*.83+1.);transformed.y+=.02*sin(a*1.7+vP.z);}'),
   f=>f.replace('#include <map_fragment>','#include <map_fragment>\nfloat jd=distance(cameraPosition,vP);diffuseColor.a*=1.+min(1.1,jd*.009);diffuseColor.rgb*=vec3(1.62,1.60,1.45);').replace('( gl_FrontFacing ) ? vIndirectFront : vIndirectBack','vIndirectFront').replace('( gl_FrontFacing ) ? vLightFront : vLightBack','vLightFront+vLightBack*vec3(.30,.36,.10)'));
  tataM.agdaun.map=dt;ALG.dalam=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:dt,alphaTest:.42,side:THREE.DoubleSide});
+ // jembatan akar: anyaman lantai, jaring pagar, dan akar rambut dalam satu gambar (ALGA)
+ const at=algAkarT();at.wrapS=THREE.RepeatWrapping;tataM.agakar=kait('akar',new THREE.MeshLambertMaterial({vertexColors:true,map:at,alphaTest:.45,side:THREE.DoubleSide}),v=>v,f=>f.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.a*=1.+min(1.2,distance(cameraPosition,vP)*.012);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.62,.86,.36),smoothstep(.52,.74,texture2D(uD,vO.xz*.06).a)*.7);').replace('( gl_FrontFacing ) ? vIndirectFront : vIndirectBack','vIndirectFront').replace('( gl_FrontFacing ) ? vLightFront : vLightBack','vLightFront+vLightBack*.25'));
+ ALG.dalamA=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:at,alphaTest:.45,side:THREE.DoubleSide});
  // tanah pulau: uv.x jarak ke dalam dari tepi, uv.y jalan setapak 0..1 (ditambah 2 = tanah abu)
  tataM.agtanah=kait('tanah',new THREE.MeshLambertMaterial({vertexColors:true}),v=>'varying vec2 vE;\n'+v.replace('vO=position;','vO=position;vE=uv;'),f=>'varying vec2 vE;uniform sampler2D uR;\n'+f.replace('#include <color_fragment>',`
  {vec2 p=vO.xz,w=vP.xz-uC;float ab=step(1.5,vE.y),js=vE.y-2.*ab;vec4 a=texture2D(uD,p*.013),b=texture2D(uD,p*.11);
@@ -253,25 +256,29 @@ ARGA.o.pulauRupa=function(K,H,o,r,i){algBahan();const hm=algRingan(),abu=i===9?2
 ARGA.o.hias.forEach((h,k)=>{if(k===1)h.buat=(K,x,z,s,j)=>algSemak(K,x,z,s,j);if(k===2)h.buat=(K,x,z,s,j)=>{algBongkah(K,x,.18*s,z,1.25*s,.8*s,1.0*s,j);if(j%2&&!algRingan())algSemak(K,x+1.1*s,z+.5*s,.55*s,j*2+1)}});
 
 /* ---------- Pulau Awang ---------- */
+const algTepi=(r,j,a)=>r*(.985+.045*Math.sin(3*a+j)+.030*Math.sin(5*a+j*2.1)+.018*Math.sin(11*a+j*3));
+// titik setempat (x,z) di pulau j tidak menghalangi jalan ke jembatan akar? ALG.arah[j] = arah jembatan (sudut setempat)
+const algLapang=(j,x,z,s)=>!(ALG.arah&&ALG.arah[j]||[]).some(b=>{const r=AGW[j][3],d=AGW[j][5]?.55*r:0;return wlRuas(x,z,Math.sin(b)*d,Math.cos(b)*d,Math.sin(b)*r*1.1,Math.cos(b)*r*1.1)<2.2+s});
 // dipanggil dari agAwang: badan batu, permukaan rumput, akar, sulur, dan pohon. Lantai desa tetap rata setinggi .87 sampai .88 r
-function algAwang(K,r,h,j,desa,terjun){algBahan();const hm=algRingan(),B_=ALGB[j%3],n=hm?22:desa?44:28,tp=a=>r*(.985+.045*Math.sin(3*a+j)+.030*Math.sin(5*a+j*2.1)+.018*Math.sin(11*a+j*3)),yt=desa?.87:1,kl=terjun?[Math.sin(j*1.3+.4)*r*.62,Math.cos(j*1.3+.4)*r*.62]:null;
+function algAwang(K,r,h,j,desa,terjun){algBahan();const hm=algRingan(),B_=ALGB[j%3],n=hm?22:desa?44:28,tp=a=>algTepi(r,j,a),yt=.87,ar=ALG.arah&&ALG.arah[j]||[],hl=ALG.hl[j]=[],kl=terjun?[Math.sin(j*1.3+.4)*r*.62,Math.cos(j*1.3+.4)*r*.62]:null;
+ K.bulat=(x,z,q)=>hl.push([x,z,q]);// rumah dan pohon di atas pulau menghalangi jalan (dibaca algAtas)
  // taji batu di sisi bawah: satu besar di tengah, beberapa kecil di sekelilingnya
  const TJ=[[0,0,1,.42]];for(let i=0;i<(desa?6:4);i++){const a=i*(desa?1.05:1.6)+j*1.3,d=.42+.16*Math.sin(i*2.7+j);TJ.push([Math.sin(a)*d,Math.cos(a)*d,.34+.26*Math.abs(Math.sin(i*1.9+j)),.17+.05*Math.sin(i+j)])}
  const bw=(u,w)=>{const d=Math.hypot(u,w);let y=.20*Math.pow(Math.max(0,1-d*d),.55);TJ.forEach(([a,b,t,l])=>{const e=Math.hypot(u-a,w-b)/l;y=Math.max(y,y*.35+t*Math.pow(Math.max(0,1-e*.62),1.55)*(1+.10*Math.sin(Math.atan2(u-a,w-b)*5+j)))});const e=Math.atan2(u,w);return y*(1+.12*Math.sin(u*17+w*9+j)*Math.sin(w*15-u*6)+.30*d*Math.pow(Math.abs(Math.sin(e*(desa?6:4)+j+d*2.2)),3))+.05*d*Math.abs(Math.sin(d*13+e*2))};
  const m=hm?10:desa?17:13,cb=m-3;algKulit(K,'agbatu',n,m,(a,v)=>{const q=Math.round(v*m),S=Math.sin(a),C=Math.cos(a),R_=tp(a);if(q<=cb){const d=Math.pow(q/cb,.85),y=-h*bw(S*d*.95,C*d*.95)-.04*r;return[S*R_*d*.95,q===0?-h*bw(0,0)-.04*r:y,C*R_*d*.95]}const e=q-cb;return[S*R_*[0,1.0,.99,.95][e],[0,-.028*r,yt*.4,yt-.05][e]+.10*Math.sin(a*9+j),C*R_*[0,1.0,.99,.95][e]]},
   (a,v,y,ny)=>{const c=(.52+.48*Math.min(1,Math.max(0,1+y/(h*.9))))*(.85+.15*Math.sin(5*a+j+v*4));return B_.map(q=>Math.min(1,q*c))});
- algKulit(K,'agtanah',n,6,(a,v)=>{const q=6-Math.round(v*6),d=[0,.2,.4,.62,.80,.90,.965][q],R_=q<4?r:r+(tp(a)-r)*[0,0,0,0,.5,.9,1][q];return[Math.sin(a)*R_*d,desa?(d>.94?yt-.10:yt):yt+.25*Math.max(0,1-d*1.4)+(d>.94?-.1:0),Math.cos(a)*R_*d]},()=>[1,1,1],
-  (a,v,p)=>{const d=Math.hypot(p[0],p[2]);let js=0;if(desa){let e=Math.abs(d-r*.17)-.4;for(let i=0;i<desa;i++){const b=i/desa*Math.PI*2+j,l=r*(.30+.18*(i%2));e=Math.min(e,wlRuas(p[0],p[2],0,0,Math.sin(b)*l,Math.cos(b)*l))}js=Math.max(0,Math.min(1,1-(e-.6)/3.4))}let tp_=6+(r-d)*.35;if(kl){tp_=Math.min(tp_,(Math.hypot(p[0]-kl[0],p[2]-kl[1])-r*.2)*.8+2.2)}return[tp_,js]});
+ algKulit(K,'agtanah',n,6,(a,v)=>{const q=6-Math.round(v*6),d=[0,.2,.4,.62,.80,.90,.965][q],R_=q<4?r:r+(tp(a)-r)*[0,0,0,0,.5,.9,1][q];return[Math.sin(a)*R_*d,d>.94?yt-.10:yt,Math.cos(a)*R_*d]},()=>[1,1,1],
+  (a,v,p)=>{const d=Math.hypot(p[0],p[2]);let js=0;ar.forEach(b=>{js=Math.max(js,1-(wlRuas(p[0],p[2],desa?Math.sin(b)*r*.17:0,desa?Math.cos(b)*r*.17:0,Math.sin(b)*r,Math.cos(b)*r)-.7)/2.4)});js=Math.max(0,js);if(desa){let e=Math.abs(d-r*.17)-.4;for(let i=0;i<desa;i++){const b=i/desa*Math.PI*2+j,l=r*(.30+.18*(i%2));e=Math.min(e,wlRuas(p[0],p[2],0,0,Math.sin(b)*l,Math.cos(b)*l))}js=Math.max(js,1-(e-.6)/3.4)}js=Math.max(0,Math.min(1,js));let tp_=6+(r-d)*.35;if(kl){tp_=Math.min(tp_,(Math.hypot(p[0]-kl[0],p[2]-kl[1])-r*.2)*.8+2.2)}return[tp_,js]});
  const HJ=[0x5f8a3a,0x78a045,0x4a7a38,0x8aa850],tepi=(a,d)=>[Math.sin(a)*tp(a)*d,Math.cos(a)*tp(a)*d];
  // sulur panjang di sekeliling tepi dan akar di sisi bawah
- for(let i=0;i<(hm?12:desa?46:22);i++){const a=i*2.39996+j,[x,z]=tepi(a,1.004);algSulur(K,x,.6-.028*r,z,(2.2+2.4*((i*5+j)%5)*((i%3)/2+.3))*(desa?1.45:.8),(1.7+.8*(i%3))*(desa?1.2:.75),a,HJ[(i+j)%4],i%2)}
+ for(let i=0;i<(hm?12:desa?46:22);i++){const a=i*2.39996+j,[x,z]=tepi(a,1.004);if(!algLapang(j,x,z,.2))continue;algSulur(K,x,.6-.028*r,z,(2.2+2.4*((i*5+j)%5)*((i%3)/2+.3))*(desa?1.45:.8),(1.7+.8*(i%3))*(desa?1.2:.75),a,HJ[(i+j)%4],i%2)}
  for(let i=0;i<(hm?4:desa?12:7);i++){const a=i*2.39996+j*1.7,d=.30+.5*((i*7)%5)/4,x=Math.sin(a)*r*d,z=Math.cos(a)*r*d,y=-h*bw(Math.sin(a)*d,Math.cos(a)*d)-.03*r,L=5+((i*5+j)%4)*2.6;algBatang(K,[[x,y+1.2,z,.26],[x+.3*Math.sin(i*3),y-L*.45,z+.3*Math.cos(i),.13],[x+.7*Math.sin(i),y-L,z+.6*Math.cos(i*2),.03]],0x6a5840,4,4);if(i%2)algSulur(K,x,y+.6,z,L*.8,1.5,a,HJ[i%4],1)}
  // semak dan pohon: di pulau desa hanya di pinggir, supaya halaman desa lega
- for(let i=0;i<(hm?6:desa?16:8);i++){const a=i*(desa?2.39996:2.1)+j,d=desa?.86+.07*(i%3)/2:.12+.70*((i*3)%5)/4,[x,z]=tepi(a,d),s=(desa?1.9:r/16+.9)*(.8+.35*Math.sin(i*2.3+j));algGumpal(K,x,yt+s*.35,z,s*1.25,HJ[(i+j)%4],hm?6:11)}
- for(let i=0;i<(hm?2:desa?7:3);i++){const a=i*2.6+j*.9+.5,[x,z]=tepi(a,desa?.80:.45);algPohon(K,x,yt,z,desa?1.7:Math.min(1.5,r/15),i+j)}
- for(let i=0;i<(hm?3:desa?9:3);i++){const a=i*2.6+j*.9,[x,z]=tepi(a,desa?.70:.55);agKelapa(K,x,z,.9+.2*(i%3),j+i,yt-.05)}
- if(!hm)for(let i=0;i<(desa?22:8);i++){const a=i*2.39996+1,[x,z]=tepi(a,desa?.62+.24*((i*7)%5)/4:.3+.5*((i*7)%5)/4);algSemak(K,x,z,.8+.5*Math.abs(Math.sin(i*3)),i+j,yt)}
- for(let i=0;i<(hm?3:desa?9:5);i++){const a=i*2.1+j*2,[x,z]=tepi(a,.90);algBongkah(K,x,yt+.1,z,1.2+.6*(i%2),.8,1.1,i+j)}}
+ for(let i=0;i<(hm?6:desa?16:8);i++){const a=i*(desa?2.39996:2.1)+j,d=desa?.86+.07*(i%3)/2:.62+.28*((i*3)%5)/4,[x,z]=tepi(a,d),s=(desa?1.9:r/16+.5)*(.8+.35*Math.sin(i*2.3+j));if(!algLapang(j,x,z,s))continue;hl.push([x,z,s*.8]);algGumpal(K,x,yt+s*.35,z,s*1.25,HJ[(i+j)%4],hm?6:11)}
+ for(let i=0;i<(hm?2:desa?7:3);i++){const a=i*2.6+j*.9+.5,[x,z]=tepi(a,desa?.80:.62);if(!algLapang(j,x,z,.8))continue;hl.push([x,z,.7]);algPohon(K,x,yt,z,desa?1.7:Math.min(1.5,r/15),i+j)}
+ for(let i=0;i<(hm?3:desa?9:3);i++){const a=i*2.6+j*.9,[x,z]=tepi(a,desa?.70:.66);if(!algLapang(j,x,z,.6))continue;agKelapa(K,x,z,.9+.2*(i%3),j+i,yt-.05)}
+ if(!hm)for(let i=0;i<(desa?22:8);i++){const a=i*2.39996+1,[x,z]=tepi(a,desa?.62+.24*((i*7)%5)/4:.3+.5*((i*7)%5)/4);if(!algLapang(j,x,z,.2))continue;algSemak(K,x,z,.8+.5*Math.abs(Math.sin(i*3)),i+j,yt)}
+ for(let i=0;i<(hm?3:desa?9:5);i++){const a=i*2.1+j*2,[x,z]=tepi(a,.90);if(!algLapang(j,x,z,1))continue;hl.push([x,z,1.2]);algBongkah(K,x,yt+.1,z,1.2+.6*(i%2),.8,1.1,i+j)}}
 
 /* ---------- air terjun: tirai air berlapis, benang jatuh, dan kabut di ujungnya ---------- */
 const algJatuhM=()=>ALG.jm||(ALG.jm=new THREE.ShaderMaterial({uniforms:Object.assign({uT:{value:0}},ALG.u),transparent:true,depthWrite:false,side:THREE.DoubleSide,
@@ -290,7 +297,7 @@ function algKabut(G,L){const P=[],K_=[],Q=[],I=[];L.forEach(([x,y,z,s],i)=>{[[-.
 // tirai: lebar l, tinggi t, lengkung keluar k; lapis kedua sedikit di depan dengan corak lain
 function algTirai(l,t,k,lp=2){const P=[],U=[],S=[],I=[],n=4,m=8;for(let q=0;q<lp;q++)for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const u=i/n,v=j/m,e=(u-.5)*2,w=l*(.80+.35*v)*(q?.62:1);P.push((u-.5)*w,-t*v*v*.55-t*v*.45,k*(1-Math.pow(1-v,2))+q*.5+(1-e*e)*l*.10);U.push(u,1-v);S.push(l*(q?.8:1)+q*3.7,Math.sqrt(t)*3.2+q*2.)}
  for(let q=0;q<lp;q++)for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=q*(m+1)*(n+1)+j*(n+1)+i;I.push(a,a+n+1,a+1,a+1,a+n+1,a+n+2)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('aS',new THREE.Float32BufferAttribute(S,2));g.setIndex(I);return new THREE.Mesh(g,algJatuhM())}
-function algJatuh(G,r,j,L,desa){const hm=algRingan(),a=j*1.3+.4,S=Math.sin(a),C=Math.cos(a),l=desa?6+r*.12:3+r*.2,R_=r*(.985+.045*Math.sin(3*a+j)+.030*Math.sin(5*a+j*2.1)+.018*Math.sin(11*a+j*3)),y=desa?.80:.95,q=algTirai(l,L,l*.55,hm?1:2);q.position.set(S*(R_-.6),y,C*(R_-.6));q.rotation.y=a;q.renderOrder=1;G.add(q);G.userData.terjun=algJatuhM();
+function algJatuh(G,r,j,L,desa){const hm=algRingan(),a=j*1.3+.4,S=Math.sin(a),C=Math.cos(a),l=desa?6+r*.12:3+r*.2,R_=algTepi(r,j,a),y=.80,q=algTirai(l,L,l*.55,hm?1:2);q.position.set(S*(R_-.6),y,C*(R_-.6));q.rotation.y=a;q.renderOrder=1;G.add(q);G.userData.terjun=algJatuhM();
  const M=[],n=hm?4:9;for(let i=0;i<n;i++)M.push([S*(R_+l*.5)+Math.sin(i*2.4)*l*.4,y-L*(.60+.40*i/n),C*(R_+l*.5)+Math.cos(i*2.4)*l*.4,l*(1.1+.9*i/n)]);algKabut(G,M);
  // kolam di atas pulau dan alirannya ke tepi
  const k=new THREE.Mesh(new THREE.CircleGeometry(r*.22,28).rotateX(-Math.PI/2),ALG.kolam);k.position.set(S*r*.62,y+.12,C*r*.62);const al=new THREE.Mesh(new THREE.PlaneGeometry(l*.8,R_-r*.78,1,1).rotateX(-Math.PI/2),algArusM());al.position.set(S*(R_+r*.78)/2,y+.13,C*(R_+r*.78)/2);al.rotation.y=a;G.add(k,al)}
@@ -316,7 +323,7 @@ function algRumput(H){const T=38,n=algRingan()?0:5200;if(!n)return;const P=[],W=
   s.fragmentShader='varying vec3 vG;varying vec2 vL2;uniform sampler2D uB;\n'+s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=vG;float algS=1.-.62*texture2D(uB,vL2/640.+.5).a;').replace('getShadowMask()','getShadowMask()*algS').replace('( gl_FrontFacing ) ? vIndirectFront : vIndirectBack','vIndirectFront').replace('( gl_FrontFacing ) ? vLightFront : vLightBack','vLightFront')};
  const q=new THREE.Mesh(g,m);q.frustumCulled=false;q.castShadow=false;q.receiveShadow=true;rkG(H,q);ALG.rm=q}
 function algRumputTick(H){const q=ALG.rm;if(!q)return;q.visible=!GFX.r&&!AGM.on;if(!q.visible)return;q.geometry.instanceCount=GFX.g?5200:2600;const U=ALG.ru,p=pl.position,f=cam.getWorldDirection(_alV);// pusat petak sedikit di depan pemain
- U.uPus.value.set(p.x-H.c[0]+f.x*9,0,p.z-H.c[1]+f.z*9);const D=p.y>20&&AGX.desa&&AGX.desa.find(d=>Math.abs(p.y-d.y)<8&&Math.hypot(p.x-d.x,p.z-d.z)<d.r);if(D){U.uDs.value.set(D.u,D.w,D.r,D.y);const j=AGW.findIndex(q=>q[0]===D.u&&q[1]===D.w),b=j*1.3+.4+j*.7;U.uKs.value[3].set(D.u+Math.sin(b)*D.r*.62,D.w+Math.cos(b)*D.r*.62,AGW[j][4]?D.r*.23:0)}else U.uDs.value.set(0,0,0,0)}
+ U.uPus.value.set(p.x-H.c[0]+f.x*9,0,p.z-H.c[1]+f.z*9);const D=p.y>20&&ALG.pl.find(d=>Math.abs(p.y-d.y)<8&&Math.hypot(p.x-H.c[0]-d.u,p.z-H.c[1]-d.w)<d.r+8);if(D){U.uDs.value.set(D.u,D.w,D.r,D.y);const j=AGW.findIndex(q=>q[0]===D.u&&q[1]===D.w),b=j*1.3+.4+j*.7;U.uKs.value[3].set(D.u+Math.sin(b)*D.r*.62,D.w+Math.cos(b)*D.r*.62,AGW[j][4]?D.r*.23:0)}else U.uDs.value.set(0,0,0,0)}
 
 /* ---------- langit dan cahaya ---------- */
 ARGA.o.kubah={a:[.17,.40,.74],b:[.50,.72,.90],c:[.80,.89,.92],L:ALG.T.toArray(),s:[.55,.50,.42],r:.99935,
@@ -329,5 +336,5 @@ ARGA.o.cahaya=[0xc6dfe8,0xc4dcf2,0x6f8f7c,.66,0xffeccb,1.10,150,640];
 ARGA.o.matahari=ALG.T.clone().multiplyScalar(130).toArray();
 {const f=ARGA.o.bangun2;ARGA.o.bangun2=function(H,X){const m=H.kubah&&H.kubah.material;if(m){m.uniforms.N=PNTI.u.n;m.uniforms.hl=ALG.u.uH;m.fragmentShader='uniform sampler2D N;uniform float hl;'+m.fragmentShader;m.needsUpdate=true}f(H,X);algRumput(H)}}
 // sesudah semuanya terpasang: tekstur teluk, bayangan daun mengikuti gambarnya
-function algAkhir(H){const l=ALG.u.uB.value;ALG.u.uB.value=algTeluk();l&&l.dispose();H.G.traverse(o=>{if(o.isMesh&&o.material===tataM.agdaun)o.customDepthMaterial=ALG.dalam})}
+function algAkhir(H){const l=ALG.u.uB.value;ALG.u.uB.value=algTeluk();l&&l.dispose();H.G.traverse(o=>{if(o.isMesh&&o.material===tataM.agdaun)o.customDepthMaterial=ALG.dalam;else if(o.isMesh&&o.material===tataM.agakar)o.customDepthMaterial=ALG.dalamA})}
 Object.assign(window.__wl,{ALG});
