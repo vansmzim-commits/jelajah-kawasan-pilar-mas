@@ -1,5 +1,5 @@
 /* =====================================================================
-   NAIK KE SABIT PERAK v2.97 — kapal jemputan dari Luna Raya, geladak dan hanggar yang bisa dijelajahi, dan jalan pulangnya.
+   NAIK KE SABIT PERAK v2.99 — kapal jemputan dari Luna Raya, geladak dan hanggar yang bisa dijelajahi, dan jalan pulangnya.
      NSB.di    0 di luar, 1 di geladak, 2 di hanggar; dihitung dari ketinggian pemain, jadi pindah tempat dengan cara apa pun tidak membuatnya salah
      nsW(a,b)  meter kapal -> dunia, nsL(x,z) sebaliknya. a: + ke kanan (utara), - ke sisi kota; b: + ke haluan
      nsPeta()  peta tinggi benda (kotak setengah meter) dari bentuk yang digambar: dipakai tabrakan, pijakan, dan kamera
@@ -106,7 +106,7 @@ const NFL={
   [0,(t,o,s)=>{nfP(NSP[0]-16.4+t*.35,3.1,NSP[1]+9.6-t*.7,o);nfS(s,2.6)},50,'<b>Sampan Perak</b> siap. Pintu ditutup, pegangan yang kuat!'],
   [3.4,(t,o,s)=>{nfP(NSP[0]-19,1.9,NSP[1]+15,o);nfS(s,3)},56,'Mesin menyala. Kita lepas landas!'],
   [6.3,(t,o,s)=>nfEkor(o,s,30,10-(t-6.3)*.6,26,-.22),58,'Terbang di atas kubah <b>Kota Luna Raya</b>. Itu dia <b>Sabit Perak</b>!'],
-  [12,(t,o,s)=>{const u=t-12;nfD(-136+u*8,2+u*8,74-u*2,o);nfS(s,1.4)},50,'Panjang <b>Sabit Perak</b> 480 meter, hampir lima lapangan bola berjajar.'],
+  [12,(t,o,s)=>{const u=t-12;nfD(-128+u*12,-30+u*18,46+u*2,o);nfS(s,1.5)},50,'Panjang <b>Sabit Perak</b> 480 meter, hampir lima lapangan bola berjajar.'],
   [14.9,(t,o,s)=>{const u=t-14.9;nfD(-14.5+u*.3,2.3+u*.25,NSD[1]-21+u*.4,o);nfS(s,2.6)},56,'Mendarat di <b>geladak</b>. Pelan-pelan…']],
   gerak(t){nfSampan('naik',t,[[0,1],[.7,1],[2.6,0],[18.8,0],[20.2,1]],3,18.6)},akhir(){nsParkir('atas');nsTaruh(NSD[0],NSD[1]-12.4,1,SBP.ry+Math.PI,SBP.ry+.5);if(!RS.bl.sq2){RS.bl.sq2=1;rsave()}rtoast('🌙 Geladak Sabit Perak','Cari lift bergaris kuning untuk turun ke hanggar')}},
  turun:{T:14.2,shot:[
@@ -136,8 +136,10 @@ const nsNaik=()=>{if(NSB.di||NSB.sat!=='bawah')return;nsBilik(false);bunyi('nyal
 
 /* ---------- detak ---------- */
 const nsDalam=()=>NSF.on?typeof NSF.on.dalam==='function'?NSF.on.dalam(NSF.t):!!NSF.on.dalam:NSB.di===2,nsAtas=()=>NSB.di>0||!!NSF.on;
-function nsPeriksa(){const p=pl.position,v=BLN.siap&&diBln(p)&&!BLJ.on&&!MDN.on&&NSB.siap>1&&!NSF.on?nsLv(p.x,p.y,p.z):0;if(v!==NSB.di&&!NSF.on){const l=NSB.di;NSB.di=v;if(!v&&l){nsBilik(false);nsParkir('bawah')}if(v&&NSB.sat!=='atas')nsParkir('atas');NSB.zt=0}window.__spDalam=nsDalam();SBP.diam=nsAtas()}
-function nsTick(dt,t){if(!NSB.pd||!BLN.siap)return;const p=pl.position;nfTick(dt);nsPeriksa();const di=diBln(p)&&!BLJ.on&&!MDN.on&&!EB.on;NSB.s.g.visible=di&&NSB.s.g.visible!==null&&(NSB.di>0||!!NSF.on||NSB.pd.visible)&&!(nsDalam()&&!NSF.on);if(!di){if(NSB.H)NSB.H.visible=false;if(NSB.D)NSB.D.visible=false;return}
+function nsPeriksa(){const p=pl.position,v=BLN.siap&&diBln(p)&&!BLJ.on&&!MDN.on&&NSB.siap>1&&!NSF.on?nsLv(p.x,p.y,p.z):0;if(v!==NSB.di&&!NSF.on){const l=NSB.di;NSB.di=v;if(!v&&l){nsBilik(false);nsParkir('bawah')}if(v&&NSB.sat!=='atas')nsParkir('atas');NSB.zt=0}window.__spDalam=nsDalam();SBP.diam=nsAtas();nsBumi(SBP.diam)}
+// dari ketinggian kapal, tanah Bumi dan Pulau Langit bisa terlihat di balik tepi Bulan: disembunyikan selama di kapal
+function nsBumi(ada){const L=NSB.bm;if(!ada){if(L){L.forEach(o=>o.visible=true);NSB.bm=null}return}if(L){L.forEach(o=>{if(o.visible)o.visible=false});return}NSB.bm=scene.children.filter(o=>{if(!o.visible||o===BLN.G||o===pl||o.isLight)return false;if(o.isMesh){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();return g.boundingSphere.radius>200}return o.isGroup&&o.children.length>150});NSB.bm.forEach(o=>o.visible=false)}
+function nsTick(dt,t){if(!NSB.pd||!BLN.siap)return;const p=pl.position;nfTick(dt);nsPeriksa();if(NSF.on)LUMI.visible=false;const di=diBln(p)&&!BLJ.on&&!MDN.on&&!EB.on;NSB.s.g.visible=di&&NSB.s.g.visible!==null&&(NSB.di>0||!!NSF.on||NSB.pd.visible)&&!(nsDalam()&&!NSF.on);if(!di){if(NSB.H)NSB.H.visible=false;if(NSB.D)NSB.D.visible=false;return}
  const T=t/1000,dl=nsDalam(),at=nsAtas();if(NSB.s.g.visible)NSB.s.tick(T);if(NSB.pd.visible){NSB.holo.visible=Math.hypot(p.x-NSB.pd.position.x,p.z-NSB.pd.position.z)<(GFX.r?60:110);NSB.holo.rotation.y=T*.35;NSB.holo.position.y=3.1+Math.sin(T*1.3)*.08}
  if(NSB.D)NSB.D.visible=at&&!dl;if(!NSB.dk)SBP.K.g.traverse(m=>{if(m.isMesh&&m.material===klDekM())NSB.dk=m});if(NSB.dk)NSB.dk.receiveShadow=at&&!GFX.r;// bayangan pemain dan sampan jatuh di geladak
 if(!at&&NSB.H){NSB.H.visible=false;if(KN.ratih)KN.ratih.g.visible=false}
