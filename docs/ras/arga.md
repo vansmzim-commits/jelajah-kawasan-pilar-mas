@@ -1,12 +1,13 @@
 # Panduan Ras: Arga, penunggang naga langit dan naga laut
 
-> Status: **panduan saja, belum dibangun.** Belum ada kode game yang diubah.
+> Status: **v2.93.0 sudah dibangun**: model bangsa (dua suku, enam tokoh), naga Sembrani, Bahari, dan Si Rukun, Teluk Seribu Menara (sepuluh pulau), sembilan langkah cerita dengan empat kegiatan dan pesta penutup, serta **planet Arga** sendiri di tata bintang **Bintang Sembrani**, lengkap dengan **Pulau Awang** yang melayang di langitnya. Pemain datang lewat Meja Rute seperti ke planet bangsa lain. Belum dibangun: misi sampingan (bagian 8), Bab 14 di halaman Petualangan, Layang sebagai teman jalan, Si Rukun sebagai pet, dan badan bangsa untuk pemain.
+> Kode: `src/rpg/e_model_ras_arga.js` (model) dan `src/rpg/hz_zzzzzz_zzzzzzzzzz_xb_wl_arga.js` (wilayah, warga, cerita, planet di Peta Galaksi, Pulau Awang).
 > Bentuk panduan ini mengikuti panduan Segara (`docs/ras/segara.md`) dan susunan data rumah bangsa yang sudah ada: nama dan sambutan, warga, langkah cerita, kegiatan, lagu, fakta, lalu kaitannya dengan ras lain.
 > Ilham genre: film *Avatar* karya James Cameron (suku yang dekat dengan alam, ikatan dengan tunggangan, suku langit dan suku laut, rasa takjub saat terbang dan menyelam). **Semua nama, rupa, makhluk, dan alur di sini orisinal.** Lihat bagian 3, "Yang sengaja dihindari".
 
 ## 0. Ringkasan
 
-**Arga** adalah bangsa penunggang naga yang tinggal di **Teluk Seribu Menara**, laguna luas yang dipenuhi menara batu kapur menjulang dari air. Bangsanya satu, tetapi sejak empat puluh tahun lalu terbelah menjadi dua suku:
+**Arga** adalah bangsa penunggang naga dari **planet Arga**, planet laut dangkal di tata bintang **Bintang Sembrani**. Mereka tinggal di **Teluk Seribu Menara**, laguna luas yang dipenuhi menara batu kapur menjulang dari air, di bawah **Pulau Awang**, pulau-pulau batu yang melayang di langit. Bangsanya satu, tetapi sejak empat puluh tahun lalu terbelah menjadi dua suku:
 
 - **Suku Pawana** tinggal di puncak menara batu dan terbang menunggang **Sembrani**, naga langit berbulu yang bermahkota tanduk seperti burung rangkong.
 - **Suku Ranu** tinggal di rumah panggung di tepi laguna dan gua laut, lalu menyelam menunggang **Bahari**, naga laut bersirip lebar seperti pari manta.
@@ -21,7 +22,7 @@ Pelajaran bab ini: **Langit dan laut, satu lagu.** Cara kita boleh berbeda, teta
 |---|---|
 | id rumah | `arga` |
 | nm | Teluk Seribu Menara |
-| ket | laguna menara batu bangsa Arga (Bumi) |
+| ket | laguna penunggang naga bangsa Arga (planet Arga) |
 | ic | 🐉 |
 | sambut | Laguna menara batu tempat bangsa Arga terbang dan menyelam bersama naganya |
 | tamat | Telur Senandung menetas, dua suku bernyanyi lagi |
@@ -46,7 +47,7 @@ Keputusan rancangan dari riset itu:
 
 ## 2. Konsep bangsa
 
-- **Asal:** bangsa penjaga **nada angin dan ombak**, bagian Lagu Bumi yang terdengar di antara langit dan laut. Segara menjaga dengung dasar laut, Arga menjaga suara di permukaan: desir angin di tebing dan debur ombak di laguna.
+- **Asal:** bangsa penjaga **nada angin dan ombak**, bagian lagu besar semua bangsa yang terdengar di antara langit dan laut planet Arga. Segara menjaga dengung dasar laut Bumi, Arga menjaga suara di permukaan planetnya: desir angin di tebing dan debur ombak di laguna.
 - **Watak umum:** terbuka, suka bercanda, bangga pada naganya. Mereka memanggil naga dengan **siulan pribadi**, empat nada yang dipilih sejak kecil dan tidak pernah sama dengan siulan orang lain.
 - **Adat:**
   - Salam Arga: **"Angin baik!"** dijawab **"Ombak tenang!"** Sejak dua suku berpisah, Pawana hanya mau mengucapkan bagian pertama, dan Ranu hanya bagian kedua. Di akhir cerita keduanya kembali diucapkan bersama.
@@ -253,29 +254,34 @@ Mengikuti pola warga utama di tiap rumah (anak, pemimpin, pemandu kegiatan, warg
 - Anak naga yang menetas dari **Telur Senandung** di akhir cerita. Karena mendengar dua lagu sekaligus, ia lahir dengan **sayap berbulu dan sirip lebar**: bisa terbang dan menyelam.
 - Si Rukun memilih pemain sebagai penunggangnya, lalu menjadi **pet atau tunggangan** pemain (perlu diputuskan apakah masuk `PETS` atau `MOBIL`).
 
-## 6. Wilayah di peta Pilar Mas
+## 6. Planet Arga dan Teluk Seribu Menara
 
-### Pintu masuk di peta Pilar Mas: Batu Sarang
+### Planet sendiri, seperti bangsa lain (keputusan Irpan, 25 Desember 2026)
 
-- Letak usulan: **Tanjung Utara**, bukit berhutan paling besar di ujung utara Pantai Pilar Mas (bukit `[-446,-428]` jari-jari 70 di `src/pantai.js`). Pintu dipasang di kakinya, kira-kira **[-470,-360]**, di luar halaman Pelabuhan Nusantara (z -298 sampai -88) dan jauh dari Pelampung Merah Segara di teluk selatan (z 150 sampai 250).
-- Tanda: **batu besar berbentuk sarang** dengan bekas cakar, dan satu bulu Sembrani sebesar pintu tertancap di sana. Saat senja, sesekali terlihat Sembrani hinggap di puncak bukit, dan Bahari melompat di laut utara.
-- Pemain berangkat dengan **menunggang Si Mega** (adegan terbang seperti film keberangkatan `..._v_film.js`, tetapi naik ke langit lalu turun ke teluk).
-- Letak pastinya perlu dicek di kode: apakah titik itu bisa diinjak, dan apakah tidak menabrak jalur kapal di `hz_zzzzzz_zzzzzkendali_kapal.js`.
+- Awalnya teluk ini diusulkan sebagai wilayah Bumi dengan pintu **Batu Sarang** di Tanjung Utara Pantai Pilar Mas. Irpan memilih **"Jadikan planet seperti bangsa lain"**, jadi pintu itu tidak dipakai.
+- **Planet Arga** ada di tata bintang baru **Bintang Sembrani** (`GXS.naga`, ikon 🐉) di Peta Galaksi, di atas Utopia. Planetnya laut toska yang ditaburi ribuan pulau kecil, ditemani **Bulan Sarang**. Ini planet cerita kita, seperti Lumora, Kromaris, dan Sayapura.
+- Cara datang sama dengan planet bangsa lain: **🌌 Meja Rute** di geladak Nusantara, butuh **🧭 Izin Jelajah**. Penerbangan pertama lewat Jelajah Galaksi ke Bintang Sembrani, lalu tombol mendarat di dekat planet. Sesudah pernah datang, pemain boleh langsung mendarat.
+- Pulang lewat **Si Mega** di Panggung Tiba, yang mengantar ke kapal Nusantara.
 
-### Wilayah sendiri: Teluk Seribu Menara
+### Pulau Awang: pulau batu yang melayang
 
-- Teluk dibangun sebagai **wilayah luas** memakai `wlDaftar` dari PR #147 (peta besar 12 ras), dengan **slot 12**, yaitu petak berikutnya setelah 12 wilayah ras. Rumusnya memberi pusat **[3500, -24900]**, batas x 3250 sampai 3750 dan z -25150 sampai -24650.
-- Tempat ini tidak menabrak Karang Gema [3500,-12400], 12 rumah planet (z -1400 sampai -11400), atau 12 wilayah ras (z -12900 sampai -23900).
-- Dihitung sebagai **Bumi** (`bumi:true`), jadi **tidak butuh Izin Angkasa** dan tidak muncul di Meja Rute.
-- Ukurannya sama seperti wilayah ras lain (sekitar 450 x 450 m), memakai bentuk `pulau`: menara-menara batu dan tepi laguna sebagai pulau yang dihubungkan jembatan tali dan jalan papan, sedangkan laguna di antaranya adalah air untuk menyelam.
-- Lantai wilayah tetap di y = 0 seperti wilayah lain. Rasa "tinggi" Sarang Pawana dibuat dengan tebing yang jatuh di tepi pulau, awan di bawah, dan suara angin. Terbang sungguhan dipakai di kegiatan `rkTerbang` (yang sudah punya pilihan `tunggang`) dan saat menunggang naga.
-- **Catatan:** PR #147 menulis slot 0 sampai 11. Slot 12 perlu dicek setelah PR itu digabung, dan aturan "slot jangan diubah setelah rilis" tetap berlaku.
+- Sepuluh pulau batu kapur melayang 60 sampai 140 m di atas laguna. Bentuknya lancip ke bawah, dengan rumput, pohon, kelapa, akar dan sulur yang menggantung, dan kadang menara kecil di atasnya. Pulau-pulau itu naik turun pelan.
+- Enam di antaranya punya **air terjun** yang jatuh dari tepi lalu memudar menjadi kabut sebelum sampai ke laut.
+- Dalam dongeng planet Arga, batu Pulau Awang penuh rongga berisi gas yang sangat ringan. Layang menyebutnya dongeng, lalu memberi fakta nyata: **batu apung** di Bumi mengapung di air karena penuh gelembung gas, dan setelah letusan gunung api bisa membentuk rakit batu apung yang hanyut di laut.
+- Ilhamnya hanya suasana gambar pulau melayang yang dikirim Irpan. Nama, bentuk, dan penjelasannya buatan kita sendiri, tanpa mineral atau nama dari film.
+
+### Wilayah: Teluk Seribu Menara
+
+- Teluk dibangun sebagai **wilayah luas** memakai `wlDaftar` (peta besar 12 ras), dengan **slot 12**. Pusatnya **[3500, -24900]**, batas x 3250 sampai 3750 dan z -25150 sampai -24650. Tempat ini tidak menabrak Karang Gema, rumah planet, atau 12 wilayah ras.
+- Tanpa kota asal (`asal` kosong) dan `ARGA.bumi=false`, jadi muncul di Meja Rute dan memakai `kapal` (Si Mega) untuk pulang, bukan gapura.
+- Bentuk `pulau`: sepuluh pulau dihubungkan jembatan tali dan jalan papan, laguna di antaranya untuk naga laut.
+- Lantai wilayah tetap di y = 0. Terbang sungguhan dipakai di kegiatan `rkTerbang` dengan `tunggang`.
 
 ### Distrik Teluk Seribu Menara
 
 | Distrik | Suku | Suasana | Isi |
 |---|---|---|---|
-| **Panggung Tiba** | bersama | panggung kayu di menara rendah | tempat Si Mega mendarat, Batu Teleport, gerbang pulang ke Pilar Mas |
+| **Panggung Tiba** | bersama | panggung kayu di menara rendah | tempat kapal tamu mendarat, Batu Teleport, Si Mega yang mengantar pulang ke Nusantara |
 | **Sarang Pawana** | Pawana | rumah rotan di dinding menara, angin kencang | Ratu Kemuning, Bu Ijuk, panggung lepas landas |
 | **Tebing Sarang** | Pawana | lubang sarang Sembrani di tebing | sarang yang ditutup tanah liat, anak Sembrani |
 | **Gerbang Angin** | Pawana | celah sempit di antara dua menara | lintasan balap terbang |
@@ -306,9 +312,9 @@ Angka level hanyalah usulan dan perlu diseimbangkan dengan `gz_zzz_imbang.js` da
 
 ## 7. Cerita utama: Senandung Pasang Angin
 
-### Pembuka (di Pilar Mas)
+### Pembuka (tiba di planet Arga)
 
-Senja hari di Pantai Pilar Mas, terdengar suara **"wusss"** dari langit, lalu sesuatu jatuh di Tanjung Utara. Pemain menemukan **Layang** dan Sembrani mudanya, **Kilap**, yang terbatuk-batuk abu. Mereka tersesat di Kabut Jelaga dan terbang terlalu jauh dari rumah. **Kang Samudra** (penjaga pantai) membantu mengambil air bersih. Layang lalu bersiul memanggil **Si Mega**, naga tua milik ibunya, yang datang menjemput dan membawa Layang, Kilap, dan pemain ke Teluk Seribu Menara.
+Meja Rute Nusantara menangkap tujuan baru: planet **Arga** di Bintang Sembrani. Saat kapal kecil turun menembus awan, **Si Mega**, naga tua milik Ratu Kemuning, datang mengawal di antara Pulau Awang sampai ke **Panggung Tiba**. Di sana **Layang** menunggu bersama Sembrani mudanya, **Kilap**, yang terbatuk-batuk abu. Mereka baru tersesat di Kabut Jelaga.
 
 ### Delapan langkah cerita (format `langkah` di `rmDaftar`)
 
@@ -363,7 +369,7 @@ Untuk dimainkan berulang setelah cerita tamat:
 ## 9. Kaitan dengan ras dan cerita lain
 
 - **Segara (Karang Gema):** Ki Sangga Riak dan Prabu Arung adalah sahabat lama. Bahari kadang berenang sampai ke laut Pilar Mas dan berlomba dengan Kuda Segara. Segara menjaga dengung dasar laut, Arga menjaga suara permukaan, jadi bersama-sama mereka menjaga suara laut dari atas sampai dasar. Pelajaran dua bab ini saling melengkapi: **laut dan darat satu rumah**, lalu **langit dan laut satu lagu**. Tiup bisa datang sebagai tamu dan berkata, "Naga kalian punya sirip! Hampir seperti kami. Hampir."
-- **Petualangan Dua Belas Nada (HAMPA):** bab ini menjelaskan kenapa angin dan ombak di Bumi pernah terdengar lemah: kesunyian HAMPA menyuburkan Kabut Jelaga. Usulan: bisa dimainkan **setelah Bab 1** sebagai cerita Bumi, tanpa Izin Angkasa, dan tercatat sebagai **Bab 14: Senandung Pasang Angin** di halaman Petualangan (Bab 13 untuk Segara).
+- **Petualangan Dua Belas Nada (HAMPA):** bab ini menjelaskan kenapa angin dan ombak di Bumi pernah terdengar lemah: kesunyian HAMPA menyuburkan Kabut Jelaga. Karena Arga sekarang planet sendiri, bab ini dimainkan setelah pemain punya **Izin Jelajah**, dan bisa dan tercatat sebagai **Bab 14: Senandung Pasang Angin** di halaman Petualangan (Bab 13 untuk Segara).
 - **Alayang (Venus, Kota Layang):** sesama bangsa langit. Puan Semilir pernah melihat Sembrani di awan Bumi dari teropongnya. Layang ingin sekali melihat kota awan.
 - **Tirta (Triton):** sesama bangsa air. Selam dan Balik bisa beradu siapa yang lebih lama menyelam.
 - **Gemuruh (Jupiter, Balai Guntur):** Paman Garang mengagumi bangsa guntur, tetapi Gemuruh mengajarinya bahwa suara keras tidak sama dengan suara yang didengar.
@@ -410,8 +416,8 @@ RASM.arga = (b,g,v)=>{...}   // dua tanduk pendek, telinga kecil membulat, sangg
 
 // berkas wilayah baru, misalnya hz_zzzzzz_zzzzzzzzzz_xb_arga.js (dimuat sesudah wilayah 12 ras)
 const ARGA = wlDaftar({
-  slot:12, id:'arga', asal:'bumi', nm:'Teluk Seribu Menara', ic:'🐉',
-  ket:'laguna menara batu bangsa Arga (Bumi)',
+  slot:12, id:'arga', nm:'Teluk Seribu Menara', ic:'🐉', planet:'arga',   // tanpa asal
+  ket:'laguna penunggang naga bangsa Arga (planet Arga)', kapal:[15,177], kapalN:'🐉 Si Mega',
   sambut:'Laguna menara batu tempat bangsa Arga terbang dan menyelam bersama naganya',
   tamat:'Telur Senandung menetas, dua suku bernyanyi lagi',
   bentuk:'pulau', pulau:[ /* menara batu dan tepi laguna */ ], jembatan:[ /* jembatan tali, jalan papan */ ],
@@ -422,8 +428,7 @@ const ARGA = wlDaftar({
 });
 ```
 
-- **Pintu masuk:** `BNO` baru di Batu Sarang, Tanjung Utara. Karena teluk ini tidak punya kota asal di planet lain, `wlPintuAsal` perlu diganti dengan pintu dari Pilar Mas, dan gerbang pulang di wilayah membawa pemain kembali ke Tanjung Utara.
-- **Bumi atau bukan:** `bumi:true` dari `wlDaftar` sudah membuatnya tidak muncul di Meja Rute. `izDiBumi()` dan `alamDi()` perlu dicek supaya tidak meminta Izin Angkasa.
+- **Planet:** `ARGA.bumi=false` membuatnya muncul di Meja Rute (`izTujuan`, iz 2). `wlPintuAsal` langsung selesai bila `asal` kosong. Tata bintang `GXS.naga` dan rupa planet `EB_RUPA.arga` dipasang di berkas wilayah. `izTerbang` memilih `naga` untuk tujuan `arga`, `izSis` mengenal `naga` supaya tombol mendarat muncul, dan `flAntariksa` mencari planet Arga di `GXS.naga`.
 - **Menyelam di laguna:** bisa memakai cara renang di Pantai (`hz_zzzz_pantai.js`) dan pelajaran dari perbaikan selam Segara (v2.92.1).
 - **Menunggang naga:** Sembrani bisa memakai gerak terbang yang sudah ada (`hz_zterbang.js` milik naga GM, atau `rkTerbang` dengan `tunggang`). Bahari perlu gerak baru di permukaan air (mirip perahu di `hz_zzzz_perahu.js`) dan saat menyelam.
 - **Simpanan:** `RS.rs.p.arga = {v, a, c}` seperti wilayah lain. Si Rukun (tumbuh, makan, siulan) dan Buku Naga perlu simpanan sendiri, dan kuncinya harus ditambahkan ke `KS` di `akun.js` dan `KUNCI` di `akun-server/periksa.js` bila ikut akun.
@@ -434,7 +439,7 @@ const ARGA = wlDaftar({
 ## 12. Hal yang perlu diputuskan Irpan
 
 1. **Nama** bangsa (Arga), suku (Pawana dan Ranu), naga (Sembrani, Bahari, Si Rukun), wilayah (Teluk Seribu Menara), dan tokoh: sudah cocok, atau mau diganti?
-2. **Letak pintu masuk**: Tanjung Utara Pantai Pilar Mas (usulan), atau tempat lain?
+2. ~~**Letak pintu masuk**~~: sudah diputuskan, planet sendiri seperti bangsa lain (lewat Meja Rute).
 3. **Si Rukun**: menjadi pet yang mengikuti pemain, tunggangan yang bisa dinaiki di seluruh peta, atau keduanya?
 4. **Badan bangsa untuk pemain**: apakah pemain nanti boleh memilih menjadi Arga (Pawana atau Ranu), atau cukup sebagai warga dan teman jalan?
 5. **Urutan bab**: Bab 14 sesudah Segara, atau bisa dimainkan kapan saja setelah Bab 1?
