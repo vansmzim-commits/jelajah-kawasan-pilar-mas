@@ -73,6 +73,7 @@ function mkMon(t,x,z,home){const d=MT[t];const g=t==='boneka'?new THREE.Group():
   talk(){battle(m)}};if(t==='boneka'){m.verb='Latihan dengan ';m.btn='LATIH';lb.visible=false}MONS.push(m);return m}
 [[108,-100,'gumpal'],[114,-108,'gumpal'],[134,-104,'plastik'],[146,-112,'gumpal'],[127,-116,'plastik'],[102,-121,'kaleng'],[140,-125,'kaleng'],[118,-134,'lumpur'],[155,-130,'plastik'],[150,-141,'lumpur'],[160,-104,'gumpal'],[106,-140,'kaleng']]
  .forEach(([x,z,t])=>mkMon(t,x,z,6));
-[[...freeSpot(520,640)],[...freeSpot(640,720)],[...freeSpot(450,860)]].forEach(([x,z])=>mkMon('gumpal',x,z,4));
+// tiga Gumpal paling dekat dengan Titik Awal (dulu tersebar di parkiran, sekarang tempat monster kuat)
+[[48,133],[50,140],[57,120]].forEach(([x,z])=>mkMon('gumpal',x,z,4));
 const BOSS=mkMon('raja',AX,AZ-1,3);BOSS.g.rotation.y=Math.PI;
 [[-7,-4],[7,-4],[0,-8.5]].forEach(([dx,dz])=>{const m=mkMon('boneka',AX+dx,AZ+dz,0);m.static=true});

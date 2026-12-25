@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.88.0 (25 Desember 2026)
+
+- Letak monster di kawasan disusun ulang: makin jauh dari titik mulai, makin kuat. Monster dan boss kuat tidak lagi berada di dekat Titik Awal.
+- Halaman selatan dekat Titik Awal sekarang menjadi Padang Pemula, berisi monster Level 1 sampai 7. Yang paling lemah berada di depan.
+- Rawa Oli pindah ke utara kolam renang, Bukit Asap ke lapangan parkir, dan Benteng Asap (Kaisar Asap, Level 28) ke taman utara, bagian terdalam kawasan.
+- Naga Limbah (Level 22) keluar dari Kota Petualang ke lapangan parkir. Penggantinya di kota adalah Ratu Plastik (Level 15).
+- Jalan kaki antar tujuan misi Bab 1 sampai 6 menjadi sekitar sepertiga lebih pendek. Urutan misi dan progres pemain tidak berubah.
+- Papan "Makin ke dalam, makin kuat" di Titik Awal dan di Kota Petualang menunjukkan urutan tempat dan levelnya. Peta kecil ikut diperbarui.
+
 ## v2.87.1 (25 Desember 2026)
 
 - Cincin emas dari jurus Pusaran VANGUARD tidak lagi tertinggal di langit setelah serangan selesai.
