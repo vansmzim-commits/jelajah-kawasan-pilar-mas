@@ -1,5 +1,13 @@
 # Riwayat versi
 
+## v2.101.0 (26 Desember 2026)
+
+- **🎮 Sabit Perak punya kemudi.** Anjungan baru dicapai lewat Lift Anjungan di geladak atau Meja Jelajah Nakhoda Ratih. Pegang kemudinya, lalu kapal berangkat ke antariksa: berbelok, melaju, menembak, rudal, perisai, Tombak Purnama, autopilot, berjalan di geladak, dan pandangan dari kursi kemudi (🎥 atau C). Tombol Pulang mengembalikan pemain ke anjungan. Semua yang boleh masuk Luna Raya boleh menerbangkannya.
+- **✈️ Pesawat baru di geladak dan hanggar**: kokpit, roda, sirip, rudal, dan tulisan yang jelas dari dekat.
+- **🛠️ Geladak dirapikan**: cat garis tajam, papan penahan di belakang pesawat, traktor, gerobak, tangga, rantai pengikat, kabel pendarat, rel pelontar, dan awak yang bergerak. Benda yang dulu menembus, melayang, atau tidak ada gunanya sudah diganti.
+- Perbaikan: warna putih kapal, dermaga, dan Sampan Perak tidak lagi silau dari dekat.
+- Lencana dan aturan kapal Nusantara tidak berubah.
+
 ## v2.100.0 (25 Desember 2026)
 
 - **🚀 Naik ke kapal induk Sabit Perak.** Dermaga Sampan Perak di samping Pelabuhan Luna punya kapal jemputan SP-07. Ia terbang di atas kubah kota, menyusuri lambung kapal, lalu mendarat di geladak. Perjalanan naik dan turun bisa dilewati.

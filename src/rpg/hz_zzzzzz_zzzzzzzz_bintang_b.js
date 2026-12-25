@@ -11,7 +11,7 @@ EB.tg=KIB.meriam.map(([x,z,a],i)=>({ry:a,rx:-.15,m:0,cd:.2+i*.15}));EB.kc=KIB.ke
 const ebLokal=(v,o=new THREE.Vector3())=>o.copy(v).sub(EB.p).applyQuaternion(_ebq.copy(EB.q).invert()),ebDunia=(x,y,z,o=new THREE.Vector3())=>o.set(x,y,z).applyQuaternion(EB.q).add(EB.p);
 const ebMaju=(o=new THREE.Vector3())=>o.set(0,0,1).applyQuaternion(EB.q);
 // badan kapal kira-kira elips: setengah lebar 70, tinggi 38, panjang 150 (pusat sedikit di atas garis air)
-const ebDalam=(l,m=0)=>(l.x/(70+m))**2+((l.y-15)/(38+m))**2+((l.z+4)/(150+m))**2<1,ebDalamP=l=>(l.x/118)**2+((l.y-14)/74)**2+((l.z+4)/205)**2<1;
+const ebDalam=(l,m=0)=>{const[a,b,c,y,z]=KPB.el;return(l.x/(a+m))**2+((l.y-y)/(b+m))**2+((l.z-z)/(c+m))**2<1},ebDalamP=l=>{const[a,b,c,y,z]=KPB.ep;return(l.x/a)**2+((l.y-y)/b)**2+((l.z-z)/c)**2<1};
 
 /* ---------- jenis musuh Nox ---------- */
 const EBJM={};const ebNoxM=k=>EBJM[k]||(EBJM[k]=kiNox(0));
@@ -107,33 +107,33 @@ function ebJagaBuat(p,hp,nama){if(EB.jaga)EBS.remove(EB.jaga.g);const g=new THRE
 function ebJagaLuka(n,v){const J_=EB.jaga;if(!J_||J_.mati)return;if(J_.luka)return J_.luka(n,v);J_.hp-=n;if(v)ebFx(v.x,v.y,v.z,{t:.3,s:12,s1:4,c:0xfff0c0,c1:0xff5a20,a:1});if(J_.hp<=0){J_.mati=1;ebLedak(J_.p.x,J_.p.y,J_.p.z,40);EBS.remove(J_.g);ebGagal(`<b>${J_.nama}</b> hancur.`)}}
 
 /* ---------- senjata Nusantara ---------- */
-const ebMulut=(q,k)=>{const e=EB.tg[q.i],s=Math.sin(e.ry),c=Math.cos(e.ry),C=Math.cos(e.rx),u=4.4+11,o=(k-1)*1.15;return ebDunia(q.x+s*C*u+c*o,KIB.dk+4.6-Math.sin(e.rx)*11,q.z+c*C*u-s*o,new THREE.Vector3())};
+const ebMulut=(q,k)=>{const e=EB.tg[q.i],s=Math.sin(e.ry),c=Math.cos(e.ry),C=Math.cos(e.rx),u=4.4+11,o=(k-1)*1.15;return ebDunia(q.x+s*C*u+c*o,KPB.dk+4.6-Math.sin(e.rx)*11,q.z+c*C*u-s*o,new THREE.Vector3())};
 function ebSudut(x,y,z,v){ebLokal(v,_eb1).sub(_eb2.set(x,y,z));return[Math.atan2(_eb1.x,_eb1.z),-Math.atan2(_eb1.y,Math.hypot(_eb1.x,_eb1.z))]}
 function ebBidik(dari,e,v){// titik temu peluru dan sasaran yang bergerak
  const ke=_eb1.copy(e.p),d=dari.distanceTo(ke),t=d/v;if(!e.J.diam&&e.v){_eb2.set(0,0,1).applyQuaternion(e.q).multiplyScalar(e.v*t*.9);ke.add(_eb2)}return ke}
 function ebSenjataTick(dt){const T=EB.kunci&&!EB.kunci.mati?EB.kunci:null,maju=ebMaju(_eb4).clone();
  // meriam plasma besar
- KI.tg.forEach((q,i)=>{const e=EB.tg[i];e.m*=Math.pow(.03,dt);e.cd-=dt;let ty=q.a0,tx=-.15,ada=false;
-  if(T){[ty,tx]=ebSudut(q.x,KIB.dk+4.6,q.z,T.p);ada=true}else if(EB.dor){const v=_eb3.copy(EBK.position).addScaledVector(_eb2.set(0,0,-1).applyQuaternion(EBK.quaternion),3000);[ty,tx]=ebSudut(q.x,KIB.dk+4.6,q.z,v);ada=true}
+ KPB.tg().forEach((q,i)=>{const e=EB.tg[i];e.m*=Math.pow(.03,dt);e.cd-=dt;let ty=q.a0,tx=-.15,ada=false;
+  if(T){[ty,tx]=ebSudut(q.x,KPB.dk+4.6,q.z,T.p);ada=true}else if(EB.dor){const v=_eb3.copy(EBK.position).addScaledVector(_eb2.set(0,0,-1).applyQuaternion(EBK.quaternion),3000);[ty,tx]=ebSudut(q.x,KPB.dk+4.6,q.z,v);ada=true}
   tx=Math.max(-1.35,Math.min(.22,tx));const b=beda(ty,e.ry);e.ry+=Math.max(-2.4*dt,Math.min(2.4*dt,b));e.rx+=(tx-e.rx)*Math.min(1,dt*5);
   if(EB.dor&&ada&&e.cd<=0&&Math.abs(b)<.35&&!EB.diam){e.cd=1.1+Math.random()*.15;e.m=1.9;for(let k=0;k<3;k++){const a=ebMulut(Object.assign({i},q),k);const ke=T?ebBidik(a,T,1150):_eb3.copy(EBK.position).addScaledVector(_eb2.set(0,0,-1).applyQuaternion(EBK.quaternion),3500);const d=ke.clone().sub(a).normalize();d.x+=serak(.006);d.y+=serak(.006);d.z+=serak(.006);
     ebPel(a,{d:d.normalize(),v:1150,c:0x7fe8ff,w:2.4,l:46,T:3.4,kawan:1,rusak:15,tj:T&&!T.J.diam&&Math.random()<.5?()=>T.mati?null:T.p:null,kejar:1.2});if(k===1){ebFx(a.x,a.y,a.z,{t:.12,s:16,s1:6,c:0xffffff,c1:0x6fe0ff,a:1.2});if(ebHalus)ebFx(a.x,a.y,a.z,{t:1.2,s:5,s1:14,c:0x5a6a7a,c1:0x2a2f36,a:.3,v:[d.x*8,d.y*8,d.z*8]},true);ebLampu(a,0x7fe8ff,46,.12)}}
    if(i%3===0)bunyi('meriam',{v:.22,r:1.25,acak:.1})}});
  // meriam cepat: menembak sendiri (torpedo lebih dulu)
- KI.kc.forEach((q,i)=>{const e=EB.kc[i];e.cd-=dt;e.m*=Math.pow(.002,dt);if((e.cr=(e.cr||0)-dt)<=0||e.e&&e.e.mati){e.cr=.4;let b=null,bs=760*760;const o=ebDunia(q.x,KIB.dk+2,q.z,_eb2);for(const m of EB.M){if(m.J.besar)continue;let d=m.p.distanceToSquared(o);if(m.j==='torpedo')d*=.25;if(d<bs){bs=d;b=m}}e.e=b}
-  let ty=q.a0+Math.sin(EB.t*.4+i)*.4,tx=-.25;if(e.e)[ty,tx]=ebSudut(q.x,KIB.dk+2.8,q.z,e.e.p);e.ry+=beda(ty,e.ry)*Math.min(1,dt*6);e.rx+=(Math.max(-1.4,Math.min(.3,tx))-e.rx)*Math.min(1,dt*6);
-  if(e.e&&e.cd<=0&&!EB.diam){e.cd=.22+Math.random()*.08;e.m=.4;e.s*=-1;const s=Math.sin(e.ry),c=Math.cos(e.ry),C=Math.cos(e.rx),a=ebDunia(q.x+s*C*5+c*e.s*.5,KIB.dk+2.8-Math.sin(e.rx)*5,q.z+c*C*5-s*e.s*.5,new THREE.Vector3()),ke=ebBidik(a,e.e,1300),d=ke.sub(a).normalize();
+ KPB.kc().forEach((q,i)=>{const e=EB.kc[i];e.cd-=dt;e.m*=Math.pow(.002,dt);if((e.cr=(e.cr||0)-dt)<=0||e.e&&e.e.mati){e.cr=.4;let b=null,bs=760*760;const o=ebDunia(q.x,KPB.dk+2,q.z,_eb2);for(const m of EB.M){if(m.J.besar)continue;let d=m.p.distanceToSquared(o);if(m.j==='torpedo')d*=.25;if(d<bs){bs=d;b=m}}e.e=b}
+  let ty=q.a0+Math.sin(EB.t*.4+i)*.4,tx=-.25;if(e.e)[ty,tx]=ebSudut(q.x,KPB.dk+2.8,q.z,e.e.p);e.ry+=beda(ty,e.ry)*Math.min(1,dt*6);e.rx+=(Math.max(-1.4,Math.min(.3,tx))-e.rx)*Math.min(1,dt*6);
+  if(e.e&&e.cd<=0&&!EB.diam){e.cd=.22+Math.random()*.08;e.m=.4;e.s*=-1;const s=Math.sin(e.ry),c=Math.cos(e.ry),C=Math.cos(e.rx),a=ebDunia(q.x+s*C*5+c*e.s*.5,KPB.dk+2.8-Math.sin(e.rx)*5,q.z+c*C*5-s*e.s*.5,new THREE.Vector3()),ke=ebBidik(a,e.e,1300),d=ke.sub(a).normalize();
    ebPel(a,{d,v:1300,c:0xffd27a,w:1.1,l:26,T:1.2,kawan:1,rusak:5});if(ebHalus&&i%2)ebFx(a.x,a.y,a.z,{t:.06,s:6,s1:2,c:0xffffff,c1:0xffb84a,a:1});if(Math.random()<.12)bunyi('meriam',{v:.08,r:1.9,acak:.15})}});
  // rudal pemburu
  EB.R=EB.R.filter(m=>{m.t+=dt;const e=m.e&&!m.e.mati?m.e:null;if(e){_eb1.copy(e.p).sub(m.p).normalize();m.d.lerp(_eb1,Math.min(1,dt*(m.t<.5?1:4))).normalize()}m.v=Math.min(720,m.v+dt*520);m.p.addScaledVector(m.d,m.v*dt);
   if(ebHalus||Math.random()<.5){ebFx(m.p.x,m.p.y,m.p.z,{t:1.6,s:4,s1:12,c:0xd8d4dc,c1:0x5a5860,a:.4,v:[serak(2),serak(2),serak(2)]},true)}ebFx(m.p.x,m.p.y,m.p.z,{t:.08,s:10,s1:5,c:0xffe0a0,c1:0xff7a20,a:1});
   if(e&&m.p.distanceTo(e.p)<e.r+12){ebLedak(m.p.x,m.p.y,m.p.z,14,0xffa040,{pecah:2});ebLuka(e,75,m.p);return false}if(m.t>6){ebLedak(m.p.x,m.p.y,m.p.z,8);return false}return true});
  // Meriam Inti Bumi
- if(EB.intiT>0){EB.intiT-=dt;const a=ebDunia(0,4,150,_eb1),d=maju;ebIntiGambar(a,d,EB.intiT);for(const e of [...EB.M]){_eb2.copy(e.p).sub(a);const u=_eb2.dot(d);if(u<0||u>7000)continue;if(_eb2.addScaledVector(d,-u).length()<e.r+45)ebLuka(e,1300*dt,e.p)}
+ if(EB.intiT>0){EB.intiT-=dt;const a=ebDunia(...KPB.inti,_eb1),d=maju;ebIntiGambar(a,d,EB.intiT);for(const e of [...EB.M]){_eb2.copy(e.p).sub(a);const u=_eb2.dot(d);if(u<0||u>7000)continue;if(_eb2.addScaledVector(d,-u).length()<e.r+45)ebLuka(e,1300*dt,e.p)}
   for(const b of EBA.L){if(b.mati)continue;_eb2.set(b.x,b.y,b.z).sub(a);const u=_eb2.dot(d);if(u<0||u>7000)continue;if(_eb2.addScaledVector(d,-u).length()<b.r+45)ebBatuLuka(b,400*dt,null)}if(EB.intiT<=0)ebIntiGambar(null)}
  if(EB.perisai>0)EB.perisai-=dt;EB.pcd=Math.max(0,EB.pcd-dt);EB.rcd=Math.max(0,EB.rcd-dt);if(EB.aman>0)EB.aman-=dt}
 function ebRudal(){if(EB.rcd>0||EB.diam||!EB.on)return;const L=EB.M.filter(e=>!e.mati&&e.p.distanceTo(EB.p)<4200&&!(e.kubah&&e.kubah.visible)&&!e.kebal).sort((a,b)=>(b.J.besar?0:1)-(a.J.besar?0:1)||a.p.distanceTo(EB.p)-b.p.distanceTo(EB.p));if(!L.length){ebPesan('arunika','Belum ada sasaran untuk rudal.',2.2);return}
- EB.rcd=8;bunyi('semprot',{v:.6,r:.6});for(let i=0;i<8;i++){const q=KIB.rudal[i%4],e=EB.kunci&&!EB.kunci.mati&&i<3?EB.kunci:L[i%L.length];setTimeout(()=>{if(!EB.on)return;const a=ebDunia(q[0],KIB.dk+5,q[1],new THREE.Vector3()),d=ebDunia(serak(.4),1,serak(.4),new THREE.Vector3()).sub(EB.p).normalize();ebFx(a.x,a.y,a.z,{t:.25,s:22,s1:6,c:0xffffff,c1:0xff8a30,a:1.2});ebLampu(a,0xff8a30,60,.4);EB.R.push({p:a,d,v:120,e,t:0})},i*90)}}
+ EB.rcd=8;bunyi('semprot',{v:.6,r:.6});for(let i=0;i<8;i++){const q=KPB.rudal[i%4],e=EB.kunci&&!EB.kunci.mati&&i<3?EB.kunci:L[i%L.length];setTimeout(()=>{if(!EB.on)return;const a=ebDunia(q[0],KPB.dk+5,q[1],new THREE.Vector3()),d=ebDunia(serak(.4),1,serak(.4),new THREE.Vector3()).sub(EB.p).normalize();ebFx(a.x,a.y,a.z,{t:.25,s:22,s1:6,c:0xffffff,c1:0xff8a30,a:1.2});ebLampu(a,0xff8a30,60,.4);EB.R.push({p:a,d,v:120,e,t:0})},i*90)}}
 function ebPerisai(){if(EB.pcd>0||EB.diam)return;EB.perisai=6;EB.pcd=15;bunyi('perisai',{v:.7});ebPesan('ai','🛡️ Perisai ion menyala selama 6 detik.',2)}
 const ebIntiV=(()=>{const g=new THREE.Group(),a=new THREE.Mesh(ebSinarG,ebSinarBM(0x49d6ff)),b=new THREE.Mesh(ebSinarG,ebSinarBM(0xffffff));a.frustumCulled=b.frustumCulled=false;a.renderOrder=b.renderOrder=9;g.add(a,b);g.visible=false;EBS.add(g);return{g,a,b}})();
 function ebIntiGambar(a,d,t){const V=ebIntiV;if(!a){V.g.visible=false;return}V.g.visible=true;V.g.position.copy(a);V.g.lookAt(_eb3.copy(a).add(d));const k=Math.min(1,t*2,(3.2-t)*4),w=(40+8*Math.sin(EB.t*40))*k;V.a.scale.set(w,w,7000);V.b.scale.set(w*.35,w*.35,7000);[V.a,V.b].forEach(m=>{m.material.uniforms.t.value=EB.t;m.material.uniforms.o.value=1.3*k});
@@ -184,10 +184,10 @@ function ebKemudiTick(dt){const m=EB.diam||EB.sinema?{f:0,r:0}:ebMasuk();EB.dor=
  EB.roll+=((EB.yr*1.15)-EB.roll)*Math.min(1,dt*2);EB.q.setFromEuler(_ebE.set(EB.P,EB.Y,0,'YXZ'));EB.qv.setFromEuler(_ebE.set(EB.P,EB.Y,EB.roll+Math.sin(EB.t*.5)*.01,'YXZ'));
  EB.p.addScaledVector(ebMaju(_eb1),EB.v*dt);EB.mesin=.75+EB.laju*.5;
  // asteroid menabrak
- for(const a of EBA.L){if(a.mati)continue;const dx=a.x-EB.p.x,dz=a.z-EB.p.z,R_=a.r+170;if(dx*dx+dz*dz>R_*R_||Math.abs(a.y-EB.p.y)>a.r+80)continue;const l=ebLokal(_eb2.set(a.x,a.y,a.z),_eb3);if(EB.perisai>0?ebDalamP(_eb3.multiplyScalar(1)):ebDalam(l,a.r*.8)){const n=Math.min(160,a.r*2.2);ebKena(n,_eb2);if(a.r<70){a.mati=1;ebLedak(a.x,a.y,a.z,Math.min(50,a.r*.8),0xffb070,{asap:0x5a5048,pc:0x6a5e52,pecah:6})}else{EB.v*=.4;EB.p.addScaledVector(_eb2.sub(EB.p).normalize(),-30)}if(EB.perisai<=0)ebPesan('ai','💥 Asteroid menabrak lambung!',1.6,1)}}}
+ for(const a of EBA.L){if(a.mati)continue;const dx=a.x-EB.p.x,dz=a.z-EB.p.z,R_=a.r+KPB.r;if(dx*dx+dz*dz>R_*R_||Math.abs(a.y-EB.p.y)>a.r+80)continue;const l=ebLokal(_eb2.set(a.x,a.y,a.z),_eb3);if(EB.perisai>0?ebDalamP(_eb3.multiplyScalar(1)):ebDalam(l,a.r*.8)){const n=Math.min(160,a.r*2.2);ebKena(n,_eb2);if(a.r<70){a.mati=1;ebLedak(a.x,a.y,a.z,Math.min(50,a.r*.8),0xffb070,{asap:0x5a5048,pc:0x6a5e52,pecah:6})}else{EB.v*=.4;EB.p.addScaledVector(_eb2.sub(EB.p).normalize(),-30)}if(EB.perisai<=0)ebPesan('ai','💥 Asteroid menabrak lambung!',1.6,1)}}}
 const _ebE=new THREE.Euler();
 function ebKameraTick(dt){if(EB.sinema){EB.sinema(dt);return}if(EB.kseret>0)EB.kseret-=dt;else{EB.ky*=Math.pow(.25,dt);EB.kp*=Math.pow(.25,dt)}
- const D=EB.km?720:430,H=EB.km?190:118,a=EB.ky,b=EB.kp;_eb1.set(Math.sin(a)*Math.cos(b)*-D*-1,0,0);
+ const D=(EB.km?720:430)*KPB.kam,H=(EB.km?190:118)*KPB.kam,a=EB.ky,b=EB.kp;_eb1.set(Math.sin(a)*Math.cos(b)*-D*-1,0,0);
  const off=_eb1.set(-Math.sin(a)*D*Math.cos(b),H+Math.sin(b)*D*.9,-Math.cos(a)*D*Math.cos(b)).applyQuaternion(EB.q);const ke=_eb2.copy(EB.p).add(off);
  const k=1-Math.exp(-dt*6);if(!EB.kmS){EBK.position.copy(ke);EB.kmS=1}else EBK.position.lerp(ke,k);
  const lihat=_eb3.set(-Math.sin(a)*-220*Math.cos(b),24-Math.sin(b)*90,220*Math.cos(b)).applyQuaternion(EB.q).add(EB.p);
@@ -227,7 +227,7 @@ function ebLayarTick(dt){const W=innerWidth,H=innerHeight,pr=Math.min(2,devicePi
   EB.M.forEach(e=>{if(!e.mati)ti(e.p,e===EB.kunci?'#ffd23f':e.J.besar?'#d06bff':'#ff4fd8',e.J.besar?9:e.j==='torpedo'?3:5)});if(EB.titik)ti(EB.titik,'#5fe0ff',6);EBW.L.forEach(w=>{if(w.st!=='parkir')ti(w.p,'#7dff9a',4)});EB.K.forEach(k=>{if(k.ambil!==false)ti(k.p,'#9ffcff',5)});if(EB.jaga&&!EB.jaga.mati)ti(EB.jaga.p,'#7dff9a',7);
   r.fillStyle='#fff';r.beginPath();r.moveTo(c,c-12);r.lineTo(c+8,c+9);r.lineTo(c-8,c+9);r.fill()}
  // batang dan tombol (4 kali sedetik)
- if((ebUT-=dt)<=0){ebUT=.12;const h=EB.lambung/EB.lmax;$('ebHl').style.width=h*100+'%';$('ebHt').textContent=(EB.perisai>0?'🛡️ ':'')+'Lambung Nusantara '+Math.round(h*100)+'%';$('ebHl').parentNode.classList.toggle('mrh',h<.35);
+ if((ebUT-=dt)<=0){ebUT=.12;const h=EB.lambung/EB.lmax;$('ebHl').style.width=h*100+'%';$('ebHt').textContent=(EB.perisai>0?'🛡️ ':'')+'Lambung '+KPB.nama+' '+Math.round(h*100)+'%';$('ebHl').parentNode.classList.toggle('mrh',h<.35);
   const B_=EB.M.find(e=>e.J.bos||e.o.bosBar),bo=$('ebBo');bo.style.display=B_?'block':'none';if(B_){const gen=B_.o.gen&&B_.o.gen.filter(g=>!g.mati).length;bo.querySelector('i').style.width=Math.max(0,B_.hp/B_.hm*100)+'%';bo.querySelector('span').textContent=B_.J.n+(gen?' · perisai: '+gen+' generator':' '+Math.round(B_.hp/B_.hm*100)+'%')}
   $('ebR').querySelector('u').style.setProperty('--k',EB.rcd/8*100+'%');$('ebP').querySelector('u').style.setProperty('--k',EB.pcd/15*100+'%');$('ebP').classList.toggle('on',EB.perisai>0);$('ebI').querySelector('u').style.setProperty('--k',(1-EB.inti)*100+'%');$('ebI').classList.toggle('siap',EB.inti>=1);$('ebL').querySelector('u').style.setProperty('--k',(1-EB.energi)*100+'%');
   const t=EB.tugas+(EB.tugasN?` <b style="color:#ffd76a">${EB.tugasN()}</b>`:'');if($('ebTg').innerHTML!==t)$('ebTg').innerHTML=t;const hn=EB.hint>0?(sentuh()?'Tuas kiri: belok dan naik-turun · tahan TEMBAK · geser layar untuk melihat':'W/S naik-turun · A/D belok · Spasi tembak · Q rudal · F perisai · R Inti · Shift laju · P portal · E menu'):'';if($('ebHint').textContent!==hn)$('ebHint').textContent=hn}}
