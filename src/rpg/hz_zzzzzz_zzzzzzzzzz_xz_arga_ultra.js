@@ -280,3 +280,7 @@ function aulTick(dt){const m=aulMau();if(m!==AUL.on)m?aulNyala():aulPadam();if(!
 // kartu grafis kehabisan memori saat Ultra: pembukaan berikutnya kembali ke Tinggi
 R.domElement.addEventListener('webglcontextlost',()=>{if(AUL.on){GFX.u=0;simpanGfx()}});
 Object.assign(window.__wl,{AUL,AUP,AUD,aulPilah,aulPindai,aulNyala,aulPadam});
+// Batu Teleport Arga: kristal biru dan pendarnya terlalu terang di Ultra (melewati batas pendar dan tampak putih polos), jadi diredupkan selama Ultra menyala
+{const n=aulNyala,p=aulPadam;let s=null;const T=()=>TP.find(t=>t.id==='arga');
+ aulNyala=function(){const w=AUL.on;n();const t=T();if(!w&&AUL.on&&t&&t.c&&!s){const m=t.c.material;s=[m.emissive.getHex(),m.specular.getHex(),t.gl?t.gl.material.opacity:0];m.emissive.multiplyScalar(.3);m.specular.setHex(0x3a5a70);if(t.gl)t.gl.material.opacity=s[2]*.3}};
+ aulPadam=function(){const w=AUL.on;p();const t=T();if(w&&!AUL.on&&t&&t.c&&s){const m=t.c.material;m.emissive.setHex(s[0]);m.specular.setHex(s[1]);if(t.gl)t.gl.material.opacity=s[2];s=null}}}
