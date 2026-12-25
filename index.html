@@ -15,7 +15,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.90.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.90.2',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -37,14 +37,15 @@ cek();setInterval(cek,300000);document.addEventListener('visibilitychange',()=>{
 window.__app=(()=>{const UA=navigator.userAgent,WEB='https://vansmzim-commits.github.io/jelajah-kawasan-pilar-mas/',K='pilarmas-app';
 const resmi=/\.github\.io$|^localhost$/.test(location.hostname);
 // dinilai sekali saat dibuka: tab biasa yang sedang layar penuh juga cocok dengan display-mode fullscreen
-const app=navigator.standalone===true||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(m=>matchMedia('(display-mode: '+m+')').matches);
+const apk=/ PilarMasApp\//.test(UA); // aplikasi Android sendiri (src/android), layarnya selalu penuh
+const app=apk||navigator.standalone===true||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(m=>matchMedia('(display-mode: '+m+')').matches);
 const ios=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),android=/Android/.test(UA),hp=ios||android;
 const mac=!ios&&/Macintosh/.test(UA),safari=/Safari\//.test(UA)&&!/Chrom(e|ium)|CriOS|FxiOS|EdgiOS|Edg\/|OPR\//.test(UA),firefox=/Firefox|FxiOS/.test(UA);
 const dalam=/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\/|TikTok|musical_ly|BytedanceWebview/i.test(UA)||(ios&&!/Safari\//.test(UA)); // browser di dalam aplikasi lain tidak bisa memasang
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const berprogres=()=>{try{const r=JSON.parse(get('pilarmas-rpg-v1'))||{};return(r.lv||1)>1||(r.xp||0)>0}catch(e){return false}},berakun=()=>!!get('pilarmas-akun');
-// Safari memberi aplikasi tempat simpan sendiri, terpisah dari browsernya
-const pisah=ios||(mac&&safari);
+// APK dan Safari punya tempat simpan sendiri, terpisah dari browsernya
+const pisah=apk||ios||(mac&&safari);
 let acara=null,D=null,balik=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();acara=e;set(K,null);segar()});
 addEventListener('appinstalled',()=>{acara=null;set(K,'1');segar();
@@ -90,7 +91,7 @@ async function pasang(){
  panduan()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pasang]');if(b)pasang()});
 document.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('#pasang b');if(t)t.textContent=hp?'Pasang di HP':'Pasang di komputer';segar()});
-return{app,perlu,pasang}})();
+return{app,apk,perlu,pasang}})();
 </script>
 <meta name="claude:search" content="Game petualangan 3D di browser: jelajahi miniatur kawasan Pilar Mas Sukabumi, pilih karakter, selesaikan misi tiap divisi, jajan, naik mobil, lalu jadi ksatria di Kota Petualang: naik level, beli senjata dan zirah, lawan monster sampah lewat kuis, dan buka peti harta. Bisa dimainkan bareng teman secara online dalam room yang sama. Dunia low-poly ceria dengan HUD navy dan emas, mirip game open world keluarga.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -391,7 +392,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.90.1 · Aplikasi HP dan Komputer</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.90.2 · Aplikasi HP dan Komputer</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -11438,7 +11439,7 @@ const halamanKini=j=>{const c=PANEL.view||PANEL.tab;return j.hal.find(h=>h[0]===
 function tandaMenu(){return{profil:RS.sp>0,pet:PET_ON&&petS().kn<20,teman:TM.minta.size>0}}
 function pMenu(){const T=tandaMenu(),fs=!!(document.fullscreenElement||document.webkitFullscreenElement);
  return '<div class="mnu">'+[['profil','Karakter','karakter'],['tas','Tas','tas'],['pet','Pet','pet'],['misi','Misi','misi'],['harta','Peta harta','harta'],['prestasi','Prestasi','prestasi'],
-  ['teman','Teman','teman'],['duel','Duel','duel'],['izin','Izin Angkasa','harta'],['ilmubuku','Buku Antariksa','panduan'],['panduan','Panduan','panduan'],['atur','Pengaturan','atur'],['!penuh',fs?'Keluar layar penuh':'Layar penuh','penuh'],['!utama','Akun & avatar','utama']]
+  ['teman','Teman','teman'],['duel','Duel','duel'],['izin','Izin Angkasa','harta'],['ilmubuku','Buku Antariksa','panduan'],['panduan','Panduan','panduan'],['atur','Pengaturan','atur'],['!penuh',fs?'Keluar layar penuh':'Layar penuh','penuh'],['!utama','Akun & avatar','utama']].filter(h=>h[0]!=='!penuh'||!(window.__app&&__app.apk))
   .map(([k,n,i])=>`<button type="button" data-a="ke" data-v="${k}" class="${T[k]?'tanda':''}">${ik(i)}<span>${n}</span></button>`).join('')+'</div>'}
 function keHalaman(v){if(v==='!utama'){closePanel();return openMenu()}if(v==='!penuh'){SFX.click();goFull(true);return setTimeout(()=>{if(PANEL)renderPanel()},800)}
  openPanel(v,null,PANEL&&(PANEL.view||PANEL.tab))}
