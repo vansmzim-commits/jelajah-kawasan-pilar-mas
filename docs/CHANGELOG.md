@@ -1,5 +1,20 @@
 # Riwayat versi
 
+## v2.92.1 (25 Desember 2026)
+
+- Masuk ke Karang Gema lebih mudah: di dekat Pelampung Segara muncul tombol **🤿 Selam**, baik saat masih di perahu maupun saat berenang. Dari perahu, pemain otomatis turun dan perahunya menunggu di pelampung.
+- Jangkauan tombol Menyelam di pelampung diperlebar dari 7 menjadi 10 meter.
+
+## v2.92.0 (25 Desember 2026)
+
+Setiap bangsa Dua Belas Nada sekarang punya **wilayah luas** di luar kotanya, kira-kira seluas Kawasan Pilar Mas, dengan misi panjang 11 langkah.
+
+- Masuk lewat **gapura baru** di dekat Batu Teleport tiap kota bangsa. Kembali lewat Gapura Pulang, atau naik kendaraan ke Nusantara. Kemajuan misi tersimpan, termasuk benda yang sudah ditemukan.
+- Dua belas wilayah: Lembah Gema (Laras, Saturnus), Padang Merah (Abrit, Mars), Kepulauan Angin (Alayang, Venus), Dataran Senja (Tambra, Merkurius), Padang Cerealia (Krikil, Ceres), Samudra Jingga (Gemuruh, Jupiter), Samudra Senyap (Pendar, Europa), Pesisir Kraken (Laras Jingga, Titan), Kepulauan Dua Musim (Intara, Uranus), Laut Jungkir Balik (Tirta, Triton), Padang Hati (Halimun, Pluto), dan Ladang Senandung (Nox, Proxima b).
+- Tiap wilayah punya tujuh distrik bernama, jalan dengan lampu khas bangsanya, warga baru dan tokoh lama, tiga pencarian benda yang tersebar ke seluruh peta, fakta sains, lagu, peta kecil, dan prestasi Penjelajah sendiri. Bangunan dan warnanya memakai gaya kota bangsa itu.
+- Ceritanya menyambung cerita kota masing-masing, misalnya Kobar akhirnya mencari laut purba Mars, dan Uyah di Ceres menerima hadiah pertamanya. Tidak ada yang bisa kalah.
+- Panah emas menunjukkan jalan ke langkah berikutnya, juga ke benda terdekat yang belum ditemukan.
+
 ## v2.91.0 (25 Desember 2026)
 
 - Bangsa baru **Segara**, manusia ikan yang tinggal di **Karang Gema**, kota terumbu di bawah laut Pantai Pilar Mas. Panduan rancangannya di `docs/ras/segara.md`.
