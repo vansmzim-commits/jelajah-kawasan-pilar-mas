@@ -2,20 +2,21 @@
    SABIT PERAK DI ATAS LUNA RAYA v2.96 — kapal induk Luna Raya melayang di langit utara Kota Luna Raya.
    Modelnya e_model_kapal_luna.js (klnBuat), alatnya e_bahan_kapal_ras.js.
      SBP.at   letak dari pusat kota (u, tinggi, w) dan arah haluan. Di barat laut supaya terlihat di sebelah kubah dari pelabuhan, di luar jalur kapal induk Nox (barat) dan rasi (timur laut).
-   Hanya hiasan: tidak menghalangi, tidak memberi bayangan, dan tidak mengubah hitungan serangan Nox.
+   SBP.diam: kapal tidak mengayun, dipakai selama pemain di atasnya atau di jalan ke sana (hz_zzzzzzz_e_naik_sabit.js).
+   Dari Bulan hanya hiasan: tidak menghalangi, tidak memberi bayangan, dan tidak mengubah hitungan serangan Nox.
    Lebih jauh dari SBP.maks kapal digambar lebih dekat dengan ukuran mengecil (sudut pandangnya sama), supaya tidak terpotong batas pandang.
    Bahan kapal memakai cahaya bersama KIU milik Nusantara; di Bulan nilainya (dan terang bahan kapal) diganti lalu dikembalikan saat pergi.
    SBP.G = [bentuk penuh, bentuk ringkas]; bentuk ringkas dipakai mulai 330 m, dan selalu di mode Ringan.
    ===================================================================== */
-const SBP={at:[-250,238,-330],ry:1.66,maks:690,K:null,g:null,on:false,cd:3,sH:new THREE.Color(),sZ:new THREE.Color(),sL:new THREE.Color(),sun:new THREE.Vector3(),sC:new THREE.Color()};
+const SBP={at:[-250,238,-330],ry:1.66,maks:690,diam:false,K:null,g:null,on:false,cd:3,sH:new THREE.Color(),sZ:new THREE.Color(),sL:new THREE.Color(),sun:new THREE.Vector3(),sC:new THREE.Color()};
 const _sp1=new THREE.Vector3(),_sp2=new THREE.Vector3(),_spq=new THREE.Quaternion();
 function spBangun(){if(SBP.K||!BLN.siap)return;const g=new THREE.Group(),K=klnBuat();g.add(K.g);g.traverse(o=>{o.userData.nc=true;if(o.isMesh)o.castShadow=o.receiveShadow=false});K.mesin=.35;{const f=ringkas(klnBadanG(),GFX.r?HEMAT?2.6:2:1.2);SBP.G=[GFX.r?f:klnBadanG(),f]}if(GFX.r){K.jet.visible=false;K.g.traverse(o=>{if(o.isSprite)o.visible=false})}BLN.G.add(g);SBP.K=K;SBP.g=g}
 {const f=bulanBangun;bulanBangun=function(){const b=!BLN.siap;f();if(b)try{spBangun()}catch(e){console.error('Sabit Perak',e)}}}
 function spCahaya(on){if(on===SBP.on)return;SBP.on=on;[klnM(),klDekM(),klnStikerM()].forEach(m=>m.color.setScalar(on?1.75:1));if(on){['sH','sZ','sL','sC','sun'].forEach(k=>SBP[k].copy(KIU[k].value))}else['sH','sZ','sL','sC','sun'].forEach(k=>KIU[k].value.copy(SBP[k]))}
 function spTick(dt,t){const di=!!SBP.K&&BLN.siap&&diBln(pl.position)&&!BLJ.on&&!MDN.on&&!EB.on;if(SBP.K)SBP.g.visible=di;spCahaya(di);if(!di)return;
  KIU.sH.value.setHex(0x2a3040);KIU.sZ.value.setHex(0x060a16);KIU.sL.value.setHex(0x4a4c58);KIU.sC.value.setHex(0xfff8ee);KIU.sun.value.copy(_bs);KIU.si.value=.55;KIU.t.value=t/1000%5000;
- const K=SBP.K,[u,h,w]=SBP.at,T=t/1000,asli=_sp1.set(BLC[0]+u,h+Math.sin(T*.21)*2.6,BLC[1]+w),c=cam.position,d=asli.distanceTo(c),k=Math.min(1,SBP.maks/d);
- SBP.g.position.copy(c).lerp(asli,k);SBP.g.scale.setScalar(k);SBP.g.rotation.set(Math.sin(T*.17)*.006,SBP.ry,Math.sin(T*.13+1)*.01);
+ const K=SBP.K,[u,h,w]=SBP.at,T=t/1000,G=SBP.diam?0:1,asli=_sp1.set(BLC[0]+u,h+Math.sin(T*.21)*2.6*G,BLC[1]+w),c=cam.position,d=asli.distanceTo(c),k=SBP.diam?1:Math.min(1,SBP.maks/d);
+ SBP.g.position.copy(c).lerp(asli,k);SBP.g.scale.setScalar(k);SBP.g.rotation.set(Math.sin(T*.17)*.006*G,SBP.ry,Math.sin(T*.13+1)*.01*G);
  K.badan.geometry=SBP.G[d<330?0:1];if(!GFX.r)K.jet.visible=d<330;
  // rincian kecil hanya dikerjakan dan digambar kalau pemain berada hampir di bawah kapal
  if(d<560){K.garap(3);K.jarak(c)}else if(K.dekat.visible)K.dekat.children.forEach(o=>o.visible=false);
