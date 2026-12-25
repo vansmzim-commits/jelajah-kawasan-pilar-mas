@@ -96,6 +96,7 @@ Aturan repo: tiap bangsa dikenali dari bentuk badannya, bukan hanya warnanya. Ar
 - **Proporsi panjang**: leher jenjang, bahu sempit, pinggang kecil, lengan dan kaki panjang dengan jari panjang. Gerakannya ringan dan lentur seperti penari.
 - **Kulit hijau zamrud** (pilihan Irpan, 25 Desember 2026), sama untuk kedua suku, dengan bayangan lebih gelap di punggung.
 - Tegak seperti manusia, dengan **ekor naga bersisik**: tebal di pangkal, berduri kecil di punggung ekor, ujung pipih seperti sekop (permintaan Irpan). Ekornya sama untuk dua suku; yang berbeda hanya corak di atasnya. Ukuran dan proporsi ini **sama untuk Suku Pawana dan Suku Ranu**.
+- Kulit diberi tekstur pori halus, bibir tertutup, alis melengkung, otot bahu, lengan, dan betis, serta rok tenun yang berlipat di bawah.
 - Laki-laki berbahu lebih lebar dan memakai selempang bermanik tanpa ikat dada; perempuan memakai ikat dada tenun.
 - **Dua tanduk pendek** melengkung ke belakang dari pelipis, berwarna emas tua. Ini ciri yang dipakai kedua suku dan paling terlihat dari jauh.
 - **Telinga kecil membulat** yang tertutup bulu halus, sama untuk dua suku. **Bukan telinga besar dan runcing.**
@@ -268,6 +269,7 @@ Mengikuti pola warga utama di tiap rumah (anak, pemimpin, pemandu kegiatan, warg
 ### Pulau Awang: pulau batu yang melayang
 
 - **Tiga pulau raksasa berdesa** (jari-jari 46 sampai 58 m): **Desa Awang** Suku Pawana, rumah rotan berkaki, jalan papan, api unggun, tiang bendera, warga, dan Sembrani yang hinggap. Satu pulau melayang tepat di atas **Kampung Ranu**, jadi Suku Pawana tinggal di atas pulau dan Suku Ranu di pantai di bawahnya. Tangga tali dan keranjang angkut menjulur dari dua desa sampai ke pantai.
+- **Desa Awang bisa dinaiki**: dua desa punya tangga tali dari pantai (Kampung Ranu dan Sarang Pawana). Tekan NAIK di kaki tangga untuk naik, berjalan di atas pulau (lantai khusus lewat `groundAt`, hanya aktif bila pemain sudah di atas), sapa warga desa, lalu TURUN lagi. Kalau berjalan melewati tepi pulau, pemain jatuh ke laguna. Pulau berdesa tidak naik turun supaya lantainya diam.
 - Tujuh pulau lain yang lebih kecil melayang 78 sampai 150 m di atas laguna. Bentuknya lancip ke bawah, dengan rumput, pohon, kelapa, akar dan sulur yang menggantung, dan kadang menara kecil di atasnya. Pulau-pulau itu naik turun pelan.
 - Delapan di antaranya punya **air terjun** yang jatuh dari tepi lalu memudar menjadi kabut sebelum sampai ke laut.
 - Dalam dongeng planet Arga, batu Pulau Awang penuh rongga berisi gas yang sangat ringan. Layang menyebutnya dongeng, lalu memberi fakta nyata: **batu apung** di Bumi mengapung di air karena penuh gelembung gas, dan setelah letusan gunung api bisa membentuk rakit batu apung yang hanyut di laut.
