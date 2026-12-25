@@ -28,22 +28,23 @@ function kiLetak(dt){const mau=kiMau();if(KI.a<0||dt>1)KI.o=mau;else KI.o+=Math.
 /* ---------- tabrakan dan lantai ---------- */
 const KIHL=[];// penghalang di geladak: [x, z, setengah lebar, setengah panjang, tinggi] atau [x, z, jari-jari, 0, tinggi]
 {const[x,z,w,l]=KIB.menara;KIHL.push([x,z,w+.4,l+.4,27]);KIB.meriam.forEach(q=>KIHL.push([q[0],q[1],7.2,0,8.5]));KIB.kecil.forEach(q=>KIHL.push([q[0],q[1],2.7,0,4]));KIB.rudal.forEach(q=>KIHL.push([q[0],q[1],2.7,0,5]));KIB.jet.forEach(q=>KIHL.push([q[0],q[1],3.1,0,4]));KIHL.push([-21,41.4,2.6,0,2],[23,46.2,2.4,0,2],[x-8.2,z+12.4,1,4.6,6],[KITRUK[0],KITRUK[1],1.9,3.9,4]);[[31.6,62],[-31.6,62],[-46.3,6],[-46.3,-14],[32.6,-82],[-32.6,-82]].forEach(q=>KIHL.push([...q,.9,0,2]))}
-function kiPadat(x,z,y,tepi){if(Math.abs(x-KI.x)>200||Math.abs(z-KI.z)>200)return null;const[a,b]=kiLok(x,z);if(a>94||a<-94||b>166||b<-160)return null;const d=y-KI.y;
+const GDG={di:0,jln:0};// gudang di dalam lambung (hz_zzzzzz_zzzzzzwira_gudang.js)
+function kiPadat(x,z,y,tepi){if(Math.abs(x-KI.x)>200||Math.abs(z-KI.z)>200)return null;const[a,b]=kiLok(x,z);if(a>94||a<-94||b>166||b<-160)return null;const d=y-KI.y;if(GDG.di&&d<KIB.dk-2)return gdPadat(a,b,y);
  if(d>KIB.dk-1.5){const t=d-KIB.dk;if(!kpDalam(a,b))return tepi&&t<1.25&&kpDalam(a,b,-1.6)?true:null;if(tepi&&t<1.25&&!kpDalam(a,b,.45))return true;
   for(const[p,q,w,l,h]of KIHL){if(t>h)continue;if(l?Math.abs(a-p)<w&&Math.abs(b-q)<l:(a-p)**2+(b-q)**2<w*w)return true}
   const H=HELI;if(!FLY&&t<3&&Math.abs(H.g.position.y-kiDek())<1&&(x-H.g.position.x)**2+(z-H.g.position.z)**2<3)return true;return false}
  if(d>-9){if(b>-155&&b<131&&Math.abs(a)<kpLebar(Math.max(-146,Math.min(129,b)),d)+.8)return true;if(d>9&&d<18&&Math.abs(a)<15&&b>=113&&b<160)return true;if(d>3.5)for(const[p,q]of KIB.bilah)if((a-p)**2+(b-q)**2<27.5**2)return true;if(d<7&&Math.abs(a)<5.4&&b>=125&&b<163)return true}
  return null}
 // titik tanpa tinggi (y 0) yang ditanyakan saat pemain ada di geladak berarti "di geladak" (pet, warga)
-const kiY=y=>KI.on&&!(y>1.5)?kiDek():y;
+const kiY=y=>KI.on&&!(y>1.5)?GDG.di?gdLantai():kiDek():y;
 window.__kapal=(x,z,y)=>KI.a<0||!kiAda()?null:kiPadat(x,z,kiY(y),true);
-{const f=groundAt;groundAt=function(x,z,y){if(KI.a>=0&&Math.abs(x-KI.x)<200&&Math.abs(z-KI.z)<200&&kiAda()){const q=kiY(y);if(q>kiDek()-1.4){const[a,b]=kiLok(x,z);if(kpDalam(a,b))return kiDek()}}return f(x,z,y)}}
+{const f=groundAt;groundAt=function(x,z,y){if(KI.a>=0&&Math.abs(x-KI.x)<200&&Math.abs(z-KI.z)<200&&kiAda()){const q=kiY(y);if(GDG.di&&q<kiDek()-2)return gdLantai();if(q>kiDek()-1.4){const[a,b]=kiLok(x,z);if(kpDalam(a,b))return kiDek()}}return f(x,z,y)}}
 // di atas geladak, atau sedang jatuh dari ketinggian, bukan berenang
-{const f=inPool;inPool=(x,z)=>{if(!f(x,z))return false;const p=pl.position;return!(p.y>1.6&&!FLY&&(x-p.x)**2+(z-p.z)**2<900)&&!(FLY&&p.y>4)}}
+{const f=inPool;inPool=(x,z)=>{if(GDG.di||!f(x,z))return false;const p=pl.position;return!(p.y>1.6&&!FLY&&(x-p.x)**2+(z-p.z)**2<900)&&!(FLY&&p.y>4)}}
 {const f=heliBlocked,L=[[0,2.4],[1.4,0],[-1.4,0],[0,-2.4],[0,-4.4],[0,0]];heliBlocked=function(x,z,y,h){if(f(x,z,y,h))return true;if(KI.a<0||!kiAda())return false;const c=Math.cos(h),s=Math.sin(h);return L.some(([a,b])=>kiPadat(x+a*c+b*s,z-a*s+b*c,y+.4)===true)}}
 const kiKanopi=(x,y,z)=>{const[a,b]=kiLok(x,z),t=y-kiDek();return a>KIB.menara[0]-11.6&&a<KIB.menara[0]&&Math.abs(b-KIB.menara[1])<5&&t>2.6&&t<7};// atap kecil di atas pintu menara
 // kamera berhenti sebelum menembus menara dan meriam kapal
-{const f=camHit;camHit=function(p){f(p);if(!KI.on)return;const c=Math.cos(pitch),x=Math.sin(yaw)*c,y=Math.sin(pitch),z=Math.cos(yaw)*c;for(let d=1;d<camD;d+=.7)if(p.y+1.6+y*d<kiDek()+.25||kiKanopi(p.x+x*d,p.y+1.6+y*d,p.z+z*d)||kiPadat(p.x+x*d,p.z+z*d,p.y+1.6+y*d)===true){camD=Math.max(1.4,d-.7);return}}}
+{const f=camHit;camHit=function(p){f(p);if(!KI.on)return;if(GDG.di)return gdKamera(p);const c=Math.cos(pitch),x=Math.sin(yaw)*c,y=Math.sin(pitch),z=Math.cos(yaw)*c;for(let d=1;d<camD;d+=.7)if(p.y+1.6+y*d<kiDek()+.25||kiKanopi(p.x+x*d,p.y+1.6+y*d,p.z+z*d)||kiPadat(p.x+x*d,p.z+z*d,p.y+1.6+y*d)===true){camD=Math.max(1.4,d-.7);return}}}
 {const f=nagaHalang;nagaHalang=function(x,z,y){return f(x,z,y)||KI.a>=0&&kiAda()&&kiPadat(x,z,y+.4)===true}}
 
 /* ---------- bahan laut di bawah kapal: buih lambung dan semburan baling-baling ---------- */
@@ -258,10 +259,10 @@ let kiBy=0;function kiLangitTick(dt,t){if(!KI.siap)return;const ada=kiAda()&&pla
  KIU.sH.value.copy(scene.fog.color);KIU.sZ.value.setHex(0x061028).lerp(_kvc.setHex(0x2668bd),dayF);KIU.sL.value.setHex(0x02070f).lerp(_kvc.setHex(0x0d3f68),dayF);
  const d=Math.hypot(cam.position.x-KI.x,cam.position.y-KI.y,cam.position.z-KI.z),o=(1-ptS(420,640,d))*(ptAda?1:0);KIV.kubah.visible=o>.01;KIV.kubah.material.uniforms.o.value=o;KIV.kubah.position.copy(cam.position);KIV.kubah.scale.setScalar(cam.far*.9);{const q=PNTI.semburat||PNTI.G.children.find(m=>m.renderOrder===-3);if(q){PNTI.semburat=q;q.visible=!(o>.5&&cam.far<1400)}}if(KIV.awan){KIV.awan.visible=o>.01&&KI.km!==4;KIV.awan.material.uniforms.o.value=o}efekLain.pendar=d<330;
  const dk=KI.on||KI.gun>=0?1:0;if(dk!==kiBy){kiBy=dk;const q=dk?GFX.g?105:85:70;Object.assign(sun.shadow.camera,{left:-q,right:q,top:q,bottom:-q});sun.shadow.camera.updateProjectionMatrix()}}
-function kiTick(dt,t){for(const a of MP.av.values()){const s=a.tgt,k=s&&s.kd;if(Array.isArray(k)&&k.length===4&&k.every(Number.isFinite)&&Math.abs(k[0])<60&&Math.abs(k[1])<150){const[x,z]=kiDunia(k[0],k[1]);s.p=[x,kiDek()+Math.max(0,Math.min(40,k[3])),z];s.r=k[2]+KI.h}}
+function kiTick(dt,t){for(const a of MP.av.values()){const s=a.tgt,k=s&&s.kd;if(Array.isArray(k)&&k.length===4&&k.every(Number.isFinite)&&Math.abs(k[0])<60&&Math.abs(k[1])<150){const[x,z]=kiDunia(k[0],k[1]);s.p=[x,kiDek()+Math.max(-20,Math.min(40,k[3])),z];s.r=k[2]+KI.h}}
 kiBawa(()=>kiLetak(dt));const p=pl.position,ada=kiAda();
- {const[a,b]=kiLok(p.x,p.z);KI.on=ada&&!FLY&&!DRIVE&&!NG.air&&(!!KI.km||!swim&&p.y>kiDek()-1.2&&p.y<kiDek()+9&&kpDalam(a,b));kiIkutTick()}
- KIN.forEach(q=>{const[x,z]=kiDunia(q.x,q.z),g=q.n.g;g.position.set(x,kiDek(),z);g.visible=ada&&KI.on;q.n.talk=KI.on&&KI.gun<0?q.talk:null;if(!KI.on)g.rotation.y=KI.h+q.r});
+ {const[a,b]=kiLok(p.x,p.z);KI.on=ada&&!FLY&&!DRIVE&&!NG.air&&(!!KI.km||gdCek()||!swim&&p.y>kiDek()-1.2&&p.y<kiDek()+9&&kpDalam(a,b));kiIkutTick()}
+ KIN.forEach(q=>{const[x,z]=kiDunia(q.x,q.z),g=q.n.g;g.position.set(x,kiDek(),z);g.visible=ada&&KI.on&&!GDG.di;q.n.talk=KI.on&&!GDG.di&&KI.gun<0?q.talk:null;if(!KI.on)g.rotation.y=KI.h+q.r});
  if(!ada){if(KI.gun>=0)kiTurun();if(KI.raid&&KI.siap)kiHenti();if(KI.G)KI.G.visible=false;if(KIV.buih)KIV.buih.visible=false;kiHud(dt);return}
  if(kiBi<KIBG.length){if((kiBt=(kiBt+1)%4)===0)KIBG[kiBi++]();if(kiBi<KIBG.length)return}
  KI.bn.forEach(([o,x,z])=>{if(!KI.on){o.x=1e6;return}const[a,b]=kiDunia(x,z),d=Math.hypot(p.x-a,p.z-b)||1;/* titik pakai ada di sisi meriam yang terdekat dengan pemain */o.x=a+(p.x-a)/d*4;o.z=b+(p.z-b)/d*4});
@@ -274,7 +275,7 @@ kiBawa(()=>kiLetak(dt));const p=pl.position,ada=kiAda();
  KIV.kabur.material.uniforms.o.value=Math.max(0,KI.sp-.3)*.62;KIV.angin.material.uniforms.o.value=Math.max(0,KI.sp-.35)*(.25+.5*(1-dayF*.5));KIV.api.material.uniforms.o.value=ptS(.02,.2,KI.a)*(.9+.1*Math.sin(t/40));KIV.kabur.visible=KIV.angin.visible=KI.sp>.36;KIV.api.visible=KI.a>.02;
  KIV.radar.rotation.y=t/1500;KIV.bendera.rotation.y=2.3+Math.sin(t/800)*.2;KIV.bendera.scale.x=.94+.06*Math.sin(t/210);{const w=KIV.awak,on=KI.on||p.distanceTo(G.position)<230;w.G.visible=on;if(on&&dt){const[a,b]=kiLok(p.x,p.z);w.tick(dt,t,KI.on?a:a+1e-3,Math.abs(p.y-kiDek())<6?b:b+40,GFX.r?95:170)}}aSeragamTick();
  // empat pesawat jaga berputar selama kapal terbang
- {const n=KI.a>.6||KI.raid?4:0,m=KIB.jet.length;KIV.jet.count=m+n;for(let i=0;i<n;i++){const q=KIP[i],w=t/1000*.21+q.f;kiSet(KIV.jet,m+i,Math.sin(w)*q.r,q.y+Math.sin(t/1700+i)*5,Math.cos(w)*q.r*1.15,w+1.571,0,1.15,-.45);if(!GFX.r&&Math.random()<dt*9){const v=kiTitik(Math.sin(w-.045)*q.r,q.y+Math.sin(t/1700+i)*5+2,Math.cos(w-.045)*q.r*1.15,_kv1);ptk(v.x,v.y,v.z,{c:0xffffff,c1:0xa8d8ff,t:1,s:.8,s1:.2,a:.6})}
+ {const n=(KI.a>.6||KI.raid)&&!GDG.jln&&FLM.on!=='pergi'?4:0,m=KIB.jet.length;KIV.jet.count=m+n;for(let i=0;i<n;i++){const q=KIP[i],w=t/1000*.21+q.f;kiSet(KIV.jet,m+i,Math.sin(w)*q.r,q.y+Math.sin(t/1700+i)*5,Math.cos(w)*q.r*1.15,w+1.571,0,1.15,-.45);if(!GFX.r&&Math.random()<dt*9){const v=kiTitik(Math.sin(w-.045)*q.r,q.y+Math.sin(t/1700+i)*5+2,Math.cos(w-.045)*q.r*1.15,_kv1);ptk(v.x,v.y,v.z,{c:0xffffff,c1:0xa8d8ff,t:1,s:.8,s1:.2,a:.6})}
    if(KI.raid&&KI.T>4&&(q.cd=(q.cd||i)-dt)<=0){q.cd=.7;const e=KI.E.find((e,j)=>!e.mati&&j%4===i)||KI.E[0];if(e&&!e.mati&&!e.lari)kiPeluru(kiTitik(Math.sin(w)*q.r,q.y,Math.cos(w)*q.r*1.15,_kv1),{b:kiPusat(e).clone(),tj:()=>e.mati?null:kiPusat(e),v:250,c:0xffe08a,w:.38,l:8,kena:v=>kiLuka(e,.05,v)})}}KIV.jet.instanceMatrix.needsUpdate=true}
  // laut di bawah kapal
  {const b=KIV.buih,U=b.material.uniforms,r=KI.y-PNTI.SL;b.visible=r<100&&kiDiLaut(KI.x,KI.z);b.position.set(KI.x,PNTI.SL+.32,KI.z);b.rotation.y=KI.h;U.l.value=1-ptS(3,9,r);U.s.value=Math.max(0,KI.sp-.35)*1.5*(1-ptS(18,80,r));U.r.value=ptS(5,20,r)*(1-ptS(60,100,r));

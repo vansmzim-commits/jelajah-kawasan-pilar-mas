@@ -65,7 +65,7 @@ function wiJaga(o,dt){const J=o.jg,p=pl.position;J.t+=dt;o.dekat=Math.hypot(p.x-
 /* ---------- berangkat dan pulang ---------- */
 function wjTick(dt,dk){const jauh=dk>(GFX.r?420:900);if(!KI.raid)WI.kabar=0;for(const o of WI.U){if(o===WI.on||!o.F[0]){if(o.jg)o.jg=null;continue}
   if(o.jg){if(jauh)wjParkir(o);continue}if(!(o.tunggu>0&&(o.tunggu-=dt)>0)&&wjPerang()&&!jauh&&playing&&o.dek&&!o.tf&&(!KI.selesai)){const d=Math.hypot(pl.position.x-o.x,pl.position.z-o.z);// menunggu sebentar kalau pemain berdiri di dekatnya, siapa tahu mau naik
-   if((WI.jl=WI.jl||0)<=0&&(d>13||KI.T>14||Math.abs(pl.position.y-o.y)>4)){WI.jl=1.3;wjMulai(o)}}}WI.jl=(WI.jl||0)-dt}
+   if((WI.jl=WI.jl||0)<=0&&(d>13||KI.T>14||Math.abs(pl.position.y-o.y)>4)&&gdSiap(o)){WI.jl=1.3;wjMulai(o)}}}WI.jl=(WI.jl||0)-dt}
 // memanggil robot yang sedang bertempur supaya bisa dinaiki
 function wjPanggil(o){if(!o.jg)return;o.tunggu=60;toast('📡 '+o.K.n+' kembali','Tunggu di tepi kotak parkirnya, lalu tekan NAIK')}
 // tempat parkir yang kosong: tombol PANGGIL
