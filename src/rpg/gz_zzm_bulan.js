@@ -21,7 +21,7 @@ const PULB=[900,-1251.5];// titik naik kapal pulang
 const PINTUB=[[0,1],[1,0],[0,-1],[-1,0]];// selatan, timur, utara, barat
 const bulanDarat=(x,z)=>{const u=(x-BLC[0])/270,v=(z-BLC[1])/222;if(u*u*u*u+v*v*v*v>1)return false;const d=blD(x,z);if(d>86.4&&d<89.6){const a=Math.abs(x-BLC[0]),b=Math.abs(z-BLC[1]);return Math.min(a,b)<4.6}return true};
 {const f=langitDarat;langitDarat=(x,z)=>x>400?bulanDarat(x,z):f(x,z)}
-const diKubah=p=>diBln(p)&&blD(p.x,p.z)<88.5;
+const diKubah=p=>diBln(p)&&(blD(p.x,p.z)<88.5&&!(p.y>=120)||!!window.__spDalam);// __spDalam: di hanggar Sabit Perak yang berudara
 
 /* ---------- batu dan kawah penghalang (tetap, dari benih yang sama) ---------- */
 const BLTMP=[[-150,130,30],[210,-60,28],[-200,-130,30],[196,-172,30],[235,100,18],[-110,-185,18],[0,150,38],[0,-158,74],[108,-150,44],[62,-122,50],[118,-122,34],[-150,30,34],[-150,-60,26],[165,-40,24],[150,60,28],[110,130,20],[-84,164,46],[0,0,94],[-90,175,14],[90,-175,14]];// pusat kegiatan yang tidak boleh tertutup batu

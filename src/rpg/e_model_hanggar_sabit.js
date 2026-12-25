@@ -14,7 +14,7 @@ const hsBahan=kiSekali(()=>{const r=!!GFX.r,H=HSU,f=v=>v.toFixed(2),bk=H.buka.ma
  vertexShader:'attribute float aG;attribute vec3 color;varying vec3 p,n,c;varying float g;void main(){p=position;n=normal;c=color;g=aG;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:`uniform vec3 cL;uniform vec4 st[9];uniform float t,sg;uniform sampler2D uD;varying vec3 p,n,c;varying float g;
 float jalur(vec2 q,float b){float d=min(min(abs(q.x-(${f(H.lampu[0])})),abs(q.x-(${f(H.lampu[1])}))),abs(q.x-(${f(H.lampu[2])})));vec2 e=vec2(d,abs(fract(q.y/12.)-.5)*12.);return (1.-smoothstep(.55,.6+b,e.x))*(1.-smoothstep(4.2,4.3+b*2.,e.y));}
-vec3 cahaya(vec3 N){vec3 o=vec3(.30,.34,.41)*(.72+.28*N.y);
+vec3 cahaya(vec3 N){vec3 o=vec3(.42,.46,.53)*(.74+.26*N.y);
  for(int s=0;s<3;s++)for(int k=-1;k<2;k++){vec3 l=vec3(s==0?${f(H.lampu[0])}:s==1?${f(H.lampu[1])}:${f(H.lampu[2])},${f(H.h-1.4)},(floor(p.z/12.)+.5+float(k))*12.)-p;float r2=dot(l,l);o+=vec3(1.,.96,.88)*(max(0.,dot(N,l)/sqrt(r2))*.8+.2)*150./(210.+r2)*(1.-.5*sg);}
  {float z=(floor((p.z+18.)/24.)+.5)*24.-18.;vec3 l=vec3(22.,15.,z)-p;float r2=dot(l,l);o+=vec3(1.,.66,.34)*(max(0.,dot(N,l)/sqrt(r2))*.7+.3)*34./(46.+r2)*step(-20.,z)*step(z,100.);}
  ${bk}
@@ -35,7 +35,7 @@ void main(){vec3 N=normalize(n),V=normalize(cL-p);if(dot(N,V)<0.)N=-N;
 const hsBid=(ax,v,a,b,y0,y1,s)=>{const P=(u,y)=>ax==='x'?new THREE.Vector3(v,y,u):new THREE.Vector3(u,y,v);return krBidang(P(a,y0),P(b,y0),P(b,y1),P(a,y1),ax==='x'?new THREE.Vector3(s,0,0):new THREE.Vector3(0,0,s))};
 const hsRuangG=()=>gget('hsb'+(GFX.r?'r':''),()=>{const R=new Rakit(),H=HSU,c=HSW,hm=!!GFX.r,k=krKotak,r=ACAK(907),{x0,x1,z0,z1,h}=H,zt=(z0+z1)/2,P=z1-z0,W=x1-x0,xt=(x0+x1)/2,b=(w,x,y,z,a,t,d,g=0,ro=[0,0,0])=>R.ta(k(a,t,d),w,[x,y,z],ro,1,{g}),ubin=(B,w,o={})=>{if(!hm)krUbin(R,B,w,r,Object.assign({a:3.4,a2:5,b:3},o))},bahaya=(x0_,z0_,x1_,z1_,l=.5)=>{const d=Math.hypot(x1_-x0_,z1_-z0_),n=Math.round(d/1.2),sx=Math.abs(x1_-x0_)>.1;for(let i=0;i<n;i++){const u=(i+.5)/n;b(i%2?c.e:c.k,x0_+(x1_-x0_)*u,.015,z0_+(z1_-z0_)*u,sx?d/n:l,.03,sx?l:d/n)}};
  /* lantai, langit-langit, garis jalan */
- b(0x5d6874,xt,-.1,zt,W,.2,P);b(0x262d35,xt,h+.05,zt,W,.1,P);
+ b(0x6b7682,xt,-.1,zt,W,.2,P);b(0x39434e,xt,h+.05,zt,W,.1,P);
  [[-20.5,.5,c.e],[-19.7,.16,0xe7ecf0],[2.5,.5,c.e],[1.7,.16,0xe7ecf0]].forEach(([x,w,f])=>b(f,x,.012,zt+2,w,.024,P-10));for(let z=z0+12;z<z1-6;z+=7)b(0xe7ecf0,-9,.012,z,.3,.024,3.6);
  for(let i=0;i<7;i++){const z=4+i*15;[-1,1].forEach(s=>b(0xe7ecf0,-9+s*.8,.013,z+1.2,.26,.024,2.2,0,[0,-s*.75,0]))}
  /* rusuk, balok atap, jalur lampu, saluran udara */
@@ -45,10 +45,10 @@ const hsRuangG=()=>gget('hsb'+(GFX.r?'r':''),()=>{const R=new Rakit(),H=HSU,c=HS
  [[-13,1.1,c.l],[5.4,1.1,c.l],[24.5,.7,c.m]].forEach(([x,q,f])=>R.ta(cylG(q,q,P-1,hm?8:18),f,[x,h-1.9-q*.6,zt],[Math.PI/2,0,0]));if(!hm)for(let z=z0+6;z<z1;z+=9)[-13,5.4].forEach(x=>R.ta(cylG(1.2,1.2,.4,18),c.w,[x,h-2.56,z],[Math.PI/2,0,0]));
  [[-29,.16,c.e],[-28.4,.12,c.r],[-27.9,.12,c.w]].forEach(([x,q,f])=>R.ta(cylG(q,q,P-1,6),f,[x,h-2.4,zt],[Math.PI/2,0,0]));
  /* dinding sisi robot (x1): alas gelap, dua baris pelat, jembatan servis */
- b(c.g,x1+.1,h/2,zt,.2,h,P);[[.2,4.4,c.m],[4.6,9.2,c.l],[11.4,17.6,c.w],[17.8,24.4,c.l]].forEach(([a,q,w])=>ubin(hsBid('x',x1,z0+.4,z1-.4,a,q,-1),w));
+ b(0x4b5763,x1+.1,h/2,zt,.2,h,P);[[.2,4.4,c.m],[4.6,9.2,c.l],[11.4,17.6,c.w],[17.8,24.4,c.l]].forEach(([a,q,w])=>ubin(hsBid('x',x1,z0+.4,z1-.4,a,q,-1),w));
  b(c.d,x1-1.3,9.8,zt,2.6,.3,P-1);b(c.e,x1-2.6,9.8,zt,.08,.34,P-1);[10.5,11].forEach(y=>b(c.e,x1-2.55,y,zt,.07,.07,P-1));for(let z=z0+2;z<z1;z+=hm?6:3)b(c.e,x1-2.55,10.45,z,.07,1.1,.07);
  /* dinding sisi kota (x0): bukaan berbingkai, pelat di antaranya */
- {let a=z0;const L=[...H.buka,[z1,z1]];L.forEach(([p,q])=>{if(p-a>.5){const m=(a+p)/2;b(c.g,x0-.1,h/2,m,.2,h,p-a);[[.2,4.4,c.m],[4.6,10,c.l],[10.2,17,c.w]].forEach(([y,Y,w])=>ubin(hsBid('x',x0,a+.3,p-.3,y,Y,1),w))}a=q});b(c.g,x0-.1,(h+H.ba)/2,zt,.2,h-H.ba,P);ubin(hsBid('x',x0,z0+.4,z1-.4,17.4,24.4,1),c.l);
+ {let a=z0;const L=[...H.buka,[z1,z1]];L.forEach(([p,q])=>{if(p-a>.5){const m=(a+p)/2;b(0x4b5763,x0-.1,h/2,m,.2,h,p-a);[[.2,4.4,c.m],[4.6,10,c.l],[10.2,17,c.w]].forEach(([y,Y,w])=>ubin(hsBid('x',x0,a+.3,p-.3,y,Y,1),w))}a=q});b(0x4b5763,x0-.1,(h+H.ba)/2,zt,.2,h-H.ba,P);ubin(hsBid('x',x0,z0+.4,z1-.4,17.4,24.4,1),c.l);
   H.buka.forEach(([p,q],i)=>{const m=(p+q)/2,l=q-p;b(c.w,x0+.2,H.ba+.5,m,2.2,1.6,l+3);b(c.w,x0+.2,.35,m,2.2,.7,l+3);[-1,1].forEach(s=>{const z=m+s*(l/2+.7);b(c.w,x0+.2,H.ba/2,z,2.2,H.ba+2,1.5);b(c.o,x0+1.35,H.ba/2+.6,z,.1,H.ba-3,.34,1);b(c.k,x0+1.32,H.ba/2+.6,z,.08,H.ba-2.4,.7);b(c.f,x0+.2,H.ba/2,m+s*(l/2-.12),1.4,H.ba-.4,.14,1)});b(c.f,x0+.2,H.ba-.36,m,1.4,.12,l,1);b(c.f,x0+.2,.76,m,1.4,.1,l,1);const n=Math.round(l/1.4);for(let j=0;j<n;j++)b(j%2?c.e:c.k,x0+1.33,.42,p+(j+.5)*l/n,.06,.46,l/n);for(let j=0;j<n;j++)b(j%2?c.e:c.k,x0+1.33,H.ba+.5,p+(j+.5)*l/n,.06,.7,l/n);
    b(c.r,x0+1.6,H.ba+1.8,p+1.2,.5,.5,.5,1);b(c.r,x0+1.6,H.ba+1.8,q-1.2,.5,.5,.5,1)})}
  /* lift geladak: empat tiang, rel, garis bahaya */
@@ -67,11 +67,11 @@ const hsRuangG=()=>gget('hsb'+(GFX.r?'r':''),()=>{const R=new Rakit(),H=HSU,c=HS
   if(!hm){[-1,1].forEach(s=>R.ta(tabung([[X+1,20,z+s*5,.16],[X-3,16,z+s*4.4,.16],[X-4.6,18.4,z+s*3.2,.16]],14,6),s>0?c.k:c.r));}
   b(c.r,X-8.6,.95,z+9.4,1.5,1.1,.9);b(c.d,X-8.6,.25,z+9.4,1.6,.24,1);[.72,1.04,1.34].forEach(y=>b(c.w,X-8.6,y,z+8.93,1.3,.06,.05));b(c.w,X-8.6,1.56,z+9.4,1.6,.08,1)});
  /* dinding buritan (z0): ruang kendali dua tingkat dan layar besar */
- b(c.g,xt,h/2,z0-.1,W,h,.2);[[.2,4.6,c.m],[4.8,10,c.l],[20,24.4,c.l]].forEach(([a,q,w])=>ubin(hsBid('z',z0,x0+.4,x1-.4,a,q,1),w));
+ b(0x4b5763,xt,h/2,z0-.1,W,h,.2);[[.2,4.6,c.m],[4.8,10,c.l],[20,24.4,c.l]].forEach(([a,q,w])=>ubin(hsBid('z',z0,x0+.4,x1-.4,a,q,1),w));
  {const y=11;krTumpuk(R,krKotakP(-22,14,z0,z0+5.4,[0,0,2.4,2.4]),[[.8,y-1.2],[0,y,c.w],[0,y+1.4,c.w],[.4,y+1.6,c.k],[.4,y+4.6,c.k],[0,y+4.9,c.k],[0,y+6.6,c.w],[1.4,y+7.6,c.l]],{atap:c.d,alas:c.g});for(let i=0;i<10;i++){const x=-19.6+i*3.45;b([.62,.86,1],x,y+3.1,z0+5.06,2.9,2.4,.06,.75);if(!hm){b(c.k,x+.4,y+2.5,z0+5.12,.9,1.3,.05);R.ta(sphG(.32,10,8),c.k,[x+.4,y+3.45,z0+5.1],[0,0,0],[1,1,.3])}}b(c.o,-4,y+.7,z0+5.46,30,.22,.08,1);b(c.r,-4,y+5.8,z0+5.46,20,.5,.08);
   [-23.4,15.4].forEach((x,i)=>{for(let q=0;q<14;q++)b(c.d,x,.4+q*.78,z0+13-q*.62,2,.12,.72);[-1,1].forEach(s=>{b(c.e,x+s*1,6.6,z0+8.6,.07,.07,13.6,0,[.9,0,0]);b(c.w,x+s*1.05,5.5,z0+8.6,.12,.4,13.4,0,[.9,0,0])});b(c.d,x,y-.1,z0+2.4,2.4,.24,4.8)})}
  /* dinding haluan (z1): pintu geser raksasa bergambar lambang */
- b(c.g,xt,h/2,z1+.1,W,h,.2);{const x=-3,w=17,t=22;[-1,1].forEach(s=>{for(let j=0;j<5;j++)b(j%2?c.l:c.w,x+s*(w/2+.1),2.2+j*4.4,z1-.55,w-.1,4.2,.9);for(let j=0;j<4;j++)b(c.d,x+s*(3+j*4),t/2,z1-1.15,.7,t,.4);b(c.w,x+s*(w+1.4),t/2+.6,z1-.9,2.4,t+3,1.8);b(c.o,x+s*(w+1.4),t/2,z1-1.84,.5,t-3,.08,1);b([1,.35,.2],x+s*(w+1.4),t+2.6,z1-1.6,.8,.8,.8,1)});b(c.w,x,t+1.2,z1-.9,w*2+4,2.4,1.8);for(let j=0;j<28;j++)b(j%2?c.e:c.k,x-w+(j+.5)*w*2/28,t+.3,z1-1.84,w*2/28,.6,.06);b(c.k,x,t/2,z1-1.1,.24,t,.3);bahaya(x-w,z1-3,x+w,z1-3,.8);[[x0+1,x-w-3],[x+w+3,x1-1]].forEach(([a,q])=>[[.2,4.4,c.m],[4.6,11,c.l],[11.2,20,c.w]].forEach(([y,Y,f])=>ubin(hsBid('z',z1,a,q,y,Y,-1),f)))}
+ b(0x4b5763,xt,h/2,z1+.1,W,h,.2);{const x=-3,w=17,t=22;[-1,1].forEach(s=>{for(let j=0;j<5;j++)b(j%2?c.l:c.w,x+s*(w/2+.1),2.2+j*4.4,z1-.55,w-.1,4.2,.9);for(let j=0;j<4;j++)b(c.d,x+s*(3+j*4),t/2,z1-1.15,.7,t,.4);b(c.w,x+s*(w+1.4),t/2+.6,z1-.9,2.4,t+3,1.8);b(c.o,x+s*(w+1.4),t/2,z1-1.84,.5,t-3,.08,1);b([1,.35,.2],x+s*(w+1.4),t+2.6,z1-1.6,.8,.8,.8,1)});b(c.w,x,t+1.2,z1-.9,w*2+4,2.4,1.8);for(let j=0;j<28;j++)b(j%2?c.e:c.k,x-w+(j+.5)*w*2/28,t+.3,z1-1.84,w*2/28,.6,.06);b(c.k,x,t/2,z1-1.1,.24,t,.3);bahaya(x-w,z1-3,x+w,z1-3,.8);[[x0+1,x-w-3],[x+w+3,x1-1]].forEach(([a,q])=>[[.2,4.4,c.m],[4.6,11,c.l],[11.2,20,c.w]].forEach(([y,Y,f])=>ubin(hsBid('z',z1,a,q,y,Y,-1),f)))}
  /* meja jelajah: alas bertingkat dengan cincin cahaya; hologramnya terpisah */
  {const[x,z]=H.meja,n=hm?20:44;R.ta(cylG(4.6,5,.24,n),c.m,[x,.12,z]);R.ta(TRS(4.7,.06,6,n),c.f,[x,.25,z],[Math.PI/2,0,0],1,{g:1});R.ta(gget('hsmj'+n,()=>bubut(tajam([[1.2,0],[1.5,.1],[1.1,.5],[1.2,.75],[2.2,.98],[2.3,1.1],[2.1,1.16],[1.9,1.1],[0,1.1]]),n)),(X,Y)=>Y>1.12?c_(c.w):Y>.9?c_(c.l):c_(c.d),[x,.24,z]);R.ta(TRS(1.96,.05,6,n),c.o,[x,1.39,z],[Math.PI/2,0,0],1,{g:1});R.ta(cylG(1.86,1.86,.03,n),[.1,.32,.5],[x,1.36,z],[0,0,0],1,{g:.7});for(let i=0;i<6;i++){const a=i*1.047+.5;R.di([x,.24,z],[0,a,0],1,q=>{q.ta(pelat(.9,.1,.5,.04),c.k,[0,1.05,2.6],[.5,0,0]);q.ta(k(.74,.02,.34),i%2?c.f:[.5,1,.6],[0,1.11,2.62],[.5,0,0],1,{g:.9});q.ta(k(.12,.9,.12),c.d,[0,.55,2.55])})}}
  /* barang di sisi kota: rak suku cadang, tangki, tumpukan peti, gerobak rudal, troli */
@@ -96,7 +96,7 @@ function hsPapanG(){return gget('hsbpapan',()=>{const T={p:[],n:[],u:[],i:[]},H=
  q(-4,24.2,H.z0+1.4,26,2.8,0,[0,100,1200,230]);q(-4,5.9,H.z0+.7,20,9.3,0,[0,240,1200,800]);const[x,z,w,l]=H.lift;q(x,8.2,z-l-1,7.6,2.4,Math.PI,[1210,100,1620,230]);q(x+w+1.1,8.2,z,7.6,2.4,Math.PI/2,[1210,100,1620,230]);q(-28,9.4,H.z1-.62,9,2.9,Math.PI,[1630,100,2040,230]);q(23,9.4,H.z1-.62,9,2.9,Math.PI,[1630,100,2040,230]);q(-3,12,H.z1-1.4,19,12.8,Math.PI,[1210,240,2040,800]);
  [31.6+0,-1,100].forEach((m,i)=>{const[a,b]=H.buka[[1,0,2][i]];q(H.x0+1.4,H.ba+2.6,(a+b)/2,14,1.4,Math.PI/2,[1010,810,2040,910])});q(H.meja[0],3.9,H.z0+7,0.001,.001,0,[0,810,1000,910]);
  const g=krGeo(T.p,T.n,T.i);g.setAttribute('uv',new THREE.Float32BufferAttribute(T.u,2));return g})}
-const hsPapanM=kiSekali(()=>new THREE.MeshBasicMaterial({map:hsPapanT(),fog:false,side:THREE.DoubleSide}));
+const hsPapanM=kiSekali(()=>new THREE.MeshBasicMaterial({map:hsPapanT(),fog:false}));
 /* ---------- tirai energi: kisi segi enam tipis yang berdenyut ---------- */
 const hsTiraiM=kiSekali(()=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{t:KIU.t},vertexShader:'varying vec3 q;varying vec2 w;void main(){q=position;w=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:'uniform float t;varying vec3 q;varying vec2 w;void main(){vec2 p=q.zy*.55,r=vec2(1.,1.732),h=r*.5,a=mod(p,r)-h,b=mod(p-h,r)-h,g=dot(a,a)<dot(b,b)?a:b;g=abs(g);float d=max(dot(g,normalize(vec2(1.,1.732))),g.x),e=smoothstep(.44,.5,d);vec2 s=min(w,1.-w);float tp=1.-smoothstep(0.,.09,min(s.x,s.y));float l=.5+.5*sin(q.y*1.3-t*2.2+sin(q.z*.6+t)*.8);gl_FragColor=vec4(vec3(.25,.62,1.)*(e*.10*(.35+.65*l)+tp*.34+.022+.03*l*l),1.);}'});m.toneMapped=false;return m});
