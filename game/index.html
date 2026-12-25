@@ -25569,19 +25569,23 @@ const agBerdiri=()=>{const{AD,bd}=DIRI;if(AD)AD.m.position.y=0;bd.position.y=0;(
 function agPelana(G,d,mb){G.updateMatrixWorld(true);const b=G.children[0];pl.position.copy(b.localToWorld(AGN.v.set(...d)));b.getWorldQuaternion(AGN.q);AGN.e.setFromQuaternion(AGN.q,'YXZ');pl.rotation.order='YXZ';pl.rotation.set(AGN.e.x*.6,AGN.e.y,AGN.e.z*.85);agDuduk(mb,pl.rotation.z)}
 const agPegas=(o,k,x,w,z,dt)=>{const v=k+'v';o[v]=(o[v]||0)+((x-o[k])*w*w-(o[v]||0)*2*z*w)*dt;o[k]+=o[v]*dt};
 const agSudut=q=>Math.atan2(Math.sin(q),Math.cos(q));
-{const M=AGM_.balap,tk=M.tick,km=M.kamera,tp=M.tutup,ml=M.mulai;let g=null;const p=new THREE.Vector3(),a=new THREE.Vector3();
+{const M=AGM_.balap,tk=M.tick,km=M.kamera,tp=M.tutup,ml=M.mulai;let g=null;const p=new THREE.Vector3(),a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+ // dorongan menjauh dari menara di titik lintasan itu: + ke kanan, 0 = aman
+ const elak=(H,o,s,x,y,sela)=>{rkJalur(H,o.jalur,s,x,y,c);let u=0;for(const[X,Z,r,h]of AGN.menara){if(r<0||c.y>h+3)continue;const A=c.x-X,B_=c.z-Z,l=Math.hypot(A,B_),R_=r+sela;if(l>=R_)continue;const e=A*_vnb.x+B_*_vnb.z;u+=(Math.abs(e)<.6?(x>0?-1:1):Math.sign(e))*(1.05-l/R_)}return u};
  M.mulai=function(H,...x){ml.call(M,H,...x);g={r:0,x:0,y:null,yo:0,s:0,cx:0,cy:0,f:60,h:null,kr:0,kp:null,kh:0,tk:0}};
  M.tick=function(H,dt,t){tk.call(M,H,dt,t);const{S,o}=window.__rk,d=AGM.d;if(!g||!S.q||!d||dt<=0)return;const v=o.laju+(o.T-d.T)*.12;rkJalur(H,o.jalur,d.s,d.x,d.y,p);const h=Math.atan2(_vna.x,_vna.z),ln=Math.asin(argJ(_vna.y,-1,1)),bl=g.h===null?0:agSudut(h-g.h)/dt;g.h=h;
   // belok ke kanan: sayap kanan turun, hidung ikut menengok ke arah belok
   argKe(g,'bl',argJ(bl,-1.5,1.5),4,dt);if(g.bl!==g.bl)g.bl=0;agPegas(g,'r',argJ(d.vx*.052-(g.bl||0)*.75,-.85,.85),5.4,.72,dt);argKe(g,'x',argJ(-(ln*.8+Math.atan2(d.vy,v)*.95),-.62,.72),5,dt);argKe(g,'yo',-Math.atan2(d.vx,v)*.62,5,dt);
   S.q.rotation.order='YXZ';S.q.position.copy(p);S.q.rotation.set(g.x,h+g.yo,g.r);agPelana(S.q,[0,2.52,.5],argJ(.12+g.x*.35,0,.4));
-  // menara batu: naga mengelak halus supaya tidak menembus tebing
-  {const e=pl.position;for(const[x,z,r,h2]of AGN.menara){if(r<0||e.y>h2+3)continue;const X=e.x-x,Z=e.z-z,l=Math.hypot(X,Z),R_=r+5.5;if(l>R_)continue;const c=Math.cos(h),q=Math.sin(h),sisi=-(X*c-Z*q);d.vx+=(sisi<0?-1:1)*(1-l/R_)*150*dt}}
+  // menara batu: naga melihat ke depan dan mengelak halus, cincin dan Kilap juga digeser supaya tidak di dalam batu
+  {let u=0;for(const F of[0,12,24,36])u+=elak(H,o,d.s+F,d.x,d.y,5)*(1-F/55);d.vx+=argJ(u,-1.2,1.2)*95*dt;
+   for(const n of S.n){if(!n.on)n.ck=0;else if(!n.ck){n.ck=1;for(let i=0;i<14;i++){const e=elak(H,o,n.s,n.x,n.y,2.5);if(!e)break;n.x+=Math.sign(e)*1.3}rkJalur(H,o.jalur,n.s,n.x,n.y,n.g.position)}}
+   rkJalur(H,o.jalur,d.s+36,0,0,a);b.copy(_vnb);const kx=a.subVectors(S.k.position,a).dot(b);let e=0;for(const F of[0,12,24])e+=elak(H,o,d.s+36+F,kx+(g.ko||0),S.k.position.y-o.jalur(d.s+36)[1],4);argKe(g,'ko',argJ((g.ko||0)*.6+e*9,-12,12),3,dt);S.k.position.addScaledVector(b,g.ko)}
   // Kilap di depan: hadap dan miringnya dari arah terbangnya sendiri
   {const k=S.k,e=k.position;if(g.kp){a.subVectors(e,g.kp);const l=a.length();if(l>.001&&l<20){const q=Math.atan2(a.x,a.z);if(g.kq===undefined)g.kq=q;const s=agSudut(q-g.kq)*(1-Math.exp(-dt*7));g.kq+=s;argKe(g,'kr',argJ(-s/dt*.8,-.8,.8),3,dt)}}g.kp=(g.kp||new THREE.Vector3()).copy(e);k.rotation.order='YXZ';k.rotation.set(0,g.kq===undefined?h:g.kq,g.kr)}};
- M.kamera=function(H,dt,t){km.call(M,H,dt,t);const{S,o}=window.__rk,d=AGM.d;if(!g||!d||!S.q)return;const h_=Math.min(dt,.05);argKe(g,'cx',d.x*.94,5.2,h_);argKe(g,'cy',d.y*.94,5.2,h_);argKe(g,'tk',argS(.05,.5,g.x),2.2,h_);const b=o.kam;
+ M.kamera=function(H,dt,t){km.call(M,H,dt,t);const{S,o}=window.__rk,d=AGM.d;if(!g||!d||!S.q)return;const h_=Math.min(dt,.05);argKe(g,'cx',d.x*.94,5.2,h_);argKe(g,'cy',d.y*.94,5.2,h_);argKe(g,'tk',argS(.05,.5,g.x),2.2,h_);const km_=o.kam;
   // menukik: kamera sedikit tertinggal dan pandangan melebar; menanjak: mendekat
-  rkJalur(H,o.jalur,d.s,g.cx,g.cy,p);cam.position.copy(p).addScaledVector(_vna,-(b[0]-1.2+2.6*g.tk));cam.position.y+=b[1]-.5+1.3*g.tk+.16*S.q.children[0].position.y;for(const[x,z,r,h2]of AGN.menara){if(r<0||cam.position.y>h2+2)continue;const X=cam.position.x-x,Z=cam.position.z-z,l=Math.hypot(X,Z)||1,R_=r*1.1+2.2;if(l<R_){cam.position.x+=X/l*(R_-l);cam.position.z+=Z/l*(R_-l)}}rkJalur(H,o.jalur,d.s+17,g.cx*.4+d.x*.6,g.cy*.4+d.y*.6,a);cam.lookAt(a);cam.rotateZ(-g.r*.24);
+  rkJalur(H,o.jalur,d.s,g.cx,g.cy,p);cam.position.copy(p).addScaledVector(_vna,-(km_[0]-1.2+2.6*g.tk));cam.position.y+=km_[1]-.5+1.3*g.tk+.16*S.q.children[0].position.y;for(const[x,z,r,h2]of AGN.menara){if(r<0||cam.position.y>h2+2)continue;const X=cam.position.x-x,Z=cam.position.z-z,l=Math.hypot(X,Z)||1,R_=r*1.1+2.2;if(l<R_){cam.position.x+=X/l*(R_-l);cam.position.z+=Z/l*(R_-l)}}rkJalur(H,o.jalur,d.s+17,g.cx*.4+d.x*.6,g.cy*.4+d.y*.6,a);cam.lookAt(a);cam.rotateZ(-g.r*.24);
   argKe(g,'f',60+9*g.tk+3*argS(0,o.T,o.T-d.T)-3*argS(.1,.5,-g.x),2.4,h_);if(Math.abs(cam.fov-g.f)>.05){cam.fov=g.f;cam.updateProjectionMatrix()}};
  M.tutup=function(H){tp.call(M,H);agBerdiri();pl.rotation.set(0,pl.rotation.y,0);cam.fov=60;cam.updateProjectionMatrix()}}
 {const M=AGM_.selancar,tk=M.tick,km=M.kamera,tp=M.tutup,ml=M.mulai;let g=null;
