@@ -269,6 +269,7 @@ Mengikuti pola warga utama di tiap rumah (anak, pemimpin, pemandu kegiatan, warg
 ### Pulau Awang: pulau batu yang melayang
 
 - **Tiga pulau raksasa berdesa** (jari-jari 46 sampai 58 m): **Desa Awang** Suku Pawana, rumah rotan berkaki, jalan papan, api unggun, tiang bendera, warga, dan Sembrani yang hinggap. Satu pulau melayang tepat di atas **Kampung Ranu**, jadi Suku Pawana tinggal di atas pulau dan Suku Ranu di pantai di bawahnya. Tangga tali dan keranjang angkut menjulur dari dua desa sampai ke pantai.
+- Atap rumah rotan dan rumah panggung dari ijuk berlapis dengan tepi bergerigi dan rumbai. Desa diisi jemuran kain, tungku batu, keranjang anyaman, dan kayu bakar.
 - **Desa Awang bisa dinaiki**: dua desa punya tangga tali dari pantai (Kampung Ranu dan Sarang Pawana). Tekan NAIK di kaki tangga untuk naik, berjalan di atas pulau (lantai khusus lewat `groundAt`, hanya aktif bila pemain sudah di atas), sapa warga desa, lalu TURUN lagi. Kalau berjalan melewati tepi pulau, pemain jatuh ke laguna. Pulau berdesa tidak naik turun supaya lantainya diam.
 - Tujuh pulau lain yang lebih kecil melayang 78 sampai 150 m di atas laguna. Bentuknya lancip ke bawah, dengan rumput, pohon, kelapa, akar dan sulur yang menggantung, dan kadang menara kecil di atasnya. Pulau-pulau itu naik turun pelan.
 - Delapan di antaranya punya **air terjun** yang jatuh dari tepi lalu memudar menjadi kabut sebelum sampai ke laut.
