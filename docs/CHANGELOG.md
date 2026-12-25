@@ -1,5 +1,17 @@
 # Riwayat versi
 
+## v2.85.0 (25 Desember 2026)
+
+- Tiap robot di kapal induk sekarang punya senjata, jurus, kelebihan, dan efek sendiri. Tombolnya juga memakai nama jurus robot itu:
+  - ORION RAVEN X (penembak tepat): sinar sapuan yang bisa digerakkan, Bilah Gagak yang memburu musuh lalu kembali, dan gelembung energi.
+  - VANGUARD X9 (penghancur area): bola plasma yang meledak, pusaran yang menarik musuh ke tengah, hujan tombak cahaya, dan perisai yang memantulkan tembakan. Zirahnya paling tebal.
+  - RAJAWALI X3 (pemburu tercepat): senapan rentet dengan selongsong yang berjatuhan, satu tembakan runduk yang menembus, kawanan rudal berpilin, dan Bayangan yang membuat tembakan musuh meleset.
+  - SATRIA S4 (penggempur berat): tembakan tiga ketukan, bazoka dengan semburan balik, roket pundak, dan perisai baja. Benteng Samudra memakai dua meriam bergantian, meriam mega, dan 16 rudal.
+- Tembakan keluar tepat dari moncong. Robot mengangkat lengan dulu, larasnya menunjuk ke sasaran, dan senapannya tersentak. Meriam Benteng ikut membidik, dan hidung pesawat mengarah ke sasaran.
+- VANGUARD dan pesawat inti SATRIA mendapat laras di badannya, karena sebelumnya tembakannya keluar dari udara kosong.
+- Robot bisa bergeser ke samping sambil tetap menghadap sasaran, tanpa kamera ikut berputar.
+- Skuadron yang menjaga kapal memakai jurus khasnya masing-masing.
+
 ## v2.84.0 (25 Desember 2026)
 
 - Awal permainan lebih mudah. Pemain baru mulai di Kota Petualang, sekitar 13 m dari Kapten Raka (sebelumnya 272 m). Hanya ada satu jendela pembuka yang pendek, dan percakapan Kapten Raka diringkas.
