@@ -195,8 +195,8 @@ function ebGambar(f){const G=KI.G;if(!G){f.call(R,EBS,EBK);return}const s=ebSimp
  try{const S=EB.sek;G.position.copy(EB.p);G.quaternion.copy(EB.qv);G.visible=true;sem.forEach(([m])=>m.visible=false);if(KIV.api)KIV.api.material.uniforms.o.value=EB.mesin;
   KIU.sH.value.setHex(S?S.W.ph??0x1b2236:0x1b2236);KIU.sZ.value.setHex(0x050a18);KIU.sL.value.setHex(S?S.W.pl??0x0b0d18:0x0b0d18);if(S)KIU.sun.value.copy(S.L);KIU.sC.value.setHex(S?S.W.sc:0xfff1d6);KIU.si.value=.25;
   for(let i=0;i<4;i++){const l=EB.lampu[i];if(l){const k=1-l.t/l.T;KIU.L.value[i].set(l.x,l.y,l.z,l.r);KIU.C.value[i].set(l.c.r*k*2.2,l.c.g*k*2.2,l.c.b*k*2.2)}else KIU.L.value[i].set(0,-1e7,0,1)}
-  ebTurretGambar();EBS.add(G);R.autoClear=true;f.call(R,EBS,EBK);ebPendar(f)}
- finally{par?par.add(G):scene.add(G);G.position.copy(s.p);G.quaternion.copy(s.q);G.visible=vis;sem.forEach(([m,v])=>m.visible=v);if(KIV.api)KIV.api.material.uniforms.o.value=api;
+  ebTurretGambar();EBS.add(G);window.__awGambar&&__awGambar(G,1);R.autoClear=true;f.call(R,EBS,EBK);ebPendar(f)}
+ finally{window.__awGambar&&__awGambar(G,0);par?par.add(G):scene.add(G);G.position.copy(s.p);G.quaternion.copy(s.q);G.visible=vis;sem.forEach(([m,v])=>m.visible=v);if(KIV.api)KIV.api.material.uniforms.o.value=api;
   for(let i=0;i<4;i++){KIU.L.value[i].copy(s.L[i]);KIU.C.value[i].copy(s.C[i])}KIU.sH.value.copy(s.sH);KIU.sZ.value.copy(s.sZ);KIU.sL.value.copy(s.sL);KIU.sun.value.copy(s.sun);KIU.sC.value.copy(s.sC);KIU.si.value=si;R.autoClear=ac}}
 // pendar layar (hanya mode Tinggi), sama dengan pendar dunia di zefek
 function ebPendar(f){if(GFX.g!==1||GFX.r||!PND.ok)return;const ac=R.autoClear;try{R.getDrawingBufferSize(_pnS);if(PND.w!==_pnS.x||PND.h!==_pnS.y)pendarSiap(_pnS.x,_pnS.y);R.copyFramebufferToTexture(_pn0.set(0,0),PND.x);const g=(m,x,px,py,t)=>{PND.q.material=m;m.uniforms.x.value=x;m.uniforms.p.value.set(px,py);R.setRenderTarget(t);f.call(R,PND.s,PND.k)},A=PND.a,B_=PND.b,C=PND.c,D=PND.d;
