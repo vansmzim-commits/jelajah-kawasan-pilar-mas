@@ -18,17 +18,28 @@ const agRuas=(u,w)=>{let d=1e9;AGJ.forEach(([a,b])=>{const A=AGI[a],B=AGI[b];d=M
 const agTepi=(u,w)=>{let d=1e9;AGI.forEach(([a,b,r])=>d=Math.min(d,Math.hypot(u-a,w-b)-r));return d};
 
 /* ---------- bentuk ---------- */
+// bahan atap ijuk dan rumbia: helai serat tegak bertumpuk, dengan bayangan tiap lapis
+tataM.agijuk=_rkm(rkUl(256,256,(g,w,h)=>{const r=ACAK(93);g.fillStyle='#b09a6a';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const x=r()*w,y=r()*h,l=12+r()*34,v=r(),c=v<.4?'#7a6440':v<.75?'#c8b07a':'#e0caa0';g.strokeStyle=c;g.globalAlpha=.55+r()*.4;g.lineWidth=.8+r()*1.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+(r()-.5)*4,y+l);g.stroke()}
+ g.globalAlpha=1;for(let k=0;k<4;k++){const y=k*64,q=g.createLinearGradient(0,y,0,y+64);q.addColorStop(0,'rgba(40,28,12,.55)');q.addColorStop(.25,'rgba(40,28,12,0)');q.addColorStop(1,'rgba(40,28,12,0)');g.fillStyle=q;g.fillRect(0,y,w,64)}}),{specular:0x0a0806,shininess:3});
+// isi desa: jemuran kain, tungku batu dengan api, keranjang anyaman, tumpukan kayu bakar
+function agIsiDesa(K,x,z,a,j){const S=Math.sin(a),C_=Math.cos(a),D=(u,h,w)=>[x+u*C_+w*S,h,z-u*S+w*C_];
+ [-1,1].forEach(e=>{const p=D(e*1.6,0,0);arnTab(K,'rklogam',0x6a4a2a,[[p[0],0,p[2],.06],[p[0],1.9,p[2],.05]],3,5)});{const A=D(-1.6,1.85,0),B=D(1.6,1.85,0);arnTab(K,'rklogam',0x8a7a5a,[[A[0],1.85,A[2],.012],[(A[0]+B[0])/2,1.75,(A[2]+B[2])/2,.012],[B[0],1.85,B[2],.012]],8,4)}
+ for(let i=0;i<3;i++){const p=D(-1+i,1.35,0);K.geo('rkkain',_kbs,[0x7a2e2a,0x2f5a5e,0xe0a526,0x5a3a6a][(i+j)%4],p[0],p[1],p[2],.75,.85,.03,0,a,0)}
+ const t=D(0,0,2.6);for(let i=0;i<8;i++){const b=i/8*Math.PI*2;K.geo('rkbatu',batuG(i%5).toNonIndexed(),0x6a625a,t[0]+Math.sin(b)*.55,.18,t[2]+Math.cos(b)*.55,.26,.2,.24,0,b,0)}
+ arnPutar(K,'rklogam',t[0],.25,t[2],[[.0,0],[.3,.05],[.36,.3],[.3,.42],[.26,.45]],{c:0x2a2420,c1:0x4a3a30,n:14,m:4,rata:1});K.geo('sinar',vnTs,0xff7a2a,t[0],.2,t[2],.32,.14,.32);K.geo('sinar',vnTs,0xffc060,t[0],.12,t[2],.2,.08,.2);
+ for(let i=0;i<3;i++){const p=D(2+i*.55,0,1.8+(i%2)*.5);arnPutar(K,'agijuk',p[0],0,p[2],[[.18,0],[.24,.1],[.27,.32],[.29,.38],[.0,.38]],{c:0xb08a50,c1:0xd0aa70,n:14,m:4,ur:2,vs:1,rata:1});if(i===1)for(let k=0;k<4;k++)K.geo('sinar',vnTs,[0xc8302a,0xf0c040][k%2],p[0]+(k-1.5)*.08,.4,p[2],.07,.07,.07)}
+ for(let i=0;i<6;i++){const p=D(-2.6,.12+Math.floor(i/3)*.18,1.6+(i%3)*.2+(i>2?.1:0));K.geo('rklogam',_kbs,0x6a4a2a,p[0],p[1],p[2],1.1,.16,.16,0,a+Math.PI/2,0)}}
 // menara batu kapur dari air: kaki terkikis ombak, badan menggelembung, puncak berhutan
-function agMenara(K,x,z,s,j,X){const h=(26+18*Math.sin(j*2.7+1))*s,r=(5+2*Math.sin(j*1.3))*s,c=[0xd8ccb4,0xc8bca4,0xe0d4bc][j%3];
- arnPutar(K,'rkbatu',x,-3,z,[[r*.72,0],[r*.66,2*s],[r*.86,4*s],[r,h*.3],[r*1.04,h*.55],[r*.94,h*.78],[r*1.06,h*.9],[r*.9,h*.97],[r*.4,h],[0,h+.3]],{c:gelap(c,.62),c1:c,fl:.07,nf:5,n:16,m:22,ur:3,vs:8,rata:1});
- for(let i=0;i<7;i++){const a=i*2.4+j,d=r*(.3+.45*(i%3)/2);daunA(K,x+Math.sin(a)*d,h-2.6+.6*Math.sin(i+j),z+Math.cos(a)*d,(2.4+1.1*Math.sin(i*1.7))*s,[0x3f8a3a,0x5aa044,0x2f7a4a][i%3])}
- for(let i=0;i<4;i++){const a=i*1.6+j*.7;K.geo('daun',DAUNK,0x4a9a44,x+Math.sin(a)*r*.98,h*(.4+.12*i),z+Math.cos(a)*r*.98,1.2*s,2.6*s,1.2*s)}}
+function agMenara(K,x,z,s,j,X,lite){const h=(26+18*Math.sin(j*2.7+1))*s,r=(5+2*Math.sin(j*1.3))*s,c=[0xd8ccb4,0xc8bca4,0xe0d4bc][j%3];
+ arnPutar(K,'rkbatu',x,-3,z,[[r*.72,0],[r*.66,2*s],[r*.86,4*s],[r,h*.3],[r*1.04,h*.55],[r*.94,h*.78],[r*1.06,h*.9],[r*.9,h*.97],[r*.4,h],[0,h+.3]],{c:gelap(c,.62),c1:c,fl:.07,nf:5,n:lite?10:16,m:lite?12:22,ur:3,vs:8,rata:1});
+ for(let i=0;i<(lite?3:7);i++){const a=i*2.4+j,d=r*(.3+.45*(i%3)/2);daunA(K,x+Math.sin(a)*d,h-2.6+.6*Math.sin(i+j),z+Math.cos(a)*d,(2.4+1.1*Math.sin(i*1.7))*s,[0x3f8a3a,0x5aa044,0x2f7a4a][i%3])}
+ for(let i=0;i<(lite?2:4);i++){const a=i*1.6+j*.7;K.geo('daun',DAUNK,0x4a9a44,x+Math.sin(a)*r*.98,h*(.4+.12*i),z+Math.cos(a)*r*.98,1.2*s,2.6*s,1.2*s)}}
 // rumah rotan Pawana: bundar, atap kerucut ijuk, panggung kayu berkaki tinggi dan tangga
 function agRotan(K,X,o,x,z,s,j,ar,ting=3.2){const r=2.6*s,y=ting*s,cc=[0xc8a060,0xb89050,0xd0a868][j%3],S=Math.sin(ar),C_=Math.cos(ar);
  for(let i=0;i<6;i++){const a=i/6*Math.PI*2;arnTab(K,'rklogam',0x6a4a2a,[[x+Math.sin(a)*r*.8,0,z+Math.cos(a)*r*.8,.16*s],[x+Math.sin(a)*r*.8,y,z+Math.cos(a)*r*.8,.14*s]],4,6)}
  arnPutar(K,'rkhalus',x,y,z,[[r*1.15,0],[r*1.15,.25*s],[0,.3*s]],{c:0x8a6a3a,c1:0x9a7a4a,n:20,m:3,rata:1});
  arnPutar(K,'rkkain',x,y+.3*s,z,[[r,0],[r*1.02,1.4*s],[r*.98,2.4*s]],{c:cc,c1:terang(cc,.2),n:22,m:6,ur:4,vs:2,rata:1});
- arnPutar(K,'rkhalus',x,y+2.6*s,z,[[r*1.45,0],[r*1.1,.8*s],[r*.5,2.1*s],[.1,3.2*s],[0,3.4*s]],{c:0x4a3a28,c1:0x7a5a38,fl:.06,nf:24,n:26,m:8,rata:1});
+ [[1.5,0,1.15,1.1],[1.18,.85,.82,1.0],[.86,1.75,.42,.9]].forEach(([a,h,b,k],i)=>arnPutar(K,'agijuk',x,y+(2.55+h)*s,z,[[r*a,-.18*s],[r*a*.98,.05*s],[r*(a*.6+b*.4),.5*s],[r*b,(1.2-i*.1)*s]],{c:gelap(0x8a7044,.7+.1*i),c1:0xc8a870,fl:.05,nf:23+i*4,pl:2,n:26,m:4,ur:6,vs:2.2,rata:1}));arnPutar(K,'agijuk',x,y+4.2*s,z,[[r*.45,0],[r*.3,.6*s],[.08,1.25*s],[0,1.35*s]],{c:0x8a7044,c1:0xb89a60,fl:.04,nf:30,n:30,m:5,ur:3,vs:1.5,rata:1});tor(K,'rklogam',0x5a3a20,x,y+4.25*s,z,r*.44,.06*s);
  tor(K,'rklogam',0xe0a526,x,y+2.62*s,z,r*1.42,.07*s);
  const p=[x+S*r*1.05,y+1.1*s,z+C_*r*1.05];K.geo('sinar',_kbs,0x2a1a10,p[0],p[1],p[2],1*s,1.7*s,.08,0,ar,0);X.lampu(K,o,x+S*(r+.9),y+2*s,z+C_*(r+.9),0xffb050,.18,4.5);
  for(let i=0;i<7;i++){const f=i/6;K.geo('rklogam',_kbs,0x7a5a34,x+S*(r+1+f*2.6*s),y*(1-f),z+C_*(r+1+f*2.6*s),1.1*s,.08,.3,0,ar,0)}
@@ -39,7 +50,11 @@ function agPanggung(K,X,o,x,z,s,j,ar){const L=5.2*s,W=3.8*s,y=1.6*s,S=Math.sin(a
  K.geo('rklogam',_kbs,0x8a6a44,x,y,z,L*1.12,.2*s,W*1.25,0,ar,0);
  [[0,W/2,L,0],[0,-W/2,L,0]].forEach(([a,b,l])=>{const p=D(a,y+1.2*s,b);K.geo('rkkain',_kbs,dc,p[0],p[1],p[2],l,2.2*s,.12,0,ar,0)});[-1,1].forEach(e=>{const p=D(e*L/2,y+1.2*s,0);K.geo('rkkain',_kbs,dc,p[0],p[1],p[2],.12,2.2*s,W,0,ar,0)});
  const t=y+2.3*s,R1=D(-L*.62,t,-W*.72),R2=D(L*.62,t,-W*.72),R3=D(L*.62,t+2*s,0),R4=D(-L*.62,t+2*s,0),R5=D(L*.62,t,W*.72),R6=D(-L*.62,t,W*.72);
- [[R1,R2,R3,R4],[R6,R4,R3,R5]].forEach((q,i)=>{K.muka('rkhalus',q,i?0x9a7a48:0x8a7040);K.muka('rkhalus',[...q].reverse(),0x6a5430)});
+ [[R1,R2,R3,R4],[R6,R4,R3,R5]].forEach((q,i)=>{K.muka('rkhalus',q,0x5a4428);K.muka('rkhalus',[...q].reverse(),0x4a3420)});
+ // lima lapis rumbia di tiap sisi, tiap lapis menutupi lapis di bawahnya, lalu rumbai serat di tepi atap
+ const sd=Math.atan2(2*s,W*.72),Ls=Math.hypot(2*s,W*.72);[-1,1].forEach(e=>{for(let k=0;k<5;k++){const f=(k+.5)/5,h=t+2*s*f+.08,d=-e*W*.72*(1-f),p=D(0,h,d);K.geo('agijuk',_kbs,[0xa08a58,0x907a4c,0xb09a68][(k+j)%3],p[0],p[1],p[2],L*1.26,.12,Ls/5*1.3,-e*sd,ar,0)}
+  for(let k=0;k<Math.round(L*1.2/.35);k++){const u=-L*.62+k*.35+.17,p=D(u,t-.16-(k%3)*.05,-e*W*.74);K.geo('agijuk',_kbs,0x8a7448,p[0],p[1],p[2],.16,.34+(k%3)*.08,.05,-e*sd*.4,ar,0)}});
+ {const p=D(0,t+2*s+.12,0);K.geo('agijuk',_kbs,0x6a5434,p[0],p[1],p[2],L*1.3,.22,.5,0,ar,0)}
  [-1,1].forEach(e=>{const a=D(e*L/2,y+2.3*s,-W/2),b=D(e*L/2,y+2.3*s,W/2),c=D(e*L/2,t+2*s-.1,0);K.muka('rkkain',[a,b,c],terang(dc,.1));K.muka('rkkain',[b,a,c],terang(dc,.1))});
  const p=D(0,y+1,W/2+.07);K.geo('sinar',_kbs,0x2a1a10,p[0],p[1],p[2],1.1*s,1.8*s,.06,0,ar,0);X.lampu(K,o,...D(L*.4,y+2,W/2+.4),0xffc070,.16,4);
  // kain tenun dijemur dan jala
@@ -160,11 +175,11 @@ const ARGA=wlDaftar({slot:12,id:'arga',nm:'Teluk Seribu Menara',ket:'laguna penu
  langkah:[{n:'Sapa Layang di Panggung Tiba',di:'layang'},{n:'Petik enam buah ara untuk Kilap',hud:H=>`Buah ara ${wlSudah(H,1)}/6`,at:H=>wlDekat(H,1)},{n:'Temui Ratu Kemuning di Sarang Pawana',di:'kemuning'},{n:'Balap di Gerbang Angin bersama Paman Garang',di:'garang'},{n:'Temui Selam di Kampung Ranu',di:'selam'},{n:'Selancar Bahari bersama Ki Sangga Riak',di:'sangga'},{n:'Padamkan lima bara di Lembah Jelaga',hud:H=>`Bara padam ${wlSudah(H,6)}/5`,at:H=>wlDekat(H,6)},{n:'Dengar rahasia Mbah Gending di air terjun',di:'gending'},{n:'Satukan dua suku: bujuk Ratu, lalu Ki Sangga',di:'sangga'}],
  main:AGM_,
  hias:[
-  {n:46,r:.6,s:[.8,1.25],buat:(K,x,z,s,j)=>agKelapa(K,x,z,s,j),di:(u,w)=>w>-140},
-  {n:70,r:.8,s:[.6,1.3],buat:(K,x,z,s,j)=>{daunA(K,x,.6*s,z,1*s,[0x3f8a3a,0x5aa044,0x6aa848][j%3]);if(j%3===0)K.geo('sinar',vnTs,[0xff7a9a,0xffd070,0xffffff][j%3],x+.4,1.2*s,z,.14,.14,.14)},di:(u,w)=>w>-140},
+  {n:32,r:.6,s:[.8,1.25],buat:(K,x,z,s,j)=>agKelapa(K,x,z,s,j),di:(u,w)=>w>-140},
+  {n:50,r:.8,s:[.6,1.3],buat:(K,x,z,s,j)=>{daunA(K,x,.6*s,z,1*s,[0x3f8a3a,0x5aa044,0x6aa848][j%3]);if(j%3===0)K.geo('sinar',vnTs,[0xff7a9a,0xffd070,0xffffff][j%3],x+.4,1.2*s,z,.14,.14,.14)},di:(u,w)=>w>-140},
   {n:30,r:1.4,s:[.6,1.4],buat:(K,x,z,s,j)=>K.geo('rkbatu',batuG(j%5).toNonIndexed(),[0xd8ccb4,0xb8ac94][j%2],x,.3*s,z,1.3*s,.8*s,1.1*s,0,j,0)},
   {n:28,r:.6,s:[.8,1.3],buat:(K,x,z,s,j)=>{arnTab(K,'rklogam',0x1e1a18,[[x,0,z,.25*s],[x+.2,3*s,z,.16*s],[x+.4,5*s,z+.2,.05*s]],6,5);if(j%2)arnTab(K,'rklogam',0x1e1a18,[[x+.2,2.6*s,z,.08*s],[x+1.2*s,3.4*s,z+.3,.03*s]],4,4)},di:(u,w)=>w<-150},
-  {n:44,r:0,s:[.7,1.5],luar:90,buat:(K,x,z,s,j)=>agMenara(K,x,z,s,j),di:(u,w)=>agRuas(u,w)>16&&agTepi(u,w)>10}],
+  {n:36,r:0,s:[.7,1.5],luar:90,buat:(K,x,z,s,j)=>agMenara(K,x,z,s,j),di:(u,w)=>agRuas(u,w)>16&&agTepi(u,w)>10}],
  peta:{bg:'#1a6a78',tanah:'#e0d4b0',tepi:'#ffffff',jembatan:'#c8a070',distrik:['#ffd070','#ffffff','#2ec4b6','#7ad8d0','#5ab8e0','#bfefff','#e0a526','#c8452b','#f0e0a0','#3a3438'],cari:'#ff6080'},
  pulauRupa(K,H,o,r,i){const pasir=i===9?0x5a5048:0xe8dcb8,rumput=i===9?0x3a3430:[0x6aa848,0x7ab050,0x5a9a44][i%3];
   arnPutar(K,'rkbatu',0,-3.4,0,[[r+5,0],[r+3.2,1.6],[r+1.2,2.9],[r+.2,3.38],[r,3.4]],{c:i===9?0x3a3430:0xc8b890,c1:pasir,n:56,m:10,rata:1});
@@ -186,7 +201,7 @@ const AGB={
   for(let i=0;i<10;i++){const a=i/10*Math.PI*2;algBongkah(K,Math.sin(a)*12,.18,Math.cos(a)*12,.9,.5,.8,i)}},
  kampung(K,H,o,X){// rumah panggung di tepi pulau menghadap laguna, dermaga, kolam naga
   [[22,24,-2.3],[-28,12,1.2],[-20,-22,2.4],[28,-14,-1.6],[4,32,-3.1],[-34,-8,1.6],[32,8,-1.9]].forEach(([x,z,ar],j)=>agPanggung(K,X,o,x,z,1.05,j,ar));
-  for(let i=0;i<10;i++)K.geo('rklogam',_kbs,[0xa8784a,0x986840][i%2],2+i*1.1,.15,-38,1,.15,4.2,0,0,0);arnTab(K,'rklogam',0x5a3a22,[[2,-2,-40,.12],[2,.4,-40,.1]],3,5);agPerahu(K,14,-41,1.57,1);agPerahu(K,-8,-42,1.4,2);
+  for(let i=0;i<10;i++)K.geo('rklogam',_kbs,[0xa8784a,0x986840][i%2],2+i*1.1,.15,-38,1,.15,4.2,0,0,0);arnTab(K,'rklogam',0x5a3a22,[[2,-2,-40,.12],[2,.4,-40,.1]],3,5);agPerahu(K,14,-41,1.57,1);agPerahu(K,-8,-42,1.4,2);[[10,18,-.6],[-14,-2,1.1],[14,-6,2.2]].forEach(([x,z,a],j)=>agIsiDesa(K,x,z,a,j));
   rkPagar(K,H,o,6,16,a=>true,0x8a6a3a,0x6a4a2a,null,.9)},
  lamun(K,H,o,X){// kolam dangkal berpagar bambu, lamun, papan
   algLamun(K,H,o);rkPagar(K,H,o,8.5,24,a=>Math.abs(a-Math.PI)>.4,0x9a8a5a,0x7a6a4a,null,1);
@@ -199,7 +214,7 @@ const AGB={
   K.geo('rkkristal',_kbs,0xd8f8ff,0,24,-1,4,48,.6);X.lampu(K,o,0,1,0,0xbff4ff,0,7);for(let i=0;i<6;i++)K.geo('sinar',vnTs,0xffffff,Math.sin(i*1.9)*3,.5,1+Math.cos(i*1.9)*2,1.2,.4,1);
   K.geo('rkbatu',batuG(4).toNonIndexed(),0xb8ac94,-6,.8,10,1.6,1,1.4)},
  sarang(K,H,o,X){// rumah rotan di kaki menara, panggung lepas landas
-  agMenara(K,-14,-16,1.1,3,X);X.halang(o[0]-14,o[1]-16,7.5);agMenara(K,18,-12,.9,5,X);X.halang(o[0]+18,o[1]-12,6);
+  agMenara(K,-14,-16,1.1,3,X);X.halang(o[0]-14,o[1]-16,7.5);[[-8,8,.4],[10,-4,-1]].forEach(([x,z,a],j)=>agIsiDesa(K,x,z,a,j+1));agMenara(K,18,-12,.9,5,X);X.halang(o[0]+18,o[1]-12,6);
   [[-22,6,.9,1.2],[20,10,1,-1.4],[0,18,1.05,3.1],[-6,-24,.85,0],[24,-28,.8,-.6]].forEach(([x,z,s,ar],j)=>agRotan(K,X,o,x,z,s,j,ar,3+j*.4));
   arnPutar(K,'rklogam',6,0,-2,[[5,0],[5,2.6],[4.6,2.8],[0,2.8]],{c:0x8a6a44,c1:0xa8845a,n:28,m:3,rata:1});K.bulat(6,-2,5);for(let i=0;i<6;i++){const f=i/5;K.geo('rklogam',_kbs,0x7a5a34,6,2.8*(1-f),3+f*4,1.6,.1,.6)}
   papanB(K,'SARANG PAWANA','Rumah Suku Pawana',4.8,1.2,-4,2,24,0,'#5a1e2a','#fff8e0','#ffd070')},
@@ -213,7 +228,7 @@ const AGB={
   papanB(K,'LEMBAH JELAGA','Jangan bakar hutan',4.6,1.2,0,2,24,Math.PI,'#2a2420','#fff8e0','#ff7a2a')}};
 
 /* ---------- laut, menara, naga, kabut ---------- */
-function agLaut(H){const n=GFX.r||HEMAT?90:125,L=900,P=[],C=[],I=[];for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const u=(i/n-.5)*L,w=(j/n-.5)*L,d=agTepi(u,w),k=halus(0,26,d),k2=halus(26,140,d);P.push(u,-.55,w);C.push(...campur(campur([.42,.82,.8],[.14,.6,.66],k),[.06,.34,.46],k2))}
+function agLaut(H){const n=GFX.r||HEMAT?80:100,L=900,P=[],C=[],I=[];for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const u=(i/n-.5)*L,w=(j/n-.5)*L,d=agTepi(u,w),k=halus(0,26,d),k2=halus(26,140,d);P.push(u,-.55,w);C.push(...campur(campur([.42,.82,.8],[.14,.6,.66],k),[.06,.34,.46],k2))}
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;I.push(a,a+n+1,a+1,a+1,a+n+1,a+n+2)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();
  const m=new THREE.MeshPhongMaterial({vertexColors:true,shininess:140,specular:0xffffff,emissive:0x062a30});m.onBeforeCompile=s=>{s.uniforms.uT=H.agT={value:0};s.vertexShader='uniform float uT;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 wpA=modelMatrix*vec4(position,1.);transformed.y+=.12*sin(wpA.x*.18+uT*1.3)+.1*sin(wpA.z*.23-uT*1.1);');
   s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(normal+vec3(.08*sin(vViewPosition.x*1.7),0.,.08*cos(vViewPosition.z*1.9)));')};
@@ -233,10 +248,11 @@ function agAwang(r,j,terjun,desa){const G=new THREE.Group(),K=susunA(0,0),h=r*(d
   const X2={halang:()=>{},acak:Math.random,lampu:(K,o,x,y,z,c,s_=.2)=>K.geo('sinar',vnTs,c,x,y,z,s_,s_,s_)},n=desa;
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2+j,d=r*(.32+.18*(i%2));agRotan(K,X2,[0,0],Math.sin(a)*d,Math.cos(a)*d,1.6,i+j,a+Math.PI,1.4)}
   for(let i=0;i<n;i++){const a=i/n*Math.PI*2+j,d=r*(.32+.18*(i%2));for(let k=0;k<8;k++){const f=k/8;K.geo('rklogam',_kbs,[0x9a7048,0x8a6040][k%2],Math.sin(a)*d*f,1.25,Math.cos(a)*d*f,1.6,.1,.5,0,a,0)}}
-  K.geo('rkbatu',batuG(2).toNonIndexed(),0x5a5048,0,1.3,0,1.6,.4,1.6,0,0,0);K.geo('sinar',vnTs,0xff8a2a,0,1.9,0,.7,.9,.7);
+  K.geo('rkbatu',batuG(2).toNonIndexed(),0x5a5048,0,1.0,0,1.6,.4,1.6,0,0,0);K.geo('sinar',vnTs,0xff8a2a,0,1.5,0,.7,.9,.7);{const K2=susunA(0,0);K2.bulat=()=>{};[[r*.15,r*.12,.3],[-r*.2,r*.05,2],[r*.05,-r*.2,4]].slice(0,j<2&&!hm?3:1).forEach(([x,z,a],k)=>{agIsiDesa(K2,x,z,a,k+j);K2.geo('rklogam',_kbs,0x8a6a44,x,.01,z,6,.02,6,0,a,0)});AGX.isi=K2}
   for(let i=0;i<5;i++){const a=i*1.3+j,d=r*.9;arnTab(K,'rklogam',0x5a3a20,[[Math.sin(a)*d,1,Math.cos(a)*d,.12],[Math.sin(a)*d,9,Math.cos(a)*d,.08]],3,5);K.geo('rkkain',_kbs,[0xc8302a,0xe0a526,0x2f5a5e][i%3],Math.sin(a)*d+.9,8,Math.cos(a)*d,1.8,1.1,.05,0,a,0)}}
  else if(j%2===0)agMenara(K,r*.2,-r*.25,.32+.05*(j%3),j+5);
  const g=K.jadi(false);if(g.parent)g.parent.remove(g);G.add(g);
+ if(AGX.isi){const g2=AGX.isi.jadi(false);if(g2.parent)g2.parent.remove(g2);g2.position.y=.86;G.add(g2);AGX.isi=null}
  if(desa&&j<2){
   for(let i=0;i<(hm?1:2);i++){const w=rasBuat(i%2?'arga_pria':'arga',{v:0});const a=i*1.6+j+.4,d=r*(.2+.08*i);w.position.set(Math.sin(a)*d,.87,Math.cos(a)*d);w.rotation.y=a+Math.PI;G.add(w);(G.userData.warga=G.userData.warga||[]).push(w)}}
  // air terjun dari tepi, jatuh lalu memudar menjadi kabut
@@ -246,7 +262,7 @@ function agAwang(r,j,terjun,desa){const G=new THREE.Group(),K=susunA(0,0),h=r*(d
 // tangga tali: [pulau, arah, jarak dari pusat]; ujung bawahnya di pulau Kampung Ranu dan Sarang Pawana
 const AGTG=[[0,2.4,20],[1,-.55,26]];
 // u, w, tinggi, jari-jari, panjang air terjun, jumlah rumah (pulau raksasa berdesa)
-const AGW=[[-104,104,108,46,70,7],[120,40,98,50,64,8],[10,-150,126,58,84,9],[-162,-124,104,15,0],[18,-262,122,26,66],[224,58,92,19,50],[-232,64,78,23,0],[-124,236,112,15,58],[156,214,98,17,0],[-30,190,150,12,0]];
+const AGW=[[-104,104,108,46,70,7],[120,40,98,50,64,8],[10,-150,126,58,84,6],[-162,-124,104,15,0],[18,-262,122,26,66],[224,58,92,19,50],[-232,64,78,23,0],[-124,236,112,15,58],[156,214,98,17,0],[-30,190,150,12,0]];
 // pindah antara pantai dan Desa Awang lewat tangga tali (layar digelapkan sebentar)
 function agNaik(x,z,y,yw){SFX.click();gelapkan(()=>{const p=pl.position;p.set(x,y+.05,z);vy=0;yaw=yw;pl.rotation.y=yw+Math.PI;cam.position.set(x+Math.sin(yw)*9,y+5,z+Math.cos(yw)*9);if(PET_ON){const o=petObj();if(o)o.g.position.set(x+1.2,y,z+1)}toast(y>1?'🪶 Desa Awang':'🏝️ Pantai Kampung Ranu',y>1?'Desa Suku Pawana di atas pulau melayang':'Kampung Suku Ranu di bawah Pulau Awang')},420)}
 const AGWT=[['Bu Rinai','"Selamat datang di Desa Awang! Dari sini kami melihat seluruh teluk. Kalau angin kencang, rumah rotan kami berderit seperti bernyanyi."','Indah sekali 🪶'],
@@ -255,14 +271,14 @@ const AGWT=[['Bu Rinai','"Selamat datang di Desa Awang! Dari sini kami melihat s
  ['Mbok Lirih','"Dulu sebelum dua suku berselisih, ada jembatan angin dari desa ini ke Batu Sumpah. Semoga kita bisa membangunnya lagi."','Semoga 🙏']];
 function agBangun2(H,X){const r=wlAcak(1212);
  // menara besar di kejauhan, di luar batas jalan
- {const K=susunA(...rmB(H,0,0));for(let i=0;i<26;i++){const a=i/26*Math.PI*2+.1,d=250+40*Math.sin(i*1.9);agMenara(K,Math.sin(a)*d,Math.cos(a)*d,1.6+.6*Math.sin(i*2.3),i,X)}rmPasang(H,K,0,0,900).traverse(o=>{if(o.isMesh)o.castShadow=false})}
+ {const K=susunA(...rmB(H,0,0));for(let i=0;i<26;i++){const a=i/26*Math.PI*2+.1,d=250+40*Math.sin(i*1.9);agMenara(K,Math.sin(a)*d,Math.cos(a)*d,1.6+.6*Math.sin(i*2.3),i,X,1)}rmPasang(H,K,0,0,900).traverse(o=>{if(o.isMesh)o.castShadow=false})}
  // naga: Si Mega dan Kilap di Panggung Tiba, Sembrani hinggap di menara Sarang, Bahari berenang di laguna, dua Sembrani terbang berputar
  const ng=[];const taruh=(g,u,w,y,ry)=>{rkG(H,g,u,w,y);g.rotation.y=ry;return g};
  const mega=taruh(argSembrani(1),12,170,.5,-.9);ng.push([mega,0]);H.agMega=mega;const kilap=taruh(argSembrani(2),-12,176,0,1.2);ng.push([kilap,0]);
  const rk=argRukun();rk.visible=false;taruh(rk,-4,182,0,0);AGX.rukun=rk;ng.push([rk,0]);
  [[118,52,0,2.2]].forEach(([u,w,y,ry])=>ng.push([taruh(argSembrani(0),u,w,y,ry),0]));
  const nini=taruh(argBahari(1),-104,58,-.3,.3);ng.push([nini,0]);
- const sw=[argBahari(0),argBahari(2)],fl=[argSembrani(0)];sw.forEach(g=>rkG(H,g));fl.forEach(g=>rkG(H,g));
+ const sw=[argBahari(0)],fl=[argSembrani(0,{lite:1})];sw.forEach(g=>rkG(H,g));fl.forEach(g=>rkG(H,g));
  // Pulau Awang melayang di langit
  const aw=AGW.map(([u,w,y,r_,L,ds],j)=>{const g=agAwang(r_,j,L,ds);rkG(H,g,u,w,y);g.traverse(o=>{if(o.isMesh)o.castShadow=false});g.rotation.y=j*.7;return[g,y,j]});
  // Desa Awang bisa diinjak: lantai khusus di atas pulau raksasa (groundAt), naik dan turun lewat tangga tali di pantai
