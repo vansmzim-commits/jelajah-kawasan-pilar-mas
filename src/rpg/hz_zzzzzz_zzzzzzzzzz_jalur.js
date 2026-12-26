@@ -21,12 +21,13 @@ const IZD=[
  {id:'ekspedisi',n:'Ekspedisi Bintang',ic:'🚀',d:'Cerita berbab melawan armada Nox',iz:1,pernah:()=>izBab()>0||!!(RS.eb||{}).l},
  {id:'galaksi',n:'Jelajah Galaksi',ic:'🌌',d:'Terbang bebas antar bintang',iz:2,pernah:()=>!!(RS.gx||{}).kenal},
  {id:'perang',n:'Pertempuran Galaksi',ic:'⚔️',d:'Pertahankan benteng dan planet bersama kapal induk semua ras',iz:1,pernah:()=>!!(RS.pg||{}).n},
+ {id:'gerhana',n:'Perang Gerhana',ic:'🌑',d:'Dua belas ras bersatu melawan Kala Rahu, penelan matahari',iz:1,pernah:()=>!!((RS.pg||{}).gr||{}).n},
  {id:'utopia',n:'Kota Utopia',ic:'🏙️',d:'Kota semua bangsa di stasiun antariksa',iz:2,pernah:()=>!!(RS.gx||{}).kota},
  {id:'arunala',n:'Arunala',ic:'🪐',d:'Kota elf Laras di cincin Saturnus',iz:2,planet:'saturnus',pernah:()=>!!RS.rs.v},
  {id:'luna',n:'Kota Luna Raya',ic:'🌙',d:'Kota manusia dan robot di Bulan',iz:3,planet:'bulan',pernah:()=>!!RS.bl.v},
  {id:'medan',n:'Medan Titan',ic:'🌀',d:'Masuk dengan RAKSA lewat Gerbang Titan di Bulan',iz:4,pernah:()=>mdBuka()}];
 // daftar lengkap; rumah planet ditaruh sebelum Bulan. Rumah bertanda bumi (Karang Gema di laut Pilar Mas) tidak lewat Meja Rute
-const izTujuan=()=>[...IZD.slice(0,5),...RMK.L.filter(H=>!H.bumi).map(H=>({id:H.id,n:H.nm,ic:H.ic,d:H.ket[0].toUpperCase()+H.ket.slice(1),iz:2,planet:H.planet,pernah:()=>!!rmS(H).v})),...IZD.slice(5)];
+const izTujuan=()=>[...IZD.slice(0,6),...RMK.L.filter(H=>!H.bumi).map(H=>({id:H.id,n:H.nm,ic:H.ic,d:H.ket[0].toUpperCase()+H.ket.slice(1),iz:2,planet:H.planet,pernah:()=>!!rmS(H).v})),...IZD.slice(6)];
 function izBoleh(id){if(id==='bumi'||izGm())return true;const L=izTujuan();if(id==='kapal')return izPunya(0)||L.some(q=>q.pernah());const q=L.find(o=>o.id===id);return !q||izPunya(q.iz)||q.pernah()}
 /* ---------- dunia tempat sebuah titik berada; batu teleport hanya bekerja di dunia yang sama ---------- */
 const alamDi=p=>{if(diMdn(p))return'medan';if(diBln(p))return'luna';if(diArn(p))return'arunala';if(diUt(p))return'utopia';const H=rmDi(p);return H?H.id:'bumi'};
@@ -68,7 +69,7 @@ function izTerbang(q){const D=gxData(),baru=!D.kenal;if(!baru)D.sis=q.id==='utop
   if(baru)return toast('Penerbangan pertama','Ikuti perkenalannya sampai Utopia, lalu pilih tujuan di Peta Galaksi');
   const g=q.planet&&GLX.pl.find(o=>o.userData.o&&o.userData.o.id===q.planet),o=g&&g.userData.o,t=g?{n:q.n,ik:q.ic,p:g.position,r:o.r*(o.cincin?2.4:1.25)+1500}:gxTujuan()[0];if(t)gxArah(t)},250)}
 function izBerangkat(id,cepat){const q=izTujuan().find(o=>o.id===id);if(!q||!bolehAngkasa(id))return;closePanel();if(!KI.on&&!KI.km)return toast('Berangkat dari kapal induk','Naik dulu ke geladak Nusantara');if(B||DRIVE||FLY||ACT||KI.gun>=0||WI.on)return toast('Belum bisa berangkat','Selesaikan dulu yang sedang berjalan');
- if(id==='ekspedisi')return ebPilihBab();if(id==='perang')return pgPilih();if(KI.km)kiLepasKemudi();if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();
+ if(id==='ekspedisi')return ebPilihBab();if(id==='perang')return pgPilih();if(id==='gerhana')return grPilih();if(KI.km)kiLepasKemudi();if(RIDE.on)rideOff();if(typeof lepasTombol==='function')lepasTombol();
  const luna=()=>{BLJ.akhir=false;window.__terbang=()=>true;blMulai();blFase('jelajah')};
  flBerangkat(q,cepat,id==='galaksi'?()=>gxMulai():id==='luna'?cepat?()=>{SFX.magic();bulanTiba(true)}:()=>gelapkan(luna,500):!cepat?()=>izTerbang(q):id==='arunala'?()=>arnTiba():id==='utopia'?()=>gelapkan(()=>tpPergi(TP.find(T=>T.id==='utopia')),500):()=>rmTiba(id))}
 function izAct(a,v){SFX.click();if(a==='izkapal')return krsPilih();if(a==='izarah')return izPandu(+v,true);if(a==='izgerbang')return izPandu(+v);if(a==='izpergi')return izBerangkat(v,false);if(a==='izdarat')return izBerangkat(v,true);if(a==='izpulang'){closePanel();izPulang()}}
@@ -89,7 +90,7 @@ function pIzin(){const n=izJumlah(),bumi=izDiBumi();return`<p class="s">Bulan da
 function pGerbang(){const naik=KI.on||KI.km>0,bumi=izDiBumi();
  const atas=naik?'<p class="s">Pilih tujuanmu. <b>Nusantara</b> lepas landas lalu terbang masuk ke <b>Gerbang Bintang</b>. Dunia yang sudah pernah kamu kunjungi bisa langsung didarati.</p>':bumi?`<div class="it on"><span class="ic">🛳️</span><span class="tx"><b>Berangkat dari geladak Nusantara</b><small>Naik lewat jembatan di Pelabuhan Nusantara, lalu pilih rute di Meja Rute.</small></span>${izTbl('izgerbang',0,'Tunjukkan jalan')}</div>`:`<div class="it on"><span class="ic">🛳️</span><span class="tx"><b>Kamu sedang di dunia lain</b><small>Kembali dulu ke Nusantara untuk memilih tujuan berikutnya.</small></span></div>`;
  return atas+krsMeja()+'<div class="izd">'+izTujuan().map(q=>{const ok=izBoleh(q.id),pr=q.pernah(),T=IZT[q.iz];let k;
-  if(!ok)k=`<em>🔒 Butuh ${T.n}</em>`;else if(q.id==='medan')k='<em>Terbuka di Bulan</em>';else if(!naik)k=`<em>${pr?'✓ Pernah ke sini':'Terbuka'}</em>`;else if(q.id==='ekspedisi'||q.id==='galaksi'||q.id==='perang')k=izTbl('izpergi',q.id,'Berangkat');else k=pr?izTbl('izdarat',q.id,'Mendarat')+(q.id==='luna'?izTbl('izpergi',q.id,'Terbang','g'):''):izTbl('izpergi',q.id,'Terbang ke sana');
+  if(!ok)k=`<em>🔒 Butuh ${T.n}</em>`;else if(q.id==='medan')k='<em>Terbuka di Bulan</em>';else if(!naik)k=`<em>${pr?'✓ Pernah ke sini':'Terbuka'}</em>`;else if(q.id==='ekspedisi'||q.id==='galaksi'||q.id==='perang'||q.id==='gerhana')k=izTbl('izpergi',q.id,'Berangkat');else k=pr?izTbl('izdarat',q.id,'Mendarat')+(q.id==='luna'?izTbl('izpergi',q.id,'Terbang','g'):''):izTbl('izpergi',q.id,'Terbang ke sana');
   return`<div class="${ok?'':'lock'}"><span class="ic">${q.ic}</span><b>${q.n}</b><small>${q.d}</small><div class="izk">${k}</div></div>`}).join('')+'</div>'}
 {const s=document.createElement('style');s.textContent=`body #ebU #izMd,body #izMd{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);min-height:54px;padding:0 24px;border:0;border-radius:27px;background:#d9a521;color:#0c2347;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 26px rgba(255,200,90,.7);font:900 16px Nunito,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;pointer-events:auto}body #ebU #izMd[hidden]{display:none}body.izm #ebU #gxAk,body.izm #ebU #gxPd{bottom:126px}body.izm #ebU #gxAk:not(:empty)+#gxPd{bottom:176px}
 .izb{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px}.izs{font-weight:800;font-size:13px;color:#ffe08a}.izs i{font-style:normal;font-weight:700;color:#c2d6f0}.izs.ok{color:#86efac}
