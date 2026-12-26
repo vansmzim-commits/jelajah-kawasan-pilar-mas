@@ -1,5 +1,15 @@
 # Riwayat versi
 
+## v2.103.0 (26 Desember 2026)
+
+- **✨ Detail dan grafik kapal induk semua ras dimaksimalkan.** Lantai geladak punya corak timbul khas bangsanya: papan kayu berserat, batu pahat, sisik, cangkang bergelombang, kristal, es retak, dan pelat baja berbaut. Coraknya dihitung langsung, jadi tetap tajam sedekat apa pun.
+- **💡 Geladak menyala**: tiang lampu khas bangsa di sepanjang jalur, cahayanya jatuh ke lantai, lampu tanam di tepi jalur, dan cat landasan robot dengan hiasan bangsa.
+- **📦 Muatan di tepi geladak**: peti, tong, guci, gulungan tali, bangku dan meja awak, tanaman, dan kristal.
+- **🔫 Meriam lebih rinci**: tangga, baut, kisi pendingin, lampu bidik, dan hiasan bangsa. Meriam cepat dirancang ulang.
+- **🐉 Kulit lambung khas** untuk tujuh kapal hidup: sisik (Arga, Segara), bulu (Sayapura), cangkang (Tirta, Halimun), dan kulit bercahaya (Lumora, Pendar). Sayapnya tidak lagi bertekstur pelat besi.
+- **🚢 Buritan** berangka, berlampu, dan memuat papan nama kapal. Kartu pilihan kapal memakai foto baru.
+- Mode Ringan memakai versi pendek: corak dan lampu tetap ada, timbul dan muatan tidak digambar.
+
 ## v2.102.0 (26 Desember 2026)
 
 - **🛸 Kapal induk untuk semua ras.** Enam belas kapal baru: Medusa Cahaya (Lumora), Bahtera Permata (Kroma), Rajawali Angin (Sayapura), Fajar Ungu (Nox Fajar), Cincin Gema (Laras), Trisula Samudra (Segara), Naga Sembrani (Arga), Tungku Senja (Tambra), Layang Kartika (Alayang), Pelita Merah (Abrit), Karavan Garam (Krikil), Bedug Guntur (Gemuruh), Lentera Dalam (Pendar), Rusa Dwimusim (Intara), Mutiara Arus (Tirta), dan Hati Salju (Halimun). **Sabit Perak** (Luna Raya) bisa dipilih lewat kartu yang sama, dalam versi ringkas yang membawa empat robot. Kemudi dari anjungannya (v2.101.0) tetap berjalan seperti semula.
