@@ -1,5 +1,5 @@
 /* =====================================================================
-   KAPAL INDUK SEMUA RAS v2.101, bagian A: galangan bersama.
+   KAPAL INDUK SEMUA RAS v2.102, bagian A: galangan bersama.
    Standar operasionalnya sama dengan Nusantara, jadi setiap kapal wajib punya (letaknya dihitung dari lebar geladak):
      8 meriam besar, 10 meriam cepat, 4 kotak rudal, 4 landasan robot di jalur tengah, Meriam Inti di haluan (0, 4, 150),
      anjungan kemudi di haluan (roda kemudi di KSK), pagar geladak, hanggar samping, lampu, mesin, dan awak bangsanya.

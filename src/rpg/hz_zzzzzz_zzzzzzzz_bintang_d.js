@@ -12,10 +12,10 @@ function ebWiraBuat(){if(EBW.siap)return;EBW.siap=true;WIK.forEach((K,i)=>{const
   const P=bentuk('pesawat'),Rb=bentuk('robot');if(!P)return;const c=ebPijar(K.ph||0x38b0ff);c.scale.setScalar(26*(K.u||1));c.position.z=-11*(K.u||1);P.g.add(c);
   EBW.L.push({K,i,P,Rb,c,p:new THREE.Vector3(),q:new THREE.Quaternion(),st:'parkir',md:0,e:null,cd:Math.random(),rcd:3+Math.random()*3,t:0,v:0,ofs:new THREE.Vector3(serak(1),serak(.4),serak(1)).normalize(),dek:K.dek})})}
 const ebWiraLuncur=()=>EB.M.some(e=>!e.mati&&e.j!=='puing');
-function ebWiraTick(dt){if(!EB.on)return;const ada=ebWiraLuncur()&&!EB.diam;if(ada&&!EBW.siap)ebWiraBuat();
+function ebWiraTick(dt){if(!EB.on||KPB.tanpaRobot)return;const ada=ebWiraLuncur()&&!EB.diam;if(ada&&!EBW.siap)ebWiraBuat();
  if(ada&&EBW.L.some(w=>w.st==='parkir')&&(EBW.kabar-=dt)<=0){EBW.kabar=30;ebPesan('arunika','🛩️ <b>Skuadron robot pesawat</b> lepas landas! ORION, VANGUARD, RAJAWALI, dan SATRIA ikut bertempur.',3.5)}
  if(!ada)EBW.diam+=dt;else EBW.diam=0;
- EBW.L.forEach((w,n)=>{if(w.st==='pemain')return;/* dikemudikan pemain: galaksi_c.js */w.t+=dt;const deck=()=>ebDunia(w.dek[0],KIB.dk+3,w.dek[1],_eb1);
+ EBW.L.forEach((w,n)=>{if(w.st==='pemain')return;/* dikemudikan pemain: galaksi_c.js */w.t+=dt;const deck=()=>ebDunia(w.dek[0],KPB.dk+3,w.dek[1],_eb1);
   if(w.st==='parkir'){if(ada&&w.t>n*.7&&!(w.ist>EB.t)){w.st='luncur';if(w.c)w.c.visible=true;w.t=0;w.p.copy(deck());w.q.copy(EB.q);w.v=EB.v;ebFx(w.p.x,w.p.y,w.p.z,{t:.4,s:30,s1:10,c:0xffffff,c1:w.K.ph,a:1})}else{ebWiraPajang(w);return}}
   if(w.st==='luncur'){w.v=Math.min(260,w.v+dt*160);_eb2.set(0,.18,1).applyQuaternion(EB.q).normalize();_ebo.position.copy(w.p);_ebo.lookAt(_eb3.copy(w.p).add(_eb2));w.q.rotateTowards(_ebo.quaternion,dt*2);w.p.addScaledVector(_eb2.set(0,0,1).applyQuaternion(w.q),w.v*dt);if(w.t>2.2){w.st='tempur';w.t=0}}
   else if(w.st==='tempur'){if(EBW.diam>4){w.st='pulang';w.t=0}

@@ -8,6 +8,8 @@
    Koordinat: 1 satuan = 1 m, kapal mulai di (0,0,0) menghadap +z. Bagian B: kemudi dan tempur. Bagian C: bab cerita.
    ===================================================================== */
 const EB={on:false,t:0,p:new THREE.Vector3(),q:new THREE.Quaternion(),qv:new THREE.Quaternion(),v:70,mesin:1,sek:null,mat:L=>L,lampu:[],gelap:0};
+// kapal yang dikemudikan pemain di antariksa: Nusantara, atau Sabit Perak bila berangkat dari anjungannya (hz_zzzzzzz_g_kemudi_sabit.js)
+const KPNUS={id:'nus',nama:'Nusantara',dk:KIB.dk,el:[70,38,150,15,-4],ep:[118,74,205,14,-4],r:170,kam:1,rudal:KIB.rudal,inti:[0,4,150],turun:[12,30],G:()=>KI.G,tg:()=>KI.tg,kc:()=>KI.kc,dalam:(x,z,m)=>kpDalam(x,z,m)};let KPB=KPNUS;
 const EBS=new THREE.Scene(),EBK=new THREE.PerspectiveCamera(60,1,4,120000);EBS.autoUpdate=true;
 const _eb1=new THREE.Vector3(),_eb2=new THREE.Vector3(),_eb3=new THREE.Vector3(),_eb4=new THREE.Vector3(),_ebq=new THREE.Quaternion(),_ebo=new THREE.Object3D(),_ebc=new THREE.Color(),_ebm=new THREE.Matrix4();
 const ebHalus=!GFX.r&&!HEMAT;
@@ -188,9 +190,9 @@ function ebSektor(W){const S=EB.sek;if(S){S.P.forEach(g=>{EBS.remove(g);g.traver
 const ebSimpan={p:new THREE.Vector3(),q:new THREE.Quaternion(),L:[0,1,2,3].map(()=>new THREE.Vector4()),C:[0,1,2,3].map(()=>new THREE.Vector3()),sH:new THREE.Color(),sZ:new THREE.Color(),sL:new THREE.Color(),sun:new THREE.Vector3(),sC:new THREE.Color()};
 function ebPose(){// kapal: letak, arah, dan miring saat berbelok
  _ebm.compose(EB.p,EB.qv,_eb1.set(1,1,1));return _ebm}
-function ebTurretGambar(){const T=EB.tg;if(!T||!KIV.rumah)return;KI.tg.forEach((q,i)=>{const e=T[i];if(!e)return;kiSet(KIV.rumah,i,q.x,KIB.dk+1.2,q.z,e.ry);const s=Math.sin(e.ry),c=Math.cos(e.ry),u=4.4-e.m*Math.cos(e.rx);kiSet(KIV.laras,i,q.x+s*u,KIB.dk+4.6+e.m*Math.sin(e.rx),q.z+c*u,e.ry,e.rx)});KIV.rumah.instanceMatrix.needsUpdate=KIV.laras.instanceMatrix.needsUpdate=true;
+function ebTurretGambar(){if(KPB.gambar)return KPB.gambar();const T=EB.tg;if(!T||!KIV.rumah)return;KI.tg.forEach((q,i)=>{const e=T[i];if(!e)return;kiSet(KIV.rumah,i,q.x,KIB.dk+1.2,q.z,e.ry);const s=Math.sin(e.ry),c=Math.cos(e.ry),u=4.4-e.m*Math.cos(e.rx);kiSet(KIV.laras,i,q.x+s*u,KIB.dk+4.6+e.m*Math.sin(e.rx),q.z+c*u,e.ry,e.rx)});KIV.rumah.instanceMatrix.needsUpdate=KIV.laras.instanceMatrix.needsUpdate=true;
  if(EB.kc&&KIV.kr)KI.kc.forEach((q,i)=>{const e=EB.kc[i];if(!e)return;const s=Math.sin(e.ry),c=Math.cos(e.ry),y=KIB.dk+1.7;kiSet(KIV.kr,i,q.x,y,q.z,e.ry);kiSet(KIV.kl,i,q.x+s*(.75-e.m),y+1.1,q.z+c*(.75-e.m),e.ry,e.rx)});if(KIV.kr)KIV.kr.instanceMatrix.needsUpdate=KIV.kl.instanceMatrix.needsUpdate=true}
-function ebGambar(f){const G=KI.G;if(!G){f.call(R,EBS,EBK);return}const s=ebSimpan,par=G.parent,vis=G.visible,sem=[KIV.angin,KIV.kabur,KIV.perisai,KIV.awak].filter(Boolean).map(m=>[m,m.visible]);
+function ebGambar(f){const G=KPB.G();if(!G){f.call(R,EBS,EBK);return}const s=ebSimpan,par=G.parent,vis=G.visible,sem=[KIV.angin,KIV.kabur,KIV.perisai,KIV.awak].filter(Boolean).map(m=>[m,m.visible]);
  s.p.copy(G.position);s.q.copy(G.quaternion);for(let i=0;i<4;i++){s.L[i].copy(KIU.L.value[i]);s.C[i].copy(KIU.C.value[i])}s.sH.copy(KIU.sH.value);s.sZ.copy(KIU.sZ.value);s.sL.copy(KIU.sL.value);s.sun.copy(KIU.sun.value);s.sC.copy(KIU.sC.value);const si=KIU.si.value,api=KIV.api?KIV.api.material.uniforms.o.value:0,ac=R.autoClear;
  try{const S=EB.sek;G.position.copy(EB.p);G.quaternion.copy(EB.qv);G.visible=true;sem.forEach(([m])=>m.visible=false);if(KIV.api)KIV.api.material.uniforms.o.value=EB.mesin;
   KIU.sH.value.setHex(S?S.W.ph??0x1b2236:0x1b2236);KIU.sZ.value.setHex(0x050a18);KIU.sL.value.setHex(S?S.W.pl??0x0b0d18:0x0b0d18);if(S)KIU.sun.value.copy(S.L);KIU.sC.value.setHex(S?S.W.sc:0xfff1d6);KIU.si.value=.25;

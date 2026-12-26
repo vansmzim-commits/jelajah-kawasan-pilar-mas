@@ -1,5 +1,5 @@
 /* =====================================================================
-   KAPAL INDUK SEMUA RAS v2.101, bagian B: rancangan enam belas bangsa. Alat dan daftar isian wajibnya di e_model_kapal_ras_a.js.
+   KAPAL INDUK SEMUA RAS v2.102, bagian B: rancangan enam belas bangsa. Alat dan daftar isian wajibnya di e_model_kapal_ras_a.js.
    Tiap bangsa dikenali dari siluetnya, bukan hanya warnanya. Menara di z -118 (jari-jari paling besar 18), jalur tengah x -13..13 dari z -90 sampai 100
    harus tetap kosong karena dipakai robot dan pejalan kaki.
      inti    Meriam Inti: nama, lambang, warna, jenis (sinar | bola)     bot   nama empat robotnya (penembak, zirah, gesit, meriam berat)

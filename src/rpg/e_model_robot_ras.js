@@ -1,5 +1,5 @@
 /* =====================================================================
-   ROBOT KAPAL INDUK SEMUA RAS v2.101. Tiap kapal ras membawa empat robot yang bisa dikemudikan, setara dengan empat robot Nusantara:
+   ROBOT KAPAL INDUK SEMUA RAS v2.102. Tiap kapal ras membawa empat robot yang bisa dikemudikan, setara dengan empat robot Nusantara:
      0 penembak (setara ORION)   1 zirah tebal (VANGUARD)   2 gesit (RAJAWALI, lebih kecil)   3 meriam berat (SATRIA)
    Rangka, sendi, dan anggota badan rincinya memakai wrRobot (e_model_wira.js) dengan warna bangsa itu. Kepala, bahu, sayap, dan senjata dibuat ulang
    di sini menurut S.rb = {kepala, bahu, sayap}, jadi siluetnya berbeda tiap bangsa. Nama sendi tetap sama, jadi wrPose dan WUL tetap berlaku.
