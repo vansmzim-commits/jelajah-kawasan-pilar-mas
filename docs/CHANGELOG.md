@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.104.0 (26 Desember 2026)
+
+- **🌑 Perang Gerhana.** Dua belas ras bersatu melawan Kala Rahu, raksasa penelan matahari dari kisah gerhana Nusantara. Masuk lewat Meja Rute, kartu Perang Gerhana, dengan syarat yang sama seperti Pertempuran Galaksi.
+- **⚔️ Enam babak**: matahari ditelan, dua belas ras datang lewat portal, melawan dua tangan raksasa, masuk ke mulutnya dengan Pesawat Sabit atau RAKSA Garuda, Serangan 12 Nada, dan fajar. Kalau kalah, mengulang dari babak terakhir.
+- **🎶 Jurus tiap ras**: palu matahari, lampion pemancing, gong, petir, kraken, pembeku, dan lainnya, masing-masing dengan tugas sendiri. Laras Jingga ikut kapal Laras.
+- **👾 Pasukan Gerhana**: Serpih Malam, Taring Terbang, Topeng Kala, dan Ular Gerhana.
+- **🪐 Lima medan**: Bumi, Lumora, Mars, Europa, dan Proxima b. Di akhir ada kartu fakta tentang gerhana yang sebenarnya.
+- Beban grafiknya saat bertempur setara Pertempuran Galaksi di mode Normal dan Ringan. Belum diuji di HP sungguhan dan main bareng.
+
 ## v2.103.0 (26 Desember 2026)
 
 - **✨ Detail dan grafik kapal induk semua ras dimaksimalkan.** Lantai geladak punya corak timbul khas bangsanya: papan kayu berserat, batu pahat, sisik, cangkang bergelombang, kristal, es retak, dan pelat baja berbaut. Coraknya dihitung langsung, jadi tetap tajam sedekat apa pun.
