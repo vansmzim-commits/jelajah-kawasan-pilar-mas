@@ -1,7 +1,7 @@
 /* =====================================================================
    PERTEMPURAN GALAKSI — benteng atau planet diserang Nox, dan kapal induk semua ras datang membantu lewat portal.
      PGA   lokasi. Berpindah sendiri: tiap 20 menit dan setiap kali menang (pgKini).
-     PGK   daftar ras yang datang. MENAMBAH RAS BARU = menambah satu isian di sini: model kapal, warna portal, senjata andalan, dan ucapannya.
+     PGK   daftar ras yang bisa datang; yang datang tiap pertempuran dipilih pgPilihan (hz_zzzzzzz_g_kapal_ras.js). MENAMBAH RAS BARU = menambah satu isian di sini: model kapal, warna portal, senjata andalan, dan ucapannya.
            Semua ras datang dengan cara yang sama: portal yang sama (pgPortal), film yang sama (pgFilmDatang).
      PG    keadaan pertempuran: sasaran yang dijaga (PG.jaga), kapal ras yang sudah tiba (PG.S), langkah (PG.L)
      alur  Nusantara keluar dari portal > gelombang 1 > kapal ras tiba > senjata andalan >

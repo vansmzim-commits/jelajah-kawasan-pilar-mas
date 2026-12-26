@@ -1,5 +1,14 @@
 # Riwayat versi
 
+## v2.102.0 (26 Desember 2026)
+
+- **🛸 Kapal induk untuk semua ras.** Enam belas kapal baru: Medusa Cahaya (Lumora), Bahtera Permata (Kroma), Rajawali Angin (Sayapura), Fajar Ungu (Nox Fajar), Cincin Gema (Laras), Trisula Samudra (Segara), Naga Sembrani (Arga), Tungku Senja (Tambra), Layang Kartika (Alayang), Pelita Merah (Abrit), Karavan Garam (Krikil), Bedug Guntur (Gemuruh), Lentera Dalam (Pendar), Rusa Dwimusim (Intara), Mutiara Arus (Tirta), dan Hati Salju (Halimun). **Sabit Perak** (Luna Raya) bisa dipilih lewat kartu yang sama, dalam versi ringkas yang membawa empat robot. Kemudi dari anjungannya (v2.101.0) tetap berjalan seperti semula.
+- Standar operasionalnya sama dengan Nusantara di antariksa: 8 meriam besar, 10 meriam cepat, 8 rudal, perisai, Meriam Inti dengan nama dan warna sendiri, LAJU, autopilot, dan geladak yang bisa dijelajahi. Berlaku di Ekspedisi Bintang, Jelajah Galaksi, dan Pertempuran Galaksi.
+- **🎮 Anjungan kemudi** di haluan tiap kapal: roda kemudi, meja kendali, atap, dan nakhoda khas bangsanya. Dekati rodanya lalu tekan PEGANG KEMUDI, atau tekan 🎥 sampai masuk ke kursi kemudi. Rodanya berputar mengikuti tuas.
+- **🦾 68 robot baru**, empat untuk tiap kapal, dengan wujud robot dan pesawat. Kepala, bahu, sayap, senjata, dan perisainya mengikuti bangsanya.
+- Tombol **🛸 KAPAL** di antariksa dan **Ganti kapal** di Meja Rute membuka kartu bergambar semua kapal. Pilihan tersimpan bersama progres.
+- Kapal semua ras bergantian datang membantu di Pertempuran Galaksi, tuan rumah lokasinya lebih dulu. Kapal ras yang sandar di Stasiun Utopia memakai bentuk baru.
+
 ## v2.101.0 (26 Desember 2026)
 
 - **🎮 Sabit Perak punya kemudi.** Anjungan baru dicapai lewat Lift Anjungan di geladak atau Meja Jelajah Nakhoda Ratih. Pegang kemudinya, lalu kapal berangkat ke antariksa: berbelok, melaju, menembak, rudal, perisai, Tombak Purnama, autopilot, berjalan di geladak, dan pandangan dari kursi kemudi (🎥 atau C). Tombol Pulang mengembalikan pemain ke anjungan. Semua yang boleh masuk Luna Raya boleh menerbangkannya.
