@@ -4,7 +4,7 @@ Status 26 Desember 2026: keenam babak selesai dan bisa dimainkan lewat Meja Rute
 
 Lima medan: Planet Bumi, Planet Lumora, Planet Mars, Bulan Europa, dan Planet Proxima b.
 
-Beban gambar tertinggi (844 x 390, semua kapal hadir): mode Ringan 203 panggilan gambar dan 641 ribu segitiga, mode Normal 201 dan 1,2 juta. Pertempuran Galaksi yang sudah tayang di mode Ringan: 189 dan 643 ribu. Diukur di komputer, belum di HP sungguhan. Belum diuji main bareng.
+Beban gambar tertinggi saat bertempur (844 x 390, semua kapal hadir): mode Ringan 203 panggilan gambar dan 641 ribu segitiga, mode Normal 201 dan 1,2 juta (film penutup sesaat 1,4 juta). Pertempuran Galaksi yang sudah tayang: Ringan 189 dan 643 ribu, Normal 184 dan 1,26 juta. Diukur di komputer, belum di HP sungguhan. Belum diuji main bareng.
 
 ## Lawannya
 
