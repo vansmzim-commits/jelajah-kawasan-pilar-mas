@@ -40,7 +40,7 @@ Medannya berpindah seperti Pertempuran Galaksi. Ukuran lama bermain sekitar dela
 
 ## Dua belas ras
 
-Kapal dan senjatanya memakai kapal yang sudah dibuat di cabang `kapal-induk-ras`. Tidak ada kapal baru.
+Kapal dan senjatanya memakai kapal ras yang sudah tayang di v2.102.0. Tidak ada kapal baru.
 
 | Rombongan | Ras | Kapal | Senjata andalan | Peran |
 | --- | --- | --- | --- | --- |
