@@ -22,7 +22,7 @@ const grPaluG=()=>gget('grPalu',()=>{const R_=new Rakit();R_.ta(cylG(1.05,1.05,3
 /* ---------- jurus ---------- */
 // sasaran semu di wajah Kala Rahu, dipakai saat tidak ada musuh besar
 const grWajah=()=>{const o=GR.wj||(GR.wj={p:new THREE.Vector3(),r:320,mati:0,hp:1e9,hm:1e9,J:{n:'Kala Rahu',besar:1},o:{},kebal:0,st_t:0});grKt(0,-1,10,o.p);return o};
-const grPukul=(q,n,v)=>{const e=q.e;if(e.j==='permata'){if(e.kebal>0)return;n*=.3}if(e===GR.wj){GR.K.sikap.luka=Math.min(1,GR.K.sikap.luka+.6);EB.inti=Math.min(1,EB.inti+.04)}else if(!e.mati){const k=e.kebal;e.kebal=0;ebLuka(e,n/EB.kuat,v||e.p.clone());if(!e.mati)e.kebal=k}};
+const grPukul=(q,n,v)=>{const e=q.e;if(e.j==='permata'){if(e.kebal>0)return}if(e===GR.wj){GR.K.sikap.luka=Math.min(1,GR.K.sikap.luka+.6);EB.inti=Math.min(1,EB.inti+.04)}else if(!e.mati){const k=e.kebal;e.kebal=0;ebLuka(e,n/EB.kuat,v||e.p.clone());if(!e.mati)e.kebal=k}};
 const grDekatSemua=(p,r,f)=>{for(const e of[...EB.M])if(!e.mati&&e.p.distanceTo(p)<r+e.r)f(e)};
 const GRJ={
  tambra:{T:2.1,mulai(q){q.m=new THREE.Mesh(grPaluG(),new THREE.MeshBasicMaterial({vertexColors:true}));q.m.material.toneMapped=false;q.m.frustumCulled=false;q.h=ebPijar(0xff8a2a);q.m.add(q.h);q.h.position.y=5;q.h.scale.setScalar(9);EBS.add(q.m);q.k=Math.max(34,q.e.r*.42)},

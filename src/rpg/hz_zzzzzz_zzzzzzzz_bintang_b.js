@@ -44,7 +44,7 @@ function ebKena(n,v){if(EB.aman>0||EB.diam)return;const l=ebLokal(v,_eb3);if(EB.
 /* ---------- peluru: gerak dan benturan ---------- */
 function ebPelTick(dt){const kap=EB.p;EBPL.L=EBPL.L.filter(q=>{q.t+=dt;if(q.t>q.T)return false;if(q.tj){const b=q.tj();if(b){_eb1.copy(b).sub(_eb2.set(q.x,q.y,q.z)).normalize();q.d.lerp(_eb1,Math.min(1,dt*(q.kejar||3))).normalize()}}
   const s=q.v*dt,x0=q.x,y0=q.y,z0=q.z;q.x+=q.d.x*s;q.y+=q.d.y*s;q.z+=q.d.z*s;_eb1.set(q.x,q.y,q.z);
-  if(q.kawan){for(const e of EB.M){const rr=e.r+q.w*2;if(Math.abs(e.p.x-q.x)>rr+s||Math.abs(e.p.z-q.z)>rr+s)continue;if(ebSegBola(x0,y0,z0,q,e.p,rr)){ebLuka(e,q.rusak,_eb1);return false}}
+  if(q.kawan){for(const e of EB.M){const rr=e.r+q.w*2;if(Math.abs(e.p.x-q.x)>rr+s||Math.abs(e.p.z-q.z)>rr+s)continue;if(ebSegBola(x0,y0,z0,q,e.p,rr)){ebLuka(e,q.rusak,_eb1,q);return false}}
    for(const a of EBA.L){if(a.mati)continue;const rr=a.r*.92;if(Math.abs(a.x-q.x)>rr+s||Math.abs(a.z-q.z)>rr+s)continue;if(ebSegBola(x0,y0,z0,q,_eb2.set(a.x,a.y,a.z),rr)){ebBatuLuka(a,q.rusak,_eb1);return false}}}
   else{if(EB.rbP&&ebSegBola(x0,y0,z0,q,EB.rbP,17)){__rbKena(q.rusak,_eb1);return false}const dx=q.x-kap.x,dy=q.y-kap.y,dz=q.z-kap.z;if(dx*dx+dy*dy+dz*dz<300*300){const l=ebLokal(_eb1,_eb2);if(EB.perisai>0?ebDalamP(l):ebDalam(l)){ebKena(q.rusak,_eb1);return false}}
    if(EB.sekutu&&EB.sekutu.some(T=>!T.mati&&T.kena(q,_eb1)))return false;
