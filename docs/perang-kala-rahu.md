@@ -1,6 +1,10 @@
 # Perang Gerhana: dua belas ras melawan Kala Rahu
 
-Status 26 Desember 2026: lawannya dipilih Irpan. Rancangan dan model Kala Rahu selesai, medan perangnya belum. Belum digabung ke main dan belum tayang.
+Status 26 Desember 2026: keenam babak selesai dan bisa dimainkan lewat Meja Rute, kartu **Perang Gerhana** (syarat sama dengan Pertempuran Galaksi). Belum digabung ke main dan belum tayang, menunggu persetujuan Irpan. Kode: `hz_zzzzzzz_h_gerhana_a/b/c.js` dan `e_model_pasukan_gerhana.js`, ringkasannya di `src/README.md`.
+
+Lima medan: Planet Bumi, Planet Lumora, Planet Mars, Bulan Europa, dan Planet Proxima b.
+
+Beban gambar tertinggi (844 x 390, semua kapal hadir): mode Ringan 203 panggilan gambar dan 641 ribu segitiga, mode Normal 201 dan 1,2 juta. Pertempuran Galaksi yang sudah tayang di mode Ringan: 189 dan 643 ribu. Diukur di komputer, belum di HP sungguhan. Belum diuji main bareng.
 
 ## Lawannya
 
