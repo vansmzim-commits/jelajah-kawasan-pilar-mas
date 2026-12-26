@@ -1,6 +1,6 @@
 # Perang Gerhana: dua belas ras melawan Kala Rahu
 
-Status 26 Desember 2026: keenam babak selesai dan bisa dimainkan lewat Meja Rute, kartu **Perang Gerhana** (syarat sama dengan Pertempuran Galaksi). Belum digabung ke main dan belum tayang, menunggu persetujuan Irpan. Kode: `hz_zzzzzzz_h_gerhana_a/b/c.js` dan `e_model_pasukan_gerhana.js`, ringkasannya di `src/README.md`.
+Status 26 Desember 2026: keenam babak selesai dan bisa dimainkan lewat Meja Rute, kartu **Perang Gerhana** (syarat sama dengan Pertempuran Galaksi). Tayang sebagai v2.104.0 atas persetujuan Irpan (26 Desember 2026). Kode: `hz_zzzzzzz_h_gerhana_a/b/c.js` dan `e_model_pasukan_gerhana.js`, ringkasannya di `src/README.md`.
 
 Lima medan: Planet Bumi, Planet Lumora, Planet Mars, Bulan Europa, dan Planet Proxima b.
 

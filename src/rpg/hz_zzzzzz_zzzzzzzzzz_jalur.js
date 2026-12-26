@@ -12,7 +12,7 @@ const izGm=()=>!!(RS.gmb||AKUN.gm()),izBab=()=>(RS.eb||{}).b||0;
 const izLv=v=>({n:'Level '+v,ok:()=>RS.lv>=v,p:()=>'sekarang '+RS.lv,k:'lv'});
 const IZT=[
  {n:'Kartu Awak',ic:'🛳️',b:'Naik ke kapal induk Nusantara',c:'Kartu tanda awak kapal Nusantara.',s:[izLv(20)]},
- {n:'Lencana Astronot',ic:'👨‍🚀',b:'Ekspedisi Bintang dan Pertempuran Galaksi',c:'Tanda lulus latihan di Pangkalan Antariksa.',s:[izLv(40),{n:'Lulus Program Astronot',ok:()=>axLulus(),p:()=>`latihan ${Math.min(RS.ax.i,AXS.length)} dari ${AXS.length}`,k:'astro'}]},
+ {n:'Lencana Astronot',ic:'👨‍🚀',b:'Ekspedisi Bintang, Pertempuran Galaksi, dan Perang Gerhana',c:'Tanda lulus latihan di Pangkalan Antariksa.',s:[izLv(40),{n:'Lulus Program Astronot',ok:()=>axLulus(),p:()=>`latihan ${Math.min(RS.ax.i,AXS.length)} dari ${AXS.length}`,k:'astro'}]},
  {n:'Izin Jelajah',ic:'🧭',b:'Jelajah Galaksi, Utopia, Arunala, dan kota di planet lain',c:'Tanda kamu sanggup memimpin penerbangan.',s:[izLv(60),{n:'Tamatkan Bab 3 Ekspedisi Bintang',ok:()=>izBab()>=3,p:()=>`bab ${Math.min(3,izBab())} dari 3`,k:'eb'}]},
  {n:'Izin Bulan',ic:'🌙',b:'Kota Luna Raya di Bulan',c:'Untuk kesatria terkuat, karena musuh di Bulan berat.',s:[izLv(LVBULAN)]},
  {n:'Pilot RAKSA',ic:'🤖',b:'Gerbang Titan di Bulan',c:'Hanya robot RAKSA yang bisa menembus Gerbang Titan.',s:[{n:'Misi RAKSA: Simulasi Pilot',ok:()=>misiSudah('simulasi'),p:()=>'temui Kapten Sagara di Luna Raya',k:'sim'}]}];
