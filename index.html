@@ -15,7 +15,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.104.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.105.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -393,7 +393,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.104.1 · Tombol antariksa dirapikan untuk HP</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.105.0 · Tombol antariksa dirapikan untuk HP</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -3195,7 +3195,7 @@ function actUpdate(dt,t){if(!ACT)return;const A=ACT,s=A.s,p=pl.position;A.t+=dt;
 // Adela — karakter utama (model 3D + rig + animasi dari Adela.glb)
 let AD=null;const RIGS={};
 // mode hemat: model Adela dewasa (3 MB) baru diunduh kalau memang ada yang memakainya
-const rigMuat={};function rigPerlu(f){if(rigMuat[f]||!f)return;rigMuat[f]=1;loadRig(f,f==='adela.json'?1.55:1.78)}
+const rigMuat={};function rigPerlu(f){if(rigMuat[f]||!f)return;rigMuat[f]=1;loadRig(f,f==='adela-dewasa.json'?1.78:1.55)}
 function loadAdela(){rigPerlu('adela.json');if(!HEMAT)rigPerlu('adela-dewasa.json');rigPerlu((CHBY[CHAR]||{}).rig)}
 function loadRig(f,scale){const src=window.__EMB&&window.__EMB[f];
  (src?Promise.resolve(src):fetch(f).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}))
@@ -3321,7 +3321,12 @@ function bintangBoy(){const g=new THREE.Group(),SK=0xe9b98f,BK=0x15161a,RD=0xd72
  g.userData.limbs=[leg(-0.17,-1),leg(0.17,1),arm(-0.48,BL),arm(0.48,RD)];
  g.scale.setScalar(0.84);return g}
 const CHARS=[
- {id:'adela',n:'Adela',r:'Karakter utama',rig:'adela.json',look:{shirt:0xeef0f6,pants:0x5b7fc0,hair:0x1c1410,sleeve:0x1f2b6b},c:[0xeef0f6,0x1f2b6b]},
+ {id:'adela',n:'Adela',r:'Karakter utama',rig:'adela-baru.json',look:{shirt:0xeef0f6,pants:0x5b7fc0,hair:0x1c1410,sleeve:0x1f2b6b},c:[0xeef0f6,0x1f2b6b]},
+ {id:'ksatria',n:'Ksatria',r:'Petualang',rig:'ksatria.json',short:true,look:{shirt:0x23407a,pants:0xb02126,hair:0x1c1410,sleeve:0x23407a,s:0.8},c:[0x23407a,0xb02126]},
+ {id:'pemanah',n:'Pemanah',r:'Petualang',rig:'pemanah.json',short:true,look:{shirt:0x35603a,pants:0xd9c9a6,hair:0x1c1410,sleeve:0x35603a,s:0.8},c:[0x35603a,0xd9c9a6]},
+ {id:'penyihir',n:'Penyihir',r:'Petualang',rig:'penyihir.json',short:true,look:{shirt:0x2e9bb0,pants:0xeee3c8,hair:0x1c1410,sleeve:0x2e9bb0,s:0.8},c:[0x2e9bb0,0xeee3c8]},
+ {id:'gadis',n:'Gadis Ungu',r:'Petualang',rig:'gadis.json',short:true,look:{shirt:0xb48fd8,pants:0x7a43a0,hair:0x1c1410,sleeve:0xb48fd8,s:0.8},c:[0xb48fd8,0x7a43a0]},
+ {id:'astronot',n:'Astronot',r:'Petualang',rig:'astronot.json',short:true,look:{shirt:0xe8e6e0,pants:0xe8a526,hair:0x1c1410,sleeve:0xe8e6e0,s:0.8},c:[0xe8e6e0,0xe8a526]},
  {id:'adela-dewasa',n:'Adela dewasa',r:'Adela versi remaja',rig:'adela-dewasa.json',look:{shirt:0xf4c4d2,pants:0x9bb6da,hair:0x0f0c0b,sleeve:0xf4c4d2},c:[0xf4c4d2,0x9bb6da]},
  {id:'bintang-bola',n:'Bintang',r:'Anak pemain bola',build:bintangBoy,short:true,c:[0x15161a,0xd7263d]},
  {id:'adam-kecil',n:'Adam',r:'Anak helm balon',kid:{shirt:0xe8bc95,pants:0x2f3136,cuff:0x25272b,s:0.86},c:[0xe8bc95,0x1e1f24]},
