@@ -84,7 +84,7 @@ function foto(A,K,cvs,W=160){const f=2;if(!RT||RT.width!==W*f){RT&&RT.dispose();
 function fotoCfg(cfg,K,cvs,W){const A=AVA.bangun(cfg,{q:.6,tex:512,thumb:1});if(!A)return false;A.A.Idle.play();A.mx.update(.3);foto(A,K,cvs,W);A.buang();return true}
 // potret di kartu layar awal
 function potret(){const p=id('avp');if(!p||!AVA.siap())return;S=S||panggung();const d=avaCfg();fotoCfg(d||AVA.JADI[1][1],{m:.0,h:.62,a:.28},p,120);window.__muka($('sav'))}
-function kartu(){const ada=!!avaCfg();if(!id('avo'))return;id('avo').textContent=ada?'Ubah':'Buat avatar';id('avt').textContent=ada?'Avatar buatanmu':'Buat avatar sendiri';id('avs').textContent=ada?(CHAR==='kustom'?'Sedang dipakai':'Tersimpan. Pilih “Avatarku” di Karakter keluarga untuk memakainya.'):'Atur wajah, mata, alis, rambut, warna, sampai bajunya.'}
+function kartu(){const ada=!!avaCfg();if(!id('avo'))return;id('avo').textContent=ada?'Ubah':'Buat avatar';id('avt').textContent=ada?'Avatar buatanmu':'Buat avatar sendiri';id('avs').textContent=ada?(CHAR==='kustom'?'Sedang dipakai':'Tersimpan. Ketuk Ubah lalu Simpan untuk memakainya.'):'Atur wajah, mata, alis, rambut, warna, sampai bajunya.'}
 
 /* ---------- mengubah pilihan ---------- */
 function ubah(k,v,terus){if(c[k]===v)return;if(!terus||last.k!==k){riw.push(Object.assign({},c));if(riw.length>40)riw.shift()}last={k};c[k]=v;

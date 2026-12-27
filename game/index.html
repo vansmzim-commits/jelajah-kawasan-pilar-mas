@@ -15,7 +15,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.105.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.106.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -279,6 +279,7 @@ body.touch #chat{bottom:170px}
 @media(max-height:430px){#akd{padding:6px}#akd .akc{width:min(620px,100%);padding:10px 14px}#akd form:not([hidden]){gap:6px}#akd input,.akbtn{min-height:42px}}
 #start .box,.sx,.card2{grid-template-columns:minmax(0,1fr)}#start .box{overflow-x:hidden}#sprof{min-width:0}#sprof span{overflow-wrap:anywhere}
 @media(min-width:820px){#start .box{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+#umum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}#umum button{background:#eef3fa;border:3px solid transparent;border-radius:14px;padding:4px 2px 6px;cursor:pointer;color:#10335f;font:900 13px/1.2 Nunito,sans-serif}#umum img{display:block;width:100%;height:auto;max-width:96px;margin:0 auto 2px}#umum button.on{border-color:#d9a521;background:#fff4d6}
 #klgb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#eef3fa;border:0;border-radius:16px;padding:10px 12px;color:#10335f;cursor:pointer;font-family:Nunito,sans-serif}#klgb.on{background:#fff6dc}
 #klgb>i{flex:none;font-style:normal;font-size:26px;width:44px;text-align:center}#klgb span{flex:1;min-width:0}#klgb b{display:block;font:900 15px/1.25 Nunito,sans-serif}#klgb small{display:block;font:700 12.5px/1.35 Nunito,sans-serif;color:#3f5878}
 #klgb em{flex:none;font:900 14px Nunito,sans-serif;border:2px solid #10335f;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;padding:0 12px}
@@ -383,6 +384,8 @@ body.studio #studio{display:grid}
 <div class="who"><i id="sav"></i><label><input id="nick" maxlength="16" placeholder="Tulis namamu" aria-label="Nama pemain" autocomplete="off"><span id="sprof"></span></label></div>
 <input id="rcode" type="hidden" value="">
 <button type="button" id="avk"><canvas id="avp" width="2" height="2"></canvas><span><b id="avt">Buat avatar sendiri</b><small id="avs">Atur wajah, mata, alis, rambut, warna, sampai bajunya.</small></span><i id="avo">Buat avatar</i></button>
+<h2>KARAKTER JAGOAN</h2>
+<div id="umum"></div>
 <button type="button" id="klgb"><i aria-hidden="true">👨‍👩‍👧</i><span><b>Karakter keluarga</b><small id="klgt">Khusus keluarga, perlu kode.</small></span><em id="klgi">🔒 Buka</em></button>
 <details id="mdet"><summary><span>Misi divisi</span><span class="mbar"><i id="mbar" style="width:0"></i></span><span id="mcount">0/5</span></summary><ul id="mlist"></ul></details>
 <details id="setdet"><summary><span>Pengaturan</span></summary><div id="trow">Waktu <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
@@ -393,7 +396,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.105.0 · Tombol antariksa dirapikan untuk HP</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.106.0 · Karakter jagoan dan hewan baru</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -15252,7 +15255,7 @@ function foto(A,K,cvs,W=160){const f=2;if(!RT||RT.width!==W*f){RT&&RT.dispose();
 function fotoCfg(cfg,K,cvs,W){const A=AVA.bangun(cfg,{q:.6,tex:512,thumb:1});if(!A)return false;A.A.Idle.play();A.mx.update(.3);foto(A,K,cvs,W);A.buang();return true}
 // potret di kartu layar awal
 function potret(){const p=id('avp');if(!p||!AVA.siap())return;S=S||panggung();const d=avaCfg();fotoCfg(d||AVA.JADI[1][1],{m:.0,h:.62,a:.28},p,120);window.__muka($('sav'))}
-function kartu(){const ada=!!avaCfg();if(!id('avo'))return;id('avo').textContent=ada?'Ubah':'Buat avatar';id('avt').textContent=ada?'Avatar buatanmu':'Buat avatar sendiri';id('avs').textContent=ada?(CHAR==='kustom'?'Sedang dipakai':'Tersimpan. Pilih “Avatarku” di Karakter keluarga untuk memakainya.'):'Atur wajah, mata, alis, rambut, warna, sampai bajunya.'}
+function kartu(){const ada=!!avaCfg();if(!id('avo'))return;id('avo').textContent=ada?'Ubah':'Buat avatar';id('avt').textContent=ada?'Avatar buatanmu':'Buat avatar sendiri';id('avs').textContent=ada?(CHAR==='kustom'?'Sedang dipakai':'Tersimpan. Ketuk Ubah lalu Simpan untuk memakainya.'):'Atur wajah, mata, alis, rambut, warna, sampai bajunya.'}
 
 /* ---------- mengubah pilihan ---------- */
 function ubah(k,v,terus){if(c[k]===v)return;if(!terus||last.k!==k){riw.push(Object.assign({},c));if(riw.length>40)riw.shift()}last={k};c[k]=v;
@@ -15336,6 +15339,8 @@ applyChar();charList();
 const KLG_SIDIK='8a438e505038a7e379f7d5b4b90939f2584245fc68555bf660b3ae72861ebb14',KLG_TANDA=KLG_SIDIK.slice(0,12);
 const klgBuka=()=>RS.klg===KLG_TANDA;
 const klgSimpan=()=>{try{const s=localStorage.getItem('pilarmas-karakter');return s&&CHBY[s]?s:null}catch(e){return null}};
+// v2.106.0: enam karakter jagoan terbuka untuk semua pemain (tanpa kode)
+const UMUM=['adela','ksatria','pemanah','penyihir','gadis','astronot'];
 const klgKet=(judul,isi)=>{$('klgj').textContent=judul;$('klgp').textContent=isi};
 // pemain yang belum pernah membuat avatar mendapat salah satu avatar siap pakai
 function klgAvatar(){if(!avaCfg()){RS.av=AVA.kode(Object.assign({},AVA.JADI[Math.floor(Math.random()*AVA.JADI.length)][1]));RS.avo=1;rsave(true)}CHAR='kustom'}
@@ -15347,9 +15352,14 @@ function klgTutup(){$('klg').classList.remove('on');$('klgk').value='';$('klgb')
 async function klgCek(teks){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(teks.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'')),'PBKDF2',false,['deriveBits']);
  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('pilarmas-keluarga-v1'),iterations:200000},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===KLG_SIDIK}
 let klgSalah=0,klgTahan=0;
-{const f=setChar;setChar=function(id){if(id!=='kustom'&&!klgBuka())return;if(id==='kustom')klgAvatar();f(id)}}
+{const f=setChar;setChar=function(id){if(id!=='kustom'&&!UMUM.includes(id)&&!klgBuka())return;if(id==='kustom')klgAvatar();f(id)}}
 {const f=charList;charList=function(){f();if(RS.avo&&CHAR==='kustom'&&$('avo')){$('avt').textContent='Buat avatar sendiri';$('avs').textContent='Sekarang memakai avatar siap pakai.';$('avo').textContent='Buat avatar'}klgTombol()}}
-if(!klgBuka())klgAvatar();
+if(!klgBuka()&&!UMUM.includes(klgSimpan()))klgAvatar();
+// pilihan karakter jagoan di layar awal
+function umumPilihan(){const el=$('umum');if(!el)return;el.querySelectorAll('button').forEach(b=>{const on=b.dataset.id===CHAR;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+{const el=$('umum');if(el){el.innerHTML=UMUM.map(i=>`<button type="button" data-id="${i}"><img src="wajah/${i}.webp" alt="" width="96" height="96"><span>${CHBY[i].n}</span></button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)setChar(b.dataset.id)})}}
+{const f=charList;charList=function(){f();umumPilihan()}}
 $('klgb').addEventListener('click',()=>{klgLayar();$('klg').classList.add('on');if(!klgBuka())setTimeout(()=>$('klgk').focus(),30)});
 $('klgx').addEventListener('click',klgTutup);$('klg').addEventListener('click',e=>{if(e.target===$('klg'))klgTutup()});
 for(const n of['keydown','keyup'])$('klg').addEventListener(n,e=>{e.stopPropagation();if(n==='keydown'&&e.key==='Escape')klgTutup()});
@@ -15360,7 +15370,7 @@ $('klgf').addEventListener('submit',async e=>{e.preventDefault();const g=$('klge
  b.disabled=true;b.textContent='Memeriksa…';let ok=false;try{ok=await klgCek($('klgk').value)}catch(x){}b.disabled=false;b.textContent='Buka karakter';
  if(!ok){if(++klgSalah>=5){klgSalah=0;klgTahan=Date.now()+60000}g.textContent='Kodenya salah. Cek lagi tulisannya.';SFX.fail();return}
  klgSalah=0;RS.klg=KLG_TANDA;rsave(true);SFX.lvl&&SFX.lvl();$('klgk').value='';const s=klgSimpan();if(s&&s!==CHAR)setChar(s);else charList();klgLayar()});
-$('klgq').addEventListener('click',()=>{delete RS.klg;rsave(true);setChar('kustom');klgTutup()});
+$('klgq').addEventListener('click',()=>{delete RS.klg;rsave(true);if(!UMUM.includes(CHAR))setChar('kustom');else charList();klgTutup()});
 applyChar();charList();
 
 /* =====================================================================
@@ -31074,6 +31084,42 @@ if(HEMAT)simpanGfx();let padamKata=PADAM;
 {const f=rpgTickF;rpgTickF=function(dt,t,p,...a){f(dt,t,p,...a);padatTick();wilayahTick(dt,p);
  if(started&&playing&&!tandaOn&&!document.hidden){tandaOn=true;tandaHidup(true)}
  if(padamKata&&started&&playing){padamKata=false;toast('Mode hemat menyala','Tadi game tertutup sendiri, jadi grafiknya diringankan. Bisa diubah di menu Pengaturan.')}}}
+
+/* =====================================================================
+   v2.106.0 — MODEL KIRIMAN PAK IRPAN
+   Kucing (Mochi), anjing (Bobo), Dodo, dan Raja Naga Bara memakai model
+   dari game/hewan/*.json (bagian kaku per sendi, warna per titik), dan
+   enam karakter anak di layar awal bisa dipakai semua pemain.
+   Bila berkas gagal dimuat, bentuk lama tetap dipakai.
+   ===================================================================== */
+const HWN={},HWN_ID={mochi:'kucing',bobo:'anjing',dino:'dodo'};
+const hwnMat=new THREE.MeshLambertMaterial({vertexColors:true});
+function hwnGeo(b){const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,v=new Int16Array(u(b.v)),g=new THREE.BufferGeometry();
+ const p=new Float32Array(v.length);for(let i=0;i<v.length;i++)p[i]=v[i]/1000;
+ g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(u(b.o)),3,true));
+ g.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(u(b.c)),3,true));g.setIndex(new THREE.BufferAttribute(new Uint16Array(u(b.i)),1));return g}
+const hwnMesh=b=>{const m=new THREE.Mesh(b.geo||(b.geo=hwnGeo(b)),hwnMat);m.castShadow=true;return m};
+const hwnBag=d=>Object.fromEntries(d.bagian.map(b=>[b.n,b]));
+const hwnKosong=n=>n.children.slice().forEach(c=>{if(c.isMesh)n.remove(c)});
+// pasang ke rangka peliharaan: body, head, tail di bawah body; kaki di bawah g
+function hwnPet(o,d){const B=hwnBag(d),bp=B.body.p,rel=(n,p,dari)=>n.position.set(p[0]-dari[0],p[1]-dari[1],p[2]-dari[2]),nol=[0,0,0];
+ const ruas=Array.isArray(o.tail)?o.tail:[o.tail];
+ [o.body,o.head,...o.legs,...ruas].forEach(hwnKosong);
+ rel(o.body,bp,nol);delete o.body.userData.y0;o.body.add(hwnMesh(B.body));
+ rel(o.head,B.head.p,bp);o.head.add(hwnMesh(B.head));
+ ruas.forEach((t,i)=>{t.rotation.set(0,0,0);if(i)t.position.set(0,0,0)});
+ if(B.tail){rel(ruas[0],B.tail.p,bp);ruas[0].add(hwnMesh(B.tail))}
+ ['a0','a1'].forEach(k=>{if(!B[k])return;const a=new THREE.Group();a.name='hwn-'+k;const lama=o.body.getObjectByName(a.name);if(lama)o.body.remove(lama);rel(a,B[k].p,bp);a.add(hwnMesh(B[k]));o.body.add(a)});
+ o.legs.forEach((l,i)=>{const b=B['l'+i];if(!b)return;rel(l,b.p,nol);l.add(hwnMesh(b))})}
+function hwnSiap(id){const d=HWN[HWN_ID[id]];if(!d)return;
+ if(id==='mochi'){hwnPet({body:CAT.body,head:CAT.head,legs:CAT.legs,tail:CAT.tail},d);return}
+ const o=PETO[id];if(o){hwnPet(o,d);o.g.userData.h=d.t+.1;if(o.lb)o.lb.position.y=d.t+.55}}
+{const f=petMesh;petMesh=function(id){const o=f(id),d=HWN[HWN_ID[id]];if(d&&id!=='mochi'){hwnPet(o,d);o.g.userData.h=d.t+.1;o.lb.position.y=d.t+.55}return o}}
+// Raja Naga Bara: kepala, sayap, dan ekor digerakkan seperti bentuk lama
+{const f=MODEL.ragabara;MODEL.ragabara=function(b,g){const d=HWN.naga;if(!d)return f(b,g);const B=hwnBag(d),N={};
+ for(const k in B){const n=new THREE.Group();n.position.set(...B[k].p);n.add(hwnMesh(B[k]));b.add(n);N[k]=n}
+ g.userData.hd=N.head;g.userData.gerak=t=>{const s=Math.sin(t/420);[N.w0,N.w1].forEach((w,i)=>{if(!w)return;const a=i?1:-1;w.rotation.z=a*s*.3;w.rotation.y=a*(.12+Math.cos(t/420)*.14)});if(N.tail)N.tail.rotation.y=Math.sin(t/700)*.3}}}
+for(const n of['kucing','anjing','dodo','naga'])fetch('hewan/'+n+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{HWN[n]=d;for(const id in HWN_ID)if(HWN_ID[id]===n)hwnSiap(id)}).catch(e=>console.warn('model '+n,e));
 
 /* ---------- gabungkan bangunan statis supaya ringan di HP ---------- */
 function mergeKota(){return gabungBenda(KOTA,scene,m=>{m.receiveShadow=true;if(m.position.z<-158)BNM.push(m)})}
