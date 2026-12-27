@@ -15,7 +15,7 @@
 <script>
 /* v2.4.2: halaman yang tersimpan di browser memeriksa versi terbaru (versi.json) lalu memuatnya.
    Di menu awal langsung dimuat ulang; saat bermain hanya muncul tombol supaya permainan tidak terputus. */
-(()=>{const V='2.104.0',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
+(()=>{const V='2.104.1',K='pilarmas-versi-dicoba';let sibuk=0,akhir=0,main=0;
 if(!/\.github\.io$|^localhost$/.test(location.hostname))return;
 const coba=()=>{try{return sessionStorage.getItem(K)}catch(e){return null}};
 const aman=()=>!main&&!document.querySelector('#akd.on')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
@@ -393,7 +393,7 @@ body.studio #studio{display:grid}
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.104.0 · Perang Gerhana: 12 ras melawan Kala Rahu</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.104.1 · Tombol antariksa dirapikan untuk HP</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
@@ -22906,7 +22906,9 @@ const awEl=(()=>{const e=document.createElement('div');e.id='awU';e.innerHTML='<
 #awZ{display:none;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(30vw,220px);padding:5px 9px;border-radius:10px;background:rgba(8,20,44,.75);color:#fff;font:900 11px/1.3 Nunito,sans-serif;text-align:center;pointer-events:none}body.awr #awZ{display:block}#awZ>div{height:6px;margin-top:3px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}#awZ i{display:block;height:100%;background:#35c27a}#awZ .e i{background:#2ba6e0}#awZ.kr i{background:#e0403a}#awZ.kr .e i{background:#2ba6e0}
 body.awg #ebBt{display:none}body.awr #gxNv,body.awr #gxMl,body.awr #ebPt,body.awr #gxAk{display:none!important}
 body.awp #ebTop,body.awp #ebBr,body.awp #ebRadar,body.awp #ebRd,body.awp #ebHint,body.awp #gxSp,body.awp #gxPd,body.awp #gxAk,body.awp #ebNa,body.awp #awA{display:none!important}
-@media (hover:hover) and (pointer:fine){#awN{bottom:62px}#awZ{left:12px;bottom:112px;transform:none}}@media (orientation:portrait) and (max-width:700px){#awN{bottom:234px;flex-wrap:wrap;max-width:calc(100vw - 24px)}#awA{bottom:334px}#awZ{left:12px;bottom:334px;transform:none;width:190px}}#ebRd i{flex:none}@media (max-width:480px){#awN button{padding:0 9px;font-size:11px!important}}`;document.head.appendChild(s);
+@media (hover:hover) and (pointer:fine){#awN{bottom:62px}#awZ{left:12px;bottom:112px;transform:none}}@media (orientation:portrait) and (max-width:700px){#awN{bottom:234px;flex-wrap:wrap;max-width:calc(100vw - 24px)}#awA{bottom:334px}#awZ{left:12px;bottom:334px;transform:none;width:190px}}#ebRd i{flex:none}@media (max-width:480px){#awN button{padding:0 9px;font-size:11px!important}}
+/* HP mendatar: tengah layar dibiarkan bersih, tombol mode turun ke bawah di antara tuas dan tombol tembak */
+@media (orientation:landscape) and (max-height:500px){#awN{left:50%;transform:translateX(-50%);bottom:54px;gap:5px;white-space:nowrap}#ebU #awN button{min-height:32px;padding:0 8px;border-radius:10px;font-size:10.5px}#awA{bottom:94px}#ebRadar{width:88px;height:88px}#ebNa{top:104px;gap:5px}#ebU #ebNa button{min-height:32px;padding:0 9px;font-size:11px}#pgB span{display:none}#ebJ{transform:scale(.84);transform-origin:left bottom}#ebBt{transform:scale(.84);transform-origin:right bottom}}`;document.head.appendChild(s);
  $('awN').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;v.stopPropagation();b.blur();AWT[b.dataset.k]()});$('awA').addEventListener('click',v=>{v.stopPropagation();v.currentTarget.blur();if(AW.dekat)rbNaik(AW.dekat.i)});return e})();
 const AWT={auto:apTombol,geladak:()=>EB.awak===1?awKemudi():awTurun(),robot:rbPilih,layar:awLayar,ubah:rbUbah,pedang:rbPedang};
 const AWH={0:()=>[['auto','🤖 AUTOPILOT',AP.on?'on':''],['geladak','🚶 GELADAK',''],['robot','🦾 ROBOT','']],1:()=>EB.polos?[['layar','👁️ TAMPILKAN LAYAR','']]:[['geladak','🎮 KEMUDI','ut'],['robot','🦾 ROBOT',''],['layar','👁️ POLOS','']],2:()=>[['auto','🤖 AUTO',RBT.auto?'on':''],['ubah',RBT.w&&RBT.w.md?'✈️ PESAWAT':'🦾 ROBOT',''],['pedang','⚔️ PEDANG',''],['robot',RBT.pulang?'✋ BATAL':'🛬 PULANG','ut']]};
