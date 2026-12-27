@@ -1,5 +1,11 @@
 # Riwayat versi
 
+## v2.105.0 (28 Desember 2026)
+
+- **🧒 Karakter pemain baru** sesuai lembar desain Pak Irpan: Adela versi baru (kaus kelinci), Ksatria (model Raja Muda), Pemanah, Penyihir, Gadis Ungu, dan Astronot. Pilih di daftar karakter pada menu awal. Nama selain Adela masih sementara.
+- Semua punya gerakan diam, jalan, lari, lompat, lambai, renang, mandi, cuci tangan, dan tidur. Berkas: `game/adela-baru.json`, `ksatria.json`, `pemanah.json`, `penyihir.json`, `gadis.json`, `astronot.json`.
+- Diuji di browser tanpa kartu grafis (model dan gerakan), belum di HP asli. Dino dan naga belum diubah.
+
 ## v2.104.1 (27 Desember 2026)
 
 - **📱 Layar HP mendatar di antariksa.** Tombol mode pindah ke bawah, di antara tuas dan tombol tembak; radar, tuas, dan tombol tempur sedikit diperkecil; tombol Pangkalan tinggal ikon. Tengah layar tidak tertutup lagi.
