@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.104.1 (27 Desember 2026)
+
+- **📱 Layar HP mendatar di antariksa.** Tombol mode pindah ke bawah, di antara tuas dan tombol tembak; radar, tuas, dan tombol tempur sedikit diperkecil; tombol Pangkalan tinggal ikon. Tengah layar tidak tertutup lagi.
+
 ## v2.104.0 (26 Desember 2026)
 
 - **🌑 Perang Gerhana.** Dua belas ras bersatu melawan Kala Rahu, raksasa penelan matahari dari kisah gerhana Nusantara. Masuk lewat Meja Rute, kartu Perang Gerhana, dengan syarat yang sama seperti Pertempuran Galaksi.
