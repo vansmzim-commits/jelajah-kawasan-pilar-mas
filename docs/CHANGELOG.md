@@ -1,5 +1,9 @@
 # Riwayat versi
 
+## v2.104.2 (27 Desember 2026)
+
+- **🤖 Tombol RAKSA di HP mendatar** diperkecil sedikit supaya pandangan lebih luas.
+
 ## v2.104.1 (27 Desember 2026)
 
 - **📱 Layar HP mendatar di antariksa.** Tombol mode pindah ke bawah, di antara tuas dan tombol tembak; radar, tuas, dan tombol tempur sedikit diperkecil; tombol Pangkalan tinggal ikon. Tengah layar tidak tertutup lagi.
