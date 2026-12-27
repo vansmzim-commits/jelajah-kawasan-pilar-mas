@@ -64,6 +64,7 @@ CSS = r"""
 @media(max-height:430px){#akd{padding:6px}#akd .akc{width:min(620px,100%);padding:10px 14px}#akd form:not([hidden]){gap:6px}#akd input,.akbtn{min-height:42px}}
 #start .box,.sx,.card2{grid-template-columns:minmax(0,1fr)}#start .box{overflow-x:hidden}#sprof{min-width:0}#sprof span{overflow-wrap:anywhere}
 @media(min-width:820px){#start .box{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+#umum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}#umum button{background:#eef3fa;border:3px solid transparent;border-radius:14px;padding:4px 2px 6px;cursor:pointer;color:#10335f;font:900 13px/1.2 Nunito,sans-serif}#umum img{display:block;width:100%;height:auto;max-width:96px;margin:0 auto 2px}#umum button.on{border-color:#d9a521;background:#fff4d6}
 #klgb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#eef3fa;border:0;border-radius:16px;padding:10px 12px;color:#10335f;cursor:pointer;font-family:Nunito,sans-serif}#klgb.on{background:#fff6dc}
 #klgb>i{flex:none;font-style:normal;font-size:26px;width:44px;text-align:center}#klgb span{flex:1;min-width:0}#klgb b{display:block;font:900 15px/1.25 Nunito,sans-serif}#klgb small{display:block;font:700 12.5px/1.35 Nunito,sans-serif;color:#3f5878}
 #klgb em{flex:none;font:900 14px Nunito,sans-serif;border:2px solid #10335f;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;padding:0 12px}
@@ -104,6 +105,8 @@ HTML = r"""<div id="start"><div class="box">
 <div class="who"><i id="sav"></i><label><input id="nick" maxlength="16" placeholder="Tulis namamu" aria-label="Nama pemain" autocomplete="off"><span id="sprof"></span></label></div>
 <input id="rcode" type="hidden" value="">
 <button type="button" id="avk"><canvas id="avp" width="2" height="2"></canvas><span><b id="avt">Buat avatar sendiri</b><small id="avs">Atur wajah, mata, alis, rambut, warna, sampai bajunya.</small></span><i id="avo">Buat avatar</i></button>
+<h2>KARAKTER JAGOAN</h2>
+<div id="umum"></div>
 <button type="button" id="klgb"><i aria-hidden="true">👨‍👩‍👧</i><span><b>Karakter keluarga</b><small id="klgt">Khusus keluarga, perlu kode.</small></span><em id="klgi">🔒 Buka</em></button>
 <details id="mdet"><summary><span>Misi divisi</span><span class="mbar"><i id="mbar" style="width:0"></i></span><span id="mcount">0/5</span></summary><ul id="mlist"></ul></details>
 <details id="setdet"><summary><span>Pengaturan</span></summary><div id="trow">Waktu <button data-t="auto">Otomatis</button><button data-t="siang">Siang</button><button data-t="malam">Malam</button></div>
@@ -114,7 +117,7 @@ HTML = r"""<div id="start"><div class="box">
 <div id="grrow"></div></details>
 <button id="go" disabled>Memuat…</button>
 </div>
-<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.105.0 · Tombol antariksa dirapikan untuk HP</div></div>
+<div class="sfoot"><div class="links"><button class="sbtn" id="edopen">🏗️ Mode tata letak</button><button id="reset" class="sbtn">Ulang progres misi</button></div><div id="load">v2.106.0 · Karakter jagoan dan hewan baru</div></div>
 </div>
 </div></div>
 <div id="klg" role="dialog" aria-modal="true" aria-labelledby="klgj"><div class="klc">
