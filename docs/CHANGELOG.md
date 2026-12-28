@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## v2.107.0 (28 Desember 2026)
+
+- **Enam maskot Pilar Mas jadi NPC**: Bae, Bung Jin, Halaf, Kuya, Monpil & Ubbie, Tanbo (model kiriman Pak Irpan, `game/maskot/`, kode `src/rpg/hz_zzzzzzzz_zzz_maskot.js`). Sapaan masih singkat, menunggu naskah dari Pak Irpan.
+- Diuji di browser tanpa kartu grafis, belum di HP asli.
+
 ## v2.106.0 (28 Desember 2026)
 
 - **Model kiriman Pak Irpan**: Adela (gadis kelinci), Pemanah, Penyihir, Gadis Ungu, kucing Mochi, anjing Bobo, Dodo, dan Raja Naga Bara. Berkas hewan: `game/hewan/`, kode: `src/rpg/hz_zzzzzzzz_zz_model_kiriman.js`.
